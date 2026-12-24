@@ -1,0 +1,24 @@
+{
+  "capabilities": {
+    "allows_custom_agents": true,
+    "allows_multi_cloud": true,
+    "allows_sealed_nbpack": true,
+    "max_integrated_plans": 4294967295,
+    "max_monthly_audits": 4294967295,
+    "max_plan_lines": 4294967295,
+    "max_seats": 4294967295,
+    "max_worktrees": 4294967295,
+    "tier": "Enterprise"
+  },
+  "excluded_portal_variants": [
+    "control-center",
+    "saas"
+  ],
+  "issued_at": "2026-12-24T21:33:59.593014+00:00",
+  "license_id": "ce18ade5-0056-4175-b8f1-9924bfefaa98",
+  "license_signature": "sha256:b4dac65bbfc68cec7faa1c73588947073f37b1a37e2514bca52969a5bc0ed53d",
+  "portal_variant": "local",
+  "status": "PROVISIONED",
+  "tenant_id": "tenant_enterprise_test",
+  "tier": "enterprise"
+}

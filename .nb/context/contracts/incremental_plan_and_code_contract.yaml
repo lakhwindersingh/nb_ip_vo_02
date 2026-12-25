@@ -1,0 +1,61 @@
+contract_id: incremental_plan_and_code_contract
+version: '1.0.0'
+schema_version: '3.0'
+status: active
+owner: percipience-platform-governance
+description: >
+  Canonical wire and lifecycle contract governing incremental additions to
+  Percipience plans (.nb/plan/), specification contracts (.nb/context/), and
+  application/platform code (workplace/).
+
+lifecycle_states:
+  - PLAN_DRAFTED
+  - DAG_MATERIALIZED
+  - CHECKLIST_EXTRACTED
+  - CODE_IMPLEMENTED
+  - TESTS_VERIFIED
+  - PARITY_PASSED
+  - RULESYNC_PROJECTED
+  - MERKLE_SEALED
+
+plan_increment_requirements:
+  manifest_schema_version: '3.0'
+  required_manifest_keys:
+    - schema_version
+    - plan_id
+    - plan_name
+    - version
+    - layer
+    - status
+    - maturity
+    - dependencies
+    - plan_dag
+    - semantic_parity
+    - key_capabilities
+    - implementation_phases
+    - file_versions
+  required_markdown_docs:
+    - concise.md
+    - detailed.md
+    - README.md
+  minimum_implementation_phases: 4
+  semantic_parity_min_composite: 0.95
+
+code_increment_requirements:
+  checklist_protocol:
+    init_command: "percipience plan checklist --target <plan_id> --init"
+    check_command: "percipience plan check-item --target <plan_id> --item <CHK-ID> --evidence <evidence>"
+    strict_gate_command: "percipience plan verify-completion --target <plan_id> --strict"
+  evidence_required: true
+  allow_skipped_assertions: false
+
+mandatory_gates:
+  - name: dag_and_hash_integrity
+    commands:
+      - "python3 .nb/plan/scripts/build_plan_dag.py --check"
+      - "bash .nb/plan/scripts/validate.sh"
+      - "percipience plan audit-headers"
+  - name: rulesync_projection_drift
+    commands:
+      - "percipience rulesync generate --targets '*' --features '*'"
+      - "percipience rulesync check --targets '*' --features '*'"

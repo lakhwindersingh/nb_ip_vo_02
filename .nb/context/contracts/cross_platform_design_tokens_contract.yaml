@@ -1,0 +1,32 @@
+contract_id: cross_platform_design_tokens_contract
+version: '1.0.0'
+schema_version: '3.0'
+status: active
+owner: percipience-design-systems
+plan_id: master_cross_platform_voice_ui_design_system
+description: >
+  Canonical cross-platform design token, accessibility, and motion contract
+  shared across SwiftUI (iOS 26/27) and Jetpack Compose Material 3 (Android 15+).
+
+color_tokens:
+  surface_primary: { light: "#FAF9F6", dark: "#121316" }
+  surface_elevated: { light: "#FFFFFF", dark: "#1C1E24" }
+  text_primary: { light: "#16181D", dark: "#F4F5F7" }
+  text_secondary: { light: "#525866", dark: "#A0A8B8" }
+  accent_brand: { light: "#0F766E", dark: "#2DD4BF" }
+  status_in_stock: { light: "#15803D", dark: "#4ADE80" }
+  status_low_stock: { light: "#B45309", dark: "#FBBF24" }
+  status_out_of_stock: { light: "#B91C1C", dark: "#F87171" }
+  voice_listening_pulse: { light: "#2563EB", dark: "#60A5FA" }
+
+accessibility_invariants:
+  min_contrast_normal_text: 4.5
+  min_contrast_kitchen_outdoor_mode: 7.0
+  min_tap_target_pt_dp: 48
+  supports_dynamic_type_and_font_scale: true
+  reduce_motion_fallback: instant_crossfade
+
+motion_and_feedback:
+  voice_waveform_fps: 60
+  card_expand_duration_ms: 220
+  haptic_confirmation_on_voice_commit: true

@@ -1,0 +1,31 @@
+contract_id: android_assistant_kit_contract
+version: '1.0.0'
+schema_version: '3.0'
+status: active
+owner: percipience-android-architecture
+plan_id: master_android_assistant_app_actions_foundation
+description: >
+  Shared Kotlin 2.1+ / Jetpack Compose / Android App Actions & Gemini App
+  Functions wire contract mirroring SiriFoundationKit capabilities on Android.
+
+runtime_prerequisites:
+  android_min_sdk: 29
+  android_target_sdk: 36
+  kotlin_version: '2.1'
+  ui_toolkit: Jetpack Compose Material 3
+  local_persistence: Room + SQLCipher
+
+exported_primitives:
+  - name: VoiceActionHandler
+    execution_mode: background_first
+    required_fields: [invocationId, idempotencyDigest]
+  - name: OnDeviceOCRPipeline
+    engine: ML Kit Text Recognition v2
+    max_latency_ms: 450
+    max_ram_mb: 140
+
+privacy_invariants:
+  on_device_ocr_only: true
+  zero_unredacted_pii_egress: true
+  runtime_permission_preflight_required: true
+  comms_context_opt_in_default: false

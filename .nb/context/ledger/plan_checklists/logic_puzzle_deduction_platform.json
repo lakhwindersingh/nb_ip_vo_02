@@ -1,0 +1,827 @@
+{
+  "plan_id": "logic_puzzle_deduction_platform",
+  "plan_dir": ".nb/plan/logic_puzzle_deduction_platform",
+  "total_items": 117,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "puzzle_taxonomy_catalog",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "game_rules_and_instructions_documentation",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "ai_guided_tutorial_and_gameplay_coach",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "preference_narrowing_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "number_grid_deduction_validators",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "visual_loop_logic_validators",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "sudoku_variant_constraint_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "daily_routine_and_indie_tracker",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.key_capabilities",
+      "description": "online_portal_directory_adapter",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.key_capabilities",
+      "description": "siri_appintent_puzzle_substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.key_capabilities",
+      "description": "android_gemini_appfunctions_puzzle_substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "manifest.key_capabilities",
+      "description": "onscreen_ocr_puzzle_grid_ingestion",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "manifest.key_capabilities",
+      "description": "multi_turn_voice_preference_disambiguation",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "manifest.key_capabilities",
+      "description": "cross_app_daily_routine_chaining",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "manifest.key_capabilities",
+      "description": "silent_headset_voice_hint_synthesizer",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "manifest.key_capabilities",
+      "description": "cross_platform_voice_ui_design_tokens",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "manifest.key_capabilities",
+      "description": "high_contrast_accessible_grid_ui",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "manifest.key_capabilities",
+      "description": "privacy_first_on_device_redaction_and_entitlements",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "**Puzzle Taxonomy & Preference Narrowing (`puzzle_taxonomy_catalog`, `preference_narrowing_engine`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Closest Number & Grid Cousins**: Killer Sudoku, Kakuro, KenKen / CalcuDoku, Futoshiki, Skyscrapers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "**Visual & Loop Logic Grids**: Nonograms (Picross), Slitherlink, Nurikabe, Hashi.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "**Sudoku Variants & Modern Twists**: Sudoku X, Jigsaw, Samurai, Daily Web Routines (*NYT Pips*, *Wordle*, *Connections*, *Clues by Sam*), Tabletop & Newer Indies (*Colorku*, *Tiwanaku*, *Rondoku*).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "**Online Play Portals**: Conceptis Puzzles, PuzzleMix, Mind Games.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "Narrow and rank by **Vibe**, **Grid Size & Pace**, and **Format**.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "**Complete Game Rules Documentation & AI-Guided Tutorials (`game_rules_and_instructions_documentation`, `ai_guided_tutorial_and_gameplay_coach`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "concise.md",
+      "description": "Structured rule specs (`workplace/config/game_rules_catalog.yaml`) and player-facing instructions (`workplace/docs/game_rules_and_tutorials.md`) detailing win conditions, forbidden states, and no-guessing deduction heuristics for every puzzle type.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "concise.md",
+      "description": "Interactive AI Tutorial & Gameplay Coach (`tutorial_coach.py`) providing Socratic hints, next-forced-deduction explanations, mistake/guess prevention, and guided 3–5 step starter walkthroughs.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "concise.md",
+      "description": "**Deterministic Deduction Validators**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "concise.md",
+      "description": "`number_grid_deduction_validators`, `visual_loop_logic_validators`, and `sudoku_variant_constraint_engine`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "concise.md",
+      "description": "**iOS Siri AI, Android Gemini App Functions & Voice-First UI**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "concise.md",
+      "description": "`siri_appintent_puzzle_substrate`, `android_gemini_appfunctions_puzzle_substrate`, `multi_turn_voice_preference_disambiguation`, `onscreen_ocr_puzzle_grid_ingestion`, `cross_app_daily_routine_chaining`, `silent_headset_voice_hint_synthesizer`, `cross_platform_voice_ui_design_tokens`, `high_contrast_accessible_grid_ui`, and `privacy_first_on_device_redaction_and_entitlements`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "concise.md",
+      "description": "`workplace/config/puzzle_catalog_schema.json`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "concise.md",
+      "description": "`workplace/config/game_rules_catalog.yaml`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "concise.md",
+      "description": "`workplace/config/preference_filter_contract.yaml`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "concise.md",
+      "description": "`workplace/config/voice_ai_puzzle_intents_contract.yaml`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "concise.md",
+      "description": "`workplace/config/puzzle_design_tokens.yaml`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "concise.md",
+      "description": "`workplace/docs/game_rules_and_tutorials.md`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "concise.md",
+      "description": "`workplace/modules/puzzle_platform/` (catalog, recommender, tutorial_coach, validators, portals, voice/AI bridges)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "concise.md",
+      "description": "`workplace/tests/test_puzzle_platform.py`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "`master_siri_ai_app_intents_foundation` (iOS 26/27 Siri AI, App Intents, Vision OCR, StoreKit 2)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "`master_android_assistant_app_actions_foundation` (Android App Actions, Gemini App Functions, ML Kit OCR v2, Room + SQLCipher, Play Billing v7)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "`master_cross_platform_voice_ui_design_system` (Canonical SwiftUI + Compose Material 3 tokens, voice-first choreography, WCAG AA/AAA high-contrast modes)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "**Domain, Rules & AI Contracts**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "**Application Modules**: `workplace/modules/puzzle_platform/`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "**Living Documentation & Player Instructions**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-046",
+      "source": "detailed.md",
+      "description": "`workplace/docs/puzzle_platform_architecture.md`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-047",
+      "source": "detailed.md",
+      "description": "**Automated Tests**: `workplace/tests/test_puzzle_platform.py`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-048",
+      "source": "detailed.md",
+      "description": "**Killer Sudoku**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-049",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: `9×9` grid divided into `3×3` boxes and dashed-line cages with a corner target sum.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-050",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Every row, column, and `3×3` box contains digits `1–9` exactly once; digits inside a cage must sum to its target with **no repeated digits inside a cage**.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-051",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Rule of 45 (each house sums to `45`), innies/outies difference calculation, unique cage partitions (e.g., 2-cell `3` = `{1,2}`, 2-cell `17` = `{8,9}`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-052",
+      "source": "detailed.md",
+      "description": "**Kakuro**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-053",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: Crossword-like grid of black clue cells (split diagonally into down-clue / across-clue) and white entry cells.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-054",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Fill white cells with digits `1–9` so each contiguous horizontal or vertical run sums to its clue total with **no repeated digits within a single run**.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-055",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Unique run partitions (2-cell `4` = `{1,3}`, 3-cell `6` = `{1,2,3}`), cross-run intersection elimination.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-056",
+      "source": "detailed.md",
+      "description": "**KenKen / CalcuDoku**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-057",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: `N×N` grid (`4×4` to `9×9`) partitioned into heavy-bordered cages labeled with a target integer and operator (`+`, `-`, `×`, `÷`, or single-cell given).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-058",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Latin-square uniqueness (`1..N` once per row and column); cage values must combine via the operator to equal the target (subtraction/division are order-independent: `|a-b| = target`, `max/min = target`). **Digits may repeat inside a cage** if they do not share a row or column.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-059",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Single-cell freebies, prime-factorization filtering on `×` cages, parity/difference bounds on `-` and `÷` cages.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-060",
+      "source": "detailed.md",
+      "description": "**Futoshiki**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-061",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: Compact `N×N` grid (`4×4` to `7×7`) with optional given digits and `>` / `<` inequality signs between adjacent cells.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-062",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Latin-square uniqueness (`1..N` once per row and column) and all `>` / `<` neighbor inequalities must hold.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-063",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Inequality chain propagation (`A > B > C` on `4×4` restricts `A ∈ {3,4}`, `C ∈ {1,2}`), boundary elimination (`1` cannot be on the `>` side; `N` cannot be on the `<` side).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-064",
+      "source": "detailed.md",
+      "description": "**Skyscrapers**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-065",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: `N×N` grid (`4×4` to `7×7`) with numeric visibility clues around the outer edges.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-066",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Latin-square uniqueness (`1..N`); each digit represents building height, and an edge clue equals the count of buildings visible from that side (a building is visible iff strictly taller than all buildings before it).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-067",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Clue `1` forces `N` in the nearest cell; clue `N` forces `1, 2, ..., N` in ascending order; clue `2` with `N` at distance `k` constrains the first cell.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-068",
+      "source": "detailed.md",
+      "description": "**Nonograms (Picross)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-069",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: `R×C` grid with ordered run-length clue sequences on each row and column.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-070",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Shade cells so each row/column matches its exact sequence of contiguous shaded block lengths, separated by at least one unshaded (`×`) cell.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-071",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Overlap (\"mercury\") rule when block length `k > N/2`, edge anchoring from boundary clues, cross-marking (`×`) impossible gaps.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-072",
+      "source": "detailed.md",
+      "description": "**Slitherlink**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-073",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: Dot lattice around an `R×C` cell grid; select cells contain clues `0, 1, 2, 3`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-074",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Connect adjacent dots with horizontal/vertical segments to form **one single, continuous, non-crossing, non-branching closed loop** (every visited dot has degree `2`). Each numbered cell must have exactly that many loop edges on its 4 sides.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-075",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: `0` eliminates all 4 edges; corner `3` forces its two outer edges; adjacent `3`s force parallel/S-bend segments; degree-2 parity and premature-loop-closure avoidance.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-076",
+      "source": "detailed.md",
+      "description": "**Nurikabe**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-077",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: `R×C` grid with numbered cells representing island sizes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-078",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Partition into unshaded \"islands\" (each containing **exactly one number `k`** and `k` orthogonally connected unshaded cells) and a shaded \"sea\" (all shaded cells form **one orthogonally connected component** with **no `2×2` shaded blocks**).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-079",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: `1`s are immediately surrounded by sea; two islands separated by 1 orthogonal cell force sea between them; `2×2` sea avoidance forces unshaded island extensions; unreachable-cell shading.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-080",
+      "source": "detailed.md",
+      "description": "**Hashi (Bridges)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-081",
+      "source": "detailed.md",
+      "description": "**Grid & Setup**: Grid of numbered island circles (`1–8`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-082",
+      "source": "detailed.md",
+      "description": "**Rules & Invariants**: Connect islands with orthogonal horizontal/vertical bridges (`1` or `2` parallel bridges per pair); bridges cannot cross other bridges or islands; each island's total incident bridges equals its number; all islands must form **one connected graph**.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-083",
+      "source": "detailed.md",
+      "description": "**No-Guessing Deduction Techniques**: Corner/edge capacity saturation (`4` in corner, `6` on edge, `8` in interior), isolated-pair avoidance (forbidding closed 2-island subgraphs when more islands exist).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-084",
+      "source": "detailed.md",
+      "description": "**Sudoku X**: Standard `9×9` Sudoku plus uniqueness on both main diagonals.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-085",
+      "source": "detailed.md",
+      "description": "**Jigsaw Sudoku**: `9×9` row/column uniqueness with 9 irregular orthogonally connected 9-cell polyomino regions (Law of Leftovers deduction).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-086",
+      "source": "detailed.md",
+      "description": "**Samurai Sudoku**: Five overlapping `9×9` Sudoku grids sharing four corner `3×3` boxes (cross-grid box propagation).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-087",
+      "source": "detailed.md",
+      "description": "**Daily Web Routines**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-088",
+      "source": "detailed.md",
+      "description": "*NYT Pips* (domino/pip placement satisfying region sum, equality, and inequality constraints) and *Clues by Sam* (grid-based deductive clue elimination without guessing), alongside daily *Wordle* and *Connections*.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-089",
+      "source": "detailed.md",
+      "description": "**Tabletop & Newer Indies**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-090",
+      "source": "detailed.md",
+      "description": "*Colorku* (physical 9-color Sudoku—9 distinct colors instead of `1–9`), *Tiwanaku* (physical terrain & number-grid deduction board game), *Rondoku* (concentric ring-based number placement).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-091",
+      "source": "detailed.md",
+      "description": "**Conceptis Puzzles** (`https://www.conceptispuzzles.com/`): Nonograms, Sudoku, Hashi, Slitherlink, Kakuro, Nurikabe.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-092",
+      "source": "detailed.md",
+      "description": "**PuzzleMix** (`https://www.puzzlemix.com/`): Futoshiki, Calcudoku, Sudoku-X (with pencilmarks & undo).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-093",
+      "source": "detailed.md",
+      "description": "**Mind Games** (`https://www.mindgames.com/`): Daily Sudoku, Killer Sudoku, Sudoku X, Nonograms.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-094",
+      "source": "detailed.md",
+      "description": "Author `workplace/config/game_rules_catalog.yaml` storing structured rule invariants, setup parameters, win conditions, forbidden states, and named deduction heuristics for all 14+ puzzle families.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-095",
+      "source": "detailed.md",
+      "description": "Author `workplace/docs/game_rules_and_tutorials.md` providing clear, player-facing instructions, ASCII/Mermaid grid diagrams, worked examples, and quick-reference cheat sheets for every game.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-096",
+      "source": "detailed.md",
+      "description": "Implement `workplace/modules/puzzle_platform/tutorial_coach.py` featuring:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-097",
+      "source": "detailed.md",
+      "description": "**Socratic No-Guessing Hinting**: Inspects current board state, runs deterministic constraint propagation, and returns the *next forced deduction* with a rule explanation (never spoiling blindly).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-098",
+      "source": "detailed.md",
+      "description": "**Interactive Guided Walkthroughs**: 3–5 step starter puzzles (`4×4` KenKen, `4×4` Futoshiki, `5×5` Nonogram, `5×5` Slitherlink, `4×4` Skyscrapers) with step-by-step narrated feedback.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-099",
+      "source": "detailed.md",
+      "description": "**Guess & Mistake Prevention Guard**: Detects rule violations or unforced guesses and explains which active clue/invariant is violated or overlooked.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-100",
+      "source": "detailed.md",
+      "description": "**Voice-First Tutorial Commands**: Supports *\"Explain Killer Sudoku rules\"*, *\"Give me a no-guessing hint\"*, and *\"Why can't 4 go here?\"* across Siri AI and Gemini App Functions.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-101",
+      "source": "detailed.md",
+      "description": "**Vibe**: `pure_math_sums` | `visual_shading` | `loop_drawing` | `tabletop` | `spatial_variants`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-102",
+      "source": "detailed.md",
+      "description": "**Grid Size & Pace**: `quick_5min_daily` | `medium_15min` | `deep_multi_step`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-103",
+      "source": "detailed.md",
+      "description": "**Format**: `browser` | `mobile_app` | `physical`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-104",
+      "source": "detailed.md",
+      "description": "Define `workplace/config/puzzle_catalog_schema.json` and `workplace/config/preference_filter_contract.yaml`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-105",
+      "source": "detailed.md",
+      "description": "Implement `workplace/modules/puzzle_platform/catalog.py` and `workplace/modules/puzzle_platform/recommender.py`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-106",
+      "source": "detailed.md",
+      "description": "Implement `workplace/modules/puzzle_platform/validators/number_grids.py` (`number_grid_deduction_validators`: Latin-square, Killer Sudoku, Kakuro, KenKen, Futoshiki, Skyscrapers).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-107",
+      "source": "detailed.md",
+      "description": "Implement `workplace/modules/puzzle_platform/validators/visual_loops.py` (`visual_loop_logic_validators`: Nonograms, Slitherlink, Nurikabe, Hashi).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-108",
+      "source": "detailed.md",
+      "description": "Implement `workplace/modules/puzzle_platform/validators/sudoku_variants.py` (`sudoku_variant_constraint_engine`: Sudoku X, Jigsaw, Samurai).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-109",
+      "source": "detailed.md",
+      "description": "Define `workplace/config/voice_ai_puzzle_intents_contract.yaml` (`FindPuzzleByPreferencesIntent`, `StartDailyRoutineIntent`, `ExplainGameRulesIntent`, `RequestGuidedHintIntent`, `ScanPuzzleGridIntent`, `ValidateCellOrHintIntent`, `LogDailyCompletionIntent`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-110",
+      "source": "detailed.md",
+      "description": "Specify **iOS 26/27 Siri AI (`siri_appintent_puzzle_substrate`)** and **Android Gemini App Functions (`android_gemini_appfunctions_puzzle_substrate`)**.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-111",
+      "source": "detailed.md",
+      "description": "Implement `multi_turn_voice_preference_disambiguation` (`workplace/modules/puzzle_platform/voice_dialog.py`) and `silent_headset_voice_hint_synthesizer` (AirPods / Bluetooth silent vs. spoken hint policy).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-112",
+      "source": "detailed.md",
+      "description": "Specify `onscreen_ocr_puzzle_grid_ingestion` (Apple Vision OCR / `Transferable` + Android ML Kit Text Recognition v2 / Share Sheet) for tabletop (*Colorku*, *Tiwanaku*) and browser puzzles.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-113",
+      "source": "detailed.md",
+      "description": "Implement `cross_app_daily_routine_chaining` (`portals.py`, `routine_tracker.py`) for EventKit/Reminders/Google Calendar and Live Activities/Glance Widgets, plus `privacy_first_on_device_redaction_and_entitlements` (on-device PII redaction, Room + SQLCipher, StoreKit 2 / Play Billing v7).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-114",
+      "source": "detailed.md",
+      "description": "Define `workplace/config/puzzle_design_tokens.yaml` (`cross_platform_voice_ui_design_tokens`, `high_contrast_accessible_grid_ui`) with `48pt/48dp` tap targets, WCAG AA/AAA modes, voice choreography, OCR Diff Review Sheet, and Interactive Tutorial Overlay Cards.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-115",
+      "source": "detailed.md",
+      "description": "Add comprehensive unit and property-based tests in `workplace/tests/test_puzzle_platform.py` covering all game rule validators, AI tutorial hint generation, preference narrowing, voice disambiguation, OCR parsing, and portal lookup.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-116",
+      "source": "detailed.md",
+      "description": "Run `pytest workplace/tests/` with 100% pass rate.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-117",
+      "source": "detailed.md",
+      "description": "Run `percipience validate --layered`, `percipience gate`, and `percipience rulesync check` with zero drift.",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

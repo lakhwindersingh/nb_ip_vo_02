@@ -28,7 +28,19 @@ autonomous_execution:
   anti_drift_gate: true
 plan_dag:
   layer: 1
-  predecessors: []
+  predecessors:
+    - plan_id: master_siri_ai_app_intents_foundation
+      consumes:
+        capabilities: [appintent_appentity_protocol_substrate, onscreen_awareness_visual_context_extraction_pipeline, multi_turn_conversational_follow_up_disambiguation_engine, cross_app_chaining_adapter, silent_airpods_expressive_voice_response_synthesizer, privacy_first_on_device_entity_redaction_permission_governance, storekit_2_monetization_entitlement_subscription_kit]
+        specs: [.nb/context/contracts/siri_foundation_kit_contract.yaml]
+    - plan_id: master_android_assistant_app_actions_foundation
+      consumes:
+        capabilities: [android_app_actions_gemini_app_functions_substrate, onscreen_awareness_share_sheet_ml_kit_text_recognition_v2_ocr_pipeline, multi_turn_voice_dialog_disambiguation_silent_bluetooth_audio_policy, cross_app_chaining_adapter, encrypted_room_sqlcipher_local_persistence_delta_sync_substrate, google_play_billing_library_v7_monetization_entitlement_kit]
+        specs: [.nb/context/contracts/android_assistant_kit_contract.yaml]
+    - plan_id: master_cross_platform_voice_ui_design_system
+      consumes:
+        capabilities: [canonical_cross_platform_design_token_pipeline, voice_first_feedback_choreography, high_contrast_kitchen_gym_field_readability_modes, reusable_domain_components, adaptive_multi_surface_layouts]
+        specs: [.nb/context/contracts/cross_platform_design_tokens_contract.yaml]
   successors: []
   emits:
     capabilities:

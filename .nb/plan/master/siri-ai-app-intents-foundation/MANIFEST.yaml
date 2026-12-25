@@ -1,0 +1,86 @@
+schema_version: '3.0'
+plan_id: master_siri_ai_app_intents_foundation
+plan_name: iOS 26/27 Siri AI & App Intents Shared Foundation
+version: 1.0.0
+layer: master
+status: active
+owner: percipience-ios-architecture
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: planned
+  test_coverage: 95
+  production_ready: false
+semantic_parity:
+  composite_score: 0.985
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.98
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+dependencies:
+  requires: []
+  enables:
+  - logic_puzzle_deduction_platform
+plan_dag:
+  layer: 0
+  predecessors: []
+  successors:
+  - logic_puzzle_deduction_platform
+  emits:
+    capabilities:
+    - appintent_appentity_protocol_substrate
+    - cross_app_chaining_adapter
+    - multi_turn_conversational_follow_up_disambiguation_engine
+    - onscreen_awareness_visual_context_extraction_pipeline
+    - privacy_first_on_device_entity_redaction_permission_governance
+    - silent_airpods_expressive_voice_response_synthesizer
+    - storekit_2_monetization_entitlement_subscription_kit
+    specs:
+    - .nb/context/contracts/incremental_plan_and_code_contract.yaml
+    - .nb/context/contracts/siri_foundation_kit_contract.yaml
+    - .nb/context/invariants/incremental_change_invariants.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
+key_capabilities:
+- AppIntent & AppEntity Protocol Substrate (iOS 26/27 Siri AI)
+- Onscreen Awareness & Visual Context Extraction Pipeline
+- Multi-Turn Conversational Follow-Up & Disambiguation Engine
+- Cross-App Chaining Adapter (EventKit, Reminders, Messages, Mail, CarPlay)
+- Silent AirPods & Expressive Voice Response Synthesizer
+- Privacy-First On-Device Entity Redaction & Permission Governance
+- StoreKit 2 Monetization, Entitlement & Subscription Kit
+specification_contracts:
+  wire_contracts:
+  - path: .nb/context/contracts/siri_foundation_kit_contract.yaml
+  - path: .nb/context/contracts/incremental_plan_and_code_contract.yaml
+  invariant_rules:
+  - path: .nb/context/invariants/incremental_change_invariants.md
+implementation_phases:
+  phase_1:
+    name: Core AppIntents & AppEntity Substrate
+    deliverables:
+    - Shared Swift Package SiriFoundationKit
+    - AppEntity, EntityQuery, and AppEnum base protocols
+  phase_2:
+    name: Onscreen Awareness & Multi-Turn Dialog
+    deliverables:
+    - Transferable screen-context & Vision OCR adapter
+    - Conversational slot-filling & disambiguation router
+  phase_3:
+    name: Cross-App Chaining & Audio Feedback
+    deliverables:
+    - EventKit, Reminders, CarPlay, and Messages/Mail bridges
+    - Silent AirPods & expressive voice response policy
+  phase_4:
+    name: Privacy, StoreKit 2 & Verification
+    deliverables:
+    - On-device PII redaction & TCC permission preflight
+    - StoreKit 2 entitlement manager & XCTest/Swift Testing suite

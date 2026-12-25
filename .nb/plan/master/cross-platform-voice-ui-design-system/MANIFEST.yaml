@@ -1,0 +1,77 @@
+schema_version: '3.0'
+plan_id: master_cross_platform_voice_ui_design_system
+plan_name: Cross-Platform Voice-First Look & Feel Design System (iOS + Android)
+version: 1.1.0
+layer: master
+status: active
+owner: percipience-design-systems
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: planned
+  test_coverage: 95
+  production_ready: false
+semantic_parity:
+  composite_score: 0.985
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.98
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+dependencies:
+  requires: []
+  enables:
+  - logic_puzzle_deduction_platform
+plan_dag:
+  layer: 0
+  predecessors: []
+  successors:
+  - logic_puzzle_deduction_platform
+  emits:
+    capabilities:
+    - adaptive_multi_surface_layouts
+    - canonical_cross_platform_design_token_pipeline
+    - high_contrast_kitchen_gym_field_readability_modes
+    - reusable_domain_components
+    - voice_first_feedback_choreography
+    specs:
+    - .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
+key_capabilities:
+- Canonical Cross-Platform Design Token Pipeline (SwiftUI + Jetpack Compose Material 3)
+- Voice-First Feedback Choreography (Listening Waveform, Silent/Haptic & Spoken States)
+- High-Contrast Kitchen, Gym & Field Readability Modes (WCAG AA/AAA)
+- Reusable Domain Components (Status Badges, Live Timer Cards, Review Sheets, Step-by-Step Cards)
+- Adaptive Multi-Surface Layouts (Phone, Tablet, CarPlay, Android Auto, Lock Screen Widgets)
+specification_contracts:
+  wire_contracts:
+  - path: .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+implementation_phases:
+  phase_1:
+    name: Canonical Token & Typography System
+    deliverables:
+    - Platform-neutral JSON/YAML design tokens with codegen to SwiftUI and Jetpack Compose
+    - Semantic color palette (light/dark + high-contrast) and 48pt/48dp tap-target grid
+  phase_2:
+    name: Voice & Ambient Feedback Components
+    deliverables:
+    - Animated voice-listening orb/waveform, confirmation toast, and disambiguation sheet
+    - Live timer card (Dynamic Island/Live Activity on iOS; Live Update Notification/Widget on Android)
+  phase_3:
+    name: Domain UI Kit & Accessibility
+    deliverables:
+    - Domain status pills, diff review sheet, and large-type high-contrast mode
+    - WCAG AA (>= 4.5:1) and High-Contrast AAA (>= 7.0:1) contrast verification
+  phase_4:
+    name: Car Surfaces, Snapshot Tests & Parity QA
+    deliverables:
+    - CarPlay & Android Auto distraction-free templates
+    - SwiftUI SnapshotTests & Compose Screenshot/Roborazzi parity suite

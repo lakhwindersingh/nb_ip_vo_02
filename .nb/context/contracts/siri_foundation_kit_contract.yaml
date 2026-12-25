@@ -1,0 +1,38 @@
+contract_id: siri_foundation_kit_contract
+version: '1.0.0'
+schema_version: '3.0'
+status: active
+owner: percipience-ios-architecture
+plan_id: master_siri_ai_app_intents_foundation
+description: >
+  Shared Swift 6 / iOS 26-27 App Intents and Siri AI wire contract consumed by
+  all downstream L1 domain plans.
+
+runtime_prerequisites:
+  ios_min_version: '26.0'
+  swift_version: '6.0'
+  strict_concurrency: complete
+  persistence: SwiftData
+
+exported_protocols:
+  - name: VaultedEntity
+    conforms_to: [AppEntity, IndexedEntity, Sendable]
+    required_fields: [id, displayRepresentation]
+  - name: VoiceActionIntent
+    conforms_to: [AppIntent, Sendable]
+    default_open_app_when_run: false
+    required_fields: [intentInvocationID]
+
+performance_budgets:
+  intent_dispatch_max_ms: 150
+  on_device_ocr_max_ms: 400
+  ocr_peak_ram_max_mb: 128
+
+privacy_invariants:
+  on_device_ocr_only: true
+  zero_unredacted_pii_egress: true
+  tcc_preflight_required: true
+  comms_context_opt_in_default: false
+  audio_policy:
+    headphones_route_silent_confirmation: true
+    expressive_readback_on_query: true

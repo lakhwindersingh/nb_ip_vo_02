@@ -128,17 +128,22 @@ public struct UntangleBoardView: View {
                                     other != edge && other.u != edge.u && other.u != edge.v && other.v != edge.u && other.v != edge.v &&
                                     TactileLibrary.segmentsIntersect(a, b, positions[other.u], positions[other.v])
                                 }
-                                ctx.stroke(path, with: .color(crosses ? .red : KnotasDesignTokens.accentBrandLight), lineWidth: crosses ? 2.5 : 3)
+                                // 3D braided rope: outer shadow sheath + main cord + specular weave highlight
+                                ctx.stroke(path, with: .color(Color.black.opacity(0.45)), style: StrokeStyle(lineWidth: 6.5, lineCap: .round))
+                                ctx.stroke(path, with: .color(crosses ? .red : KnotasDesignTokens.accentBrandLight), style: StrokeStyle(lineWidth: 4.0, lineCap: .round))
+                                ctx.stroke(path, with: .color(Color.white.opacity(0.45)), style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [6, 5]))
                             }
                         }
 
                         ForEach(0..<spec.nodeCount, id: \.self) { idx in
                             let pt = positions[idx]
-                            Circle()
-                                .fill(RadialGradient(colors: [Color.white.opacity(0.85), KnotasDesignTokens.accentGold, KnotasDesignTokens.accentGold.opacity(0.85)], center: UnitPoint(x: 0.35, y: 0.30), startRadius: 2, endRadius: 18))
-                                .overlay(Circle().stroke(Color.white.opacity(0.7), lineWidth: 1.5))
-                                .frame(width: 28, height: 28)
-                                .shadow(color: Color.black.opacity(0.25), radius: 2, x: 0, y: 1.5)
+                            Image("InGame_KnotNode")
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 30, height: 30)
+                                .clipShape(Circle())
+                                .overlay(Circle().stroke(Color.white.opacity(0.65), lineWidth: 1.5))
+                                .shadow(color: Color.black.opacity(0.35), radius: 2.5, x: 0, y: 1.5)
                                 .position(x: pt.x * w, y: pt.y * h)
                                 .gesture(
                                     DragGesture()
@@ -273,10 +278,13 @@ public struct TowerAndRingsBoardView: View {
                                 toggleChineseRing(idx)
                             } label: {
                                 VStack(spacing: 6) {
-                                    Circle()
-                                        .strokeBorder(rings[idx] == 1 ? KnotasDesignTokens.accentGold : KnotasDesignTokens.accentBrandLight, lineWidth: 5)
-                                        .frame(width: 38, height: 38)
-                                        .background(Circle().fill((rings[idx] == 1 ? KnotasDesignTokens.accentGold : Color.gray).opacity(0.15)))
+                                    Image("InGame_ChineseRing")
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 40, height: 40)
+                                        .clipShape(Circle())
+                                        .opacity(rings[idx] == 1 ? 1.0 : 0.45)
+                                        .overlay(Circle().strokeBorder(rings[idx] == 1 ? KnotasDesignTokens.accentGold : KnotasDesignTokens.accentBrandLight, lineWidth: 2))
                                     Text(rings[idx] == 1 ? "ON" : "OFF")
                                         .font(.caption2.bold())
                                 }
@@ -298,20 +306,29 @@ public struct TowerAndRingsBoardView: View {
                             Button {
                                 tapPeg(pIdx)
                             } label: {
-                                VStack(spacing: 3) {
-                                    Spacer()
-                                    ForEach(pegs[pIdx].reversed(), id: \.self) { disc in
-                                        let width = CGFloat(24 + disc * (spec.pegCount == 4 ? 11 : 14))
-                                        RoundedRectangle(cornerRadius: 6)
-                                            .fill(disc.isMultiple(of: 2) ? KnotasDesignTokens.accentBrandLight : KnotasDesignTokens.accentGold)
-                                            .frame(width: width, height: 22)
-                                            .knotas3DTile(cornerRadius: 6, borderColor: .white.opacity(0.55), borderWidth: 1, depth: 2)
+                                ZStack(alignment: .bottom) {
+                                    // Vertical 3D metallic peg post
+                                    RoundedRectangle(cornerRadius: 3)
+                                        .fill(LinearGradient(colors: [Color.white.opacity(0.55), Color.gray.opacity(0.6), Color.black.opacity(0.45)], startPoint: .leading, endPoint: .trailing))
+                                        .frame(width: 8, height: 132)
+                                        .padding(.bottom, 18)
+
+                                    VStack(spacing: 3) {
+                                        Spacer()
+                                        ForEach(pegs[pIdx].reversed(), id: \.self) { disc in
+                                            let width = CGFloat(28 + disc * (spec.pegCount == 4 ? 11 : 14))
+                                            Image(disc.isMultiple(of: 2) ? "InGame_HanoiDiscSapphire" : "InGame_HanoiDiscGold")
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(width: width, height: 22)
+                                                .knotas3DTile(cornerRadius: 6, borderColor: .white.opacity(0.60), borderWidth: 1, depth: 2)
+                                        }
+                                        Rectangle()
+                                            .fill(pIdx == spec.pegCount - 1 ? Color.green : Color.primary.opacity(0.5))
+                                            .frame(height: 5)
+                                        Text(pIdx == spec.pegCount - 1 ? "Goal" : "Peg \(pIdx + 1)")
+                                            .font(.caption2.bold())
                                     }
-                                    Rectangle()
-                                        .fill(pIdx == spec.pegCount - 1 ? Color.green : Color.primary.opacity(0.5))
-                                        .frame(height: 5)
-                                    Text(pIdx == spec.pegCount - 1 ? "Goal" : "Peg \(pIdx + 1)")
-                                        .font(.caption2.bold())
                                 }
                                 .frame(maxWidth: .infinity, minHeight: 170)
                                 .padding(6)
@@ -546,6 +563,12 @@ public struct TactileGridBoardView: View {
                                                     .resizable()
                                                     .scaledToFill()
                                                     .clipShape(RoundedRectangle(cornerRadius: 7))
+                                            } else if spec.puzzleID == "peg_solitaire" && val == 1 {
+                                                Image("InGame_SolitairePeg")
+                                                    .resizable()
+                                                    .scaledToFill()
+                                                    .padding(4)
+                                                    .clipShape(Circle())
                                             } else {
                                                 Text(tileLabel(r: r, c: c, val: val))
                                                     .font(.subheadline.monospacedDigit().bold())
@@ -816,8 +839,19 @@ public struct TransferBoardView: View {
                             Text("Left Bank").font(.caption.bold())
                             ForEach(spec.passengerNames.indices, id: \.self) { idx in
                                 if leftBank.contains(idx) {
-                                    Button(spec.passengerNames[idx]) { ferry(idx, fromLeft: true) }
-                                        .buttonStyle(KnotasSecondaryButtonStyle())
+                                    Button {
+                                        ferry(idx, fromLeft: true)
+                                    } label: {
+                                        HStack(spacing: 6) {
+                                            Image(passengerAsset(spec.passengerNames[idx]))
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(width: 22, height: 22)
+                                                .clipShape(Circle())
+                                            Text(spec.passengerNames[idx])
+                                        }
+                                    }
+                                    .buttonStyle(KnotasSecondaryButtonStyle())
                                 }
                             }
                         }.frame(maxWidth: .infinity)
@@ -835,8 +869,19 @@ public struct TransferBoardView: View {
                             Text("Right Bank").font(.caption.bold())
                             ForEach(spec.passengerNames.indices, id: \.self) { idx in
                                 if rightBank.contains(idx) {
-                                    Button(spec.passengerNames[idx]) { ferry(idx, fromLeft: false) }
-                                        .buttonStyle(KnotasSecondaryButtonStyle())
+                                    Button {
+                                        ferry(idx, fromLeft: false)
+                                    } label: {
+                                        HStack(spacing: 6) {
+                                            Image(passengerAsset(spec.passengerNames[idx]))
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(width: 22, height: 22)
+                                                .clipShape(Circle())
+                                            Text(spec.passengerNames[idx])
+                                        }
+                                    }
+                                    .buttonStyle(KnotasSecondaryButtonStyle())
                                 }
                             }
                         }.frame(maxWidth: .infinity)
@@ -886,6 +931,14 @@ public struct TransferBoardView: View {
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
+        }
+    }
+
+    private func passengerAsset(_ name: String) -> String {
+        switch name.lowercased() {
+        case "wolf": "InGame_WolfToken"
+        case "goat": "InGame_GoatToken"
+        default: "InGame_CabbageToken"
         }
     }
 

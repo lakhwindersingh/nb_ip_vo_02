@@ -675,7 +675,8 @@ public enum PlayableLibrary {
     }()
 
     private static func applyDifficulty(_ spec: NumberPuzzleSpec, level: DifficultyLevel, seed: UInt64 = 1) -> NumberPuzzleSpec {
-        var rng = SeededRandomGenerator(seed: seed)
+        let levelSalt: UInt64 = level == .beginner ? 0x1357_9BDF_2468_ACE0 : (level == .intermediate ? 0x2468_ACE0_1357_9BDF : 0x9E37_79B9_7F4A_7C15)
+        var rng = SeededRandomGenerator(seed: seed ^ levelSalt)
 
         // Kakuro: seeded non-repeating digit assignment + dynamic clue sums + seeded masking
         if spec.puzzleID == "kakuro" {

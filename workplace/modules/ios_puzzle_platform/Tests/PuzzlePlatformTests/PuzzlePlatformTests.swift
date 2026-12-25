@@ -301,4 +301,11 @@ private func makeStandard9x9() -> [[Int]] {
         #expect(PuzzleDeductionEngine.validateNumberBoard(spec: a, current: a.solution).valid)
         #expect(PuzzleDeductionEngine.validateNumberBoard(spec: b, current: b.solution).valid)
     }
+
+    // Switching difficulty levels even with the same seed produces distinct boards
+    let lvlBeg = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .beginner, seed: 42)!
+    let lvlInt = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .intermediate, seed: 42)!
+    let lvlExp = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .expert, seed: 42)!
+    #expect(lvlBeg.solution != lvlInt.solution)
+    #expect(lvlInt.solution != lvlExp.solution)
 }

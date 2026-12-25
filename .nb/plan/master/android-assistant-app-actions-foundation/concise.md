@@ -30,7 +30,7 @@ autonomous_execution:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: [logic_puzzle_deduction_platform, tactile_knot_and_mechanical_puzzle_platform]
+  successors: [indian_heritage_board_and_war_games_platform, logic_puzzle_deduction_platform, tactile_knot_and_mechanical_puzzle_platform]
   emits:
     capabilities: [android_app_actions_gemini_app_functions_substrate, cross_app_chaining_adapter, encrypted_room_sqlcipher_local_persistence_delta_sync_substrate, google_play_billing_library_v7_monetization_entitlement_kit, multi_turn_voice_dialog_disambiguation_silent_bluetooth_audio_policy, onscreen_awareness_share_sheet_ml_kit_text_recognition_v2_ocr_pipeline]
     specs: [.nb/context/contracts/android_assistant_kit_contract.yaml]

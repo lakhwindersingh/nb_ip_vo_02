@@ -30,7 +30,7 @@ autonomous_execution:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: [logic_puzzle_deduction_platform, tactile_knot_and_mechanical_puzzle_platform]
+  successors: [indian_heritage_board_and_war_games_platform, logic_puzzle_deduction_platform, tactile_knot_and_mechanical_puzzle_platform]
   emits:
     capabilities: [appintent_appentity_protocol_substrate, cross_app_chaining_adapter, multi_turn_conversational_follow_up_disambiguation_engine, onscreen_awareness_visual_context_extraction_pipeline, privacy_first_on_device_entity_redaction_permission_governance, silent_airpods_expressive_voice_response_synthesizer, storekit_2_monetization_entitlement_subscription_kit]
     specs: [.nb/context/contracts/incremental_plan_and_code_contract.yaml, .nb/context/contracts/siri_foundation_kit_contract.yaml, .nb/context/invariants/incremental_change_invariants.md]

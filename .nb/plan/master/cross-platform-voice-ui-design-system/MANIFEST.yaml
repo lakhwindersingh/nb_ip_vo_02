@@ -28,6 +28,7 @@ plan_dag:
   layer: 0
   predecessors: []
   successors:
+  - indian_heritage_board_and_war_games_platform
   - logic_puzzle_deduction_platform
   - tactile_knot_and_mechanical_puzzle_platform
   emits:

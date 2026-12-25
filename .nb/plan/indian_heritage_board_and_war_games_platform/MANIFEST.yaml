@@ -1,0 +1,71 @@
+plan_id: indian_heritage_board_and_war_games_platform
+name: Indian Heritage Board & War Games Platform (Varga)
+version: 1.0.0
+plan_type: layered_domain_plan
+capability_rating: Domain
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain plan for Varga (by Neutron Binary), a
+  cross-platform iOS + Android platform preserving 18+ traditional Indian board games
+  and Indian war games (from Wikipedia Category:Indian_board_games and Category:Indian_war_games),
+  with explicit historical evidence citations, rule-ambiguity analysis, common-sense
+  deterministic rule reconstruction, AI minimax/MCTS opponents & 10-hint coach, 5-mistake
+  legal-move guards, Comfy Cloud "One Studio World" assets, and automatic StoreKit
+  2 / Play Billing v7 Pro activation.
+
+  '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, Historical Rule Reconstructions & Design Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/indian_games_platform/)
+key_capabilities:
+- indian_board_and_war_games_catalog
+- historical_evidence_and_rule_reconstruction_ledger
+- indian_war_games_leap_capture_engine
+- asymmetric_tiger_goat_crow_hunt_engine
+- chaturanga_and_ashtapada_strategy_engine
+- cowrie_race_mancala_and_karma_engine
+- minimax_alpha_beta_ai_opponent_and_10_hint_coach
+- comfy_cloud_indian_heritage_3d_assets
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - master_siri_ai_app_intents_foundation
+  - master_android_assistant_app_actions_foundation
+  - master_cross_platform_voice_ui_design_system
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities:
+    - asymmetric_tiger_goat_crow_hunt_engine
+    - chaturanga_and_ashtapada_strategy_engine
+    - comfy_cloud_indian_heritage_3d_assets
+    - cowrie_race_mancala_and_karma_engine
+    - historical_evidence_and_rule_reconstruction_ledger
+    - indian_board_and_war_games_catalog
+    - indian_war_games_leap_capture_engine
+    - minimax_alpha_beta_ai_opponent_and_10_hint_coach
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

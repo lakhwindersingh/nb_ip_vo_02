@@ -383,7 +383,7 @@ public struct NonogramGameView: View {
 
     public init(spec: NonogramSpec) {
         self.spec = spec
-        _grid = State(initialValue: Array(repeating: Array(repeating: 0, count: spec.cols), count: spec.rows))
+        _grid = State(initialValue: spec.initialGrid)
     }
 
     public var body: some View {
@@ -424,7 +424,7 @@ public struct NonogramGameView: View {
 
             HStack(spacing: 12) {
                 Button("Reset") {
-                    grid = Array(repeating: Array(repeating: 0, count: spec.cols), count: spec.rows)
+                    grid = spec.initialGrid
                     solved = false
                     status = "Board reset."
                 }
@@ -466,6 +466,7 @@ public struct SlitherlinkGameView: View {
 
     public init(spec: SlitherlinkSpec) {
         self.spec = spec
+        _activeEdges = State(initialValue: Set(spec.initialEdges))
     }
 
     public var body: some View {
@@ -523,9 +524,9 @@ public struct SlitherlinkGameView: View {
 
             HStack(spacing: 12) {
                 Button("Reset") {
-                    activeEdges.removeAll()
+                    activeEdges = Set(spec.initialEdges)
                     solved = false
-                    status = "Loop cleared."
+                    status = "Loop reset."
                 }
                 .buttonStyle(.bordered)
 
@@ -565,7 +566,7 @@ public struct NurikabeGameView: View {
 
     public init(spec: NurikabeSpec) {
         self.spec = spec
-        _shaded = State(initialValue: Array(repeating: Array(repeating: 0, count: spec.cols), count: spec.rows))
+        _shaded = State(initialValue: spec.initialShaded)
     }
 
     public var body: some View {
@@ -598,7 +599,7 @@ public struct NurikabeGameView: View {
 
             HStack(spacing: 12) {
                 Button("Reset") {
-                    shaded = Array(repeating: Array(repeating: 0, count: spec.cols), count: spec.rows)
+                    shaded = spec.initialShaded
                     solved = false
                     status = "Board reset."
                 }
@@ -639,6 +640,7 @@ public struct HashiGameView: View {
 
     public init(spec: HashiSpec) {
         self.spec = spec
+        _bridgeCounts = State(initialValue: spec.initialBridges)
     }
 
     private func bridgeIndex(between a: GridCoord, and b: GridCoord) -> Int? {
@@ -712,9 +714,9 @@ public struct HashiGameView: View {
 
             HStack(spacing: 12) {
                 Button("Reset") {
-                    bridgeCounts.removeAll()
+                    bridgeCounts = spec.initialBridges
                     solved = false
-                    status = "Bridges cleared."
+                    status = "Bridges reset."
                 }
                 .buttonStyle(.bordered)
 

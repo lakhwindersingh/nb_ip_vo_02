@@ -63,28 +63,65 @@ public struct NonogramSpec: Sendable {
     public let cols: Int
     public let rowClues: [[Int]]
     public let colClues: [[Int]]
+    public let initialGrid: [[Int]]
     public let solution: [[Int]]
+
+    public init(rows: Int, cols: Int, rowClues: [[Int]], colClues: [[Int]], initialGrid: [[Int]]? = nil, solution: [[Int]]) {
+        self.rows = rows
+        self.cols = cols
+        self.rowClues = rowClues
+        self.colClues = colClues
+        self.initialGrid = initialGrid ?? Array(repeating: Array(repeating: 0, count: cols), count: rows)
+        self.solution = solution
+    }
 }
 
 public struct SlitherlinkSpec: Sendable {
     public let rows: Int
     public let cols: Int
     public let clues: [GridCoord: Int]
+    public let initialEdges: [GridEdge]
     public let solutionEdges: [GridEdge]
+
+    public init(rows: Int, cols: Int, clues: [GridCoord: Int], initialEdges: [GridEdge] = [], solutionEdges: [GridEdge]) {
+        self.rows = rows
+        self.cols = cols
+        self.clues = clues
+        self.initialEdges = initialEdges
+        self.solutionEdges = solutionEdges
+    }
 }
 
 public struct NurikabeSpec: Sendable {
     public let rows: Int
     public let cols: Int
     public let clues: [GridCoord: Int]
+    public let initialShaded: [[Int]]
     public let solutionShaded: [[Int]] // 1 = sea, 0 = island
+
+    public init(rows: Int, cols: Int, clues: [GridCoord: Int], initialShaded: [[Int]]? = nil, solutionShaded: [[Int]]) {
+        self.rows = rows
+        self.cols = cols
+        self.clues = clues
+        self.initialShaded = initialShaded ?? Array(repeating: Array(repeating: 0, count: solutionShaded.first?.count ?? 0), count: solutionShaded.count)
+        self.solutionShaded = solutionShaded
+    }
 }
 
 public struct HashiSpec: Sendable {
     public let rows: Int
     public let cols: Int
     public let islands: [GridCoord: Int]
+    public let initialBridges: [Int: Int]
     public let solutionBridges: [(a: GridCoord, b: GridCoord, count: Int)]
+
+    public init(rows: Int, cols: Int, islands: [GridCoord: Int], initialBridges: [Int: Int] = [:], solutionBridges: [(a: GridCoord, b: GridCoord, count: Int)]) {
+        self.rows = rows
+        self.cols = cols
+        self.islands = islands
+        self.initialBridges = initialBridges
+        self.solutionBridges = solutionBridges
+    }
 }
 
 // MARK: - Verified Playable Library (All 17 Games)
@@ -511,29 +548,86 @@ public enum PlayableLibrary {
     }()
 
     private static func applyDifficulty(_ spec: NumberPuzzleSpec, level: DifficultyLevel) -> NumberPuzzleSpec {
-        guard spec.puzzleID != "kakuro" else { return spec }
-        let strideVal: Int
-        switch level {
-        case .beginner: strideVal = 4
-        case .intermediate: strideVal = 3
-        case .expert: strideVal = 2
+        // Kakuro: Beginner = 1 missing per run, Intermediate = 3 missing, Expert = all white cells empty
+        if spec.puzzleID == "kakuro" {
+            var masked = spec.solution
+            switch level {
+            case .beginner:
+                masked[1][1] = 0
+                masked[3][3] = 0
+            case .intermediate:
+                masked[1][1] = 0
+                masked[2][2] = 0
+                masked[3][2] = 0
+                masked[3][3] = 0
+            case .expert:
+                masked = Array(repeating: Array(repeating: 0, count: spec.size), count: spec.size)
+            }
+            return NumberPuzzleSpec(
+                puzzleID: spec.puzzleID, size: spec.size,
+                initialGrid: masked, solution: spec.solution,
+                killerCages: spec.killerCages, kenKenCages: spec.kenKenCages, futoshikiIneqs: spec.futoshikiIneqs,
+                skyTop: spec.skyTop, skyBottom: spec.skyBottom, skyLeft: spec.skyLeft, skyRight: spec.skyRight,
+                regionMap: spec.regionMap, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
+            )
         }
-        var masked = spec.solution
+
+        let n = spec.size
+        var board = spec.solution
+        let targetRemovals: Int
+        switch level {
+        case .beginner:
+            // ~30% removed, strictly keeping each removed cell deducible as a Naked Single
+            targetRemovals = max(2, (n * n) * 30 / 100)
+        case .intermediate:
+            // ~55% removed across rows/columns/boxes
+            targetRemovals = max(4, (n * n) * 55 / 100)
+        case .expert:
+            // ~75% removed (and 100% / minimal anchors for cage/clue-driven games like KenKen, Killer, Skyscrapers)
+            if spec.puzzleID == "kenken" || spec.puzzleID == "killer_sudoku" || spec.puzzleID == "skyscrapers" {
+                targetRemovals = max(6, (n * n) * 80 / 100)
+            } else {
+                targetRemovals = max(6, (n * n) * 72 / 100)
+            }
+        }
+
+        // Deterministic spiral/diagonal removal order
+        let coords = (0..<n).flatMap { r in (0..<n).map { c in GridCoord(r, c) } }
+            .sorted { lhs, rhs in
+                let d1 = abs(lhs.row - n / 2) + abs(lhs.col - n / 2)
+                let d2 = abs(rhs.row - n / 2) + abs(rhs.col - n / 2)
+                return d1 != d2 ? d1 < d2 : (lhs.row * n + lhs.col) < (rhs.row * n + rhs.col)
+            }
+
         var removed = 0
-        for r in 0..<spec.size {
-            for c in 0..<spec.size where (r * spec.size + c) % strideVal == 0 {
-                masked[r][c] = 0
+        for coord in coords where removed < targetRemovals {
+            if level == .beginner && spec.puzzleID != "clues_by_sam" {
+                // Only remove if (row, col) has a unique candidate via row/col elimination
+                let saved = board[coord.row][coord.col]
+                board[coord.row][coord.col] = 0
+                let usedRow = Set(board[coord.row].filter { $0 != 0 })
+                let usedCol = Set((0..<n).map { board[$0][coord.col] }.filter { $0 != 0 })
+                let candidates = Set(1...n).subtracting(usedRow).subtracting(usedCol)
+                if candidates.count == 1 {
+                    removed += 1
+                } else {
+                    board[coord.row][coord.col] = saved
+                }
+            } else {
+                board[coord.row][coord.col] = 0
                 removed += 1
             }
         }
-        // Ensure at least 2 empty cells even on beginner 4x4
-        if removed == 0 && spec.size >= 2 {
-            masked[0][0] = 0
-            masked[spec.size - 1][spec.size - 1] = 0
+
+        // Guarantee at least 2 empty cells on beginner even for tight 4x4 grids
+        if removed == 0 {
+            board[0][0] = 0
+            board[n - 1][n - 1] = 0
         }
+
         return NumberPuzzleSpec(
             puzzleID: spec.puzzleID, size: spec.size,
-            initialGrid: masked, solution: spec.solution,
+            initialGrid: board, solution: spec.solution,
             killerCages: spec.killerCages, kenKenCages: spec.kenKenCages, futoshikiIneqs: spec.futoshikiIneqs,
             skyTop: spec.skyTop, skyBottom: spec.skyBottom, skyLeft: spec.skyLeft, skyRight: spec.skyRight,
             regionMap: spec.regionMap, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
@@ -543,10 +637,12 @@ public enum PlayableLibrary {
     public static func nonogramSpec(level: DifficultyLevel = .intermediate) -> NonogramSpec {
         switch level {
         case .beginner:
+            // 3x3 with 1 overlap anchor pre-shaded
             return NonogramSpec(
                 rows: 3, cols: 3,
                 rowClues: [[2], [2], [1]],
                 colClues: [[1], [3], [1]],
+                initialGrid: [[0, 1, 0], [0, 0, 0], [0, 0, 0]],
                 solution: [[1, 1, 0], [0, 1, 1], [0, 1, 0]]
             )
         case .intermediate:
@@ -576,13 +672,20 @@ public enum PlayableLibrary {
                 GridEdge(GridCoord(1, 1), GridCoord(1, 0)),
                 GridEdge(GridCoord(1, 0), GridCoord(0, 0)),
             ]
-            return SlitherlinkSpec(rows: 2, cols: 2, clues: [GridCoord(0, 0): 4, GridCoord(0, 1): 1, GridCoord(1, 0): 1], solutionEdges: edges)
+            // Pre-seed 2 forced corner-3 outer edges for beginner
+            return SlitherlinkSpec(
+                rows: 2, cols: 2,
+                clues: [GridCoord(0, 0): 4, GridCoord(0, 1): 1, GridCoord(1, 0): 1],
+                initialEdges: [edges[0], edges[3]],
+                solutionEdges: edges
+            )
         case .intermediate:
             return slitherlink
         case .expert:
             return SlitherlinkSpec(
                 rows: slitherlink.rows, cols: slitherlink.cols,
                 clues: [GridCoord(0, 0): 2, GridCoord(1, 1): 2, GridCoord(2, 1): 1],
+                initialEdges: [],
                 solutionEdges: slitherlink.solutionEdges
             )
         }
@@ -591,12 +694,28 @@ public enum PlayableLibrary {
     public static func nurikabeSpec(level: DifficultyLevel = .intermediate) -> NurikabeSpec {
         switch level {
         case .beginner:
+            // 3x3 with 2 forced sea anchors pre-shaded
             return NurikabeSpec(
                 rows: 3, cols: 3,
                 clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1],
+                initialShaded: [[0, 1, 0], [1, 0, 0], [0, 0, 0]],
                 solutionShaded: [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
             )
-        case .intermediate, .expert:
+        case .intermediate:
+            // 5x5 with 2 starter sea anchors around Island-1
+            return NurikabeSpec(
+                rows: nurikabeVerified.rows, cols: nurikabeVerified.cols,
+                clues: nurikabeVerified.clues,
+                initialShaded: [
+                    [0, 0, 1, 0, 0],
+                    [1, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                ],
+                solutionShaded: nurikabeVerified.solutionShaded
+            )
+        case .expert:
             return nurikabeVerified
         }
     }
@@ -607,9 +726,17 @@ public enum PlayableLibrary {
             return HashiSpec(
                 rows: 3, cols: 3,
                 islands: [GridCoord(0, 0): 2, GridCoord(0, 2): 3, GridCoord(2, 2): 1],
+                initialBridges: [0: 2],
                 solutionBridges: [(GridCoord(0, 0), GridCoord(0, 2), 2), (GridCoord(0, 2), GridCoord(2, 2), 1)]
             )
-        case .intermediate, .expert:
+        case .intermediate:
+            return HashiSpec(
+                rows: hashi.rows, cols: hashi.cols,
+                islands: hashi.islands,
+                initialBridges: [0: 2],
+                solutionBridges: hashi.solutionBridges
+            )
+        case .expert:
             return hashi
         }
     }

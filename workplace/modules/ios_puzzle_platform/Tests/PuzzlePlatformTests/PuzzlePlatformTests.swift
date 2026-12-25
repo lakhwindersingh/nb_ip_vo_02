@@ -208,4 +208,21 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(quota.remainingPlays(for: freeEntry, entitlement: .free) == 0)
     #expect(quota.canPlay(entry: freeEntry, entitlement: .free) == false)
     #expect(quota.canPlay(entry: freeEntry, entitlement: .pro) == true)
+
+    // Verify deterministic difficulty progression (beginner givens > intermediate > expert)
+    for id in ["classic_sudoku", "killer_sudoku", "kenken", "futoshiki", "skyscrapers", "kakuro"] {
+        let beg = PlayableLibrary.numberSpec(for: id, level: .beginner)!
+        let mid = PlayableLibrary.numberSpec(for: id, level: .intermediate)!
+        let exp = PlayableLibrary.numberSpec(for: id, level: .expert)!
+        let begGivens = beg.initialGrid.flatMap { $0 }.filter { $0 != 0 }.count
+        let midGivens = mid.initialGrid.flatMap { $0 }.filter { $0 != 0 }.count
+        let expGivens = exp.initialGrid.flatMap { $0 }.filter { $0 != 0 }.count
+        #expect(begGivens > midGivens)
+        #expect(midGivens > expGivens)
+    }
+    #expect(PlayableLibrary.slitherlinkSpec(level: .beginner).initialEdges.count > PlayableLibrary.slitherlinkSpec(level: .expert).initialEdges.count)
+    let nurikabeBeg = PlayableLibrary.nurikabeSpec(level: .beginner).initialShaded.flatMap { $0 }.filter { $0 == 1 }.count
+    let nurikabeExp = PlayableLibrary.nurikabeSpec(level: .expert).initialShaded.flatMap { $0 }.filter { $0 == 1 }.count
+    #expect(nurikabeBeg > nurikabeExp)
+    #expect(PlayableLibrary.hashiSpec(level: .beginner).initialBridges.count > PlayableLibrary.hashiSpec(level: .expert).initialBridges.count)
 }

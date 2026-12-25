@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "Game_classic_sudoku.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

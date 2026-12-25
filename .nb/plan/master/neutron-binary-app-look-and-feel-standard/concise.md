@@ -47,7 +47,8 @@ Standardize the visual identity, Light/Dark/AAA color modes, ComfyUI-powered ass
    - **Dark**: Deep Obsidian (`#0B0E14`) + Graphite Slate (`#151A24`) + Sky Sapphire (`#38BDF8`) + Bright Gold (`#FBBF24`).
    - **High-Contrast AAA**: `#FFFFFF`/`#000000` (`>= 7.0:1`), disabling Android Material You dynamic color so brand tokens stay uniform.
 2. **ComfyUI Asset Pipeline (`comfyui_cross_platform_asset_pipeline`)**:
-   - Generates Light/Dark banners, adaptive app icons, and category artwork via local ComfyUI (`sd_xl_base_1.0.safetensors` at `127.0.0.1:8188`) or `comfy_cloud`, exporting to iOS `Assets.xcassets` and Android `res/drawable-*` / `mipmap-*`, with deterministic Pillow/CoreGraphics fallback.
+   - Generates Light/Dark banners, adaptive app icons, unique per-game artwork (`Game_<id>`), and in-game tactile sprites (`InGame_*`) via Comfy Cloud (`cloud.comfy.org`, `flux1-dev.safetensors`) or local ComfyUI (`127.0.0.1:8188`), with deterministic Pillow/CoreGraphics fallback.
+   - **Uniform Asset Grammar & Backdrop Normalization**: Every prompt locks a single `45°` isometric studio camera, `62%` object framing, shared Prussian Sapphire (`#0F4C81`) / Solar Gold (`#D97706`) / frosted glass materials, and passes through deterministic `#0B0E14` radial backdrop normalization so all assets belong to one cohesive visual world.
 3. **Splash, Banners & Subtle Branding**: `1.5s` splash screen + `54pt/54dp` `TabBanner` replacing redundant root navigation bars, with muted `"by Neutron Binary"` attribution.
 4. **Normalized 3D Frosted-Glass Buttons & Dropdowns**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle (`isActive`), `36–38pt/dp` single-row Keypad with frosted `.ultraThinMaterial` glass, diagonal tint wash, top specular sheen, dual outlines (`1.5pt` inner highlight + `1pt` outer stroke), `3.5pt/dp` extruded 3D bottom lip, and `2.5pt/dp` spring press depression; plus `displayName` filter capsules.
 5. **3D Boards, Tiles, Striped Lists & Legal Cards**:

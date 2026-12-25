@@ -541,9 +541,16 @@ public struct TactileGridBoardView: View {
                                         ZStack {
                                             RoundedRectangle(cornerRadius: 7)
                                                 .fill(tileFill(r: r, c: c, val: val))
-                                            Text(tileLabel(r: r, c: c, val: val))
-                                                .font(.subheadline.monospacedDigit().bold())
-                                                .foregroundStyle(val == 1 || spec.puzzleID == "fifteen_puzzle" ? .white : .primary)
+                                            if spec.puzzleID == "knights_tour_board" && r == knightPos.0 && c == knightPos.1 {
+                                                Image("InGame_GoldKnight")
+                                                    .resizable()
+                                                    .scaledToFill()
+                                                    .clipShape(RoundedRectangle(cornerRadius: 7))
+                                            } else {
+                                                Text(tileLabel(r: r, c: c, val: val))
+                                                    .font(.subheadline.monospacedDigit().bold())
+                                                    .foregroundStyle(val == 1 || spec.puzzleID == "fifteen_puzzle" ? .white : .primary)
+                                            }
                                         }
                                         .frame(maxWidth: .infinity)
                                         .aspectRatio(1, contentMode: .fit)
@@ -814,8 +821,14 @@ public struct TransferBoardView: View {
                                 }
                             }
                         }.frame(maxWidth: .infinity)
-                        VStack {
-                            Text(boatOnLeft ? "⛵ →" : "← ⛵").font(.title2)
+                        VStack(spacing: 6) {
+                            Image("InGame_BrassBoat")
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 44, height: 44)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                            Text(boatOnLeft ? "→" : "←").font(.caption.bold())
                             Button("Row Empty") { rowEmpty() }.buttonStyle(KnotasSecondaryButtonStyle())
                         }.frame(maxWidth: .infinity)
                         VStack {
@@ -838,10 +851,23 @@ public struct TransferBoardView: View {
                             Button {
                                 tapFrog(idx)
                             } label: {
-                                Text(frogs[idx] == 1 ? "🐸→" : (frogs[idx] == 2 ? "←🐸" : "○"))
-                                    .font(.headline)
-                                    .frame(maxWidth: .infinity, minHeight: 50)
-                                    .knotas3DTile(cornerRadius: 8)
+                                ZStack {
+                                    if frogs[idx] == 1 {
+                                        Image("InGame_FrogGold")
+                                            .resizable()
+                                            .scaledToFill()
+                                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    } else if frogs[idx] == 2 {
+                                        Image("InGame_FrogSapphire")
+                                            .resizable()
+                                            .scaledToFill()
+                                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    } else {
+                                        Text("○").font(.headline)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
+                                .knotas3DTile(cornerRadius: 8)
                             }.buttonStyle(.plain)
                         }
                     }
@@ -981,9 +1007,13 @@ public struct DialLockBoardView: View {
                             turnDial(idx, delta: 1)
                         } label: {
                             VStack(spacing: 6) {
-                                Image(systemName: "gearshape.2.fill")
-                                    .font(.title2)
-                                    .foregroundStyle(dials[idx] == 0 ? .green : KnotasDesignTokens.accentGold)
+                                Image("InGame_GoldGear")
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 34, height: 34)
+                                    .clipShape(Circle())
+                                    .overlay(Circle().stroke(dials[idx] == 0 ? Color.green : KnotasDesignTokens.accentGold, lineWidth: 1.5))
+                                    .rotationEffect(.degrees(Double(dials[idx]) * (360.0 / Double(spec.modulus))))
                                 Text("\(dials[idx])")
                                     .font(.title3.monospacedDigit().bold())
                                 Text("Dial \(idx + 1)")

@@ -55,12 +55,16 @@ All Neutron Binary apps share one canonical token source (`puzzle_design_tokens.
 
 ## 2. ComfyUI Dual-Mode Asset Pipeline (`comfyui_cross_platform_asset_pipeline`)
 
-Visual assets (app icons, hero banners, category illustrations) are generated uniformly for both platforms:
-- **ComfyUI Endpoint**: Connects to local ComfyUI (`http://127.0.0.1:8188`, `sd_xl_base_1.0.safetensors`) or `comfy_cloud`, conditioned with deterministic seeds, brand hex color descriptors, and negative prompts (`text, watermark, letters, numbers, blurry`).
+Visual assets (app icons, hero banners, unique per-game thumbnails `Game_<id>`, and in-game sprites `InGame_*`) are generated uniformly for both platforms:
+- **Comfy Endpoint**: Connects to managed Comfy Cloud (`https://cloud.comfy.org`, `flux1-dev.safetensors`) or local ComfyUI (`http://127.0.0.1:8188`), conditioned with deterministic seeds and negative prompts (`text, watermark, letters, numbers, blurry, cluttered`).
+- **2.1 Strict Asset Uniformity Guidelines ("One Studio World" Rule)**:
+  1. **Locked Camera & Framing**: Every icon/game asset uses a fixed `45°` isometric studio macro angle with the hero object occupying `~62%` of the frame and `~19%` clean margin on all four edges.
+  2. **Locked Material & Lighting Grammar**: All assets share the exact same prompt envelope: anodized Prussian Sapphire (`#0F4C81`), brushed Solar Gold (`#D97706`), and frosted crystal glass illuminated by a uniform top-left cool rim light and soft warm key light over a solid matte Deep Obsidian (`#0B0E14`) cyclorama.
+  3. **Mandatory Post-Processing Backdrop Normalization**: Every downloaded image is post-processed with a smooth radial edge-feather into exact `#0B0E14` along the outer `18%` border (for icons/cards) and normalized contrast/luminance, eliminating mismatched gray/black/blue background rectangles across lists.
 - **Dual-Mode Export**:
-  - **iOS (`App/Assets.xcassets/`)**: `AppIcon.appiconset` (`1024×1024`), `HeroBanner.imageset` (`1344×768`), and category `.imageset`s with Light + Dark appearance variants (`Any, Dark`).
-  - **Android (`res/`)**: Adaptive icon (`mipmap-xxxhdpi/ic_launcher_foreground.png` + `#0B0E14` background), `drawable-nodpi/` & `drawable-night-nodpi/` banners and category cards.
-- **Deterministic Fallback**: If the local ComfyUI daemon or cloud GPU is unavailable, a programmatic Pillow/CoreGraphics renderer produces exact vector-clean assets in the canonical palette so builds never block.
+  - **iOS (`App/Assets.xcassets/`)**: `AppIcon.appiconset` (`1024×1024`), `HeroBanner.imageset` (`1344×768`), `Game_<id>.imageset` (`512×512`), and `InGame_*.imageset` (`512×512`).
+  - **Android (`res/`)**: Adaptive icon (`mipmap-xxxhdpi/ic_launcher_foreground.png` + `#0B0E14` background), `drawable-nodpi/` & `drawable-night-nodpi/` banners and per-game cards.
+- **Deterministic Fallback**: If Comfy Cloud or local ComfyUI is unavailable, a programmatic Pillow/CoreGraphics renderer produces exact vector-clean assets in the canonical palette so builds never block.
 
 ## 3. Startup Splash, Banner Headers & Subtle Attribution
 

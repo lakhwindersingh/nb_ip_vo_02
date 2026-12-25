@@ -107,6 +107,10 @@ public struct Knotas3DBoardModifier: ViewModifier {
             .background {
                 ZStack {
                     shape.fill(.ultraThinMaterial)
+                    Image("InGame_BoardTray")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.14)
                     shape.fill(LinearGradient(colors: [Color.white.opacity(0.14), tint.opacity(0.07)], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }

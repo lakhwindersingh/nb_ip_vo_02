@@ -45,19 +45,73 @@ final class AppAccessState: ObservableObject {
 @main
 struct PuzzlePlatformApp: App {
     @StateObject private var access = AppAccessState()
+    @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
-            MainTabView()
-                .environmentObject(access)
-                .sheet(item: Binding(
-                    get: { access.paywallReason.map { PaywallItem(message: $0) } },
-                    set: { if $0 == nil { access.paywallReason = nil } }
-                )) { item in
-                    TierPaywallSheet(message: item.message) {
-                        access.upgradeToPro()
+            ZStack {
+                MainTabView()
+                    .environmentObject(access)
+                    .sheet(item: Binding(
+                        get: { access.paywallReason.map { PaywallItem(message: $0) } },
+                        set: { if $0 == nil { access.paywallReason = nil } }
+                    )) { item in
+                        TierPaywallSheet(message: item.message) {
+                            access.upgradeToPro()
+                        }
                     }
+
+                if showSplash {
+                    DokusSplashView()
+                        .transition(.opacity)
+                        .zIndex(1)
                 }
+            }
+            .task {
+                try? await Task.sleep(for: .seconds(1.5))
+                withAnimation(.easeOut(duration: 0.35)) {
+                    showSplash = false
+                }
+            }
+        }
+    }
+}
+
+struct DokusSplashView: View {
+    var body: some View {
+        ZStack {
+            PuzzleDesignTokens.surfacePrimaryDark.ignoresSafeArea()
+
+            VStack(spacing: 18) {
+                Spacer()
+
+                Image("DokusHeroBanner")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(PuzzleDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1)
+                    )
+                    .padding(.horizontal, 24)
+
+                VStack(spacing: 6) {
+                    Text("Dokus")
+                        .font(.system(size: 34, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                    Text("No-Guessing Logic Puzzles")
+                        .font(.subheadline)
+                        .foregroundStyle(PuzzleDesignTokens.accentBrandDark)
+                }
+
+                Spacer()
+
+                Text("by Neutron Binary")
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.55))
+                    .padding(.bottom, 28)
+            }
         }
     }
 }
@@ -503,6 +557,8 @@ struct RulesAndTutorialsView: View {
             }
         }
     }
+}
+}
 
 struct LegalDocumentView: View {
     let title: String

@@ -76,6 +76,42 @@ public struct LiveSolveTimerCard: View {
     }
 }
 
+public struct MistakeCounterPill: View {
+    public let mistakes: Int
+    public let maxMistakes: Int
+
+    public init(mistakes: Int, maxMistakes: Int = 5) {
+        self.mistakes = mistakes
+        self.maxMistakes = maxMistakes
+    }
+
+    public var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                .font(.caption)
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PuzzleDesignTokens.accentGold : .secondary))
+            Text("Mistakes: \(mistakes) / \(maxMistakes)")
+                .font(.caption.monospacedDigit().weight(.semibold))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : .primary)
+            Spacer()
+            if mistakes >= maxMistakes {
+                Text("Game Over")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(.red)
+                    .clipShape(Capsule())
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background((mistakes >= maxMistakes ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(.horizontal)
+    }
+}
+
 public struct InteractiveTutorialOverlayCard: View {
     public let step: TutorialStep
     public let onConfirmStep: () -> Void

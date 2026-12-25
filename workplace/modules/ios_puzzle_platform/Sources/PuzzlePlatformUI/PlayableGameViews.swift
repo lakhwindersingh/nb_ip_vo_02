@@ -94,9 +94,12 @@ public struct NumberGridGameView: View {
     @State private var highContrast = false
     @State private var statusBanner: String = "Tap any empty cell and enter a value, or tap Hint."
     @State private var isSolved = false
+    @State private var isLost = false
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
+    @State private var mistakes = 0
     private let maxHints = 10
+    private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -208,6 +211,8 @@ public struct NumberGridGameView: View {
                 )
                     .padding(.horizontal)
 
+                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
+
                 // Controls Bar (uniform 32pt compact controls)
                 HStack(spacing: 5) {
                     Button("Notes") {
@@ -254,8 +259,10 @@ public struct NumberGridGameView: View {
                         undoStack.removeAll()
                         notes = Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size)
                         isSolved = false
+                        isLost = false
                         hasRecordedOutcome = false
                         hintsUsed = 0
+                        mistakes = 0
                         gameStartDate = Date()
                         frozenElapsedSeconds = nil
                         statusBanner = "Board reset."
@@ -510,7 +517,25 @@ public struct NumberGridGameView: View {
         statusBanner = "Cleared Row \(cell.row + 1), Col \(cell.col + 1)."
     }
 
+    private func recordMistakeAndCheckLoss(_ reason: String) {
+        mistakes += 1
+        if mistakes >= maxMistakes {
+            isLost = true
+            grid = spec.solution
+            if !hasRecordedOutcome {
+                hasRecordedOutcome = true
+                let secs = elapsedNow()
+                frozenElapsedSeconds = secs
+                onComplete?(false, secs)
+            }
+            statusBanner = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
+        } else {
+            statusBanner = "\(reason) (Mistake \(mistakes)/\(maxMistakes))"
+        }
+    }
+
     private func applyInput(_ num: Int) {
+        guard !isSolved && !isLost else { return }
         guard let cell = selectedCell else {
             statusBanner = "Select an empty cell first."
             return
@@ -524,7 +549,12 @@ public struct NumberGridGameView: View {
             return
         }
         if let conflict = immediateMoveConflict(row: cell.row, col: cell.col, value: num) {
-            statusBanner = conflict
+            recordMistakeAndCheckLoss(conflict)
+            return
+        }
+        let expected = spec.solution[cell.row][cell.col]
+        if expected != 0 && num != expected {
+            recordMistakeAndCheckLoss("Wrong option \(num) at Row \(cell.row + 1), Col \(cell.col + 1).")
             return
         }
         pushUndoSnapshot()
@@ -690,9 +720,12 @@ public struct NonogramGameView: View {
     @State private var grid: [[Int]]
     @State private var status = "Tap cells to shade; tap again to mark X."
     @State private var solved = false
+    @State private var isLost = false
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
+    @State private var mistakes = 0
     private let maxHints = 10
+    private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -715,6 +748,8 @@ public struct NonogramGameView: View {
                 frozenSeconds: frozenElapsedSeconds
             )
                 .padding(.horizontal)
+
+            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 4) {
                 HStack(spacing: 4) {
                     Color.clear.frame(width: 44, height: 40)
@@ -733,7 +768,26 @@ public struct NonogramGameView: View {
                             .frame(width: 44, alignment: .trailing)
                         ForEach(0..<spec.cols, id: \.self) { c in
                             Button {
-                                grid[r][c] = (grid[r][c] + 1) % 3
+                                guard !solved && !isLost else { return }
+                                let next = (grid[r][c] + 1) % 3
+                                if next == 1 && spec.solution[r][c] == 0 {
+                                    mistakes += 1
+                                    if mistakes >= maxMistakes {
+                                        isLost = true
+                                        grid = spec.solution
+                                        if !hasRecordedOutcome {
+                                            hasRecordedOutcome = true
+                                            let secs = elapsedNow()
+                                            frozenElapsedSeconds = secs
+                                            onComplete?(false, secs)
+                                        }
+                                        status = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
+                                    } else {
+                                        status = "Wrong shade at Row \(r + 1), Col \(c + 1) (Mistake \(mistakes)/\(maxMistakes))."
+                                    }
+                                    return
+                                }
+                                grid[r][c] = next
                             } label: {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 6, style: .continuous)
@@ -763,8 +817,10 @@ public struct NonogramGameView: View {
                 Button("Reset") {
                     grid = spec.initialGrid
                     solved = false
+                    isLost = false
                     hasRecordedOutcome = false
                     hintsUsed = 0
+                    mistakes = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Board reset."
@@ -829,9 +885,12 @@ public struct SlitherlinkGameView: View {
     @State private var edgeStates: [GridEdge: Int] = [:] // 0=empty, 1=drawn, 2=eliminated (X)
     @State private var status = "Tap edges to cycle: Line → × (eliminated) → Empty."
     @State private var solved = false
+    @State private var isLost = false
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
+    @State private var mistakes = 0
     private let maxHints = 10
+    private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -856,6 +915,8 @@ public struct SlitherlinkGameView: View {
                 frozenSeconds: frozenElapsedSeconds
             )
                 .padding(.horizontal)
+
+            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 0) {
                 ForEach(0...spec.rows, id: \.self) { r in
                     HStack(spacing: 0) {
@@ -941,8 +1002,10 @@ public struct SlitherlinkGameView: View {
                     for e in spec.initialEdges { initial[e] = 1 }
                     edgeStates = initial
                     solved = false
+                    isLost = false
                     hasRecordedOutcome = false
                     hintsUsed = 0
+                    mistakes = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Loop reset."
@@ -998,7 +1061,28 @@ public struct SlitherlinkGameView: View {
     }
 
     private func cycle(_ edge: GridEdge) {
-        edgeStates[edge] = (edgeStates[edge, default: 0] + 1) % 3
+        guard !solved && !isLost else { return }
+        let next = (edgeStates[edge, default: 0] + 1) % 3
+        if next == 1 && !spec.solutionEdges.contains(edge) {
+            mistakes += 1
+            if mistakes >= maxMistakes {
+                isLost = true
+                var sol: [GridEdge: Int] = [:]
+                for e in spec.solutionEdges { sol[e] = 1 }
+                edgeStates = sol
+                if !hasRecordedOutcome {
+                    hasRecordedOutcome = true
+                    let secs = elapsedNow()
+                    frozenElapsedSeconds = secs
+                    onComplete?(false, secs)
+                }
+                status = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
+            } else {
+                status = "Wrong edge at Row \(edge.a.row + 1), Col \(edge.a.col + 1) (Mistake \(mistakes)/\(maxMistakes))."
+            }
+            return
+        }
+        edgeStates[edge] = next
     }
 }
 
@@ -1010,9 +1094,12 @@ public struct NurikabeGameView: View {
     @State private var shaded: [[Int]]
     @State private var status = "Tap unnumbered cells to shade the connected sea (no 2x2 blocks)."
     @State private var solved = false
+    @State private var isLost = false
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
+    @State private var mistakes = 0
     private let maxHints = 10
+    private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -1035,13 +1122,34 @@ public struct NurikabeGameView: View {
                 frozenSeconds: frozenElapsedSeconds
             )
                 .padding(.horizontal)
+
+            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 4) {
                 ForEach(0..<spec.rows, id: \.self) { r in
                     HStack(spacing: 4) {
                         ForEach(0..<spec.cols, id: \.self) { c in
                             let clue = spec.clues[GridCoord(r, c)]
                             Button {
-                                if clue == nil { shaded[r][c] = shaded[r][c] == 0 ? 1 : 0 }
+                                guard !solved && !isLost, clue == nil else { return }
+                                let next = shaded[r][c] == 0 ? 1 : 0
+                                if next == 1 && spec.solutionShaded[r][c] == 0 {
+                                    mistakes += 1
+                                    if mistakes >= maxMistakes {
+                                        isLost = true
+                                        shaded = spec.solutionShaded
+                                        if !hasRecordedOutcome {
+                                            hasRecordedOutcome = true
+                                            let secs = elapsedNow()
+                                            frozenElapsedSeconds = secs
+                                            onComplete?(false, secs)
+                                        }
+                                        status = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
+                                    } else {
+                                        status = "Wrong sea cell at Row \(r + 1), Col \(c + 1) (Mistake \(mistakes)/\(maxMistakes))."
+                                    }
+                                    return
+                                }
+                                shaded[r][c] = next
                             } label: {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -1073,8 +1181,10 @@ public struct NurikabeGameView: View {
                 Button("Reset") {
                     shaded = spec.initialShaded
                     solved = false
+                    isLost = false
                     hasRecordedOutcome = false
                     hintsUsed = 0
+                    mistakes = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Board reset."
@@ -1138,9 +1248,12 @@ public struct HashiGameView: View {
     @State private var bridgeCounts: [GridEdge: Int] = [:]
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
+    @State private var isLost = false
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
+    @State private var mistakes = 0
     private let maxHints = 10
+    private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -1203,6 +1316,8 @@ public struct HashiGameView: View {
                 frozenSeconds: frozenElapsedSeconds
             )
                 .padding(.horizontal)
+
+            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 4) {
                 ForEach(0..<spec.rows, id: \.self) { r in
                     HStack(spacing: 4) {
@@ -1226,7 +1341,7 @@ public struct HashiGameView: View {
                             } else if let edge = bridgeBetweenRow(r, c) {
                                 let count = bridgeCounts[edge, default: 0]
                                 Button {
-                                    bridgeCounts[edge] = (count + 1) % 3
+                                    cycleHashiBridge(edge)
                                 } label: {
                                     VStack(spacing: 4) {
                                         if count >= 1 {
@@ -1250,7 +1365,7 @@ public struct HashiGameView: View {
                             } else if let edge = bridgeBetweenCol(r, c) {
                                 let count = bridgeCounts[edge, default: 0]
                                 Button {
-                                    bridgeCounts[edge] = (count + 1) % 3
+                                    cycleHashiBridge(edge)
                                 } label: {
                                     HStack(spacing: 4) {
                                         if count >= 1 {
@@ -1290,8 +1405,10 @@ public struct HashiGameView: View {
                     }
                     bridgeCounts = initial
                     solved = false
+                    isLost = false
                     hasRecordedOutcome = false
                     hintsUsed = 0
+                    mistakes = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Bridges reset."
@@ -1351,6 +1468,32 @@ public struct HashiGameView: View {
         }
         .padding()
     }
+
+    private func cycleHashiBridge(_ edge: GridEdge) {
+        guard !solved && !isLost else { return }
+        let next = (bridgeCounts[edge, default: 0] + 1) % 3
+        let expected = spec.solutionBridges.first(where: { GridEdge($0.a, $0.b) == edge })?.count ?? 0
+        if next > expected {
+            mistakes += 1
+            if mistakes >= maxMistakes {
+                isLost = true
+                var sol: [GridEdge: Int] = [:]
+                for br in spec.solutionBridges { sol[GridEdge(br.a, br.b)] = br.count }
+                bridgeCounts = sol
+                if !hasRecordedOutcome {
+                    hasRecordedOutcome = true
+                    let secs = elapsedNow()
+                    frozenElapsedSeconds = secs
+                    onComplete?(false, secs)
+                }
+                status = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
+            } else {
+                status = "Wrong bridge placement (Mistake \(mistakes)/\(maxMistakes))."
+            }
+            return
+        }
+        bridgeCounts[edge] = next
+    }
 }
 
 // MARK: - 6. Multi-Grid 21x21 Samurai Sudoku View
@@ -1363,9 +1506,12 @@ public struct SamuraiSudokuGameView: View {
     @State private var selected: (gridKey: String, row: Int, col: Int)? = nil
     @State private var statusBanner = "Tap any empty cell on the 21×21 Samurai grid."
     @State private var isSolved = false
+    @State private var isLost = false
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
+    @State private var mistakes = 0
     private let maxHints = 10
+    private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -1403,6 +1549,8 @@ public struct SamuraiSudokuGameView: View {
                 frozenSeconds: frozenElapsedSeconds
             )
                 .padding(.horizontal)
+
+            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
             ScrollView([.horizontal, .vertical]) {
                 VStack(spacing: 1) {
@@ -1457,8 +1605,10 @@ public struct SamuraiSudokuGameView: View {
                 Button("Reset") {
                     grids = spec.initialGrids
                     isSolved = false
+                    isLost = false
                     hasRecordedOutcome = false
                     hintsUsed = 0
+                    mistakes = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     statusBanner = "Samurai grids reset."
@@ -1534,26 +1684,48 @@ public struct SamuraiSudokuGameView: View {
         }
     }
 
+    private func recordSamuraiMistake(_ reason: String) {
+        mistakes += 1
+        if mistakes >= maxMistakes {
+            isLost = true
+            grids = spec.solutionGrids
+            if !hasRecordedOutcome {
+                hasRecordedOutcome = true
+                let secs = elapsedNow()
+                frozenElapsedSeconds = secs
+                onComplete?(false, secs)
+            }
+            statusBanner = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
+        } else {
+            statusBanner = "\(reason) (Mistake \(mistakes)/\(maxMistakes))"
+        }
+    }
+
     private func applySamuraiDigit(_ num: Int) {
+        guard !isSolved && !isLost else { return }
         guard let sel = selected else {
             statusBanner = "Select an empty cell first."
             return
         }
         if num != 0, let grid = grids[sel.gridKey] {
             if grid[sel.row].enumerated().contains(where: { $0.offset != sel.col && $0.element == num }) {
-                statusBanner = "Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Row \(sel.row + 1)."
+                recordSamuraiMistake("Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Row \(sel.row + 1).")
                 return
             }
             if (0..<9).contains(where: { $0 != sel.row && grid[$0][sel.col] == num }) {
-                statusBanner = "Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Col \(sel.col + 1)."
+                recordSamuraiMistake("Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Col \(sel.col + 1).")
                 return
             }
             let br = (sel.row / 3) * 3, bc = (sel.col / 3) * 3
             for r in br..<(br + 3) {
                 for c in bc..<(bc + 3) where (r != sel.row || c != sel.col) && grid[r][c] == num {
-                    statusBanner = "Conflict: \(num) already appears in this 3×3 box."
+                    recordSamuraiMistake("Conflict: \(num) already appears in this 3×3 box.")
                     return
                 }
+            }
+            if let expected = spec.solutionGrids[sel.gridKey]?[sel.row][sel.col], num != expected {
+                recordSamuraiMistake("Wrong option \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1).")
+                return
             }
         }
         setSamuraiCell(gridKey: sel.gridKey, row: sel.row, col: sel.col, value: num)

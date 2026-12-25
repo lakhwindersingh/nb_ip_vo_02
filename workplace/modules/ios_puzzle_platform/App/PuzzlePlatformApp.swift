@@ -178,29 +178,50 @@ struct DiscoverPuzzlesView: View {
             VStack(spacing: 12) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        Menu("Vibe: \(selectedVibe?.rawValue ?? "Any")") {
-                            Button("Any") { selectedVibe = nil }
+                        Menu {
+                            Button("Any Vibe") { selectedVibe = nil }
                             ForEach(PuzzleVibe.allCases, id: \.self) { vibe in
-                                Button(vibe.rawValue) { selectedVibe = vibe }
+                                Button(vibe.displayName) { selectedVibe = vibe }
                             }
+                        } label: {
+                            Label("Vibe: \(selectedVibe?.displayName ?? "Any")", systemImage: "chevron.down")
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 7)
+                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.11))
+                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+                                .clipShape(Capsule())
                         }
-                        .buttonStyle(.bordered)
 
-                        Menu("Pace: \(selectedPace?.rawValue ?? "Any")") {
-                            Button("Any") { selectedPace = nil }
+                        Menu {
+                            Button("Any Pace") { selectedPace = nil }
                             ForEach(GridSizePace.allCases, id: \.self) { pace in
-                                Button(pace.rawValue) { selectedPace = pace }
+                                Button(pace.displayName) { selectedPace = pace }
                             }
+                        } label: {
+                            Label("Pace: \(selectedPace?.displayName ?? "Any")", systemImage: "chevron.down")
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 7)
+                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.11))
+                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+                                .clipShape(Capsule())
                         }
-                        .buttonStyle(.bordered)
 
-                        Menu("Format: \(selectedFormat?.rawValue ?? "Any")") {
-                            Button("Any") { selectedFormat = nil }
+                        Menu {
+                            Button("Any Format") { selectedFormat = nil }
                             ForEach(PlayFormat.allCases, id: \.self) { fmt in
-                                Button(fmt.rawValue) { selectedFormat = fmt }
+                                Button(fmt.displayName) { selectedFormat = fmt }
                             }
+                        } label: {
+                            Label("Format: \(selectedFormat?.displayName ?? "Any")", systemImage: "chevron.down")
+                                .font(.caption.weight(.semibold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 7)
+                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.11))
+                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+                                .clipShape(Capsule())
                         }
-                        .buttonStyle(.bordered)
                     }
                     .padding(.horizontal)
                 }

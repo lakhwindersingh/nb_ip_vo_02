@@ -29,18 +29,44 @@ public enum PuzzleVibe: String, Sendable, Codable, CaseIterable {
     case loopDrawing = "loop_drawing"
     case tabletop = "tabletop"
     case spatialVariants = "spatial_variants"
+
+    public var displayName: String {
+        switch self {
+        case .pureMathSums: "Pure Math Sums"
+        case .visualShading: "Visual Shading"
+        case .loopDrawing: "Loop Drawing"
+        case .tabletop: "Tabletop"
+        case .spatialVariants: "Spatial Variants"
+        }
+    }
 }
 
 public enum GridSizePace: String, Sendable, Codable, CaseIterable {
     case quick5MinDaily = "quick_5min_daily"
     case medium15Min = "medium_15min"
     case deepMultiStep = "deep_multi_step"
+
+    public var displayName: String {
+        switch self {
+        case .quick5MinDaily: "5-Min Daily"
+        case .medium15Min: "15-Min Logic"
+        case .deepMultiStep: "Deep Multi-Step"
+        }
+    }
 }
 
 public enum PlayFormat: String, Sendable, Codable, CaseIterable {
     case browser = "browser"
     case mobileApp = "mobile_app"
     case physical = "physical"
+
+    public var displayName: String {
+        switch self {
+        case .browser: "Browser"
+        case .mobileApp: "Mobile App"
+        case .physical: "Physical"
+        }
+    }
 }
 
 public struct DeductionHeuristic: Sendable, Hashable {

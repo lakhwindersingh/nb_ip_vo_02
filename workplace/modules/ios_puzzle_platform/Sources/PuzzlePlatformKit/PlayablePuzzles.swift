@@ -664,22 +664,103 @@ public enum PlayableLibrary {
             )
         }
 
-        // Seeded digit permutation for Latin/Sudoku grids (preserves all row/col/box/diagonal/region invariants)
+        // Seeded digit permutation + structural row/col/band transforms
         var rng = SeededRandomGenerator(seed: seed)
         var workingSol = spec.solution
         var workingKiller = spec.killerCages
+        var workingKenKen = spec.kenKenCages
+        var workingIneqs = spec.futoshikiIneqs
+        var workingTop = spec.skyTop
+        var workingBottom = spec.skyBottom
+        var workingLeft = spec.skyLeft
+        var workingRight = spec.skyRight
+        var workingRegions = spec.regionMap
+
+        let n = spec.size
+
+        // 1. Digit permutation for invariant-preserving games
         let canPermuteDigits = !["kenken", "futoshiki", "skyscrapers", "clues_by_sam", "nyt_pips"].contains(spec.puzzleID)
-        if canPermuteDigits && seed > 1 {
-            var perm = Array(1...spec.size)
+        if canPermuteDigits {
+            var perm = Array(1...n)
             perm.shuffle(using: &rng)
             workingSol = workingSol.map { row in row.map { $0 == 0 ? 0 : perm[$0 - 1] } }
-            workingKiller = workingKiller.map { cage in
-                let newSum = cage.cells.reduce(0) { $0 + workingSol[$1.row][$1.col] }
-                return KillerCage(id: cage.id, target: newSum, cells: cage.cells, colorIndex: cage.colorIndex)
+        }
+
+        // 2. Band/stack & within-band row/col shuffles for 9x9 Sudoku boards (preserves 3x3 boxes)
+        if n == 9 && spec.puzzleID != "sudoku_x" && workingKiller.isEmpty {
+            let bandOrder = [0, 1, 2].shuffled(using: &rng)
+            let rowMap = bandOrder.flatMap { b in [0, 1, 2].shuffled(using: &rng).map { b * 3 + $0 } }
+            let stackOrder = [0, 1, 2].shuffled(using: &rng)
+            let colMap = stackOrder.flatMap { s in [0, 1, 2].shuffled(using: &rng).map { s * 3 + $0 } }
+            workingSol = rowMap.map { r in colMap.map { c in workingSol[r][c] } }
+            if Bool.random(using: &rng) {
+                workingSol = (0..<9).map { r in (0..<9).map { c in workingSol[c][r] } }
+            }
+        } else if workingKenKen.isEmpty && workingKiller.isEmpty {
+            // Dihedral symmetry (rotations + flip) for 4x4/5x5/Sudoku X
+            let rot = Int.random(in: 0..<4, using: &rng)
+            let flipH = Bool.random(using: &rng)
+            func mapCoord(_ r: Int, _ c: Int) -> GridCoord {
+                var rr = r, cc = c
+                for _ in 0..<rot {
+                    let nr = cc
+                    let nc = n - 1 - rr
+                    rr = nr; cc = nc
+                }
+                if flipH { cc = n - 1 - cc }
+                return GridCoord(rr, cc)
+            }
+
+            var rotatedSol = Array(repeating: Array(repeating: 0, count: n), count: n)
+            for r in 0..<n {
+                for c in 0..<n {
+                    let p = mapCoord(r, c)
+                    rotatedSol[p.row][p.col] = workingSol[r][c]
+                }
+            }
+            workingSol = rotatedSol
+
+            if !workingRegions.isEmpty {
+                var rotatedReg = Array(repeating: Array(repeating: 0, count: n), count: n)
+                for r in 0..<n {
+                    for c in 0..<n {
+                        let p = mapCoord(r, c)
+                        rotatedReg[p.row][p.col] = workingRegions[r][c]
+                    }
+                }
+                workingRegions = rotatedReg
+            }
+
+            workingIneqs = workingIneqs.map { ineq in
+                FutoshikiIneq(lhs: mapCoord(ineq.lhs.row, ineq.lhs.col), op: ineq.op, rhs: mapCoord(ineq.rhs.row, ineq.rhs.col))
+            }
+
+            // Transform Skyscrapers edge clues to match rotation + horizontal flip
+            if !workingTop.isEmpty {
+                var t = workingTop, b = workingBottom, l = workingLeft, r = workingRight
+                for _ in 0..<rot {
+                    // 90 deg clockwise: newTop = left.reversed(), newRight = top, newBottom = right.reversed(), newLeft = bottom
+                    let nt = Array(l.reversed())
+                    let nr = t
+                    let nb = Array(r.reversed())
+                    let nl = b
+                    t = nt; r = nr; b = nb; l = nl
+                }
+                if flipH {
+                    t = Array(t.reversed())
+                    b = Array(b.reversed())
+                    swap(&l, &r)
+                }
+                workingTop = t; workingBottom = b; workingLeft = l; workingRight = r
             }
         }
 
-        let n = spec.size
+        // Recompute Killer cage sums after digit permutation
+        workingKiller = workingKiller.map { cage in
+            let newSum = cage.cells.reduce(0) { $0 + workingSol[$1.row][$1.col] }
+            return KillerCage(id: cage.id, target: newSum, cells: cage.cells, colorIndex: cage.colorIndex)
+        }
+
         var board = workingSol
         let targetRemovals: Int
         switch level {
@@ -695,17 +776,8 @@ public enum PlayableLibrary {
             }
         }
 
-        // Seeded deterministic removal order (spiral on seed 1, shuffled with seed > 1)
         var coords = (0..<n).flatMap { r in (0..<n).map { c in GridCoord(r, c) } }
-        if seed > 1 {
-            coords.shuffle(using: &rng)
-        } else {
-            coords.sort { lhs, rhs in
-                let d1 = abs(lhs.row - n / 2) + abs(lhs.col - n / 2)
-                let d2 = abs(rhs.row - n / 2) + abs(rhs.col - n / 2)
-                return d1 != d2 ? d1 < d2 : (lhs.row * n + lhs.col) < (rhs.row * n + rhs.col)
-            }
-        }
+        coords.shuffle(using: &rng)
 
         var removed = 0
         for coord in coords where removed < targetRemovals {
@@ -734,9 +806,9 @@ public enum PlayableLibrary {
         return NumberPuzzleSpec(
             puzzleID: spec.puzzleID, size: spec.size,
             initialGrid: board, solution: workingSol,
-            killerCages: workingKiller, kenKenCages: spec.kenKenCages, futoshikiIneqs: spec.futoshikiIneqs,
-            skyTop: spec.skyTop, skyBottom: spec.skyBottom, skyLeft: spec.skyLeft, skyRight: spec.skyRight,
-            regionMap: spec.regionMap, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
+            killerCages: workingKiller, kenKenCages: workingKenKen, futoshikiIneqs: workingIneqs,
+            skyTop: workingTop, skyBottom: workingBottom, skyLeft: workingLeft, skyRight: workingRight,
+            regionMap: workingRegions, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
         )
     }
 

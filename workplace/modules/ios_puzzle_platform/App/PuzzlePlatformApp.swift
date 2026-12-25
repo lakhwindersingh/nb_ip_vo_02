@@ -5,14 +5,14 @@ import SiriFoundationKit
 
 @MainActor
 final class AppAccessState: ObservableObject {
-    @Published var entitlement: EntitlementTier = .free
+    @Published var entitlement: EntitlementTier = .pro
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var paywallReason: String? = nil
     @Published var activeGame: PuzzleEntry? = nil
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
 
-    private let storeKit = StoreKit2EntitlementService()
+    private let storeKit = StoreKit2EntitlementService(initialTier: .pro)
 
     func recordOutcome(entry: PuzzleEntry, level: DifficultyLevel, won: Bool, elapsedSeconds: Int) {
         stats.recordMatch(
@@ -461,6 +461,7 @@ struct PlayHubView: View {
 }
 
 struct RulesAndTutorialsView: View {
+    @EnvironmentObject private var access: AppAccessState
     private let catalog = PuzzleCatalog()
     private let coach = TutorialCoach()
     @State private var selectedID = "classic_sudoku"
@@ -544,6 +545,16 @@ struct RulesAndTutorialsView: View {
                                 ("Publisher Attribution", "Dokus v1.0 • © 2026 Neutron Binary. All core documentation is maintained under workplace/docs/.")
                             ]
                         )
+                    }
+                    HStack {
+                        Text("Tier Mode (Testing)")
+                        Spacer()
+                        Picker("Tier", selection: $access.entitlement) {
+                            Text("Free (3/day)").tag(EntitlementTier.free)
+                            Text("Pro (All 18)").tag(EntitlementTier.pro)
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(maxWidth: 190)
                     }
                     HStack {
                         Text("Dokus v1.0")

@@ -6,7 +6,7 @@ import PuzzlePlatformKit
 public struct PlayableGameHostView: View {
     public let entry: PuzzleEntry
     @State private var level: DifficultyLevel
-    @State private var puzzleSeed: UInt64 = 1
+    @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(

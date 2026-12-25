@@ -28,10 +28,12 @@ public struct DokusPrimaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
+            .font(.footnote.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
             .padding(.horizontal, 12)
-            .padding(.vertical, 9)
-            .frame(minHeight: 40)
+            .padding(.vertical, 8)
+            .frame(minHeight: 38)
             .background(tint.opacity(configuration.isPressed ? 0.82 : 1.0))
             .foregroundStyle(.white)
             .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -44,10 +46,12 @@ public struct DokusSecondaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.footnote.weight(.semibold))
+            .font(.caption.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
-            .frame(minHeight: 36)
+            .frame(minHeight: 34)
             .background(tint.opacity(configuration.isPressed ? 0.20 : 0.11))
             .foregroundStyle(tint)
             .clipShape(RoundedRectangle(cornerRadius: 9))

@@ -493,14 +493,14 @@ public struct NonogramGameView: View {
                 }
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 Button("Reset") {
                     grid = spec.initialGrid
                     solved = false
                     hasRecordedOutcome = false
                     status = "Board reset."
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
                     grid = spec.solution
@@ -510,21 +510,20 @@ public struct NonogramGameView: View {
                     }
                     status = "Loss recorded. Solution revealed."
                 }
-                .buttonStyle(.bordered)
-                .tint(.red)
+                .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Overlap Hint") {
                     for r in 0..<spec.rows {
                         for c in 0..<spec.cols where spec.solution[r][c] == 1 && grid[r][c] != 1 {
                             grid[r][c] = 1
-                            status = "Overlap Rule: shaded forced cell (\(r),\(c))."
+                            status = "Overlap Rule: shaded forced cell Row \(r + 1), Col \(c + 1)."
                             return
                         }
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
-                    Button("Check") {
+                Button("Check") {
                     let binary = grid.map { $0.map { $0 == 1 ? 1 : 0 } }
                     let raw = VisualLoopValidators.validateNonogram(grid: binary, rowClues: spec.rowClues, colClues: spec.colClues)
                     let res = RuleMessageStandard.format(gameName: "Nonograms (Picross)", result: raw)
@@ -535,8 +534,7 @@ public struct NonogramGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nonograms (Picross)") : (res.errors.first ?? "Check clues.")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
+                .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
@@ -613,14 +611,14 @@ public struct SlitherlinkGameView: View {
                 }
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 Button("Reset") {
                     activeEdges = Set(spec.initialEdges)
                     solved = false
                     hasRecordedOutcome = false
                     status = "Loop reset."
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
                     activeEdges = Set(spec.solutionEdges)
@@ -630,16 +628,15 @@ public struct SlitherlinkGameView: View {
                     }
                     status = "Loss recorded. Loop revealed."
                 }
-                .buttonStyle(.bordered)
-                .tint(.red)
+                .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Loop Hint") {
                     if let next = spec.solutionEdges.first(where: { !activeEdges.contains($0) }) {
                         activeEdges.insert(next)
-                        status = "Added forced loop segment (\(next.a.row),\(next.a.col))-(\(next.b.row),\(next.b.col))."
+                        status = "Added forced loop segment Row \(next.a.row + 1), Col \(next.a.col + 1)."
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check Loop") {
                     let raw = VisualLoopValidators.validateSlitherlink(cellClues: spec.clues, edges: Array(activeEdges))
@@ -651,8 +648,7 @@ public struct SlitherlinkGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Slitherlink") : (res.errors.first ?? "Keep connecting.")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
+                .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
@@ -708,14 +704,14 @@ public struct NurikabeGameView: View {
                 }
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 Button("Reset") {
                     shaded = spec.initialShaded
                     solved = false
                     hasRecordedOutcome = false
                     status = "Board reset."
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
                     shaded = spec.solutionShaded
@@ -725,19 +721,18 @@ public struct NurikabeGameView: View {
                     }
                     status = "Loss recorded. Sea revealed."
                 }
-                .buttonStyle(.bordered)
-                .tint(.red)
+                .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Sea Hint") {
                     for r in 0..<spec.rows {
                         for c in 0..<spec.cols where spec.solutionShaded[r][c] == 1 && shaded[r][c] == 0 {
                             shaded[r][c] = 1
-                            status = "Island-1 / Separation Rule: shaded sea cell (\(r),\(c))."
+                            status = "Island-1 / Separation Rule: shaded sea cell Row \(r + 1), Col \(c + 1)."
                             return
                         }
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
                     let raw = VisualLoopValidators.validateNurikabe(shaded: shaded, clues: spec.clues)
@@ -749,8 +744,7 @@ public struct NurikabeGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nurikabe") : (res.errors.first ?? "Check islands/2x2 blocks.")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
+                .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
@@ -843,14 +837,14 @@ public struct HashiGameView: View {
                 }
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 Button("Reset") {
                     bridgeCounts = spec.initialBridges
                     solved = false
                     hasRecordedOutcome = false
                     status = "Bridges reset."
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
                     var sol: [Int: Int] = [:]
@@ -862,19 +856,18 @@ public struct HashiGameView: View {
                     }
                     status = "Loss recorded. Bridges revealed."
                 }
-                .buttonStyle(.bordered)
-                .tint(.red)
+                .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
-                Button("Saturation Hint") {
+                Button("Hint") {
                     for (idx, br) in spec.solutionBridges.enumerated() where bridgeCounts[idx, default: 0] != br.count {
                         bridgeCounts[idx] = br.count
-                        status = "Capacity Saturation: set \(br.count) bridge(s) between (\(br.a.row),\(br.a.col)) and (\(br.b.row),\(br.b.col))."
+                        status = "Capacity Saturation: set \(br.count) bridge(s) between Row \(br.a.row + 1), Col \(br.a.col + 1) and Row \(br.b.row + 1), Col \(br.b.col + 1)."
                         return
                     }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(DokusSecondaryButtonStyle())
 
-                Button("Check Hashi") {
+                Button("Check") {
                     let active = spec.solutionBridges.enumerated().compactMap { idx, br -> (GridCoord, GridCoord, Int)? in
                         let c = bridgeCounts[idx, default: 0]
                         return c > 0 ? (br.a, br.b, c) : nil
@@ -888,8 +881,7 @@ public struct HashiGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Hashi") : (res.errors.first ?? "Check bridge counts.")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
+                .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }

@@ -103,6 +103,7 @@ struct TierPaywallSheet: View {
             Button("Stay on Free Tier") {
                 dismiss()
             }
+            .font(.footnote.weight(.medium))
             .foregroundStyle(.secondary)
 
             Text("Dokus • by Neutron Binary")

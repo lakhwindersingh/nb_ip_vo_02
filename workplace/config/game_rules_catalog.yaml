@@ -1,0 +1,242 @@
+catalog_id: game_rules_catalog
+version: "1.2.0"
+schema_version: "3.0"
+plan_id: logic_puzzle_deduction_platform
+
+games:
+  killer_sudoku:
+    name: "Killer Sudoku"
+    category: "closest_number_grid_cousins"
+    grid_setup: "9x9 grid divided into nine 3x3 boxes and dashed-line sum cages."
+    win_conditions:
+      - "Every row, column, and 3x3 box contains digits 1-9 exactly once."
+      - "Every dashed cage's digits sum to its target clue."
+    forbidden_states:
+      - "Repeated digit within a row, column, 3x3 box, or dashed cage."
+      - "Cage sum mismatch when all cage cells are filled."
+    deduction_heuristics:
+      - name: "Rule of 45"
+        description: "Any complete row, column, or 3x3 box sums to 45; subtract known cage sums to isolate innies/outies."
+      - name: "Unique Cage Partitions"
+        description: "Use fixed digit sets such as 2-cell 3={1,2}, 2-cell 4={1,3}, 2-cell 17={8,9}, 3-cell 6={1,2,3}."
+
+  kakuro:
+    name: "Kakuro"
+    category: "closest_number_grid_cousins"
+    grid_setup: "Crossword-style grid of black split-clue cells and white entry cells."
+    win_conditions:
+      - "Every white cell holds a digit 1-9."
+      - "Each horizontal/vertical run sums to its clue total."
+    forbidden_states:
+      - "Repeated digit within any contiguous horizontal or vertical run."
+      - "Run sum mismatch."
+    deduction_heuristics:
+      - name: "Unique Run Partitions"
+        description: "Isolate runs with only one valid digit set (e.g., 2-cell 3={1,2}, 2-cell 16={7,9}, 3-cell 24={7,8,9})."
+      - name: "Cross-Run Intersection"
+        description: "Intersect valid digit sets of an across run and down run at their shared cell."
+
+  kenken:
+    name: "KenKen / CalcuDoku"
+    category: "closest_number_grid_cousins"
+    grid_setup: "NxN grid (4x4 to 9x9) partitioned into heavy-bordered arithmetic cages (+, -, *, /, or single-cell given)."
+    win_conditions:
+      - "Each row and column contains 1..N exactly once (Latin square)."
+      - "Each cage combines via its operator to equal its target (subtraction/division are order-independent)."
+    forbidden_states:
+      - "Repeated digit in any row or column."
+      - "Cage arithmetic result does not equal target."
+    deduction_heuristics:
+      - name: "Single-Cell Freebies"
+        description: "Fill single-cell cages immediately."
+      - name: "Prime Factorization & Bounds"
+        description: "Factor multiplication targets within 1..N; note digits MAY repeat inside a cage if in different rows and columns."
+
+  futoshiki:
+    name: "Futoshiki"
+    category: "closest_number_grid_cousins"
+    grid_setup: "Compact NxN grid (4x4 to 7x7) with optional givens and > / < signs between adjacent cells."
+    win_conditions:
+      - "Each row and column contains 1..N exactly once."
+      - "All > and < neighbor inequalities are satisfied."
+    forbidden_states:
+      - "Repeated digit in a row or column."
+      - "Violated > or < inequality between adjacent cells."
+    deduction_heuristics:
+      - name: "Inequality Chain Propagation"
+        description: "A chain A > B > C on a 4x4 grid forces A in {3,4}, B in {2,3}, C in {1,2}."
+      - name: "Boundary Elimination"
+        description: "1 can never sit on the greater (>) side; N can never sit on the lesser (<) side."
+
+  skyscrapers:
+    name: "Skyscrapers"
+    category: "closest_number_grid_cousins"
+    grid_setup: "NxN grid (4x4 to 7x7) with building visibility clues around the outer edges."
+    win_conditions:
+      - "Each row and column contains 1..N exactly once."
+      - "Each edge clue equals the number of buildings visible from that edge (strictly taller than all preceding buildings)."
+    forbidden_states:
+      - "Repeated height in a row or column."
+      - "Visible building count from any clued edge does not match the clue."
+    deduction_heuristics:
+      - name: "Clue 1 & Clue N Anchors"
+        description: "Clue 1 forces N in the first cell; clue N forces 1, 2, ..., N in ascending order."
+      - name: "Tallest Occlusion"
+        description: "Building N blocks all buildings behind it from that vantage point."
+
+  nonograms:
+    name: "Nonograms (Picross)"
+    category: "visual_loop_logic_grids"
+    grid_setup: "RxC grid with ordered run-length clues for each row and column."
+    win_conditions:
+      - "Every row and column's contiguous shaded blocks match its clue sequence in order, separated by >=1 unshaded cell."
+    forbidden_states:
+      - "Run-length sequence mismatch in any completed row or column."
+    deduction_heuristics:
+      - name: "Overlap (Mercury) Rule"
+        description: "If a single clue k > N/2, the middle 2k - N cells must be shaded."
+      - name: "Edge Anchoring & Cross-Marking"
+        description: "Mark impossible cells with X to split lines into bounded segments."
+
+  slitherlink:
+    name: "Slitherlink"
+    category: "visual_loop_logic_grids"
+    grid_setup: "Dot lattice around an RxC cell grid with cell clues 0, 1, 2, 3."
+    win_conditions:
+      - "Edges form one single, continuous, non-crossing, non-branching closed loop."
+      - "Every clued cell has exact loop-edge count equal to its clue."
+    forbidden_states:
+      - "Vertex with degree != 0 and != 2 (branching or dead-end)."
+      - "Multiple disconnected loops or cell clue count mismatch."
+    deduction_heuristics:
+      - name: "Zero & Corner 3 Patterns"
+        description: "0 eliminates all 4 edges; a 3 in a grid corner forces its two outer corner edges."
+      - name: "Premature Loop Avoidance"
+        description: "Never close a small sub-loop if other clues still require loop edges."
+
+  nurikabe:
+    name: "Nurikabe"
+    category: "visual_loop_logic_grids"
+    grid_setup: "RxC grid with numbered cells representing island sizes."
+    win_conditions:
+      - "Each numbered cell k belongs to an orthogonally connected unshaded island of exact area k containing only that number."
+      - "All shaded cells (sea) form one orthogonally connected region with no 2x2 shaded blocks."
+    forbidden_states:
+      - "2x2 block of shaded sea cells."
+      - "Disconnected sea or island containing multiple numbers / wrong area."
+    deduction_heuristics:
+      - name: "Island-1 Surround & Diagonal Separation"
+        description: "1s are immediately surrounded by sea; two islands separated by 1 orthogonal cell force sea between them."
+      - name: "2x2 Sea Avoidance"
+        description: "If three cells of a 2x2 square are sea, the fourth must be unshaded."
+
+  hashi:
+    name: "Hashi (Bridges)"
+    category: "visual_loop_logic_grids"
+    grid_setup: "Grid of numbered island circles (1-8)."
+    win_conditions:
+      - "Each island's incident orthogonal bridges equal its number (max 2 bridges per pair)."
+      - "All islands form a single connected graph with no crossing bridges."
+    forbidden_states:
+      - "Crossing bridges, diagonal bridges, >2 bridges between a pair, or disconnected subgraphs."
+    deduction_heuristics:
+      - name: "Capacity Saturation"
+        description: "4 in a corner, 6 on an edge, or 8 in the interior must place 2 bridges in every available direction."
+      - name: "Isolated-Pair Avoidance"
+        description: "Do not connect two 1s or two 2s exclusively to each other if other islands exist."
+
+  sudoku_x:
+    name: "Sudoku X"
+    category: "sudoku_variants"
+    grid_setup: "9x9 Sudoku grid with highlighted main diagonals."
+    win_conditions:
+      - "Standard 9x9 row, column, and 3x3 box uniqueness plus 1-9 uniqueness on both main diagonals."
+    forbidden_states:
+      - "Repeated digit in any row, column, 3x3 box, or either main diagonal."
+    deduction_heuristics:
+      - name: "Diagonal Intersection Elimination"
+        description: "Center cell (4,4) constrains both diagonals simultaneously."
+
+  jigsaw_sudoku:
+    name: "Jigsaw Sudoku"
+    category: "sudoku_variants"
+    grid_setup: "9x9 grid partitioned into 9 irregular orthogonally connected 9-cell polyominoes."
+    win_conditions:
+      - "Each row, column, and irregular 9-cell region contains 1-9 exactly once."
+    forbidden_states:
+      - "Repeated digit in any row, column, or irregular region."
+    deduction_heuristics:
+      - name: "Law of Leftovers"
+        description: "Compare k rows against the k irregular regions they mostly cover; protruding cells must match excluded cells."
+
+  samurai_sudoku:
+    name: "Samurai Sudoku"
+    category: "sudoku_variants"
+    grid_setup: "Five 9x9 Sudoku grids arranged in an X-shape sharing four corner 3x3 boxes."
+    win_conditions:
+      - "All five 9x9 grids independently satisfy standard Sudoku rules."
+    forbidden_states:
+      - "Conflict in any grid or inconsistent shared corner 3x3 box."
+    deduction_heuristics:
+      - name: "Cross-Grid Box Propagation"
+        description: "Digits placed in outer grids propagate into the center grid through shared 3x3 corner boxes."
+
+  nyt_pips:
+    name: "NYT Pips"
+    category: "daily_web_routines"
+    grid_setup: "Daily domino/pip-placement grid with region sum, equality, and inequality constraints."
+    win_conditions:
+      - "All dominoes placed on valid adjacent pairs satisfying every region's pip constraint."
+    forbidden_states:
+      - "Duplicate domino tile or violated region pip constraint."
+    deduction_heuristics:
+      - name: "Extreme Sum & Equality Regions"
+        description: "Anchor 0-sum or double-6 regions first to narrow remaining dominoes."
+
+  clues_by_sam:
+    name: "Clues by Sam"
+    category: "daily_web_routines"
+    grid_setup: "Compact daily character/role grid with relational deduction clues."
+    win_conditions:
+      - "Every grid cell assigned its true role via pure deduction."
+    forbidden_states:
+      - "Contradiction with any revealed clue."
+    deduction_heuristics:
+      - name: "Neighborhood Parity & Chain Elimination"
+        description: "Resolve definitive row/neighbor counts before chaining conditional clues."
+
+  colorku:
+    name: "Colorku"
+    category: "tabletop_and_indies"
+    grid_setup: "Physical 9x9 wooden board using 9 distinct colored marbles instead of digits 1-9."
+    win_conditions:
+      - "Each row, column, and 3x3 box contains all 9 colors exactly once."
+    forbidden_states:
+      - "Repeated color in any row, column, or 3x3 box."
+    deduction_heuristics:
+      - name: "Color-to-Digit Mapping"
+        description: "Use standard Sudoku hidden singles and pointing pairs visually by color."
+
+  tiwanaku:
+    name: "Tiwanaku"
+    category: "tabletop_and_indies"
+    grid_setup: "Tabletop terrain & number-grid deduction board game with hidden Pachamama wheel."
+    win_conditions:
+      - "Deduce every terrain type and crop number (1-5) without triggering contradictions."
+    forbidden_states:
+      - "Orthogonally or diagonally adjacent identical numbers within a terrain region."
+    deduction_heuristics:
+      - name: "Region Size Bounds"
+        description: "A terrain region of size k contains exactly digits 1..k."
+
+  rondoku:
+    name: "Rondoku"
+    category: "tabletop_and_indies"
+    grid_setup: "Concentric ring-based number placement grid."
+    win_conditions:
+      - "Each ring, sector, and sub-arc contains its valid digit set without repeats."
+    forbidden_states:
+      - "Repeated digit within a ring, radial sector, or arc."
+    deduction_heuristics:
+      - name: "Radial Sector Cross-Checking"
+        description: "Track wrap-around ring continuities across sectors."

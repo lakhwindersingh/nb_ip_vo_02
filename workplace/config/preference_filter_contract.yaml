@@ -1,0 +1,37 @@
+contract_id: preference_filter_contract
+version: "1.2.0"
+schema_version: "3.0"
+status: active
+plan_id: logic_puzzle_deduction_platform
+
+axes:
+  vibe:
+    enum:
+      - pure_math_sums
+      - visual_shading
+      - loop_drawing
+      - tabletop
+      - spatial_variants
+    prompt: "What deduction vibe are you in the mood for?"
+  grid_size_pace:
+    enum:
+      - quick_5min_daily
+      - medium_15min
+      - deep_multi_step
+    prompt: "What grid size and pace do you prefer?"
+  format:
+    enum:
+      - browser
+      - mobile_app
+      - physical
+    prompt: "Which format do you want to play in?"
+
+ranking_weights:
+  exact_vibe_match: 0.45
+  exact_pace_match: 0.30
+  exact_format_match: 0.25
+
+tie_breaking_order:
+  - score_desc
+  - no_guessing_first
+  - alphabetical_id_asc

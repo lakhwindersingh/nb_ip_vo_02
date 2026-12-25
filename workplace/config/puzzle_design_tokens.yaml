@@ -1,0 +1,43 @@
+contract_id: puzzle_design_tokens
+version: "2.0.0"
+schema_version: "3.0"
+status: active
+brand: "Neutron Binary — Dokus"
+palette_name: "Obsidian, Prussian Sapphire & Solar Gold"
+plan_id: logic_puzzle_deduction_platform
+inherits_contract: .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+
+grid_ergonomics:
+  min_cell_tap_target_pt_dp: 48
+  pencilmark_font_scale: 0.35
+  cage_border_width_pt_dp: 1.5
+  loop_segment_stroke_pt_dp: 4.0
+
+accessibility_modes:
+  default_wcag_aa:
+    min_contrast_ratio: 4.5
+    surface_primary: { light: "#F7F5F0", dark: "#0B0E14" }
+    surface_elevated: { light: "#FFFFFF", dark: "#151A24" }
+    text_primary: { light: "#0F172A", dark: "#F8FAFC" }
+    accent_brand: { light: "#0F4C81", dark: "#38BDF8" }
+    accent_secondary: { light: "#D97706", dark: "#FBBF24" }
+    voice_listening_pulse: { light: "#4F46E5", dark: "#818CF8" }
+  high_contrast_aaa:
+    min_contrast_ratio: 7.0
+    surface_primary: { light: "#FFFFFF", dark: "#000000" }
+    text_primary: { light: "#000000", dark: "#FFFFFF" }
+    cage_outline: { light: "#0F172A", dark: "#FBBF24" }
+    conflict_highlight: { light: "#991B1B", dark: "#FCA5A5" }
+    hint_focus_ring: { light: "#0F4C81", dark: "#38BDF8" }
+
+voice_choreography:
+  waveform_fps: 60
+  undo_toast_window_seconds: 5
+  disambiguation_max_options_per_sheet: 4
+
+domain_components:
+  - PaceDifficultyBadge
+  - LiveSolveTimerCard
+  - OCRGridDiffReviewSheet
+  - StepByStepDeductionHintCard
+  - InteractiveTutorialOverlayCard

@@ -1,0 +1,53 @@
+contract_id: voice_ai_puzzle_intents_contract
+version: "1.2.0"
+schema_version: "3.0"
+status: active
+plan_id: logic_puzzle_deduction_platform
+consumes_contracts:
+  - .nb/context/contracts/siri_foundation_kit_contract.yaml
+  - .nb/context/contracts/android_assistant_kit_contract.yaml
+
+intents:
+  FindPuzzleByPreferencesIntent:
+    ios_app_intent: FindPuzzleByPreferencesAppIntent
+    android_app_function: findPuzzleByPreferences
+    parameters: [vibe, grid_size_pace, format]
+    supports_multi_turn_disambiguation: true
+    open_app_when_run: false
+
+  StartDailyRoutineIntent:
+    ios_app_intent: StartDailyRoutineAppIntent
+    android_app_function: startDailyRoutine
+    parameters: [puzzle_id, pace_minutes]
+    chains_to: [EventKit, Reminders, CalendarContract, GoogleTasks, LiveActivity, GlanceWidget]
+
+  ExplainGameRulesIntent:
+    ios_app_intent: ExplainGameRulesAppIntent
+    android_app_function: explainGameRules
+    parameters: [puzzle_id, topic]
+    audio_policy: expressive_readback_on_query
+
+  RequestGuidedHintIntent:
+    ios_app_intent: RequestGuidedHintAppIntent
+    android_app_function: requestGuidedHint
+    parameters: [puzzle_id, board_state_ref, hint_mode]
+    audio_policy: silent_headset_or_expressive
+
+  ScanPuzzleGridIntent:
+    ios_app_intent: ScanPuzzleGridAppIntent
+    android_app_function: scanPuzzleGrid
+    parameters: [puzzle_id, image_transferable_or_uri]
+    ocr_engines: [AppleVisionOCR, MLKitTextRecognitionV2]
+    on_device_only: true
+    pii_redaction_required: true
+
+  ValidateCellOrHintIntent:
+    ios_app_intent: ValidateCellOrHintAppIntent
+    android_app_function: validateCellOrHint
+    parameters: [puzzle_id, row, col, proposed_value]
+
+  LogDailyCompletionIntent:
+    ios_app_intent: LogDailyCompletionAppIntent
+    android_app_function: logDailyCompletion
+    parameters: [puzzle_id, elapsed_seconds]
+    persistence: [SwiftDataEncrypted, RoomSQLCipher]

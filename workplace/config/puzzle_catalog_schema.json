@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://percipience.local/contracts/puzzle_catalog_schema.json",
+  "title": "No-Guessing Logic Puzzle Catalog Schema",
+  "version": "1.2.0",
+  "type": "object",
+  "required": ["catalog_version", "puzzles"],
+  "properties": {
+    "catalog_version": { "type": "string" },
+    "puzzles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "vibe",
+          "grid_size_pace",
+          "formats",
+          "no_guessing",
+          "description"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "category": {
+            "type": "string",
+            "enum": [
+              "closest_number_grid_cousins",
+              "visual_loop_logic_grids",
+              "sudoku_variants",
+              "daily_web_routines",
+              "tabletop_and_indies"
+            ]
+          },
+          "vibe": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "pure_math_sums",
+                "visual_shading",
+                "loop_drawing",
+                "tabletop",
+                "spatial_variants"
+              ]
+            }
+          },
+          "grid_size_pace": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": ["quick_5min_daily", "medium_15min", "deep_multi_step"]
+            }
+          },
+          "formats": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": ["browser", "mobile_app", "physical"]
+            }
+          },
+          "typical_grid_sizes": { "type": "array", "items": { "type": "string" } },
+          "no_guessing": { "type": "boolean" },
+          "portals": { "type": "array", "items": { "type": "string" } },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

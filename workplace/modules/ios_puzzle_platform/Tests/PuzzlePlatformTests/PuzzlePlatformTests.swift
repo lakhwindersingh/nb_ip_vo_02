@@ -1,0 +1,211 @@
+import Foundation
+import Testing
+@testable import PuzzlePlatformKit
+@testable import PuzzlePlatformUI
+@testable import SiriFoundationKit
+
+private func makeStandard9x9() -> [[Int]] {
+    [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+}
+
+@Test func catalogAndRulesCoverage() {
+    let catalog = PuzzleCatalog()
+    #expect(catalog.entries.count >= 17)
+    for entry in catalog.entries {
+        let rules = catalog.rules(for: entry.id)
+        #expect(rules != nil)
+        #expect(!(rules?.winConditions.isEmpty ?? true))
+        #expect(!(rules?.heuristics.isEmpty ?? true))
+    }
+}
+
+@Test func preferenceRecommenderNarrowing() {
+    let recommender = PreferenceRecommender()
+    let mathQuick = recommender.recommend(
+        PreferenceQuery(vibe: .pureMathSums, pace: .quick5MinDaily, format: .browser),
+        strict: true
+    )
+    let ids = Set(mathQuick.map(\.puzzle.id))
+    #expect(Set(["kakuro", "kenken", "futoshiki", "skyscrapers", "nyt_pips"]).isSubset(of: ids))
+
+    let tabletop = recommender.recommend(PreferenceQuery(vibe: .tabletop, format: .physical), strict: true)
+    #expect(Set(tabletop.map(\.puzzle.id)) == Set(["colorku", "tiwanaku"]))
+}
+
+@Test func numberGridValidators() {
+    let latin = [
+        [1, 2, 3, 4],
+        [3, 4, 1, 2],
+        [2, 1, 4, 3],
+        [4, 3, 2, 1],
+    ]
+    #expect(NumberGridValidators.validateLatinSquare(latin).valid)
+
+    let base = makeStandard9x9()
+    let cages = [(3, [GridCoord(0, 0), GridCoord(0, 1)]), (42, (2..<9).map { GridCoord(0, $0) })]
+    #expect(NumberGridValidators.validateKillerSudoku(grid: base, cages: cages).valid)
+    #expect(!NumberGridValidators.validateKillerSudoku(grid: base, cages: [(99, [GridCoord(0, 0), GridCoord(0, 1)])]).valid)
+
+    #expect(NumberGridValidators.validateKakuro(runs: [(3, [1, 2]), (24, [7, 8, 9])]).valid)
+    #expect(!NumberGridValidators.validateKakuro(runs: [(4, [2, 2])]).valid)
+
+    let kenkenCages = [
+        (3, "+", [GridCoord(0, 0), GridCoord(0, 1)]),
+        (1, "-", [GridCoord(0, 2), GridCoord(0, 3)]),
+        (2, "/", [GridCoord(1, 2), GridCoord(1, 3)]),
+        (4, "=", [GridCoord(1, 1)]),
+    ]
+    #expect(NumberGridValidators.validateKenKen(grid: latin, cages: kenkenCages).valid)
+
+    #expect(NumberGridValidators.validateFutoshiki(grid: latin, inequalities: [(GridCoord(0, 0), "<", GridCoord(0, 1))]).valid)
+    #expect(!NumberGridValidators.validateFutoshiki(grid: latin, inequalities: [(GridCoord(0, 0), ">", GridCoord(0, 1))]).valid)
+
+    #expect(NumberGridValidators.validateSkyscrapers(grid: latin, top: [3, 2, 2, 1], bottom: [1, 2, 2, 3], left: [4, 2, 2, 1], right: [1, 2, 2, 4]).valid)
+}
+
+@Test func visualLoopAndSudokuVariantValidators() {
+    let nonogram = [[1, 1, 0], [0, 1, 1], [0, 0, 0]]
+    #expect(VisualLoopValidators.validateNonogram(grid: nonogram, rowClues: [[2], [2], [0]], colClues: [[1], [2], [1]]).valid)
+
+    let loopEdges = [
+        GridEdge(GridCoord(0, 0), GridCoord(0, 1)),
+        GridEdge(GridCoord(0, 1), GridCoord(1, 1)),
+        GridEdge(GridCoord(1, 1), GridCoord(1, 0)),
+        GridEdge(GridCoord(1, 0), GridCoord(0, 0)),
+    ]
+    #expect(VisualLoopValidators.validateSlitherlink(cellClues: [GridCoord(0, 0): 4, GridCoord(0, 1): 1], edges: loopEdges).valid)
+
+    let nurikabe = [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
+    #expect(VisualLoopValidators.validateNurikabe(shaded: nurikabe, clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1]).valid)
+
+    let islands = [GridCoord(0, 0): 2, GridCoord(0, 2): 3, GridCoord(2, 2): 1]
+    let bridges = [(GridCoord(0, 0), GridCoord(0, 2), 2), (GridCoord(0, 2), GridCoord(2, 2), 1)]
+    #expect(VisualLoopValidators.validateHashi(islands: islands, bridges: bridges).valid)
+
+    let base = makeStandard9x9()
+    let regions = stride(from: 0, to: 9, by: 3).flatMap { br in
+        stride(from: 0, to: 9, by: 3).map { bc in
+            (br..<(br + 3)).flatMap { r in (bc..<(bc + 3)).map { c in GridCoord(r, c) } }
+        }
+    }
+    #expect(SudokuVariantValidators.validateJigsawSudoku(grid: base, regions: regions).valid)
+    #expect(!SudokuVariantValidators.validateSudokuX(base).valid)
+    #expect(!SudokuVariantValidators.validateSamuraiSudoku(["tl": base, "tr": base, "center": base, "bl": base, "br": base]).valid)
+}
+
+@Test func tutorialCoachVoiceAndOCR() async {
+    let coach = TutorialCoach()
+    #expect(coach.explainRules(for: "killer_sudoku").contains("Rule of 45"))
+    #expect(coach.walkthrough(for: "kenken").count == 2)
+
+    let partial = [
+        [1, 2, 3, 0],
+        [3, 4, 1, 2],
+        [2, 1, 4, 3],
+        [4, 3, 2, 1],
+    ]
+    let hint = coach.nextLatinSquareHint(puzzleID: "kenken", grid: partial)
+    #expect(hint?.cell == GridCoord(0, 3) && hint?.forcedValue == 4)
+    #expect(coach.checkProposedMove(grid: partial, row: 0, col: 3, value: 4).valid)
+    #expect(!coach.checkProposedMove(grid: partial, row: 0, col: 3, value: 1).valid)
+
+    let turn1 = VoiceDialogRouter.disambiguatePreferences(PreferenceQuery())
+    #expect(!turn1.complete && turn1.missingAxis == "vibe")
+
+    let turnDone = VoiceDialogRouter.disambiguatePreferences(PreferenceQuery(vibe: .loopDrawing, pace: .medium15Min, format: .browser))
+    #expect(turnDone.complete && turnDone.recommendations.contains("slitherlink"))
+
+    let silent = VoiceDialogRouter.synthesizeHeadsetHint("Row 0 Col 3 is 4", headsetConnected: true, silentFocusMode: true)
+    #expect(silent.audioMode == .silentAirPods && silent.speakText == nil)
+
+    let ocr = OCRGridIngestion.parseGridLines(
+        puzzleID: "kenken",
+        rawLines: ["1 . 3 4", "3 4 ? 2"],
+        rawCaption: "player@example.com 555-123-4567"
+    )
+    #expect(ocr.grid == [[1, 0, 3, 4], [3, 4, 0, 2]])
+    #expect(ocr.ambiguousCells == [GridCoord(1, 2)])
+    #expect(ocr.redactedNotes.contains("[REDACTED_EMAIL]"))
+    #expect(ocr.redactedNotes.contains("[REDACTED_PHONE]"))
+
+    let portals = PortalDirectory.portals(for: "nonograms")
+    #expect(Set(portals.map(\.id)) == Set(["conceptis_puzzles", "mind_games"]))
+
+    let tracker = RoutineTracker()
+    let today = Date()
+    let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: today)!
+    _ = await tracker.logCompletion(puzzleID: "nyt_pips", on: yesterday)
+    let streak = await tracker.logCompletion(puzzleID: "nyt_pips", on: today)
+    #expect(streak == 2)
+    #expect(tracker.buildEventKitPayload(puzzleID: "nyt_pips").durationMinutes == 5)
+
+    let dedup = IntentDeduplicator()
+    let id = UUID()
+    #expect(await dedup.registerIfNew(invocationID: id, payload: "kenken"))
+    #expect(!(await dedup.registerIfNew(invocationID: id, payload: "kenken")))
+
+    let store = StoreKit2EntitlementService()
+    #expect(!(await store.canUseUnlimitedOCRScans()))
+    await store.unlockPro()
+    #expect(await store.canUseUnlimitedOCRScans())
+    #expect(PuzzleDesignTokens.minTapTarget == 48)
+}
+
+@Test func all18PlayablePuzzlesThreeLevelsAndTierQuota() {
+    let catalog = PuzzleCatalog()
+    #expect(catalog.entries.count == 18)
+    #expect(catalog.entry(for: "classic_sudoku") != nil)
+
+    for level in DifficultyLevel.allCases {
+        for entry in catalog.entries {
+            if entry.id == "nonograms" {
+                let s = PlayableLibrary.nonogramSpec(level: level)
+                #expect(VisualLoopValidators.validateNonogram(grid: s.solution, rowClues: s.rowClues, colClues: s.colClues).valid)
+            } else if entry.id == "slitherlink" {
+                let s = PlayableLibrary.slitherlinkSpec(level: level)
+                #expect(VisualLoopValidators.validateSlitherlink(cellClues: s.clues, edges: s.solutionEdges).valid)
+            } else if entry.id == "nurikabe" {
+                let s = PlayableLibrary.nurikabeSpec(level: level)
+                #expect(VisualLoopValidators.validateNurikabe(shaded: s.solutionShaded, clues: s.clues).valid)
+            } else if entry.id == "hashi" {
+                let s = PlayableLibrary.hashiSpec(level: level)
+                #expect(VisualLoopValidators.validateHashi(islands: s.islands, bridges: s.solutionBridges).valid)
+            } else {
+                let spec = PlayableLibrary.numberSpec(for: entry.id, level: level)
+                #expect(spec != nil)
+                if let spec {
+                    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: spec, current: spec.solution).valid)
+                    #expect(PuzzleDeductionEngine.nextNumberHint(spec: spec, current: spec.initialGrid) != nil)
+                }
+            }
+        }
+    }
+
+    // Free vs Paid tier classification & 3-games-per-day free quota
+    var quota = DailyPlayQuotaManager()
+    let freeEntry = catalog.entry(for: "classic_sudoku")!
+    let paidEntry = catalog.entry(for: "skyscrapers")!
+    #expect(freeEntry.tier == .free)
+    #expect(paidEntry.tier == .paid)
+
+    #expect(quota.canPlay(entry: paidEntry, entitlement: .free) == false)
+    #expect(quota.canPlay(entry: paidEntry, entitlement: .pro) == true)
+
+    #expect(quota.remainingPlays(for: freeEntry, entitlement: .free) == 3)
+    #expect(quota.recordPlay(for: freeEntry, entitlement: .free) == true)
+    #expect(quota.recordPlay(for: freeEntry, entitlement: .free) == true)
+    #expect(quota.recordPlay(for: freeEntry, entitlement: .free) == true)
+    #expect(quota.remainingPlays(for: freeEntry, entitlement: .free) == 0)
+    #expect(quota.canPlay(entry: freeEntry, entitlement: .free) == false)
+    #expect(quota.canPlay(entry: freeEntry, entitlement: .pro) == true)
+}

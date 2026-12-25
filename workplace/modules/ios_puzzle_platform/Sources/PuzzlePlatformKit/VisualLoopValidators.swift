@@ -1,0 +1,217 @@
+import Foundation
+
+public struct GridEdge: Hashable, Sendable {
+    public let a: GridCoord
+    public let b: GridCoord
+
+    public init(_ p1: GridCoord, _ p2: GridCoord) {
+        if p1 <= p2 {
+            self.a = p1
+            self.b = p2
+        } else {
+            self.a = p2
+            self.b = p1
+        }
+    }
+}
+
+public enum VisualLoopValidators {
+    private static func runLengths(_ line: [Int]) -> [Int] {
+        var runs: [Int] = []
+        var cur = 0
+        for cell in line {
+            if cell != 0 {
+                cur += 1
+            } else if cur > 0 {
+                runs.append(cur)
+                cur = 0
+            }
+        }
+        if cur > 0 { runs.append(cur) }
+        return runs.isEmpty ? [0] : runs
+    }
+
+    public static func validateNonogram(
+        grid: [[Int]],
+        rowClues: [[Int]],
+        colClues: [[Int]]
+    ) -> ValidationResult {
+        var errors: [String] = []
+        let rows = grid.count
+        let cols = rows > 0 ? grid[0].count : 0
+        for r in 0..<rows {
+            let expected = rowClues[r].isEmpty ? [0] : rowClues[r]
+            if runLengths(grid[r]) != expected { errors.append("row \(r) run mismatch") }
+        }
+        for c in 0..<cols {
+            let expected = colClues[c].isEmpty ? [0] : colClues[c]
+            let col = (0..<rows).map { grid[$0][c] }
+            if runLengths(col) != expected { errors.append("col \(c) run mismatch") }
+        }
+        return ValidationResult(valid: errors.isEmpty, errors: errors)
+    }
+
+    public static func validateSlitherlink(
+        cellClues: [GridCoord: Int],
+        edges: [GridEdge]
+    ) -> ValidationResult {
+        let edgeSet = Set(edges)
+        guard !edgeSet.isEmpty else {
+            return ValidationResult(valid: false, errors: ["Slitherlink loop cannot be empty"])
+        }
+        var errors: [String] = []
+        var adj: [GridCoord: [GridCoord]] = [:]
+        for e in edgeSet {
+            if abs(e.a.row - e.b.row) + abs(e.a.col - e.b.col) != 1 {
+                errors.append("non-unit edge \(e.a)-\(e.b)")
+            }
+            adj[e.a, default: []].append(e.b)
+            adj[e.b, default: []].append(e.a)
+        }
+        for (node, nbrs) in adj where nbrs.count != 2 {
+            errors.append("vertex \(node) degree \(nbrs.count) != 2")
+        }
+        if let start = adj.keys.first {
+            var visited: Set<GridCoord> = [start]
+            var queue: [GridCoord] = [start]
+            while !queue.isEmpty {
+                let cur = queue.removeFirst()
+                for nxt in adj[cur, default: []] where !visited.contains(nxt) {
+                    visited.insert(nxt)
+                    queue.append(nxt)
+                }
+            }
+            if visited.count != adj.count {
+                errors.append("edges form multiple disconnected loops")
+            }
+        }
+        for (cell, target) in cellClues {
+            let r = cell.row
+            let c = cell.col
+            let sides = [
+                GridEdge(GridCoord(r, c), GridCoord(r, c + 1)),
+                GridEdge(GridCoord(r + 1, c), GridCoord(r + 1, c + 1)),
+                GridEdge(GridCoord(r, c), GridCoord(r + 1, c)),
+                GridEdge(GridCoord(r, c + 1), GridCoord(r + 1, c + 1)),
+            ]
+            let count = sides.filter { edgeSet.contains($0) }.count
+            if count != target { errors.append("cell \(cell) edge count \(count) != \(target)") }
+        }
+        return ValidationResult(valid: errors.isEmpty, errors: errors)
+    }
+
+    public static func validateNurikabe(
+        shaded: [[Int]],
+        clues: [GridCoord: Int]
+    ) -> ValidationResult {
+        let rows = shaded.count
+        let cols = rows > 0 ? shaded[0].count : 0
+        var errors: [String] = []
+
+        func neighbors(_ p: GridCoord) -> [GridCoord] {
+            [(-1, 0), (1, 0), (0, -1), (0, 1)].compactMap { dr, dc in
+                let nr = p.row + dr, nc = p.col + dc
+                return (0..<rows).contains(nr) && (0..<cols).contains(nc) ? GridCoord(nr, nc) : nil
+            }
+        }
+
+        for r in 0..<max(0, rows - 1) {
+            for c in 0..<max(0, cols - 1) {
+                if shaded[r][c] != 0 && shaded[r + 1][c] != 0 && shaded[r][c + 1] != 0 && shaded[r + 1][c + 1] != 0 {
+                    errors.append("2x2 shaded sea block at (\(r),\(c))")
+                }
+            }
+        }
+
+        let sea = Set((0..<rows).flatMap { r in (0..<cols).compactMap { c in shaded[r][c] != 0 ? GridCoord(r, c) : nil } })
+        if let start = sea.first {
+            var seen: Set<GridCoord> = [start]
+            var q = [start]
+            while !q.isEmpty {
+                let cur = q.removeFirst()
+                for nb in neighbors(cur) where sea.contains(nb) && !seen.contains(nb) {
+                    seen.insert(nb)
+                    q.append(nb)
+                }
+            }
+            if seen.count != sea.count { errors.append("shaded sea is disconnected") }
+        }
+
+        let unshaded = Set((0..<rows).flatMap { r in (0..<cols).compactMap { c in shaded[r][c] == 0 ? GridCoord(r, c) : nil } })
+        var visited: Set<GridCoord> = []
+        for cell in unshaded where !visited.contains(cell) {
+            var comp: [GridCoord] = []
+            var q = [cell]
+            visited.insert(cell)
+            while !q.isEmpty {
+                let cur = q.removeFirst()
+                comp.append(cur)
+                for nb in neighbors(cur) where unshaded.contains(nb) && !visited.contains(nb) {
+                    visited.insert(nb)
+                    q.append(nb)
+                }
+            }
+            let compClues = comp.compactMap { clues[$0] }
+            if compClues.count != 1 {
+                errors.append("island at \(comp[0]) has \(compClues.count) clues")
+            } else if comp.count != compClues[0] {
+                errors.append("island area \(comp.count) != clue \(compClues[0])")
+            }
+        }
+        return ValidationResult(valid: errors.isEmpty, errors: errors)
+    }
+
+    public static func validateHashi(
+        islands: [GridCoord: Int],
+        bridges: [(a: GridCoord, b: GridCoord, count: Int)]
+    ) -> ValidationResult {
+        var errors: [String] = []
+        var degrees = Dictionary(uniqueKeysWithValues: islands.keys.map { ($0, 0) })
+        var adj: [GridCoord: Set<GridCoord>] = Dictionary(uniqueKeysWithValues: islands.keys.map { ($0, []) })
+        var horiz: [(r: Int, c1: Int, c2: Int)] = []
+        var vert: [(c: Int, r1: Int, r2: Int)] = []
+
+        for br in bridges {
+            guard islands[br.a] != nil, islands[br.b] != nil else {
+                errors.append("bridge references unknown island")
+                continue
+            }
+            if br.count != 1 && br.count != 2 { errors.append("bridge count must be 1 or 2") }
+            if br.a.row != br.b.row && br.a.col != br.b.col {
+                errors.append("bridge must be orthogonal")
+                continue
+            }
+            degrees[br.a, default: 0] += br.count
+            degrees[br.b, default: 0] += br.count
+            adj[br.a, default: []].insert(br.b)
+            adj[br.b, default: []].insert(br.a)
+            if br.a.row == br.b.row {
+                horiz.append((br.a.row, min(br.a.col, br.b.col), max(br.a.col, br.b.col)))
+            } else {
+                vert.append((br.a.col, min(br.a.row, br.b.row), max(br.a.row, br.b.row)))
+            }
+        }
+
+        for h in horiz {
+            for v in vert where v.r1 < h.r && h.r < v.r2 && h.c1 < v.c && v.c < h.c2 {
+                errors.append("crossing bridges at (\(h.r),\(v.c))")
+            }
+        }
+        for (pos, target) in islands where degrees[pos, default: 0] != target {
+            errors.append("island \(pos) degree \(degrees[pos, default: 0]) != \(target)")
+        }
+        if let start = islands.keys.first {
+            var seen: Set<GridCoord> = [start]
+            var q = [start]
+            while !q.isEmpty {
+                let cur = q.removeFirst()
+                for nb in adj[cur, default: []] where !seen.contains(nb) {
+                    seen.insert(nb)
+                    q.append(nb)
+                }
+            }
+            if seen.count != islands.count { errors.append("Hashi islands disconnected") }
+        }
+        return ValidationResult(valid: errors.isEmpty, errors: errors)
+    }
+}

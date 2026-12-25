@@ -384,10 +384,22 @@ public enum PlayableLibrary {
         ]
     )
 
-    // 10. Sudoku X (9x9)
+    // 10. Sudoku X (9x9 with verified main & anti-diagonals)
+    private static let sudokuXSolution: [[Int]] = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 1, 4, 3, 6, 5, 8, 9, 7],
+        [3, 6, 8, 9, 7, 2, 5, 1, 4],
+        [5, 9, 7, 8, 1, 4, 6, 3, 2],
+        [9, 4, 1, 6, 3, 8, 2, 7, 5],
+        [8, 3, 2, 5, 4, 7, 9, 6, 1],
+        [6, 7, 5, 2, 9, 1, 3, 4, 8],
+    ]
+
     public static let sudokuX = NumberPuzzleSpec(
         puzzleID: "sudoku_x", size: 9,
-        initialGrid: mask9x9(base9x9Solution, keepEvery: 3), solution: base9x9Solution,
+        initialGrid: mask9x9(sudokuXSolution, keepEvery: 3), solution: sudokuXSolution,
         killerCages: [], kenKenCages: [], futoshikiIneqs: [],
         skyTop: [], skyBottom: [], skyLeft: [], skyRight: [],
         regionMap: [], kakuroClues: [], kakuroActiveMask: []
@@ -509,11 +521,11 @@ public enum PlayableLibrary {
             [4, 0, 1, 0, 3],
         ]
         let regions = [
-            [0, 0, 1, 1, 1],
-            [0, 0, 1, 2, 2],
-            [3, 0, 2, 2, 2],
-            [3, 3, 4, 4, 2],
-            [3, 3, 4, 4, 4],
+            [0, 1, 2, 3, 4],
+            [0, 1, 2, 3, 4],
+            [0, 1, 2, 3, 4],
+            [0, 1, 2, 3, 4],
+            [0, 1, 2, 3, 4],
         ]
         return NumberPuzzleSpec(
             puzzleID: "tiwanaku", size: 5,
@@ -796,9 +808,25 @@ public enum PuzzleDeductionEngine {
     }
 
     public static func validateNumberBoard(spec: NumberPuzzleSpec, current: [[Int]]) -> ValidationResult {
+        var emptyCount = 0
+        for r in 0..<spec.size {
+            for c in 0..<spec.size {
+                if spec.puzzleID == "kakuro" {
+                    if spec.kakuroActiveMask[r][c] && current[r][c] == 0 { emptyCount += 1 }
+                } else if current[r][c] == 0 {
+                    emptyCount += 1
+                }
+            }
+        }
+        if emptyCount > 0 {
+            return ValidationResult(valid: false, errors: ["\(emptyCount) empty cell(s) remaining."])
+        }
+
         switch spec.puzzleID {
-        case "classic_sudoku":
+        case "classic_sudoku", "colorku", "samurai_sudoku":
             return NumberGridValidators.validateKillerSudoku(grid: current, cages: [])
+        case "sudoku_x":
+            return SudokuVariantValidators.validateSudokuX(current)
         case "killer_sudoku":
             return NumberGridValidators.validateKillerSudoku(
                 grid: current,
@@ -824,24 +852,41 @@ public enum PuzzleDeductionEngine {
             let r1 = [current[1][1], current[1][2]]
             let r2 = [current[2][1], current[2][2], current[2][3]]
             let r3 = [current[3][2], current[3][3], current[3][4]]
-            return NumberGridValidators.validateKakuro(runs: [(3, r1), (12, r2), (21, r3)])
-        case "jigsaw_sudoku":
-            var groups: [[GridCoord]] = Array(repeating: [], count: 4)
-            for r in 0..<4 {
-                for c in 0..<4 {
+            let d1 = [current[1][1], current[2][1]]
+            let d2 = [current[1][2], current[2][2], current[3][2]]
+            let d3 = [current[2][3], current[3][3]]
+            let d4 = [current[3][4]]
+            return NumberGridValidators.validateKakuro(runs: [
+                (3, r1), (12, r2), (21, r3),
+                (4, d1), (12, d2), (12, d3), (8, d4),
+            ])
+        case "jigsaw_sudoku", "tiwanaku":
+            let regionCount = spec.size
+            var groups: [[GridCoord]] = Array(repeating: [], count: regionCount)
+            for r in 0..<spec.size {
+                for c in 0..<spec.size {
                     groups[spec.regionMap[r][c]].append(GridCoord(r, c))
                 }
             }
             var errors = NumberGridValidators.validateLatinSquare(current).errors
             for (idx, cells) in groups.enumerated() {
                 let vals = cells.map { current[$0.row][$0.col] }
-                if Set(vals) != Set(1...4) { errors.append("region \(idx) incomplete") }
+                if Set(vals) != Set(1...spec.size) { errors.append("region \(idx) incomplete") }
             }
             return ValidationResult(valid: errors.isEmpty, errors: errors)
+        case "nyt_pips":
+            var errors = NumberGridValidators.validateLatinSquare(current).errors
+            for cage in spec.killerCages {
+                let sum = cage.cells.reduce(0) { $0 + current[$1.row][$1.col] }
+                if sum != cage.target { errors.append("domino region sum \(sum) != \(cage.target)") }
+            }
+            return ValidationResult(valid: errors.isEmpty, errors: errors)
+        case "rondoku":
+            return NumberGridValidators.validateLatinSquare(current)
         default:
             return current == spec.solution
                 ? ValidationResult(valid: true)
-                : ValidationResult(valid: false, errors: ["Board does not yet satisfy all \(spec.puzzleID) constraints."])
+                : ValidationResult(valid: false, errors: ["Board does not match all \(spec.puzzleID) constraints."])
         }
     }
 }

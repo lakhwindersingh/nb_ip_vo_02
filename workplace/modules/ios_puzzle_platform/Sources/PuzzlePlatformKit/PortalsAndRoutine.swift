@@ -51,6 +51,123 @@ public struct DailyPlayQuotaManager: Sendable {
     }
 }
 
+public struct GameWinLossRecord: Codable, Sendable, Equatable {
+    public var wins: Int = 0
+    public var losses: Int = 0
+    public var bestSeconds: Int? = nil
+
+    public var totalPlayed: Int { wins + losses }
+    public var winRatePercent: Int {
+        totalPlayed == 0 ? 0 : Int((Double(wins) / Double(totalPlayed) * 100.0).rounded())
+    }
+}
+
+public struct MatchHistoryEntry: Codable, Sendable, Identifiable, Equatable {
+    public let id: UUID
+    public let puzzleID: String
+    public let puzzleName: String
+    public let level: DifficultyLevel
+    public let won: Bool
+    public let elapsedSeconds: Int
+    public let timestamp: Date
+
+    public init(
+        id: UUID = UUID(),
+        puzzleID: String,
+        puzzleName: String,
+        level: DifficultyLevel,
+        won: Bool,
+        elapsedSeconds: Int,
+        timestamp: Date = Date()
+    ) {
+        self.id = id
+        self.puzzleID = puzzleID
+        self.puzzleName = puzzleName
+        self.level = level
+        self.won = won
+        self.elapsedSeconds = elapsedSeconds
+        self.timestamp = timestamp
+    }
+}
+
+public struct PlayerStatsStore: Codable, Sendable {
+    public var playerName: String
+    public var byGame: [String: GameWinLossRecord]
+    public var history: [MatchHistoryEntry]
+
+    public init(
+        playerName: String = "Player",
+        byGame: [String: GameWinLossRecord] = [:],
+        history: [MatchHistoryEntry] = []
+    ) {
+        self.playerName = playerName
+        self.byGame = byGame
+        self.history = history
+    }
+
+    public var totalWins: Int { byGame.values.reduce(0) { $0 + $1.wins } }
+    public var totalLosses: Int { byGame.values.reduce(0) { $0 + $1.losses } }
+    public var totalPlayed: Int { totalWins + totalLosses }
+
+    public var winRatePercent: Int {
+        totalPlayed == 0 ? 0 : Int((Double(totalWins) / Double(totalPlayed) * 100.0).rounded())
+    }
+
+    public var summaryRatio: String {
+        "\(totalWins)W : \(totalLosses)L (\(winRatePercent)%)"
+    }
+
+    public mutating func recordMatch(
+        puzzleID: String,
+        puzzleName: String,
+        level: DifficultyLevel,
+        won: Bool,
+        elapsedSeconds: Int
+    ) {
+        var rec = byGame[puzzleID] ?? GameWinLossRecord()
+        if won {
+            rec.wins += 1
+            if let best = rec.bestSeconds {
+                rec.bestSeconds = min(best, elapsedSeconds)
+            } else {
+                rec.bestSeconds = elapsedSeconds
+            }
+        } else {
+            rec.losses += 1
+        }
+        byGame[puzzleID] = rec
+        history.insert(
+            MatchHistoryEntry(
+                puzzleID: puzzleID,
+                puzzleName: puzzleName,
+                level: level,
+                won: won,
+                elapsedSeconds: elapsedSeconds
+            ),
+            at: 0
+        )
+        if history.count > 100 {
+            history = Array(history.prefix(100))
+        }
+    }
+
+    private static let storageKey = "com.neutronbinary.dokus.playerStats.v1"
+
+    public static func load(from defaults: UserDefaults = .standard) -> PlayerStatsStore {
+        guard let data = defaults.data(forKey: storageKey),
+              let decoded = try? JSONDecoder().decode(PlayerStatsStore.self, from: data) else {
+            return PlayerStatsStore()
+        }
+        return decoded
+    }
+
+    public func save(to defaults: UserDefaults = .standard) {
+        if let data = try? JSONEncoder().encode(self) {
+            defaults.set(data, forKey: Self.storageKey)
+        }
+    }
+}
+
 public struct PortalInfo: Sendable, Identifiable {
     public let id: String
     public let name: String

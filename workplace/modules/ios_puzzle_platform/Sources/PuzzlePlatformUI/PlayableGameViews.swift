@@ -6,10 +6,16 @@ import PuzzlePlatformKit
 public struct PlayableGameHostView: View {
     public let entry: PuzzleEntry
     @State private var level: DifficultyLevel
+    public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
-    public init(entry: PuzzleEntry, level: DifficultyLevel = .beginner) {
+    public init(
+        entry: PuzzleEntry,
+        level: DifficultyLevel = .beginner,
+        onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil
+    ) {
         self.entry = entry
         _level = State(initialValue: level)
+        self.onMatchComplete = onMatchComplete
     }
 
     public var body: some View {
@@ -24,20 +30,30 @@ public struct PlayableGameHostView: View {
 
             Group {
                 if entry.id == "nonograms" {
-                    NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level))
-                        .id("nonograms-\(level.rawValue)")
+                    NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level)) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("nonograms-\(level.rawValue)")
                 } else if entry.id == "slitherlink" {
-                    SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level))
-                        .id("slitherlink-\(level.rawValue)")
+                    SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level)) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("slitherlink-\(level.rawValue)")
                 } else if entry.id == "nurikabe" {
-                    NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level))
-                        .id("nurikabe-\(level.rawValue)")
+                    NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level)) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("nurikabe-\(level.rawValue)")
                 } else if entry.id == "hashi" {
-                    HashiGameView(spec: PlayableLibrary.hashiSpec(level: level))
-                        .id("hashi-\(level.rawValue)")
+                    HashiGameView(spec: PlayableLibrary.hashiSpec(level: level)) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("hashi-\(level.rawValue)")
                 } else if let spec = PlayableLibrary.numberSpec(for: entry.id, level: level) {
-                    NumberGridGameView(entry: entry, spec: spec)
-                        .id("\(entry.id)-\(level.rawValue)")
+                    NumberGridGameView(entry: entry, spec: spec) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("\(entry.id)-\(level.rawValue)")
                 } else {
                     Text("Unsupported puzzle: \(entry.name)")
                 }
@@ -52,6 +68,7 @@ public struct PlayableGameHostView: View {
 public struct NumberGridGameView: View {
     public let entry: PuzzleEntry
     public let spec: NumberPuzzleSpec
+    public let onComplete: ((Bool, Int) -> Void)?
 
     @State private var grid: [[Int]]
     @State private var notes: [[Set<Int>]]
@@ -60,19 +77,29 @@ public struct NumberGridGameView: View {
     @State private var highContrast = false
     @State private var statusBanner: String = "Tap any empty cell and enter a value, or tap Hint."
     @State private var isSolved = false
+    @State private var hasRecordedOutcome = false
     @State private var elapsedSeconds = 0
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    public init(entry: PuzzleEntry, spec: NumberPuzzleSpec) {
+    public init(entry: PuzzleEntry, spec: NumberPuzzleSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
+        self.onComplete = onComplete
         _grid = State(initialValue: spec.initialGrid)
         _notes = State(initialValue: Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size))
     }
 
     private var cellSize: CGFloat {
-        spec.size >= 9 ? 38 : (spec.size >= 5 ? 52 : 62)
+        spec.size >= 9 ? 36 : (spec.size >= 5 ? 52 : 62)
+    }
+
+    private func extraGap(after index: Int) -> CGFloat {
+        if spec.size == 9 && (index == 2 || index == 5) { return 6 }
+        if spec.size == 4 && index == 1 && (spec.puzzleID == "rondoku" || spec.puzzleID == "nyt_pips" || spec.puzzleID == "clues_by_sam") {
+            return 5
+        }
+        return 0
     }
 
     private let colorkuColors: [Color] = [
@@ -86,27 +113,39 @@ public struct NumberGridGameView: View {
                     .padding(.horizontal)
 
                 // Controls Bar
-                HStack(spacing: 10) {
+                HStack(spacing: 6) {
                     Toggle("Notes", isOn: $pencilMode)
                         .toggleStyle(.button)
+                        .font(.caption.weight(.semibold))
                         .tint(PuzzleDesignTokens.accentBrandLight)
                     Toggle("AAA", isOn: $highContrast)
                         .toggleStyle(.button)
+                        .font(.caption.weight(.semibold))
                         .tint(.primary)
                     Spacer()
                     Button("Erase") {
                         eraseSelected()
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(DokusSecondaryButtonStyle())
                     .disabled(selectedCell == nil)
+                    Button("Give Up") {
+                        grid = spec.solution
+                        if !hasRecordedOutcome {
+                            hasRecordedOutcome = true
+                            onComplete?(false, elapsedSeconds)
+                        }
+                        statusBanner = "Loss recorded. Solution revealed."
+                    }
+                    .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
                     Button("Reset") {
                         grid = spec.initialGrid
                         notes = Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size)
                         isSolved = false
+                        hasRecordedOutcome = false
                         elapsedSeconds = 0
                         statusBanner = "Board reset."
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(DokusSecondaryButtonStyle())
                 }
                 .padding(.horizontal)
 
@@ -123,10 +162,10 @@ public struct NumberGridGameView: View {
                     }
                 }
 
-                // Main Grid
-                VStack(spacing: 3) {
+                // Main Grid (sectioned 3,3,3 x 3,3,3 for 9x9 and 2,2 x 2,2 for quadrant 4x4s)
+                VStack(spacing: 2) {
                     ForEach(0..<spec.size, id: \.self) { r in
-                        HStack(spacing: 3) {
+                        HStack(spacing: 2) {
                             if !spec.skyLeft.isEmpty {
                                 Text(spec.skyLeft[r].map(String.init) ?? "")
                                     .font(.caption.bold())
@@ -134,6 +173,7 @@ public struct NumberGridGameView: View {
                             }
                             ForEach(0..<spec.size, id: \.self) { c in
                                 cellView(row: r, col: c)
+                                    .padding(.trailing, extraGap(after: c))
                             }
                             if !spec.skyRight.isEmpty {
                                 Text(spec.skyRight[r].map(String.init) ?? "")
@@ -141,10 +181,15 @@ public struct NumberGridGameView: View {
                                     .frame(width: 18)
                             }
                         }
+                        .padding(.bottom, extraGap(after: r))
                     }
                 }
                 .padding(8)
                 .background(highContrast ? Color.black.opacity(0.08) : Color.gray.opacity(0.08))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(PuzzleDesignTokens.accentBrandLight.opacity(0.35), lineWidth: 1.5)
+                )
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 // Skyscrapers Bottom Clues
@@ -171,26 +216,25 @@ public struct NumberGridGameView: View {
                                 if spec.puzzleID == "colorku" {
                                     Circle()
                                         .fill(colorkuColors[num])
-                                        .frame(width: 28, height: 28)
+                                        .frame(width: 24, height: 24)
                                         .overlay(Circle().stroke(Color.primary.opacity(0.3), lineWidth: 1))
                                 } else if spec.puzzleID == "clues_by_sam" {
                                     Text(num == 1 ? "Innocent" : "Guilty")
-                                        .font(.caption.bold())
+                                        .font(.caption.weight(.semibold))
                                 } else {
-                                    Text("\(num)").font(.headline.monospacedDigit())
+                                    Text("\(num)").font(.subheadline.monospacedDigit().weight(.bold))
                                 }
                             }
-                            .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
+                            .frame(maxWidth: .infinity, minHeight: 40)
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(PuzzleDesignTokens.accentBrandLight)
+                        .buttonStyle(DokusPrimaryButtonStyle())
                     }
                 }
                 .padding(.horizontal)
 
                 // Action Row: Hint & Check
-                HStack(spacing: 12) {
+                HStack(spacing: 10) {
                     Button("AI Deduction Hint") {
                         if let hint = PuzzleDeductionEngine.nextNumberHint(spec: spec, current: grid) {
                             selectedCell = hint.coord
@@ -202,17 +246,14 @@ public struct NumberGridGameView: View {
                             statusBanner = "No empty cells remaining — tap Check!"
                         }
                     }
-                    .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
-                    .buttonStyle(.bordered)
+                    .frame(maxWidth: .infinity)
+                    .buttonStyle(DokusSecondaryButtonStyle())
 
                     Button("Check Solution") {
-                        let res = PuzzleDeductionEngine.validateNumberBoard(spec: spec, current: grid)
-                        isSolved = res.valid
-                        statusBanner = res.valid ? "Solved! Every constraint verified." : (res.errors.first ?? "Incomplete.")
+                        checkBoardCompletion()
                     }
-                    .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
-                    .buttonStyle(.borderedProminent)
-                    .tint(isSolved ? .green : PuzzleDesignTokens.accentBrandLight)
+                    .frame(maxWidth: .infinity)
+                    .buttonStyle(DokusPrimaryButtonStyle(tint: isSolved ? .green : PuzzleDesignTokens.accentBrandLight))
                 }
                 .padding(.horizontal)
 
@@ -366,6 +407,33 @@ public struct NumberGridGameView: View {
         grid[cell.row][cell.col] = num
         notes[cell.row][cell.col].removeAll()
         statusBanner = "Placed \(num) at (\(cell.row),\(cell.col))."
+        autoCheckIfFull()
+    }
+
+    private func autoCheckIfFull() {
+        let res = PuzzleDeductionEngine.validateNumberBoard(spec: spec, current: grid)
+        if res.valid {
+            isSolved = true
+            if !hasRecordedOutcome {
+                hasRecordedOutcome = true
+                onComplete?(true, elapsedSeconds)
+            }
+            statusBanner = "Solved! Win recorded."
+        }
+    }
+
+    private func checkBoardCompletion() {
+        let res = PuzzleDeductionEngine.validateNumberBoard(spec: spec, current: grid)
+        isSolved = res.valid
+        if res.valid {
+            if !hasRecordedOutcome {
+                hasRecordedOutcome = true
+                onComplete?(true, elapsedSeconds)
+            }
+            statusBanner = "Solved! Win recorded."
+        } else {
+            statusBanner = res.errors.first ?? "Board incomplete."
+        }
     }
 }
 
@@ -377,12 +445,15 @@ private extension Color {
 
 public struct NonogramGameView: View {
     public let spec: NonogramSpec
+    public let onComplete: ((Bool, Int) -> Void)?
     @State private var grid: [[Int]]
     @State private var status = "Tap cells to shade; tap again to mark X."
     @State private var solved = false
+    @State private var hasRecordedOutcome = false
 
-    public init(spec: NonogramSpec) {
+    public init(spec: NonogramSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
+        self.onComplete = onComplete
         _grid = State(initialValue: spec.initialGrid)
     }
 
@@ -426,9 +497,21 @@ public struct NonogramGameView: View {
                 Button("Reset") {
                     grid = spec.initialGrid
                     solved = false
+                    hasRecordedOutcome = false
                     status = "Board reset."
                 }
                 .buttonStyle(.bordered)
+
+                Button("Give Up") {
+                    grid = spec.solution
+                    if !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(false, 0)
+                    }
+                    status = "Loss recorded. Solution revealed."
+                }
+                .buttonStyle(.bordered)
+                .tint(.red)
 
                 Button("Overlap Hint") {
                     for r in 0..<spec.rows {
@@ -445,7 +528,11 @@ public struct NonogramGameView: View {
                     let binary = grid.map { $0.map { $0 == 1 ? 1 : 0 } }
                     let res = VisualLoopValidators.validateNonogram(grid: binary, rowClues: spec.rowClues, colClues: spec.colClues)
                     solved = res.valid
-                    status = res.valid ? "Pixel art revealed & verified!" : (res.errors.first ?? "Check clues.")
+                    if res.valid && !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(true, 0)
+                    }
+                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Check clues.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
@@ -460,12 +547,15 @@ public struct NonogramGameView: View {
 
 public struct SlitherlinkGameView: View {
     public let spec: SlitherlinkSpec
+    public let onComplete: ((Bool, Int) -> Void)?
     @State private var activeEdges: Set<GridEdge> = []
     @State private var status = "Tap between dots to draw a single closed loop."
     @State private var solved = false
+    @State private var hasRecordedOutcome = false
 
-    public init(spec: SlitherlinkSpec) {
+    public init(spec: SlitherlinkSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
+        self.onComplete = onComplete
         _activeEdges = State(initialValue: Set(spec.initialEdges))
     }
 
@@ -526,9 +616,21 @@ public struct SlitherlinkGameView: View {
                 Button("Reset") {
                     activeEdges = Set(spec.initialEdges)
                     solved = false
+                    hasRecordedOutcome = false
                     status = "Loop reset."
                 }
                 .buttonStyle(.bordered)
+
+                Button("Give Up") {
+                    activeEdges = Set(spec.solutionEdges)
+                    if !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(false, 0)
+                    }
+                    status = "Loss recorded. Loop revealed."
+                }
+                .buttonStyle(.bordered)
+                .tint(.red)
 
                 Button("Loop Hint") {
                     if let next = spec.solutionEdges.first(where: { !activeEdges.contains($0) }) {
@@ -541,7 +643,11 @@ public struct SlitherlinkGameView: View {
                 Button("Check Loop") {
                     let res = VisualLoopValidators.validateSlitherlink(cellClues: spec.clues, edges: Array(activeEdges))
                     solved = res.valid
-                    status = res.valid ? "Single continuous loop verified!" : (res.errors.first ?? "Keep connecting.")
+                    if res.valid && !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(true, 0)
+                    }
+                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Keep connecting.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
@@ -560,12 +666,15 @@ public struct SlitherlinkGameView: View {
 
 public struct NurikabeGameView: View {
     public let spec: NurikabeSpec
+    public let onComplete: ((Bool, Int) -> Void)?
     @State private var shaded: [[Int]]
     @State private var status = "Tap unnumbered cells to shade the connected sea (no 2x2 blocks)."
     @State private var solved = false
+    @State private var hasRecordedOutcome = false
 
-    public init(spec: NurikabeSpec) {
+    public init(spec: NurikabeSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
+        self.onComplete = onComplete
         _shaded = State(initialValue: spec.initialShaded)
     }
 
@@ -601,9 +710,21 @@ public struct NurikabeGameView: View {
                 Button("Reset") {
                     shaded = spec.initialShaded
                     solved = false
+                    hasRecordedOutcome = false
                     status = "Board reset."
                 }
                 .buttonStyle(.bordered)
+
+                Button("Give Up") {
+                    shaded = spec.solutionShaded
+                    if !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(false, 0)
+                    }
+                    status = "Loss recorded. Sea revealed."
+                }
+                .buttonStyle(.bordered)
+                .tint(.red)
 
                 Button("Sea Hint") {
                     for r in 0..<spec.rows {
@@ -619,7 +740,11 @@ public struct NurikabeGameView: View {
                 Button("Check") {
                     let res = VisualLoopValidators.validateNurikabe(shaded: shaded, clues: spec.clues)
                     solved = res.valid
-                    status = res.valid ? "Islands & connected sea verified!" : (res.errors.first ?? "Check islands/2x2 blocks.")
+                    if res.valid && !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(true, 0)
+                    }
+                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Check islands/2x2 blocks.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
@@ -634,12 +759,15 @@ public struct NurikabeGameView: View {
 
 public struct HashiGameView: View {
     public let spec: HashiSpec
+    public let onComplete: ((Bool, Int) -> Void)?
     @State private var bridgeCounts: [Int: Int] = [:]
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
+    @State private var hasRecordedOutcome = false
 
-    public init(spec: HashiSpec) {
+    public init(spec: HashiSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
+        self.onComplete = onComplete
         _bridgeCounts = State(initialValue: spec.initialBridges)
     }
 
@@ -716,9 +844,23 @@ public struct HashiGameView: View {
                 Button("Reset") {
                     bridgeCounts = spec.initialBridges
                     solved = false
+                    hasRecordedOutcome = false
                     status = "Bridges reset."
                 }
                 .buttonStyle(.bordered)
+
+                Button("Give Up") {
+                    var sol: [Int: Int] = [:]
+                    for (idx, br) in spec.solutionBridges.enumerated() { sol[idx] = br.count }
+                    bridgeCounts = sol
+                    if !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(false, 0)
+                    }
+                    status = "Loss recorded. Bridges revealed."
+                }
+                .buttonStyle(.bordered)
+                .tint(.red)
 
                 Button("Saturation Hint") {
                     for (idx, br) in spec.solutionBridges.enumerated() where bridgeCounts[idx, default: 0] != br.count {
@@ -736,7 +878,11 @@ public struct HashiGameView: View {
                     }
                     let res = VisualLoopValidators.validateHashi(islands: spec.islands, bridges: active)
                     solved = res.valid
-                    status = res.valid ? "All islands connected with valid bridge counts!" : (res.errors.first ?? "Check bridge counts.")
+                    if res.valid && !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(true, 0)
+                    }
+                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Check bridge counts.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)

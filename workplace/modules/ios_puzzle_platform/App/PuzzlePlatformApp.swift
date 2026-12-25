@@ -10,8 +10,20 @@ final class AppAccessState: ObservableObject {
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var paywallReason: String? = nil
     @Published var activeGame: PuzzleEntry? = nil
+    @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
 
     private let storeKit = StoreKit2EntitlementService()
+
+    func recordOutcome(entry: PuzzleEntry, level: DifficultyLevel, won: Bool, elapsedSeconds: Int) {
+        stats.recordMatch(
+            puzzleID: entry.id,
+            puzzleName: entry.name,
+            level: level,
+            won: won,
+            elapsedSeconds: elapsedSeconds
+        )
+        stats.save()
+    }
 
     func launchGame(_ entry: PuzzleEntry) {
         if quota.recordPlay(for: entry, entitlement: entitlement) {
@@ -84,9 +96,8 @@ struct TierPaywallSheet: View {
                 onUpgrade()
                 dismiss()
             }
-            .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
-            .buttonStyle(.borderedProminent)
-            .tint(PuzzleDesignTokens.accentBrandLight)
+            .frame(maxWidth: .infinity)
+            .buttonStyle(DokusPrimaryButtonStyle())
             .padding(.horizontal)
 
             Button("Stay on Free Tier") {
@@ -246,7 +257,9 @@ struct DiscoverPuzzlesView: View {
             }
             .navigationTitle("Dokus")
             .navigationDestination(item: $access.activeGame) { entry in
-                PlayableGameHostView(entry: entry, level: access.selectedDifficulty)
+                PlayableGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                }
             }
         }
     }
@@ -267,24 +280,25 @@ struct PlayHubView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                ZStack(alignment: .bottomLeading) {
+                ZStack(alignment: .leading) {
                     Image("DokusHeroBanner")
                         .resizable()
                         .scaledToFill()
-                        .frame(height: 110)
+                        .frame(height: 64)
                         .clipped()
-                    LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .top, endPoint: .bottom)
-                    VStack(alignment: .leading, spacing: 2) {
+                    LinearGradient(colors: [.black.opacity(0.75), .black.opacity(0.25)], startPoint: .leading, endPoint: .trailing)
+                    VStack(alignment: .leading, spacing: 1) {
                         Text("Dokus • 18 No-Guessing Logic Games")
-                            .font(.headline.bold())
+                            .font(.subheadline.bold())
                             .foregroundStyle(.white)
                         Text("by Neutron Binary")
                             .font(.caption2)
-                            .foregroundStyle(.white.opacity(0.68))
+                            .foregroundStyle(.white.opacity(0.70))
                     }
-                    .padding(12)
+                    .padding(.horizontal, 12)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .frame(height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
                 .padding(.horizontal)
 
                 HStack {
@@ -295,12 +309,17 @@ struct PlayHubView: View {
                     }
                     .pickerStyle(.segmented)
 
-                    Text(access.entitlement == .pro ? "PRO" : "FREE")
-                        .font(.caption.bold())
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(access.entitlement == .pro ? Color.purple.opacity(0.2) : Color.green.opacity(0.2))
-                        .clipShape(Capsule())
+                    NavigationLink {
+                        PlayerHistoryView()
+                    } label: {
+                        Text(access.stats.summaryRatio)
+                            .font(.caption.monospacedDigit().bold())
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 5)
+                            .background(PuzzleDesignTokens.accentBrandLight.opacity(0.14))
+                            .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+                            .clipShape(Capsule())
+                    }
                 }
                 .padding(.horizontal)
 
@@ -333,7 +352,9 @@ struct PlayHubView: View {
             }
             .navigationTitle("Play")
             .navigationDestination(item: $access.activeGame) { entry in
-                PlayableGameHostView(entry: entry, level: access.selectedDifficulty)
+                PlayableGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                }
             }
         }
     }
@@ -395,25 +416,39 @@ struct RulesAndTutorialsView: View {
                     }
                 }
 
-                Section("Privacy, Disclaimers & About") {
-                    NavigationLink("Privacy Policy (On-Device First)") {
+                Section("Privacy, Disclaimers & Documentation") {
+                    NavigationLink("Privacy Policy") {
                         LegalDocumentView(
                             title: "Privacy Policy",
                             sections: [
-                                ("On-Device Processing", "Dokus processes puzzle boards, timers, and Vision OCR scans locally on your device. No raw voice transcripts or camera images leave your device."),
-                                ("PII Redaction", "PrivacyRedactor automatically strips email addresses and phone numbers from OCR notes on-device."),
-                                ("Zero Ad Tracking", "Dokus contains no third-party advertising SDKs or cross-app tracking identifiers."),
-                                ("StoreKit 2 Billing", "Pro tier purchases are handled natively by Apple StoreKit 2; payment details are never shared with Neutron Binary.")
+                                ("1. On-Device Architecture", "Dokus is engineered around local, on-device processing. Your puzzle boards, solve timers, daily streaks, and voice or camera inputs remain on your device by default."),
+                                ("2. Data We Do Not Collect", "No raw voice transcripts leave your device (Siri App Intents & Gemini App Functions run locally). No camera or screenshot OCR images are uploaded to cloud servers. Dokus contains zero third-party ad SDKs or cross-app tracking."),
+                                ("3. On-Device PII Redaction", "Before any OCR caption or diagnostic note is stored locally, PrivacyRedactor automatically strips email addresses and phone numbers on-device."),
+                                ("4. Optional Permissions", "Camera/Photos (only for scanning physical puzzles), Calendar/Reminders (only for scheduling 5-minute daily logic breaks), and Siri/Assistant (only for hands-free discovery and hints)."),
+                                ("5. Local Storage & StoreKit 2", "Game state, pencilmarks, Win:Loss history, and daily 3-play quotas are stored locally. Pro purchases are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details."),
+                                ("6. App Store Privacy Summary", "Data Not Collected / Data Not Linked to You for core offline gameplay and on-device OCR.")
                             ]
                         )
                     }
-                    NavigationLink("Disclaimers & Trademarks") {
+                    NavigationLink("Disclaimers & Terms of Use") {
                         LegalDocumentView(
-                            title: "Disclaimers & Notices",
+                            title: "Disclaimers & Terms",
                             sections: [
-                                ("Independent Publisher", "KenKen®, NYT Pips, Wordle, Connections, Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Dokus and Neutron Binary are not affiliated with or endorsed by these publishers."),
-                                ("OCR & Hint Accuracy", "Always verify OCR-scanned clues in the review sheet before solving. Built-in puzzles and AI coach hints are deterministically verified."),
-                                ("Free & Pro Tiers", "Free tier includes 9 core games with up to 3 plays per game per day. Dokus Pro unlocks all 18 games and unlimited daily plays.")
+                                ("1. Third-Party Trademarks & Portals", "KenKen® / CalcuDoku, The New York Times (Pips, Wordle, Connections), Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Dokus and Neutron Binary are not affiliated with, endorsed by, or sponsored by these publishers."),
+                                ("2. External Links", "External portal links open in your system browser and are governed by each provider's own terms and privacy policies."),
+                                ("3. Gameplay & OCR Accuracy", "Built-in puzzles, validators, and AI Tutorial Coach hints are deterministically verified. Always review OCR-scanned clues in the diff review sheet before solving."),
+                                ("4. Free & Pro Tier Terms", "Free Tier includes 9 core games with up to 3 plays per game per day. Dokus Pro unlocks all 18 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
+                                ("5. Limitation of Liability", "Dokus is provided \"as is\" for entertainment and cognitive training without warranties of uninterrupted availability.")
+                            ]
+                        )
+                    }
+                    NavigationLink("Compliance & Accessibility") {
+                        LegalDocumentView(
+                            title: "Compliance & Accessibility",
+                            sections: [
+                                ("WCAG AA & AAA Modes", "Dokus supports WCAG AA (>= 4.5:1) by default and a one-tap AAA High-Contrast mode (>= 7.0:1) on number grids, with 44pt–48pt interactive tap targets."),
+                                ("Voice & Silent Headset Policy", "Supports hands-free Siri discovery and silent AirPods/Bluetooth chime mode for distraction-free focus."),
+                                ("Publisher Attribution", "Dokus v1.0 • © 2026 Neutron Binary. All core documentation is maintained under workplace/docs/.")
                             ]
                         )
                     }
@@ -446,5 +481,66 @@ struct LegalDocumentView: View {
             }
         }
         .navigationTitle(title)
+    }
+}
+
+struct PlayerHistoryView: View {
+    @EnvironmentObject private var access: AppAccessState
+
+    var body: some View {
+        List {
+            Section("Overall Record") {
+                HStack {
+                    Text("Wins : Losses")
+                    Spacer()
+                    Text(access.stats.summaryRatio)
+                        .font(.headline.monospacedDigit())
+                }
+                HStack {
+                    Text("Total Games Played")
+                    Spacer()
+                    Text("\(access.stats.totalPlayed)")
+                        .font(.subheadline.monospacedDigit())
+                }
+            }
+
+            if !access.stats.byGame.isEmpty {
+                Section("By Game") {
+                    ForEach(access.stats.byGame.keys.sorted(), id: \.self) { id in
+                        if let rec = access.stats.byGame[id] {
+                            HStack {
+                                Text(id.replacingOccurrences(of: "_", with: " ").capitalized)
+                                Spacer()
+                                Text("\(rec.wins)W : \(rec.losses)L (\(rec.winRatePercent)%)")
+                                    .font(.caption.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+
+            Section("Recent Match History") {
+                if access.stats.history.isEmpty {
+                    Text("No completed or forfeited games yet.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(access.stats.history) { item in
+                        HStack {
+                            Image(systemName: item.won ? "checkmark.circle.fill" : "xmark.circle.fill")
+                                .foregroundStyle(item.won ? .green : .red)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(item.puzzleName) • \(item.level.displayName)")
+                                    .font(.subheadline.bold())
+                                Text(item.won ? "Won in \(item.elapsedSeconds)s" : "Forfeited after \(item.elapsedSeconds)s")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Win : Loss History")
     }
 }

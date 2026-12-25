@@ -158,7 +158,7 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(!(await store.canUseUnlimitedOCRScans()))
     await store.unlockPro()
     #expect(await store.canUseUnlimitedOCRScans())
-    #expect(PuzzleDesignTokens.minTapTarget == 48)
+    #expect(PuzzleDesignTokens.minTapTarget == 44)
 }
 
 @Test func all18PlayablePuzzlesThreeLevelsAndTierQuota() {
@@ -225,4 +225,19 @@ private func makeStandard9x9() -> [[Int]] {
     let nurikabeExp = PlayableLibrary.nurikabeSpec(level: .expert).initialShaded.flatMap { $0 }.filter { $0 == 1 }.count
     #expect(nurikabeBeg > nurikabeExp)
     #expect(PlayableLibrary.hashiSpec(level: .beginner).initialBridges.count > PlayableLibrary.hashiSpec(level: .expert).initialBridges.count)
+
+    // Verify empty-cell completion check & Win:Loss PlayerStatsStore
+    let incompleteSudoku = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .beginner)!
+    let resIncomplete = PuzzleDeductionEngine.validateNumberBoard(spec: incompleteSudoku, current: incompleteSudoku.initialGrid)
+    #expect(!resIncomplete.valid)
+    #expect(resIncomplete.errors.first?.contains("empty cell") == true)
+
+    var stats = PlayerStatsStore(playerName: "Lakhwinder")
+    stats.recordMatch(puzzleID: "classic_sudoku", puzzleName: "Classic Sudoku", level: .beginner, won: true, elapsedSeconds: 95)
+    stats.recordMatch(puzzleID: "classic_sudoku", puzzleName: "Classic Sudoku", level: .expert, won: false, elapsedSeconds: 210)
+    #expect(stats.totalWins == 1)
+    #expect(stats.totalLosses == 1)
+    #expect(stats.winRatePercent == 50)
+    #expect(stats.summaryRatio == "1W : 1L (50%)")
+    #expect(stats.history.count == 2)
 }

@@ -2,9 +2,9 @@ import SwiftUI
 
 /// Signature Neutron Binary — Dokus palette: Obsidian, Prussian Sapphire & Solar Gold.
 public enum PuzzleDesignTokens {
-    public static let minTapTarget: CGFloat = 48
-    public static let cardCornerRadius: CGFloat = 16
-    public static let sheetCornerRadius: CGFloat = 24
+    public static let minTapTarget: CGFloat = 44
+    public static let cardCornerRadius: CGFloat = 14
+    public static let sheetCornerRadius: CGFloat = 22
     public static let pillCornerRadius: CGFloat = 999
 
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0 Alabaster Vellum
@@ -18,5 +18,38 @@ public enum PuzzleDesignTokens {
     public enum AccessibilityMode: Sendable {
         case standardAA
         case highContrastAAA
+    }
+}
+
+/// Editorial compact button styles for Dokus.
+public struct DokusPrimaryButtonStyle: ButtonStyle {
+    public var tint: Color
+    public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .frame(minHeight: 40)
+            .background(tint.opacity(configuration.isPressed ? 0.82 : 1.0))
+            .foregroundStyle(.white)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+public struct DokusSecondaryButtonStyle: ButtonStyle {
+    public var tint: Color
+    public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.footnote.weight(.semibold))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .frame(minHeight: 36)
+            .background(tint.opacity(configuration.isPressed ? 0.20 : 0.11))
+            .foregroundStyle(tint)
+            .clipShape(RoundedRectangle(cornerRadius: 9))
     }
 }

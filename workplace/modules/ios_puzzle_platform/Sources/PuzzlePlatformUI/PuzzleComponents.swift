@@ -38,15 +38,16 @@ public struct LiveSolveTimerCard: View {
 
     public var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(puzzleName).font(.headline)
-                Text("No-Guessing Mode").font(.caption).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(puzzleName).font(.subheadline.weight(.semibold))
+                Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
             }
             Spacer()
             Text(formattedTime)
-                .font(.title3.monospacedDigit().weight(.bold))
+                .font(.callout.monospacedDigit().weight(.bold))
         }
-        .padding(16)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
         .background(PuzzleDesignTokens.surfacePrimaryLight)
         .clipShape(RoundedRectangle(cornerRadius: PuzzleDesignTokens.cardCornerRadius))
     }
@@ -73,9 +74,7 @@ public struct InteractiveTutorialOverlayCard: View {
             Text(step.prompt).font(.body)
             Text(step.explanation).font(.caption).foregroundStyle(.secondary)
             Button("Apply Guided Step", action: onConfirmStep)
-                .frame(minHeight: PuzzleDesignTokens.minTapTarget)
-                .buttonStyle(.borderedProminent)
-                .tint(PuzzleDesignTokens.accentBrandLight)
+                .buttonStyle(DokusPrimaryButtonStyle())
         }
         .padding(16)
         .clipShape(RoundedRectangle(cornerRadius: PuzzleDesignTokens.cardCornerRadius))
@@ -93,14 +92,14 @@ public struct VoiceCommandBar: View {
 
     public var body: some View {
         Button(action: onTapMic) {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 Image(systemName: isListening ? "waveform.circle.fill" : "mic.circle.fill")
-                    .font(.title2)
+                    .font(.body)
                 Text(isListening ? "Listening for puzzle or hint..." : "Ask Siri / Voice Hint")
-                    .font(.subheadline.weight(.medium))
+                    .font(.footnote.weight(.semibold))
             }
-            .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
-            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .padding(.horizontal, 14)
             .background(isListening ? PuzzleDesignTokens.voiceListeningPulse : PuzzleDesignTokens.accentBrandLight)
             .foregroundStyle(.white)
             .clipShape(Capsule())

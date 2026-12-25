@@ -595,6 +595,16 @@ public struct NumberGridGameView: View {
             }
         }
 
+        // 2x2 Sector check for Rondoku
+        if spec.puzzleID == "rondoku", spec.size == 4 {
+            let br = (row / 2) * 2, bc = (col / 2) * 2
+            for r in br..<(br + 2) {
+                for c in bc..<(bc + 2) where (r != row || c != col) && grid[r][c] == value {
+                    return "Sector Conflict: \(value) already appears in this 2×2 ring sector."
+                }
+            }
+        }
+
         // Killer Sudoku cage repeat & sum overflow guard
         if spec.puzzleID == "killer_sudoku",
            let cage = spec.killerCages.first(where: { $0.cells.contains(GridCoord(row, col)) }) {
@@ -1448,10 +1458,22 @@ public struct SamuraiSudokuGameView: View {
                     grids = spec.initialGrids
                     isSolved = false
                     hasRecordedOutcome = false
+                    hintsUsed = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     statusBanner = "Samurai grids reset."
                 }
+                .buttonStyle(DokusSecondaryButtonStyle())
+
+                Button("Erase") {
+                    applySamuraiDigit(0)
+                }
+                .buttonStyle(DokusSecondaryButtonStyle())
+
+                Button("Hint (\(maxHints - hintsUsed))") {
+                    applySamuraiHint()
+                }
+                .disabled(hintsUsed >= maxHints)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
@@ -1467,6 +1489,14 @@ public struct SamuraiSudokuGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Check All 5") {
+                    let emptyCount = grids.values.reduce(0) { acc, g in
+                        acc + g.reduce(0) { rAcc, row in rAcc + row.filter { $0 == 0 }.count }
+                    }
+                    if emptyCount > 0 {
+                        let res = RuleMessageStandard.incomplete(gameName: "Samurai Sudoku", emptyCount: emptyCount)
+                        statusBanner = res.errors.first ?? "Incomplete."
+                        return
+                    }
                     let raw = SudokuVariantValidators.validateSamuraiSudoku(grids)
                     let res = RuleMessageStandard.format(gameName: "Samurai Sudoku", result: raw)
                     isSolved = res.valid
@@ -1486,9 +1516,8 @@ public struct SamuraiSudokuGameView: View {
         }
     }
 
-    private func applySamuraiDigit(_ num: Int) {
-        guard let sel = selected else { return }
-        grids[sel.gridKey]?[sel.row][sel.col] = num
+    private func setSamuraiCell(gridKey: String, row: Int, col: Int, value: Int) {
+        grids[gridKey]?[row][col] = value
         // Propagate across shared 3x3 corner boxes
         let overlaps: [(String, Int, Int, String, Int, Int)] = [
             ("tl", 6, 6, "center", 0, 0),
@@ -1497,12 +1526,60 @@ public struct SamuraiSudokuGameView: View {
             ("br", 0, 0, "center", 6, 6),
         ]
         for (g1, r1, c1, g2, r2, c2) in overlaps {
-            if sel.gridKey == g1 && (r1..<(r1 + 3)).contains(sel.row) && (c1..<(c1 + 3)).contains(sel.col) {
-                grids[g2]?[r2 + (sel.row - r1)][c2 + (sel.col - c1)] = num
-            } else if sel.gridKey == g2 && (r2..<(r2 + 3)).contains(sel.row) && (c2..<(c2 + 3)).contains(sel.col) {
-                grids[g1]?[r1 + (sel.row - r2)][c1 + (sel.col - c2)] = num
+            if gridKey == g1 && (r1..<(r1 + 3)).contains(row) && (c1..<(c1 + 3)).contains(col) {
+                grids[g2]?[r2 + (row - r1)][c2 + (col - c1)] = value
+            } else if gridKey == g2 && (r2..<(r2 + 3)).contains(row) && (c2..<(c2 + 3)).contains(col) {
+                grids[g1]?[r1 + (row - r2)][c1 + (col - c2)] = value
             }
         }
-        statusBanner = "Placed \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
+    }
+
+    private func applySamuraiDigit(_ num: Int) {
+        guard let sel = selected else {
+            statusBanner = "Select an empty cell first."
+            return
+        }
+        if num != 0, let grid = grids[sel.gridKey] {
+            if grid[sel.row].enumerated().contains(where: { $0.offset != sel.col && $0.element == num }) {
+                statusBanner = "Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Row \(sel.row + 1)."
+                return
+            }
+            if (0..<9).contains(where: { $0 != sel.row && grid[$0][sel.col] == num }) {
+                statusBanner = "Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Col \(sel.col + 1)."
+                return
+            }
+            let br = (sel.row / 3) * 3, bc = (sel.col / 3) * 3
+            for r in br..<(br + 3) {
+                for c in bc..<(bc + 3) where (r != sel.row || c != sel.col) && grid[r][c] == num {
+                    statusBanner = "Conflict: \(num) already appears in this 3×3 box."
+                    return
+                }
+            }
+        }
+        setSamuraiCell(gridKey: sel.gridKey, row: sel.row, col: sel.col, value: num)
+        statusBanner = num == 0
+            ? "Cleared \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
+            : "Placed \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
+    }
+
+    private func applySamuraiHint() {
+        guard hintsUsed < maxHints else {
+            statusBanner = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
+            return
+        }
+        for key in ["center", "tl", "tr", "bl", "br"] {
+            guard let cur = grids[key], let sol = spec.solutionGrids[key] else { continue }
+            for r in 0..<9 {
+                for c in 0..<9 where cur[r][c] == 0 {
+                    let val = sol[r][c]
+                    hintsUsed += 1
+                    setSamuraiCell(gridKey: key, row: r, col: c, value: val)
+                    selected = (key, r, c)
+                    statusBanner = "Hint: placed \(val) in \(key.uppercased()) Row \(r + 1), Col \(c + 1) (\(maxHints - hintsUsed) left)."
+                    return
+                }
+            }
+        }
+        statusBanner = "No empty cells remaining — tap Check All 5!"
     }
 }

@@ -79,13 +79,31 @@ Visual assets (app icons, hero banners, category illustrations) are generated un
 - **Filter Capsules**: Human-readable `displayName` strings (zero `snake_case`), `chevron.down` / `Icons.Rounded.KeyboardArrowDown`, `11%` tinted capsule.
 - **Sectioned Grids & Hit Targets**: `9×9` grids use `2pt/2dp` inner spacing and `6pt/6dp` box gaps (`3,3,3 × 3,3,3`); `4×4` quadrants use `5pt/5dp` gaps (`2,2 × 2,2`). Thin `3–6pt/dp` edge lines sit inside `32pt/32dp` hit targets (`.contentShape(Rectangle())` / `Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp)`).
 
-## 5. Uniform Messaging, Stats & Legal Pages
+## 5. 3D Glass Surfaces, Beveled Boards, Striped Lists & Legal Cards
+
+### 5.1 3D Frosted-Glass Buttons (`DokusGlassSurface` / Compose Glass Surface)
+- **Glass Base**: `.ultraThinMaterial` (iOS) / translucent frosted surface (Android) layered under a diagonal `tint` gradient and a top-to-bottom specular white highlight.
+- **Dual Outlines & 3D Extruded Lip**: `1.5pt` top-lit inner specular `strokeBorder` + `1pt` outer `tint` stroke, anchored by a `3.5pt/3.5dp` extruded darker bottom lip (`1pt` when pressed) and `2.5pt/2.5dp` spring press depression (`scaleEffect(0.97)`).
+
+### 5.2 3D Board Frames, Tactile Tiles & Glossy Marbles
+- **3D Board Tablet (`Dokus3DBoardModifier`)**: Frosted `.ultraThinMaterial` container, `1.5pt` dual inner/outer outlines, `4pt` extruded bottom lip, and ambient shadow (`radius: 10, y: 5`).
+- **Lightweight 3D Tiles (`Dokus3DTileModifier`)**: Top-to-bottom specular sheen, `1pt` inner top highlight, `1–2pt` bottom lip, and crisp outer stroke — **without** per-cell offscreen `.shadow(...)` passes on unselected tiles so 81-cell and `21×21` (441-cell) grids remain 60fps.
+- **3D Glossy Marble Tokens**: 9-way maximally differentiable palette (Crimson `#DC2626`, Tangerine `#EA580C`, Canary `#FACC15`, Emerald `#16A34A`, Sky Cyan `#06B6D4`, Royal Cobalt `#1D4ED8`, Vivid Magenta `#EC4899`, Royal Violet `#7C3AED`, Charcoal `#374151`) rendered with off-center `RadialGradient` specular core, shaded lower-right rim, and neutral dark-slate keypad backing.
+
+### 5.3 Striped 3D Cards Across Lists, Rules & Legal Pages (`DokusStripedCardChrome`)
+- **Alternating Accent Stripes**: Even cards use Prussian Sapphire (`#0F4C81`), odd cards use Solar Gold (`#D97706`) with a `4.5pt/4.5dp` vertical left stripe, `11–12%` to `4%` diagonal tint wash over `.ultraThinMaterial`, `1.5pt` bottom lip, and `1pt` top-lit border.
+- **3D Embossed Typography**: Section and card titles use `.system(.subheadline, design: .rounded).weight(.bold)` (iOS) / rounded bold `titleSmall` (Android) with a subtle `0.5pt` depth shadow (`y: 1`); list dividers are hidden (`.listStyle(.plain)` + `.listRowSeparator(.hidden)`).
+- **Uniform Coverage**: Applied identically across **Discover**, **Play**, **Rules & Coach** (game selector, rules/setup, heuristics, walkthroughs, testing tier controls), **Privacy Policy**, and **Disclaimers & Terms of Use** (with `TabBanner` headers).
+
+## 6. Uniform Messaging, Hints, StoreKit 2 & Performance Standards
 
 - **Rule-Check Messaging**: `"[Display Name] — [Rule]: [1-based Row/Col Detail]."` and `"[Display Name] solved — all constraints verified."`.
+- **10-Hint Per-Game Cap**: All playable boards enforce `maxHints = 10`, display remaining count (`"Hint (N)"`), disable when exhausted, and reset on **Reset**, **New**, or level change.
+- **Automatic Payment Activation**: StoreKit 2 (`Transaction.updates` + `Transaction.currentEntitlements`) and Play Billing v7 automatically activate Pro and dismiss the paywall upon verified payment, renewal, or Ask-to-Buy approval, with a **Restore Purchases** action.
 - **Win:Loss Tracking**: `XW : YL (Z%)` capsule in hub header opening `PlayerHistoryView` / `PlayerHistoryScreen`.
-- **In-App Legal**: Dedicated **Privacy Policy**, **Disclaimers & Terms of Use**, and **Compliance & Accessibility** screens.
+- **Runtime Performance**: Solve timers isolate 1-second ticks inside `TimelineView(.periodic(...))` so puzzle grids never re-render per second; undo stacks are capped at `50` snapshots; level switching always generates a fresh `seed` + level-salted board.
 
-## 6. Verification Gates
-- **iOS**: `SwiftUI SnapshotTests` across Light, Dark, and AAA High-Contrast modes.
+## 7. Verification Gates
+- **iOS**: `SwiftUI SnapshotTests` across Light, Dark, and AAA High-Contrast modes + `swift test` across all 21 puzzles.
 - **Android**: `Roborazzi` / Compose screenshot parity tests across Light, Dark, and AAA modes.
 - **Contrast Gate**: Automated WCAG AA (`>= 4.5:1`) and AAA (`>= 7.0:1`) verification.

@@ -1331,7 +1331,18 @@ public enum PuzzleDeductionEngine {
             }
             rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
         case "rondoku":
-            rawResult = NumberGridValidators.validateLatinSquare(current)
+            var errors = NumberGridValidators.validateLatinSquare(current).errors
+            if current.count == 4 {
+                for br in stride(from: 0, to: 4, by: 2) {
+                    for bc in stride(from: 0, to: 4, by: 2) {
+                        let sector = (br..<(br + 2)).flatMap { r in (bc..<(bc + 2)).map { c in current[r][c] } }
+                        if Set(sector) != Set(1...4) {
+                            errors.append("Sector (\(br / 2 + 1),\(bc / 2 + 1)) must contain 1–4 without repeats.")
+                        }
+                    }
+                }
+            }
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
         default:
             rawResult = current == spec.solution
                 ? ValidationResult(valid: true)

@@ -160,6 +160,37 @@ struct TierAndQuotaBadge: View {
     }
 }
 
+struct DokusTabBanner: View {
+    let title: String
+    let subtitle: String
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Image("DokusHeroBanner")
+                .resizable()
+                .scaledToFill()
+                .frame(height: 54)
+                .clipped()
+            LinearGradient(colors: [.black.opacity(0.78), .black.opacity(0.25)], startPoint: .leading, endPoint: .trailing)
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(.headline.bold())
+                        .foregroundStyle(.white)
+                    Text(subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.72))
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 14)
+        }
+        .frame(height: 54)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal)
+    }
+}
+
 struct DiscoverPuzzlesView: View {
     @EnvironmentObject private var access: AppAccessState
     @State private var selectedVibe: PuzzleVibe? = nil
@@ -176,7 +207,9 @@ struct DiscoverPuzzlesView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 12) {
+            VStack(spacing: 10) {
+                DokusTabBanner(title: "Dokus", subtitle: "No-Guessing Logic • by Neutron Binary")
+
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         Menu {
@@ -277,7 +310,7 @@ struct DiscoverPuzzlesView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 8)
             }
-            .navigationTitle("Dokus")
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
                 PlayableGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
@@ -302,26 +335,7 @@ struct PlayHubView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                ZStack(alignment: .leading) {
-                    Image("DokusHeroBanner")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(height: 64)
-                        .clipped()
-                    LinearGradient(colors: [.black.opacity(0.75), .black.opacity(0.25)], startPoint: .leading, endPoint: .trailing)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Dokus • 18 No-Guessing Logic Games")
-                            .font(.subheadline.bold())
-                            .foregroundStyle(.white)
-                        Text("by Neutron Binary")
-                            .font(.caption2)
-                            .foregroundStyle(.white.opacity(0.70))
-                    }
-                    .padding(.horizontal, 12)
-                }
-                .frame(height: 64)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .padding(.horizontal)
+                DokusTabBanner(title: "Play", subtitle: "18 Logic Games • by Neutron Binary")
 
                 HStack {
                     Picker("Level", selection: $access.selectedDifficulty) {
@@ -372,7 +386,7 @@ struct PlayHubView: View {
                     }
                 }
             }
-            .navigationTitle("Play")
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
                 PlayableGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
@@ -399,7 +413,10 @@ struct RulesAndTutorialsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            VStack(spacing: 8) {
+                DokusTabBanner(title: "Rules & Coach", subtitle: "Guides, Tutorials & Legal • by Neutron Binary")
+
+                List {
                 Section("Select Game") {
                     Picker("Game", selection: $selectedID) {
                         ForEach(catalog.entries, id: \.id) { entry in
@@ -482,11 +499,10 @@ struct RulesAndTutorialsView: View {
                     }
                     .font(.caption)
                 }
+                .toolbar(.hidden, for: .navigationBar)
             }
-            .navigationTitle("Rules & Coach")
         }
     }
-}
 
 struct LegalDocumentView: View {
     let title: String

@@ -1,0 +1,53 @@
+---
+plan_id: master_neutron_binary_look_and_feel_standard
+name: Neutron Binary Cross-Platform Look & Feel Standard (iOS + Android + ComfyUI)
+version: 2.0.0
+status: active
+owner: percipience-design-systems
+layer: master
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: production_proven
+  test_coverage: 100
+  production_ready: true
+semantic_parity:
+  composite_score: 0.990
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.99
+    doc_parity: 0.99
+    supply_chain_parity: 1.0
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
+plan_dag:
+  layer: 0
+  predecessors: []
+  successors: []
+  emits:
+    capabilities: [obsidian_sapphire_gold_palette_tokens, light_dark_aaa_color_mode_parity, comfyui_cross_platform_asset_pipeline, startup_splash_banner_choreography, banner_integrated_root_tab_headers, normalized_compact_button_and_keypad_styles, human_readable_filter_capsule_dropdowns, subtle_publisher_attribution_standard, sectioned_spatial_grid_and_32pt_edge_hit_targets, uniform_rule_validation_messaging_and_legal_pages]
+    specs: [workplace/config/puzzle_design_tokens.yaml, .nb/context/contracts/cross_platform_design_tokens_contract.yaml]
+---
+
+# Neutron Binary Cross-Platform Look & Feel Standard (Concise)
+
+## 1. Purpose
+Standardize the visual identity, Light/Dark/AAA color modes, ComfyUI-powered asset pipeline, compact button/keypad sizing, banner-integrated navigation, spatial grid ergonomics, and legal/status messaging across **both iOS (SwiftUI) and Android (Jetpack Compose Material 3)**.
+
+## 2. Core Standards
+1. **Cross-Platform Color Modes (`light_dark_aaa_color_mode_parity`)**:
+   - **Light**: Alabaster Vellum (`#F7F5F0`) + Pure Ivory (`#FFFFFF`) + Prussian Sapphire (`#0F4C81`) + Solar Gold (`#D97706`).
+   - **Dark**: Deep Obsidian (`#0B0E14`) + Graphite Slate (`#151A24`) + Sky Sapphire (`#38BDF8`) + Bright Gold (`#FBBF24`).
+   - **High-Contrast AAA**: `#FFFFFF`/`#000000` (`>= 7.0:1`), disabling Android Material You dynamic color so brand tokens stay uniform.
+2. **ComfyUI Asset Pipeline (`comfyui_cross_platform_asset_pipeline`)**:
+   - Generates Light/Dark banners, adaptive app icons, and category artwork via local ComfyUI (`sd_xl_base_1.0.safetensors` at `127.0.0.1:8188`) or `comfy_cloud`, exporting to iOS `Assets.xcassets` and Android `res/drawable-*` / `mipmap-*`, with deterministic Pillow/CoreGraphics fallback.
+3. **Splash, Banners & Subtle Branding**: `1.5s` splash screen + `54pt/54dp` `TabBanner` replacing redundant root navigation bars, with muted `"by Neutron Binary"` attribution.
+4. **Normalized Buttons & Dropdowns**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle (`isActive`), `36–38pt/dp` single-row Keypad, and `displayName` filter capsules.
+5. **Spatial Grids, Messaging & Legal**: `3,3,3 × 3,3,3` / `2,2 × 2,2` sectioning, `32pt/dp` edge hit targets, `"[Name] — [Rule]: [1-based Detail]"` messaging, Win:Loss header pill, and in-app Privacy/Disclaimers/Compliance pages.

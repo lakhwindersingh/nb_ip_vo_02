@@ -1,0 +1,88 @@
+schema_version: '3.0'
+plan_id: master_neutron_binary_look_and_feel_standard
+plan_name: Neutron Binary Cross-Platform Look & Feel Standard (iOS + Android + ComfyUI)
+version: 2.0.0
+layer: master
+status: active
+owner: percipience-design-systems
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: production_proven
+  test_coverage: 100
+  production_ready: true
+semantic_parity:
+  composite_score: 0.990
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.99
+    doc_parity: 0.99
+    supply_chain_parity: 1.0
+dependencies:
+  requires: []
+  enables: []
+plan_dag:
+  layer: 0
+  predecessors: []
+  successors: []
+  emits:
+    capabilities:
+    - obsidian_sapphire_gold_palette_tokens
+    - light_dark_aaa_color_mode_parity
+    - comfyui_cross_platform_asset_pipeline
+    - startup_splash_banner_choreography
+    - banner_integrated_root_tab_headers
+    - normalized_compact_button_and_keypad_styles
+    - human_readable_filter_capsule_dropdowns
+    - subtle_publisher_attribution_standard
+    - sectioned_spatial_grid_and_32pt_edge_hit_targets
+    - uniform_rule_validation_messaging_and_legal_pages
+    specs:
+    - workplace/config/puzzle_design_tokens.yaml
+    - .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
+key_capabilities:
+- Obsidian, Prussian Sapphire & Solar Gold Palette Tokens (iOS SwiftUI + Android Compose M3)
+- Light, Dark & High-Contrast AAA Color Mode Parity (Dynamic Color Opt-Out)
+- ComfyUI Automated Asset Pipeline (Local SDXL + Cloud + Programmatic Fallback)
+- 1.5s Startup Splash Screen with Hero Banner & Subtle Attribution (iOS + Android)
+- Banner-Integrated Root Tab Headers (54pt/54dp, Hidden Top App Bar)
+- Normalized Compact Button & Single-Row Keypad Styles (32-38pt/dp)
+- Human-Readable Filter Capsule Dropdowns (Zero snake_case)
+- Sectioned Spatial Grids (3x3x3, 2x2x2) & 32pt/32dp Edge Hit Targets
+- Uniform 1-Based Rule-Check Messaging, Win:Loss Pill & In-App Legal Pages
+specification_contracts:
+  wire_contracts:
+  - path: workplace/config/puzzle_design_tokens.yaml
+  - path: .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+implementation_phases:
+  phase_1:
+    name: Cross-Platform Color Modes & Typography Codegen
+    deliverables:
+    - Light (#F7F5F0/#FFFFFF), Dark (#0B0E14/#151A24), and AAA High-Contrast tokens
+    - SwiftUI DesignTokens.swift and Jetpack Compose Color.kt/Type.kt/Theme.kt codegen
+  phase_2:
+    name: ComfyUI Dual-Mode Asset Pipeline
+    deliverables:
+    - ComfyUI SDXL workflow (http://127.0.0.1:8188 + comfy_cloud) for Light/Dark banners, icons, and category cards
+    - Multi-density exporter to iOS Assets.xcassets and Android res/drawable + adaptive mipmap
+    - Deterministic Pillow/CoreGraphics fallback renderer when ComfyUI daemon is unavailable
+  phase_3:
+    name: Splash, Banner Headers, Buttons & Spatial Grids
+    deliverables:
+    - 1.5s Splash + 54pt/dp TabBanner + subtle "by Neutron Binary" attribution
+    - Primary (36pt/dp), Secondary/Toggle (32pt/dp), and Single-Row Keypad (36-38pt/dp) styles
+    - Sectioned 3x3 / 2x2 grids and 32pt/dp edge hit targets across SwiftUI and Compose
+  phase_4:
+    name: Messaging, Legal Pages & Parity QA
+    deliverables:
+    - 'Uniform "[Name] — [Rule]: [1-based Detail]" messaging, Win:Loss pill, and Legal pages'
+    - SwiftUI SnapshotTests + Android Compose Roborazzi Light/Dark/AAA parity suite

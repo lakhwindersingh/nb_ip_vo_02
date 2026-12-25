@@ -1,0 +1,323 @@
+{
+  "plan_id": "master_neutron_binary_look_and_feel_standard",
+  "plan_dir": ".nb/plan/master/neutron-binary-app-look-and-feel-standard",
+  "total_items": 45,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "Obsidian, Prussian Sapphire & Solar Gold Palette Tokens (iOS SwiftUI + Android Compose M3)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "Light, Dark & High-Contrast AAA Color Mode Parity (Dynamic Color Opt-Out)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "ComfyUI Automated Asset Pipeline (Local SDXL + Cloud + Programmatic Fallback)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "1.5s Startup Splash Screen with Hero Banner & Subtle Attribution (iOS + Android)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "Banner-Integrated Root Tab Headers (54pt/54dp, Hidden Top App Bar)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "Normalized Compact Button & Single-Row Keypad Styles (32-38pt/dp)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "Human-Readable Filter Capsule Dropdowns (Zero snake_case)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "Sectioned Spatial Grids (3x3x3, 2x2x2) & 32pt/32dp Edge Hit Targets",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.key_capabilities",
+      "description": "Uniform 1-Based Rule-Check Messaging, Win:Loss Pill & In-App Legal Pages",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.emits",
+      "description": "obsidian_sapphire_gold_palette_tokens",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.emits",
+      "description": "light_dark_aaa_color_mode_parity",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "manifest.emits",
+      "description": "comfyui_cross_platform_asset_pipeline",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "manifest.emits",
+      "description": "startup_splash_banner_choreography",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "manifest.emits",
+      "description": "banner_integrated_root_tab_headers",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "manifest.emits",
+      "description": "normalized_compact_button_and_keypad_styles",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "manifest.emits",
+      "description": "human_readable_filter_capsule_dropdowns",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "manifest.emits",
+      "description": "subtle_publisher_attribution_standard",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "manifest.emits",
+      "description": "sectioned_spatial_grid_and_32pt_edge_hit_targets",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "manifest.emits",
+      "description": "uniform_rule_validation_messaging_and_legal_pages",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Cross-Platform Color Modes (`light_dark_aaa_color_mode_parity`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "**Light**: Alabaster Vellum (`#F7F5F0`) + Pure Ivory (`#FFFFFF`) + Prussian Sapphire (`#0F4C81`) + Solar Gold (`#D97706`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "**Dark**: Deep Obsidian (`#0B0E14`) + Graphite Slate (`#151A24`) + Sky Sapphire (`#38BDF8`) + Bright Gold (`#FBBF24`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "**High-Contrast AAA**: `#FFFFFF`/`#000000` (`>= 7.0:1`), disabling Android Material You dynamic color so brand tokens stay uniform.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "**ComfyUI Asset Pipeline (`comfyui_cross_platform_asset_pipeline`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "Generates Light/Dark banners, adaptive app icons, and category artwork via local ComfyUI (`sd_xl_base_1.0.safetensors` at `127.0.0.1:8188`) or `comfy_cloud`, exporting to iOS `Assets.xcassets` and Android `res/drawable-*` / `mipmap-*`, with deterministic Pillow/CoreGraphics fallback.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "concise.md",
+      "description": "**Splash, Banners & Subtle Branding**: `1.5s` splash screen + `54pt/54dp` `TabBanner` replacing redundant root navigation bars, with muted `\"by Neutron Binary\"` attribution.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "concise.md",
+      "description": "**Normalized Buttons & Dropdowns**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle (`isActive`), `36–38pt/dp` single-row Keypad, and `displayName` filter capsules.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "concise.md",
+      "description": "**Spatial Grids, Messaging & Legal**: `3,3,3 × 3,3,3` / `2,2 × 2,2` sectioning, `32pt/dp` edge hit targets, `\"[Name] — [Rule]: [1-based Detail]\"` messaging, Win:Loss header pill, and in-app Privacy/Disclaimers/Compliance pages.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "**Typography**: `SF Pro` + `SF Mono` (`tnum`) on iOS; `Google Sans / Roboto` + `Roboto Mono` (`fontFeatureSettings = \"tnum\"`) on Android.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "detailed.md",
+      "description": "**ComfyUI Endpoint**: Connects to local ComfyUI (`http://127.0.0.1:8188`, `sd_xl_base_1.0.safetensors`) or `comfy_cloud`, conditioned with deterministic seeds, brand hex color descriptors, and negative prompts (`text, watermark, letters, numbers, blurry`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "detailed.md",
+      "description": "**Dual-Mode Export**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "detailed.md",
+      "description": "**iOS (`App/Assets.xcassets/`)**: `AppIcon.appiconset` (`1024×1024`), `HeroBanner.imageset` (`1344×768`), and category `.imageset`s with Light + Dark appearance variants (`Any, Dark`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "detailed.md",
+      "description": "**Android (`res/`)**: Adaptive icon (`mipmap-xxxhdpi/ic_launcher_foreground.png` + `#0B0E14` background), `drawable-nodpi/` & `drawable-night-nodpi/` banners and category cards.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "detailed.md",
+      "description": "**Deterministic Fallback**: If the local ComfyUI daemon or cloud GPU is unavailable, a programmatic Pillow/CoreGraphics renderer produces exact vector-clean assets in the canonical palette so builds never block.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "**Primary Button**: `36pt`/`36dp` min height, `9pt`/`9dp` radius, `.footnote.weight(.semibold)` / `labelMedium`, single-line (`maxLines = 1`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "**Secondary / Toggle Button**: `32pt`/`32dp` min height, `8pt`/`8dp` radius, `.caption.weight(.semibold)` / `labelSmall`; `isActive` switches from `11%` tint fill to solid tint + white text.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "**Single-Row Keypad**: `HStack(spacing: 5)` / `Row(horizontalArrangement = Arrangement.spacedBy(5.dp))` with `36–38pt/dp` height and `tnum` digits.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "**Filter Capsules**: Human-readable `displayName` strings (zero `snake_case`), `chevron.down` / `Icons.Rounded.KeyboardArrowDown`, `11%` tinted capsule.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "**Sectioned Grids & Hit Targets**: `9×9` grids use `2pt/2dp` inner spacing and `6pt/6dp` box gaps (`3,3,3 × 3,3,3`); `4×4` quadrants use `5pt/5dp` gaps (`2,2 × 2,2`). Thin `3–6pt/dp` edge lines sit inside `32pt/32dp` hit targets (`.contentShape(Rectangle())` / `Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp)`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "**Rule-Check Messaging**: `\"[Display Name] — [Rule]: [1-based Row/Col Detail].\"` and `\"[Display Name] solved — all constraints verified.\"`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "**Win:Loss Tracking**: `XW : YL (Z%)` capsule in hub header opening `PlayerHistoryView` / `PlayerHistoryScreen`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "**In-App Legal**: Dedicated **Privacy Policy**, **Disclaimers & Terms of Use**, and **Compliance & Accessibility** screens.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "**iOS**: `SwiftUI SnapshotTests` across Light, Dark, and AAA High-Contrast modes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "**Android**: `Roborazzi` / Compose screenshot parity tests across Light, Dark, and AAA modes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "**Contrast Gate**: Automated WCAG AA (`>= 4.5:1`) and AAA (`>= 7.0:1`) verification.",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

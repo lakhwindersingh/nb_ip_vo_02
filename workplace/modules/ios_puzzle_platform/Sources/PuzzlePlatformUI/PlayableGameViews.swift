@@ -30,11 +30,14 @@ public struct PlayableGameHostView: View {
                 .pickerStyle(.segmented)
 
                 Button("New") {
-                    puzzleSeed &+= 1
+                    puzzleSeed = UInt64.random(in: 2...UInt64.max)
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
             }
             .padding(.horizontal)
+            .onChange(of: level) { _, _ in
+                puzzleSeed = UInt64.random(in: 2...UInt64.max)
+            }
 
             Group {
                 if entry.id == "nonograms" {

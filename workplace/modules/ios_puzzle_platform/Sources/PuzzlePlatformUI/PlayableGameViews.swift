@@ -104,8 +104,45 @@ public struct NumberGridGameView: View {
     private static let regionPalette: [Color] = [.teal, .orange, .purple, .blue, .green]
     private static let killerPalette: [Color] = [.teal, .amberFallback, .indigo, .pink]
     private static let colorkuColors: [Color] = [
-        .clear, .red, .orange, .yellow, .green, .mint, .teal, .blue, .indigo, .purple
+        .clear,
+        Color(red: 0.863, green: 0.149, blue: 0.149), // 1: Crimson Red
+        Color(red: 0.918, green: 0.345, blue: 0.047), // 2: Tangerine Orange
+        Color(red: 0.980, green: 0.800, blue: 0.082), // 3: Canary Gold
+        Color(red: 0.086, green: 0.639, blue: 0.290), // 4: Emerald Green
+        Color(red: 0.024, green: 0.714, blue: 0.831), // 5: Sky Cyan
+        Color(red: 0.114, green: 0.306, blue: 0.847), // 6: Royal Cobalt
+        Color(red: 0.925, green: 0.282, blue: 0.600), // 7: Vivid Magenta
+        Color(red: 0.486, green: 0.227, blue: 0.929), // 8: Royal Violet
+        Color(red: 0.216, green: 0.255, blue: 0.318), // 9: Charcoal Slate
     ]
+
+    @ViewBuilder
+    private func colorkuMarble(color: Color, size: CGFloat) -> some View {
+        ZStack {
+            Circle()
+                .fill(
+                    RadialGradient(
+                        colors: [Color.white.opacity(0.88), color, color.opacity(0.85)],
+                        center: UnitPoint(x: 0.32, y: 0.28),
+                        startRadius: size * 0.04,
+                        endRadius: size * 0.68
+                    )
+                )
+            Circle()
+                .fill(
+                    LinearGradient(
+                        colors: [Color.clear, Color.black.opacity(0.28)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            Circle()
+                .strokeBorder(Color.white.opacity(0.55), lineWidth: 1)
+                .overlay(Circle().stroke(Color.black.opacity(0.32), lineWidth: 0.75))
+        }
+        .frame(width: size, height: size)
+        .shadow(color: Color.black.opacity(0.26), radius: 2, x: 0, y: 1.5)
+    }
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -280,10 +317,7 @@ public struct NumberGridGameView: View {
                             applyInput(num)
                         } label: {
                             if spec.puzzleID == "colorku" {
-                                Circle()
-                                    .fill(colorkuColors[num])
-                                    .frame(width: 22, height: 22)
-                                    .overlay(Circle().stroke(Color.white.opacity(0.6), lineWidth: 1))
+                                colorkuMarble(color: Self.colorkuColors[num], size: 22)
                             } else if spec.puzzleID == "clues_by_sam" {
                                 Text(num == 1 ? "Innocent" : "Guilty")
                                     .font(.caption.weight(.semibold))
@@ -291,7 +325,13 @@ public struct NumberGridGameView: View {
                                 Text("\(num)")
                             }
                         }
-                        .buttonStyle(DokusKeypadButtonStyle())
+                        .buttonStyle(
+                            DokusKeypadButtonStyle(
+                                tint: spec.puzzleID == "colorku"
+                                    ? Color(red: 0.149, green: 0.196, blue: 0.275)
+                                    : PuzzleDesignTokens.accentBrandLight
+                            )
+                        )
                     }
                 }
                 .padding(.horizontal)
@@ -372,9 +412,7 @@ public struct NumberGridGameView: View {
 
                     if val != 0 {
                         if spec.puzzleID == "colorku" {
-                            Circle()
-                                .fill(Self.colorkuColors[val])
-                                .frame(width: cellSize * 0.62, height: cellSize * 0.62)
+                            colorkuMarble(color: Self.colorkuColors[val], size: cellSize * 0.66)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else if spec.puzzleID == "clues_by_sam" {
                             Text(val == 1 ? "I" : "G")
@@ -640,8 +678,12 @@ public struct NonogramGameView: View {
     @State private var status = "Tap cells to shade; tap again to mark X."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
-    @State private var elapsedSeconds = 0
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var gameStartDate = Date()
+    @State private var frozenElapsedSeconds: Int? = nil
+
+    private func elapsedNow() -> Int {
+        frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
+    }
 
     public init(spec: NonogramSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
@@ -651,7 +693,12 @@ public struct NonogramGameView: View {
 
     public var body: some View {
         VStack(spacing: 12) {
-            LiveSolveTimerCard(puzzleName: "Nonograms (Picross)", elapsedSeconds: elapsedSeconds)
+            LiveSolveTimerCard(
+                puzzleName: "Nonograms (Picross)",
+                startDate: gameStartDate,
+                isPaused: frozenElapsedSeconds != nil,
+                frozenSeconds: frozenElapsedSeconds
+            )
                 .padding(.horizontal)
             VStack(spacing: 4) {
                 HStack(spacing: 4) {
@@ -688,7 +735,6 @@ public struct NonogramGameView: View {
                                     }
                                 }
                                 .frame(width: 48, height: 48)
-                                .shadow(color: grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : Color.black.opacity(0.06), radius: 2, x: 0, y: 1.5)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -704,7 +750,8 @@ public struct NonogramGameView: View {
                     grid = spec.initialGrid
                     solved = false
                     hasRecordedOutcome = false
-                    elapsedSeconds = 0
+                    gameStartDate = Date()
+                    frozenElapsedSeconds = nil
                     status = "Board reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
@@ -713,7 +760,9 @@ public struct NonogramGameView: View {
                     grid = spec.solution
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(false, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(false, secs)
                     }
                     status = "Loss recorded. Solution revealed."
                 }
@@ -737,7 +786,9 @@ public struct NonogramGameView: View {
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(true, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(true, secs)
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nonograms (Picross)") : (res.errors.first ?? "Check clues.")
                 }
@@ -746,7 +797,6 @@ public struct NonogramGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
-        .onReceive(timer) { _ in if !solved { elapsedSeconds += 1 } }
     }
 }
 
@@ -759,8 +809,12 @@ public struct SlitherlinkGameView: View {
     @State private var status = "Tap edges to cycle: Line → × (eliminated) → Empty."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
-    @State private var elapsedSeconds = 0
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var gameStartDate = Date()
+    @State private var frozenElapsedSeconds: Int? = nil
+
+    private func elapsedNow() -> Int {
+        frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
+    }
 
     public init(spec: SlitherlinkSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
@@ -772,7 +826,12 @@ public struct SlitherlinkGameView: View {
 
     public var body: some View {
         VStack(spacing: 12) {
-            LiveSolveTimerCard(puzzleName: "Slitherlink", elapsedSeconds: elapsedSeconds)
+            LiveSolveTimerCard(
+                puzzleName: "Slitherlink",
+                startDate: gameStartDate,
+                isPaused: frozenElapsedSeconds != nil,
+                frozenSeconds: frozenElapsedSeconds
+            )
                 .padding(.horizontal)
             VStack(spacing: 0) {
                 ForEach(0...spec.rows, id: \.self) { r in
@@ -860,7 +919,8 @@ public struct SlitherlinkGameView: View {
                     edgeStates = initial
                     solved = false
                     hasRecordedOutcome = false
-                    elapsedSeconds = 0
+                    gameStartDate = Date()
+                    frozenElapsedSeconds = nil
                     status = "Loop reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
@@ -871,7 +931,9 @@ public struct SlitherlinkGameView: View {
                     edgeStates = sol
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(false, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(false, secs)
                     }
                     status = "Loss recorded. Loop revealed."
                 }
@@ -892,7 +954,9 @@ public struct SlitherlinkGameView: View {
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(true, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(true, secs)
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Slitherlink") : (res.errors.first ?? "Keep connecting.")
                 }
@@ -901,7 +965,6 @@ public struct SlitherlinkGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
-        .onReceive(timer) { _ in if !solved { elapsedSeconds += 1 } }
     }
 
     private func cycle(_ edge: GridEdge) {
@@ -918,8 +981,12 @@ public struct NurikabeGameView: View {
     @State private var status = "Tap unnumbered cells to shade the connected sea (no 2x2 blocks)."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
-    @State private var elapsedSeconds = 0
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var gameStartDate = Date()
+    @State private var frozenElapsedSeconds: Int? = nil
+
+    private func elapsedNow() -> Int {
+        frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
+    }
 
     public init(spec: NurikabeSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
@@ -929,7 +996,12 @@ public struct NurikabeGameView: View {
 
     public var body: some View {
         VStack(spacing: 12) {
-            LiveSolveTimerCard(puzzleName: "Nurikabe", elapsedSeconds: elapsedSeconds)
+            LiveSolveTimerCard(
+                puzzleName: "Nurikabe",
+                startDate: gameStartDate,
+                isPaused: frozenElapsedSeconds != nil,
+                frozenSeconds: frozenElapsedSeconds
+            )
                 .padding(.horizontal)
             VStack(spacing: 4) {
                 ForEach(0..<spec.rows, id: \.self) { r in
@@ -956,7 +1028,6 @@ public struct NurikabeGameView: View {
                                     }
                                 }
                                 .frame(width: 54, height: 54)
-                                .shadow(color: Color.black.opacity(shaded[r][c] == 1 ? 0.22 : 0.06), radius: 2, x: 0, y: 1.5)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -972,7 +1043,8 @@ public struct NurikabeGameView: View {
                     shaded = spec.initialShaded
                     solved = false
                     hasRecordedOutcome = false
-                    elapsedSeconds = 0
+                    gameStartDate = Date()
+                    frozenElapsedSeconds = nil
                     status = "Board reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
@@ -981,7 +1053,9 @@ public struct NurikabeGameView: View {
                     shaded = spec.solutionShaded
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(false, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(false, secs)
                     }
                     status = "Loss recorded. Sea revealed."
                 }
@@ -1004,7 +1078,9 @@ public struct NurikabeGameView: View {
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(true, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(true, secs)
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nurikabe") : (res.errors.first ?? "Check islands/2x2 blocks.")
                 }
@@ -1013,7 +1089,6 @@ public struct NurikabeGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
-        .onReceive(timer) { _ in if !solved { elapsedSeconds += 1 } }
     }
 }
 
@@ -1026,8 +1101,12 @@ public struct HashiGameView: View {
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
-    @State private var elapsedSeconds = 0
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var gameStartDate = Date()
+    @State private var frozenElapsedSeconds: Int? = nil
+
+    private func elapsedNow() -> Int {
+        frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
+    }
 
     private let adjacentPairs: [(a: GridCoord, b: GridCoord)]
 
@@ -1077,7 +1156,12 @@ public struct HashiGameView: View {
 
     public var body: some View {
         VStack(spacing: 12) {
-            LiveSolveTimerCard(puzzleName: "Hashi (Bridges)", elapsedSeconds: elapsedSeconds)
+            LiveSolveTimerCard(
+                puzzleName: "Hashi (Bridges)",
+                startDate: gameStartDate,
+                isPaused: frozenElapsedSeconds != nil,
+                frozenSeconds: frozenElapsedSeconds
+            )
                 .padding(.horizontal)
             VStack(spacing: 4) {
                 ForEach(0..<spec.rows, id: \.self) { r in
@@ -1167,7 +1251,8 @@ public struct HashiGameView: View {
                     bridgeCounts = initial
                     solved = false
                     hasRecordedOutcome = false
-                    elapsedSeconds = 0
+                    gameStartDate = Date()
+                    frozenElapsedSeconds = nil
                     status = "Bridges reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
@@ -1178,7 +1263,9 @@ public struct HashiGameView: View {
                     bridgeCounts = sol
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(false, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(false, secs)
                     }
                     status = "Loss recorded. Bridges revealed."
                 }
@@ -1205,7 +1292,9 @@ public struct HashiGameView: View {
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(true, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(true, secs)
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Hashi") : (res.errors.first ?? "Check bridge counts.")
                 }
@@ -1214,7 +1303,6 @@ public struct HashiGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
-        .onReceive(timer) { _ in if !solved { elapsedSeconds += 1 } }
     }
 }
 
@@ -1229,8 +1317,12 @@ public struct SamuraiSudokuGameView: View {
     @State private var statusBanner = "Tap any empty cell on the 21×21 Samurai grid."
     @State private var isSolved = false
     @State private var hasRecordedOutcome = false
-    @State private var elapsedSeconds = 0
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var gameStartDate = Date()
+    @State private var frozenElapsedSeconds: Int? = nil
+
+    private func elapsedNow() -> Int {
+        frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
+    }
 
     public init(spec: SamuraiSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
@@ -1255,7 +1347,12 @@ public struct SamuraiSudokuGameView: View {
 
     public var body: some View {
         VStack(spacing: 10) {
-            LiveSolveTimerCard(puzzleName: "Samurai Sudoku (21×21)", elapsedSeconds: elapsedSeconds)
+            LiveSolveTimerCard(
+                puzzleName: "Samurai Sudoku (21×21)",
+                startDate: gameStartDate,
+                isPaused: frozenElapsedSeconds != nil,
+                frozenSeconds: frozenElapsedSeconds
+            )
                 .padding(.horizontal)
 
             ScrollView([.horizontal, .vertical]) {
@@ -1307,7 +1404,8 @@ public struct SamuraiSudokuGameView: View {
                     grids = spec.initialGrids
                     isSolved = false
                     hasRecordedOutcome = false
-                    elapsedSeconds = 0
+                    gameStartDate = Date()
+                    frozenElapsedSeconds = nil
                     statusBanner = "Samurai grids reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
@@ -1316,7 +1414,9 @@ public struct SamuraiSudokuGameView: View {
                     grids = spec.solutionGrids
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(false, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(false, secs)
                     }
                     statusBanner = "Loss recorded. All 5 grids revealed."
                 }
@@ -1328,7 +1428,9 @@ public struct SamuraiSudokuGameView: View {
                     isSolved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
-                        onComplete?(true, elapsedSeconds)
+                        let secs = elapsedNow()
+                        frozenElapsedSeconds = secs
+                        onComplete?(true, secs)
                     }
                     statusBanner = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Samurai Sudoku") : (res.errors.first ?? "Check grids.")
                 }
@@ -1338,7 +1440,6 @@ public struct SamuraiSudokuGameView: View {
 
             Text(statusBanner).font(.footnote).foregroundStyle(isSolved ? .green : .secondary)
         }
-        .onReceive(timer) { _ in if !isSolved { elapsedSeconds += 1 } }
     }
 
     private func applySamuraiDigit(_ num: Int) {

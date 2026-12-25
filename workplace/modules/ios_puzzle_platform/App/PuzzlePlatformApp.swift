@@ -384,7 +384,7 @@ struct DiscoverPuzzlesView: View {
 
 struct PlayHubView: View {
     @EnvironmentObject private var access: AppAccessState
-    private let catalog = PuzzleCatalog()
+    private let catalog = PuzzleCatalog.shared
 
     var body: some View {
         NavigationStack {
@@ -462,8 +462,8 @@ struct PlayHubView: View {
 
 struct RulesAndTutorialsView: View {
     @EnvironmentObject private var access: AppAccessState
-    private let catalog = PuzzleCatalog()
-    private let coach = TutorialCoach()
+    private let catalog = PuzzleCatalog.shared
+    private let coach = TutorialCoach.shared
     @State private var selectedID = "classic_sudoku"
 
     var body: some View {

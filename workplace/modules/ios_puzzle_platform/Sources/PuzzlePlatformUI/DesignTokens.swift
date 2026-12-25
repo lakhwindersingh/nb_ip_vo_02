@@ -32,28 +32,48 @@ public struct DokusPrimaryButtonStyle: ButtonStyle {
             .lineLimit(1)
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(minHeight: 38)
+            .padding(.vertical, 6)
+            .frame(minHeight: 36)
             .background(tint.opacity(configuration.isPressed ? 0.82 : 1.0))
             .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: 9))
     }
 }
 
 public struct DokusSecondaryButtonStyle: ButtonStyle {
     public var tint: Color
-    public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
+    public var isActive: Bool
+    public init(tint: Color = PuzzleDesignTokens.accentBrandLight, isActive: Bool = false) {
+        self.tint = tint
+        self.isActive = isActive
+    }
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.caption.weight(.semibold))
             .lineLimit(1)
             .minimumScaleFactor(0.85)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 7)
-            .frame(minHeight: 34)
-            .background(tint.opacity(configuration.isPressed ? 0.20 : 0.11))
-            .foregroundStyle(tint)
-            .clipShape(RoundedRectangle(cornerRadius: 9))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .frame(minHeight: 32)
+            .background(isActive ? tint : tint.opacity(configuration.isPressed ? 0.20 : 0.11))
+            .foregroundStyle(isActive ? .white : tint)
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+}
+
+public struct DokusKeypadButtonStyle: ButtonStyle {
+    public var tint: Color
+    public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.monospacedDigit().weight(.semibold))
+            .padding(.horizontal, 4)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 36, maxHeight: 38)
+            .background(tint.opacity(configuration.isPressed ? 0.80 : 1.0))
+            .foregroundStyle(.white)
+            .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }

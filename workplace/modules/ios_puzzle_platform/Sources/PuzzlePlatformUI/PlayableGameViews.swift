@@ -126,17 +126,20 @@ public struct NumberGridGameView: View {
                 LiveSolveTimerCard(puzzleName: entry.name, elapsedSeconds: elapsedSeconds)
                     .padding(.horizontal)
 
-                // Controls Bar
-                HStack(spacing: 6) {
-                    Toggle("Notes", isOn: $pencilMode)
-                        .toggleStyle(.button)
-                        .font(.caption.weight(.semibold))
-                        .tint(PuzzleDesignTokens.accentBrandLight)
-                    Toggle("AAA", isOn: $highContrast)
-                        .toggleStyle(.button)
-                        .font(.caption.weight(.semibold))
-                        .tint(.primary)
+                // Controls Bar (uniform 32pt compact controls)
+                HStack(spacing: 5) {
+                    Button("Notes") {
+                        pencilMode.toggle()
+                    }
+                    .buttonStyle(DokusSecondaryButtonStyle(isActive: pencilMode))
+
+                    Button("AAA") {
+                        highContrast.toggle()
+                    }
+                    .buttonStyle(DokusSecondaryButtonStyle(tint: .primary, isActive: highContrast))
+
                     Spacer()
+
                     Button("Undo") {
                         if let prev = undoStack.popLast() {
                             grid = prev
@@ -145,11 +148,13 @@ public struct NumberGridGameView: View {
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
                     .disabled(undoStack.isEmpty)
+
                     Button("Erase") {
                         eraseSelected()
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
                     .disabled(selectedCell == nil)
+
                     Button("Give Up") {
                         grid = spec.solution
                         if !hasRecordedOutcome {
@@ -159,6 +164,7 @@ public struct NumberGridGameView: View {
                         statusBanner = "Loss recorded. Solution revealed."
                     }
                     .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+
                     Button("Reset") {
                         grid = spec.initialGrid
                         undoStack.removeAll()
@@ -228,30 +234,26 @@ public struct NumberGridGameView: View {
                     }
                 }
 
-                // Number / Color Pad
+                // Compact Single-Row Number / Color Pad
                 let maxDigit = spec.puzzleID == "kakuro" ? 9 : (spec.puzzleID == "clues_by_sam" ? 2 : spec.size)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: min(maxDigit, 5)), spacing: 6) {
+                HStack(spacing: 5) {
                     ForEach(1...maxDigit, id: \.self) { num in
                         Button {
                             applyInput(num)
                         } label: {
-                            Group {
-                                if spec.puzzleID == "colorku" {
-                                    Circle()
-                                        .fill(colorkuColors[num])
-                                        .frame(width: 24, height: 24)
-                                        .overlay(Circle().stroke(Color.primary.opacity(0.3), lineWidth: 1))
-                                } else if spec.puzzleID == "clues_by_sam" {
-                                    Text(num == 1 ? "Innocent" : "Guilty")
-                                        .font(.caption.weight(.semibold))
-                                } else {
-                                    Text("\(num)").font(.subheadline.monospacedDigit().weight(.bold))
-                                }
+                            if spec.puzzleID == "colorku" {
+                                Circle()
+                                    .fill(colorkuColors[num])
+                                    .frame(width: 22, height: 22)
+                                    .overlay(Circle().stroke(Color.white.opacity(0.6), lineWidth: 1))
+                            } else if spec.puzzleID == "clues_by_sam" {
+                                Text(num == 1 ? "Innocent" : "Guilty")
+                                    .font(.caption.weight(.semibold))
+                            } else {
+                                Text("\(num)")
                             }
-                            .frame(maxWidth: .infinity, minHeight: 40)
-                            .contentShape(Rectangle())
                         }
-                        .buttonStyle(DokusPrimaryButtonStyle())
+                        .buttonStyle(DokusKeypadButtonStyle())
                     }
                 }
                 .padding(.horizontal)
@@ -1123,13 +1125,12 @@ public struct SamuraiSudokuGameView: View {
             }
             .frame(maxHeight: 340)
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 5), spacing: 6) {
+            HStack(spacing: 5) {
                 ForEach(1...9, id: \.self) { num in
                     Button("\(num)") {
                         applySamuraiDigit(num)
                     }
-                    .frame(maxWidth: .infinity)
-                    .buttonStyle(DokusPrimaryButtonStyle())
+                    .buttonStyle(DokusKeypadButtonStyle())
                 }
             }
             .padding(.horizontal)

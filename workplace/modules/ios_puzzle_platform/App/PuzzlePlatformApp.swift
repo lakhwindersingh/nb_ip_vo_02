@@ -539,69 +539,135 @@ struct RulesAndTutorialsView: View {
                 DokusTabBanner(title: "Rules & Coach", subtitle: "Guides, Tutorials & Legal • by Neutron Binary")
 
                 List {
-                Section("Select Game") {
-                    Picker("Game", selection: $selectedID) {
-                        ForEach(catalog.entries, id: \.id) { entry in
-                            Text(entry.name).tag(entry.id)
-                        }
-                    }
-                }
-
-                if let spec = catalog.rules(for: selectedID) {
-                    Section("Rules & Setup") {
-                        Text(spec.gridSetup).font(.subheadline)
-                        ForEach(spec.winConditions, id: \.self) { win in
-                            Label(win, systemImage: "checkmark.circle")
-                        }
-                        ForEach(spec.forbiddenStates, id: \.self) { bad in
-                            Label(bad, systemImage: "xmark.octagon").foregroundStyle(.red)
-                        }
-                    }
-
-                    Section("No-Guessing Strategy") {
-                        ForEach(spec.heuristics, id: \.name) { tip in
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(tip.name).font(.headline)
-                                Text(tip.description).font(.subheadline).foregroundStyle(.secondary)
+                    Section {
+                        Picker("Game", selection: $selectedID) {
+                            ForEach(catalog.entries, id: \.id) { entry in
+                                Text(entry.name).tag(entry.id)
                             }
                         }
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .modifier(DokusStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: {
+                        rulesSectionHeader("Select Game")
                     }
-                }
 
-                let steps = coach.walkthrough(for: selectedID)
-                if !steps.isEmpty {
-                    Section("AI Guided Walkthrough") {
-                        ForEach(steps) { step in
-                            InteractiveTutorialOverlayCard(step: step) {}
+                    if let spec = catalog.rules(for: selectedID) {
+                        Section {
+                            Text(spec.gridSetup)
+                                .font(.subheadline)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .modifier(DokusStripedCardChrome(index: 0))
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            ForEach(Array(spec.winConditions.enumerated()), id: \.offset) { idx, win in
+                                Label(win, systemImage: "checkmark.circle.fill")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.primary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .modifier(DokusStripedCardChrome(index: idx + 1))
+                                    .listRowSeparator(.hidden)
+                                    .listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+
+                            ForEach(Array(spec.forbiddenStates.enumerated()), id: \.offset) { idx, bad in
+                                Label(bad, systemImage: "xmark.octagon.fill")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.red)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .modifier(DokusStripedCardChrome(index: spec.winConditions.count + idx + 1))
+                                    .listRowSeparator(.hidden)
+                                    .listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                        } header: {
+                            rulesSectionHeader("Rules & Setup")
+                        }
+
+                        Section {
+                            ForEach(Array(spec.heuristics.enumerated()), id: \.element.name) { idx, tip in
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(tip.name)
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                        .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                    Text(tip.description)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .modifier(DokusStripedCardChrome(index: idx))
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                        } header: {
+                            rulesSectionHeader("No-Guessing Strategy")
                         }
                     }
-                }
 
-                Section("Privacy, Disclaimers & Documentation") {
-                    NavigationLink("Privacy Policy") {
-                        LegalDocumentView(
-                            title: "Privacy Policy",
-                            sections: [
-                                ("1. On-Device Architecture", "Dokus is engineered around local, on-device processing. Your puzzle boards, solve timers, daily streaks, and voice or camera inputs remain on your device by default."),
-                                ("2. Data We Do Not Collect", "No raw voice transcripts leave your device (Siri App Intents & Gemini App Functions run locally). No camera or screenshot OCR images are uploaded to cloud servers. Dokus contains zero third-party ad SDKs or cross-app tracking."),
-                                ("3. On-Device PII Redaction", "Before any OCR caption or diagnostic note is stored locally, PrivacyRedactor automatically strips email addresses and phone numbers on-device."),
-                                ("4. Optional Permissions", "Camera/Photos (only for scanning physical puzzles), Calendar/Reminders (only for scheduling 5-minute daily logic breaks), and Siri/Assistant (only for hands-free discovery and hints)."),
-                                ("5. Local Storage & StoreKit 2", "Game state, pencilmarks, Win:Loss history, and daily 3-play quotas are stored locally. Pro purchases are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details."),
-                                ("6. App Store Privacy Summary", "Data Not Collected / Data Not Linked to You for core offline gameplay and on-device OCR.")
-                            ]
-                        )
+                    let steps = coach.walkthrough(for: selectedID)
+                    if !steps.isEmpty {
+                        Section {
+                            ForEach(Array(steps.enumerated()), id: \.element.id) { idx, step in
+                                InteractiveTutorialOverlayCard(step: step) {}
+                                    .modifier(DokusStripedCardChrome(index: idx))
+                                    .listRowSeparator(.hidden)
+                                    .listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                        } header: {
+                            rulesSectionHeader("AI Guided Walkthrough")
+                        }
                     }
-                    NavigationLink("Disclaimers & Terms of Use") {
-                        LegalDocumentView(
-                            title: "Disclaimers & Terms",
-                            sections: [
-                                ("1. Third-Party Trademarks & Portals", "KenKen® / CalcuDoku, The New York Times (Pips, Wordle, Connections), Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Dokus and Neutron Binary are not affiliated with, endorsed by, or sponsored by these publishers."),
-                                ("2. External Links", "External portal links open in your system browser and are governed by each provider's own terms and privacy policies."),
-                                ("3. Gameplay & OCR Accuracy", "Built-in puzzles, validators, and AI Tutorial Coach hints are deterministically verified. Always review OCR-scanned clues in the diff review sheet before solving."),
-                                ("4. Free & Pro Tier Terms", "Free Tier includes 9 core games with up to 3 plays per game per day. Dokus Pro unlocks all 18 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
-                                ("5. Limitation of Liability", "Dokus is provided \"as is\" for entertainment and cognitive training without warranties of uninterrupted availability.")
-                            ]
-                        )
+
+                    Section {
+                        NavigationLink {
+                            LegalDocumentView(
+                                title: "Privacy Policy",
+                                sections: [
+                                    ("1. On-Device Architecture", "Dokus is engineered around local, on-device processing. Your puzzle boards, solve timers, daily streaks, and voice or camera inputs remain on your device by default."),
+                                    ("2. Data We Do Not Collect", "No raw voice transcripts leave your device (Siri App Intents & Gemini App Functions run locally). No camera or screenshot OCR images are uploaded to cloud servers. Dokus contains zero third-party ad SDKs or cross-app tracking."),
+                                    ("3. On-Device PII Redaction", "Before any OCR caption or diagnostic note is stored locally, PrivacyRedactor automatically strips email addresses and phone numbers on-device."),
+                                    ("4. Optional Permissions", "Camera/Photos (only for scanning physical puzzles), Calendar/Reminders (only for scheduling 5-minute daily logic breaks), and Siri/Assistant (only for hands-free discovery and hints)."),
+                                    ("5. Local Storage & StoreKit 2", "Game state, pencilmarks, Win:Loss history, and daily 3-play quotas are stored locally. Pro purchases are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details."),
+                                    ("6. App Store Privacy Summary", "Data Not Collected / Data Not Linked to You for core offline gameplay and on-device OCR.")
+                                ]
+                            )
+                        } label: {
+                            Text("Privacy Policy")
+                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                        }
+                        .modifier(DokusStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                        NavigationLink {
+                            LegalDocumentView(
+                                title: "Disclaimers & Terms",
+                                sections: [
+                                    ("1. Third-Party Trademarks & Portals", "KenKen® / CalcuDoku, The New York Times (Pips, Wordle, Connections), Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Dokus and Neutron Binary are not affiliated with, endorsed by, or sponsored by these publishers."),
+                                    ("2. External Links", "External portal links open in your system browser and are governed by each provider's own terms and privacy policies."),
+                                    ("3. Gameplay & OCR Accuracy", "Built-in puzzles, validators, and AI Tutorial Coach hints are deterministically verified. Always review OCR-scanned clues in the diff review sheet before solving."),
+                                    ("4. Free & Pro Tier Terms", "Free Tier includes core games with up to 3 plays per game per day. Dokus Pro unlocks all 21 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
+                                    ("5. Limitation of Liability", "Dokus is provided \"as is\" for entertainment and cognitive training without warranties of uninterrupted availability.")
+                                ]
+                            )
+                        } label: {
+                            Text("Disclaimers & Terms of Use")
+                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                        }
+                        .modifier(DokusStripedCardChrome(index: 1))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: {
+                        rulesSectionHeader("Privacy, Disclaimers & Documentation")
                     }
                     NavigationLink("Compliance & Accessibility") {
                         LegalDocumentView(
@@ -615,27 +681,106 @@ struct RulesAndTutorialsView: View {
                     }
                     HStack {
                         Text("Tier Mode (Testing)")
+                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         Spacer()
                         Picker("Tier", selection: $access.entitlement) {
                             Text("Free (3/day)").tag(EntitlementTier.free)
-                            Text("Pro (All 18)").tag(EntitlementTier.pro)
+                            Text("Pro (All 21)").tag(EntitlementTier.pro)
                         }
                         .pickerStyle(.segmented)
                         .frame(maxWidth: 190)
                     }
+                    .modifier(DokusStripedCardChrome(index: 0))
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
                     HStack {
                         Text("Dokus v1.0")
+                            .font(.system(.caption, design: .rounded).weight(.semibold))
                         Spacer()
                         Text("by Neutron Binary")
                             .foregroundStyle(.secondary)
                     }
                     .font(.caption)
+                    .modifier(DokusStripedCardChrome(index: 1))
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                 }
-                .toolbar(.hidden, for: .navigationBar)
+                .listStyle(.plain)
             }
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
+
+    private func rulesSectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+    }
 }
+
+struct DokusStripedCardChrome: ViewModifier {
+    let index: Int
+
+    private var stripeColor: Color {
+        index.isMultiple(of: 2)
+            ? PuzzleDesignTokens.accentBrandLight
+            : PuzzleDesignTokens.accentGold
+    }
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        content
+            .padding(.leading, 14)
+            .padding(.trailing, 12)
+            .padding(.vertical, 10)
+            .background {
+                ZStack {
+                    shape.fill(.ultraThinMaterial)
+                    shape.fill(
+                        LinearGradient(
+                            colors: [
+                                stripeColor.opacity(index.isMultiple(of: 2) ? 0.11 : 0.12),
+                                stripeColor.opacity(0.04),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                }
+            }
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(
+                        LinearGradient(
+                            colors: [stripeColor, stripeColor.opacity(0.75)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(width: 4.5)
+            }
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(stripeColor.opacity(0.22))
+                    .frame(height: 1.5)
+            }
+            .overlay {
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ),
+                    lineWidth: 1
+                )
+            }
+            .clipShape(shape)
+            .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
+    }
 }
 
 struct LegalDocumentView: View {
@@ -731,7 +876,6 @@ struct DokusStripedGameCard: View {
     }
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         HStack(spacing: 12) {
             if let thumbnailName {
                 Image(thumbnailName)
@@ -766,51 +910,6 @@ struct DokusStripedGameCard: View {
                 }
             }
         }
-        .padding(.leading, 14)
-        .padding(.trailing, 12)
-        .padding(.vertical, 10)
-        .background {
-            ZStack {
-                shape.fill(.ultraThinMaterial)
-                shape.fill(
-                    LinearGradient(
-                        colors: [
-                            stripeColor.opacity(index.isMultiple(of: 2) ? 0.11 : 0.12),
-                            stripeColor.opacity(0.04),
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-            }
-        }
-        .overlay(alignment: .leading) {
-            Rectangle()
-                .fill(
-                    LinearGradient(
-                        colors: [stripeColor, stripeColor.opacity(0.75)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-                .frame(width: 4.5)
-        }
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(stripeColor.opacity(0.22))
-                .frame(height: 1.5)
-        }
-        .overlay {
-            shape.strokeBorder(
-                LinearGradient(
-                    colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                ),
-                lineWidth: 1
-            )
-        }
-        .clipShape(shape)
-        .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
+        .modifier(DokusStripedCardChrome(index: index))
     }
 }

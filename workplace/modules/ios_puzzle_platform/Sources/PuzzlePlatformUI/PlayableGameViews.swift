@@ -38,22 +38,22 @@ public struct PlayableGameHostView: View {
 
             Group {
                 if entry.id == "nonograms" {
-                    NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level)) { won, secs in
+                    NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("nonograms-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "slitherlink" {
-                    SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level)) { won, secs in
+                    SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("slitherlink-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "nurikabe" {
-                    NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level)) { won, secs in
+                    NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("nurikabe-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "hashi" {
-                    HashiGameView(spec: PlayableLibrary.hashiSpec(level: level)) { won, secs in
+                    HashiGameView(spec: PlayableLibrary.hashiSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("hashi-\(level.rawValue)-\(puzzleSeed)")

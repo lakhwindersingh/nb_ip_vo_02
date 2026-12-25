@@ -21,7 +21,70 @@ public enum PuzzleDesignTokens {
     }
 }
 
-/// Editorial compact button styles for Dokus.
+/// Shared frosted-glass chrome with specular top sheen, rim border, and tactile press feedback.
+private struct DokusGlassSurface: ViewModifier {
+    let tint: Color
+    let cornerRadius: CGFloat
+    let isFilled: Bool
+    let isPressed: Bool
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background {
+                ZStack {
+                    shape.fill(.ultraThinMaterial)
+                    shape.fill(
+                        LinearGradient(
+                            colors: isFilled
+                                ? [tint.opacity(isPressed ? 0.72 : 0.88), tint.opacity(isPressed ? 0.84 : 0.72)]
+                                : [tint.opacity(isPressed ? 0.22 : 0.14), tint.opacity(isPressed ? 0.14 : 0.06)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    // Specular glass highlight across the upper edge
+                    shape.fill(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(isFilled ? 0.34 : 0.42),
+                                Color.white.opacity(0.06),
+                                Color.clear,
+                                Color.white.opacity(isFilled ? 0.10 : 0.14),
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                }
+            }
+            .overlay {
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(isFilled ? 0.58 : 0.65),
+                            tint.opacity(isFilled ? 0.30 : 0.28),
+                            Color.white.opacity(0.22),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+            }
+            .clipShape(shape)
+            .shadow(
+                color: (isFilled ? tint.opacity(0.26) : Color.black.opacity(0.09)),
+                radius: isPressed ? 2 : 6,
+                x: 0,
+                y: isPressed ? 1 : 3
+            )
+            .scaleEffect(isPressed ? 0.96 : 1.0)
+            .animation(.spring(response: 0.22, dampingFraction: 0.75), value: isPressed)
+    }
+}
+
+/// Editorial compact glassy button styles for Dokus.
 public struct DokusPrimaryButtonStyle: ButtonStyle {
     public var tint: Color
     public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
@@ -34,9 +97,8 @@ public struct DokusPrimaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .frame(minHeight: 36)
-            .background(tint.opacity(configuration.isPressed ? 0.82 : 1.0))
             .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 9))
+            .modifier(DokusGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
@@ -56,9 +118,8 @@ public struct DokusSecondaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
             .frame(minHeight: 32)
-            .background(isActive ? tint : tint.opacity(configuration.isPressed ? 0.20 : 0.11))
             .foregroundStyle(isActive ? .white : tint)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .modifier(DokusGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
@@ -72,8 +133,7 @@ public struct DokusKeypadButtonStyle: ButtonStyle {
             .padding(.horizontal, 4)
             .padding(.vertical, 4)
             .frame(maxWidth: .infinity, minHeight: 36, maxHeight: 38)
-            .background(tint.opacity(configuration.isPressed ? 0.80 : 1.0))
             .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .modifier(DokusGlassSurface(tint: tint, cornerRadius: 9, isFilled: true, isPressed: configuration.isPressed))
     }
 }

@@ -261,4 +261,32 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(s1.solution != s2.solution)
     #expect(PuzzleDeductionEngine.validateNumberBoard(spec: s1, current: s1.solution).valid)
     #expect(PuzzleDeductionEngine.validateNumberBoard(spec: s2, current: s2.solution).valid)
+
+    let k1 = PlayableLibrary.numberSpec(for: "kakuro", level: .beginner, seed: 10)!
+    let k2 = PlayableLibrary.numberSpec(for: "kakuro", level: .beginner, seed: 99)!
+    #expect(k1.solution != k2.solution)
+    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: k1, current: k1.solution).valid)
+    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: k2, current: k2.solution).valid)
+
+    let kk1 = PlayableLibrary.numberSpec(for: "kenken", level: .intermediate, seed: 10)!
+    let kk2 = PlayableLibrary.numberSpec(for: "kenken", level: .intermediate, seed: 99)!
+    #expect(kk1.solution != kk2.solution || kk1.kenKenCages.map(\.cells) != kk2.kenKenCages.map(\.cells))
+    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: kk1, current: kk1.solution).valid)
+    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: kk2, current: kk2.solution).valid)
+
+    let n1 = PlayableLibrary.nonogramSpec(level: .beginner, seed: 10)
+    let n2 = PlayableLibrary.nonogramSpec(level: .beginner, seed: 11)
+    #expect(n1.solution != n2.solution)
+
+    let sl1 = PlayableLibrary.slitherlinkSpec(level: .beginner, seed: 10)
+    let sl2 = PlayableLibrary.slitherlinkSpec(level: .beginner, seed: 11)
+    #expect(sl1.solutionEdges != sl2.solutionEdges || sl1.clues != sl2.clues)
+
+    let nu1 = PlayableLibrary.nurikabeSpec(level: .beginner, seed: 10)
+    let nu2 = PlayableLibrary.nurikabeSpec(level: .beginner, seed: 11)
+    #expect(nu1.solutionShaded != nu2.solutionShaded)
+
+    let h1 = PlayableLibrary.hashiSpec(level: .beginner, seed: 10)
+    let h2 = PlayableLibrary.hashiSpec(level: .beginner, seed: 11)
+    #expect(h1.islands != h2.islands || h1.solutionBridges.map(\.a) != h2.solutionBridges.map(\.a))
 }

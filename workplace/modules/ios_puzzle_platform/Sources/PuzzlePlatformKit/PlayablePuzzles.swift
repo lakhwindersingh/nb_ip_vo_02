@@ -640,32 +640,48 @@ public enum PlayableLibrary {
     }()
 
     private static func applyDifficulty(_ spec: NumberPuzzleSpec, level: DifficultyLevel, seed: UInt64 = 1) -> NumberPuzzleSpec {
-        // Kakuro: Beginner = 2 missing, Intermediate = 4 missing, Expert = all white cells empty
+        var rng = SeededRandomGenerator(seed: seed)
+
+        // Kakuro: seeded non-repeating digit assignment + dynamic clue sums + seeded masking
         if spec.puzzleID == "kakuro" {
-            var masked = spec.solution
-            switch level {
-            case .beginner:
-                masked[1][1] = 0
-                masked[3][3] = 0
-            case .intermediate:
-                masked[1][1] = 0
-                masked[2][2] = 0
-                masked[3][2] = 0
-                masked[3][3] = 0
-            case .expert:
-                masked = Array(repeating: Array(repeating: 0, count: spec.size), count: spec.size)
+            var pool = Array(1...9)
+            pool.shuffle(using: &rng)
+            var sol = spec.solution
+            let whiteCoords = [
+                GridCoord(1, 1), GridCoord(1, 2),
+                GridCoord(2, 1), GridCoord(2, 2), GridCoord(2, 3),
+                GridCoord(3, 2), GridCoord(3, 3), GridCoord(3, 4),
+            ]
+            // Assign distinct digits to intersecting runs:
+            // Row 1 (2): [1,1],[1,2]; Row 2 (3): [2,1],[2,2],[2,3]; Row 3 (3): [3,2],[3,3],[3,4]
+            // Use pool[0..7] -> guaranteed all 8 white cells are distinct in 1..9 so NO run can ever repeat!
+            for (idx, coord) in whiteCoords.enumerated() {
+                sol[coord.row][coord.col] = pool[idx]
+            }
+            let clues = [
+                KakuroClueCell(0, 1, down: sol[1][1] + sol[2][1]),
+                KakuroClueCell(0, 2, down: sol[1][2] + sol[2][2] + sol[3][2]),
+                KakuroClueCell(1, 0, across: sol[1][1] + sol[1][2]),
+                KakuroClueCell(1, 3, down: sol[2][3] + sol[3][3]),
+                KakuroClueCell(2, 0, across: sol[2][1] + sol[2][2] + sol[2][3]),
+                KakuroClueCell(2, 4, down: sol[3][4]),
+                KakuroClueCell(3, 1, across: sol[3][2] + sol[3][3] + sol[3][4]),
+            ]
+            var masked = sol
+            let removeCount = level == .beginner ? 3 : (level == .intermediate ? 5 : 8)
+            for coord in whiteCoords.shuffled(using: &rng).prefix(removeCount) {
+                masked[coord.row][coord.col] = 0
             }
             return NumberPuzzleSpec(
                 puzzleID: spec.puzzleID, size: spec.size,
-                initialGrid: masked, solution: spec.solution,
+                initialGrid: masked, solution: sol,
                 killerCages: spec.killerCages, kenKenCages: spec.kenKenCages, futoshikiIneqs: spec.futoshikiIneqs,
                 skyTop: spec.skyTop, skyBottom: spec.skyBottom, skyLeft: spec.skyLeft, skyRight: spec.skyRight,
-                regionMap: spec.regionMap, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
+                regionMap: spec.regionMap, kakuroClues: clues, kakuroActiveMask: spec.kakuroActiveMask
             )
         }
 
         // Seeded digit permutation + structural row/col/band transforms
-        var rng = SeededRandomGenerator(seed: seed)
         var workingSol = spec.solution
         var workingKiller = spec.killerCages
         var workingKenKen = spec.kenKenCages
@@ -696,8 +712,8 @@ public enum PlayableLibrary {
             if Bool.random(using: &rng) {
                 workingSol = (0..<9).map { r in (0..<9).map { c in workingSol[c][r] } }
             }
-        } else if workingKenKen.isEmpty && workingKiller.isEmpty {
-            // Dihedral symmetry (rotations + flip) for 4x4/5x5/Sudoku X
+        } else if workingKiller.isEmpty {
+            // Dihedral symmetry (rotations + flip) for KenKen, Futoshiki, Skyscrapers, Sudoku X, etc.
             let rot = Int.random(in: 0..<4, using: &rng)
             let flipH = Bool.random(using: &rng)
             func mapCoord(_ r: Int, _ c: Int) -> GridCoord {
@@ -719,6 +735,10 @@ public enum PlayableLibrary {
                 }
             }
             workingSol = rotatedSol
+
+            workingKenKen = workingKenKen.map { cage in
+                KenKenCage(id: cage.id, target: cage.target, op: cage.op, cells: cage.cells.map { mapCoord($0.row, $0.col) })
+            }
 
             if !workingRegions.isEmpty {
                 var rotatedReg = Array(repeating: Array(repeating: 0, count: n), count: n)
@@ -812,11 +832,34 @@ public enum PlayableLibrary {
         )
     }
 
-    public static func nonogramSpec(level: DifficultyLevel = .intermediate) -> NonogramSpec {
+    private static func rotateCoord(_ r: Int, _ c: Int, rows: Int, cols: Int, rot: Int, flipH: Bool) -> (Int, Int) {
+        var rr = r, cc = c, curR = rows, curC = cols
+        for _ in 0..<rot {
+            let nr = cc
+            let nc = curR - 1 - rr
+            rr = nr; cc = nc
+            swap(&curR, &curC)
+        }
+        if flipH { cc = curC - 1 - cc }
+        return (rr, cc)
+    }
+
+    private static func computeRunClues(_ line: [Int]) -> [Int] {
+        var runs: [Int] = []
+        var cur = 0
+        for v in line {
+            if v == 1 { cur += 1 }
+            else if cur > 0 { runs.append(cur); cur = 0 }
+        }
+        if cur > 0 { runs.append(cur) }
+        return runs.isEmpty ? [0] : runs
+    }
+
+    public static func nonogramSpec(level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> NonogramSpec {
+        let base: NonogramSpec
         switch level {
         case .beginner:
-            // 3x3 with 1 overlap anchor pre-shaded
-            return NonogramSpec(
+            base = NonogramSpec(
                 rows: 3, cols: 3,
                 rowClues: [[2], [2], [1]],
                 colClues: [[1], [3], [1]],
@@ -824,9 +867,9 @@ public enum PlayableLibrary {
                 solution: [[1, 1, 0], [0, 1, 1], [0, 1, 0]]
             )
         case .intermediate:
-            return nonograms
+            base = nonograms
         case .expert:
-            return NonogramSpec(
+            base = NonogramSpec(
                 rows: 5, cols: 5,
                 rowClues: [[1, 1, 1], [3], [5], [3], [1, 1, 1]],
                 colClues: [[1, 1, 1], [3], [5], [3], [1, 1, 1]],
@@ -839,9 +882,25 @@ public enum PlayableLibrary {
                 ]
             )
         }
+        var rng = SeededRandomGenerator(seed: seed)
+        let rot = Int.random(in: 0..<4, using: &rng)
+        let flipH = Bool.random(using: &rng)
+        var sol = Array(repeating: Array(repeating: 0, count: base.cols), count: base.rows)
+        var initG = Array(repeating: Array(repeating: 0, count: base.cols), count: base.rows)
+        for r in 0..<base.rows {
+            for c in 0..<base.cols {
+                let (nr, nc) = rotateCoord(r, c, rows: base.rows, cols: base.cols, rot: rot, flipH: flipH)
+                sol[nr][nc] = base.solution[r][c]
+                initG[nr][nc] = base.initialGrid[r][c]
+            }
+        }
+        let rClues = (0..<base.rows).map { computeRunClues(sol[$0]) }
+        let cClues = (0..<base.cols).map { c in computeRunClues((0..<base.rows).map { sol[$0][c] }) }
+        return NonogramSpec(rows: base.rows, cols: base.cols, rowClues: rClues, colClues: cClues, initialGrid: initG, solution: sol)
     }
 
-    public static func slitherlinkSpec(level: DifficultyLevel = .intermediate) -> SlitherlinkSpec {
+    public static func slitherlinkSpec(level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> SlitherlinkSpec {
+        let base: SlitherlinkSpec
         switch level {
         case .beginner:
             let edges = [
@@ -850,38 +909,53 @@ public enum PlayableLibrary {
                 GridEdge(GridCoord(1, 1), GridCoord(1, 0)),
                 GridEdge(GridCoord(1, 0), GridCoord(0, 0)),
             ]
-            // Pre-seed 2 forced corner-3 outer edges for beginner
-            return SlitherlinkSpec(
+            base = SlitherlinkSpec(
                 rows: 2, cols: 2,
                 clues: [GridCoord(0, 0): 4, GridCoord(0, 1): 1, GridCoord(1, 0): 1],
                 initialEdges: [edges[0], edges[3]],
                 solutionEdges: edges
             )
         case .intermediate:
-            return slitherlink
+            base = slitherlink
         case .expert:
-            return SlitherlinkSpec(
+            base = SlitherlinkSpec(
                 rows: slitherlink.rows, cols: slitherlink.cols,
                 clues: [GridCoord(0, 0): 2, GridCoord(1, 1): 2, GridCoord(2, 1): 1],
                 initialEdges: [],
                 solutionEdges: slitherlink.solutionEdges
             )
         }
+        var rng = SeededRandomGenerator(seed: seed)
+        let rot = Int.random(in: 0..<4, using: &rng)
+        let flipH = Bool.random(using: &rng)
+        let mapDot: (GridCoord) -> GridCoord = { p in
+            let (nr, nc) = rotateCoord(p.row, p.col, rows: base.rows + 1, cols: base.cols + 1, rot: rot, flipH: flipH)
+            return GridCoord(nr, nc)
+        }
+        var newClues: [GridCoord: Int] = [:]
+        for (cell, val) in base.clues {
+            let (nr, nc) = rotateCoord(cell.row, cell.col, rows: base.rows, cols: base.cols, rot: rot, flipH: flipH)
+            newClues[GridCoord(nr, nc)] = val
+        }
+        return SlitherlinkSpec(
+            rows: base.rows, cols: base.cols, clues: newClues,
+            initialEdges: base.initialEdges.map { GridEdge(mapDot($0.a), mapDot($0.b)) },
+            solutionEdges: base.solutionEdges.map { GridEdge(mapDot($0.a), mapDot($0.b)) }
+        )
     }
 
-    public static func nurikabeSpec(level: DifficultyLevel = .intermediate) -> NurikabeSpec {
+    public static func nurikabeSpec(level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> NurikabeSpec {
+        let base: NurikabeSpec
         switch level {
         case .beginner:
-            // 3x3 with 2 forced sea anchors pre-shaded
-            return NurikabeSpec(
+            base = NurikabeSpec(
                 rows: 3, cols: 3,
-                clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1],
-                initialShaded: [[0, 1, 0], [1, 0, 0], [0, 0, 0]],
-                solutionShaded: [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
+                clues: [GridCoord(0, 0): 2, GridCoord(2, 0): 1, GridCoord(2, 2): 1],
+                initialShaded: [[0, 0, 0], [1, 0, 0], [0, 0, 0]],
+                solutionShaded: [[0, 0, 1], [1, 1, 1], [0, 1, 0]]
             )
         case .intermediate:
-            // 5x5 with 2 starter sea anchors around Island-1
-            return NurikabeSpec(
+            base = NurikabeSpec(
                 rows: nurikabeVerified.rows, cols: nurikabeVerified.cols,
                 clues: nurikabeVerified.clues,
                 initialShaded: [
@@ -894,29 +968,59 @@ public enum PlayableLibrary {
                 solutionShaded: nurikabeVerified.solutionShaded
             )
         case .expert:
-            return nurikabeVerified
+            base = nurikabeVerified
         }
+        var rng = SeededRandomGenerator(seed: seed)
+        let rot = Int.random(in: 0..<4, using: &rng)
+        let flipH = Bool.random(using: &rng)
+        var sol = Array(repeating: Array(repeating: 0, count: base.cols), count: base.rows)
+        var initS = Array(repeating: Array(repeating: 0, count: base.cols), count: base.rows)
+        for r in 0..<base.rows {
+            for c in 0..<base.cols {
+                let (nr, nc) = rotateCoord(r, c, rows: base.rows, cols: base.cols, rot: rot, flipH: flipH)
+                sol[nr][nc] = base.solutionShaded[r][c]
+                initS[nr][nc] = base.initialShaded[r][c]
+            }
+        }
+        var newClues: [GridCoord: Int] = [:]
+        for (pos, val) in base.clues {
+            let (nr, nc) = rotateCoord(pos.row, pos.col, rows: base.rows, cols: base.cols, rot: rot, flipH: flipH)
+            newClues[GridCoord(nr, nc)] = val
+        }
+        return NurikabeSpec(rows: base.rows, cols: base.cols, clues: newClues, initialShaded: initS, solutionShaded: sol)
     }
 
-    public static func hashiSpec(level: DifficultyLevel = .intermediate) -> HashiSpec {
+    public static func hashiSpec(level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> HashiSpec {
+        let base: HashiSpec
         switch level {
         case .beginner:
-            return HashiSpec(
+            base = HashiSpec(
                 rows: 3, cols: 3,
                 islands: [GridCoord(0, 0): 2, GridCoord(0, 2): 3, GridCoord(2, 2): 1],
                 initialBridges: [0: 2],
                 solutionBridges: [(GridCoord(0, 0), GridCoord(0, 2), 2), (GridCoord(0, 2), GridCoord(2, 2), 1)]
             )
         case .intermediate:
-            return HashiSpec(
+            base = HashiSpec(
                 rows: hashi.rows, cols: hashi.cols,
                 islands: hashi.islands,
                 initialBridges: [0: 2],
                 solutionBridges: hashi.solutionBridges
             )
         case .expert:
-            return hashi
+            base = hashi
         }
+        var rng = SeededRandomGenerator(seed: seed)
+        let rot = Int.random(in: 0..<4, using: &rng)
+        let flipH = Bool.random(using: &rng)
+        let mapP: (GridCoord) -> GridCoord = { p in
+            let (nr, nc) = rotateCoord(p.row, p.col, rows: base.rows, cols: base.cols, rot: rot, flipH: flipH)
+            return GridCoord(nr, nc)
+        }
+        var newIslands: [GridCoord: Int] = [:]
+        for (pos, val) in base.islands { newIslands[mapP(pos)] = val }
+        let newBridges = base.solutionBridges.map { (mapP($0.a), mapP($0.b), $0.count) }
+        return HashiSpec(rows: base.rows, cols: base.cols, islands: newIslands, initialBridges: base.initialBridges, solutionBridges: newBridges)
     }
 
     public static func numberSpec(for id: String, level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> NumberPuzzleSpec? {
@@ -1050,9 +1154,15 @@ public enum PuzzleDeductionEngine {
             let d2 = [current[1][2], current[2][2], current[3][2]]
             let d3 = [current[2][3], current[3][3]]
             let d4 = [current[3][4]]
+            let s = spec.solution
             rawResult = NumberGridValidators.validateKakuro(runs: [
-                (3, r1), (12, r2), (21, r3),
-                (4, d1), (12, d2), (12, d3), (8, d4),
+                (s[1][1] + s[1][2], r1),
+                (s[2][1] + s[2][2] + s[2][3], r2),
+                (s[3][2] + s[3][3] + s[3][4], r3),
+                (s[1][1] + s[2][1], d1),
+                (s[1][2] + s[2][2] + s[3][2], d2),
+                (s[2][3] + s[3][3], d3),
+                (s[3][4], d4),
             ])
         case "jigsaw_sudoku", "tiwanaku":
             let regionCount = spec.size

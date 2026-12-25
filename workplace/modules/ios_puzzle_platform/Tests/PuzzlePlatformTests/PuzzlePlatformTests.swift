@@ -230,7 +230,15 @@ private func makeStandard9x9() -> [[Int]] {
     let incompleteSudoku = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .beginner)!
     let resIncomplete = PuzzleDeductionEngine.validateNumberBoard(spec: incompleteSudoku, current: incompleteSudoku.initialGrid)
     #expect(!resIncomplete.valid)
-    #expect(resIncomplete.errors.first?.contains("empty cell") == true)
+    #expect(resIncomplete.errors.first?.contains("Classic Sudoku — Incomplete:") == true)
+
+    // Verify Clues by Sam specific constraint error messaging (no raw snake_case IDs)
+    let samSpec = PlayableLibrary.numberSpec(for: "clues_by_sam", level: .beginner)!
+    var wrongSam = samSpec.solution
+    wrongSam[0][1] = wrongSam[0][1] == 1 ? 2 : 1
+    let samRes = PuzzleDeductionEngine.validateNumberBoard(spec: samSpec, current: wrongSam)
+    #expect(!samRes.valid)
+    #expect(samRes.errors.first?.contains("Clues by Sam — Clue Conflict at Row 1, Col 2") == true)
 
     var stats = PlayerStatsStore(playerName: "Lakhwinder")
     stats.recordMatch(puzzleID: "classic_sudoku", puzzleName: "Classic Sudoku", level: .beginner, won: true, elapsedSeconds: 95)

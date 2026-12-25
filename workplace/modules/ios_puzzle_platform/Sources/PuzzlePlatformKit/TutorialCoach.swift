@@ -82,12 +82,12 @@ public struct TutorialCoach: Sendable {
             return (false, "Value \(value) is outside valid range 1..\(n).")
         }
         if grid[row].contains(value) {
-            return (false, "Conflict: \(value) already appears in row \(row).")
+            return (false, "Conflict: \(value) already appears in Row \(row + 1).")
         }
         if (0..<n).contains(where: { grid[$0][col] == value }) {
-            return (false, "Conflict: \(value) already appears in column \(col).")
+            return (false, "Conflict: \(value) already appears in Column \(col + 1).")
         }
-        return (true, "Move (\(row),\(col))=\(value) is locally consistent.")
+        return (true, "Placed \(value) at Row \(row + 1), Col \(col + 1).")
     }
 
     private static let starterWalkthroughs: [String: [TutorialStep]] = [

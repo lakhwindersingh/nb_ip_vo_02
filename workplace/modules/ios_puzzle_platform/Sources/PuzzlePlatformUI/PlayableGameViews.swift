@@ -524,15 +524,16 @@ public struct NonogramGameView: View {
                 }
                 .buttonStyle(.bordered)
 
-                Button("Check") {
+                    Button("Check") {
                     let binary = grid.map { $0.map { $0 == 1 ? 1 : 0 } }
-                    let res = VisualLoopValidators.validateNonogram(grid: binary, rowClues: spec.rowClues, colClues: spec.colClues)
+                    let raw = VisualLoopValidators.validateNonogram(grid: binary, rowClues: spec.rowClues, colClues: spec.colClues)
+                    let res = RuleMessageStandard.format(gameName: "Nonograms (Picross)", result: raw)
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
                         onComplete?(true, 0)
                     }
-                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Check clues.")
+                    status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nonograms (Picross)") : (res.errors.first ?? "Check clues.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
@@ -641,13 +642,14 @@ public struct SlitherlinkGameView: View {
                 .buttonStyle(.bordered)
 
                 Button("Check Loop") {
-                    let res = VisualLoopValidators.validateSlitherlink(cellClues: spec.clues, edges: Array(activeEdges))
+                    let raw = VisualLoopValidators.validateSlitherlink(cellClues: spec.clues, edges: Array(activeEdges))
+                    let res = RuleMessageStandard.format(gameName: "Slitherlink", result: raw)
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
                         onComplete?(true, 0)
                     }
-                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Keep connecting.")
+                    status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Slitherlink") : (res.errors.first ?? "Keep connecting.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
@@ -738,13 +740,14 @@ public struct NurikabeGameView: View {
                 .buttonStyle(.bordered)
 
                 Button("Check") {
-                    let res = VisualLoopValidators.validateNurikabe(shaded: shaded, clues: spec.clues)
+                    let raw = VisualLoopValidators.validateNurikabe(shaded: shaded, clues: spec.clues)
+                    let res = RuleMessageStandard.format(gameName: "Nurikabe", result: raw)
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
                         onComplete?(true, 0)
                     }
-                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Check islands/2x2 blocks.")
+                    status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nurikabe") : (res.errors.first ?? "Check islands/2x2 blocks.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)
@@ -876,13 +879,14 @@ public struct HashiGameView: View {
                         let c = bridgeCounts[idx, default: 0]
                         return c > 0 ? (br.a, br.b, c) : nil
                     }
-                    let res = VisualLoopValidators.validateHashi(islands: spec.islands, bridges: active)
+                    let raw = VisualLoopValidators.validateHashi(islands: spec.islands, bridges: active)
+                    let res = RuleMessageStandard.format(gameName: "Hashi", result: raw)
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
                         hasRecordedOutcome = true
                         onComplete?(true, 0)
                     }
-                    status = res.valid ? "Solved! Win recorded." : (res.errors.first ?? "Check bridge counts.")
+                    status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Hashi") : (res.errors.first ?? "Check bridge counts.")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(solved ? .green : PuzzleDesignTokens.accentBrandLight)

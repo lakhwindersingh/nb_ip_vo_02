@@ -27,7 +27,7 @@ public struct ValidationResult: Sendable {
 func checkUniqueUnit(_ values: [Int], expectedMax: Int, label: String) -> [String] {
     let expected = Set(1...expectedMax)
     if values.count != expectedMax || Set(values) != expected {
-        return ["\(label) must contain 1..\(expectedMax) without repeats"]
+        return ["\(label) must contain 1–\(expectedMax) without repeats."]
     }
     return []
 }
@@ -37,11 +37,11 @@ public enum NumberGridValidators {
         let n = grid.count
         var errors: [String] = []
         for (r, row) in grid.enumerated() {
-            errors.append(contentsOf: checkUniqueUnit(row, expectedMax: n, label: "row \(r)"))
+            errors.append(contentsOf: checkUniqueUnit(row, expectedMax: n, label: "Row \(r + 1)"))
         }
         for c in 0..<n {
             let col = (0..<n).map { grid[$0][c] }
-            errors.append(contentsOf: checkUniqueUnit(col, expectedMax: n, label: "col \(c)"))
+            errors.append(contentsOf: checkUniqueUnit(col, expectedMax: n, label: "Column \(c + 1)"))
         }
         return ValidationResult(valid: errors.isEmpty, errors: errors)
     }

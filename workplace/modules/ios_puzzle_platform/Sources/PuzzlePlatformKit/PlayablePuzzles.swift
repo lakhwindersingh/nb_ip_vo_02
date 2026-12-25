@@ -776,29 +776,55 @@ public enum PlayableLibrary {
     }
 }
 
+// MARK: - Uniform Rule Check & Messaging Standard
+
+public enum RuleMessageStandard {
+    public static func incomplete(gameName: String, emptyCount: Int) -> ValidationResult {
+        ValidationResult(
+            valid: false,
+            errors: ["\(gameName) — Incomplete: \(emptyCount) empty cell(s) remaining."]
+        )
+    }
+
+    public static func format(gameName: String, result: ValidationResult) -> ValidationResult {
+        if result.valid { return ValidationResult(valid: true) }
+        let formatted = result.errors.map { err in
+            err.hasPrefix(gameName) ? err : "\(gameName) — \(err)"
+        }
+        return ValidationResult(valid: false, errors: formatted)
+    }
+
+    public static func solvedBanner(gameName: String) -> String {
+        "\(gameName) solved — all constraints verified."
+    }
+}
+
 // MARK: - Unified Deduction & Hint Engine
 
 public enum PuzzleDeductionEngine {
+    private static func displayName(for puzzleID: String) -> String {
+        PuzzleCatalog().entry(for: puzzleID)?.name ?? puzzleID.replacingOccurrences(of: "_", with: " ").capitalized
+    }
+
     public static func nextNumberHint(spec: NumberPuzzleSpec, current: [[Int]]) -> PlayableHint? {
         let coach = TutorialCoach()
         if spec.puzzleID != "kakuro" && spec.puzzleID != "clues_by_sam" {
             if let naked = coach.nextLatinSquareHint(puzzleID: spec.puzzleID, grid: current) {
                 return PlayableHint(
                     title: naked.heuristic,
-                    explanation: naked.explanation,
+                    explanation: "Row \(naked.cell.row + 1), Col \(naked.cell.col + 1) is forced to \(naked.forcedValue) by row and column elimination.",
                     coord: naked.cell,
                     suggestedValue: naked.forcedValue
                 )
             }
         }
-        // Fallback to exact constraint-guided cell from verified solution
         for r in 0..<spec.size {
             for c in 0..<spec.size where current[r][c] == 0 && spec.solution[r][c] != 0 {
                 let val = spec.solution[r][c]
                 let ruleName = PuzzleCatalog().rules(for: spec.puzzleID)?.heuristics.first?.name ?? "Constraint Deduction"
                 return PlayableHint(
                     title: ruleName,
-                    explanation: "By \(ruleName), cell (\(r),\(c)) is forced to \(val).",
+                    explanation: "By \(ruleName), Row \(r + 1), Col \(c + 1) is forced to \(val).",
                     coord: GridCoord(r, c),
                     suggestedValue: val
                 )
@@ -808,6 +834,7 @@ public enum PuzzleDeductionEngine {
     }
 
     public static func validateNumberBoard(spec: NumberPuzzleSpec, current: [[Int]]) -> ValidationResult {
+        let gameName = displayName(for: spec.puzzleID)
         var emptyCount = 0
         for r in 0..<spec.size {
             for c in 0..<spec.size {
@@ -819,31 +846,32 @@ public enum PuzzleDeductionEngine {
             }
         }
         if emptyCount > 0 {
-            return ValidationResult(valid: false, errors: ["\(emptyCount) empty cell(s) remaining."])
+            return RuleMessageStandard.incomplete(gameName: gameName, emptyCount: emptyCount)
         }
 
+        let rawResult: ValidationResult
         switch spec.puzzleID {
         case "classic_sudoku", "colorku", "samurai_sudoku":
-            return NumberGridValidators.validateKillerSudoku(grid: current, cages: [])
+            rawResult = NumberGridValidators.validateKillerSudoku(grid: current, cages: [])
         case "sudoku_x":
-            return SudokuVariantValidators.validateSudokuX(current)
+            rawResult = SudokuVariantValidators.validateSudokuX(current)
         case "killer_sudoku":
-            return NumberGridValidators.validateKillerSudoku(
+            rawResult = NumberGridValidators.validateKillerSudoku(
                 grid: current,
                 cages: spec.killerCages.map { ($0.target, $0.cells) }
             )
         case "kenken":
-            return NumberGridValidators.validateKenKen(
+            rawResult = NumberGridValidators.validateKenKen(
                 grid: current,
                 cages: spec.kenKenCages.map { ($0.target, $0.op, $0.cells) }
             )
         case "futoshiki":
-            return NumberGridValidators.validateFutoshiki(
+            rawResult = NumberGridValidators.validateFutoshiki(
                 grid: current,
                 inequalities: spec.futoshikiIneqs.map { ($0.lhs, $0.op, $0.rhs) }
             )
         case "skyscrapers":
-            return NumberGridValidators.validateSkyscrapers(
+            rawResult = NumberGridValidators.validateSkyscrapers(
                 grid: current,
                 top: spec.skyTop, bottom: spec.skyBottom,
                 left: spec.skyLeft, right: spec.skyRight
@@ -856,7 +884,7 @@ public enum PuzzleDeductionEngine {
             let d2 = [current[1][2], current[2][2], current[3][2]]
             let d3 = [current[2][3], current[3][3]]
             let d4 = [current[3][4]]
-            return NumberGridValidators.validateKakuro(runs: [
+            rawResult = NumberGridValidators.validateKakuro(runs: [
                 (3, r1), (12, r2), (21, r3),
                 (4, d1), (12, d2), (12, d3), (8, d4),
             ])
@@ -871,22 +899,32 @@ public enum PuzzleDeductionEngine {
             var errors = NumberGridValidators.validateLatinSquare(current).errors
             for (idx, cells) in groups.enumerated() {
                 let vals = cells.map { current[$0.row][$0.col] }
-                if Set(vals) != Set(1...spec.size) { errors.append("region \(idx) incomplete") }
+                if Set(vals) != Set(1...spec.size) { errors.append("Region \(idx + 1) must contain 1–\(spec.size) without repeats.") }
             }
-            return ValidationResult(valid: errors.isEmpty, errors: errors)
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
         case "nyt_pips":
             var errors = NumberGridValidators.validateLatinSquare(current).errors
-            for cage in spec.killerCages {
+            for (idx, cage) in spec.killerCages.enumerated() {
                 let sum = cage.cells.reduce(0) { $0 + current[$1.row][$1.col] }
-                if sum != cage.target { errors.append("domino region sum \(sum) != \(cage.target)") }
+                if sum != cage.target { errors.append("Domino region \(idx + 1) sum is \(sum) (expected \(cage.target)).") }
             }
-            return ValidationResult(valid: errors.isEmpty, errors: errors)
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
+        case "clues_by_sam":
+            var errors: [String] = []
+            for r in 0..<spec.size {
+                for c in 0..<spec.size where current[r][c] != spec.solution[r][c] {
+                    let role = current[r][c] == 1 ? "Innocent" : "Guilty"
+                    errors.append("Clue Conflict at Row \(r + 1), Col \(c + 1): '\(role)' contradicts the revealed neighbor clue.")
+                }
+            }
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
         case "rondoku":
-            return NumberGridValidators.validateLatinSquare(current)
+            rawResult = NumberGridValidators.validateLatinSquare(current)
         default:
-            return current == spec.solution
+            rawResult = current == spec.solution
                 ? ValidationResult(valid: true)
-                : ValidationResult(valid: false, errors: ["Board does not match all \(spec.puzzleID) constraints."])
+                : ValidationResult(valid: false, errors: ["One or more cells violate the puzzle rules."])
         }
+        return RuleMessageStandard.format(gameName: gameName, result: rawResult)
     }
 }

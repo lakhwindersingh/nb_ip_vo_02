@@ -12,7 +12,29 @@ final class AppAccessState: ObservableObject {
     @Published var activeGame: PuzzleEntry? = nil
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
 
+    @Published var isProcessingPurchase = false
+    @Published var purchaseStatusMessage: String? = nil
+
     private let storeKit = StoreKit2EntitlementService(initialTier: .pro)
+
+    init() {
+        Task {
+            await storeKit.startTransactionListener { [weak self] newTier in
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.entitlement = newTier
+                    if newTier == .pro {
+                        self.paywallReason = nil
+                        self.purchaseStatusMessage = "Payment verified — Dokus Pro activated!"
+                    }
+                }
+            }
+            let refreshed = await storeKit.refreshEntitlements()
+            if refreshed == .pro {
+                self.entitlement = .pro
+            }
+        }
+    }
 
     func recordOutcome(entry: PuzzleEntry, level: DifficultyLevel, won: Bool, elapsedSeconds: Int) {
         stats.recordMatch(
@@ -36,9 +58,34 @@ final class AppAccessState: ObservableObject {
     }
 
     func upgradeToPro() {
-        entitlement = .pro
-        paywallReason = nil
-        Task { await storeKit.unlockPro() }
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        purchaseStatusMessage = nil
+        Task {
+            let outcome = await storeKit.purchasePro()
+            self.entitlement = outcome.tier
+            self.purchaseStatusMessage = outcome.message
+            self.isProcessingPurchase = false
+            if outcome.tier == .pro {
+                self.paywallReason = nil
+            }
+        }
+    }
+
+    func restorePurchases() {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        Task {
+            let tier = await storeKit.restorePurchases()
+            self.entitlement = tier
+            self.isProcessingPurchase = false
+            self.purchaseStatusMessage = tier == .pro
+                ? "Purchases restored — Dokus Pro active!"
+                : "No active Pro purchase found."
+            if tier == .pro {
+                self.paywallReason = nil
+            }
+        }
     }
 }
 
@@ -56,9 +103,8 @@ struct PuzzlePlatformApp: App {
                         get: { access.paywallReason.map { PaywallItem(message: $0) } },
                         set: { if $0 == nil { access.paywallReason = nil } }
                     )) { item in
-                        TierPaywallSheet(message: item.message) {
-                            access.upgradeToPro()
-                        }
+                        TierPaywallSheet(message: item.message)
+                            .environmentObject(access)
                     }
 
                 if showSplash {
@@ -123,11 +169,11 @@ private struct PaywallItem: Identifiable {
 
 struct TierPaywallSheet: View {
     let message: String
-    let onUpgrade: () -> Void
+    @EnvironmentObject private var access: AppAccessState
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 18) {
             Image(systemName: "crown.fill")
                 .font(.system(size: 48))
                 .foregroundStyle(.yellow)
@@ -140,19 +186,42 @@ struct TierPaywallSheet: View {
                 .padding(.horizontal)
 
             VStack(alignment: .leading, spacing: 8) {
-                Label("All 18 no-guessing logic puzzle games", systemImage: "checkmark.circle.fill")
+                Label("All 21 no-guessing logic puzzle games", systemImage: "checkmark.circle.fill")
                 Label("Unlimited plays per day (no 3/day cap)", systemImage: "checkmark.circle.fill")
                 Label("Beginner, Intermediate & Expert levels", systemImage: "checkmark.circle.fill")
+                Label("Automatic activation upon StoreKit 2 payment", systemImage: "checkmark.circle.fill")
             }
             .font(.subheadline)
 
-            Button("Upgrade to Pro (StoreKit 2)") {
-                onUpgrade()
-                dismiss()
+            if let status = access.purchaseStatusMessage {
+                Text(status)
+                    .font(.caption)
+                    .foregroundStyle(access.entitlement == .pro ? .green : .secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
             }
-            .frame(maxWidth: .infinity)
+
+            Button {
+                access.upgradeToPro()
+            } label: {
+                if access.isProcessingPurchase {
+                    ProgressView()
+                        .tint(.white)
+                        .frame(maxWidth: .infinity)
+                } else {
+                    Text("Upgrade to Pro (StoreKit 2)")
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .disabled(access.isProcessingPurchase)
             .buttonStyle(DokusPrimaryButtonStyle())
             .padding(.horizontal)
+
+            Button("Restore Purchases") {
+                access.restorePurchases()
+            }
+            .disabled(access.isProcessingPurchase)
+            .buttonStyle(DokusSecondaryButtonStyle())
 
             Button("Stay on Free Tier") {
                 dismiss()
@@ -166,6 +235,9 @@ struct TierPaywallSheet: View {
                 .padding(.top, 4)
         }
         .padding()
+        .onChange(of: access.entitlement) { _, newValue in
+            if newValue == .pro { dismiss() }
+        }
     }
 }
 

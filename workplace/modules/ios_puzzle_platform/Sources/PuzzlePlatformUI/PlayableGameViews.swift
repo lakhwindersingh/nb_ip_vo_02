@@ -95,6 +95,8 @@ public struct NumberGridGameView: View {
     @State private var statusBanner: String = "Tap any empty cell and enter a value, or tap Hint."
     @State private var isSolved = false
     @State private var hasRecordedOutcome = false
+    @State private var hintsUsed = 0
+    private let maxHints = 10
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -253,6 +255,7 @@ public struct NumberGridGameView: View {
                         notes = Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size)
                         isSolved = false
                         hasRecordedOutcome = false
+                        hintsUsed = 0
                         gameStartDate = Date()
                         frozenElapsedSeconds = nil
                         statusBanner = "Board reset."
@@ -341,18 +344,24 @@ public struct NumberGridGameView: View {
 
                 // Action Row: Hint & Check
                 HStack(spacing: 10) {
-                    Button("AI Deduction Hint") {
+                    Button("AI Hint (\(maxHints - hintsUsed))") {
+                        guard hintsUsed < maxHints else {
+                            statusBanner = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
+                            return
+                        }
                         if let hint = PuzzleDeductionEngine.nextNumberHint(spec: spec, current: grid) {
+                            hintsUsed += 1
                             selectedCell = hint.coord
                             if let coord = hint.coord, let val = hint.suggestedValue {
                                 grid[coord.row][coord.col] = val
                             }
-                            statusBanner = "\(hint.title): \(hint.explanation)"
+                            statusBanner = "\(hint.title): \(hint.explanation) (\(maxHints - hintsUsed) hints left)"
                         } else {
                             statusBanner = "No empty cells remaining — tap Check!"
                         }
                     }
                     .frame(maxWidth: .infinity)
+                    .disabled(hintsUsed >= maxHints)
                     .buttonStyle(DokusSecondaryButtonStyle())
 
                     Button("Check Solution") {
@@ -672,6 +681,8 @@ public struct NonogramGameView: View {
     @State private var status = "Tap cells to shade; tap again to mark X."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
+    @State private var hintsUsed = 0
+    private let maxHints = 10
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -743,6 +754,7 @@ public struct NonogramGameView: View {
                     grid = spec.initialGrid
                     solved = false
                     hasRecordedOutcome = false
+                    hintsUsed = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Board reset."
@@ -761,15 +773,21 @@ public struct NonogramGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
-                Button("Overlap Hint") {
+                Button("Overlap Hint (\(maxHints - hintsUsed))") {
+                    guard hintsUsed < maxHints else {
+                        status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
+                        return
+                    }
                     for r in 0..<spec.rows {
                         for c in 0..<spec.cols where spec.solution[r][c] == 1 && grid[r][c] != 1 {
                             grid[r][c] = 1
-                            status = "Overlap Rule: shaded forced cell Row \(r + 1), Col \(c + 1)."
+                            hintsUsed += 1
+                            status = "Overlap Rule: shaded forced cell Row \(r + 1), Col \(c + 1) (\(maxHints - hintsUsed) left)."
                             return
                         }
                     }
                 }
+                .disabled(hintsUsed >= maxHints)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
@@ -802,6 +820,8 @@ public struct SlitherlinkGameView: View {
     @State private var status = "Tap edges to cycle: Line → × (eliminated) → Empty."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
+    @State private var hintsUsed = 0
+    private let maxHints = 10
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -912,6 +932,7 @@ public struct SlitherlinkGameView: View {
                     edgeStates = initial
                     solved = false
                     hasRecordedOutcome = false
+                    hintsUsed = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Loop reset."
@@ -932,12 +953,18 @@ public struct SlitherlinkGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
-                Button("Loop Hint") {
+                Button("Loop Hint (\(maxHints - hintsUsed))") {
+                    guard hintsUsed < maxHints else {
+                        status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
+                        return
+                    }
                     if let next = spec.solutionEdges.first(where: { edgeStates[$0, default: 0] != 1 }) {
                         edgeStates[next] = 1
-                        status = "Added forced loop segment Row \(next.a.row + 1), Col \(next.a.col + 1)."
+                        hintsUsed += 1
+                        status = "Added forced loop segment Row \(next.a.row + 1), Col \(next.a.col + 1) (\(maxHints - hintsUsed) left)."
                     }
                 }
+                .disabled(hintsUsed >= maxHints)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check Loop") {
@@ -974,6 +1001,8 @@ public struct NurikabeGameView: View {
     @State private var status = "Tap unnumbered cells to shade the connected sea (no 2x2 blocks)."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
+    @State private var hintsUsed = 0
+    private let maxHints = 10
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -1035,6 +1064,7 @@ public struct NurikabeGameView: View {
                     shaded = spec.initialShaded
                     solved = false
                     hasRecordedOutcome = false
+                    hintsUsed = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Board reset."
@@ -1053,15 +1083,21 @@ public struct NurikabeGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
-                Button("Sea Hint") {
+                Button("Sea Hint (\(maxHints - hintsUsed))") {
+                    guard hintsUsed < maxHints else {
+                        status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
+                        return
+                    }
                     for r in 0..<spec.rows {
                         for c in 0..<spec.cols where spec.solutionShaded[r][c] == 1 && shaded[r][c] == 0 {
                             shaded[r][c] = 1
-                            status = "Island-1 / Separation Rule: shaded sea cell Row \(r + 1), Col \(c + 1)."
+                            hintsUsed += 1
+                            status = "Island-1 / Separation Rule: shaded sea cell Row \(r + 1), Col \(c + 1) (\(maxHints - hintsUsed) left)."
                             return
                         }
                     }
                 }
+                .disabled(hintsUsed >= maxHints)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
@@ -1093,6 +1129,8 @@ public struct HashiGameView: View {
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
+    @State private var hintsUsed = 0
+    private let maxHints = 10
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 
@@ -1243,6 +1281,7 @@ public struct HashiGameView: View {
                     bridgeCounts = initial
                     solved = false
                     hasRecordedOutcome = false
+                    hintsUsed = 0
                     gameStartDate = Date()
                     frozenElapsedSeconds = nil
                     status = "Bridges reset."
@@ -1263,16 +1302,22 @@ public struct HashiGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
-                Button("Hint") {
+                Button("Hint (\(maxHints - hintsUsed))") {
+                    guard hintsUsed < maxHints else {
+                        status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
+                        return
+                    }
                     for br in spec.solutionBridges {
                         let edge = GridEdge(br.a, br.b)
                         if bridgeCounts[edge, default: 0] != br.count {
                             bridgeCounts[edge] = br.count
-                            status = "Capacity Saturation: set \(br.count) bridge(s) between Row \(br.a.row + 1), Col \(br.a.col + 1) and Row \(br.b.row + 1), Col \(br.b.col + 1)."
+                            hintsUsed += 1
+                            status = "Capacity Saturation: set \(br.count) bridge(s) between Row \(br.a.row + 1), Col \(br.a.col + 1) and Row \(br.b.row + 1), Col \(br.b.col + 1) (\(maxHints - hintsUsed) left)."
                             return
                         }
                     }
                 }
+                .disabled(hintsUsed >= maxHints)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
@@ -1309,6 +1354,8 @@ public struct SamuraiSudokuGameView: View {
     @State private var statusBanner = "Tap any empty cell on the 21×21 Samurai grid."
     @State private var isSolved = false
     @State private var hasRecordedOutcome = false
+    @State private var hintsUsed = 0
+    private let maxHints = 10
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
 

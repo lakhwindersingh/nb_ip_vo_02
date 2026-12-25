@@ -396,35 +396,24 @@ struct DiscoverPuzzlesView: View {
                         .padding(.horizontal)
                 }
 
-                List(results, id: \.puzzle.id) { item in
+                List(Array(results.enumerated()), id: \.element.puzzle.id) { idx, item in
                     Button {
                         access.launchGame(item.puzzle)
                     } label: {
-                        HStack(spacing: 12) {
-                            Image(categoryAssetName(item.puzzle.category))
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 48, height: 48)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack {
-                                    Text(item.puzzle.name).font(.headline)
-                                    TierAndQuotaBadge(entry: item.puzzle)
-                                    Spacer()
-                                    if let pace = item.puzzle.paces.first {
-                                        PaceDifficultyBadge(pace: pace)
-                                    }
-                                }
-                                Text(item.puzzle.description)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(2)
-                            }
-                        }
-                        .padding(.vertical, 4)
+                        DokusStripedGameCard(
+                            index: idx,
+                            title: item.puzzle.name,
+                            subtitle: item.puzzle.description,
+                            entry: item.puzzle,
+                            thumbnailName: categoryAssetName(item.puzzle.category)
+                        )
                     }
                     .buttonStyle(.plain)
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                 }
+                .listStyle(.plain)
 
                 VoiceCommandBar(isListening: isListening) {
                     isListening.toggle()
@@ -461,7 +450,7 @@ struct PlayHubView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                DokusTabBanner(title: "Play", subtitle: "18 Logic Games • by Neutron Binary")
+                DokusTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Logic Games • by Neutron Binary")
 
                 HStack {
                     Picker("Level", selection: $access.selectedDifficulty) {
@@ -489,28 +478,34 @@ struct PlayHubView: View {
                     ForEach(PuzzleCategory.allCases, id: \.self) { category in
                         let items = catalog.entries.filter { $0.category == category }
                         if !items.isEmpty {
-                            Section(sectionTitle(category)) {
-                                ForEach(items, id: \.id) { entry in
+                            Section {
+                                ForEach(Array(items.enumerated()), id: \.element.id) { idx, entry in
                                     Button {
                                         access.launchGame(entry)
                                     } label: {
-                                        HStack {
-                                            VStack(alignment: .leading, spacing: 2) {
-                                                Text(entry.name).font(.headline)
-                                                TierAndQuotaBadge(entry: entry)
-                                            }
-                                            Spacer()
-                                            if let pace = entry.paces.first {
-                                                PaceDifficultyBadge(pace: pace)
-                                            }
-                                        }
+                                        DokusStripedGameCard(
+                                            index: idx,
+                                            title: entry.name,
+                                            subtitle: nil,
+                                            entry: entry,
+                                            thumbnailName: nil
+                                        )
                                     }
                                     .buttonStyle(.plain)
+                                    .listRowSeparator(.hidden)
+                                    .listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                                 }
+                            } header: {
+                                Text(sectionTitle(category))
+                                    .font(.caption.weight(.bold))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
                             }
                         }
                     }
                 }
+                .listStyle(.plain)
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
@@ -719,5 +714,103 @@ struct PlayerHistoryView: View {
             }
         }
         .navigationTitle("Win : Loss History")
+    }
+}
+
+struct DokusStripedGameCard: View {
+    let index: Int
+    let title: String
+    let subtitle: String?
+    let entry: PuzzleEntry
+    let thumbnailName: String?
+
+    private var stripeColor: Color {
+        index.isMultiple(of: 2)
+            ? PuzzleDesignTokens.accentBrandLight
+            : PuzzleDesignTokens.accentGold
+    }
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        HStack(spacing: 12) {
+            if let thumbnailName {
+                Image(thumbnailName)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 44, height: 44)
+                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .stroke(Color.white.opacity(0.45), lineWidth: 1)
+                    )
+                    .shadow(color: Color.black.opacity(0.14), radius: 2, x: 0, y: 1)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(title)
+                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                        .foregroundStyle(.primary)
+                        .shadow(color: stripeColor.opacity(0.18), radius: 0.5, x: 0, y: 1)
+                    TierAndQuotaBadge(entry: entry)
+                    Spacer(minLength: 4)
+                    if let pace = entry.paces.first {
+                        PaceDifficultyBadge(pace: pace)
+                    }
+                }
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+            }
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 12)
+        .padding(.vertical, 10)
+        .background {
+            ZStack {
+                shape.fill(.ultraThinMaterial)
+                shape.fill(
+                    LinearGradient(
+                        colors: [
+                            stripeColor.opacity(index.isMultiple(of: 2) ? 0.11 : 0.12),
+                            stripeColor.opacity(0.04),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            }
+        }
+        .overlay(alignment: .leading) {
+            Rectangle()
+                .fill(
+                    LinearGradient(
+                        colors: [stripeColor, stripeColor.opacity(0.75)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                .frame(width: 4.5)
+        }
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(stripeColor.opacity(0.22))
+                .frame(height: 1.5)
+        }
+        .overlay {
+            shape.strokeBorder(
+                LinearGradient(
+                    colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                ),
+                lineWidth: 1
+            )
+        }
+        .clipShape(shape)
+        .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
     }
 }

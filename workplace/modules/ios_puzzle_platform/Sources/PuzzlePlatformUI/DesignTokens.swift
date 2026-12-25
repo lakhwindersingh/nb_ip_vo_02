@@ -21,7 +21,7 @@ public enum PuzzleDesignTokens {
     }
 }
 
-/// Shared frosted-glass chrome with specular top sheen, rim border, and tactile press feedback.
+/// Shared 3D frosted-glass chrome with extruded base, specular top sheen, crisp dual outlines, and tactile press depression.
 private struct DokusGlassSurface: ViewModifier {
     let tint: Color
     let cornerRadius: CGFloat
@@ -30,6 +30,7 @@ private struct DokusGlassSurface: ViewModifier {
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let pressOffset: CGFloat = isPressed ? 2.5 : 0
         content
             .background {
                 ZStack {
@@ -37,7 +38,7 @@ private struct DokusGlassSurface: ViewModifier {
                     shape.fill(
                         LinearGradient(
                             colors: isFilled
-                                ? [tint.opacity(isPressed ? 0.72 : 0.88), tint.opacity(isPressed ? 0.84 : 0.72)]
+                                ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)]
                                 : [tint.opacity(isPressed ? 0.22 : 0.14), tint.opacity(isPressed ? 0.14 : 0.06)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -47,10 +48,10 @@ private struct DokusGlassSurface: ViewModifier {
                     shape.fill(
                         LinearGradient(
                             colors: [
-                                Color.white.opacity(isFilled ? 0.34 : 0.42),
+                                Color.white.opacity(isFilled ? 0.36 : 0.46),
                                 Color.white.opacity(0.06),
                                 Color.clear,
-                                Color.white.opacity(isFilled ? 0.10 : 0.14),
+                                Color.white.opacity(isFilled ? 0.08 : 0.14),
                             ],
                             startPoint: .top,
                             endPoint: .bottom
@@ -59,28 +60,100 @@ private struct DokusGlassSurface: ViewModifier {
                 }
             }
             .overlay {
-                shape.strokeBorder(
-                    LinearGradient(
-                        colors: [
-                            Color.white.opacity(isFilled ? 0.58 : 0.65),
-                            tint.opacity(isFilled ? 0.30 : 0.28),
-                            Color.white.opacity(0.22),
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1
-                )
+                // Inner bright glass rim + crisp outer outline
+                ZStack {
+                    shape.strokeBorder(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(isFilled ? 0.62 : 0.75),
+                                Color.white.opacity(0.14),
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        ),
+                        lineWidth: 1.5
+                    )
+                    shape.strokeBorder(
+                        isFilled ? tint.opacity(0.95) : tint.opacity(0.48),
+                        lineWidth: 1
+                    )
+                }
             }
             .clipShape(shape)
+            .background(
+                // 3D extruded bottom lip
+                shape
+                    .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
+                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1))
+                    .offset(y: isPressed ? 1 : 3.5)
+            )
+            .offset(y: pressOffset)
+            .padding(.bottom, 3.5)
             .shadow(
-                color: (isFilled ? tint.opacity(0.26) : Color.black.opacity(0.09)),
+                color: (isFilled ? tint.opacity(0.28) : Color.black.opacity(0.12)),
                 radius: isPressed ? 2 : 6,
                 x: 0,
-                y: isPressed ? 1 : 3
+                y: isPressed ? 1 : 4
             )
-            .scaleEffect(isPressed ? 0.96 : 1.0)
-            .animation(.spring(response: 0.22, dampingFraction: 0.75), value: isPressed)
+            .scaleEffect(isPressed ? 0.97 : 1.0)
+            .animation(.spring(response: 0.20, dampingFraction: 0.76), value: isPressed)
+    }
+}
+
+/// 3D beveled board container with extruded base, frosted surface, and crisp dual outlines.
+public struct Dokus3DBoardModifier: ViewModifier {
+    public var tint: Color
+    public var cornerRadius: CGFloat
+
+    public init(tint: Color = PuzzleDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) {
+        self.tint = tint
+        self.cornerRadius = cornerRadius
+    }
+
+    public func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background {
+                ZStack {
+                    shape.fill(.ultraThinMaterial)
+                    shape.fill(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.14), tint.opacity(0.07)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                }
+            }
+            .overlay {
+                ZStack {
+                    shape.strokeBorder(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.65), Color.clear],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        ),
+                        lineWidth: 1.5
+                    )
+                    shape.strokeBorder(tint.opacity(0.55), lineWidth: 1.5)
+                }
+            }
+            .clipShape(shape)
+            .background(
+                shape
+                    .fill(tint.opacity(0.24))
+                    .overlay(shape.strokeBorder(tint.opacity(0.45), lineWidth: 1))
+                    .offset(y: 4)
+            )
+            .padding(.bottom, 4)
+            .shadow(color: Color.black.opacity(0.16), radius: 10, x: 0, y: 5)
+    }
+}
+
+public extension View {
+    /// Applies a 3D beveled frame with crisp outlines for puzzle boards.
+    func dokus3DBoard(tint: Color = PuzzleDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
+        modifier(Dokus3DBoardModifier(tint: tint, cornerRadius: cornerRadius))
     }
 }
 

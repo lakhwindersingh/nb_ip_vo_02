@@ -214,12 +214,7 @@ public struct NumberGridGameView: View {
                     }
                 }
                 .padding(8)
-                .background(highContrast ? Color.black.opacity(0.08) : Color.gray.opacity(0.08))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(PuzzleDesignTokens.accentBrandLight.opacity(0.35), lineWidth: 1.5)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
 
                 // Skyscrapers Bottom Clues
                 if !spec.skyBottom.isEmpty {
@@ -363,8 +358,20 @@ public struct NumberGridGameView: View {
                 .contentShape(Rectangle())
                 .overlay(
                     RoundedRectangle(cornerRadius: 6)
-                        .stroke(isSelected ? PuzzleDesignTokens.accentBrandLight : Color.primary.opacity(highContrast ? 0.8 : 0.25), lineWidth: isSelected ? 2.5 : 1)
+                        .strokeBorder(
+                            LinearGradient(
+                                colors: [Color.white.opacity(0.50), Color.clear],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ),
+                            lineWidth: 1
+                        )
                 )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6)
+                        .stroke(isSelected ? PuzzleDesignTokens.accentBrandLight : Color.primary.opacity(highContrast ? 0.85 : 0.30), lineWidth: isSelected ? 2.5 : 1)
+                )
+                .shadow(color: isSelected ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : Color.black.opacity(0.06), radius: isSelected ? 3 : 1.5, x: 0, y: 1)
             }
             .buttonStyle(.plain)
         }
@@ -374,6 +381,17 @@ public struct NumberGridGameView: View {
         if isSelected { return PuzzleDesignTokens.accentBrandLight.opacity(0.22) }
         if spec.puzzleID == "sudoku_x" && (row == col || row + col == 8) {
             return Color.blue.opacity(0.10)
+        }
+        if spec.puzzleID == "windoku" && ((1...3).contains(row) || (5...7).contains(row)) && ((1...3).contains(col) || (5...7).contains(col)) {
+            return PuzzleDesignTokens.accentGoldBright.opacity(0.16)
+        }
+        if spec.puzzleID == "anti_knight_sudoku", let sel = selectedCell, abs(row - sel.row) * abs(col - sel.col) == 2 {
+            return PuzzleDesignTokens.voiceListeningPulse.opacity(0.14)
+        }
+        if spec.puzzleID == "even_odd_sudoku", !spec.parityMask.isEmpty {
+            let p = spec.parityMask[row][col]
+            if p == 1 { return PuzzleDesignTokens.accentGold.opacity(0.14) }
+            if p == 2 { return PuzzleDesignTokens.accentBrandDark.opacity(0.18) }
         }
         if !spec.regionMap.isEmpty {
             let palette: [Color] = [.teal, .orange, .purple, .blue, .green]
@@ -397,6 +415,11 @@ public struct NumberGridGameView: View {
         if let ineq = spec.futoshikiIneqs.first(where: { $0.lhs == coord }) {
             let dir = ineq.lhs.row == ineq.rhs.row ? "→" : "↓"
             return "\(dir)\(ineq.op)"
+        }
+        if spec.puzzleID == "even_odd_sudoku", !spec.parityMask.isEmpty {
+            let p = spec.parityMask[row][col]
+            if p == 1 { return "O" }
+            if p == 2 { return "E" }
         }
         return nil
     }
@@ -457,6 +480,41 @@ public struct NumberGridGameView: View {
             }
             if row + col == 8 && (0..<9).contains(where: { $0 != row && grid[$0][8 - $0] == value }) {
                 return "Conflict: \(value) already appears on the anti-diagonal."
+            }
+        }
+
+        // Window check for Windoku
+        if spec.puzzleID == "windoku" {
+            let winR: ClosedRange<Int>? = (1...3).contains(row) ? 1...3 : ((5...7).contains(row) ? 5...7 : nil)
+            let winC: ClosedRange<Int>? = (1...3).contains(col) ? 1...3 : ((5...7).contains(col) ? 5...7 : nil)
+            if let winR, let winC {
+                for r in winR {
+                    for c in winC where (r != row || c != col) && grid[r][c] == value {
+                        return "Conflict: \(value) already appears in this shaded 3×3 window."
+                    }
+                }
+            }
+        }
+
+        // Knight-move check for Anti-Knight Sudoku
+        if spec.puzzleID == "anti_knight_sudoku" {
+            let jumps = [(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)]
+            for (dr, dc) in jumps {
+                let nr = row + dr, nc = col + dc
+                if nr >= 0 && nr < 9 && nc >= 0 && nc < 9 && grid[nr][nc] == value {
+                    return "Knight Conflict: \(value) cannot sit a chess knight's move from (\(nr + 1),\(nc + 1))."
+                }
+            }
+        }
+
+        // Parity check for Even-Odd Sudoku
+        if spec.puzzleID == "even_odd_sudoku", !spec.parityMask.isEmpty {
+            let p = spec.parityMask[row][col]
+            if p == 1 && value % 2 == 0 {
+                return "Parity Conflict: this cell is marked Odd (O) and requires 1, 3, 5, 7, or 9."
+            }
+            if p == 2 && value % 2 != 0 {
+                return "Parity Conflict: this cell is marked Even (E) and requires 2, 4, 6, or 8."
             }
         }
 
@@ -555,39 +613,51 @@ public struct NonogramGameView: View {
         VStack(spacing: 12) {
             LiveSolveTimerCard(puzzleName: "Nonograms (Picross)", elapsedSeconds: elapsedSeconds)
                 .padding(.horizontal)
-            HStack(spacing: 4) {
-                Color.clear.frame(width: 44, height: 40)
-                ForEach(0..<spec.cols, id: \.self) { c in
-                    Text(spec.colClues[c].map(String.init).joined(separator: "\n"))
-                        .font(.caption.bold())
-                        .multilineTextAlignment(.center)
-                        .frame(width: 48, height: 44)
-                }
-            }
-
-            ForEach(0..<spec.rows, id: \.self) { r in
+            VStack(spacing: 4) {
                 HStack(spacing: 4) {
-                    Text(spec.rowClues[r].map(String.init).joined(separator: " "))
-                        .font(.caption.bold())
-                        .frame(width: 44, alignment: .trailing)
+                    Color.clear.frame(width: 44, height: 40)
                     ForEach(0..<spec.cols, id: \.self) { c in
-                        Button {
-                            grid[r][c] = (grid[r][c] + 1) % 3
-                        } label: {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 6)
-                                    .fill(grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.14))
-                                if grid[r][c] == 2 {
-                                    Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.secondary)
+                        Text(spec.colClues[c].map(String.init).joined(separator: "\n"))
+                            .font(.caption.bold())
+                            .multilineTextAlignment(.center)
+                            .frame(width: 48, height: 44)
+                    }
+                }
+
+                ForEach(0..<spec.rows, id: \.self) { r in
+                    HStack(spacing: 4) {
+                        Text(spec.rowClues[r].map(String.init).joined(separator: " "))
+                            .font(.caption.bold())
+                            .frame(width: 44, alignment: .trailing)
+                        ForEach(0..<spec.cols, id: \.self) { c in
+                            Button {
+                                grid[r][c] = (grid[r][c] + 1) % 3
+                            } label: {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                        .fill(grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.14))
+                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                        .strokeBorder(
+                                            LinearGradient(colors: [Color.white.opacity(0.45), Color.clear], startPoint: .top, endPoint: .bottom),
+                                            lineWidth: 1
+                                        )
+                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                        .stroke(grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.9) : Color.primary.opacity(0.28), lineWidth: 1)
+                                    if grid[r][c] == 2 {
+                                        Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.secondary)
+                                    }
                                 }
+                                .frame(width: 48, height: 48)
+                                .shadow(color: grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : Color.black.opacity(0.06), radius: 2, x: 0, y: 1.5)
+                                .contentShape(Rectangle())
                             }
-                            .frame(width: 48, height: 48)
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
+            .padding(10)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -668,7 +738,11 @@ public struct SlitherlinkGameView: View {
                 ForEach(0...spec.rows, id: \.self) { r in
                     HStack(spacing: 0) {
                         ForEach(0...spec.cols, id: \.self) { c in
-                            Circle().fill(Color.primary).frame(width: 12, height: 12)
+                            Circle()
+                                .fill(Color.primary)
+                                .overlay(Circle().stroke(Color.white.opacity(0.55), lineWidth: 1))
+                                .shadow(color: Color.black.opacity(0.25), radius: 1.5, x: 0, y: 1)
+                                .frame(width: 12, height: 12)
                             if c < spec.cols {
                                 let edge = GridEdge(GridCoord(r, c), GridCoord(r, c + 1))
                                 let state = edgeStates[edge, default: 0]
@@ -679,7 +753,12 @@ public struct SlitherlinkGameView: View {
                                         Color.clear
                                         RoundedRectangle(cornerRadius: 3)
                                             .fill(state == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.22))
-                                            .frame(width: 56, height: state == 1 ? 6 : 3)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 3)
+                                                    .stroke(state == 1 ? Color.white.opacity(0.45) : Color.primary.opacity(0.18), lineWidth: 0.75)
+                                            )
+                                            .shadow(color: state == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.35) : .clear, radius: 2, x: 0, y: 1)
+                                            .frame(width: 56, height: state == 1 ? 7 : 3)
                                         if state == 2 {
                                             Image(systemName: "xmark")
                                                 .font(.system(size: 11, weight: .bold))
@@ -705,7 +784,12 @@ public struct SlitherlinkGameView: View {
                                         Color.clear
                                         RoundedRectangle(cornerRadius: 3)
                                             .fill(state == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.22))
-                                            .frame(width: state == 1 ? 6 : 3, height: 52)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 3)
+                                                    .stroke(state == 1 ? Color.white.opacity(0.45) : Color.primary.opacity(0.18), lineWidth: 0.75)
+                                            )
+                                            .shadow(color: state == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.35) : .clear, radius: 2, x: 0, y: 1)
+                                            .frame(width: state == 1 ? 7 : 3, height: 52)
                                         if state == 2 {
                                             Image(systemName: "xmark")
                                                 .font(.system(size: 11, weight: .bold))
@@ -726,6 +810,8 @@ public struct SlitherlinkGameView: View {
                     }
                 }
             }
+            .padding(12)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -814,8 +900,15 @@ public struct NurikabeGameView: View {
                                 if clue == nil { shaded[r][c] = shaded[r][c] == 0 ? 1 : 0 }
                             } label: {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 8)
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
                                         .fill(shaded[r][c] == 1 ? Color.primary.opacity(0.85) : Color.gray.opacity(0.14))
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .strokeBorder(
+                                            LinearGradient(colors: [Color.white.opacity(0.45), Color.clear], startPoint: .top, endPoint: .bottom),
+                                            lineWidth: 1
+                                        )
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(clue != nil ? PuzzleDesignTokens.accentBrandLight.opacity(0.65) : Color.primary.opacity(0.28), lineWidth: clue != nil ? 1.5 : 1)
                                     if let clue {
                                         Text("\(clue)")
                                             .font(.headline.bold())
@@ -823,6 +916,7 @@ public struct NurikabeGameView: View {
                                     }
                                 }
                                 .frame(width: 54, height: 54)
+                                .shadow(color: Color.black.opacity(shaded[r][c] == 1 ? 0.22 : 0.06), radius: 2, x: 0, y: 1.5)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -830,6 +924,8 @@ public struct NurikabeGameView: View {
                     }
                 }
             }
+            .padding(10)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -951,8 +1047,15 @@ public struct HashiGameView: View {
                             if let deg = spec.islands[coord] {
                                 ZStack {
                                     Circle()
-                                        .fill(PuzzleDesignTokens.accentBrandLight.opacity(0.15))
+                                        .fill(
+                                            LinearGradient(
+                                                colors: [Color.white.opacity(0.35), PuzzleDesignTokens.accentBrandLight.opacity(0.18)],
+                                                startPoint: .topLeading,
+                                                endPoint: .bottomTrailing
+                                            )
+                                        )
                                         .overlay(Circle().stroke(PuzzleDesignTokens.accentBrandLight, lineWidth: 2))
+                                        .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.25), radius: 3, x: 0, y: 2)
                                     Text("\(deg)").font(.title3.bold())
                                 }
                                 .frame(width: 54, height: 54)
@@ -962,8 +1065,18 @@ public struct HashiGameView: View {
                                     bridgeCounts[edge] = (count + 1) % 3
                                 } label: {
                                     VStack(spacing: 4) {
-                                        if count >= 1 { Rectangle().fill(PuzzleDesignTokens.accentBrandLight).frame(height: 4) }
-                                        if count == 2 { Rectangle().fill(PuzzleDesignTokens.accentBrandLight).frame(height: 4) }
+                                        if count >= 1 {
+                                            RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
+                                                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
+                                                .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
+                                                .frame(height: 5)
+                                        }
+                                        if count == 2 {
+                                            RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
+                                                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
+                                                .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
+                                                .frame(height: 5)
+                                        }
                                         if count == 0 { Rectangle().fill(Color.gray.opacity(0.25)).frame(height: 3) }
                                     }
                                     .frame(width: 54, height: 54)
@@ -976,8 +1089,18 @@ public struct HashiGameView: View {
                                     bridgeCounts[edge] = (count + 1) % 3
                                 } label: {
                                     HStack(spacing: 4) {
-                                        if count >= 1 { Rectangle().fill(PuzzleDesignTokens.accentBrandLight).frame(width: 4) }
-                                        if count == 2 { Rectangle().fill(PuzzleDesignTokens.accentBrandLight).frame(width: 4) }
+                                        if count >= 1 {
+                                            RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
+                                                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
+                                                .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
+                                                .frame(width: 5)
+                                        }
+                                        if count == 2 {
+                                            RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
+                                                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
+                                                .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
+                                                .frame(width: 5)
+                                        }
                                         if count == 0 { Rectangle().fill(Color.gray.opacity(0.25)).frame(width: 3) }
                                     }
                                     .frame(width: 54, height: 54)
@@ -991,6 +1114,8 @@ public struct HashiGameView: View {
                     }
                 }
             }
+            .padding(10)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -1124,6 +1249,8 @@ public struct SamuraiSudokuGameView: View {
                 .padding(8)
             }
             .frame(maxHeight: 340)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .padding(.horizontal, 8)
 
             HStack(spacing: 5) {
                 ForEach(1...9, id: \.self) { num in

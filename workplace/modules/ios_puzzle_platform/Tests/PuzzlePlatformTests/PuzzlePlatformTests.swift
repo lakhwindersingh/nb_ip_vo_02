@@ -164,10 +164,13 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(PuzzleDesignTokens.minTapTarget == 44)
 }
 
-@Test func all18PlayablePuzzlesThreeLevelsAndTierQuota() {
+@Test func all21PlayablePuzzlesThreeLevelsAndTierQuota() {
     let catalog = PuzzleCatalog()
-    #expect(catalog.entries.count == 18)
+    #expect(catalog.entries.count == 21)
     #expect(catalog.entry(for: "classic_sudoku") != nil)
+    #expect(catalog.entry(for: "windoku") != nil)
+    #expect(catalog.entry(for: "anti_knight_sudoku") != nil)
+    #expect(catalog.entry(for: "even_odd_sudoku") != nil)
 
     for level in DifficultyLevel.allCases {
         for entry in catalog.entries {
@@ -289,4 +292,13 @@ private func makeStandard9x9() -> [[Int]] {
     let h1 = PlayableLibrary.hashiSpec(level: .beginner, seed: 10)
     let h2 = PlayableLibrary.hashiSpec(level: .beginner, seed: 11)
     #expect(h1.islands != h2.islands || h1.solutionBridges.map(\.a) != h2.solutionBridges.map(\.a))
+
+    // Validate 3 invented Sudoku variants across distinct seeds
+    for id in ["windoku", "anti_knight_sudoku", "even_odd_sudoku"] {
+        let a = PlayableLibrary.numberSpec(for: id, level: .intermediate, seed: 14)!
+        let b = PlayableLibrary.numberSpec(for: id, level: .intermediate, seed: 88)!
+        #expect(a.solution != b.solution)
+        #expect(PuzzleDeductionEngine.validateNumberBoard(spec: a, current: a.solution).valid)
+        #expect(PuzzleDeductionEngine.validateNumberBoard(spec: b, current: b.solution).valid)
+    }
 }

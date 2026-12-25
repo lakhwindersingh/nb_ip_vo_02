@@ -56,6 +56,41 @@ public struct NumberPuzzleSpec: Sendable {
     public let regionMap: [[Int]] // For Jigsaw, Colorku, Tiwanaku
     public let kakuroClues: [KakuroClueCell]
     public let kakuroActiveMask: [[Bool]]
+    public let parityMask: [[Int]] // 0 = none, 1 = odd, 2 = even (Even-Odd Sudoku)
+
+    public init(
+        puzzleID: String,
+        size: Int,
+        initialGrid: [[Int]],
+        solution: [[Int]],
+        killerCages: [KillerCage],
+        kenKenCages: [KenKenCage],
+        futoshikiIneqs: [FutoshikiIneq],
+        skyTop: [Int?],
+        skyBottom: [Int?],
+        skyLeft: [Int?],
+        skyRight: [Int?],
+        regionMap: [[Int]],
+        kakuroClues: [KakuroClueCell],
+        kakuroActiveMask: [[Bool]],
+        parityMask: [[Int]] = []
+    ) {
+        self.puzzleID = puzzleID
+        self.size = size
+        self.initialGrid = initialGrid
+        self.solution = solution
+        self.killerCages = killerCages
+        self.kenKenCages = kenKenCages
+        self.futoshikiIneqs = futoshikiIneqs
+        self.skyTop = skyTop
+        self.skyBottom = skyBottom
+        self.skyLeft = skyLeft
+        self.skyRight = skyRight
+        self.regionMap = regionMap
+        self.kakuroClues = kakuroClues
+        self.kakuroActiveMask = kakuroActiveMask
+        self.parityMask = parityMask
+    }
 }
 
 public struct SamuraiSpec: Sendable {
@@ -703,7 +738,7 @@ public enum PlayableLibrary {
         }
 
         // 2. Band/stack & within-band row/col shuffles for 9x9 Sudoku boards (preserves 3x3 boxes)
-        if n == 9 && spec.puzzleID != "sudoku_x" && workingKiller.isEmpty {
+        if n == 9 && !["sudoku_x", "windoku", "anti_knight_sudoku"].contains(spec.puzzleID) && workingKiller.isEmpty {
             let bandOrder = [0, 1, 2].shuffled(using: &rng)
             let rowMap = bandOrder.flatMap { b in [0, 1, 2].shuffled(using: &rng).map { b * 3 + $0 } }
             let stackOrder = [0, 1, 2].shuffled(using: &rng)
@@ -823,12 +858,23 @@ public enum PlayableLibrary {
             board[n - 1][n - 1] = 0
         }
 
+        var workingParity = spec.parityMask
+        if spec.puzzleID == "even_odd_sudoku" {
+            workingParity = Array(repeating: Array(repeating: 0, count: n), count: n)
+            var pCoords = (0..<n).flatMap { r in (0..<n).map { c in GridCoord(r, c) } }
+            pCoords.shuffle(using: &rng)
+            for coord in pCoords.prefix(24) {
+                workingParity[coord.row][coord.col] = workingSol[coord.row][coord.col] % 2 == 0 ? 2 : 1
+            }
+        }
+
         return NumberPuzzleSpec(
             puzzleID: spec.puzzleID, size: spec.size,
             initialGrid: board, solution: workingSol,
             killerCages: workingKiller, kenKenCages: workingKenKen, futoshikiIneqs: workingIneqs,
             skyTop: workingTop, skyBottom: workingBottom, skyLeft: workingLeft, skyRight: workingRight,
-            regionMap: workingRegions, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
+            regionMap: workingRegions, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask,
+            parityMask: workingParity
         )
     }
 
@@ -1023,6 +1069,53 @@ public enum PlayableLibrary {
         return HashiSpec(rows: base.rows, cols: base.cols, islands: newIslands, initialBridges: base.initialBridges, solutionBridges: newBridges)
     }
 
+    public static let windoku = NumberPuzzleSpec(
+        puzzleID: "windoku", size: 9,
+        initialGrid: Array(repeating: Array(repeating: 0, count: 9), count: 9),
+        solution: [
+            [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            [4, 5, 6, 7, 8, 9, 1, 2, 3],
+            [7, 8, 9, 1, 2, 3, 4, 5, 6],
+            [5, 3, 4, 2, 9, 7, 8, 6, 1],
+            [2, 1, 7, 8, 6, 5, 3, 9, 4],
+            [6, 9, 8, 3, 1, 4, 5, 7, 2],
+            [3, 4, 2, 6, 7, 8, 9, 1, 5],
+            [9, 7, 1, 5, 4, 2, 6, 3, 8],
+            [8, 6, 5, 9, 3, 1, 2, 4, 7],
+        ],
+        killerCages: [], kenKenCages: [], futoshikiIneqs: [],
+        skyTop: [], skyBottom: [], skyLeft: [], skyRight: [],
+        regionMap: [], kakuroClues: [], kakuroActiveMask: []
+    )
+
+    public static let antiKnightSudoku = NumberPuzzleSpec(
+        puzzleID: "anti_knight_sudoku", size: 9,
+        initialGrid: Array(repeating: Array(repeating: 0, count: 9), count: 9),
+        solution: [
+            [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            [4, 5, 6, 7, 8, 9, 1, 2, 3],
+            [7, 8, 9, 1, 2, 3, 4, 5, 6],
+            [2, 3, 1, 5, 6, 4, 8, 9, 7],
+            [5, 6, 4, 8, 9, 7, 2, 3, 1],
+            [8, 9, 7, 2, 3, 1, 5, 6, 4],
+            [3, 1, 2, 6, 4, 5, 9, 7, 8],
+            [6, 4, 5, 9, 7, 8, 3, 1, 2],
+            [9, 7, 8, 3, 1, 2, 6, 4, 5],
+        ],
+        killerCages: [], kenKenCages: [], futoshikiIneqs: [],
+        skyTop: [], skyBottom: [], skyLeft: [], skyRight: [],
+        regionMap: [], kakuroClues: [], kakuroActiveMask: []
+    )
+
+    public static let evenOddSudoku = NumberPuzzleSpec(
+        puzzleID: "even_odd_sudoku", size: 9,
+        initialGrid: Array(repeating: Array(repeating: 0, count: 9), count: 9),
+        solution: classicSudoku.solution,
+        killerCages: [], kenKenCages: [], futoshikiIneqs: [],
+        skyTop: [], skyBottom: [], skyLeft: [], skyRight: [],
+        regionMap: [], kakuroClues: [], kakuroActiveMask: []
+    )
+
     public static func numberSpec(for id: String, level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> NumberPuzzleSpec? {
         let base: NumberPuzzleSpec?
         switch id {
@@ -1033,6 +1126,9 @@ public enum PlayableLibrary {
         case "futoshiki": base = futoshiki
         case "skyscrapers": base = skyscrapers
         case "sudoku_x": base = sudokuX
+        case "windoku": base = windoku
+        case "anti_knight_sudoku": base = antiKnightSudoku
+        case "even_odd_sudoku": base = evenOddSudoku
         case "jigsaw_sudoku": base = jigsawSudoku
         case "samurai_sudoku": base = samuraiSudoku
         case "nyt_pips": base = nytPips
@@ -1125,6 +1221,46 @@ public enum PuzzleDeductionEngine {
             rawResult = NumberGridValidators.validateKillerSudoku(grid: current, cages: [])
         case "sudoku_x":
             rawResult = SudokuVariantValidators.validateSudokuX(current)
+        case "windoku":
+            var errors = NumberGridValidators.validateKillerSudoku(grid: current, cages: []).errors
+            let windows: [(ClosedRange<Int>, ClosedRange<Int>)] = [(1...3, 1...3), (1...3, 5...7), (5...7, 1...3), (5...7, 5...7)]
+            for (idx, (rs, cs)) in windows.enumerated() {
+                let vals = rs.flatMap { r in cs.map { c in current[r][c] } }
+                if Set(vals) != Set(1...9) {
+                    errors.append("Shaded window \(idx + 1) must contain digits 1–9 without repeats.")
+                }
+            }
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
+        case "anti_knight_sudoku":
+            var errors = NumberGridValidators.validateKillerSudoku(grid: current, cages: []).errors
+            let jumps = [(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)]
+            for r in 0..<9 {
+                for c in 0..<9 {
+                    let v = current[r][c]
+                    for (dr, dc) in jumps where (dr > 0 || (dr == 0 && dc > 0)) {
+                        let nr = r + dr, nc = c + dc
+                        if nr >= 0 && nr < 9 && nc >= 0 && nc < 9 && current[nr][nc] == v {
+                            errors.append("Knight-move conflict: digit \(v) at (\(r + 1),\(c + 1)) and (\(nr + 1),\(nc + 1)).")
+                        }
+                    }
+                }
+            }
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
+        case "even_odd_sudoku":
+            var errors = NumberGridValidators.validateKillerSudoku(grid: current, cages: []).errors
+            if !spec.parityMask.isEmpty {
+                for r in 0..<9 {
+                    for c in 0..<9 {
+                        let p = spec.parityMask[r][c]
+                        if p == 1 && current[r][c] % 2 == 0 {
+                            errors.append("Parity conflict at (\(r + 1),\(c + 1)): must be an Odd digit (1,3,5,7,9).")
+                        } else if p == 2 && current[r][c] % 2 != 0 {
+                            errors.append("Parity conflict at (\(r + 1),\(c + 1)): must be an Even digit (2,4,6,8).")
+                        }
+                    }
+                }
+            }
+            rawResult = ValidationResult(valid: errors.isEmpty, errors: errors)
         case "killer_sudoku":
             rawResult = NumberGridValidators.validateKillerSudoku(
                 grid: current,

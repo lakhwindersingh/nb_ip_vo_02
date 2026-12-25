@@ -147,8 +147,11 @@ public struct PuzzleEntry: VaultedEntity {
 }
 
 public struct PuzzleCatalog: Sendable {
+    public static let shared = PuzzleCatalog()
+
     public let entries: [PuzzleEntry]
     public let rulesByID: [String: GameRulesSpec]
+    private let entriesByID: [String: PuzzleEntry]
 
     public init(
         entries: [PuzzleEntry] = PuzzleCatalog.defaultEntries,
@@ -156,10 +159,11 @@ public struct PuzzleCatalog: Sendable {
     ) {
         self.entries = entries
         self.rulesByID = rulesByID
+        self.entriesByID = Dictionary(uniqueKeysWithValues: entries.map { ($0.id, $0) })
     }
 
     public func entry(for id: String) -> PuzzleEntry? {
-        entries.first { $0.id == id }
+        entriesByID[id]
     }
 
     public func rules(for id: String) -> GameRulesSpec? {

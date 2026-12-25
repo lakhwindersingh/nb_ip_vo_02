@@ -35,9 +35,11 @@ public struct GuidedHint: Sendable {
 }
 
 public struct TutorialCoach: Sendable {
+    public static let shared = TutorialCoach(catalog: .shared)
+
     private let catalog: PuzzleCatalog
 
-    public init(catalog: PuzzleCatalog = PuzzleCatalog()) {
+    public init(catalog: PuzzleCatalog = .shared) {
         self.catalog = catalog
     }
 

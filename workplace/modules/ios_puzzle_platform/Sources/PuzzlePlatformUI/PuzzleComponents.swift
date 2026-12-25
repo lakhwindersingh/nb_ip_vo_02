@@ -29,11 +29,22 @@ public struct PaceDifficultyBadge: View {
 
 public struct LiveSolveTimerCard: View {
     public let puzzleName: String
-    public let elapsedSeconds: Int
+    private let startDate: Date?
+    private let staticSeconds: Int?
+    private let isPaused: Bool
 
     public init(puzzleName: String, elapsedSeconds: Int) {
         self.puzzleName = puzzleName
-        self.elapsedSeconds = elapsedSeconds
+        self.startDate = nil
+        self.staticSeconds = elapsedSeconds
+        self.isPaused = true
+    }
+
+    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil) {
+        self.puzzleName = puzzleName
+        self.startDate = startDate
+        self.staticSeconds = frozenSeconds
+        self.isPaused = isPaused
     }
 
     public var body: some View {
@@ -43,8 +54,16 @@ public struct LiveSolveTimerCard: View {
                 Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
             }
             Spacer()
-            Text(formattedTime)
-                .font(.callout.monospacedDigit().weight(.bold))
+            if isPaused || startDate == nil {
+                Text(Self.format(staticSeconds ?? 0))
+                    .font(.callout.monospacedDigit().weight(.bold))
+            } else if let startDate {
+                TimelineView(.periodic(from: startDate, by: 1)) { context in
+                    let secs = max(0, Int(context.date.timeIntervalSince(startDate)))
+                    Text(Self.format(secs))
+                        .font(.callout.monospacedDigit().weight(.bold))
+                }
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
@@ -52,8 +71,8 @@ public struct LiveSolveTimerCard: View {
         .clipShape(RoundedRectangle(cornerRadius: PuzzleDesignTokens.cardCornerRadius))
     }
 
-    private var formattedTime: String {
-        String(format: "%02d:%02d", elapsedSeconds / 60, elapsedSeconds % 60)
+    private static func format(_ seconds: Int) -> String {
+        String(format: "%02d:%02d", seconds / 60, seconds % 60)
     }
 }
 

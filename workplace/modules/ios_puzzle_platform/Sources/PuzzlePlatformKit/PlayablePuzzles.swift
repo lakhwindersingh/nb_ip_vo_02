@@ -1169,13 +1169,12 @@ public enum RuleMessageStandard {
 
 public enum PuzzleDeductionEngine {
     private static func displayName(for puzzleID: String) -> String {
-        PuzzleCatalog().entry(for: puzzleID)?.name ?? puzzleID.replacingOccurrences(of: "_", with: " ").capitalized
+        PuzzleCatalog.shared.entry(for: puzzleID)?.name ?? puzzleID.replacingOccurrences(of: "_", with: " ").capitalized
     }
 
     public static func nextNumberHint(spec: NumberPuzzleSpec, current: [[Int]]) -> PlayableHint? {
-        let coach = TutorialCoach()
         if spec.puzzleID != "kakuro" && spec.puzzleID != "clues_by_sam" {
-            if let naked = coach.nextLatinSquareHint(puzzleID: spec.puzzleID, grid: current) {
+            if let naked = TutorialCoach.shared.nextLatinSquareHint(puzzleID: spec.puzzleID, grid: current) {
                 return PlayableHint(
                     title: naked.heuristic,
                     explanation: "Row \(naked.cell.row + 1), Col \(naked.cell.col + 1) is forced to \(naked.forcedValue) by row and column elimination.",
@@ -1187,7 +1186,7 @@ public enum PuzzleDeductionEngine {
         for r in 0..<spec.size {
             for c in 0..<spec.size where current[r][c] == 0 && spec.solution[r][c] != 0 {
                 let val = spec.solution[r][c]
-                let ruleName = PuzzleCatalog().rules(for: spec.puzzleID)?.heuristics.first?.name ?? "Constraint Deduction"
+                let ruleName = PuzzleCatalog.shared.rules(for: spec.puzzleID)?.heuristics.first?.name ?? "Constraint Deduction"
                 return PlayableHint(
                     title: ruleName,
                     explanation: "By \(ruleName), Row \(r + 1), Col \(c + 1) is forced to \(val).",

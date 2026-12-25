@@ -92,9 +92,24 @@ public struct NumberGridGameView: View {
     @State private var statusBanner: String = "Tap any empty cell and enter a value, or tap Hint."
     @State private var isSolved = false
     @State private var hasRecordedOutcome = false
-    @State private var elapsedSeconds = 0
+    @State private var gameStartDate = Date()
+    @State private var frozenElapsedSeconds: Int? = nil
 
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    private let killerColorByCoord: [GridCoord: Int]
+    private let killerTargetByStart: [GridCoord: String]
+    private let kenKenLabelByStart: [GridCoord: String]
+    private let futoshikiBadgeByStart: [GridCoord: String]
+    private let kakuroClueByCoord: [GridCoord: KakuroClueCell]
+
+    private static let regionPalette: [Color] = [.teal, .orange, .purple, .blue, .green]
+    private static let killerPalette: [Color] = [.teal, .amberFallback, .indigo, .pink]
+    private static let colorkuColors: [Color] = [
+        .clear, .red, .orange, .yellow, .green, .mint, .teal, .blue, .indigo, .purple
+    ]
+
+    private func elapsedNow() -> Int {
+        frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
+    }
 
     public init(entry: PuzzleEntry, spec: NumberPuzzleSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
@@ -102,6 +117,30 @@ public struct NumberGridGameView: View {
         self.onComplete = onComplete
         _grid = State(initialValue: spec.initialGrid)
         _notes = State(initialValue: Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size))
+
+        var kColor: [GridCoord: Int] = [:]
+        var kStart: [GridCoord: String] = [:]
+        for cage in spec.killerCages {
+            for c in cage.cells { kColor[c] = cage.colorIndex }
+            if let first = cage.cells.first { kStart[first] = "\(cage.target)" }
+        }
+        self.killerColorByCoord = kColor
+        self.killerTargetByStart = kStart
+
+        var kkStart: [GridCoord: String] = [:]
+        for cage in spec.kenKenCages {
+            if let first = cage.cells.first { kkStart[first] = "\(cage.target)\(cage.op)" }
+        }
+        self.kenKenLabelByStart = kkStart
+
+        var fStart: [GridCoord: String] = [:]
+        for ineq in spec.futoshikiIneqs {
+            let dir = ineq.lhs.row == ineq.rhs.row ? "→" : "↓"
+            fStart[ineq.lhs] = "\(dir)\(ineq.op)"
+        }
+        self.futoshikiBadgeByStart = fStart
+
+        self.kakuroClueByCoord = Dictionary(uniqueKeysWithValues: spec.kakuroClues.map { ($0.coord, $0) })
     }
 
     private var cellSize: CGFloat {
@@ -116,14 +155,15 @@ public struct NumberGridGameView: View {
         return 0
     }
 
-    private let colorkuColors: [Color] = [
-        .clear, .red, .orange, .yellow, .green, .mint, .teal, .blue, .indigo, .purple
-    ]
-
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, elapsedSeconds: elapsedSeconds)
+                LiveSolveTimerCard(
+                    puzzleName: entry.name,
+                    startDate: gameStartDate,
+                    isPaused: frozenElapsedSeconds != nil,
+                    frozenSeconds: frozenElapsedSeconds
+                )
                     .padding(.horizontal)
 
                 // Controls Bar (uniform 32pt compact controls)
@@ -159,7 +199,9 @@ public struct NumberGridGameView: View {
                         grid = spec.solution
                         if !hasRecordedOutcome {
                             hasRecordedOutcome = true
-                            onComplete?(false, elapsedSeconds)
+                            let secs = elapsedNow()
+                            frozenElapsedSeconds = secs
+                            onComplete?(false, secs)
                         }
                         statusBanner = "Loss recorded. Solution revealed."
                     }
@@ -171,7 +213,8 @@ public struct NumberGridGameView: View {
                         notes = Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size)
                         isSolved = false
                         hasRecordedOutcome = false
-                        elapsedSeconds = 0
+                        gameStartDate = Date()
+                        frozenElapsedSeconds = nil
                         statusBanner = "Board reset."
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
@@ -285,9 +328,6 @@ public struct NumberGridGameView: View {
             }
             .padding(.vertical)
         }
-        .onReceive(timer) { _ in
-            if !isSolved { elapsedSeconds += 1 }
-        }
     }
 
     @ViewBuilder
@@ -295,7 +335,7 @@ public struct NumberGridGameView: View {
         let coord = GridCoord(row, col)
         let isGiven = spec.initialGrid[row][col] != 0
         let isKakuroBlocked = spec.puzzleID == "kakuro" && !spec.kakuroActiveMask[row][col]
-        let kakuroClue = spec.kakuroClues.first { $0.coord == coord }
+        let kakuroClue = kakuroClueByCoord[coord]
         let isSelected = selectedCell == coord
         let val = grid[row][col]
 
@@ -333,7 +373,7 @@ public struct NumberGridGameView: View {
                     if val != 0 {
                         if spec.puzzleID == "colorku" {
                             Circle()
-                                .fill(colorkuColors[val])
+                                .fill(Self.colorkuColors[val])
                                 .frame(width: cellSize * 0.62, height: cellSize * 0.62)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else if spec.puzzleID == "clues_by_sam" {
@@ -371,7 +411,7 @@ public struct NumberGridGameView: View {
                     RoundedRectangle(cornerRadius: 6)
                         .stroke(isSelected ? PuzzleDesignTokens.accentBrandLight : Color.primary.opacity(highContrast ? 0.85 : 0.30), lineWidth: isSelected ? 2.5 : 1)
                 )
-                .shadow(color: isSelected ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : Color.black.opacity(0.06), radius: isSelected ? 3 : 1.5, x: 0, y: 1)
+                .shadow(color: isSelected ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : .clear, radius: isSelected ? 3 : 0, x: 0, y: 1)
             }
             .buttonStyle(.plain)
         }
@@ -394,28 +434,19 @@ public struct NumberGridGameView: View {
             if p == 2 { return PuzzleDesignTokens.accentBrandDark.opacity(0.18) }
         }
         if !spec.regionMap.isEmpty {
-            let palette: [Color] = [.teal, .orange, .purple, .blue, .green]
-            return palette[spec.regionMap[row][col] % palette.count].opacity(0.14)
+            return Self.regionPalette[spec.regionMap[row][col] % Self.regionPalette.count].opacity(0.14)
         }
-        if let cage = spec.killerCages.first(where: { $0.cells.contains(GridCoord(row, col)) }) {
-            let palette: [Color] = [.teal, .amberFallback, .indigo, .pink]
-            return palette[cage.colorIndex % palette.count].opacity(0.10)
+        if let colorIdx = killerColorByCoord[GridCoord(row, col)] {
+            return Self.killerPalette[colorIdx % Self.killerPalette.count].opacity(0.10)
         }
         return isGiven ? Color.gray.opacity(0.14) : Color.gray.opacity(0.03)
     }
 
     private func topLeftBadge(row: Int, col: Int) -> String? {
         let coord = GridCoord(row, col)
-        if let cage = spec.killerCages.first(where: { $0.cells.first == coord }) {
-            return "\(cage.target)"
-        }
-        if let cage = spec.kenKenCages.first(where: { $0.cells.first == coord }) {
-            return "\(cage.target)\(cage.op)"
-        }
-        if let ineq = spec.futoshikiIneqs.first(where: { $0.lhs == coord }) {
-            let dir = ineq.lhs.row == ineq.rhs.row ? "→" : "↓"
-            return "\(dir)\(ineq.op)"
-        }
+        if let label = killerTargetByStart[coord] { return label }
+        if let label = kenKenLabelByStart[coord] { return label }
+        if let label = futoshikiBadgeByStart[coord] { return label }
         if spec.puzzleID == "even_odd_sudoku", !spec.parityMask.isEmpty {
             let p = spec.parityMask[row][col]
             if p == 1 { return "O" }
@@ -424,10 +455,15 @@ public struct NumberGridGameView: View {
         return nil
     }
 
+    private func pushUndoSnapshot() {
+        if undoStack.count >= 50 { undoStack.removeFirst() }
+        undoStack.append(grid)
+    }
+
     private func eraseSelected() {
         guard let cell = selectedCell else { return }
         guard spec.initialGrid[cell.row][cell.col] == 0 else { return }
-        undoStack.append(grid)
+        pushUndoSnapshot()
         grid[cell.row][cell.col] = 0
         notes[cell.row][cell.col].removeAll()
         statusBanner = "Cleared Row \(cell.row + 1), Col \(cell.col + 1)."
@@ -450,7 +486,7 @@ public struct NumberGridGameView: View {
             statusBanner = conflict
             return
         }
-        undoStack.append(grid)
+        pushUndoSnapshot()
         grid[cell.row][cell.col] = num
         notes[cell.row][cell.col].removeAll()
         statusBanner = "Placed \(num) at Row \(cell.row + 1), Col \(cell.col + 1)."
@@ -460,7 +496,7 @@ public struct NumberGridGameView: View {
     private func immediateMoveConflict(row: Int, col: Int, value: Int) -> String? {
         if spec.puzzleID == "kakuro" || spec.puzzleID == "clues_by_sam" { return nil }
 
-        let basic = TutorialCoach().checkProposedMove(grid: grid, row: row, col: col, value: value)
+        let basic = TutorialCoach.shared.checkProposedMove(grid: grid, row: row, col: col, value: value)
         if !basic.valid { return basic.message }
 
         // 3x3 Box check for 9x9 Sudoku variants
@@ -566,7 +602,9 @@ public struct NumberGridGameView: View {
             isSolved = true
             if !hasRecordedOutcome {
                 hasRecordedOutcome = true
-                onComplete?(true, elapsedSeconds)
+                let secs = elapsedNow()
+                frozenElapsedSeconds = secs
+                onComplete?(true, secs)
             }
             statusBanner = "Solved! Win recorded."
         }
@@ -578,7 +616,9 @@ public struct NumberGridGameView: View {
         if res.valid {
             if !hasRecordedOutcome {
                 hasRecordedOutcome = true
-                onComplete?(true, elapsedSeconds)
+                let secs = elapsedNow()
+                frozenElapsedSeconds = secs
+                onComplete?(true, secs)
             }
             statusBanner = "Solved! Win recorded."
         } else {

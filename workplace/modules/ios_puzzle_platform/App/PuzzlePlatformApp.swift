@@ -726,9 +726,7 @@ struct DokusStripedCardChrome: ViewModifier {
     let index: Int
 
     private var stripeColor: Color {
-        index.isMultiple(of: 2)
-            ? PuzzleDesignTokens.accentBrandLight
-            : PuzzleDesignTokens.accentGold
+        index.isMultiple(of: 2) ? Color.white : Color(white: 0.56)
     }
 
     func body(content: Content) -> some View {
@@ -743,8 +741,8 @@ struct DokusStripedCardChrome: ViewModifier {
                     shape.fill(
                         LinearGradient(
                             colors: [
-                                stripeColor.opacity(index.isMultiple(of: 2) ? 0.11 : 0.12),
-                                stripeColor.opacity(0.04),
+                                stripeColor.opacity(index.isMultiple(of: 2) ? 0.20 : 0.16),
+                                stripeColor.opacity(0.05),
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing

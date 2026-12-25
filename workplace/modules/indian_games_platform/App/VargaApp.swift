@@ -1,0 +1,464 @@
+import SwiftUI
+import IndianGamesKit
+import IndianGamesUI
+
+@MainActor
+final class VargaAccessState: ObservableObject {
+    @Published var entitlement: EntitlementTier = .pro
+    @Published var quota = DailyPlayQuotaManager()
+    @Published var selectedDifficulty: DifficultyLevel = .beginner
+    @Published var paywallReason: String? = nil
+    @Published var activeGame: IndianGameEntry? = nil
+    @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
+    @Published var isProcessingPurchase = false
+    @Published var purchaseStatusMessage: String? = nil
+
+    private let storeKit = StoreKit2EntitlementService(initialTier: .pro)
+
+    init() {
+        Task {
+            await storeKit.startTransactionListener { [weak self] newTier in
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.entitlement = newTier
+                    if newTier == .pro {
+                        self.paywallReason = nil
+                        self.purchaseStatusMessage = "Payment verified — Varga Pro activated!"
+                    }
+                }
+            }
+            let refreshed = await storeKit.refreshEntitlements()
+            if refreshed == .pro { self.entitlement = .pro }
+        }
+    }
+
+    func recordOutcome(entry: IndianGameEntry, level: DifficultyLevel, won: Bool, elapsedSeconds: Int) {
+        stats.recordMatch(puzzleID: entry.id, puzzleName: entry.name, level: level, won: won, elapsedSeconds: elapsedSeconds)
+        stats.save()
+    }
+
+    func launchGame(_ entry: IndianGameEntry) {
+        if quota.recordPlay(for: entry, entitlement: entitlement) {
+            activeGame = entry
+        } else if entry.tier == .paid {
+            paywallReason = "\(entry.name) is a Pro-tier heritage game. Upgrade to Pro to unlock all 18 games."
+        } else {
+            paywallReason = "You have used all 3 free daily plays for \(entry.name) today. Upgrade to Pro for unlimited plays."
+        }
+    }
+
+    func upgradeToPro() {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        purchaseStatusMessage = nil
+        Task {
+            let outcome = await storeKit.purchasePro()
+            self.entitlement = outcome.tier
+            self.purchaseStatusMessage = outcome.message
+            self.isProcessingPurchase = false
+            if outcome.tier == .pro { self.paywallReason = nil }
+        }
+    }
+
+    func restorePurchases() {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        Task {
+            let tier = await storeKit.restorePurchases()
+            self.entitlement = tier
+            self.isProcessingPurchase = false
+            self.purchaseStatusMessage = tier == .pro ? "Purchases restored — Varga Pro active!" : "No active Pro purchase found."
+            if tier == .pro { self.paywallReason = nil }
+        }
+    }
+}
+
+private struct PaywallItem: Identifiable { let id = UUID(); let message: String }
+
+@main
+struct VargaApp: App {
+    @StateObject private var access = VargaAccessState()
+    @State private var showSplash = true
+
+    var body: some Scene {
+        WindowGroup {
+            ZStack {
+                VargaMainTabView()
+                    .environmentObject(access)
+                    .sheet(item: Binding(
+                        get: { access.paywallReason.map { PaywallItem(message: $0) } },
+                        set: { if $0 == nil { access.paywallReason = nil } }
+                    )) { item in
+                        VargaPaywallSheet(message: item.message)
+                            .environmentObject(access)
+                    }
+
+                if showSplash {
+                    VargaSplashView()
+                        .transition(.opacity)
+                        .zIndex(1)
+                }
+            }
+            .task {
+                try? await Task.sleep(for: .seconds(1.5))
+                withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+            }
+        }
+    }
+}
+
+struct VargaSplashView: View {
+    var body: some View {
+        ZStack {
+            VargaDesignTokens.surfacePrimaryDark.ignoresSafeArea()
+            VStack(spacing: 18) {
+                Spacer()
+                Image("VargaHeroBanner")
+                    .resizable().scaledToFill().frame(height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(VargaDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
+                    .padding(.horizontal, 24)
+                VStack(spacing: 6) {
+                    Text("Varga").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                    Text("Indian Heritage Board & War Games").font(.subheadline).foregroundStyle(VargaDesignTokens.accentBrandDark)
+                }
+                Spacer()
+                Text("by Neutron Binary").font(.caption2).foregroundStyle(.white.opacity(0.55)).padding(.bottom, 28)
+            }
+        }
+    }
+}
+
+struct VargaMainTabView: View {
+    var body: some View {
+        TabView {
+            VargaDiscoverView().tabItem { Label("Varga", systemImage: "crown.fill") }
+            VargaPlayHubView().tabItem { Label("Play", systemImage: "play.circle.fill") }
+            VargaRulesHistoryView().tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
+        }
+    }
+}
+
+struct VargaDiscoverView: View {
+    @EnvironmentObject private var access: VargaAccessState
+    @State private var selectedCategory: IndianGameCategory? = nil
+    private let catalog = IndianCatalog.shared
+
+    var filtered: [IndianGameEntry] {
+        guard let cat = selectedCategory else { return catalog.entries }
+        return catalog.entries.filter { $0.category == cat }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                VargaTabBanner(title: "Varga", subtitle: "18 Indian Board & War Games • by Neutron Binary")
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        Button("All (18)") { selectedCategory = nil }
+                            .buttonStyle(VargaSecondaryButtonStyle(isActive: selectedCategory == nil))
+                        ForEach(IndianGameCategory.allCases, id: \.self) { cat in
+                            Button(cat.displayName) { selectedCategory = cat }
+                                .buttonStyle(VargaSecondaryButtonStyle(isActive: selectedCategory == cat))
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+
+                List(Array(filtered.enumerated()), id: \.element.id) { idx, entry in
+                    Button {
+                        access.launchGame(entry)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image("Game_\(entry.id)")
+                                .resizable().scaledToFill().frame(width: 44, height: 44)
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack(spacing: 6) {
+                                    Text(entry.name)
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                        .shadow(color: VargaDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                    VargaTierBadge(entry: entry)
+                                    Spacer()
+                                    Text(entry.region)
+                                        .font(.caption2.weight(.semibold))
+                                        .padding(.horizontal, 7).padding(.vertical, 3)
+                                        .background(VargaDesignTokens.accentGold.opacity(0.14))
+                                        .foregroundStyle(VargaDesignTokens.accentGold)
+                                        .clipShape(Capsule())
+                                }
+                                Text(entry.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                            }
+                        }
+                        .modifier(VargaStripedCardChrome(index: idx))
+                    }
+                    .buttonStyle(.plain)
+                    .listRowSeparator(.hidden).listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                }
+                .listStyle(.plain)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $access.activeGame) { entry in
+                VargaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                }
+            }
+        }
+    }
+}
+
+struct VargaPlayHubView: View {
+    @EnvironmentObject private var access: VargaAccessState
+    private let catalog = IndianCatalog.shared
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                VargaTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Heritage Games • by Neutron Binary")
+
+                HStack {
+                    Text("Traditional Heritage Rules")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    NavigationLink {
+                        VargaMatchHistoryView()
+                    } label: {
+                        Text(access.stats.summaryRatio)
+                            .font(.caption.monospacedDigit().bold())
+                            .padding(.horizontal, 8).padding(.vertical, 5)
+                            .background(VargaDesignTokens.accentBrandLight.opacity(0.14))
+                            .foregroundStyle(VargaDesignTokens.accentBrandLight)
+                            .clipShape(Capsule())
+                    }
+                }
+                .padding(.horizontal)
+
+                List {
+                    ForEach(IndianGameCategory.allCases, id: \.self) { cat in
+                        let items = catalog.entries.filter { $0.category == cat }
+                        Section {
+                            ForEach(Array(items.enumerated()), id: \.element.id) { idx, entry in
+                                Button {
+                                    access.launchGame(entry)
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        Image("Game_\(entry.id)")
+                                            .resizable().scaledToFill().frame(width: 36, height: 36)
+                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(entry.name)
+                                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                                .shadow(color: VargaDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                            VargaTierBadge(entry: entry)
+                                        }
+                                        Spacer()
+                                        Text(entry.region).font(.caption2).foregroundStyle(.secondary)
+                                    }
+                                    .modifier(VargaStripedCardChrome(index: idx))
+                                }
+                                .buttonStyle(.plain)
+                                .listRowSeparator(.hidden).listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                        } header: {
+                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(VargaDesignTokens.accentBrandLight)
+                        }
+                    }
+                }
+                .listStyle(.plain)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $access.activeGame) { entry in
+                VargaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                }
+            }
+        }
+    }
+}
+
+struct VargaRulesHistoryView: View {
+    @EnvironmentObject private var access: VargaAccessState
+    private let catalog = IndianCatalog.shared
+    @State private var selectedID = "lau_kata_kati"
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                VargaTabBanner(title: "Rules & History", subtitle: "Historical Reconstruction & Legal • by Neutron Binary")
+
+                List {
+                    Section {
+                        Picker("Game", selection: $selectedID) {
+                            ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
+                        }
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .modifier(VargaStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Select Game") }
+
+                    if let entry = catalog.entry(for: selectedID) {
+                        Section {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Historical Evidence (\(entry.region))").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text(entry.historicalEvidence).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(VargaStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Deduced Playable Rules").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text(entry.ambiguityResolution).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(VargaStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Strategy Tip").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text(entry.strategyTip).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(VargaStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        } header: { headerText("Evidence & Rule Reconstruction") }
+                    }
+
+                    Section {
+                        NavigationLink {
+                            VargaLegalDocView(title: "Privacy Policy", sections: [
+                                ("1. On-Device Processing", "Varga runs all game engines, historical rule validators, and AI opponents locally on your device."),
+                                ("2. StoreKit 2 Purchases", "Varga Pro unlocks are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details.")
+                            ])
+                        } label: {
+                            Text("Privacy Policy").font(.system(.subheadline, design: .rounded).weight(.bold))
+                        }
+                        .modifier(VargaStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                        NavigationLink {
+                            VargaLegalDocView(title: "Disclaimers & Terms", sections: [
+                                ("1. Historical Reconstruction", "Traditional Indian games such as Ashtapada, Pretwa, and Terhüchü have regionally varying oral traditions; Varga documents its deduced rule choices transparently."),
+                                ("2. Free & Pro Tiers", "Free Tier includes 9 core games (3 plays/day each). Varga Pro unlocks all 18 games and unlimited daily plays via StoreKit 2.")
+                            ])
+                        } label: {
+                            Text("Disclaimers & Terms of Use").font(.system(.subheadline, design: .rounded).weight(.bold))
+                        }
+                        .modifier(VargaStripedCardChrome(index: 1))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Privacy & Disclaimers") }
+                }
+                .listStyle(.plain)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+
+    private func headerText(_ t: String) -> some View {
+        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(VargaDesignTokens.accentBrandLight)
+    }
+}
+
+struct VargaLegalDocView: View {
+    let title: String
+    let sections: [(String, String)]
+    var body: some View {
+        VStack(spacing: 8) {
+            VargaTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
+            List {
+                ForEach(Array(sections.enumerated()), id: \.element.0) { idx, sec in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(sec.0).font(.system(.subheadline, design: .rounded).weight(.bold))
+                        Text(sec.1).font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(VargaStripedCardChrome(index: idx))
+                    .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                }
+            }
+            .listStyle(.plain)
+        }
+        .navigationTitle(title)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+    }
+}
+
+struct VargaMatchHistoryView: View {
+    @EnvironmentObject private var access: VargaAccessState
+    var body: some View {
+        List {
+            Section("Overall Record") {
+                HStack { Text("Wins : Losses"); Spacer(); Text(access.stats.summaryRatio).font(.headline.monospacedDigit()) }
+                HStack { Text("Total Played"); Spacer(); Text("\(access.stats.totalPlayed)").font(.subheadline.monospacedDigit()) }
+            }
+            if !access.stats.history.isEmpty {
+                Section("Recent Matches") {
+                    ForEach(access.stats.history) { item in
+                        HStack {
+                            Image(systemName: item.won ? "checkmark.circle.fill" : "xmark.circle.fill").foregroundStyle(item.won ? .green : .red)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(item.puzzleName) • \(item.level.displayName)").font(.subheadline.bold())
+                                Text(item.won ? "Won in \(item.elapsedSeconds)s" : "Lost after \(item.elapsedSeconds)s").font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Win : Loss History")
+    }
+}
+
+struct VargaTierBadge: View {
+    @EnvironmentObject private var access: VargaAccessState
+    let entry: IndianGameEntry
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(entry.tier == .free ? "FREE" : "PRO")
+                .font(.system(size: 10, weight: .bold))
+                .padding(.horizontal, 6).padding(.vertical, 2)
+                .background((entry.tier == .free ? Color.green : VargaDesignTokens.accentGold).opacity(0.16))
+                .foregroundStyle(entry.tier == .free ? Color.green : VargaDesignTokens.accentGold)
+                .clipShape(Capsule())
+            if access.entitlement == .free && entry.tier == .free, let rem = access.quota.remainingPlays(for: entry, entitlement: .free) {
+                Text("\(rem)/3 left").font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+struct VargaPaywallSheet: View {
+    let message: String
+    @EnvironmentObject private var access: VargaAccessState
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "crown.fill").font(.system(size: 48)).foregroundStyle(.yellow)
+            Text("Varga Pro").font(.title2.bold())
+            Text(message).font(.body).multilineTextAlignment(.center).foregroundStyle(.secondary).padding(.horizontal)
+            Button {
+                access.upgradeToPro()
+            } label: {
+                if access.isProcessingPurchase { ProgressView().tint(.white).frame(maxWidth: .infinity) }
+                else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
+            }
+            .disabled(access.isProcessingPurchase)
+            .buttonStyle(VargaPrimaryButtonStyle())
+            .padding(.horizontal)
+
+            Button("Restore Purchases") { access.restorePurchases() }.buttonStyle(VargaSecondaryButtonStyle())
+            Button("Stay on Free Tier") { dismiss() }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+        }
+        .padding()
+        .onChange(of: access.entitlement) { _, v in if v == .pro { dismiss() } }
+    }
+}

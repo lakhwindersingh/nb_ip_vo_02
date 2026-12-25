@@ -169,7 +169,7 @@ public struct KnotasStripedCardChrome: ViewModifier {
     public init(index: Int) { self.index = index }
 
     private var stripeColor: Color {
-        index.isMultiple(of: 2) ? KnotasDesignTokens.accentBrandLight : KnotasDesignTokens.accentGold
+        index.isMultiple(of: 2) ? Color.white : Color(white: 0.56)
     }
 
     public func body(content: Content) -> some View {
@@ -181,7 +181,7 @@ public struct KnotasStripedCardChrome: ViewModifier {
             .background {
                 ZStack {
                     shape.fill(.ultraThinMaterial)
-                    shape.fill(LinearGradient(colors: [stripeColor.opacity(index.isMultiple(of: 2) ? 0.11 : 0.12), stripeColor.opacity(0.04)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    shape.fill(LinearGradient(colors: [stripeColor.opacity(index.isMultiple(of: 2) ? 0.20 : 0.16), stripeColor.opacity(0.05)], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
             .overlay(alignment: .leading) {

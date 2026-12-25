@@ -99,7 +99,7 @@ Many traditional Indian folk and ancient games lack a single codified rulebook. 
 ## 6. AI Opponents, 10-Hint Coach, 5-Mistake Guard & Comfy Assets
 - **AI Opponents & 10-Hint Coach**: Minimax with Alpha-Beta pruning (`depth 4–6`) for Indian War Games, Hunt Games, Tant Fant, and Chaturanga; Expectiminimax for cowrie/dice race games (`Pachisi`, `Chaupar`, `Dayakattai`, `Ashtapada`). Players get **10 AI optimal-move hints per game**.
 - **5-Mistake Rule-Violation Guard**: Illegal moves (e.g., skipping mandatory capture in variant mode, moving stacked Goat illegally, placing Chaturanga piece into check, potting Queen without cover awareness) count toward `Mistakes: X / 5`.
-- **Comfy Cloud "One Studio World" Assets**: Uses `cloud.comfy.org` (`flux1-dev.safetensors`) with `#0B0E14` backdrop normalization to render carved sandalwood, brushed brass, Prussian sapphire, and ivory game pieces (`VargaAppIcon`, `VargaHeroBanner`, `Game_<id>` × 18, and `InGame_*` pieces for Tiger, Goat, Crow, Raja, Cowrie Shell, Brass Striker).
+- **Comfy Cloud "One Studio World" Assets**: Uses `cloud.comfy.org` (`flux1-dev.safetensors`) with `#0B0E14` backdrop normalization for `VargaAppIcon`, `VargaHeroBanner`, and all `18` `Game_<id>` thumbnails, plus **`RGBA` transparent-background PNGs** for all `InGame_*` pieces (`InGame_Tiger`, `InGame_Goat`, `InGame_Crow`, `InGame_Vulture`, `InGame_WarriorGold`, `InGame_WarriorSapphire`, `InGame_Raja`, `InGame_Cowrie`, `InGame_CarromStriker`, `InGame_TamarindSeed`).
 - **Monetization**: 9 Free games (3 plays/day) + 9 Pro games, with automatic **StoreKit 2 / Play Billing v7** activation upon verified payment.
 
 ## 7. Verification Gates

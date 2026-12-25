@@ -1,0 +1,77 @@
+plan_id: tactile_knot_and_mechanical_puzzle_platform
+name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
+version: 1.0.0
+plan_type: layered_domain_plan
+capability_rating: Domain
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain plan for Knotas (by Neutron Binary), a
+  cross-platform iOS + Android interactive tactile, knot-untangling, recursive tower,
+  sliding-block, state-transfer, and mechanical puzzle platform featuring 20 distinct
+  physics/state-machine games with guaranteed-solvable seeded generators, AI optimal-move
+  coaching (BFS/A*/Gray-code/ Frame-Stewart/GF(2)), 3D frosted-glass UI, 10-hint &
+  5-mistake guards, Win:Loss history, and automatic StoreKit 2 / Play Billing v7 Pro
+  activation.
+
+  '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, State-Machine Rules & Design Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/tactile_puzzle_platform/)
+key_capabilities:
+- tactile_20_game_taxonomy_catalog
+- knot_and_planar_intersection_engine
+- recursive_hanoi_and_gray_code_engine
+- sliding_block_and_tube_sort_validators
+- gf2_lights_out_and_coupled_gear_solvers
+- guaranteed_solvable_seeded_scrambler
+- ai_optimal_move_coach_and_10_hint_cap
+- five_mistake_or_par_loss_evaluator
+- neutron_binary_3d_glass_look_and_feel
+- storekit2_and_play_billing_auto_activation
+- siri_and_gemini_voice_move_hints
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - master_siri_ai_app_intents_foundation
+  - master_android_assistant_app_actions_foundation
+  - master_cross_platform_voice_ui_design_system
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities:
+    - ai_optimal_move_coach_and_10_hint_cap
+    - five_mistake_or_par_loss_evaluator
+    - gf2_lights_out_and_coupled_gear_solvers
+    - guaranteed_solvable_seeded_scrambler
+    - knot_and_planar_intersection_engine
+    - neutron_binary_3d_glass_look_and_feel
+    - recursive_hanoi_and_gray_code_engine
+    - siri_and_gemini_voice_move_hints
+    - sliding_block_and_tube_sort_validators
+    - storekit2_and_play_billing_auto_activation
+    - tactile_20_game_taxonomy_catalog
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

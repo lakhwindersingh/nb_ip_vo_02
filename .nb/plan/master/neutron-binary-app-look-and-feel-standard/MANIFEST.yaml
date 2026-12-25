@@ -11,7 +11,7 @@ maturity:
   test_coverage: 100
   production_ready: true
 semantic_parity:
-  composite_score: 0.990
+  composite_score: 0.99
   gate_status: PASSED
   vectors:
     ast_parity: 0.99
@@ -26,22 +26,22 @@ dependencies:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: []
+  successors:
+  - tactile_knot_and_mechanical_puzzle_platform
   emits:
     capabilities:
-    - obsidian_sapphire_gold_palette_tokens
-    - light_dark_aaa_color_mode_parity
-    - comfyui_cross_platform_asset_pipeline
-    - startup_splash_banner_choreography
+    - 1_5s_startup_splash_screen_with_hero_banner_subtle_attribution
     - banner_integrated_root_tab_headers
-    - normalized_compact_button_and_keypad_styles
+    - comfyui_automated_asset_pipeline
     - human_readable_filter_capsule_dropdowns
-    - subtle_publisher_attribution_standard
-    - sectioned_spatial_grid_and_32pt_edge_hit_targets
-    - uniform_rule_validation_messaging_and_legal_pages
+    - light_dark_high_contrast_aaa_color_mode_parity
+    - normalized_compact_button_single_row_keypad_styles
+    - obsidian_prussian_sapphire_solar_gold_palette_tokens
+    - sectioned_spatial_grids_32pt_32dp_edge_hit_targets
+    - uniform_1_based_rule_check_messaging_win
     specs:
-    - workplace/config/puzzle_design_tokens.yaml
     - .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+    - workplace/config/puzzle_design_tokens.yaml
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator
   execution_engine: dynamic_dag
@@ -50,7 +50,8 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- Obsidian, Prussian Sapphire & Solar Gold Palette Tokens (iOS SwiftUI + Android Compose M3)
+- Obsidian, Prussian Sapphire & Solar Gold Palette Tokens (iOS SwiftUI + Android Compose
+  M3)
 - Light, Dark & High-Contrast AAA Color Mode Parity (Dynamic Color Opt-Out)
 - ComfyUI Automated Asset Pipeline (Local SDXL + Cloud + Programmatic Fallback)
 - 1.5s Startup Splash Screen with Hero Banner & Subtle Attribution (iOS + Android)
@@ -72,17 +73,21 @@ implementation_phases:
   phase_2:
     name: ComfyUI Dual-Mode Asset Pipeline
     deliverables:
-    - ComfyUI SDXL workflow (http://127.0.0.1:8188 + comfy_cloud) for Light/Dark banners, icons, and category cards
-    - Multi-density exporter to iOS Assets.xcassets and Android res/drawable + adaptive mipmap
+    - ComfyUI SDXL workflow (http://127.0.0.1:8188 + comfy_cloud) for Light/Dark banners,
+      icons, and category cards
+    - Multi-density exporter to iOS Assets.xcassets and Android res/drawable + adaptive
+      mipmap
     - Deterministic Pillow/CoreGraphics fallback renderer when ComfyUI daemon is unavailable
   phase_3:
     name: Splash, Banner Headers, Buttons & Spatial Grids
     deliverables:
     - 1.5s Splash + 54pt/dp TabBanner + subtle "by Neutron Binary" attribution
-    - Primary (36pt/dp), Secondary/Toggle (32pt/dp), and Single-Row Keypad (36-38pt/dp) styles
+    - Primary (36pt/dp), Secondary/Toggle (32pt/dp), and Single-Row Keypad (36-38pt/dp)
+      styles
     - Sectioned 3x3 / 2x2 grids and 32pt/dp edge hit targets across SwiftUI and Compose
   phase_4:
     name: Messaging, Legal Pages & Parity QA
     deliverables:
-    - 'Uniform "[Name] — [Rule]: [1-based Detail]" messaging, Win:Loss pill, and Legal pages'
+    - 'Uniform "[Name] — [Rule]: [1-based Detail]" messaging, Win:Loss pill, and Legal
+      pages'
     - SwiftUI SnapshotTests + Android Compose Roborazzi Light/Dark/AAA parity suite

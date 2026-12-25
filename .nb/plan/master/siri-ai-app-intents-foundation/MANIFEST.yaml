@@ -29,6 +29,7 @@ plan_dag:
   predecessors: []
   successors:
   - logic_puzzle_deduction_platform
+  - tactile_knot_and_mechanical_puzzle_platform
   emits:
     capabilities:
     - appintent_appentity_protocol_substrate

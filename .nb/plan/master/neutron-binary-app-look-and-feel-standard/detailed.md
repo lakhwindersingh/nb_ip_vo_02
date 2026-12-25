@@ -11,7 +11,7 @@ maturity:
   test_coverage: 100
   production_ready: true
 semantic_parity:
-  composite_score: 0.990
+  composite_score: 0.99
   gate_status: PASSED
   vectors:
     ast_parity: 0.99
@@ -30,10 +30,10 @@ autonomous_execution:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: []
+  successors: [tactile_knot_and_mechanical_puzzle_platform]
   emits:
-    capabilities: [obsidian_sapphire_gold_palette_tokens, light_dark_aaa_color_mode_parity, comfyui_cross_platform_asset_pipeline, startup_splash_banner_choreography, banner_integrated_root_tab_headers, normalized_compact_button_and_keypad_styles, human_readable_filter_capsule_dropdowns, subtle_publisher_attribution_standard, sectioned_spatial_grid_and_32pt_edge_hit_targets, uniform_rule_validation_messaging_and_legal_pages]
-    specs: [workplace/config/puzzle_design_tokens.yaml, .nb/context/contracts/cross_platform_design_tokens_contract.yaml]
+    capabilities: [1_5s_startup_splash_screen_with_hero_banner_subtle_attribution, banner_integrated_root_tab_headers, comfyui_automated_asset_pipeline, human_readable_filter_capsule_dropdowns, light_dark_high_contrast_aaa_color_mode_parity, normalized_compact_button_single_row_keypad_styles, obsidian_prussian_sapphire_solar_gold_palette_tokens, sectioned_spatial_grids_32pt_32dp_edge_hit_targets, uniform_1_based_rule_check_messaging_win]
+    specs: [.nb/context/contracts/cross_platform_design_tokens_contract.yaml, workplace/config/puzzle_design_tokens.yaml]
 ---
 
 # Neutron Binary Cross-Platform Look & Feel Standard — Detailed Specification (iOS + Android + ComfyUI)

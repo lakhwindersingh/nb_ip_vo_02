@@ -29,6 +29,7 @@ plan_dag:
   predecessors: []
   successors:
   - logic_puzzle_deduction_platform
+  - tactile_knot_and_mechanical_puzzle_platform
   emits:
     capabilities:
     - android_app_actions_gemini_app_functions_substrate
@@ -47,10 +48,12 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- Android App Actions (shortcuts.xml) & Gemini App Functions (androidx.appfunctions) Substrate
+- Android App Actions (shortcuts.xml) & Gemini App Functions (androidx.appfunctions)
+  Substrate
 - Onscreen Awareness, Share Sheet & ML Kit Text Recognition v2 OCR Pipeline
 - Multi-Turn Voice Dialog, Disambiguation & Silent Bluetooth Audio Policy
-- Cross-App Chaining Adapter (Google Calendar, Google Tasks, Android Auto, Health Connect)
+- Cross-App Chaining Adapter (Google Calendar, Google Tasks, Android Auto, Health
+  Connect)
 - Encrypted Room + SQLCipher Local Persistence & Delta Sync Substrate
 - Google Play Billing Library v7 Monetization & Entitlement Kit
 specification_contracts:
@@ -61,19 +64,23 @@ implementation_phases:
     name: Core App Actions & App Functions Substrate
     deliverables:
     - Shared Kotlin Multiplatform / Android library module :android-assistant-kit
-    - VoiceActionHandler, InvocationDeduplicator, and shortcuts.xml / AppFunctions bindings
+    - VoiceActionHandler, InvocationDeduplicator, and shortcuts.xml / AppFunctions
+      bindings
   phase_2:
     name: ML Kit OCR, Share Ingestion & Multi-Turn Dialog
     deliverables:
-    - OnDeviceOCRPipeline using ML Kit Text Recognition v2 + AssistContent/Share Sheet receiver
+    - OnDeviceOCRPipeline using ML Kit Text Recognition v2 + AssistContent/Share Sheet
+      receiver
     - Multi-turn slot-filling router & Bluetooth headset silent TTS / chime policy
   phase_3:
     name: Cross-App Chaining & Live Updates
     deliverables:
-    - Google Calendar / Tasks Provider, Health Connect, FusedLocation, and Android Auto bridges
+    - Google Calendar / Tasks Provider, Health Connect, FusedLocation, and Android
+      Auto bridges
     - Foreground Service + Live Update Notification / Glance Widget timers
   phase_4:
     name: Privacy, Room SQLCipher, Play Billing v7 & QA
     deliverables:
-    - Runtime permission preflight, PII redactor, and Play Billing v7 entitlement service
+    - Runtime permission preflight, PII redactor, and Play Billing v7 entitlement
+      service
     - JUnit 5 + Compose UI + Roborazzi verification suite

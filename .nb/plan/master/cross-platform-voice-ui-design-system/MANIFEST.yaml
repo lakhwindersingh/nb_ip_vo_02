@@ -29,6 +29,7 @@ plan_dag:
   predecessors: []
   successors:
   - logic_puzzle_deduction_platform
+  - tactile_knot_and_mechanical_puzzle_platform
   emits:
     capabilities:
     - adaptive_multi_surface_layouts
@@ -46,11 +47,14 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- Canonical Cross-Platform Design Token Pipeline (SwiftUI + Jetpack Compose Material 3)
+- Canonical Cross-Platform Design Token Pipeline (SwiftUI + Jetpack Compose Material
+  3)
 - Voice-First Feedback Choreography (Listening Waveform, Silent/Haptic & Spoken States)
 - High-Contrast Kitchen, Gym & Field Readability Modes (WCAG AA/AAA)
-- Reusable Domain Components (Status Badges, Live Timer Cards, Review Sheets, Step-by-Step Cards)
-- Adaptive Multi-Surface Layouts (Phone, Tablet, CarPlay, Android Auto, Lock Screen Widgets)
+- Reusable Domain Components (Status Badges, Live Timer Cards, Review Sheets, Step-by-Step
+  Cards)
+- Adaptive Multi-Surface Layouts (Phone, Tablet, CarPlay, Android Auto, Lock Screen
+  Widgets)
 specification_contracts:
   wire_contracts:
   - path: .nb/context/contracts/cross_platform_design_tokens_contract.yaml
@@ -58,13 +62,17 @@ implementation_phases:
   phase_1:
     name: Canonical Token & Typography System
     deliverables:
-    - Platform-neutral JSON/YAML design tokens with codegen to SwiftUI and Jetpack Compose
-    - Semantic color palette (light/dark + high-contrast) and 48pt/48dp tap-target grid
+    - Platform-neutral JSON/YAML design tokens with codegen to SwiftUI and Jetpack
+      Compose
+    - Semantic color palette (light/dark + high-contrast) and 48pt/48dp tap-target
+      grid
   phase_2:
     name: Voice & Ambient Feedback Components
     deliverables:
-    - Animated voice-listening orb/waveform, confirmation toast, and disambiguation sheet
-    - Live timer card (Dynamic Island/Live Activity on iOS; Live Update Notification/Widget on Android)
+    - Animated voice-listening orb/waveform, confirmation toast, and disambiguation
+      sheet
+    - Live timer card (Dynamic Island/Live Activity on iOS; Live Update Notification/Widget
+      on Android)
   phase_3:
     name: Domain UI Kit & Accessibility
     deliverables:

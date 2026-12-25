@@ -30,7 +30,7 @@ autonomous_execution:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: [logic_puzzle_deduction_platform]
+  successors: [logic_puzzle_deduction_platform, tactile_knot_and_mechanical_puzzle_platform]
   emits:
     capabilities: [adaptive_multi_surface_layouts, canonical_cross_platform_design_token_pipeline, high_contrast_kitchen_gym_field_readability_modes, reusable_domain_components, voice_first_feedback_choreography]
     specs: [.nb/context/contracts/cross_platform_design_tokens_contract.yaml]

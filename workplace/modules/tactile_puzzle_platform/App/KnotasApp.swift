@@ -1,0 +1,476 @@
+import SwiftUI
+import TactilePlatformKit
+import TactilePlatformUI
+
+@MainActor
+final class KnotasAccessState: ObservableObject {
+    @Published var entitlement: EntitlementTier = .pro
+    @Published var quota = DailyPlayQuotaManager()
+    @Published var selectedDifficulty: DifficultyLevel = .beginner
+    @Published var paywallReason: String? = nil
+    @Published var activeGame: TactilePuzzleEntry? = nil
+    @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
+    @Published var isProcessingPurchase = false
+    @Published var purchaseStatusMessage: String? = nil
+
+    private let storeKit = StoreKit2EntitlementService(initialTier: .pro)
+
+    init() {
+        Task {
+            await storeKit.startTransactionListener { [weak self] newTier in
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.entitlement = newTier
+                    if newTier == .pro {
+                        self.paywallReason = nil
+                        self.purchaseStatusMessage = "Payment verified — Knotas Pro activated!"
+                    }
+                }
+            }
+            let refreshed = await storeKit.refreshEntitlements()
+            if refreshed == .pro { self.entitlement = .pro }
+        }
+    }
+
+    func recordOutcome(entry: TactilePuzzleEntry, level: DifficultyLevel, won: Bool, elapsedSeconds: Int) {
+        stats.recordMatch(puzzleID: entry.id, puzzleName: entry.name, level: level, won: won, elapsedSeconds: elapsedSeconds)
+        stats.save()
+    }
+
+    func launchGame(_ entry: TactilePuzzleEntry) {
+        if quota.recordPlay(for: entry, entitlement: entitlement) {
+            activeGame = entry
+        } else if entry.tier == .paid {
+            paywallReason = "\(entry.name) is a Pro-tier puzzle. Upgrade to Pro to unlock all 20 games and unlimited plays."
+        } else {
+            paywallReason = "You have used all 3 free daily plays for \(entry.name) today. Upgrade to Pro for unlimited plays."
+        }
+    }
+
+    func upgradeToPro() {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        purchaseStatusMessage = nil
+        Task {
+            let outcome = await storeKit.purchasePro()
+            self.entitlement = outcome.tier
+            self.purchaseStatusMessage = outcome.message
+            self.isProcessingPurchase = false
+            if outcome.tier == .pro { self.paywallReason = nil }
+        }
+    }
+
+    func restorePurchases() {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        Task {
+            let tier = await storeKit.restorePurchases()
+            self.entitlement = tier
+            self.isProcessingPurchase = false
+            self.purchaseStatusMessage = tier == .pro ? "Purchases restored — Knotas Pro active!" : "No active Pro purchase found."
+            if tier == .pro { self.paywallReason = nil }
+        }
+    }
+}
+
+private struct PaywallItem: Identifiable {
+    let id = UUID()
+    let message: String
+}
+
+@main
+struct KnotasApp: App {
+    @StateObject private var access = KnotasAccessState()
+    @State private var showSplash = true
+
+    var body: some Scene {
+        WindowGroup {
+            ZStack {
+                KnotasMainTabView()
+                    .environmentObject(access)
+                    .sheet(item: Binding(
+                        get: { access.paywallReason.map { PaywallItem(message: $0) } },
+                        set: { if $0 == nil { access.paywallReason = nil } }
+                    )) { item in
+                        KnotasPaywallSheet(message: item.message)
+                            .environmentObject(access)
+                    }
+
+                if showSplash {
+                    KnotasSplashView()
+                        .transition(.opacity)
+                        .zIndex(1)
+                }
+            }
+            .task {
+                try? await Task.sleep(for: .seconds(1.5))
+                withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+            }
+        }
+    }
+}
+
+struct KnotasSplashView: View {
+    var body: some View {
+        ZStack {
+            KnotasDesignTokens.surfacePrimaryDark.ignoresSafeArea()
+            VStack(spacing: 18) {
+                Spacer()
+                Image("KnotasHeroBanner")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(KnotasDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
+                    .padding(.horizontal, 24)
+                VStack(spacing: 6) {
+                    Text("Knotas").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                    Text("Knots, Towers & Mechanical Puzzles").font(.subheadline).foregroundStyle(KnotasDesignTokens.accentBrandDark)
+                }
+                Spacer()
+                Text("by Neutron Binary").font(.caption2).foregroundStyle(.white.opacity(0.55)).padding(.bottom, 28)
+            }
+        }
+    }
+}
+
+struct KnotasMainTabView: View {
+    var body: some View {
+        TabView {
+            KnotasDiscoverView()
+                .tabItem { Label("Knotas", systemImage: "point.3.connected.trianglepath.dotted") }
+            KnotasPlayHubView()
+                .tabItem { Label("Play", systemImage: "play.circle.fill") }
+            KnotasRulesCoachView()
+                .tabItem { Label("Rules & Coach", systemImage: "book.closed.fill") }
+        }
+    }
+}
+
+struct KnotasDiscoverView: View {
+    @EnvironmentObject private var access: KnotasAccessState
+    @State private var selectedCategory: TactileCategory? = nil
+    private let catalog = TactileCatalog.shared
+
+    var filtered: [TactilePuzzleEntry] {
+        guard let cat = selectedCategory else { return catalog.entries }
+        return catalog.entries.filter { $0.category == cat }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                KnotasTabBanner(title: "Knotas", subtitle: "20 Tactile & Mechanical Puzzles • by Neutron Binary")
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        Button("All (20)") { selectedCategory = nil }
+                            .buttonStyle(KnotasSecondaryButtonStyle(isActive: selectedCategory == nil))
+                        ForEach(TactileCategory.allCases, id: \.self) { cat in
+                            Button(cat.displayName) { selectedCategory = cat }
+                                .buttonStyle(KnotasSecondaryButtonStyle(isActive: selectedCategory == cat))
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+
+                List(Array(filtered.enumerated()), id: \.element.id) { idx, entry in
+                    Button {
+                        access.launchGame(entry)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(assetName(for: entry.category))
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 44, height: 44)
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack(spacing: 6) {
+                                    Text(entry.name)
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                        .shadow(color: KnotasDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                    KnotasTierBadge(entry: entry)
+                                    Spacer()
+                                    Text(entry.parSummary)
+                                        .font(.caption2.weight(.semibold))
+                                        .padding(.horizontal, 7).padding(.vertical, 3)
+                                        .background(KnotasDesignTokens.accentGold.opacity(0.14))
+                                        .foregroundStyle(KnotasDesignTokens.accentGold)
+                                        .clipShape(Capsule())
+                                }
+                                Text(entry.description).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                            }
+                        }
+                        .modifier(KnotasStripedCardChrome(index: idx))
+                    }
+                    .buttonStyle(.plain)
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                }
+                .listStyle(.plain)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $access.activeGame) { entry in
+                TactileGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                }
+            }
+        }
+    }
+
+    private func assetName(for category: TactileCategory) -> String {
+        switch category {
+        case .knotsAndRopes: "CategoryKnotsRopes"
+        case .towersAndBlocks: "CategoryTowersBlocks"
+        case .sortingAndState: "CategorySortingState"
+        case .gearsAndLocks: "CategoryGearsLocks"
+        }
+    }
+}
+
+struct KnotasPlayHubView: View {
+    @EnvironmentObject private var access: KnotasAccessState
+    private let catalog = TactileCatalog.shared
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                KnotasTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Tactile Games • by Neutron Binary")
+
+                HStack {
+                    Picker("Level", selection: $access.selectedDifficulty) {
+                        ForEach(DifficultyLevel.allCases) { lvl in Text(lvl.displayName).tag(lvl) }
+                    }.pickerStyle(.segmented)
+
+                    NavigationLink {
+                        KnotasHistoryView()
+                    } label: {
+                        Text(access.stats.summaryRatio)
+                            .font(.caption.monospacedDigit().bold())
+                            .padding(.horizontal, 8).padding(.vertical, 5)
+                            .background(KnotasDesignTokens.accentBrandLight.opacity(0.14))
+                            .foregroundStyle(KnotasDesignTokens.accentBrandLight)
+                            .clipShape(Capsule())
+                    }
+                }
+                .padding(.horizontal)
+
+                List {
+                    ForEach(TactileCategory.allCases, id: \.self) { cat in
+                        let items = catalog.entries.filter { $0.category == cat }
+                        Section {
+                            ForEach(Array(items.enumerated()), id: \.element.id) { idx, entry in
+                                Button {
+                                    access.launchGame(entry)
+                                } label: {
+                                    HStack {
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(entry.name)
+                                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                                .shadow(color: KnotasDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                            KnotasTierBadge(entry: entry)
+                                        }
+                                        Spacer()
+                                        Text(entry.parSummary).font(.caption2).foregroundStyle(.secondary)
+                                    }
+                                    .modifier(KnotasStripedCardChrome(index: idx))
+                                }
+                                .buttonStyle(.plain)
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                        } header: {
+                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(KnotasDesignTokens.accentBrandLight)
+                        }
+                    }
+                }
+                .listStyle(.plain)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $access.activeGame) { entry in
+                TactileGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                }
+            }
+        }
+    }
+}
+
+struct KnotasRulesCoachView: View {
+    @EnvironmentObject private var access: KnotasAccessState
+    private let catalog = TactileCatalog.shared
+    @State private var selectedID = "untangle_planarity"
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                KnotasTabBanner(title: "Rules & Coach", subtitle: "Mechanics, Par & Legal • by Neutron Binary")
+
+                List {
+                    Section {
+                        Picker("Game", selection: $selectedID) {
+                            ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
+                        }
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .modifier(KnotasStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Select Game") }
+
+                    if let spec = catalog.rules(for: selectedID) {
+                        Section {
+                            Text(spec.setup).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+                                .modifier(KnotasStripedCardChrome(index: 0))
+                                .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            ForEach(Array(spec.winConditions.enumerated()), id: \.offset) { idx, win in
+                                Label(win, systemImage: "checkmark.circle.fill").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+                                    .modifier(KnotasStripedCardChrome(index: idx + 1))
+                                    .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                            ForEach(Array(spec.forbiddenMoves.enumerated()), id: \.offset) { idx, bad in
+                                Label(bad, systemImage: "xmark.octagon.fill").font(.subheadline).foregroundStyle(.red).frame(maxWidth: .infinity, alignment: .leading)
+                                    .modifier(KnotasStripedCardChrome(index: idx + 2))
+                                    .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("AI Coach Strategy").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text(spec.strategyTip).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(KnotasStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        } header: { headerText("Rules & Strategy") }
+                    }
+
+                    Section {
+                        NavigationLink {
+                            KnotasLegalDocView(title: "Privacy Policy", sections: [
+                                ("1. On-Device Processing", "Knotas runs all topological, recursive, and state-machine solvers locally on your device. Game boards, Win:Loss records, and hints never leave your device."),
+                                ("2. StoreKit 2 Purchases", "Knotas Pro subscriptions and unlocks are processed natively via Apple StoreKit 2; Neutron Binary never handles payment card details.")
+                            ])
+                        } label: {
+                            Text("Privacy Policy").font(.system(.subheadline, design: .rounded).weight(.bold))
+                        }
+                        .modifier(KnotasStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                        NavigationLink {
+                            KnotasLegalDocView(title: "Disclaimers & Terms", sections: [
+                                ("1. Classic Puzzle Heritage", "Knotas includes original digital implementations of classic mathematical and mechanical puzzles such as Tower of Hanoi, Baguenaudier (Chinese Rings), Klotski, and Knight's Tour."),
+                                ("2. Free & Pro Tiers", "Free Tier offers 9 core games (3 plays/day each). Knotas Pro unlocks all 20 games and unlimited daily plays via StoreKit 2.")
+                            ])
+                        } label: {
+                            Text("Disclaimers & Terms of Use").font(.system(.subheadline, design: .rounded).weight(.bold))
+                        }
+                        .modifier(KnotasStripedCardChrome(index: 1))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Privacy & Disclaimers") }
+                }
+                .listStyle(.plain)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+
+    private func headerText(_ t: String) -> some View {
+        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(KnotasDesignTokens.accentBrandLight)
+    }
+}
+
+struct KnotasLegalDocView: View {
+    let title: String
+    let sections: [(String, String)]
+    var body: some View {
+        VStack(spacing: 8) {
+            KnotasTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
+            List {
+                ForEach(Array(sections.enumerated()), id: \.element.0) { idx, sec in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(sec.0).font(.system(.subheadline, design: .rounded).weight(.bold))
+                        Text(sec.1).font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(KnotasStripedCardChrome(index: idx))
+                    .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                }
+            }
+            .listStyle(.plain)
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct KnotasHistoryView: View {
+    @EnvironmentObject private var access: KnotasAccessState
+    var body: some View {
+        List {
+            Section("Overall Record") {
+                HStack { Text("Wins : Losses"); Spacer(); Text(access.stats.summaryRatio).font(.headline.monospacedDigit()) }
+                HStack { Text("Total Played"); Spacer(); Text("\(access.stats.totalPlayed)").font(.subheadline.monospacedDigit()) }
+            }
+            if !access.stats.history.isEmpty {
+                Section("Recent Matches") {
+                    ForEach(access.stats.history) { item in
+                        HStack {
+                            Image(systemName: item.won ? "checkmark.circle.fill" : "xmark.circle.fill").foregroundStyle(item.won ? .green : .red)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(item.puzzleName) • \(item.level.displayName)").font(.subheadline.bold())
+                                Text(item.won ? "Solved in \(item.elapsedSeconds)s" : "Lost after \(item.elapsedSeconds)s").font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Win : Loss History")
+    }
+}
+
+struct KnotasTierBadge: View {
+    @EnvironmentObject private var access: KnotasAccessState
+    let entry: TactilePuzzleEntry
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(entry.tier == .free ? "FREE" : "PRO")
+                .font(.system(size: 10, weight: .bold))
+                .padding(.horizontal, 6).padding(.vertical, 2)
+                .background((entry.tier == .free ? Color.green : KnotasDesignTokens.accentGold).opacity(0.16))
+                .foregroundStyle(entry.tier == .free ? Color.green : KnotasDesignTokens.accentGold)
+                .clipShape(Capsule())
+            if access.entitlement == .free && entry.tier == .free, let rem = access.quota.remainingPlays(for: entry, entitlement: .free) {
+                Text("\(rem)/3 left").font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+struct KnotasPaywallSheet: View {
+    let message: String
+    @EnvironmentObject private var access: KnotasAccessState
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "crown.fill").font(.system(size: 48)).foregroundStyle(.yellow)
+            Text("Knotas Pro").font(.title2.bold())
+            Text(message).font(.body).multilineTextAlignment(.center).foregroundStyle(.secondary).padding(.horizontal)
+            Button {
+                access.upgradeToPro()
+            } label: {
+                if access.isProcessingPurchase { ProgressView().tint(.white).frame(maxWidth: .infinity) }
+                else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
+            }
+            .disabled(access.isProcessingPurchase)
+            .buttonStyle(KnotasPrimaryButtonStyle())
+            .padding(.horizontal)
+
+            Button("Restore Purchases") { access.restorePurchases() }.buttonStyle(KnotasSecondaryButtonStyle())
+            Button("Stay on Free Tier") { dismiss() }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+        }
+        .padding()
+        .onChange(of: access.entitlement) { _, v in if v == .pro { dismiss() } }
+    }
+}

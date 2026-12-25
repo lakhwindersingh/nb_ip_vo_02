@@ -58,6 +58,32 @@ public struct NumberPuzzleSpec: Sendable {
     public let kakuroActiveMask: [[Bool]]
 }
 
+public struct SamuraiSpec: Sendable {
+    public let initialGrids: [String: [[Int]]]
+    public let solutionGrids: [String: [[Int]]]
+
+    public init(initialGrids: [String: [[Int]]], solutionGrids: [String: [[Int]]]) {
+        self.initialGrids = initialGrids
+        self.solutionGrids = solutionGrids
+    }
+}
+
+public struct SeededRandomGenerator: RandomNumberGenerator, Sendable {
+    private var state: UInt64
+
+    public init(seed: UInt64) {
+        self.state = seed == 0 ? 0x9E3779B97F4A7C15 : seed
+    }
+
+    public mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+}
+
 public struct NonogramSpec: Sendable {
     public let rows: Int
     public let cols: Int
@@ -434,7 +460,7 @@ public enum PlayableLibrary {
         )
     }()
 
-    // 12. Samurai Sudoku (Synchronized center + corner 9x9)
+    // 12. Samurai Sudoku (5-grid 21x21 with aligned shared corner 3x3 boxes)
     public static let samuraiSudoku = NumberPuzzleSpec(
         puzzleID: "samurai_sudoku", size: 9,
         initialGrid: mask9x9(base9x9Solution, keepEvery: 4), solution: base9x9Solution,
@@ -442,6 +468,60 @@ public enum PlayableLibrary {
         skyTop: [], skyBottom: [], skyLeft: [], skyRight: [],
         regionMap: [], kakuroClues: [], kakuroActiveMask: []
     )
+
+    public static func samuraiSpec(level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> SamuraiSpec {
+        // Construct 5 valid 9x9 grids where outer corner 3x3 boxes match center's 4 corners:
+        // Shifting center by 180° / block swaps preserves exact 3x3 corner equality!
+        var rng = SeededRandomGenerator(seed: seed)
+        var perm = Array(1...9)
+        perm.shuffle(using: &rng)
+        let mapDigit: (Int) -> Int = { d in d == 0 ? 0 : perm[d - 1] }
+        let centerSol = base9x9Solution.map { $0.map(mapDigit) }
+
+        // Helper: for any 9x9 grid, swapping bands/stacks or using base rotated by 0 keeps boxes aligned:
+        // tl[6..8][6..8] == center[0..2][0..2] -> shifting rows by +6 and cols by +6 (mod 9) keeps every row, col, and 3x3 box valid!
+        func shifted(_ g: [[Int]], rowShift: Int, colShift: Int) -> [[Int]] {
+            (0..<9).map { r in (0..<9).map { c in g[(r + rowShift) % 9][(c + colShift) % 9] } }
+        }
+        // Notice: shifted(center, 3, 3) has [6..8][6..8] == center[0..2][0..2]!
+        // shifted(center, 3, 6) has [6..8][0..2] == center[0..2][6..8]!
+        // shifted(center, 6, 3) has [0..2][6..8] == center[6..8][0..2]!
+        // shifted(center, 6, 6) has [0..2][0..2] == center[6..8][6..8]!
+        let sols: [String: [[Int]]] = [
+            "center": centerSol,
+            "tl": shifted(centerSol, rowShift: 3, colShift: 3),
+            "tr": shifted(centerSol, rowShift: 3, colShift: 6),
+            "bl": shifted(centerSol, rowShift: 6, colShift: 3),
+            "br": shifted(centerSol, rowShift: 6, colShift: 6),
+        ]
+
+        let strideVal = level == .beginner ? 4 : (level == .intermediate ? 3 : 2)
+        var inits: [String: [[Int]]] = [:]
+        for (k, grid) in sols {
+            var g = grid
+            for r in 0..<9 {
+                for c in 0..<9 where (r * 9 + c + Int(seed % 5)) % strideVal == 0 {
+                    g[r][c] = 0
+                }
+            }
+            inits[k] = g
+        }
+        // Sync shared corner boxes in initial grids so givens never disagree
+        let overlaps: [(String, Int, Int, String, Int, Int)] = [
+            ("tl", 6, 6, "center", 0, 0),
+            ("tr", 6, 0, "center", 0, 6),
+            ("bl", 0, 6, "center", 6, 0),
+            ("br", 0, 0, "center", 6, 6),
+        ]
+        for (g1, r1, c1, g2, r2, c2) in overlaps {
+            for dr in 0..<3 {
+                for dc in 0..<3 {
+                    inits[g1]![r1 + dr][c1 + dc] = inits[g2]![r2 + dr][c2 + dc]
+                }
+            }
+        }
+        return SamuraiSpec(initialGrids: inits, solutionGrids: sols)
+    }
 
     // 13. NYT Pips (4x4 domino-pip region constraints)
     public static let nytPips: NumberPuzzleSpec = {
@@ -559,8 +639,8 @@ public enum PlayableLibrary {
         )
     }()
 
-    private static func applyDifficulty(_ spec: NumberPuzzleSpec, level: DifficultyLevel) -> NumberPuzzleSpec {
-        // Kakuro: Beginner = 1 missing per run, Intermediate = 3 missing, Expert = all white cells empty
+    private static func applyDifficulty(_ spec: NumberPuzzleSpec, level: DifficultyLevel, seed: UInt64 = 1) -> NumberPuzzleSpec {
+        // Kakuro: Beginner = 2 missing, Intermediate = 4 missing, Expert = all white cells empty
         if spec.puzzleID == "kakuro" {
             var masked = spec.solution
             switch level {
@@ -584,18 +664,30 @@ public enum PlayableLibrary {
             )
         }
 
+        // Seeded digit permutation for Latin/Sudoku grids (preserves all row/col/box/diagonal/region invariants)
+        var rng = SeededRandomGenerator(seed: seed)
+        var workingSol = spec.solution
+        var workingKiller = spec.killerCages
+        let canPermuteDigits = !["kenken", "futoshiki", "skyscrapers", "clues_by_sam", "nyt_pips"].contains(spec.puzzleID)
+        if canPermuteDigits && seed > 1 {
+            var perm = Array(1...spec.size)
+            perm.shuffle(using: &rng)
+            workingSol = workingSol.map { row in row.map { $0 == 0 ? 0 : perm[$0 - 1] } }
+            workingKiller = workingKiller.map { cage in
+                let newSum = cage.cells.reduce(0) { $0 + workingSol[$1.row][$1.col] }
+                return KillerCage(id: cage.id, target: newSum, cells: cage.cells, colorIndex: cage.colorIndex)
+            }
+        }
+
         let n = spec.size
-        var board = spec.solution
+        var board = workingSol
         let targetRemovals: Int
         switch level {
         case .beginner:
-            // ~30% removed, strictly keeping each removed cell deducible as a Naked Single
             targetRemovals = max(2, (n * n) * 30 / 100)
         case .intermediate:
-            // ~55% removed across rows/columns/boxes
             targetRemovals = max(4, (n * n) * 55 / 100)
         case .expert:
-            // ~75% removed (and 100% / minimal anchors for cage/clue-driven games like KenKen, Killer, Skyscrapers)
             if spec.puzzleID == "kenken" || spec.puzzleID == "killer_sudoku" || spec.puzzleID == "skyscrapers" {
                 targetRemovals = max(6, (n * n) * 80 / 100)
             } else {
@@ -603,18 +695,21 @@ public enum PlayableLibrary {
             }
         }
 
-        // Deterministic spiral/diagonal removal order
-        let coords = (0..<n).flatMap { r in (0..<n).map { c in GridCoord(r, c) } }
-            .sorted { lhs, rhs in
+        // Seeded deterministic removal order (spiral on seed 1, shuffled with seed > 1)
+        var coords = (0..<n).flatMap { r in (0..<n).map { c in GridCoord(r, c) } }
+        if seed > 1 {
+            coords.shuffle(using: &rng)
+        } else {
+            coords.sort { lhs, rhs in
                 let d1 = abs(lhs.row - n / 2) + abs(lhs.col - n / 2)
                 let d2 = abs(rhs.row - n / 2) + abs(rhs.col - n / 2)
                 return d1 != d2 ? d1 < d2 : (lhs.row * n + lhs.col) < (rhs.row * n + rhs.col)
             }
+        }
 
         var removed = 0
         for coord in coords where removed < targetRemovals {
             if level == .beginner && spec.puzzleID != "clues_by_sam" {
-                // Only remove if (row, col) has a unique candidate via row/col elimination
                 let saved = board[coord.row][coord.col]
                 board[coord.row][coord.col] = 0
                 let usedRow = Set(board[coord.row].filter { $0 != 0 })
@@ -631,7 +726,6 @@ public enum PlayableLibrary {
             }
         }
 
-        // Guarantee at least 2 empty cells on beginner even for tight 4x4 grids
         if removed == 0 {
             board[0][0] = 0
             board[n - 1][n - 1] = 0
@@ -639,8 +733,8 @@ public enum PlayableLibrary {
 
         return NumberPuzzleSpec(
             puzzleID: spec.puzzleID, size: spec.size,
-            initialGrid: board, solution: spec.solution,
-            killerCages: spec.killerCages, kenKenCages: spec.kenKenCages, futoshikiIneqs: spec.futoshikiIneqs,
+            initialGrid: board, solution: workingSol,
+            killerCages: workingKiller, kenKenCages: spec.kenKenCages, futoshikiIneqs: spec.futoshikiIneqs,
             skyTop: spec.skyTop, skyBottom: spec.skyBottom, skyLeft: spec.skyLeft, skyRight: spec.skyRight,
             regionMap: spec.regionMap, kakuroClues: spec.kakuroClues, kakuroActiveMask: spec.kakuroActiveMask
         )
@@ -753,7 +847,7 @@ public enum PlayableLibrary {
         }
     }
 
-    public static func numberSpec(for id: String, level: DifficultyLevel = .intermediate) -> NumberPuzzleSpec? {
+    public static func numberSpec(for id: String, level: DifficultyLevel = .intermediate, seed: UInt64 = 1) -> NumberPuzzleSpec? {
         let base: NumberPuzzleSpec?
         switch id {
         case "classic_sudoku": base = classicSudoku
@@ -772,7 +866,7 @@ public enum PlayableLibrary {
         case "rondoku": base = rondoku
         default: base = nil
         }
-        return base.map { applyDifficulty($0, level: level) }
+        return base.map { applyDifficulty($0, level: level, seed: seed) }
     }
 }
 

@@ -788,16 +788,36 @@ struct LegalDocumentView: View {
     let sections: [(String, String)]
 
     var body: some View {
-        List {
-            ForEach(sections, id: \.0) { heading, bodyText in
-                Section(heading) {
-                    Text(bodyText)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        VStack(spacing: 8) {
+            DokusTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
+
+            List {
+                ForEach(Array(sections.enumerated()), id: \.element.0) { idx, section in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(section.0)
+                            .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            .foregroundStyle(.primary)
+                            .shadow(
+                                color: (idx.isMultiple(of: 2) ? PuzzleDesignTokens.accentBrandLight : PuzzleDesignTokens.accentGold).opacity(0.18),
+                                radius: 0.5,
+                                x: 0,
+                                y: 1
+                            )
+                        Text(section.1)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .modifier(DokusStripedCardChrome(index: idx))
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                 }
             }
+            .listStyle(.plain)
         }
         .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

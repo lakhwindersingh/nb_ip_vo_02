@@ -87,6 +87,9 @@ private func makeStandard9x9() -> [[Int]] {
 
     let nurikabe = [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
     #expect(VisualLoopValidators.validateNurikabe(shaded: nurikabe, clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1]).valid)
+    // Verify Nurikabe rejects shading a clue cell
+    let badNurikabe = [[1, 1, 0], [1, 1, 1], [0, 1, 0]]
+    #expect(!VisualLoopValidators.validateNurikabe(shaded: badNurikabe, clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1]).valid)
 
     let islands = [GridCoord(0, 0): 2, GridCoord(0, 2): 3, GridCoord(2, 2): 1]
     let bridges = [(GridCoord(0, 0), GridCoord(0, 2), 2), (GridCoord(0, 2), GridCoord(2, 2), 1)]

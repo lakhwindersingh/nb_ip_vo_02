@@ -108,6 +108,10 @@ public enum VisualLoopValidators {
         let cols = rows > 0 ? shaded[0].count : 0
         var errors: [String] = []
 
+        for (pos, clue) in clues where shaded[pos.row][pos.col] != 0 {
+            errors.append("Clue \(clue) at Row \(pos.row + 1), Col \(pos.col + 1) cannot be shaded as sea.")
+        }
+
         func neighbors(_ p: GridCoord) -> [GridCoord] {
             [(-1, 0), (1, 0), (0, -1), (0, 1)].compactMap { dr, dc in
                 let nr = p.row + dr, nc = p.col + dc

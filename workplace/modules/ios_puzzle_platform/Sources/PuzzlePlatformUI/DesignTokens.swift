@@ -155,6 +155,73 @@ public extension View {
     func dokus3DBoard(tint: Color = PuzzleDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
         modifier(Dokus3DBoardModifier(tint: tint, cornerRadius: cornerRadius))
     }
+
+    /// Applies a slight 3D tactile bevel, bottom lip, and crisp outline to individual board tiles.
+    func dokus3DTile(
+        cornerRadius: CGFloat = 6,
+        borderColor: Color = Color.primary.opacity(0.28),
+        borderWidth: CGFloat = 1,
+        depth: CGFloat = 1.5
+    ) -> some View {
+        modifier(Dokus3DTileModifier(
+            cornerRadius: cornerRadius,
+            borderColor: borderColor,
+            borderWidth: borderWidth,
+            depth: depth
+        ))
+    }
+}
+
+/// Lightweight 3D tile bevel with top specular sheen, bottom lip, and crisp outline.
+public struct Dokus3DTileModifier: ViewModifier {
+    public var cornerRadius: CGFloat
+    public var borderColor: Color
+    public var borderWidth: CGFloat
+    public var depth: CGFloat
+
+    public init(cornerRadius: CGFloat = 6, borderColor: Color = Color.primary.opacity(0.28), borderWidth: CGFloat = 1, depth: CGFloat = 1.5) {
+        self.cornerRadius = cornerRadius
+        self.borderColor = borderColor
+        self.borderWidth = borderWidth
+        self.depth = depth
+    }
+
+    public func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .overlay {
+                shape.fill(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.22), Color.clear, Color.black.opacity(0.08)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                .allowsHitTesting(false)
+            }
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(Color.black.opacity(0.14))
+                    .frame(height: depth)
+                    .allowsHitTesting(false)
+            }
+            .overlay {
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.55), Color.clear],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ),
+                    lineWidth: 1
+                )
+                .allowsHitTesting(false)
+            }
+            .clipShape(shape)
+            .overlay(
+                shape.stroke(borderColor, lineWidth: borderWidth)
+                    .allowsHitTesting(false)
+            )
+    }
 }
 
 /// Editorial compact glassy button styles for Dokus.

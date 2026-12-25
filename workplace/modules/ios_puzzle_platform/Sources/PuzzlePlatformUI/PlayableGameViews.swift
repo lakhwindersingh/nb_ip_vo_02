@@ -434,20 +434,11 @@ public struct NumberGridGameView: View {
                 }
                 .frame(width: cellSize, height: cellSize)
                 .contentShape(Rectangle())
-                .overlay(
-                    RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [Color.white.opacity(0.50), Color.clear],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 1
-                        )
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(isSelected ? PuzzleDesignTokens.accentBrandLight : Color.primary.opacity(highContrast ? 0.85 : 0.30), lineWidth: isSelected ? 2.5 : 1)
+                .dokus3DTile(
+                    cornerRadius: 6,
+                    borderColor: isSelected ? PuzzleDesignTokens.accentBrandLight : Color.primary.opacity(highContrast ? 0.85 : 0.30),
+                    borderWidth: isSelected ? 2.5 : 1,
+                    depth: 1.5
                 )
                 .shadow(color: isSelected ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : .clear, radius: isSelected ? 3 : 0, x: 0, y: 1)
             }
@@ -723,18 +714,17 @@ public struct NonogramGameView: View {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 6, style: .continuous)
                                         .fill(grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.14))
-                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                        .strokeBorder(
-                                            LinearGradient(colors: [Color.white.opacity(0.45), Color.clear], startPoint: .top, endPoint: .bottom),
-                                            lineWidth: 1
-                                        )
-                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                        .stroke(grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.9) : Color.primary.opacity(0.28), lineWidth: 1)
                                     if grid[r][c] == 2 {
                                         Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.secondary)
                                     }
                                 }
                                 .frame(width: 48, height: 48)
+                                .dokus3DTile(
+                                    cornerRadius: 6,
+                                    borderColor: grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.9) : Color.primary.opacity(0.28),
+                                    borderWidth: 1,
+                                    depth: 1.75
+                                )
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -1014,13 +1004,6 @@ public struct NurikabeGameView: View {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                                         .fill(shaded[r][c] == 1 ? Color.primary.opacity(0.85) : Color.gray.opacity(0.14))
-                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                        .strokeBorder(
-                                            LinearGradient(colors: [Color.white.opacity(0.45), Color.clear], startPoint: .top, endPoint: .bottom),
-                                            lineWidth: 1
-                                        )
-                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                        .stroke(clue != nil ? PuzzleDesignTokens.accentBrandLight.opacity(0.65) : Color.primary.opacity(0.28), lineWidth: clue != nil ? 1.5 : 1)
                                     if let clue {
                                         Text("\(clue)")
                                             .font(.headline.bold())
@@ -1028,6 +1011,12 @@ public struct NurikabeGameView: View {
                                     }
                                 }
                                 .frame(width: 54, height: 54)
+                                .dokus3DTile(
+                                    cornerRadius: 8,
+                                    borderColor: clue != nil ? PuzzleDesignTokens.accentBrandLight.opacity(0.65) : Color.primary.opacity(0.28),
+                                    borderWidth: clue != nil ? 1.5 : 1,
+                                    depth: 2
+                                )
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -1372,7 +1361,12 @@ public struct SamuraiSudokuGameView: View {
                                             .foregroundStyle(isGiven ? .primary : PuzzleDesignTokens.accentBrandLight)
                                             .frame(width: 24, height: 24)
                                             .background(isSel ? PuzzleDesignTokens.accentBrandLight.opacity(0.25) : (isSharedBox(r21: r, c21: c) ? PuzzleDesignTokens.accentGoldBright.opacity(0.18) : Color.gray.opacity(0.08)))
-                                            .overlay(Rectangle().stroke(isSel ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.35), lineWidth: isSel ? 1.5 : 0.5))
+                                            .dokus3DTile(
+                                                cornerRadius: 3,
+                                                borderColor: isSel ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.35),
+                                                borderWidth: isSel ? 1.5 : 0.75,
+                                                depth: 1
+                                            )
                                             .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)

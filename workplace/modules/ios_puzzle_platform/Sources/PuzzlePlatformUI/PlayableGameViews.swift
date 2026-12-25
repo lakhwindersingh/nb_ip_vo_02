@@ -6,6 +6,7 @@ import PuzzlePlatformKit
 public struct PlayableGameHostView: View {
     public let entry: PuzzleEntry
     @State private var level: DifficultyLevel
+    @State private var puzzleSeed: UInt64 = 1
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(
@@ -20,12 +21,19 @@ public struct PlayableGameHostView: View {
 
     public var body: some View {
         VStack(spacing: 8) {
-            Picker("Difficulty", selection: $level) {
-                ForEach(DifficultyLevel.allCases) { lvl in
-                    Text(lvl.displayName).tag(lvl)
+            HStack(spacing: 8) {
+                Picker("Difficulty", selection: $level) {
+                    ForEach(DifficultyLevel.allCases) { lvl in
+                        Text(lvl.displayName).tag(lvl)
+                    }
                 }
+                .pickerStyle(.segmented)
+
+                Button("New") {
+                    puzzleSeed &+= 1
+                }
+                .buttonStyle(DokusSecondaryButtonStyle())
             }
-            .pickerStyle(.segmented)
             .padding(.horizontal)
 
             Group {
@@ -33,27 +41,32 @@ public struct PlayableGameHostView: View {
                     NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
-                    .id("nonograms-\(level.rawValue)")
+                    .id("nonograms-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "slitherlink" {
                     SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
-                    .id("slitherlink-\(level.rawValue)")
+                    .id("slitherlink-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "nurikabe" {
                     NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
-                    .id("nurikabe-\(level.rawValue)")
+                    .id("nurikabe-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "hashi" {
                     HashiGameView(spec: PlayableLibrary.hashiSpec(level: level)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
-                    .id("hashi-\(level.rawValue)")
-                } else if let spec = PlayableLibrary.numberSpec(for: entry.id, level: level) {
+                    .id("hashi-\(level.rawValue)-\(puzzleSeed)")
+                } else if entry.id == "samurai_sudoku" {
+                    SamuraiSudokuGameView(spec: PlayableLibrary.samuraiSpec(level: level, seed: puzzleSeed)) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("samurai-\(level.rawValue)-\(puzzleSeed)")
+                } else if let spec = PlayableLibrary.numberSpec(for: entry.id, level: level, seed: puzzleSeed) {
                     NumberGridGameView(entry: entry, spec: spec) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
-                    .id("\(entry.id)-\(level.rawValue)")
+                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
                 } else {
                     Text("Unsupported puzzle: \(entry.name)")
                 }
@@ -625,13 +638,13 @@ public struct NonogramGameView: View {
     }
 }
 
-// MARK: - 3. Slitherlink Playable Board (Generous 32pt Hit Targets)
+// MARK: - 3. Slitherlink Playable Board (Drawn + Eliminated 'X' Marks)
 
 public struct SlitherlinkGameView: View {
     public let spec: SlitherlinkSpec
     public let onComplete: ((Bool, Int) -> Void)?
-    @State private var activeEdges: Set<GridEdge> = []
-    @State private var status = "Tap between dots to draw a single closed loop."
+    @State private var edgeStates: [GridEdge: Int] = [:] // 0=empty, 1=drawn, 2=eliminated (X)
+    @State private var status = "Tap edges to cycle: Line → × (eliminated) → Empty."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
     @State private var elapsedSeconds = 0
@@ -640,7 +653,9 @@ public struct SlitherlinkGameView: View {
     public init(spec: SlitherlinkSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
         self.onComplete = onComplete
-        _activeEdges = State(initialValue: Set(spec.initialEdges))
+        var initial: [GridEdge: Int] = [:]
+        for e in spec.initialEdges { initial[e] = 1 }
+        _edgeStates = State(initialValue: initial)
     }
 
     public var body: some View {
@@ -654,14 +669,20 @@ public struct SlitherlinkGameView: View {
                             Circle().fill(Color.primary).frame(width: 12, height: 12)
                             if c < spec.cols {
                                 let edge = GridEdge(GridCoord(r, c), GridCoord(r, c + 1))
+                                let state = edgeStates[edge, default: 0]
                                 Button {
-                                    toggle(edge)
+                                    cycle(edge)
                                 } label: {
                                     ZStack {
                                         Color.clear
                                         RoundedRectangle(cornerRadius: 3)
-                                            .fill(activeEdges.contains(edge) ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.25))
-                                            .frame(width: 56, height: 6)
+                                            .fill(state == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.22))
+                                            .frame(width: 56, height: state == 1 ? 6 : 3)
+                                        if state == 2 {
+                                            Image(systemName: "xmark")
+                                                .font(.system(size: 11, weight: .bold))
+                                                .foregroundStyle(.red)
+                                        }
                                     }
                                     .frame(width: 56, height: 32)
                                     .contentShape(Rectangle())
@@ -674,14 +695,20 @@ public struct SlitherlinkGameView: View {
                         HStack(spacing: 0) {
                             ForEach(0...spec.cols, id: \.self) { c in
                                 let edge = GridEdge(GridCoord(r, c), GridCoord(r + 1, c))
+                                let state = edgeStates[edge, default: 0]
                                 Button {
-                                    toggle(edge)
+                                    cycle(edge)
                                 } label: {
                                     ZStack {
                                         Color.clear
                                         RoundedRectangle(cornerRadius: 3)
-                                            .fill(activeEdges.contains(edge) ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.25))
-                                            .frame(width: 6, height: 52)
+                                            .fill(state == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.22))
+                                            .frame(width: state == 1 ? 6 : 3, height: 52)
+                                        if state == 2 {
+                                            Image(systemName: "xmark")
+                                                .font(.system(size: 11, weight: .bold))
+                                                .foregroundStyle(.red)
+                                        }
                                     }
                                     .frame(width: 32, height: 52)
                                     .contentShape(Rectangle())
@@ -700,7 +727,9 @@ public struct SlitherlinkGameView: View {
 
             HStack(spacing: 8) {
                 Button("Reset") {
-                    activeEdges = Set(spec.initialEdges)
+                    var initial: [GridEdge: Int] = [:]
+                    for e in spec.initialEdges { initial[e] = 1 }
+                    edgeStates = initial
                     solved = false
                     hasRecordedOutcome = false
                     elapsedSeconds = 0
@@ -709,7 +738,9 @@ public struct SlitherlinkGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
-                    activeEdges = Set(spec.solutionEdges)
+                    var sol: [GridEdge: Int] = [:]
+                    for e in spec.solutionEdges { sol[e] = 1 }
+                    edgeStates = sol
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
                         onComplete?(false, elapsedSeconds)
@@ -719,15 +750,16 @@ public struct SlitherlinkGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Loop Hint") {
-                    if let next = spec.solutionEdges.first(where: { !activeEdges.contains($0) }) {
-                        activeEdges.insert(next)
+                    if let next = spec.solutionEdges.first(where: { edgeStates[$0, default: 0] != 1 }) {
+                        edgeStates[next] = 1
                         status = "Added forced loop segment Row \(next.a.row + 1), Col \(next.a.col + 1)."
                     }
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check Loop") {
-                    let raw = VisualLoopValidators.validateSlitherlink(cellClues: spec.clues, edges: Array(activeEdges))
+                    let drawn = edgeStates.compactMap { $0.value == 1 ? $0.key : nil }
+                    let raw = VisualLoopValidators.validateSlitherlink(cellClues: spec.clues, edges: drawn)
                     let res = RuleMessageStandard.format(gameName: "Slitherlink", result: raw)
                     solved = res.valid
                     if res.valid && !hasRecordedOutcome {
@@ -744,8 +776,8 @@ public struct SlitherlinkGameView: View {
         .onReceive(timer) { _ in if !solved { elapsedSeconds += 1 } }
     }
 
-    private func toggle(_ edge: GridEdge) {
-        if activeEdges.contains(edge) { activeEdges.remove(edge) } else { activeEdges.insert(edge) }
+    private func cycle(_ edge: GridEdge) {
+        edgeStates[edge] = (edgeStates[edge, default: 0] + 1) % 3
     }
 }
 
@@ -847,40 +879,62 @@ public struct NurikabeGameView: View {
     }
 }
 
-// MARK: - 5. Hashi (Bridges) Spatial 2D Playable Board
+// MARK: - 5. Hashi (Bridges) Spatial 2D Playable Board (All Orthogonal Island Pairs)
 
 public struct HashiGameView: View {
     public let spec: HashiSpec
     public let onComplete: ((Bool, Int) -> Void)?
-    @State private var bridgeCounts: [Int: Int] = [:]
+    @State private var bridgeCounts: [GridEdge: Int] = [:]
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
     @State private var hasRecordedOutcome = false
     @State private var elapsedSeconds = 0
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
+    private let adjacentPairs: [(a: GridCoord, b: GridCoord)]
+
     public init(spec: HashiSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.spec = spec
         self.onComplete = onComplete
-        _bridgeCounts = State(initialValue: spec.initialBridges)
-    }
 
-    private func bridgeIndex(between a: GridCoord, and b: GridCoord) -> Int? {
-        spec.solutionBridges.firstIndex { ($0.a == a && $0.b == b) || ($0.a == b && $0.b == a) }
-    }
-
-    private func bridgeBetweenRow(_ r: Int, _ c: Int) -> Int? {
-        // Horizontal bridge passing through (r,c)
-        spec.solutionBridges.firstIndex { br in
-            br.a.row == r && br.b.row == r && min(br.a.col, br.b.col) < c && c < max(br.a.col, br.b.col)
+        // Enumerate ALL orthogonal adjacent island pairs (including non-solution 0-bridge pairs)
+        var pairs: [(GridCoord, GridCoord)] = []
+        for r in 0..<spec.rows {
+            var lastCol: Int? = nil
+            for c in 0..<spec.cols where spec.islands[GridCoord(r, c)] != nil {
+                if let prev = lastCol { pairs.append((GridCoord(r, prev), GridCoord(r, c))) }
+                lastCol = c
+            }
         }
+        for c in 0..<spec.cols {
+            var lastRow: Int? = nil
+            for r in 0..<spec.rows where spec.islands[GridCoord(r, c)] != nil {
+                if let prev = lastRow { pairs.append((GridCoord(prev, c), GridCoord(r, c))) }
+                lastRow = r
+            }
+        }
+        self.adjacentPairs = pairs
+
+        var initial: [GridEdge: Int] = [:]
+        for (idx, count) in spec.initialBridges where idx < spec.solutionBridges.count {
+            let br = spec.solutionBridges[idx]
+            initial[GridEdge(br.a, br.b)] = count
+        }
+        _bridgeCounts = State(initialValue: initial)
     }
 
-    private func bridgeBetweenCol(_ r: Int, _ c: Int) -> Int? {
-        // Vertical bridge passing through (r,c)
-        spec.solutionBridges.firstIndex { br in
-            br.a.col == c && br.b.col == c && min(br.a.row, br.b.row) < r && r < max(br.a.row, br.b.row)
+    private func bridgeBetweenRow(_ r: Int, _ c: Int) -> GridEdge? {
+        for (a, b) in adjacentPairs where a.row == r && b.row == r && min(a.col, b.col) < c && c < max(a.col, b.col) {
+            return GridEdge(a, b)
         }
+        return nil
+    }
+
+    private func bridgeBetweenCol(_ r: Int, _ c: Int) -> GridEdge? {
+        for (a, b) in adjacentPairs where a.col == c && b.col == c && min(a.row, b.row) < r && r < max(a.row, b.row) {
+            return GridEdge(a, b)
+        }
+        return nil
     }
 
     public var body: some View {
@@ -900,10 +954,10 @@ public struct HashiGameView: View {
                                     Text("\(deg)").font(.title3.bold())
                                 }
                                 .frame(width: 54, height: 54)
-                            } else if let idx = bridgeBetweenRow(r, c) {
-                                let count = bridgeCounts[idx, default: 0]
+                            } else if let edge = bridgeBetweenRow(r, c) {
+                                let count = bridgeCounts[edge, default: 0]
                                 Button {
-                                    bridgeCounts[idx] = (count + 1) % 3
+                                    bridgeCounts[edge] = (count + 1) % 3
                                 } label: {
                                     VStack(spacing: 4) {
                                         if count >= 1 { Rectangle().fill(PuzzleDesignTokens.accentBrandLight).frame(height: 4) }
@@ -914,10 +968,10 @@ public struct HashiGameView: View {
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
-                            } else if let idx = bridgeBetweenCol(r, c) {
-                                let count = bridgeCounts[idx, default: 0]
+                            } else if let edge = bridgeBetweenCol(r, c) {
+                                let count = bridgeCounts[edge, default: 0]
                                 Button {
-                                    bridgeCounts[idx] = (count + 1) % 3
+                                    bridgeCounts[edge] = (count + 1) % 3
                                 } label: {
                                     HStack(spacing: 4) {
                                         if count >= 1 { Rectangle().fill(PuzzleDesignTokens.accentBrandLight).frame(width: 4) }
@@ -938,7 +992,12 @@ public struct HashiGameView: View {
 
             HStack(spacing: 8) {
                 Button("Reset") {
-                    bridgeCounts = spec.initialBridges
+                    var initial: [GridEdge: Int] = [:]
+                    for (idx, count) in spec.initialBridges where idx < spec.solutionBridges.count {
+                        let br = spec.solutionBridges[idx]
+                        initial[GridEdge(br.a, br.b)] = count
+                    }
+                    bridgeCounts = initial
                     solved = false
                     hasRecordedOutcome = false
                     elapsedSeconds = 0
@@ -947,8 +1006,8 @@ public struct HashiGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
-                    var sol: [Int: Int] = [:]
-                    for (idx, br) in spec.solutionBridges.enumerated() { sol[idx] = br.count }
+                    var sol: [GridEdge: Int] = [:]
+                    for br in spec.solutionBridges { sol[GridEdge(br.a, br.b)] = br.count }
                     bridgeCounts = sol
                     if !hasRecordedOutcome {
                         hasRecordedOutcome = true
@@ -959,18 +1018,20 @@ public struct HashiGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Hint") {
-                    for (idx, br) in spec.solutionBridges.enumerated() where bridgeCounts[idx, default: 0] != br.count {
-                        bridgeCounts[idx] = br.count
-                        status = "Capacity Saturation: set \(br.count) bridge(s) between Row \(br.a.row + 1), Col \(br.a.col + 1) and Row \(br.b.row + 1), Col \(br.b.col + 1)."
-                        return
+                    for br in spec.solutionBridges {
+                        let edge = GridEdge(br.a, br.b)
+                        if bridgeCounts[edge, default: 0] != br.count {
+                            bridgeCounts[edge] = br.count
+                            status = "Capacity Saturation: set \(br.count) bridge(s) between Row \(br.a.row + 1), Col \(br.a.col + 1) and Row \(br.b.row + 1), Col \(br.b.col + 1)."
+                            return
+                        }
                     }
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
-                    let active = spec.solutionBridges.enumerated().compactMap { idx, br -> (GridCoord, GridCoord, Int)? in
-                        let c = bridgeCounts[idx, default: 0]
-                        return c > 0 ? (br.a, br.b, c) : nil
+                    let active = bridgeCounts.compactMap { edge, c -> (GridCoord, GridCoord, Int)? in
+                        c > 0 ? (edge.a, edge.b, c) : nil
                     }
                     let raw = VisualLoopValidators.validateHashi(islands: spec.islands, bridges: active)
                     let res = RuleMessageStandard.format(gameName: "Hashi", result: raw)
@@ -987,5 +1048,148 @@ public struct HashiGameView: View {
         }
         .padding()
         .onReceive(timer) { _ in if !solved { elapsedSeconds += 1 } }
+    }
+}
+
+// MARK: - 6. Multi-Grid 21x21 Samurai Sudoku View
+
+public struct SamuraiSudokuGameView: View {
+    public let spec: SamuraiSpec
+    public let onComplete: ((Bool, Int) -> Void)?
+
+    @State private var grids: [String: [[Int]]]
+    @State private var selected: (gridKey: String, row: Int, col: Int)? = nil
+    @State private var statusBanner = "Tap any empty cell on the 21×21 Samurai grid."
+    @State private var isSolved = false
+    @State private var hasRecordedOutcome = false
+    @State private var elapsedSeconds = 0
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    public init(spec: SamuraiSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+        self.spec = spec
+        self.onComplete = onComplete
+        _grids = State(initialValue: spec.initialGrids)
+    }
+
+    private func ownerAt(r21: Int, c21: Int) -> (key: String, r: Int, c: Int)? {
+        if r21 >= 6 && r21 < 15 && c21 >= 6 && c21 < 15 { return ("center", r21 - 6, c21 - 6) }
+        if r21 < 9 && c21 < 9 { return ("tl", r21, c21) }
+        if r21 < 9 && c21 >= 12 { return ("tr", r21, c21 - 12) }
+        if r21 >= 12 && c21 < 9 { return ("bl", r21 - 12, c21) }
+        if r21 >= 12 && c21 >= 12 { return ("br", r21 - 12, c21 - 12) }
+        return nil
+    }
+
+    private func isSharedBox(r21: Int, c21: Int) -> Bool {
+        let inTopBottomOverlap = (r21 >= 6 && r21 < 9) || (r21 >= 12 && r21 < 15)
+        let inLeftRightOverlap = (c21 >= 6 && c21 < 9) || (c21 >= 12 && c21 < 15)
+        return inTopBottomOverlap && inLeftRightOverlap
+    }
+
+    public var body: some View {
+        VStack(spacing: 10) {
+            LiveSolveTimerCard(puzzleName: "Samurai Sudoku (21×21)", elapsedSeconds: elapsedSeconds)
+                .padding(.horizontal)
+
+            ScrollView([.horizontal, .vertical]) {
+                VStack(spacing: 1) {
+                    ForEach(0..<21, id: \.self) { r in
+                        HStack(spacing: 1) {
+                            ForEach(0..<21, id: \.self) { c in
+                                if let owner = ownerAt(r21: r, c21: c) {
+                                    let val = grids[owner.key]?[owner.r][owner.c] ?? 0
+                                    let isGiven = (spec.initialGrids[owner.key]?[owner.r][owner.c] ?? 0) != 0
+                                    let isSel = selected?.gridKey == owner.key && selected?.row == owner.r && selected?.col == owner.c
+                                    Button {
+                                        if !isGiven { selected = (owner.key, owner.r, owner.c) }
+                                    } label: {
+                                        Text(val == 0 ? "" : "\(val)")
+                                            .font(.system(size: 11, weight: isGiven ? .bold : .medium, design: .monospaced))
+                                            .foregroundStyle(isGiven ? .primary : PuzzleDesignTokens.accentBrandLight)
+                                            .frame(width: 24, height: 24)
+                                            .background(isSel ? PuzzleDesignTokens.accentBrandLight.opacity(0.25) : (isSharedBox(r21: r, c21: c) ? PuzzleDesignTokens.accentGoldBright.opacity(0.18) : Color.gray.opacity(0.08)))
+                                            .overlay(Rectangle().stroke(isSel ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.35), lineWidth: isSel ? 1.5 : 0.5))
+                                            .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                } else {
+                                    Color.clear.frame(width: 24, height: 24)
+                                }
+                            }
+                        }
+                    }
+                }
+                .padding(8)
+            }
+            .frame(maxHeight: 340)
+
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 5), spacing: 6) {
+                ForEach(1...9, id: \.self) { num in
+                    Button("\(num)") {
+                        applySamuraiDigit(num)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .buttonStyle(DokusPrimaryButtonStyle())
+                }
+            }
+            .padding(.horizontal)
+
+            HStack(spacing: 8) {
+                Button("Reset") {
+                    grids = spec.initialGrids
+                    isSolved = false
+                    hasRecordedOutcome = false
+                    elapsedSeconds = 0
+                    statusBanner = "Samurai grids reset."
+                }
+                .buttonStyle(DokusSecondaryButtonStyle())
+
+                Button("Give Up") {
+                    grids = spec.solutionGrids
+                    if !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(false, elapsedSeconds)
+                    }
+                    statusBanner = "Loss recorded. All 5 grids revealed."
+                }
+                .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+
+                Button("Check All 5") {
+                    let raw = SudokuVariantValidators.validateSamuraiSudoku(grids)
+                    let res = RuleMessageStandard.format(gameName: "Samurai Sudoku", result: raw)
+                    isSolved = res.valid
+                    if res.valid && !hasRecordedOutcome {
+                        hasRecordedOutcome = true
+                        onComplete?(true, elapsedSeconds)
+                    }
+                    statusBanner = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Samurai Sudoku") : (res.errors.first ?? "Check grids.")
+                }
+                .buttonStyle(DokusPrimaryButtonStyle(tint: isSolved ? .green : PuzzleDesignTokens.accentBrandLight))
+            }
+            .padding(.horizontal)
+
+            Text(statusBanner).font(.footnote).foregroundStyle(isSolved ? .green : .secondary)
+        }
+        .onReceive(timer) { _ in if !isSolved { elapsedSeconds += 1 } }
+    }
+
+    private func applySamuraiDigit(_ num: Int) {
+        guard let sel = selected else { return }
+        grids[sel.gridKey]?[sel.row][sel.col] = num
+        // Propagate across shared 3x3 corner boxes
+        let overlaps: [(String, Int, Int, String, Int, Int)] = [
+            ("tl", 6, 6, "center", 0, 0),
+            ("tr", 6, 0, "center", 0, 6),
+            ("bl", 0, 6, "center", 6, 0),
+            ("br", 0, 0, "center", 6, 6),
+        ]
+        for (g1, r1, c1, g2, r2, c2) in overlaps {
+            if sel.gridKey == g1 && (r1..<(r1 + 3)).contains(sel.row) && (c1..<(c1 + 3)).contains(sel.col) {
+                grids[g2]?[r2 + (sel.row - r1)][c2 + (sel.col - c1)] = num
+            } else if sel.gridKey == g2 && (r2..<(r2 + 3)).contains(sel.row) && (c2..<(c2 + 3)).contains(sel.col) {
+                grids[g1]?[r1 + (sel.row - r2)][c1 + (sel.col - c2)] = num
+            }
+        }
+        statusBanner = "Placed \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
     }
 }

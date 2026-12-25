@@ -251,4 +251,14 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(stats.winRatePercent == 50)
     #expect(stats.summaryRatio == "1W : 1L (50%)")
     #expect(stats.history.count == 2)
+
+    // Verify 5-grid Samurai Sudoku & seeded procedural puzzle generation
+    let sam = PlayableLibrary.samuraiSpec(level: .intermediate, seed: 7)
+    #expect(SudokuVariantValidators.validateSamuraiSudoku(sam.solutionGrids).valid)
+
+    let s1 = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .intermediate, seed: 11)!
+    let s2 = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .intermediate, seed: 29)!
+    #expect(s1.solution != s2.solution)
+    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: s1, current: s1.solution).valid)
+    #expect(PuzzleDeductionEngine.validateNumberBoard(spec: s2, current: s2.solution).valid)
 }

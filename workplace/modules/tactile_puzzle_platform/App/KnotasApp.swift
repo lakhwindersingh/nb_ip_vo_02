@@ -179,7 +179,7 @@ struct KnotasDiscoverView: View {
                         access.launchGame(entry)
                     } label: {
                         HStack(spacing: 12) {
-                            Image(assetName(for: entry.category))
+                            Image("Game_\(entry.id)")
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 44, height: 44)
@@ -265,7 +265,13 @@ struct KnotasPlayHubView: View {
                                 Button {
                                     access.launchGame(entry)
                                 } label: {
-                                    HStack {
+                                    HStack(spacing: 10) {
+                                        Image("Game_\(entry.id)")
+                                            .resizable()
+                                            .scaledToFill()
+                                            .frame(width: 36, height: 36)
+                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name)
                                                 .font(.system(.subheadline, design: .rounded).weight(.bold))

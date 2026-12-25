@@ -405,7 +405,7 @@ struct DiscoverPuzzlesView: View {
                             title: item.puzzle.name,
                             subtitle: item.puzzle.description,
                             entry: item.puzzle,
-                            thumbnailName: categoryAssetName(item.puzzle.category)
+                            thumbnailName: "Game_\(item.puzzle.id)"
                         )
                     }
                     .buttonStyle(.plain)
@@ -488,7 +488,7 @@ struct PlayHubView: View {
                                             title: entry.name,
                                             subtitle: nil,
                                             entry: entry,
-                                            thumbnailName: nil
+                                            thumbnailName: "Game_\(entry.id)"
                                         )
                                     }
                                     .buttonStyle(.plain)

@@ -1,17 +1,7 @@
 {
   "images": [
     {
-      "filename": "KnotasHeroBanner_light.png",
-      "idiom": "universal"
-    },
-    {
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "dark"
-        }
-      ],
-      "filename": "KnotasHeroBanner_dark.png",
+      "filename": "KnotasHeroBanner.png",
       "idiom": "universal"
     }
   ],

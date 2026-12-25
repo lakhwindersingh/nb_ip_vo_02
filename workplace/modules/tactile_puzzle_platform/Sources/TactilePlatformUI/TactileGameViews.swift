@@ -275,17 +275,19 @@ public struct TowerAndRingsBoardView: View {
                                 VStack(spacing: 6) {
                                     Circle()
                                         .strokeBorder(rings[idx] == 1 ? KnotasDesignTokens.accentGold : KnotasDesignTokens.accentBrandLight, lineWidth: 5)
-                                        .frame(width: 44, height: 44)
+                                        .frame(width: 38, height: 38)
                                         .background(Circle().fill((rings[idx] == 1 ? KnotasDesignTokens.accentGold : Color.gray).opacity(0.15)))
                                     Text(rings[idx] == 1 ? "ON" : "OFF")
                                         .font(.caption2.bold())
                                 }
-                                .padding(8)
+                                .frame(maxWidth: .infinity, minHeight: 74)
+                                .padding(.vertical, 6)
                                 .knotas3DTile(cornerRadius: 10, borderColor: rings[idx] == 1 ? KnotasDesignTokens.accentGold : .gray.opacity(0.35), borderWidth: 1.5)
                             }
                             .buttonStyle(.plain)
                         }
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(12)
                     .knotas3DBoard()
                     .padding(.horizontal)
@@ -488,11 +490,11 @@ public struct TactileGridBoardView: View {
                 MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 if !blocks.isEmpty {
-                    // Klotski / Rush Hour Block Tray
+                    // Klotski / Rush Hour Block Tray (uniformly distributed across full board width)
                     VStack(spacing: 8) {
-                        VStack(spacing: 3) {
+                        VStack(spacing: 5) {
                             ForEach(0..<spec.rows, id: \.self) { r in
-                                HStack(spacing: 3) {
+                                HStack(spacing: 5) {
                                     ForEach(0..<spec.cols, id: \.self) { c in
                                         let occupant = blocks.first { b in (b.row..<(b.row + b.height)).contains(r) && (b.col..<(b.col + b.width)).contains(c) }
                                         let isExit = r >= spec.exitRow && c >= spec.exitCol && spec.puzzleID == "rush_hour_blocks"
@@ -500,21 +502,24 @@ public struct TactileGridBoardView: View {
                                             if let occ = occupant { selectedBlockID = occ.id; status = "Selected \(occ.id)." }
                                         } label: {
                                             ZStack {
-                                                RoundedRectangle(cornerRadius: 6)
+                                                RoundedRectangle(cornerRadius: 7)
                                                     .fill(occupant.map { $0.isHero ? Color.red : ($0.id == selectedBlockID ? KnotasDesignTokens.accentGold : KnotasDesignTokens.accentBrandLight) } ?? (isExit ? Color.green.opacity(0.18) : Color.gray.opacity(0.12)))
                                                 if let occ = occupant, occ.row == r && occ.col == c {
                                                     Text(occ.isHero ? "★" : occ.id).font(.caption2.bold()).foregroundStyle(.white)
                                                 }
                                             }
-                                            .frame(width: 46, height: 46)
-                                            .knotas3DTile(cornerRadius: 6, borderColor: occupant?.id == selectedBlockID ? .yellow : .primary.opacity(0.25), borderWidth: occupant?.id == selectedBlockID ? 2 : 1)
+                                            .frame(maxWidth: .infinity)
+                                            .aspectRatio(1, contentMode: .fit)
+                                            .knotas3DTile(cornerRadius: 7, borderColor: occupant?.id == selectedBlockID ? .yellow : .primary.opacity(0.25), borderWidth: occupant?.id == selectedBlockID ? 2 : 1)
                                         }.buttonStyle(.plain)
                                     }
                                 }
                             }
                         }
-                        .padding(8)
+                        .frame(maxWidth: .infinity)
+                        .padding(10)
                         .knotas3DBoard()
+                        .padding(.horizontal)
 
                         HStack(spacing: 8) {
                             Button("◀") { moveSelectedBlock(dr: 0, dc: -1) }.buttonStyle(KnotasSecondaryButtonStyle())
@@ -524,9 +529,9 @@ public struct TactileGridBoardView: View {
                         }
                     }
                 } else {
-                    VStack(spacing: 4) {
+                    VStack(spacing: 5) {
                         ForEach(0..<spec.rows, id: \.self) { r in
-                            HStack(spacing: 4) {
+                            HStack(spacing: 5) {
                                 ForEach(0..<spec.cols, id: \.self) { c in
                                     let val = grid[r][c]
                                     let isSel = selectedCell.map { $0.0 == r && $0.1 == c } ?? false
@@ -540,7 +545,8 @@ public struct TactileGridBoardView: View {
                                                 .font(.subheadline.monospacedDigit().bold())
                                                 .foregroundStyle(val == 1 || spec.puzzleID == "fifteen_puzzle" ? .white : .primary)
                                         }
-                                        .frame(width: spec.cols >= 6 ? 40 : 52, height: spec.cols >= 6 ? 40 : 52)
+                                        .frame(maxWidth: .infinity)
+                                        .aspectRatio(1, contentMode: .fit)
                                         .knotas3DTile(cornerRadius: 7, borderColor: isSel ? KnotasDesignTokens.accentGold : .primary.opacity(0.30), borderWidth: isSel ? 2 : 1)
                                     }
                                     .buttonStyle(.plain)
@@ -549,8 +555,10 @@ public struct TactileGridBoardView: View {
                             }
                         }
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(10)
                     .knotas3DBoard()
+                    .padding(.horizontal)
                 }
 
                 HStack(spacing: 8) {
@@ -770,7 +778,8 @@ public struct TransferBoardView: View {
                 MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 if spec.puzzleID == "water_sort_tubes" {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 56))], spacing: 10) {
+                    let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: min(4, max(3, (tubes.count + 1) / 2)))
+                    LazyVGrid(columns: cols, spacing: 10) {
                         ForEach(0..<tubes.count, id: \.self) { idx in
                             let isSel = selectedTube == idx
                             Button {
@@ -784,13 +793,14 @@ public struct TransferBoardView: View {
                                             .frame(height: 22)
                                     }
                                 }
-                                .padding(4)
-                                .frame(width: 48, height: 112)
+                                .padding(5)
+                                .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112)
                                 .knotas3DTile(cornerRadius: 12, borderColor: isSel ? KnotasDesignTokens.accentGold : KnotasDesignTokens.accentBrandLight, borderWidth: isSel ? 2.5 : 1.5)
                             }.buttonStyle(.plain)
                         }
                     }
-                    .padding(10)
+                    .frame(maxWidth: .infinity)
+                    .padding(12)
                     .knotas3DBoard()
                     .padding(.horizontal)
                 } else if spec.puzzleID == "river_crossing_logic" {
@@ -807,7 +817,7 @@ public struct TransferBoardView: View {
                         VStack {
                             Text(boatOnLeft ? "⛵ →" : "← ⛵").font(.title2)
                             Button("Row Empty") { rowEmpty() }.buttonStyle(KnotasSecondaryButtonStyle())
-                        }
+                        }.frame(maxWidth: .infinity)
                         VStack {
                             Text("Right Bank").font(.caption.bold())
                             ForEach(spec.passengerNames.indices, id: \.self) { idx in
@@ -818,6 +828,7 @@ public struct TransferBoardView: View {
                             }
                         }.frame(maxWidth: .infinity)
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(12)
                     .knotas3DBoard()
                     .padding(.horizontal)
@@ -829,11 +840,12 @@ public struct TransferBoardView: View {
                             } label: {
                                 Text(frogs[idx] == 1 ? "🐸→" : (frogs[idx] == 2 ? "←🐸" : "○"))
                                     .font(.headline)
-                                    .frame(width: 40, height: 48)
+                                    .frame(maxWidth: .infinity, minHeight: 50)
                                     .knotas3DTile(cornerRadius: 8)
                             }.buttonStyle(.plain)
                         }
                     }
+                    .frame(maxWidth: .infinity)
                     .padding(10)
                     .knotas3DBoard()
                     .padding(.horizontal)
@@ -978,11 +990,12 @@ public struct DialLockBoardView: View {
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
-                            .frame(width: 58, height: 92)
+                            .frame(maxWidth: .infinity, minHeight: 96)
                             .knotas3DTile(cornerRadius: 12, borderColor: dials[idx] == 0 ? .green : KnotasDesignTokens.accentBrandLight, borderWidth: 1.5)
                         }.buttonStyle(.plain)
                     }
                 }
+                .frame(maxWidth: .infinity)
                 .padding(12)
                 .knotas3DBoard()
                 .padding(.horizontal)

@@ -1,0 +1,73 @@
+plan_id: indian_circular_card_games_platform
+name: Indian Circular Card Games Platform (Chakra)
+version: 1.0.0
+plan_type: layered_domain_plan
+capability_rating: Domain
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain plan for Chakra (by Neutron Binary), a
+  cross-platform iOS + Android platform preserving 16+ traditional Indian circular
+  card games and regional variants derived from Dashabatar Cards (Bishnupur), Odishan
+  Ganjapa (Raghurajpur Pattachitra), and Mughal/Imperial Ganjifa (96-card 8-suit,
+  120-card 10-suit, and 144/192-card 12–16-suit trick-taking decks), featuring authentic
+  Day/Night opening leads, ascending vs. descending pip hierarchies (Ekka-bandibaji
+  vs. Daheli-bandibaji), Hukm commanding-card tracking, AI trick-taking opponents,
+  Comfy Cloud transparent circular card assets, and Neutron Binary''s standardized
+  look & feel.
+
+  '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, Historical Suit/Rank Tables & Design Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/indian_card_games_platform/)
+key_capabilities:
+- indian_circular_card_catalog_and_variants
+- mughal_8_suit_ganjifa_trick_engine
+- dashabatar_10_suit_avatar_tas_engine
+- odishan_ganjapa_12_to_24_suit_engine
+- day_night_and_time_of_day_lead_resolver
+- dual_pip_ranking_ekka_daheli_validator
+- hukm_commanding_card_ai_opponent
+- comfy_cloud_circular_card_and_suit_assets
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - master_siri_ai_app_intents_foundation
+  - master_android_assistant_app_actions_foundation
+  - master_cross_platform_voice_ui_design_system
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities:
+    - comfy_cloud_circular_card_and_suit_assets
+    - dashabatar_10_suit_avatar_tas_engine
+    - day_night_and_time_of_day_lead_resolver
+    - dual_pip_ranking_ekka_daheli_validator
+    - hukm_commanding_card_ai_opponent
+    - indian_circular_card_catalog_and_variants
+    - mughal_8_suit_ganjifa_trick_engine
+    - odishan_ganjapa_12_to_24_suit_engine
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

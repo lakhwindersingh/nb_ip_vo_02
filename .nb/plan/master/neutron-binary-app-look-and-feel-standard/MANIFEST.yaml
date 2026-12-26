@@ -27,6 +27,7 @@ plan_dag:
   layer: 0
   predecessors: []
   successors:
+  - indian_circular_card_games_platform
   - indian_heritage_board_and_war_games_platform
   - tactile_knot_and_mechanical_puzzle_platform
   emits:

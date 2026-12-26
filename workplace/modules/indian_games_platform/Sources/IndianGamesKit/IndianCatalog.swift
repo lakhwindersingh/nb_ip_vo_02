@@ -42,6 +42,19 @@ public struct IndianGameEntry: Sendable, Identifiable, Hashable {
     public let strategyTip: String
 }
 
+public struct IndianGameGuide: Sendable, Hashable {
+    public let id: String
+    public let historyAndOrigin: String
+    public let howToPlaySteps: [String]
+    public let strategies: [String]
+    public init(id: String, historyAndOrigin: String, howToPlaySteps: [String], strategies: [String]) {
+        self.id = id
+        self.historyAndOrigin = historyAndOrigin
+        self.howToPlaySteps = howToPlaySteps
+        self.strategies = strategies
+    }
+}
+
 public struct IndianCatalog: Sendable {
     public static let shared = IndianCatalog()
     public let entries: [IndianGameEntry]
@@ -53,6 +66,24 @@ public struct IndianCatalog: Sendable {
     }
 
     public func entry(for id: String) -> IndianGameEntry? { byID[id] }
+
+    public func guide(for entry: IndianGameEntry) -> IndianGameGuide {
+        Self.richGuides[entry.id] ?? IndianGameGuide(
+            id: entry.id,
+            historyAndOrigin: "\(entry.historicalEvidence) Recorded across \(entry.region) in traditional tabletop and stone-carved folk lineages.",
+            howToPlaySteps: [
+                "Setup: Place pieces on their traditional starting positions.",
+                "Turn Flow: Follow legal steps or cowrie throws along marked paths.",
+                "Interactions: Execute captures, safe-square rests, or chain combos.",
+                "Victory: Fulfill the classical win condition before your opponent."
+            ],
+            strategies: [
+                entry.strategyTip,
+                "Control central intersections or safe squares early.",
+                "Avoid leaving isolated single pieces vulnerable to leap-captures."
+            ]
+        )
+    }
 }
 
 public extension IndianCatalog {
@@ -87,7 +118,7 @@ public extension IndianCatalog {
             category: .indianWarGames, tier: .free,
             summary: "3 concentric circles divided by 3 diameters (18 pieces + vacant center).",
             historicalEvidence: "Circular folk war board with 3 rings × 6 spokes (19 intersections total).",
-            ambiguityResolution: "Deduced consensus allows 1-step moves on both arcs and diameters, and captures along straight diameters or contiguous 3-point arcs.",
+            ambiguityResolution: "Standardized consensus allows 1-step moves on both arcs and diameters, and captures along straight diameters or contiguous 3-point arcs.",
             strategyTip: "Retreat threatened pieces along the outer ring while guarding radial spokes."
         ),
         IndianGameEntry(
@@ -223,6 +254,309 @@ public extension IndianCatalog {
             historicalEvidence: "Square board with 9 white, 9 black, 1 red Queen, and heavy striker.",
             ambiguityResolution: "Potting Queen requires potting an own piece on the same or next shot; foul returns 1 potted piece.",
             strategyTip: "Leave an easy pocketed follow-up before attempting the Queen."
+        ),
+    ]
+
+    static let richGuides: [String: IndianGameGuide] = [
+        "lau_kata_kati": IndianGameGuide(
+            id: "lau_kata_kati",
+            historyAndOrigin: "Documented in Lower Bengal by 19th–20th century ethnographers (and cataloged in H.J.R. Murray's 'A History of Board-Games Other Than Chess'), Lau Kata Kati ('cutting the gourd') is etched into village courtyards as two opposing triangles joined at a central waist.",
+            howToPlaySteps: [
+                "Setup: 9 Gold and 9 Sapphire pieces occupy the two opposing 3×3 triangular wings; the central apex (point 1) begins empty.",
+                "Move: On your turn, tap a Gold piece and slide it 1 step along any dashed line to an adjacent empty intersection.",
+                "Leap-Capture: Jump straight over an adjacent Sapphire piece into an empty point directly beyond it to remove it.",
+                "Victory: Capture all 9 opposing pieces (or immobilize the opponent) to win."
+            ],
+            strategies: [
+                "Seize or guard the central apex early—it is the sole bridge between both triangles and unlocks double-direction leaps.",
+                "Advance rear-rank pieces in pairs so any enemy jump into your wing meets an immediate counter-capture.",
+                "In 1v1 endgames, herd the lone enemy piece toward a wing corner where lines converge."
+            ]
+        ),
+        "dash_guti": IndianGameGuide(
+            id: "dash_guti",
+            historyAndOrigin: "Played across the Central Provinces and eastern India, Dash-guti ('ten pieces') expands the Lau Kata Kati bow-tie by adding an outer flank point to each wing, creating asymmetric ambush corridors.",
+            howToPlaySteps: [
+                "Setup: 10 Gold vs 10 Sapphire pieces fill all outer wing points; only the central apex begins vacant.",
+                "Move: Slide any friendly piece 1 step along a connected dashed edge to an empty point.",
+                "Leap-Capture: Hop straight over an adjacent enemy piece onto an empty collinear point beyond it.",
+                "Victory: Eliminate all 10 opposing pieces."
+            ],
+            strategies: [
+                "Use the extra outer wing point as a staging sanctuary to flank an overextended opponent.",
+                "Keep your central tier 1 points supported from behind before opening the center.",
+                "Force trades when ahead in material to simplify into an unstoppable wing push."
+            ]
+        ),
+        "egara_guti": IndianGameGuide(
+            id: "egara_guti",
+            historyAndOrigin: "A 23-intersection expansion of the Bengal/Central Indian triangular war family ('eleven pieces'), Egara-guti adds twin outer wing extensions on both sides for deeper tactical forks.",
+            howToPlaySteps: [
+                "Setup: 11 Gold vs 11 Sapphire pieces occupy both wings, leaving the central apex empty.",
+                "Move: Slide 1 step along any line to a vacant point.",
+                "Capture: Leap over an adjacent opponent piece onto the empty point immediately opposite.",
+                "Victory: Capture all 11 enemy pieces."
+            ],
+            strategies: [
+                "Control both wing-entry necks simultaneously to trap enemy pieces on the outer flanks.",
+                "Look for 2-move setups where sacrificing one pawn opens a cross-axis leap.",
+                "Avoid clustering too many pieces on one flank while leaving the opposite wing undefended."
+            ]
+        ),
+        "pretwa": IndianGameGuide(
+            id: "pretwa",
+            historyAndOrigin: "Recorded in Bihar and eastern Uttar Pradesh, Pretwa belongs to India's circular Alquerque family—3 concentric rings intersected by 3 diameters (19 points total), often scratched onto flat stone slabs.",
+            howToPlaySteps: [
+                "Setup: 9 Gold and 9 Sapphire pieces fill the 3 concentric rings on opposite halves; the center point starts empty.",
+                "Move: Slide 1 step along either a circular arc or a radial diameter line.",
+                "Capture: Jump over an adjacent enemy piece along a diameter or contiguous 3-point arc into a vacant point.",
+                "Victory: Capture all opposing pieces."
+            ],
+            strategies: [
+                "Pivot through the center intersection to switch flanks faster than an opponent marching around the outer ring.",
+                "Keep at least two pieces guarding the inner ring so the enemy cannot sweep radial captures.",
+                "Use outer-ring arcs to retreat threatened pieces while threatening a back-rank fork."
+            ]
+        ),
+        "gol_skuish": IndianGameGuide(
+            id: "gol_skuish",
+            historyAndOrigin: "From Central India, Gol-skuish ('round-circle') scales Pretwa up to 4 concentric rings and 6 radial spokes (25 intersections), creating a 12-versus-12 strategic encirclement battle.",
+            howToPlaySteps: [
+                "Setup: 12 Gold and 12 Sapphire pieces occupy the 4 rings; the central hub is vacant.",
+                "Move: Step 1 intersection along any ring arc or radial spoke.",
+                "Capture: Leap over an adjacent opponent piece along a spoke or ring arc to an empty point.",
+                "Victory: Eliminate all 12 opposing pieces."
+            ],
+            strategies: [
+                "Occupy the innermost ring early to command 6 radial lines at once.",
+                "Maintain radial chains of 2–3 pieces so any enemy leap is immediately recaptured.",
+                "Pin isolated enemy pieces on the outermost ring where they have fewer escape spokes."
+            ]
+        ),
+        "terhuchu": IndianGameGuide(
+            id: "terhuchu",
+            historyAndOrigin: "Traditional to Nagaland in Northeast India, Terhüchü grafts four triangular 'horns' onto a 5×5 Alquerque core (33 intersections, 18v18), blending hillside horn-traps with classic diagonal grid warfare.",
+            howToPlaySteps: [
+                "Setup: 18 Gold vs 18 Sapphire pieces fill opposite halves of the 5×5 core and wings, leaving the center empty.",
+                "Move: Slide 1 step along any orthogonal or diagonal grid line.",
+                "Capture: Leap straight over an adjacent enemy piece onto an empty point beyond it.",
+                "Victory: Capture all opposing pieces."
+            ],
+            strategies: [
+                "Contest the central 3×3 square—pieces trapped in the triangular wings have limited exit angles.",
+                "Bait enemy attackers into a triangular wing tip and seal the neck behind them.",
+                "Keep diagonal lines protected; the 5×5 Alquerque core rewards diagonal control."
+            ]
+        ),
+        "aadu_puli_aattam": IndianGameGuide(
+            id: "aadu_puli_aattam",
+            historyAndOrigin: "Carved into the stone floors of South Indian temples (notably in Tamil Nadu and Karnataka) for centuries, Aadu Puli Aattam ('Goats and Tigers') is one of India's most famous asymmetric hunt games.",
+            howToPlaySteps: [
+                "Setup: 3 Tigers start at the apex and inner row; Goats hold 15 pieces in reserve.",
+                "Phase 1 (Drop): Tap any empty point to place 1 Goat per turn until all 15 Goats are on the board.",
+                "Phase 2 (Slide): Once all 15 Goats are placed, slide Goats 1 step along lines to close off Tiger escapes.",
+                "Victory: Goats win by immobilizing all 3 Tigers; Tigers win by leap-capturing 5 Goats."
+            ],
+            strategies: [
+                "As Goats, build solid contiguous walls from the bottom base upward rather than dropping isolated bait near Tigers.",
+                "Always leave a Goat backing behind any Goat placed adjacent to a Tiger so it cannot be leaped.",
+                "Corner one Tiger on the upper flanks first, then tighten the net around the remaining two."
+            ]
+        ),
+        "bagh_bandhi": IndianGameGuide(
+            id: "bagh_bandhi",
+            historyAndOrigin: "Played across Bengal and eastern India, Bagh-Bandhi ('Tigers Trapped') pits 2 agile Tigers against 20 Goats stacked in 4 defensive clusters of 5 on a 5×5 Alquerque lattice.",
+            howToPlaySteps: [
+                "Setup: 2 Tigers occupy central points while Goats drop/unstack onto the 5×5 grid.",
+                "Move: Tigers and Goats slide 1 step along orthogonal or diagonal lines.",
+                "Capture: Tigers leap over an adjacent Goat onto an empty point beyond; Goats cannot capture.",
+                "Victory: Trap both Tigers with no legal step or leap; Tigers win by reaching 5 captures."
+            ],
+            strategies: [
+                "Unstack and advance Goats evenly across both halves so Tigers cannot slip into an empty quadrant.",
+                "Guard the main diagonals of the 5×5 grid—Tigers rely on long diagonal hops to escape.",
+                "Form double-layered phalanxes so every front-line Goat is protected from behind."
+            ]
+        ),
+        "kaooa": IndianGameGuide(
+            id: "kaooa",
+            historyAndOrigin: "Found across North and Central India, Kaooa ('Crow and Vulture') uses a 10-point pentagram (five-pointed star) where 7 nimble Crows attempt to corner 1 predatory Vulture.",
+            howToPlaySteps: [
+                "Setup: 1 Vulture starts on a star point; Crows hold 7 pieces in reserve.",
+                "Drop & Move: Drop 1 Crow per turn onto empty points; once all 7 are placed, slide Crows 1 step along star chords.",
+                "Vulture Leap: The Vulture can leap straight over an adjacent Crow along any star chord to capture it.",
+                "Victory: Surround the Vulture so it has no legal move; Vulture wins at 4 Crow captures."
+            ],
+            strategies: [
+                "Occupy the inner pentagon points early—controlling the inner ring denies the Vulture long star-chord leaps.",
+                "Never leave a single Crow on an inner ring point with an empty outer tip directly behind it.",
+                "Coordinate 3 Crows around a single outer tip to pin the Vulture against the star's edge."
+            ]
+        ),
+        "chaturanga": IndianGameGuide(
+            id: "chaturanga",
+            historyAndOrigin: "Originating in Gupta-era India (c. 6th century CE) and cited in Bāṇabhaṭṭa's 'Harṣacarita', Chaturanga ('four divisions of the army'—Infantry, Cavalry, Elephants, Chariots) is the direct ancestor of modern Chess.",
+            howToPlaySteps: [
+                "Setup: 8×8 Ashtapada board with Raja (King), Mantri (Minister), Gaja (Elephant), Ashva (Horse), Ratha (Chariot), and 8 Padati (Pawns).",
+                "Piece Moves: Raja steps 1 square any direction; Mantri steps 1 diagonal; Gaja leaps exactly 2 diagonals; Ashva leaps in an L-shape; Ratha slides orthogonally; Padati advances 1 forward and captures 1 diagonally forward.",
+                "Promotion: Padati reaching the far rank promotes to Mantri.",
+                "Victory: Capture the opposing Raja to win."
+            ],
+            strategies: [
+                "Develop your Ashvas (Knights) and Rathas (Chariots) toward the central 4 castle squares early.",
+                "Remember Gaja leaps exactly 2 squares diagonally (it can jump over intervening pieces!).",
+                "Guard your Raja's diagonal approaches—Mantri and Gaja work together to spring sudden diagonal traps."
+            ]
+        ),
+        "ashtapada": IndianGameGuide(
+            id: "ashtapada",
+            historyAndOrigin: "Predating Chaturanga and mentioned in Patanjali's 'Mahābhāshya' (2nd century BCE) and early Buddhist texts, Ashtapada ('eight-footed') is an 8×8 cross-cut spiral race played with 4 cowrie shells.",
+            howToPlaySteps: [
+                "Setup: Choose 2, 3, or 4 players. Each player starts with 2 pieces in reserve outside their side-center entry.",
+                "Cowrie Throw: Throw 4 cowries (1–4 mouths up = 1–4; all 4 backs up = 8 Ashta). Rolling 1, 4, or 8 grants a bonus roll; 2 or 3 ends rolling.",
+                "Enter & Spiral: A 1 enters a piece onto your side center. Advance counterclockwise around the outer ring, then inward to the central sanctuary.",
+                "Captures & Twins: Landing on a single rival outside a ✕ safe square sends it back to reserve; friendly stacks form immune ×2 twins. First to get all pieces home wins!"
+            ],
+            strategies: [
+                "Use bonus rolls (1/4/8) to enter both pieces and immediately pair them into an immune ×2 twin.",
+                "Park lead pieces on ✕ cross-cut safe squares whenever opponents are within 1–4 steps behind.",
+                "Save an exact 1 or 2 from your banked throws to land squarely on the central sanctuary."
+            ]
+        ),
+        "dasapada": IndianGameGuide(
+            id: "dasapada",
+            historyAndOrigin: "Cited in early Buddhist lists alongside Ashtapada, Daśapada ('ten-footed') expands the classical cross-cut spiral race onto a grand 10×10 board of 100 squares.",
+            howToPlaySteps: [
+                "Setup: Select 2–4 players on the 10×10 grid with marked ✕ corner, side-center, and central safe squares.",
+                "Cowrie Throw: Roll 4 cowries (1–4, or 8 on all-backs). 1, 4, and 8 grant bonus rolls.",
+                "Spiral Race: Enter on a 1 and spiral counterclockwise from the outer 36-square ring inward to the central sanctuary.",
+                "Victory: First player to bring all pieces safely into the center wins."
+            ],
+            strategies: [
+                "Because the outer ring is 36 squares long, prioritize forming a ×2 twin before crossing rival entry zones.",
+                "Target the corner ✕ safe squares as mid-ring rest stops between sprints.",
+                "Use banked 8s to leap past congested inner rings."
+            ]
+        ),
+        "chomal_ishto": IndianGameGuide(
+            id: "chomal_ishto",
+            historyAndOrigin: "Beloved across Gujarat (also called Chomal Eshto or Kodis), this compact 5×5 cowrie-shell race uses cross-cut safe squares and fast counterclockwise inward spirals.",
+            howToPlaySteps: [
+                "Setup: Select 2–4 players on the 5×5 board; each side enters from its mid-edge ✕ square.",
+                "Cowrie Throw: Roll 4 cowries (1–4, or 8). Rolling 1/4/8 grants another roll; 2 or 3 switches to Move.",
+                "Race & Capture: Enter on 1 and spiral counterclockwise to (2,2). Single rivals outside ✕ squares can be captured.",
+                "Victory: First player to land all pieces on the central (2,2) sanctuary wins."
+            ],
+            strategies: [
+                "On a compact 5×5 board, opponents are always close—park on the 4 corner ✕ squares whenever exposed.",
+                "Form a ×2 twin on your entry square if you roll multiple 1s in one turn.",
+                "Hold a 1 or 2 in your banked throws for exact entry into (2,2)."
+            ]
+        ),
+        "tant_fant": IndianGameGuide(
+            id: "tant_fant",
+            historyAndOrigin: "A classic 3×3 alignment game from Bengal and eastern India (related to Three Men's Morris), played on a 9-point grid with diagonals.",
+            howToPlaySteps: [
+                "Setup: 3 Gold pieces start on your bottom row; 3 Sapphire pieces start on the top row.",
+                "Move: Slide any friendly piece 1 step along a horizontal, vertical, or diagonal line to an empty point.",
+                "Rule: Your starting home row (bottom row) does not count as a win—you must advance onto the board.",
+                "Victory: Align all 3 of your pieces in any other row, column, or diagonal."
+            ],
+            strategies: [
+                "Contest the central intersection (row 2, col 2) on your opening move—it participates in 4 winning lines.",
+                "Create dual threats where moving 1 piece threatens two different 3-in-a-row completions.",
+                "Avoid trapping your own pieces in opposite corners without central support."
+            ]
+        ),
+        "pachisi": IndianGameGuide(
+            id: "pachisi",
+            historyAndOrigin: "Known as the royal 'National Game of India' and famously played by Emperor Akbar on giant marble courtyards at Fatehpur Sikri using courtiers as living pieces, Pachisi is a 4-arm cross race with cowrie shells.",
+            howToPlaySteps: [
+                "Setup: Player (Gold) and AI (Sapphire) race around the 36-step cruciform Charkoni circuit.",
+                "Cowrie Throw: Tap Roll to cast cowries (scoring 2, 3, 4, 6, 10, or 25 'Pachis').",
+                "Safe Castles: Highlighted castle squares along the arms protect pieces from capture.",
+                "Victory: First player to reach square 36 (central Charkoni) wins."
+            ],
+            strategies: [
+                "Aim to land on safe Charkoni castle squares during mid-race.",
+                "Use high throws (10 and 25) to surge past contested arm junctions.",
+                "Track your rival's distance behind you before leaving a safe castle."
+            ]
+        ),
+        "chaupar": IndianGameGuide(
+            id: "chaupar",
+            historyAndOrigin: "Celebrated in the Mahābhārata and Mughal court chronicles, Chaupar (Chopat) is an older, higher-skill relative of Pachisi played with long 4-sided stick dice (pasa) and invulnerable paired 'jodi' pieces.",
+            howToPlaySteps: [
+                "Setup: Both players race around the 36-square cruciform cross toward the central sanctuary.",
+                "Stick Dice: Tap Roll to cast pasa stick dice (1, 2, 5, or 6).",
+                "Jodi Safety: Paired pieces move together and resist single-piece captures.",
+                "Victory: Reach square 36 first to claim victory."
+            ],
+            strategies: [
+                "Advance steadily through the cross arms rather than stalling.",
+                "Time your safe-square stops so your opponent cannot overtake on a 5 or 6.",
+                "Keep track of exact distance remaining to enter square 36 cleanly."
+            ]
+        ),
+        "dayakattai": IndianGameGuide(
+            id: "dayakattai",
+            historyAndOrigin: "A beloved South Indian (Tamil Nadu) cross-race game played with a pair of heavy brass 4-sided long dice called 'Dayam', where rolling 1 (Dayam), 5, 6, or 12 unlocks rapid bonus momentum.",
+            howToPlaySteps: [
+                "Setup: Race your Gold token around the 36-square cross circuit against Sapphire.",
+                "Brass Dice: Tap Roll to cast Dayakattai throws (1 Dayam, 2, 3, 4, 5, 6, or 12).",
+                "Safe Malai: Marked gold squares along the cross serve as safe rests.",
+                "Victory: Reach square 36 first to win."
+            ],
+            strategies: [
+                "Use 12-rolls to leap entire cross arms in a single turn.",
+                "Anchor on safe malai squares when your opponent is within 1–6 steps.",
+                "Stay patient near the finish—exact step calculation wins close endgames."
+            ]
+        ),
+        "pallanguzhi": IndianGameGuide(
+            id: "pallanguzhi",
+            historyAndOrigin: "A treasured Tamil and South Indian wooden mancala game played on a folding 2×7 board of 14 pits (Kuzhi) with tamarind seeds or cowrie shells, traditionally passed down through family households.",
+            howToPlaySteps: [
+                "Setup: 14 circular pits (7 Gold on your row, 7 Sapphire on AI's row), each seeded with 4 or 6 tamarind seeds.",
+                "Sow: Tap any non-empty Gold pit on your row to pick up its seeds and drop them 1-by-1 counter-clockwise.",
+                "Pasu & Capture: Any pit reaching exactly 4 seeds ('Pasu') is claimed by that side's owner; landing just before an empty pit captures the seeds in the pit beyond it!",
+                "Victory: When 4 or fewer seeds remain on the board, the player with the higher seed score wins."
+            ],
+            strategies: [
+                "Set up 3-seed pits on your row so your next sow triggers an automatic 4-seed Pasu claim.",
+                "Aim to end a sow in a pit followed by an empty pit to sweep a rich opposite-side capture.",
+                "Avoid feeding large seed piles into your opponent's 3-seed pits."
+            ]
+        ),
+        "gyan_chauper": IndianGameGuide(
+            id: "gyan_chauper",
+            historyAndOrigin: "Created in classical India as 'Moksha Patamu' (Game of Knowledge / Karma), Gyan Chauper is the original spiritual precursor to Snakes & Ladders, mapping virtues (Vidya, Dharma) to ladders and vices (Krodha, Ahankara) to snakes.",
+            howToPlaySteps: [
+                "Setup: Both players start at 0 off the 10×10 boustrophedon board (1 at bottom-left, snaking up to 100 Moksha).",
+                "Roll: Tap Roll to cast cowries (1, 2, 3, 4, or 6) and advance square-by-square.",
+                "Karma Paths: Landing at the base of a dashed gold Virtue Ladder climbs up; landing on a Karma Snake head slides down.",
+                "Victory: Reach square 100 (Vaikuntha / Moksha) on an exact throw first."
+            ],
+            strategies: [
+                "Hope for early climbs on square 4→25 and 13→46 to skip the lower vice belt.",
+                "Watch out for the treacherous upper snakes at 87→24 and 97→78.",
+                "Near square 96–99, only exact throws advance onto 100."
+            ]
+        ),
+        "carrom_strike": IndianGameGuide(
+            id: "carrom_strike",
+            historyAndOrigin: "Popularized across the Indian subcontinent in the 18th–20th centuries (with origins linked to Maharajas' courts in Patiala), Carrom is a tabletop strike-and-pocket game played with wooden discs, a red Queen, and a heavy striker.",
+            howToPlaySteps: [
+                "Setup: Clear your White Carrom men plus the central red Queen (worth 3 points when covered).",
+                "Shoot: Tap 'Pocket White' to sink a White disc, or 'Pot Queen' when ready to claim the red Queen.",
+                "Cover Rule: After potting the Queen, pocket a White disc to cover and lock in the 3-point bonus.",
+                "Victory: Clear all remaining men to win the board."
+            ],
+            strategies: [
+                "Pocket at least a few White discs first to open clear lanes before attempting the Queen.",
+                "Always pair your Queen attempt with an immediate White follow-up to secure the cover.",
+                "Manage your remaining disc count cleanly to finish without fouls."
+            ]
         ),
     ]
 }

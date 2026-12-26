@@ -8,6 +8,10 @@ import Testing
     for entry in catalog.entries {
         #expect(!entry.historicalEvidence.isEmpty)
         #expect(!entry.ambiguityResolution.isEmpty)
+        let guide = catalog.guide(for: entry)
+        #expect(guide.howToPlaySteps.count >= 4)
+        #expect(guide.strategies.count >= 3)
+        #expect(!guide.historyAndOrigin.isEmpty)
         for level in DifficultyLevel.allCases {
             switch entry.id {
             case "chaturanga":

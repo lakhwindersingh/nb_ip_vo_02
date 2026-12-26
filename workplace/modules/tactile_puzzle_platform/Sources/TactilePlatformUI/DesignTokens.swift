@@ -261,9 +261,17 @@ public struct KnotasTabBanner: View {
                         endPoint: .trailing
                     )
                 )
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.headline.bold()).foregroundStyle(.white)
-                Text(subtitle).font(.caption2).foregroundStyle(.white.opacity(0.80))
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(.headline.bold()).foregroundStyle(.white)
+                    Text(subtitle).font(.caption2).foregroundStyle(.white.opacity(0.80))
+                }
+                Spacer()
+                Image("NeutronBinaryIcon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 26, height: 26)
+                    .opacity(0.90)
             }
             .padding(.horizontal, 14)
         }

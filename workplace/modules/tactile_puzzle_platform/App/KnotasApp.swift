@@ -380,6 +380,20 @@ struct KnotasRulesCoachView: View {
                         .modifier(KnotasStripedCardChrome(index: 1))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Privacy & Disclaimers") }
+
+                    Section {
+                        HStack {
+                            Spacer()
+                            Image("NeutronBinaryLogoHorizontal")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height: 44)
+                                .opacity(0.88)
+                            Spacer()
+                        }
+                        .padding(.vertical, 8)
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear)
+                    }
                 }
                 .listStyle(.plain)
             }

@@ -73,9 +73,10 @@ public struct VargaPrimaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .frame(minHeight: 36)
+            .frame(minHeight: VargaDesignTokens.minTapTarget)
             .foregroundStyle(.white)
             .modifier(VargaGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
+            .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 }
 
@@ -93,9 +94,10 @@ public struct VargaSecondaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .frame(minHeight: 32)
+            .frame(minHeight: VargaDesignTokens.minTapTarget)
             .foregroundStyle(isActive ? .white : tint)
             .modifier(VargaGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
+            .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
     }
 }
 

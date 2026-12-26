@@ -882,23 +882,34 @@ public struct CowrieRaceBoardView: View {
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: (() -> Void)?
 
-    @State private var playerPos = 0
-    @State private var aiPos = 0
+    @State private var playerPos: Int
+    @State private var aiPos: Int
     @State private var lastRoll = "-"
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
-    @State private var status = "Throw cowries/dice to advance toward Moksha/Charkoni."
+    @State private var status: String
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
 
     public init(entry: IndianGameEntry, spec: RaceBoardSpec, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry; self.spec = spec; self.onNewGame = onNewGame; self.onComplete = onComplete
+        let startingPosition = Self.startingPosition(for: entry.id)
+        _playerPos = State(initialValue: startingPosition)
+        _aiPos = State(initialValue: startingPosition)
+        _status = State(initialValue: entry.id == "pachisi"
+            ? "Throw 6, 10, or 25 to leave Charkoni."
+            : "Throw cowries/dice to advance toward Moksha/Charkoni.")
     }
 
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
     private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var startingPosition: Int { Self.startingPosition(for: entry.id) }
+
+    static func startingPosition(for gameID: String) -> Int {
+        gameID == "pachisi" ? 0 : 1
+    }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -931,10 +942,12 @@ public struct CowrieRaceBoardView: View {
 
                 VargaGameplayActionRow {
                     Button("Reset") {
-                        playerPos = 1; aiPos = 1; lastRoll = "-"
+                        playerPos = startingPosition; aiPos = startingPosition; lastRoll = "-"
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
-                        status = "Board reset. Throw cowries to begin."
+                        status = entry.id == "pachisi"
+                            ? "Board reset. Throw 6, 10, or 25 to leave Charkoni."
+                            : "Board reset. Throw cowries to begin."
                     }.buttonStyle(VargaSecondaryButtonStyle())
                     Button("Roll") { rollTurn() }
                         .buttonStyle(VargaPrimaryButtonStyle())
@@ -1172,6 +1185,18 @@ public struct CowrieRaceBoardView: View {
                     .font(.system(size: max(8, min(size.width, size.height) * 0.026), weight: .semibold))
                     .foregroundStyle(VargaDesignTokens.accentGold.opacity(0.85))
 
+                if entry.id == "pachisi" && aiPos == 0 {
+                    let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
+                    VargaTopDownPeg(label: "A", tint: VargaDesignTokens.accentBrandLight, size: pegSize)
+                        .position(x: size.width * 0.5 + pegSize * 0.55, y: size.height * 0.5)
+                        .allowsHitTesting(false)
+                }
+                if entry.id == "pachisi" && playerPos == 0 {
+                    let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
+                    VargaTopDownPeg(label: "Y", tint: VargaDesignTokens.accentGold, size: pegSize)
+                        .position(x: size.width * 0.5 - pegSize * 0.55, y: size.height * 0.5)
+                        .allowsHitTesting(false)
+                }
                 if aiPos > 0 {
                     let pt = crossTrackPoint(step: aiPos, in: size)
                     let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
@@ -1596,7 +1621,7 @@ public struct AshtapadaSpiralBoardView: View {
     @State private var playerCount: Int = 2
     // positions[playerIdx][pieceIdx]: -1 = reserve, 0..<pathCount = on spiral, pathCount = finished
     // Start with 1 piece entered on the board (0) and 1 in reserve (-1) so pieces are visible & playable immediately!
-    @State private var positions: [[Int]] = [[0, -1], [0, -1]]
+    @State private var positions: [[Int]]
     @State private var pendingThrows: [Int] = []
     @State private var selectedThrowIdx: Int = 0
     @State private var canRoll: Bool = true
@@ -1615,6 +1640,11 @@ public struct AshtapadaSpiralBoardView: View {
         self.spec = spec
         self.onNewGame = onNewGame
         self.onComplete = onComplete
+        _positions = State(initialValue: Self.initialPositions(
+            for: entry.id,
+            piecesPerPlayer: spec.piecesPerPlayer,
+            playerCount: 2
+        ))
     }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
@@ -1866,13 +1896,16 @@ public struct AshtapadaSpiralBoardView: View {
 
     private var finishIndex: Int { spec.gridSize % 2 == 1 ? pathCount - 1 : pathCount }
 
+    static func initialPositions(for gameID: String, piecesPerPlayer: Int, playerCount: Int) -> [[Int]] {
+        if gameID == "dayakattai" {
+            return Array(repeating: Array(repeating: -1, count: piecesPerPlayer), count: playerCount)
+        }
+        return Array(repeating: [0, -1], count: playerCount)
+    }
+
     private func resetBoard(count: Int) {
         turnTask?.cancel(); turnTask = nil
-        if entry.id == "dayakattai" {
-            positions = Array(repeating: Array(repeating: -1, count: spec.piecesPerPlayer), count: count)
-        } else {
-            positions = Array(repeating: [0, -1], count: count)
-        }
+        positions = Self.initialPositions(for: entry.id, piecesPerPlayer: spec.piecesPerPlayer, playerCount: count)
         pendingThrows = []
         selectedThrowIdx = 0
         canRoll = true

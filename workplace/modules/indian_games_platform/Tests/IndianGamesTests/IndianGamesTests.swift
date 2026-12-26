@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import IndianGamesKit
+@testable import IndianGamesUI
 
 @Test func all20IndianGamesCatalogAndSpecs() {
     let catalog = IndianCatalog.shared
@@ -121,4 +122,19 @@ import Testing
     let owners = [2, 2, 0, 2, 0, 0, 1, 1, 0]
     #expect(GraphWarAI.chooseMove(spec: spec, owners: owners, level: .beginner)?.to == 4)
     #expect(GraphWarAI.chooseMove(spec: spec, owners: owners, level: .intermediate)?.to == 2)
+}
+
+@MainActor
+@Test func raceGamesInitializeInTheSameStateUsedByReset() {
+    #expect(CowrieRaceBoardView.startingPosition(for: "pachisi") == 0)
+    #expect(CowrieRaceBoardView.startingPosition(for: "chaupar") == 1)
+
+    let dayakattai = IndianGamesLibrary.spiralRaceSpec(for: "dayakattai", level: .beginner, seed: 42)
+    let dayakattaiPositions = AshtapadaSpiralBoardView.initialPositions(
+        for: "dayakattai",
+        piecesPerPlayer: dayakattai.piecesPerPlayer,
+        playerCount: 2
+    )
+    #expect(dayakattaiPositions == Array(repeating: Array(repeating: -1, count: dayakattai.piecesPerPlayer), count: 2))
+    #expect(AshtapadaSpiralBoardView.initialPositions(for: "ashtapada", piecesPerPlayer: 2, playerCount: 2) == [[0, -1], [0, -1]])
 }

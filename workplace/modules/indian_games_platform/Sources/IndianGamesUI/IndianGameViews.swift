@@ -617,8 +617,8 @@ public struct CowrieRaceBoardView: View {
     public let spec: RaceBoardSpec
     public let onComplete: ((Bool, Int) -> Void)?
 
-    @State private var playerPos = 0
-    @State private var aiPos = 0
+    @State private var playerPos = 1
+    @State private var aiPos = 1
     @State private var lastRoll = "-"
     @State private var solved = false
     @State private var isLost = false
@@ -667,7 +667,7 @@ public struct CowrieRaceBoardView: View {
 
                 HStack(spacing: 10) {
                     Button("Reset") {
-                        playerPos = 0; aiPos = 0; lastRoll = "-"
+                        playerPos = 1; aiPos = 1; lastRoll = "-"
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
                         status = "Board reset. Throw cowries to begin."
@@ -750,32 +750,59 @@ public struct CowrieRaceBoardView: View {
                         if sq == 1 { navPath.move(to: pt) } else { navPath.addLine(to: pt) }
                     }
                     ctx.stroke(navPath, with: .color(gridColor.opacity(0.45)), style: StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [2, 5]))
-
-                    // Virtue Ladders (etched double-dashed brass/gold rails)
-                    let ladderColor = activeTheme.inlayAccentColor(isDark: isDark)
-                    for (start, end) in spec.ladders {
-                        let p1 = gyanCenter(for: start, in: canvasSize)
-                        let p2 = gyanCenter(for: end, in: canvasSize)
-                        var lp = Path(); lp.move(to: p1); lp.addLine(to: p2)
-                        ctx.stroke(lp, with: .color(groove), style: StrokeStyle(lineWidth: 3.6, lineCap: .round, dash: [5, 3]))
-                        ctx.stroke(lp, with: .color(ladderColor), style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [5, 3]))
-                        ctx.fill(Path(ellipseIn: CGRect(x: p1.x - 3.5, y: p1.y - 3.5, width: 7, height: 7)), with: .color(ladderColor))
-                        ctx.fill(Path(ellipseIn: CGRect(x: p2.x - 3.5, y: p2.y - 3.5, width: 7, height: 7)), with: .color(ladderColor))
-                    }
-                    // Karma Snakes (curved dashed-dotted serpent paths)
-                    let snakeColor = isDark ? Color(red: 0.98, green: 0.42, blue: 0.46).opacity(0.85) : Color(red: 0.78, green: 0.14, blue: 0.20).opacity(0.82)
-                    for (start, end) in spec.snakes {
-                        let p1 = gyanCenter(for: start, in: canvasSize)
-                        let p2 = gyanCenter(for: end, in: canvasSize)
-                        var sp = Path(); sp.move(to: p1)
-                        let mid = CGPoint(x: (p1.x + p2.x) * 0.5 + 16, y: (p1.y + p2.y) * 0.5)
-                        sp.addQuadCurve(to: p2, control: mid)
-                        ctx.stroke(sp, with: .color(groove), style: StrokeStyle(lineWidth: 3.4, lineCap: .round, dash: [4, 3, 1.5, 3]))
-                        ctx.stroke(sp, with: .color(snakeColor), style: StrokeStyle(lineWidth: 2.0, lineCap: .round, dash: [4, 3, 1.5, 3]))
-                        ctx.fill(Path(ellipseIn: CGRect(x: p1.x - 3.5, y: p1.y - 3.5, width: 7, height: 7)), with: .color(snakeColor))
-                    }
                 }
                 .allowsHitTesting(false)
+
+                // Virtue Ladders (Vidya, Dharma, Satya, Bhakti...) & Karma Snakes (Krodha, Ahankara, Lobha...)
+                ForEach(Array(spec.ladders.keys.sorted()), id: \.self) { start in
+                    if let end = spec.ladders[start] {
+                        let p1 = gyanCenter(for: start, in: size)
+                        let p2 = gyanCenter(for: end, in: size)
+                        let len = hypot(p2.x - p1.x, p2.y - p1.y)
+                        let angle = atan2(p2.y - p1.y, p2.x - p1.x) + .pi / 2
+                        let label = virtueName(for: start)
+                        ZStack {
+                            Image("InGame_GyanLadder")
+                                .resizable(resizingMode: .stretch)
+                                .frame(width: 22, height: max(28, len))
+                                .rotationEffect(.radians(angle))
+                                .opacity(0.90)
+                            Text(label)
+                                .font(.system(size: 7.5, weight: .heavy, design: .rounded))
+                                .padding(.horizontal, 4).padding(.vertical, 1)
+                                .background(VargaDesignTokens.accentGold.opacity(0.90))
+                                .foregroundStyle(.white)
+                                .clipShape(Capsule())
+                        }
+                        .position(x: (p1.x + p2.x) * 0.5, y: (p1.y + p2.y) * 0.5)
+                        .allowsHitTesting(false)
+                    }
+                }
+
+                ForEach(Array(spec.snakes.keys.sorted()), id: \.self) { start in
+                    if let end = spec.snakes[start] {
+                        let p1 = gyanCenter(for: start, in: size)
+                        let p2 = gyanCenter(for: end, in: size)
+                        let len = hypot(p2.x - p1.x, p2.y - p1.y)
+                        let angle = atan2(p2.y - p1.y, p2.x - p1.x) - .pi / 2
+                        let label = viceName(for: start)
+                        ZStack {
+                            Image("InGame_GyanSnake")
+                                .resizable(resizingMode: .stretch)
+                                .frame(width: 26, height: max(30, len))
+                                .rotationEffect(.radians(angle))
+                                .opacity(0.90)
+                            Text(label)
+                                .font(.system(size: 7.5, weight: .heavy, design: .rounded))
+                                .padding(.horizontal, 4).padding(.vertical, 1)
+                                .background(Color.red.opacity(0.85))
+                                .foregroundStyle(.white)
+                                .clipShape(Capsule())
+                        }
+                        .position(x: (p1.x + p2.x) * 0.5, y: (p1.y + p2.y) * 0.5)
+                        .allowsHitTesting(false)
+                    }
+                }
 
                 if aiPos > 0 {
                     let pt = gyanCenter(for: aiPos, in: size)
@@ -799,6 +826,28 @@ public struct CowrieRaceBoardView: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .padding(4).varga3DBoard().padding(.horizontal, 6)
+    }
+
+    private func virtueName(for square: Int) -> String {
+        switch square {
+        case 4: "Vidya"
+        case 13: "Satya"
+        case 28: "Dharma"
+        case 42: "Dayā"
+        case 50: "Bhakti"
+        default: "Viveka"
+        }
+    }
+
+    private func viceName(for square: Int) -> String {
+        switch square {
+        case 27: "Lobha"
+        case 40: "Krodha"
+        case 54: "Moha"
+        case 66: "Irshya"
+        case 87: "Ahankara"
+        default: "Mada"
+        }
     }
 
     private func crossTrackPoint(step: Int, in size: CGSize) -> CGPoint {
@@ -1152,7 +1201,8 @@ public struct AshtapadaSpiralBoardView: View {
 
     @State private var playerCount: Int = 2
     // positions[playerIdx][pieceIdx]: -1 = reserve, 0..<pathCount = on spiral, pathCount = finished
-    @State private var positions: [[Int]] = [[-1, -1], [-1, -1]]
+    // Start with 1 piece entered on the board (0) and 1 in reserve (-1) so pieces are visible & playable immediately!
+    @State private var positions: [[Int]] = [[0, -1], [0, -1]]
     @State private var pendingThrows: [Int] = []
     @State private var selectedThrowIdx: Int = 0
     @State private var canRoll: Bool = true
@@ -1407,7 +1457,7 @@ public struct AshtapadaSpiralBoardView: View {
     }
 
     private func resetBoard(count: Int) {
-        positions = Array(repeating: Array(repeating: -1, count: spec.piecesPerPlayer), count: count)
+        positions = Array(repeating: [0, -1], count: count)
         pendingThrows = []
         selectedThrowIdx = 0
         canRoll = true
@@ -1418,7 +1468,7 @@ public struct AshtapadaSpiralBoardView: View {
         hasRecorded = false
         startDate = Date()
         frozenSecs = nil
-        status = "\(count)-Player \(entry.name). Roll 1 on 4 cowries to enter!"
+        status = "\(count)-Player \(entry.name). 1 piece on board, 1 in reserve (roll 1 to enter)."
     }
 
     private func rollCowrieValue() -> Int {

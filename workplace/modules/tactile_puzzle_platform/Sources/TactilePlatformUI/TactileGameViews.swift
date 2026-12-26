@@ -143,9 +143,8 @@ public struct UntangleBoardView: View {
         let crossings = TactileLibrary.countCrossings(positions: positions, edges: spec.edges)
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 Text("Active Crossings: \(crossings)")
                     .font(.subheadline.monospacedDigit().bold())
@@ -303,9 +302,8 @@ public struct TowerAndRingsBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 Text("Moves: \(moves)  •  Par: \(spec.parMoves)")
                     .font(.caption.monospacedDigit().bold())
@@ -544,9 +542,8 @@ public struct TactileGridBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 if !blocks.isEmpty {
                     // Klotski / Rush Hour Block Tray (uniformly distributed across full board width)
@@ -942,9 +939,8 @@ public struct TransferBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 if spec.puzzleID == "water_sort_tubes" {
                     let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: min(4, max(3, (tubes.count + 1) / 2)))
@@ -1201,9 +1197,8 @@ public struct DialLockBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 HStack(spacing: 10) {
                     ForEach(0..<spec.dialCount, id: \.self) { idx in

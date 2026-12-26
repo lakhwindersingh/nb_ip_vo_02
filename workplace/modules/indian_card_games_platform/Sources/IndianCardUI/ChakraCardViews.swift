@@ -185,11 +185,8 @@ public struct ChakraTableView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                LiveSolveTimerCard(puzzleName: "\(entry.name) • \(settings.playMode.rawValue)", startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: "\(entry.name) • \(settings.playMode.rawValue)", startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: settings.strictRevokeGuard ? mistakes : nil, maxMistakes: maxMistakes)
                     .padding(.horizontal, 10)
-                if settings.strictRevokeGuard {
-                    MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
-                }
 
                 // Seat Strip
                 HStack(spacing: 6) {

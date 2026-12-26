@@ -212,11 +212,11 @@ public struct NumberGridGameView: View {
                     puzzleName: entry.name,
                     startDate: gameStartDate,
                     isPaused: frozenElapsedSeconds != nil,
-                    frozenSeconds: frozenElapsedSeconds
+                    frozenSeconds: frozenElapsedSeconds,
+                    mistakes: mistakes,
+                    maxMistakes: maxMistakes
                 )
                     .padding(.horizontal)
-
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 // Controls Bar (uniform 32pt compact controls)
                 HStack(spacing: 5) {
@@ -755,11 +755,12 @@ public struct NonogramGameView: View {
                 puzzleName: "Nonograms (Picross)",
                 startDate: gameStartDate,
                 isPaused: frozenElapsedSeconds != nil,
-                frozenSeconds: frozenElapsedSeconds
+                frozenSeconds: frozenElapsedSeconds,
+                mistakes: mistakes,
+                maxMistakes: maxMistakes
             )
                 .padding(.horizontal)
 
-            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 4) {
                 HStack(spacing: 4) {
                     Color.clear.frame(width: 44, height: 40)
@@ -927,11 +928,12 @@ public struct SlitherlinkGameView: View {
                 puzzleName: "Slitherlink",
                 startDate: gameStartDate,
                 isPaused: frozenElapsedSeconds != nil,
-                frozenSeconds: frozenElapsedSeconds
+                frozenSeconds: frozenElapsedSeconds,
+                mistakes: mistakes,
+                maxMistakes: maxMistakes
             )
                 .padding(.horizontal)
 
-            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 0) {
                 ForEach(0...spec.rows, id: \.self) { r in
                     HStack(spacing: 0) {
@@ -1138,11 +1140,12 @@ public struct NurikabeGameView: View {
                 puzzleName: "Nurikabe",
                 startDate: gameStartDate,
                 isPaused: frozenElapsedSeconds != nil,
-                frozenSeconds: frozenElapsedSeconds
+                frozenSeconds: frozenElapsedSeconds,
+                mistakes: mistakes,
+                maxMistakes: maxMistakes
             )
                 .padding(.horizontal)
 
-            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 4) {
                 ForEach(0..<spec.rows, id: \.self) { r in
                     HStack(spacing: 4) {
@@ -1333,11 +1336,12 @@ public struct HashiGameView: View {
                 puzzleName: "Hashi (Bridges)",
                 startDate: gameStartDate,
                 isPaused: frozenElapsedSeconds != nil,
-                frozenSeconds: frozenElapsedSeconds
+                frozenSeconds: frozenElapsedSeconds,
+                mistakes: mistakes,
+                maxMistakes: maxMistakes
             )
                 .padding(.horizontal)
 
-            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
             VStack(spacing: 4) {
                 ForEach(0..<spec.rows, id: \.self) { r in
                     HStack(spacing: 4) {
@@ -1572,11 +1576,11 @@ public struct SamuraiSudokuGameView: View {
                 puzzleName: "Samurai Sudoku (21×21)",
                 startDate: gameStartDate,
                 isPaused: frozenElapsedSeconds != nil,
-                frozenSeconds: frozenElapsedSeconds
+                frozenSeconds: frozenElapsedSeconds,
+                mistakes: mistakes,
+                maxMistakes: maxMistakes
             )
                 .padding(.horizontal)
-
-            MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
             ScrollView([.horizontal, .vertical]) {
                 VStack(spacing: 1) {

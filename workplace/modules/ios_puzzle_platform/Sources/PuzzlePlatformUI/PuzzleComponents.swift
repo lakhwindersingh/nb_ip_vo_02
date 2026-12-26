@@ -32,19 +32,25 @@ public struct LiveSolveTimerCard: View {
     private let startDate: Date?
     private let staticSeconds: Int?
     private let isPaused: Bool
+    private let mistakes: Int?
+    private let maxMistakes: Int
 
-    public init(puzzleName: String, elapsedSeconds: Int) {
+    public init(puzzleName: String, elapsedSeconds: Int, mistakes: Int? = nil, maxMistakes: Int = 5) {
         self.puzzleName = puzzleName
         self.startDate = nil
         self.staticSeconds = elapsedSeconds
         self.isPaused = true
+        self.mistakes = mistakes
+        self.maxMistakes = maxMistakes
     }
 
-    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil) {
+    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5) {
         self.puzzleName = puzzleName
         self.startDate = startDate
         self.staticSeconds = frozenSeconds
         self.isPaused = isPaused
+        self.mistakes = mistakes
+        self.maxMistakes = maxMistakes
     }
 
     public var body: some View {
@@ -54,6 +60,20 @@ public struct LiveSolveTimerCard: View {
                 Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
             }
             Spacer()
+            if let mistakes {
+                HStack(spacing: 4) {
+                    Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                    Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
+                }
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PuzzleDesignTokens.accentGold : .secondary))
+                .padding(.horizontal, 7)
+                .padding(.vertical, 4)
+                .background((mistakes >= maxMistakes ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
+                .clipShape(Capsule())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
+            }
             if isPaused || startDate == nil {
                 Text(Self.format(staticSeconds ?? 0))
                     .font(.callout.monospacedDigit().weight(.bold))

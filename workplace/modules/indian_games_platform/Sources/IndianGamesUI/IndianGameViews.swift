@@ -133,9 +133,8 @@ public struct GraphWarBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 HStack {
                     Text(dropReserve > 0 ? "Reserve: \(dropReserve)" : "Gold: \(owners.filter { $0 == 1 }.count)")
@@ -510,9 +509,8 @@ public struct ChaturangaBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
                     .padding(.horizontal)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
 
                 if entry.id == "ashtapada" {
                     HStack(spacing: 12) {

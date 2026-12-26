@@ -165,8 +165,11 @@ public struct LiveSolveTimerCard: View {
     private let startDate: Date
     private let staticSeconds: Int?
     private let isPaused: Bool
-    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil) {
+    private let mistakes: Int?
+    private let maxMistakes: Int
+    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5) {
         self.puzzleName = puzzleName; self.startDate = startDate; self.isPaused = isPaused; self.staticSeconds = frozenSeconds
+        self.mistakes = mistakes; self.maxMistakes = maxMistakes
     }
     public var body: some View {
         HStack {
@@ -175,6 +178,19 @@ public struct LiveSolveTimerCard: View {
                 Text("Circular Ganjifa Mode").font(.caption2).foregroundStyle(.secondary)
             }
             Spacer()
+            if let mistakes {
+                HStack(spacing: 4) {
+                    Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                    Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
+                }
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? ChakraDesignTokens.accentGold : .secondary))
+                .padding(.horizontal, 7).padding(.vertical, 4)
+                .background((mistakes >= maxMistakes ? Color.red : ChakraDesignTokens.accentBrandLight).opacity(0.08))
+                .clipShape(Capsule())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
+            }
             if isPaused {
                 Text(Self.format(staticSeconds ?? 0)).font(.callout.monospacedDigit().weight(.bold))
             } else {

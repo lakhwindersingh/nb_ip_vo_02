@@ -162,7 +162,7 @@ private struct ChineseCheckersBoardView: View {
                     let x = cx + (CGFloat(coord.q) + CGFloat(coord.r) * 0.5) * scale * 1.12
                     let y = cy + CGFloat(coord.r) * scale * 0.96
                     let cell = session.snapshot.boardCells[safe: idx] ?? -1
-                    let isTarget = session.legalTargets.contains(idx)
+                    let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                     let isSelected = session.selectedCell == idx
 
                     Button {
@@ -395,7 +395,7 @@ private struct NineMensMorrisBoardView: View {
                 ForEach(0..<24, id: \.self) { idx in
                     let pt = RoomBoardLayouts.morrisPoints[idx]
                     let cell = session.snapshot.boardCells[safe: idx] ?? -1
-                    let isTarget = session.legalTargets.contains(idx)
+                    let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                     let isSelected = session.selectedCell == idx
                     Button {
                         session.handleTap(cell: idx)
@@ -431,7 +431,7 @@ private struct HalmaBoardView: View {
                         ForEach(0..<10, id: \.self) { c in
                             let idx = r * 10 + c
                             let val = session.snapshot.boardCells[safe: idx] ?? -1
-                            let isTarget = session.legalTargets.contains(idx)
+                            let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                             let isSelected = session.selectedCell == idx
                             Button {
                                 session.handleTap(cell: idx)
@@ -671,7 +671,7 @@ private struct CheckersBoardView: View {
                             let idx = r * 8 + c
                             let val = session.snapshot.boardCells[safe: idx] ?? 0
                             let isDark = (r + c) % 2 == 1
-                            let isTarget = session.legalTargets.contains(idx)
+                            let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                             let isSelected = session.selectedCell == idx
                             Button {
                                 session.handleTap(cell: idx)
@@ -726,7 +726,7 @@ private struct BackgammonBoardView: View {
         let val = session.snapshot.boardCells[safe: pt] ?? 0
         let count = abs(val)
         let owner = val > 0 ? 0 : 1
-        let isTarget = session.legalTargets.contains(pt)
+        let isTarget = session.legalTargets.contains(pt) || session.hintTargetCell == pt
         let isSelected = session.selectedCell == pt
         return Button {
             session.handleTap(cell: pt)
@@ -777,7 +777,7 @@ private struct FoxAndGeeseBoardView: View {
                 ForEach(0..<33, id: \.self) { idx in
                     let pt = RoomBoardLayouts.foxCrossPoints[idx]
                     let val = session.snapshot.boardCells[idx]
-                    let isTarget = session.legalTargets.contains(idx)
+                    let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                     let isSelected = session.selectedCell == idx
                     Button {
                         session.handleTap(cell: idx)

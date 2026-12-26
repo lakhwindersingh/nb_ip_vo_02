@@ -78,6 +78,8 @@ public struct GraphWarBoardView: View {
     @State private var playerCaptures = 0
     @State private var aiCaptures = 0
     @State private var nonCapturePlies = 0
+    @State private var hintFromNode: Int? = nil
+    @State private var hintToNode: Int? = nil
     @State private var mistakes = 0
     @State private var hintsUsed = 0
     @State private var solved = false
@@ -173,6 +175,7 @@ public struct GraphWarBoardView: View {
                         ForEach(spec.nodes, id: \.id) { node in
                             let owner = owners[node.id]
                             let isSel = selectedNode == node.id
+                            let isHintTarget = hintToNode == node.id
                             Button {
                                 tapNode(node.id)
                             } label: {
@@ -181,15 +184,15 @@ public struct GraphWarBoardView: View {
                                         let nodeColor = activeTheme.inlayLineColor(isDark: colorScheme == .dark)
                                         let selColor = activeTheme.inlayAccentColor(isDark: colorScheme == .dark)
                                         Circle()
-                                            .fill(isSel ? selColor.opacity(0.55) : nodeColor.opacity(0.50))
-                                            .frame(width: 9.5, height: 9.5)
+                                            .fill(isHintTarget ? Color.green.opacity(0.45) : (isSel ? selColor.opacity(0.55) : nodeColor.opacity(0.50)))
+                                            .frame(width: isHintTarget ? 18 : 9.5, height: isHintTarget ? 18 : 9.5)
                                             .overlay(
                                                 Circle()
                                                     .strokeBorder(
-                                                        isSel ? selColor : nodeColor.opacity(0.85),
-                                                        style: StrokeStyle(lineWidth: 1.25, dash: [2.5, 2.5])
+                                                        isHintTarget ? Color.green : (isSel ? selColor : nodeColor.opacity(0.85)),
+                                                        style: StrokeStyle(lineWidth: isHintTarget ? 2.5 : 1.25, dash: [2.5, 2.5])
                                                     )
-                                                    .frame(width: 17, height: 17)
+                                                    .frame(width: isHintTarget ? 28 : 17, height: isHintTarget ? 28 : 17)
                                             )
                                     } else {
                                         if isSel {
@@ -204,12 +207,30 @@ public struct GraphWarBoardView: View {
                                             .vargaAssetTheme(isPlayer: owner == 1)
                                             .shadow(color: .black.opacity(0.32), radius: 3.5, x: 0, y: 2)
                                     }
+                                    if isHintTarget {
+                                        Image(systemName: "arrow.down.circle.fill")
+                                            .font(.system(size: 18, weight: .bold))
+                                            .foregroundStyle(.green)
+                                            .background(Circle().fill(.white).padding(2))
+                                            .offset(y: -22)
+                                    }
                                 }
                                 .frame(width: 58, height: 58)
                                 .contentShape(Circle())
                             }
                             .buttonStyle(.plain)
                             .position(x: node.x * w, y: node.y * h)
+                        }
+
+                        if let fromID = hintFromNode, let toID = hintToNode,
+                           let p1 = spec.nodes.first(where: { $0.id == fromID }),
+                           let p2 = spec.nodes.first(where: { $0.id == toID }) {
+                            Path { path in
+                                path.move(to: CGPoint(x: p1.x * w, y: p1.y * h))
+                                path.addLine(to: CGPoint(x: p2.x * w, y: p2.y * h))
+                            }
+                            .stroke(Color.green, style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [6, 4]))
+                            .allowsHitTesting(false)
                         }
                     }
                 }
@@ -221,7 +242,8 @@ public struct GraphWarBoardView: View {
                 HStack(spacing: 8) {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
-                        selectedNode = nil; playerCaptures = 0; aiCaptures = 0; nonCapturePlies = 0
+                        selectedNode = nil; hintFromNode = nil; hintToNode = nil
+                        playerCaptures = 0; aiCaptures = 0; nonCapturePlies = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Board reset."
                     }.buttonStyle(VargaSecondaryButtonStyle())
@@ -243,6 +265,8 @@ public struct GraphWarBoardView: View {
 
     private func tapNode(_ id: Int) {
         guard !solved && !isLost else { return }
+        hintFromNode = nil
+        hintToNode = nil
 
         // Drop phase for Hunt games (Aadu Puli Aattam, Bagh-Bandhi, Kaooa)
         if dropReserve > 0 {
@@ -362,25 +386,26 @@ public struct GraphWarBoardView: View {
         guard !solved && !isLost && hintsUsed < maxHints else { return }
         hintsUsed += 1
         if dropReserve > 0, let empty = owners.firstIndex(of: 0) {
-            owners[empty] = 1; dropReserve -= 1
-            status = "Hint: dropped piece at point \(empty + 1) (\(maxHints - hintsUsed) left)."
-            performAITurn()
+            hintFromNode = nil
+            hintToNode = empty
+            status = "Hint: tap green pointer at point \(empty + 1) to drop (\(maxHints - hintsUsed) left)."
             return
         }
         if let jmp = spec.jumps.first(where: { owners[$0.from] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 }) {
-            owners[jmp.from] = 0; owners[jmp.over] = 0; owners[jmp.to] = 1
-            playerCaptures += 1
-            status = "Hint: leap-captured AI piece! (\(maxHints - hintsUsed) left)."
-            if !checkWinOrLossAfterPlayer() { performAITurn() }
+            selectedNode = jmp.from
+            hintFromNode = jmp.from
+            hintToNode = jmp.to
+            status = "Hint: leap from \(jmp.from + 1) to green pointer \(jmp.to + 1) (\(maxHints - hintsUsed) left)."
             return
         }
         for u in owners.indices where owners[u] == 1 {
             for (a, b) in spec.edges {
                 let t = a == u ? b : (b == u ? a : -1)
                 if t != -1 && owners[t] == 0 {
-                    owners[u] = 0; owners[t] = 1
-                    status = "Hint: advanced piece to point \(t + 1) (\(maxHints - hintsUsed) left)."
-                    if !checkWinOrLossAfterPlayer() { performAITurn() }
+                    selectedNode = u
+                    hintFromNode = u
+                    hintToNode = t
+                    status = "Hint: move from \(u + 1) to green pointer \(t + 1) (\(maxHints - hintsUsed) left)."
                     return
                 }
             }
@@ -411,6 +436,7 @@ public struct ChaturangaBoardView: View {
 
     @State private var board: [[ChaturangaPiece?]]
     @State private var selected: (Int, Int)? = nil
+    @State private var hintTarget: (Int, Int)? = nil
     @State private var playerPos = 0
     @State private var aiPos = 0
     @State private var lastCowrie = 0
@@ -466,6 +492,7 @@ public struct ChaturangaBoardView: View {
                                 ForEach(0..<8, id: \.self) { c in
                                     let isCastle = spec.castleCoords.contains { $0 == (r, c) }
                                     let isSel = selected.map { $0 == (r, c) } ?? false
+                                    let isHintTarget = hintTarget.map { $0 == (r, c) } ?? false
                                     let piece = board[r][c]
                                     Button {
                                         if entry.id == "chaturanga" { tapChaturanga(r, c) }
@@ -473,17 +500,21 @@ public struct ChaturangaBoardView: View {
                                         ZStack {
                                             Rectangle()
                                                 .fill(
-                                                    isSel
-                                                    ? VargaDesignTokens.accentGold.opacity(0.28)
-                                                    : (isCastle
-                                                       ? VargaDesignTokens.accentGold.opacity(0.11)
-                                                       : ((r + c).isMultiple(of: 2) ? Color.clear : VargaDesignTokens.accentBrandLight.opacity(0.08)))
+                                                    isHintTarget
+                                                    ? Color.green.opacity(0.32)
+                                                    : (isSel
+                                                       ? VargaDesignTokens.accentGold.opacity(0.28)
+                                                       : (isCastle
+                                                          ? VargaDesignTokens.accentGold.opacity(0.11)
+                                                          : ((r + c).isMultiple(of: 2) ? Color.clear : VargaDesignTokens.accentBrandLight.opacity(0.08))))
                                                 )
                                             if let p = piece {
                                                 Image(chaturangaAssetName(for: p))
                                                     .resizable()
                                                     .scaledToFit()
                                                     .padding(1)
+                                                    .hueRotation(p.isGold ? .degrees(0) : .degrees(185))
+                                                    .saturation(p.isGold ? 1.0 : 1.25)
                                                     .vargaAssetTheme(isPlayer: p.isGold)
                                                     .shadow(color: .black.opacity(0.32), radius: 2, x: 0, y: 1.5)
                                             } else if isCastle {
@@ -495,6 +526,15 @@ public struct ChaturangaBoardView: View {
                                                 RoundedRectangle(cornerRadius: 4)
                                                     .strokeBorder(VargaDesignTokens.accentGold, style: StrokeStyle(lineWidth: 1.8, dash: [3, 2]))
                                                     .padding(1.5)
+                                            }
+                                            if isHintTarget {
+                                                RoundedRectangle(cornerRadius: 4)
+                                                    .strokeBorder(Color.green, lineWidth: 2.2)
+                                                    .padding(1.5)
+                                                Image(systemName: "arrow.down.circle.fill")
+                                                    .font(.system(size: 16, weight: .bold))
+                                                    .foregroundStyle(.green)
+                                                    .background(Circle().fill(.white).padding(2))
                                             }
                                         }
                                         .frame(maxWidth: .infinity).aspectRatio(1, contentMode: .fit)
@@ -529,7 +569,7 @@ public struct ChaturangaBoardView: View {
 
                 HStack(spacing: 8) {
                     Button("Reset") {
-                        board = spec.initialBoard; selected = nil; playerPos = 0; aiPos = 0
+                        board = spec.initialBoard; selected = nil; hintTarget = nil; playerPos = 0; aiPos = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Reset."
                     }.buttonStyle(VargaSecondaryButtonStyle())
@@ -569,6 +609,7 @@ public struct ChaturangaBoardView: View {
 
     private func tapChaturanga(_ r: Int, _ c: Int) {
         guard !solved && !isLost else { return }
+        hintTarget = nil
         guard let sel = selected else {
             if let p = board[r][c], p.isGold { selected = (r, c); status = "Selected \(p.kind.rawValue)." }
             return
@@ -706,7 +747,8 @@ public struct ChaturangaBoardView: View {
                         if board[tr][tc] != nil || p.kind == .padati || p.kind == .ashva {
                             hintsUsed += 1
                             selected = (r, c)
-                            status = "Hint: try moving \(p.kind.rawValue) to (\(tr + 1),\(tc + 1)). (\(maxHints - hintsUsed) left)"
+                            hintTarget = (tr, tc)
+                            status = "Hint: move \(p.kind.rawValue) to green pointer (\(tr + 1),\(tc + 1)). (\(maxHints - hintsUsed) left)"
                             return
                         }
                     }
@@ -734,7 +776,7 @@ public struct ChaturangaBoardView: View {
         case .ratha: "Ratha"
         case .padati: "Padati"
         }
-        return "InGame_Chaturanga_\(rank)_\(piece.isGold ? "Gold" : "Sapphire")"
+        return "InGame_Chaturanga_\(rank)_Gold"
     }
 
     private func recordMistake(_ msg: String) {
@@ -1079,6 +1121,15 @@ public struct CowrieRaceBoardView: View {
             default: return (up, "\(up)", false)
             }
         }
+        if entry.id == "chaupar" {
+            // Three 4-sided stick dice (Pasa) with faces {1, 2, 5, 6}
+            let faces = [1, 2, 5, 6]
+            let d1 = faces.randomElement() ?? 1
+            let d2 = faces.randomElement() ?? 2
+            let d3 = faces.randomElement() ?? 5
+            let total = d1 + d2 + d3
+            return (total, "\(d1)+\(d2)+\(d3) = \(total)", d1 == d2 && d2 == d3)
+        }
         let label = spec.diceLabels.randomElement() ?? "1"
         let step = Int(label.components(separatedBy: " ").first ?? "1") ?? 1
         return (step, label, false)
@@ -1103,7 +1154,7 @@ public struct CowrieRaceBoardView: View {
             playerPos += step
             if let up = spec.ladders[playerPos] { playerPos = up; status = "Virtue Ladder! Climbed to \(up)." }
             else if let dn = spec.snakes[playerPos] { playerPos = dn; status = "Karma Snake! Slid to \(dn)." }
-            else if entry.id == "pachisi" && playerPos == aiPos && aiPos > 0 && !spec.safeSquares.contains(playerPos) {
+            else if (entry.id == "pachisi" || entry.id == "chaupar") && playerPos == aiPos && aiPos > 0 && !spec.safeSquares.contains(playerPos) {
                 aiPos = 0
                 earnedBonus = true
                 status = "Captured Sapphire at \(playerPos)! Bonus roll!"
@@ -1137,7 +1188,7 @@ public struct CowrieRaceBoardView: View {
                 aiPos += aiStep
                 if let up = spec.ladders[aiPos] { aiPos = up }
                 else if let dn = spec.snakes[aiPos] { aiPos = dn }
-                else if entry.id == "pachisi" && aiPos == playerPos && playerPos > 0 && !spec.safeSquares.contains(aiPos) {
+                else if (entry.id == "pachisi" || entry.id == "chaupar") && aiPos == playerPos && playerPos > 0 && !spec.safeSquares.contains(aiPos) {
                     playerPos = 0
                     aiContinue = true
                     status = "Sapphire captured you back to Charkoni!"

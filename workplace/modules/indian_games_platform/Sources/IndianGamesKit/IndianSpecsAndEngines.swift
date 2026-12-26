@@ -301,7 +301,15 @@ public enum IndianGamesLibrary {
                 }
             }
             for c in 0..<3 { edges.append((botRow[c], botRow[c + 1])) }
-            for c in 0..<4 { edges.append((rows[2][c + 1], botRow[c])) }
+            for c in 0..<2 {
+                jumps.append(JumpTriple(botRow[c], botRow[c + 1], botRow[c + 2]))
+                jumps.append(JumpTriple(botRow[c + 2], botRow[c + 1], botRow[c]))
+            }
+            for c in 0..<4 {
+                edges.append((rows[2][c + 1], botRow[c]))
+                jumps.append(JumpTriple(rows[1][c + 1], rows[2][c + 1], botRow[c]))
+                jumps.append(JumpTriple(botRow[c], rows[2][c + 1], rows[1][c + 1]))
+            }
             for c in 1...4 {
                 jumps.append(JumpTriple(0, rows[0][c], rows[1][c]))
                 jumps.append(JumpTriple(rows[1][c], rows[0][c], 0))

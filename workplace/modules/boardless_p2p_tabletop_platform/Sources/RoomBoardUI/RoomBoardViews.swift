@@ -204,6 +204,12 @@ public struct RoomBoardRootView: View {
                             .font(.system(.caption, design: .rounded).weight(.semibold))
                     }
 
+                    Button("Hint") {
+                        session.triggerHint()
+                    }
+                    .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.16, green: 0.56, blue: 0.32), compact: true))
+                    .disabled(!session.isLocalTurnAllowed)
+
                     Button("New") {
                         session.resetGame()
                     }

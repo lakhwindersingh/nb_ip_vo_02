@@ -18,6 +18,8 @@ public final class RoomBoardSession: ObservableObject {
     @Published public var snapshot: RoomStateSnapshot
     @Published public var selectedCell: Int?
     @Published public var legalTargets: Set<Int> = []
+    @Published public var hintTargetCell: Int?
+    @Published public var hintEdgeKey: String?
     @Published public var passCurtainSeat: Int?
     @Published public var isControllerOnlyOnThisDevice = false
     @Published public var errorBanner: String?
@@ -197,7 +199,20 @@ public final class RoomBoardSession: ObservableObject {
         }
     }
 
+    public func triggerHint() {
+        guard isLocalTurnAllowed, let move = RoomRulesEngine.pickAIMove(for: snapshot) else { return }
+        selectedCell = move.from
+        if let from = move.from {
+            legalTargets = RoomRulesEngine.legalTargets(in: snapshot, from: from)
+        }
+        hintTargetCell = move.to ?? move.from
+        hintEdgeKey = move.edgeKey
+        errorBanner = nil
+    }
+
     public func submitMove(_ move: RoomMove) {
+        hintTargetCell = nil
+        hintEdgeKey = nil
         switch RoomRulesEngine.applyMove(move, to: snapshot) {
         case .success(let next):
             let previousSeat = snapshot.currentSeat

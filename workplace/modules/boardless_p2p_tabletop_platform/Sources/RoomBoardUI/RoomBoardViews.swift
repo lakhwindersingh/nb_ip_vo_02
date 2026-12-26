@@ -100,6 +100,16 @@ public struct RoomBoardRootView: View {
             // Controls Bar
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
+                    Picker("Game", selection: Binding(
+                        get: { session.gameID },
+                        set: { session.switchGame($0) }
+                    )) {
+                        ForEach(RoomGameCatalog.allGames) { game in
+                            Text(game.title).tag(game.id)
+                        }
+                    }
+                    .pickerStyle(.menu)
+
                     Picker("Mode", selection: $session.topology) {
                         ForEach(RoomTopology.allCases) { t in
                             Text(t.rawValue).tag(t)
@@ -266,10 +276,16 @@ public struct RoomBoardRootView: View {
                         if session.gameID == meta.id {
                             Image(systemName: "checkmark.circle.fill")
                                 .foregroundStyle(.indigo)
+                        } else {
+                            Image(systemName: "play.circle")
+                                .foregroundStyle(.secondary)
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                     .padding(.vertical, 6)
                 }
+                .buttonStyle(.plain)
                 .listRowBackground(idx % 2 == 0 ? Color.white : Color(white: 0.94))
             }
             .listStyle(.plain)

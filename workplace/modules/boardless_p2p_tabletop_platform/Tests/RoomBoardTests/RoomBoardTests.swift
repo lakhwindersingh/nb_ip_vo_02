@@ -40,3 +40,14 @@ func roomP2PMessageCodableRoundTrip() throws {
     #expect(decoded.snapshot?.stateHash == snap.stateHash)
     #expect(decoded.snapshot?.seatCount == 4)
 }
+
+@Test @MainActor
+func roomBoardSessionSwitchesAcrossAll12Games() async throws {
+    let session = RoomBoardSession(gameID: .chineseCheckers, seatCount: 2)
+    for meta in RoomGameCatalog.allGames {
+        session.switchGame(meta.id)
+        #expect(session.gameID == meta.id)
+        #expect(session.snapshot.gameID == meta.id)
+        #expect(session.snapshot.turnSequence == 0)
+    }
+}

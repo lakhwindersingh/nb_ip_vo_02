@@ -4,7 +4,14 @@ import SwiftUI
 @MainActor
 public final class RoomBoardSession: ObservableObject {
     @Published public var gameID: RoomGameID
-    @Published public var topology: RoomTopology = .vsAI
+    @Published public var topology: RoomTopology = .vsAI {
+        didSet {
+            if topology != .passAndPlay {
+                passCurtainSeat = nil
+            }
+            scheduleAIIfNeeded()
+        }
+    }
     @Published public var boardTheme: RoomBoardTheme = .beechwood
     @Published public var seatCount: Int
     @Published public var snapshot: RoomStateSnapshot

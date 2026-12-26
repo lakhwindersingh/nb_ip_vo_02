@@ -23,7 +23,7 @@ final class VargaAccessState: ObservableObject {
                     self.entitlement = newTier
                     if newTier == .pro {
                         self.paywallReason = nil
-                        self.purchaseStatusMessage = "Payment verified — Varga Pro activated!"
+                        self.purchaseStatusMessage = "Payment verified — PasaCowrie Pro activated!"
                     } else {
                         self.purchaseStatusMessage = "No active Pro purchase found."
                     }
@@ -70,7 +70,7 @@ final class VargaAccessState: ObservableObject {
             let tier = await storeKit.restorePurchases()
             self.entitlement = tier
             self.isProcessingPurchase = false
-            self.purchaseStatusMessage = tier == .pro ? "Purchases restored — Varga Pro active!" : "No active Pro purchase found."
+            self.purchaseStatusMessage = tier == .pro ? "Purchases restored — PasaCowrie Pro active!" : "No active Pro purchase found."
             if tier == .pro { self.paywallReason = nil }
         }
     }
@@ -128,7 +128,7 @@ struct VargaSplashView: View {
                     .overlay(RoundedRectangle(cornerRadius: 20).stroke(VargaDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
                     .padding(.horizontal, 24)
                 VStack(spacing: 6) {
-                    Text("Varga").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                    Text("PasaCowrie").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(.white)
                     Text("Indian Heritage Board & War Games").font(.subheadline).foregroundStyle(VargaDesignTokens.accentBrandDark)
                 }
                 Spacer()
@@ -141,7 +141,7 @@ struct VargaSplashView: View {
 struct VargaMainTabView: View {
     var body: some View {
         TabView {
-            VargaDiscoverView().tabItem { Label("Varga", systemImage: "crown.fill") }
+            VargaDiscoverView().tabItem { Label("PasaCowrie", systemImage: "crown.fill") }
             VargaPlayHubView().tabItem { Label("Play", systemImage: "play.circle.fill") }
             VargaRulesHistoryView().tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
         }
@@ -161,7 +161,7 @@ struct VargaDiscoverView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                VargaTabBanner(title: "Varga", subtitle: "18 Indian Board & War Games • by Neutron Binary")
+                VargaTabBanner(title: "PasaCowrie", subtitle: "18 Indian Board & War Games • by Neutron Binary")
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -375,11 +375,11 @@ struct VargaRulesHistoryView: View {
                     Section {
                         NavigationLink {
                             VargaLegalDocView(title: "Privacy Policy", sections: [
-                                ("1. On-Device Processing & Zero Tracking", "Varga runs all game engines, rule validators, timers, and AI opponents strictly on your device. Neutron Binary collects zero personal identifiers, zero behavioral analytics, and includes no third-party advertising or tracking SDKs."),
+                                ("1. On-Device Processing & Zero Tracking", "PasaCowrie runs all game engines, rule validators, timers, and AI opponents strictly on your device. Neutron Binary collects zero personal identifiers, zero behavioral analytics, and includes no third-party advertising or tracking SDKs."),
                                 ("2. Local Storage & Match History", "Win:Loss match records, daily play quotas, and board theme preferences are stored exclusively in local device storage. Deleting the app permanently removes all locally stored data."),
-                                ("3. StoreKit 2 & Payment Privacy", "All Varga Pro unlocks and purchases are processed natively by Apple StoreKit 2. Neutron Binary never receives, accesses, or stores payment card numbers, billing addresses, or Apple ID credentials."),
-                                ("4. Children's Privacy (COPPA / GDPR-K)", "Varga does not knowingly collect, solicit, or store personal information from children under 13 or any user."),
-                                ("5. External Links & Third Parties", "Varga operates offline without external data transmission. Any external links opened in your system browser are governed by the respective third party's privacy policy."),
+                                ("3. StoreKit 2 & Payment Privacy", "All PasaCowrie Pro unlocks and purchases are processed natively by Apple StoreKit 2. Neutron Binary never receives, accesses, or stores payment card numbers, billing addresses, or Apple ID credentials."),
+                                ("4. Children's Privacy (COPPA / GDPR-K)", "PasaCowrie does not knowingly collect, solicit, or store personal information from children under 13 or any user."),
+                                ("5. External Links & Third Parties", "PasaCowrie operates offline without external data transmission. Any external links opened in your system browser are governed by the respective third party's privacy policy."),
                                 ("6. Policy Updates", "Material updates to this Privacy Policy will be reflected directly in this section of the app.")
                             ])
                         } label: {
@@ -390,13 +390,13 @@ struct VargaRulesHistoryView: View {
 
                         NavigationLink {
                             VargaLegalDocView(title: "Disclaimers & Terms", sections: [
-                                ("1. As-Is Warranty Disclaimer", "Varga is provided \"AS IS\" and \"AS AVAILABLE\" without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, non-infringement, or uninterrupted error-free operation."),
-                                ("2. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or any loss of data, match history, or device functionality arising out of or related to your use of Varga."),
-                                ("3. Recreational & Cultural Purpose Only", "Varga is intended solely for entertainment, strategy, and cultural education. No real-money wagering, gambling, or financial advice is offered or implied."),
-                                ("4. Historical & Regional Rule Variations", "Traditional Indian games such as Ashtapada, Pretwa, and Terhüchü originate from diverse regional and oral traditions; Varga documents its standardized playable rule conventions transparently without claiming singular historical orthodoxy."),
-                                ("5. Free & Pro Tiers", "Free Tier includes core games (3 plays/day each). Varga Pro unlocks all 20 games and unlimited daily plays via Apple StoreKit 2, subject to Apple App Store terms and refund policies."),
+                                ("1. As-Is Warranty Disclaimer", "PasaCowrie is provided \"AS IS\" and \"AS AVAILABLE\" without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, non-infringement, or uninterrupted error-free operation."),
+                                ("2. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or any loss of data, match history, or device functionality arising out of or related to your use of PasaCowrie."),
+                                ("3. Recreational & Cultural Purpose Only", "PasaCowrie is intended solely for entertainment, strategy, and cultural education. No real-money wagering, gambling, or financial advice is offered or implied."),
+                                ("4. Historical & Regional Rule Variations", "Traditional Indian games such as Ashtapada, Pretwa, and Terhüchü originate from diverse regional and oral traditions; PasaCowrie documents its standardized playable rule conventions transparently without claiming singular historical orthodoxy."),
+                                ("5. Free & Pro Tiers", "Free Tier includes core games (3 plays/day each). PasaCowrie Pro unlocks all 20 games and unlimited daily plays via Apple StoreKit 2, subject to Apple App Store terms and refund policies."),
                                 ("6. Intellectual Property", "Neutron Binary branding, custom artwork, UI, and software code are proprietary. Traditional heritage game names belong to public cultural heritage."),
-                                ("7. Indemnification & Governing Law", "You agree to use Varga lawfully and indemnify Neutron Binary against claims arising from misuse, governed by applicable laws without regard to conflict-of-law rules.")
+                                ("7. Indemnification & Governing Law", "You agree to use PasaCowrie lawfully and indemnify Neutron Binary against claims arising from misuse, governed by applicable laws without regard to conflict-of-law rules.")
                             ])
                         } label: {
                             Text("Disclaimers & Terms of Use").font(.system(.subheadline, design: .rounded).weight(.bold))
@@ -508,7 +508,7 @@ struct VargaPaywallSheet: View {
     var body: some View {
         VStack(spacing: 18) {
             Image(systemName: "crown.fill").font(.system(size: 48)).foregroundStyle(.yellow)
-            Text("Varga Pro").font(.title2.bold())
+            Text("PasaCowrie Pro").font(.title2.bold())
             Text(message).font(.body).multilineTextAlignment(.center).foregroundStyle(.secondary).padding(.horizontal)
             Button {
                 access.upgradeToPro()

@@ -178,11 +178,11 @@ public actor StoreKit2EntitlementService {
                 }
                 guard Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil else {
                     await transaction.finish()
-                    return (await refreshEntitlements(), "Purchase is not an active Varga Pro entitlement.")
+                    return (await refreshEntitlements(), "Purchase is not an active PasaCowrie Pro entitlement.")
                 }
                 tier = .pro
                 await transaction.finish()
-                return (.pro, "Payment verified — Varga Pro is now active!")
+                return (.pro, "Payment verified — PasaCowrie Pro is now active!")
             case .pending:
                 return (tier, "Payment pending approval — Pro will activate automatically once approved.")
             case .userCancelled:

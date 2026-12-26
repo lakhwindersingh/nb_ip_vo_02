@@ -4,7 +4,11 @@ import IndianCardKit
 public struct ChakraGameHostView: View {
     public let entry: IndianCardGameEntry
     @State private var level: DifficultyLevel
+    @State private var settings = ChakraGameSettings()
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
+    @State private var showSettings = false
+    @State private var showP2PLobby = false
+    @StateObject private var p2p = ChakraP2PService()
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: IndianCardGameEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -15,19 +19,40 @@ public struct ChakraGameHostView: View {
 
     public var body: some View {
         VStack(spacing: 6) {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ChakraThemePicker()
+
+                if settings.playMode == .p2pNearby {
+                    Button {
+                        showP2PLobby = true
+                    } label: {
+                        Label("\(p2p.connectedPeers.count + 1)P", systemImage: "antenna.radiowaves.left.and.right")
+                    }
+                    .buttonStyle(ChakraSecondaryButtonStyle(isActive: !p2p.connectedPeers.isEmpty))
+                }
+
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                }
+                .buttonStyle(ChakraSecondaryButtonStyle())
+
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
+                    if settings.playMode == .p2pNearby && p2p.isHosting {
+                        p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
+                    }
                 }
                 .buttonStyle(ChakraSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
 
-            ChakraTableView(entry: entry, spec: ChakraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed)) { won, secs in
+            let spec = ChakraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
+            ChakraTableView(entry: entry, spec: spec, settings: settings, p2p: p2p) { won, secs in
                 onMatchComplete?(level, won, secs)
             }
-            .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+            .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)")
 
             Spacer(minLength: 0)
         }
@@ -35,12 +60,29 @@ public struct ChakraGameHostView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .sheet(isPresented: $showSettings) {
+            ChakraSettingsSheet(entry: entry, settings: $settings)
+        }
+        .sheet(isPresented: $showP2PLobby) {
+            ChakraP2PLobbySheet(p2p: p2p) { newSeed in
+                puzzleSeed = newSeed
+            }
+        }
+        .onAppear {
+            p2p.onMessageReceived = { msg in
+                if msg.kind == .resetRound, let s = msg.seed {
+                    puzzleSeed = s
+                }
+            }
+        }
     }
 }
 
 public struct ChakraTableView: View {
     public let entry: IndianCardGameEntry
     public let spec: ChakraMatchSpec
+    public let settings: ChakraGameSettings
+    @ObservedObject public var p2p: ChakraP2PService
     public let onComplete: ((Bool, Int) -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
@@ -51,7 +93,8 @@ public struct ChakraTableView: View {
     @State private var trickWins: [Int]
     @State private var currentTrick: [(seat: Int, card: GanjifaCard)] = []
     @State private var playedIDs: Set<String> = []
-    @State private var currentTurnSeat: Int = 0
+    @State private var currentTurnSeat: Int
+    @State private var passCurtainSeat: Int? = nil
     @State private var mistakes = 0
     @State private var hintsUsed = 0
     @State private var hintedCardID: String? = nil
@@ -67,17 +110,29 @@ public struct ChakraTableView: View {
     private let maxHints = 10
     private let maxMistakes = 5
 
-    public init(entry: IndianCardGameEntry, spec: ChakraMatchSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianCardGameEntry, spec: ChakraMatchSpec, settings: ChakraGameSettings = ChakraGameSettings(), p2p: ChakraP2PService, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
+        self.settings = settings
+        self.p2p = p2p
         self.onComplete = onComplete
         _hands = State(initialValue: spec.hands)
         _trickWins = State(initialValue: Array(repeating: 0, count: spec.seatCount))
-        _status = State(initialValue: "\(spec.openingLeadNote) Tap a circular card to lead.")
+        _currentTurnSeat = State(initialValue: spec.openingSeat)
+        let openerName = spec.openingSeat == 0 ? "You" : "Seat \(spec.openingSeat + 1)"
+        _status = State(initialValue: "\(spec.openingLeadNote) \(openerName) lead\(spec.openingSeat == 0 ? "" : "s").")
     }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
     private var ledSuit: GanjifaSuit? { currentTrick.first?.card.suit }
+
+    private var activeViewingSeat: Int {
+        switch settings.playMode {
+        case .vsAI: return 0
+        case .passAndPlay: return currentTurnSeat
+        case .p2pNearby: return min(spec.seatCount - 1, p2p.localSeatIndex)
+        }
+    }
 
     private func suitColor(_ s: GanjifaSuit) -> Color {
         let palette: [Color] = [
@@ -91,26 +146,30 @@ public struct ChakraTableView: View {
     }
 
     private var canHukmSweep: Bool {
-        guard currentTurnSeat == 0 && currentTrick.isEmpty && !hands[0].isEmpty && !solved && !isLost else { return false }
-        return hands[0].allSatisfy { HukmCommandEngine.isHukm($0, playedIDs: playedIDs, allCards: spec.allCards) }
+        let seat = activeViewingSeat
+        guard currentTurnSeat == seat && currentTrick.isEmpty && !hands[seat].isEmpty && !solved && !isLost else { return false }
+        return hands[seat].allSatisfy { HukmCommandEngine.isHukm($0, playedIDs: playedIDs, allCards: spec.allCards) }
     }
 
     public var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                LiveSolveTimerCard(puzzleName: "\(entry.name) • \(settings.playMode.rawValue)", startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
                     .padding(.horizontal, 10)
-                MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
+                if settings.strictRevokeGuard {
+                    MistakeCounterPill(mistakes: mistakes, maxMistakes: maxMistakes)
+                }
 
-                // AI Opponent Seats Strip
-                HStack(spacing: 8) {
-                    ForEach(1..<spec.seatCount, id: \.self) { seat in
+                // Seat Strip
+                HStack(spacing: 6) {
+                    ForEach(0..<spec.seatCount, id: \.self) { seat in
+                        let isMe = seat == activeViewingSeat
                         VStack(spacing: 2) {
-                            Text(spec.isPartnership && seat == 2 ? "Partner (S3)" : "Seat \(seat + 1)")
-                                .font(.system(size: 10, weight: .bold, design: .rounded))
+                            Text(isMe ? "You (S\(seat + 1))" : (spec.isPartnership && seat == (activeViewingSeat + 2) % 4 ? "Partner (S\(seat + 1))" : "Seat \(seat + 1)"))
+                                .font(.system(size: 9.5, weight: .bold, design: .rounded))
                                 .foregroundStyle(currentTurnSeat == seat ? ChakraDesignTokens.accentGold : .secondary)
                             Text("\(trickWins[seat])T • \(hands[seat].count)C")
-                                .font(.system(size: 10, design: .monospaced))
+                                .font(.system(size: 9.5, design: .monospaced))
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 5)
@@ -120,7 +179,7 @@ public struct ChakraTableView: View {
                 }
                 .padding(.horizontal, 8)
 
-                // Circular Felt/Stone Trick Table
+                // Circular Trick Table
                 ZStack {
                     Canvas { ctx, size in
                         let isDark = colorScheme == .dark
@@ -143,13 +202,13 @@ public struct ChakraTableView: View {
                                 .background(suitColor(led).opacity(0.22))
                                 .clipShape(Capsule())
                         } else {
-                            Text("Your Tricks: \(trickWins[0])\(spec.isPartnership ? " (+P3: \(trickWins[2]))" : "")")
-                                .font(.caption2.bold())
+                            Text(spec.openingLeadNote)
+                                .font(.caption2.weight(.semibold))
                                 .foregroundStyle(.secondary)
                         }
 
                         if currentTrick.isEmpty {
-                            Text(currentTurnSeat == 0 ? "Your Lead" : "Waiting for Seat \(currentTurnSeat + 1)...")
+                            Text(currentTurnSeat == activeViewingSeat ? "Your Lead" : "Waiting for Seat \(currentTurnSeat + 1)...")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                         } else {
@@ -157,7 +216,7 @@ public struct ChakraTableView: View {
                                 ForEach(currentTrick, id: \.card.id) { play in
                                     VStack(spacing: 3) {
                                         circularCardView(card: play.card, size: 58, isDimmed: false, isHinted: false)
-                                        Text(play.seat == 0 ? "You" : "S\(play.seat + 1)")
+                                        Text(play.seat == activeViewingSeat ? "You" : "S\(play.seat + 1)")
                                             .font(.system(size: 9, weight: .bold))
                                             .foregroundStyle(.secondary)
                                     }
@@ -171,55 +230,69 @@ public struct ChakraTableView: View {
                 .chakra3DBoard()
                 .padding(.horizontal, 6)
 
-                // Player Circular Hand
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text("Your Hand (\(hands[0].count) Cards)")
-                            .font(.caption.bold())
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        if canHukmSweep {
-                            Button("Hukm Sweep!") {
-                                claimHukmSweep()
-                            }
-                            .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                // Player Hand OR Pass-and-Play Privacy Curtain
+                if let curtainSeat = passCurtainSeat {
+                    VStack(spacing: 12) {
+                        Image(systemName: "hand.raised.fill")
+                            .font(.title2)
+                            .foregroundStyle(ChakraDesignTokens.accentGold)
+                        Text("Pass Device to Seat \(curtainSeat + 1)")
+                            .font(.headline.bold())
+                        Text("Other players look away before revealing Seat \(curtainSeat + 1)'s circular hand.")
+                            .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        Button("Reveal Seat \(curtainSeat + 1) Hand") {
+                            passCurtainSeat = nil
                         }
+                        .buttonStyle(ChakraPrimaryButtonStyle())
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(22)
+                    .chakra3DBoard()
                     .padding(.horizontal, 10)
+                } else {
+                    let seat = activeViewingSeat
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Seat \(seat + 1) Hand (\(hands[seat].count) Cards)")
+                                .font(.caption.bold())
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            if canHukmSweep {
+                                Button("Hukm Sweep!") {
+                                    claimHukmSweep()
+                                }
+                                .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                            }
+                        }
+                        .padding(.horizontal, 10)
 
-                    let legalIDs = Set(HukmCommandEngine.legalCards(in: hands[0], ledSuit: ledSuit).map(\.id))
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 62), spacing: 8)], spacing: 8) {
-                        ForEach(hands[0]) { card in
-                            let isLegal = legalIDs.contains(card.id)
-                            let isHinted = hintedCardID == card.id
-                            Button {
-                                playPlayerCard(card)
-                            } label: {
-                                circularCardView(card: card, size: 62, isDimmed: !isLegal, isHinted: isHinted)
+                        let legalIDs = Set(HukmCommandEngine.legalCards(in: hands[seat], ledSuit: ledSuit).map(\.id))
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 62), spacing: 8)], spacing: 8) {
+                            ForEach(hands[seat]) { card in
+                                let isLegal = legalIDs.contains(card.id)
+                                let isHinted = hintedCardID == card.id
+                                Button {
+                                    playHumanCard(card, seat: seat)
+                                } label: {
+                                    circularCardView(card: card, size: 62, isDimmed: settings.dimIllegalCards && !isLegal, isHinted: isHinted)
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(isAITurn || currentTurnSeat != seat || solved || isLost)
                             }
-                            .buttonStyle(.plain)
-                            .disabled(isAITurn || currentTurnSeat != 0 || solved || isLost)
                         }
+                        .padding(.horizontal, 10)
                     }
-                    .padding(.horizontal, 10)
                 }
 
                 HStack(spacing: 8) {
                     Button("Reset") {
-                        turnTask?.cancel(); turnTask = nil
-                        hands = spec.hands
-                        trickWins = Array(repeating: 0, count: spec.seatCount)
-                        currentTrick = []; playedIDs = []; currentTurnSeat = 0
-                        mistakes = 0; hintsUsed = 0; hintedCardID = nil; isAITurn = false
-                        solved = false; isLost = false; hasRecorded = false
-                        startDate = Date(); frozenSecs = nil
-                        status = "\(spec.openingLeadNote) Tap a circular card to lead."
+                        resetMatch()
                     }.buttonStyle(ChakraSecondaryButtonStyle())
 
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyHint()
                     }
-                    .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != 0 || solved || isLost)
+                    .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost)
                     .buttonStyle(ChakraSecondaryButtonStyle())
                 }
 
@@ -230,12 +303,36 @@ public struct ChakraTableView: View {
                     .padding(.horizontal)
             }
         }
+        .onAppear {
+            if settings.playMode == .vsAI && spec.openingSeat != 0 && currentTrick.isEmpty && playedIDs.isEmpty {
+                runAITurns(startingAt: spec.openingSeat)
+            } else if settings.playMode == .p2pNearby {
+                p2p.onMessageReceived = { msg in
+                    handleP2PMessage(msg)
+                }
+            }
+        }
         .onDisappear { turnTask?.cancel(); turnTask = nil }
+    }
+
+    private func resetMatch() {
+        turnTask?.cancel(); turnTask = nil
+        hands = spec.hands
+        trickWins = Array(repeating: 0, count: spec.seatCount)
+        currentTrick = []; playedIDs = []; currentTurnSeat = spec.openingSeat
+        passCurtainSeat = settings.playMode == .passAndPlay ? spec.openingSeat : nil
+        mistakes = 0; hintsUsed = 0; hintedCardID = nil; isAITurn = false
+        solved = false; isLost = false; hasRecorded = false
+        startDate = Date(); frozenSecs = nil
+        status = "\(spec.openingLeadNote) \(spec.openingSeat == 0 ? "You" : "Seat \(spec.openingSeat + 1)") lead\(spec.openingSeat == 0 ? "" : "s")."
+        if settings.playMode == .vsAI && spec.openingSeat != 0 {
+            runAITurns(startingAt: spec.openingSeat)
+        }
     }
 
     private func circularCardView(card: GanjifaCard, size: CGFloat, isDimmed: Bool, isHinted: Bool) -> some View {
         let color = suitColor(card.suit)
-        let isHukm = HukmCommandEngine.isHukm(card, playedIDs: playedIDs, allCards: spec.allCards)
+        let isHukm = settings.showHukmBadges && HukmCommandEngine.isHukm(card, playedIDs: playedIDs, allCards: spec.allCards)
         return ZStack {
             Circle()
                 .fill(
@@ -280,10 +377,10 @@ public struct ChakraTableView: View {
         .shadow(color: isHinted ? ChakraDesignTokens.accentGold.opacity(0.55) : .black.opacity(0.28), radius: isHinted ? 5 : 2.5, x: 0, y: 1.5)
     }
 
-    private func playPlayerCard(_ card: GanjifaCard) {
-        guard currentTurnSeat == 0 && !isAITurn && !solved && !isLost else { return }
-        let legal = HukmCommandEngine.legalCards(in: hands[0], ledSuit: ledSuit)
-        guard legal.contains(where: { $0.id == card.id }) else {
+    private func playHumanCard(_ card: GanjifaCard, seat: Int) {
+        guard currentTurnSeat == seat && !isAITurn && !solved && !isLost else { return }
+        let legal = HukmCommandEngine.legalCards(in: hands[seat], ledSuit: ledSuit)
+        if settings.strictRevokeGuard && !legal.contains(where: { $0.id == card.id }) {
             mistakes += 1
             if mistakes >= maxMistakes {
                 isLost = true
@@ -295,10 +392,24 @@ public struct ChakraTableView: View {
             return
         }
         hintedCardID = nil
-        hands[0].removeAll { $0.id == card.id }
+        hands[seat].removeAll { $0.id == card.id }
         playedIDs.insert(card.id)
-        currentTrick.append((seat: 0, card: card))
+        currentTrick.append((seat: seat, card: card))
+        if settings.playMode == .p2pNearby {
+            p2p.send(ChakraP2PMessage(kind: .playCard, seat: seat, cardID: card.id))
+        }
         advanceAfterPlay()
+    }
+
+    private func handleP2PMessage(_ msg: ChakraP2PMessage) {
+        guard msg.kind == .playCard, let cid = msg.cardID, msg.seat != activeViewingSeat else { return }
+        if let card = hands[msg.seat].first(where: { $0.id == cid }) {
+            hands[msg.seat].removeAll { $0.id == cid }
+            playedIDs.insert(cid)
+            currentTrick.append((seat: msg.seat, card: card))
+            status = "Seat \(msg.seat + 1) played \(card.suit.name) \(card.rank.shortLabel)."
+            advanceAfterPlay()
+        }
     }
 
     private func advanceAfterPlay() {
@@ -308,20 +419,35 @@ public struct ChakraTableView: View {
         }
         let nextSeat = (currentTurnSeat + 1) % spec.seatCount
         currentTurnSeat = nextSeat
-        if nextSeat == 0 {
+        switch settings.playMode {
+        case .passAndPlay:
+            passCurtainSeat = nextSeat
+            status = "Pass device to Seat \(nextSeat + 1)."
+        case .p2pNearby:
             isAITurn = false
-            status = "Your turn to follow \(ledSuit?.name ?? "")."
-        } else {
-            runAITurns(startingAt: nextSeat)
+            // If P2P table has fewer humans than seats, AI fills remaining unassigned seats when host
+            let connectedHumanSeats = p2p.connectedPeers.count + 1
+            if p2p.isHosting && nextSeat >= connectedHumanSeats {
+                runAITurns(startingAt: nextSeat, humanLimit: connectedHumanSeats)
+            } else {
+                status = nextSeat == activeViewingSeat ? "Your turn!" : "Waiting for Seat \(nextSeat + 1)..."
+            }
+        case .vsAI:
+            if nextSeat == 0 {
+                isAITurn = false
+                status = "Your turn to follow \(ledSuit?.name ?? "")."
+            } else {
+                runAITurns(startingAt: nextSeat)
+            }
         }
     }
 
-    private func runAITurns(startingAt seat: Int) {
+    private func runAITurns(startingAt seat: Int, humanLimit: Int = 1) {
         isAITurn = true
         turnTask?.cancel()
         turnTask = Task { @MainActor in
             var s = seat
-            while s != 0 && currentTrick.count < spec.seatCount && !solved && !isLost {
+            while s >= humanLimit && currentTrick.count < spec.seatCount && !solved && !isLost {
                 try? await Task.sleep(nanoseconds: 260_000_000)
                 if Task.isCancelled { return }
                 let led = currentTrick.first?.card.suit
@@ -330,6 +456,9 @@ public struct ChakraTableView: View {
                     hands[s].removeAll { $0.id == pick.id }
                     playedIDs.insert(pick.id)
                     currentTrick.append((seat: s, card: pick))
+                    if settings.playMode == .p2pNearby {
+                        p2p.send(ChakraP2PMessage(kind: .playCard, seat: s, cardID: pick.id))
+                    }
                     status = "Seat \(s + 1) played \(pick.suit.name) \(pick.rank.shortLabel)."
                 }
                 if currentTrick.count == spec.seatCount {
@@ -340,7 +469,7 @@ public struct ChakraTableView: View {
                 currentTurnSeat = s
             }
             isAITurn = false
-            if !solved && !isLost && currentTurnSeat == 0 {
+            if !solved && !isLost && currentTurnSeat == activeViewingSeat {
                 status = currentTrick.isEmpty ? "Your lead! Choose any circular card." : "Follow \(ledSuit?.name ?? "") (\(ledSuit?.polarity.label ?? ""))."
             }
         }
@@ -359,26 +488,30 @@ public struct ChakraTableView: View {
             finishRound()
             return
         }
-        status = "\(winSeat == 0 ? "You" : "Seat \(winSeat + 1)") won the trick with \(winnerPlay.card.suit.name) \(winnerPlay.card.rank.shortLabel)!"
-        if winSeat != 0 {
+        status = "\(winSeat == activeViewingSeat ? "You" : "Seat \(winSeat + 1)") won the trick with \(winnerPlay.card.suit.name) \(winnerPlay.card.rank.shortLabel)!"
+        if settings.playMode == .passAndPlay {
+            passCurtainSeat = winSeat
+        } else if settings.playMode == .vsAI && winSeat != 0 {
             runAITurns(startingAt: winSeat)
         }
     }
 
     private func claimHukmSweep() {
         guard canHukmSweep else { return }
-        trickWins[0] += hands[0].count
+        let seat = activeViewingSeat
+        trickWins[seat] += hands[seat].count
         hands = Array(repeating: [], count: spec.seatCount)
         finishRound()
     }
 
     private func finishRound() {
-        let playerTotal = spec.isPartnership ? (trickWins[0] + trickWins[2]) : trickWins[0]
+        let me = activeViewingSeat
+        let playerTotal = spec.isPartnership ? (trickWins[me] + trickWins[(me + 2) % spec.seatCount]) : trickWins[me]
         let bestOpponent: Int
         if spec.isPartnership {
-            bestOpponent = trickWins[1] + (spec.seatCount > 3 ? trickWins[3] : 0)
+            bestOpponent = trickWins[(me + 1) % spec.seatCount] + trickWins[(me + 3) % spec.seatCount]
         } else {
-            bestOpponent = (1..<spec.seatCount).map { trickWins[$0] }.max() ?? 0
+            bestOpponent = (0..<spec.seatCount).filter { $0 != me }.map { trickWins[$0] }.max() ?? 0
         }
         let won = playerTotal >= bestOpponent
         if won { solved = true } else { isLost = true }
@@ -392,12 +525,126 @@ public struct ChakraTableView: View {
     }
 
     private func applyHint() {
-        guard hintsUsed < maxHints && currentTurnSeat == 0 && !isAITurn && !solved && !isLost else { return }
+        let seat = activeViewingSeat
+        guard hintsUsed < maxHints && currentTurnSeat == seat && !isAITurn && !solved && !isLost else { return }
         let winPow = currentTrick.filter { $0.card.suit.id == ledSuit?.id }.map(\.card.power).max()
-        if let rec = HukmCommandEngine.bestPlay(hand: hands[0], ledSuit: ledSuit, currentWinningPower: winPow, playedIDs: playedIDs, allCards: spec.allCards) {
+        if let rec = HukmCommandEngine.bestPlay(hand: hands[seat], ledSuit: ledSuit, currentWinningPower: winPow, playedIDs: playedIDs, allCards: spec.allCards) {
             hintsUsed += 1
             hintedCardID = rec.id
             status = "Coach Hint: Play \(rec.suit.name) \(rec.rank.shortLabel) (\(rec.suit.polarity.label)). (\(maxHints - hintsUsed) left)"
+        }
+    }
+}
+
+public struct ChakraSettingsSheet: View {
+    public let entry: IndianCardGameEntry
+    @Binding public var settings: ChakraGameSettings
+    @Environment(\.dismiss) private var dismiss
+
+    public var body: some View {
+        NavigationStack {
+            Form {
+                Section("Multiplayer & Table Mode") {
+                    Picker("Play Mode", selection: $settings.playMode) {
+                        ForEach(ChakraPlayMode.allCases) { m in Text(m.rawValue).tag(m) }
+                    }
+                    .pickerStyle(.segmented)
+
+                    Picker("Players (Seats)", selection: Binding(
+                        get: { settings.customSeatCount ?? entry.seatCount },
+                        set: { settings.customSeatCount = $0 }
+                    )) {
+                        ForEach(2...5, id: \.self) { count in
+                            Text("\(count)P").tag(count)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                Section("Deck & Opening Rules") {
+                    Picker("Round Length", selection: $settings.roundLength) {
+                        ForEach(ChakraRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
+                    }
+                    Picker("Day / Night Lead", selection: $settings.dayNightMode) {
+                        ForEach(ChakraDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
+                    }
+                }
+
+                Section("Compute & Coach Assists") {
+                    Toggle("Show Hukm Crown Badges", isOn: $settings.showHukmBadges)
+                    Toggle("Dim Off-Suit Cards", isOn: $settings.dimIllegalCards)
+                    Toggle("Strict 5-Mistake Revoke Guard", isOn: $settings.strictRevokeGuard)
+                }
+            }
+            .navigationTitle("Table Settings")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+}
+
+public struct ChakraP2PLobbySheet: View {
+    @ObservedObject public var p2p: ChakraP2PService
+    public let onSyncSeed: (UInt64) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    public var body: some View {
+        NavigationStack {
+            List {
+                Section("Zero-Server Local P2P (Wi-Fi / Bluetooth)") {
+                    Text(p2p.statusText).font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 10) {
+                        Button(p2p.isHosting ? "Hosting..." : "Host Table") {
+                            p2p.startHosting()
+                        }.buttonStyle(ChakraPrimaryButtonStyle())
+                        Button(p2p.isBrowsing ? "Browsing..." : "Join Nearby") {
+                            p2p.startBrowsing()
+                        }.buttonStyle(ChakraSecondaryButtonStyle())
+                    }
+                    if p2p.isHosting || !p2p.connectedPeers.isEmpty {
+                        Button("Deal Synced Round") {
+                            let seed = UInt64.random(in: 2...UInt64.max)
+                            p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: seed))
+                            onSyncSeed(seed)
+                            dismiss()
+                        }.buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                    }
+                }
+
+                if !p2p.discoveredHosts.isEmpty {
+                    Section("Nearby Hosts") {
+                        ForEach(p2p.discoveredHosts, id: \.self) { host in
+                            Button("Join \(host)") {
+                                p2p.joinHost(named: host)
+                            }
+                        }
+                    }
+                }
+
+                if !p2p.connectedPeers.isEmpty {
+                    Section("Connected Players (\(p2p.connectedPeers.count + 1))") {
+                        Text("You (Seat \(p2p.localSeatIndex + 1))")
+                        ForEach(p2p.connectedPeers, id: \.self) { peer in
+                            Text(peer)
+                        }
+                    }
+                }
+
+                Section {
+                    Button("Disconnect", role: .destructive) {
+                        p2p.stopAll()
+                    }
+                }
+            }
+            .navigationTitle("Nearby P2P Table")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
         }
     }
 }

@@ -79,6 +79,55 @@ public struct GanjifaCard: Sendable, Hashable, Identifiable {
     public var power: Int { rank.effectivePower(polarity: suit.polarity) }
 }
 
+public enum ChakraRoundLength: String, CaseIterable, Identifiable, Sendable {
+    case quick12 = "Quick (12)"
+    case standard24 = "Standard (24)"
+    case fullDeck = "Full Deck"
+    public var id: String { rawValue }
+}
+
+public enum ChakraDayNightMode: String, CaseIterable, Identifiable, Sendable {
+    case auto = "Auto"
+    case daytime = "Day (Surkh)"
+    case nighttime = "Night (Safed)"
+    public var id: String { rawValue }
+}
+
+public enum ChakraPlayMode: String, CaseIterable, Identifiable, Sendable {
+    case vsAI = "Vs AI"
+    case passAndPlay = "Pass & Play"
+    case p2pNearby = "P2P Nearby"
+    public var id: String { rawValue }
+}
+
+public struct ChakraGameSettings: Sendable, Equatable {
+    public var customSeatCount: Int?
+    public var roundLength: ChakraRoundLength
+    public var dayNightMode: ChakraDayNightMode
+    public var playMode: ChakraPlayMode
+    public var showHukmBadges: Bool
+    public var dimIllegalCards: Bool
+    public var strictRevokeGuard: Bool
+
+    public init(
+        customSeatCount: Int? = nil,
+        roundLength: ChakraRoundLength = .quick12,
+        dayNightMode: ChakraDayNightMode = .auto,
+        playMode: ChakraPlayMode = .vsAI,
+        showHukmBadges: Bool = true,
+        dimIllegalCards: Bool = true,
+        strictRevokeGuard: Bool = true
+    ) {
+        self.customSeatCount = customSeatCount
+        self.roundLength = roundLength
+        self.dayNightMode = dayNightMode
+        self.playMode = playMode
+        self.showHukmBadges = showHukmBadges
+        self.dimIllegalCards = dimIllegalCards
+        self.strictRevokeGuard = strictRevokeGuard
+    }
+}
+
 public struct ChakraMatchSpec: Sendable {
     public let puzzleID: String
     public let suits: [GanjifaSuit]
@@ -88,6 +137,7 @@ public struct ChakraMatchSpec: Sendable {
     public let isPartnership: Bool
     public let openingLeadNote: String
     public let openingSeat: Int
+    public let openingCardID: String?
 }
 
 public enum ChakraLibrary {
@@ -124,43 +174,69 @@ public enum ChakraLibrary {
         GanjifaSuit(id: "budha", name: "Budha", emblemAsset: "InGame_Suit_Navagraha", polarity: .weakHigh1, accentIndex: 15),
     ]
 
-    public static func matchSpec(for entry: IndianCardGameEntry, level: DifficultyLevel, seed: UInt64) -> ChakraMatchSpec {
+    public static func matchSpec(for entry: IndianCardGameEntry, level: DifficultyLevel, seed: UInt64, settings: ChakraGameSettings = ChakraGameSettings()) -> ChakraMatchSpec {
         let salt: UInt64 = level == .beginner ? 0x1357_9BDF_2468_ACE0 : (level == .intermediate ? 0x2468_ACE0_1357_9BDF : 0x9E37_79B9_7F4A_7C15)
         var rng = SeededRandomGenerator(seed: seed ^ salt)
 
-        let suits: [GanjifaSuit]
+        let fullSuits: [GanjifaSuit]
         let openingNote: String
+        let preferredLeadSuitID: String
         switch entry.id {
         case "mughal_ganjifa_day_night", "chaukas_ganjifa", "teen_pani_ganjifa", "sawantwadi_ganjifa":
-            suits = mughalSuits
+            fullSuits = mughalSuits
             let hour = Calendar.current.component(.hour, from: Date())
-            let isDay = (6..<18).contains(hour)
+            let isDay: Bool
+            switch settings.dayNightMode {
+            case .daytime: isDay = true
+            case .nighttime: isDay = false
+            case .auto: isDay = (6..<18).contains(hour)
+            }
+            preferredLeadSuitID = isDay ? "surkh" : "safed"
             openingNote = isDay ? "Daytime Lead: Surkh (Solar) Mir opens." : "Nighttime Lead: Safed (Lunar) Mir opens."
         case "naksha_ganjifa":
-            suits = [mughalSuits[0], mughalSuits[2], mughalSuits[4], mughalSuits[5]]
+            fullSuits = [mughalSuits[0], mughalSuits[2], mughalSuits[4], mughalSuits[5]]
+            preferredLeadSuitID = "taj"
             openingNote = "Quick-Play 4-Suit: Taj Mir opens."
         case "dashabatar_duel_1v1":
-            suits = Array(dashabatarSuits.prefix(3)) + Array(dashabatarSuits.suffix(3))
+            fullSuits = Array(dashabatarSuits.prefix(3)) + Array(dashabatarSuits.suffix(3))
+            preferredLeadSuitID = "rama"
             openingNote = "1v1 Duel (6 Suits): Rama Raja opens."
         case "atharangi_ganjapa":
-            suits = Array(dashabatarSuits.prefix(4)) + Array(dashabatarSuits.suffix(4))
-            openingNote = "Atharangi (8 Suits): Matsya / Rama opens."
+            fullSuits = Array(dashabatarSuits.prefix(4)) + Array(dashabatarSuits.suffix(4))
+            preferredLeadSuitID = "matsya"
+            openingNote = "Atharangi (8 Suits): Matsya Raja opens."
         case "navaratna_9_suit":
-            suits = Array(dashabatarSuits.prefix(9))
+            fullSuits = Array(dashabatarSuits.prefix(9))
+            preferredLeadSuitID = "matsya"
             openingNote = "Navaratna (9 Suits): Matsya Raja opens."
         case "bararangi_ganjapa", "mysore_chad_ganjifa", "krishnalila_ganjapa":
-            suits = dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
-            openingNote = "12-Suit Royal Deal: Ganesha / Krishna opens."
+            fullSuits = dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
+            preferredLeadSuitID = "ganesha"
+            openingNote = "12-Suit Royal Deal: Ganesha Raja opens."
         case "solahrangi_navagraha":
-            suits = dashabatarSuits + extraGanjapaSuits
+            fullSuits = dashabatarSuits + extraGanjapaSuits
+            preferredLeadSuitID = "surya"
             openingNote = "16-Suit Navagraha: Surya Raja opens."
         default:
-            suits = dashabatarSuits
-            openingNote = "Time Lead: Rama / Matsya Raja opens."
+            fullSuits = dashabatarSuits
+            preferredLeadSuitID = "rama"
+            openingNote = "Time Lead: Rama Raja opens."
+        }
+
+        let seats = max(2, min(5, settings.customSeatCount ?? entry.seatCount))
+
+        // For Quick (12) on large 8..16-suit decks, deal a balanced subset containing the lead suit so players get rich follow-suit battles
+        let activeSuits: [GanjifaSuit]
+        if settings.roundLength == .quick12 && fullSuits.count > 6 {
+            let leadSuit = fullSuits.first(where: { $0.id == preferredLeadSuitID }) ?? fullSuits[0]
+            let others = fullSuits.filter { $0.id != leadSuit.id }
+            activeSuits = [leadSuit] + Array(others.prefix(max(3, seats)))
+        } else {
+            activeSuits = fullSuits
         }
 
         var deck: [GanjifaCard] = []
-        for s in suits {
+        for s in activeSuits {
             deck.append(GanjifaCard(suit: s, rank: .mirRaja))
             deck.append(GanjifaCard(suit: s, rank: .wazirPradhan))
             for p in 1...10 {
@@ -169,8 +245,12 @@ public enum ChakraLibrary {
         }
         deck.shuffle(using: &rng)
 
-        let seats = max(2, entry.seatCount)
-        let cardsPerSeat = min(12, deck.count / seats) // Deal clean 12-trick mobile rounds (full hand parity)
+        let targetCap: Int = switch settings.roundLength {
+        case .quick12: 12
+        case .standard24: 24
+        case .fullDeck: deck.count / seats
+        }
+        let cardsPerSeat = max(1, min(targetCap, deck.count / seats))
         var hands: [[GanjifaCard]] = Array(repeating: [], count: seats)
         for idx in 0..<(seats * cardsPerSeat) {
             hands[idx % seats].append(deck[idx])
@@ -183,15 +263,28 @@ public enum ChakraLibrary {
         }
         let dealtCards = Array(deck.prefix(seats * cardsPerSeat))
 
+        // Assign openingSeat dynamically to whichever seat actually holds the opening Mir/Raja
+        let targetOpeningID = "\(preferredLeadSuitID)_R"
+        var resolvedOpeningSeat = 0
+        var resolvedCardID: String? = nil
+        for s in 0..<seats {
+            if hands[s].contains(where: { $0.id == targetOpeningID }) {
+                resolvedOpeningSeat = s
+                resolvedCardID = targetOpeningID
+                break
+            }
+        }
+
         return ChakraMatchSpec(
             puzzleID: entry.id,
-            suits: suits,
+            suits: fullSuits,
             allCards: dealtCards,
             hands: hands,
             seatCount: seats,
-            isPartnership: entry.id == "chaukas_ganjifa",
+            isPartnership: entry.id == "chaukas_ganjifa" && seats == 4,
             openingLeadNote: openingNote,
-            openingSeat: 0
+            openingSeat: resolvedOpeningSeat,
+            openingCardID: resolvedCardID
         )
     }
 }

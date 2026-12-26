@@ -22,6 +22,13 @@
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Chakra uses local Wi-Fi and Bluetooth peer-to-peer networking to connect nearby players at a table without a server.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_chakra-cards._tcp</string>
+		<string>_chakra-cards._udp</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

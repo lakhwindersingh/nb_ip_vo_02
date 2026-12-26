@@ -16,6 +16,14 @@ import Testing
             #expect(spec.hands.count == entry.seatCount)
             #expect(spec.hands.allSatisfy { !$0.isEmpty })
             #expect(spec.suits.count == entry.suitCount)
+            #expect((0..<spec.seatCount).contains(spec.openingSeat))
+            if let openID = spec.openingCardID {
+                #expect(spec.hands[spec.openingSeat].contains(where: { $0.id == openID }))
+            }
+
+            let fullSpec = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42, settings: ChakraGameSettings(customSeatCount: 4, roundLength: .standard24, dayNightMode: .nighttime))
+            #expect(fullSpec.seatCount == 4)
+            #expect(fullSpec.hands.count == 4)
 
             // Verify HukmCommandEngine legal follow-suit and bestPlay
             let p0 = spec.hands[0]

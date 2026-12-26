@@ -15,6 +15,7 @@ public struct RoomP2PMessage: Codable, Sendable {
     public let snapshot: RoomStateSnapshot?
     public let move: RoomMove?
     public let seed: UInt64?
+    public let protocolVersion: Int
 
     public init(
         kind: Kind,
@@ -22,7 +23,8 @@ public struct RoomP2PMessage: Codable, Sendable {
         playerName: String? = nil,
         snapshot: RoomStateSnapshot? = nil,
         move: RoomMove? = nil,
-        seed: UInt64? = nil
+        seed: UInt64? = nil,
+        protocolVersion: Int = 2
     ) {
         self.kind = kind
         self.seat = seat
@@ -30,6 +32,7 @@ public struct RoomP2PMessage: Codable, Sendable {
         self.snapshot = snapshot
         self.move = move
         self.seed = seed
+        self.protocolVersion = protocolVersion
     }
 }
 
@@ -51,10 +54,13 @@ public final class RoomP2PService: NSObject, ObservableObject {
     @Published public private(set) var isBrowsing = false
     @Published public private(set) var localSeatIndex: Int = 0
     @Published public var statusText: String = "Offline — Host or Join a nearby room (no server required)."
+    public var maximumRemoteSeats = 5
 
-    public var onMessageReceived: ((RoomP2PMessage) -> Void)?
+    public var onMessageReceived: ((RoomP2PMessage, String, Int?) -> Void)?
     public var onPeerConnected: ((String, Int) -> Void)?
     private var hostPeerMap: [String: MCPeerID] = [:]
+    private var seatByPeerName: [String: Int] = [:]
+    private var hostPeerName: String?
 
     public init(displayName: String = "RoomBoard Player") {
         self.peerID = MCPeerID(displayName: displayName)
@@ -105,6 +111,18 @@ public final class RoomP2PService: NSObject, ObservableObject {
         try? s.send(data, toPeers: s.connectedPeers, with: .reliable)
     }
 
+    public func send(_ message: RoomP2PMessage, toPeerNamed peerName: String) {
+        guard let s = session,
+              let peer = s.connectedPeers.first(where: { $0.displayName == peerName }),
+              let data = try? JSONEncoder().encode(message) else { return }
+        try? s.send(data, toPeers: [peer], with: .reliable)
+    }
+
+    public func sendToHost(_ message: RoomP2PMessage) {
+        guard let hostPeerName else { return }
+        send(message, toPeerNamed: hostPeerName)
+    }
+
     public func stopAll() {
         advertiser?.stopAdvertisingPeer()
         advertiser = nil
@@ -115,6 +133,8 @@ public final class RoomP2PService: NSObject, ObservableObject {
         connectedPeers = []
         discoveredHosts = []
         hostPeerMap = [:]
+        seatByPeerName = [:]
+        hostPeerName = nil
         isHosting = false
         isBrowsing = false
         localSeatIndex = 0
@@ -131,23 +151,42 @@ extension RoomP2PService: MCSessionDelegate {
             guard let self else { return }
             self.connectedPeers = peers
             self.statusText = peers.isEmpty ? "Waiting for nearby players..." : "Connected: \(peers.joined(separator: ", "))"
-            if self.isHosting, isConnected, let idx = peers.firstIndex(of: peerName) {
-                let assignedSeat = idx + 1
-                self.send(RoomP2PMessage(kind: .seatAssignment, seat: assignedSeat, playerName: peerName))
-                self.onPeerConnected?(peerName, assignedSeat)
+            if self.isHosting, isConnected {
+                let seatLimit = min(5, max(1, self.maximumRemoteSeats))
+                let assignedSeat = self.seatByPeerName[peerName] ?? (1...seatLimit).first { seat in
+                    !self.seatByPeerName.values.contains(seat)
+                }
+                if let assignedSeat {
+                    self.seatByPeerName[peerName] = assignedSeat
+                    self.send(RoomP2PMessage(kind: .seatAssignment, seat: assignedSeat, playerName: peerName), toPeerNamed: peerName)
+                    self.onPeerConnected?(peerName, assignedSeat)
+                } else {
+                    self.statusText = "Nearby room is full."
+                }
+            } else if !self.isHosting, isConnected, self.hostPeerName == nil {
+                self.hostPeerName = peerName
+            } else if !isConnected {
+                self.seatByPeerName.removeValue(forKey: peerName)
             }
         }
     }
 
     nonisolated public func session(_ session: MCSession, didReceive data: Data, fromPeer peerID: MCPeerID) {
+        guard data.count <= 1_000_000 else { return }
         guard let msg = try? JSONDecoder().decode(RoomP2PMessage.self, from: data) else { return }
+        guard msg.protocolVersion == 2 else { return }
+        let peerName = peerID.displayName
         Task { @MainActor [weak self] in
             guard let self else { return }
             if msg.kind == .seatAssignment {
+                guard !self.isHosting,
+                      peerName == self.hostPeerName,
+                      (1...min(5, max(1, self.maximumRemoteSeats))).contains(msg.seat) else { return }
                 self.localSeatIndex = msg.seat
                 self.statusText = "Assigned to Seat \(msg.seat + 1)."
             }
-            self.onMessageReceived?(msg)
+            let senderSeat = self.isHosting ? self.seatByPeerName[peerName] : (peerName == self.hostPeerName ? 0 : nil)
+            self.onMessageReceived?(msg, peerName, senderSeat)
         }
     }
 

@@ -8,11 +8,17 @@ public enum EntitlementTier: String, Sendable, Codable {
     case pro
 }
 
-public struct DailyPlayQuotaManager: Sendable {
-    public static let freeDailyLimitPerGame = 3
-    private var countsByDayAndGame: [String: Int] = [:]
+private final class DailyQuotaLock: @unchecked Sendable {
+    static let shared = DailyQuotaLock()
+    let lock = NSLock()
+}
 
-    public init() {}
+public final class DailyPlayQuotaManager: @unchecked Sendable {
+    public static let freeDailyLimitPerGame = 3
+    private let defaults: UserDefaults
+    private let storageKey = "com.neutronbinary.varga.dailyPlayQuota.v1"
+
+    public init(defaults: UserDefaults = .standard) { self.defaults = defaults }
 
     private func key(puzzleID: String, date: Date) -> String {
         let day = Calendar(identifier: .gregorian).startOfDay(for: date)
@@ -22,18 +28,38 @@ public struct DailyPlayQuotaManager: Sendable {
     public func remainingPlays(for entry: IndianGameEntry, entitlement: EntitlementTier, on date: Date = Date()) -> Int? {
         if entitlement == .pro { return nil }
         if entry.tier == .paid { return 0 }
-        let used = countsByDayAndGame[key(puzzleID: entry.id, date: date), default: 0]
+        DailyQuotaLock.shared.lock.lock()
+        defer { DailyQuotaLock.shared.lock.unlock() }
+        let used = loadCounts()[key(puzzleID: entry.id, date: date), default: 0]
         return max(0, Self.freeDailyLimitPerGame - used)
     }
 
-    public mutating func recordPlay(for entry: IndianGameEntry, entitlement: EntitlementTier, on date: Date = Date()) -> Bool {
+    @discardableResult
+    public func consumePlay(for entry: IndianGameEntry, entitlement: EntitlementTier, on date: Date = Date()) -> Bool {
         if entitlement == .pro { return true }
         if entry.tier == .paid { return false }
+        DailyQuotaLock.shared.lock.lock()
+        defer { DailyQuotaLock.shared.lock.unlock() }
         let k = key(puzzleID: entry.id, date: date)
-        let used = countsByDayAndGame[k, default: 0]
+        var counts = loadCounts()
+        let used = counts[k, default: 0]
         guard used < Self.freeDailyLimitPerGame else { return false }
-        countsByDayAndGame[k] = used + 1
+        counts[k] = used + 1
+        if let data = try? JSONEncoder().encode(counts) {
+            defaults.set(data, forKey: storageKey)
+        }
         return true
+    }
+
+    @discardableResult
+    public func recordPlay(for entry: IndianGameEntry, entitlement: EntitlementTier, on date: Date = Date()) -> Bool {
+        consumePlay(for: entry, entitlement: entitlement, on: date)
+    }
+
+    private func loadCounts() -> [String: Int] {
+        guard let data = defaults.data(forKey: storageKey),
+              let counts = try? JSONDecoder().decode([String: Int].self, from: data) else { return [:] }
+        return counts
     }
 }
 
@@ -101,11 +127,10 @@ public actor StoreKit2EntitlementService {
     private var tier: EntitlementTier
     private var updatesTask: Task<Void, Never>?
 
-    public init(initialTier: EntitlementTier = .free) { self.tier = initialTier }
+    public init() { self.tier = .free }
     deinit { updatesTask?.cancel() }
 
     public func currentTier() -> EntitlementTier { tier }
-    public func unlockPro() { tier = .pro }
 
     public func startTransactionListener(onEntitlementUpdated: @escaping @Sendable (EntitlementTier) -> Void) {
         #if canImport(StoreKit)
@@ -113,13 +138,9 @@ public actor StoreKit2EntitlementService {
         updatesTask = Task {
             for await verification in Transaction.updates {
                 guard case .verified(let transaction) = verification else { continue }
-                if Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil {
-                    self.tier = .pro
-                    await transaction.finish()
-                    onEntitlementUpdated(.pro)
-                } else {
-                    await transaction.finish()
-                }
+                await transaction.finish()
+                let updatedTier = await self.refreshEntitlements()
+                onEntitlementUpdated(updatedTier)
             }
         }
         #endif
@@ -137,6 +158,7 @@ public actor StoreKit2EntitlementService {
             }
         }
         #endif
+        tier = .free
         return tier
     }
 
@@ -145,14 +167,18 @@ public actor StoreKit2EntitlementService {
         do {
             let products = try await Product.products(for: Self.proProductIDs)
             guard let product = products.first else {
-                tier = .pro
-                return (.pro, "Pro activated (local test entitlement).")
+                let currentTier = await refreshEntitlements()
+                return (currentTier, "No Pro products are currently available from the App Store.")
             }
             let result = try await product.purchase()
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
                     return (tier, "Purchase could not be verified by the App Store.")
+                }
+                guard Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil else {
+                    await transaction.finish()
+                    return (await refreshEntitlements(), "Purchase is not an active Varga Pro entitlement.")
                 }
                 tier = .pro
                 await transaction.finish()
@@ -168,8 +194,8 @@ public actor StoreKit2EntitlementService {
             return (tier, "StoreKit error: \(error.localizedDescription)")
         }
         #else
-        tier = .pro
-        return (.pro, "Pro activated.")
+        tier = .free
+        return (.free, "StoreKit is unavailable; Pro cannot be purchased on this device.")
         #endif
     }
 

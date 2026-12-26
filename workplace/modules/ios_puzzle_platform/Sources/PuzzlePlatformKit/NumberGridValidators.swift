@@ -34,9 +34,20 @@ func checkUniqueUnit(_ values: [Int], expectedMax: Int, label: String) -> [Strin
 }
 
 public enum NumberGridValidators {
+    private static func hasSquareShape(_ grid: [[Int]]) -> Bool {
+        !grid.isEmpty && grid.allSatisfy { $0.count == grid.count }
+    }
+
+    private static func isValid(_ coordinate: GridCoord, size: Int) -> Bool {
+        (0..<size).contains(coordinate.row) && (0..<size).contains(coordinate.col)
+    }
+
     public static func validateLatinSquare(_ grid: [[Int]]) -> ValidationResult {
         let n = grid.count
         guard n > 0 else { return ValidationResult(valid: false, errors: ["Grid cannot be empty."]) }
+        guard hasSquareShape(grid) else {
+            return ValidationResult(valid: false, errors: ["Grid must be square."])
+        }
         var errors: [String] = []
         for (r, row) in grid.enumerated() {
             errors.append(contentsOf: checkUniqueUnit(row, expectedMax: n, label: "Row \(r + 1)"))
@@ -52,7 +63,7 @@ public enum NumberGridValidators {
         grid: [[Int]],
         cages: [(target: Int, cells: [GridCoord])]
     ) -> ValidationResult {
-        guard grid.count == 9 else {
+        guard grid.count == 9, grid.allSatisfy({ $0.count == 9 }) else {
             return ValidationResult(valid: false, errors: ["Killer Sudoku requires a 9x9 grid"])
         }
         var errors = validateLatinSquare(grid).errors
@@ -63,6 +74,10 @@ public enum NumberGridValidators {
             }
         }
         for (idx, cage) in cages.enumerated() {
+            guard !cage.cells.isEmpty, cage.cells.allSatisfy({ isValid($0, size: 9) }) else {
+                errors.append("cage \(idx) contains an invalid cell coordinate")
+                continue
+            }
             let vals = cage.cells.map { grid[$0.row][$0.col] }
             if Set(vals).count != vals.count {
                 errors.append("cage \(idx) contains repeated digits")
@@ -95,7 +110,13 @@ public enum NumberGridValidators {
         cages: [(target: Int, op: String, cells: [GridCoord])]
     ) -> ValidationResult {
         var errors = validateLatinSquare(grid).errors
+        guard hasSquareShape(grid) else { return ValidationResult(valid: false, errors: errors) }
+        let size = grid.count
         for (idx, cage) in cages.enumerated() {
+            guard !cage.cells.isEmpty, cage.cells.allSatisfy({ isValid($0, size: size) }) else {
+                errors.append("cage \(idx) contains an invalid cell coordinate")
+                continue
+            }
             let vals = cage.cells.map { grid[$0.row][$0.col] }
             switch cage.op {
             case "=", "":
@@ -136,7 +157,13 @@ public enum NumberGridValidators {
         inequalities: [(lhs: GridCoord, op: String, rhs: GridCoord)]
     ) -> ValidationResult {
         var errors = validateLatinSquare(grid).errors
+        guard hasSquareShape(grid) else { return ValidationResult(valid: false, errors: errors) }
+        let size = grid.count
         for ineq in inequalities {
+            guard isValid(ineq.lhs, size: size), isValid(ineq.rhs, size: size) else {
+                errors.append("inequality contains an invalid cell coordinate")
+                continue
+            }
             let a = grid[ineq.lhs.row][ineq.lhs.col]
             let b = grid[ineq.rhs.row][ineq.rhs.col]
             if ineq.op == ">" && !(a > b) {
@@ -168,7 +195,15 @@ public enum NumberGridValidators {
         right: [Int?]
     ) -> ValidationResult {
         let n = grid.count
+        guard hasSquareShape(grid), top.count == n, bottom.count == n, left.count == n, right.count == n else {
+            return ValidationResult(valid: false, errors: ["Skyscrapers grid and clue dimensions must match."])
+        }
         var errors = validateLatinSquare(grid).errors
+        for clue in top + bottom + left + right {
+            if let clue, !(1...n).contains(clue) {
+                errors.append("visibility clue must be between 1 and \(n)")
+            }
+        }
         for (idx, clue) in left.enumerated() where clue != nil {
             if visibleBuildings(grid[idx]) != clue { errors.append("left clue row \(idx) mismatch") }
         }

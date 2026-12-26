@@ -51,7 +51,7 @@ public struct VargaGameHostView: View {
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
                 default:
-                    GraphWarBoardView(entry: entry, spec: IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
+                    GraphWarBoardView(entry: entry, spec: IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: puzzleSeed), level: level) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
@@ -70,11 +70,13 @@ public struct VargaGameHostView: View {
 public struct GraphWarBoardView: View {
     public let entry: IndianGameEntry
     public let spec: GraphWarSpec
+    public let level: DifficultyLevel
     public let onComplete: ((Bool, Int) -> Void)?
 
     @State private var owners: [Int]
     @State private var dropReserve: Int
     @State private var selectedNode: Int? = nil
+    @State private var forcedCaptureNode: Int? = nil
     @State private var playerCaptures = 0
     @State private var aiCaptures = 0
     @State private var nonCapturePlies = 0
@@ -91,9 +93,14 @@ public struct GraphWarBoardView: View {
     private let maxHints = 10
     private let maxMistakes = 5
 
-    public init(entry: IndianGameEntry, spec: GraphWarSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    private var allowsCaptureChains: Bool {
+        ["lau_kata_kati", "terhuchu"].contains(entry.id)
+    }
+
+    public init(entry: IndianGameEntry, spec: GraphWarSpec, level: DifficultyLevel = .beginner, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
+        self.level = level
         self.onComplete = onComplete
         _owners = State(initialValue: spec.initialOwners)
         _dropReserve = State(initialValue: spec.initialDropReserve)
@@ -242,7 +249,7 @@ public struct GraphWarBoardView: View {
                 HStack(spacing: 8) {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
-                        selectedNode = nil; hintFromNode = nil; hintToNode = nil
+                        selectedNode = nil; forcedCaptureNode = nil; hintFromNode = nil; hintToNode = nil
                         playerCaptures = 0; aiCaptures = 0; nonCapturePlies = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Board reset."
@@ -277,28 +284,51 @@ public struct GraphWarBoardView: View {
             return
         }
 
+        if let forcedCaptureNode, selectedNode == nil { selectedNode = forcedCaptureNode }
         guard let src = selectedNode else {
             if owners[id] == 1 { selectedNode = id; status = "Selected piece at point \(id + 1)." }
             else { recordMistake("Select one of your Gold pieces first.") }
             return
         }
-        selectedNode = nil
-        if src == id { return }
-        guard owners[id] == 0 else { recordMistake("Destination point must be empty."); return }
+        if src == id {
+            if forcedCaptureNode == nil { selectedNode = nil }
+            return
+        }
+        guard owners[id] == 0 else {
+            if forcedCaptureNode != nil { selectedNode = src }
+            recordMistake("Destination point must be empty.")
+            return
+        }
 
         if let jmp = spec.jumps.first(where: { $0.from == src && $0.to == id && owners[$0.over] == 2 }) {
             owners[src] = 0; owners[jmp.over] = 0; owners[id] = 1
+            selectedNode = nil
+            forcedCaptureNode = nil
             playerCaptures += 1
             nonCapturePlies = 0
             status = "Captured AI piece!"
             if checkWinOrLossAfterPlayer() { return }
+            if allowsCaptureChains,
+               GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, forcedFrom: id) != nil {
+                forcedCaptureNode = id
+                selectedNode = id
+                status = "Capture chain — jump again from point \(id + 1)."
+                return
+            }
             performAITurn()
         } else if areAdjacent(src, id) {
+            guard forcedCaptureNode == nil else {
+                selectedNode = src
+                recordMistake("A capture chain must continue with another jump.")
+                return
+            }
+            selectedNode = nil
             owners[src] = 0; owners[id] = 1
             nonCapturePlies += 1
             if checkWinOrLossAfterPlayer() { return }
             performAITurn()
         } else {
+            if forcedCaptureNode != nil { selectedNode = src }
             recordMistake("Illegal move: must move 1 step along a line or leap an adjacent enemy.")
         }
     }
@@ -330,44 +360,49 @@ public struct GraphWarBoardView: View {
 
     private func performAITurn() {
         guard !solved && !isLost else { return }
-        if let jmp = spec.jumps.first(where: { owners[$0.from] == 2 && owners[$0.over] == 1 && owners[$0.to] == 0 }) {
-            owners[jmp.from] = 0; owners[jmp.over] = 0; owners[jmp.to] = 2
-            aiCaptures += 1
-            nonCapturePlies = 0
-            if spec.isHuntGame && aiCaptures >= spec.captureTargetToWin {
-                markOutcome(won: false, msg: "AI reached \(spec.captureTargetToWin) captures. Loss recorded.")
-                return
-            }
-            if !spec.isHuntGame && !owners.contains(1) {
-                markOutcome(won: false, msg: "All your pieces were captured. Loss recorded.")
-                return
-            }
-            status = "AI leap-captured a piece! Your move."
+        guard var move = GraphWarAI.chooseMove(spec: spec, owners: owners, level: level) else {
+            markOutcome(won: true, msg: spec.isHuntGame ? "AI immobilized! Win recorded." : "AI has no legal moves! Win recorded.")
             return
         }
-        let aiNodes = owners.indices.filter { owners[$0] == 2 }
-        for u in aiNodes {
-            for (a, b) in spec.edges {
-                let target = a == u ? b : (b == u ? a : -1)
-                if target != -1 && owners[target] == 0 {
-                    owners[u] = 0; owners[target] = 2
-                    nonCapturePlies += 1
-                    if entry.id == "tant_fant" {
-                        let lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
-                        if lines.contains(where: { $0 != [0,1,2] && $0.allSatisfy { owners[$0] == 2 } }) {
-                            markOutcome(won: false, msg: "AI formed 3-in-a-row! Loss recorded.")
-                            return
-                        }
-                    }
-                    status = dropReserve > 0 ? "AI moved. Tap an empty point to drop (\(dropReserve) left)." : "AI moved. Your turn."
-                    if dropReserve == 0 && !hasPlayerGraphMove() {
-                        markOutcome(won: false, msg: "You have no legal moves left! Loss recorded.")
-                    }
-                    return
-                }
+        while true {
+            let mayContinueCapture = allowsCaptureChains && move.capturedNode != nil
+            if applyAIMove(move) { return }
+            guard mayContinueCapture,
+                  let nextMove = GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, forcedFrom: move.to) else { break }
+            move = nextMove
+        }
+        status = dropReserve > 0 ? "AI moved. Tap an empty point to drop (\(dropReserve) left)." : "AI moved. Your turn."
+        if dropReserve == 0 && !hasPlayerGraphMove() {
+            markOutcome(won: false, msg: "You have no legal moves left! Loss recorded.")
+        }
+    }
+
+    private func applyAIMove(_ move: GraphWarAIMove) -> Bool {
+        owners[move.from] = 0
+        owners[move.to] = 2
+        if let captured = move.capturedNode {
+            owners[captured] = 0
+            aiCaptures += 1
+            nonCapturePlies = 0
+        } else {
+            nonCapturePlies += 1
+        }
+        if spec.isHuntGame && aiCaptures >= spec.captureTargetToWin {
+            markOutcome(won: false, msg: "AI reached \(spec.captureTargetToWin) captures. Loss recorded.")
+            return true
+        }
+        if !spec.isHuntGame && !owners.contains(1) {
+            markOutcome(won: false, msg: "All your pieces were captured. Loss recorded.")
+            return true
+        }
+        if entry.id == "tant_fant" {
+            let lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+            if lines.contains(where: { $0 != [0,1,2] && $0.allSatisfy { owners[$0] == 2 } }) {
+                markOutcome(won: false, msg: "AI formed 3-in-a-row! Loss recorded.")
+                return true
             }
         }
-        markOutcome(won: true, msg: spec.isHuntGame ? "AI immobilized! Win recorded." : "AI has no legal moves! Win recorded.")
+        return false
     }
 
     private func hasPlayerGraphMove() -> Bool {
@@ -389,6 +424,14 @@ public struct GraphWarBoardView: View {
             hintFromNode = nil
             hintToNode = empty
             status = "Hint: tap green pointer at point \(empty + 1) to drop (\(maxHints - hintsUsed) left)."
+            return
+        }
+        if let forcedCaptureNode,
+           let jump = spec.jumps.first(where: { $0.from == forcedCaptureNode && owners[$0.over] == 2 && owners[$0.to] == 0 }) {
+            selectedNode = forcedCaptureNode
+            hintFromNode = forcedCaptureNode
+            hintToNode = jump.to
+            status = "Hint: continue the capture chain from point \(forcedCaptureNode + 1) to \(jump.to + 1)."
             return
         }
         if let jmp = spec.jumps.first(where: { owners[$0.from] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 }) {

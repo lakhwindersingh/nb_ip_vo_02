@@ -37,6 +37,142 @@ public struct GraphWarSpec: Sendable {
     public let ringCount: Int
 }
 
+public struct GraphWarAIMove: Sendable, Equatable {
+    public let from: Int
+    public let to: Int
+    public let capturedNode: Int?
+
+    public init(from: Int, to: Int, capturedNode: Int? = nil) {
+        self.from = from
+        self.to = to
+        self.capturedNode = capturedNode
+    }
+}
+
+public enum GraphWarAI {
+    private static let alignmentLines = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6],
+        [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6],
+    ]
+
+    public static func chooseMove(
+        spec: GraphWarSpec,
+        owners: [Int],
+        level: DifficultyLevel,
+        seed: UInt64 = 0,
+        forcedFrom: Int? = nil
+    ) -> GraphWarAIMove? {
+        guard owners.count == spec.nodes.count,
+              spec.nodes.enumerated().allSatisfy({ $0.element.id == $0.offset }),
+              owners.allSatisfy({ (0...2).contains($0) }),
+              spec.edges.allSatisfy({ owners.indices.contains($0.0) && owners.indices.contains($0.1) }),
+              spec.jumps.allSatisfy({ owners.indices.contains($0.from) && owners.indices.contains($0.over) && owners.indices.contains($0.to) }) else { return nil }
+        let captures = captureMoves(spec: spec, owners: owners, side: 2, forcedFrom: forcedFrom)
+        let candidates = forcedFrom != nil ? captures : (captures.isEmpty ? stepMoves(spec: spec, owners: owners, side: 2) : captures)
+        guard !candidates.isEmpty else { return nil }
+        guard level != .beginner else { return candidates[0] }
+        if spec.puzzleID == "tant_fant" {
+            if let winningMove = candidates.first(where: { completesAlignment($0, owners: owners, side: 2) }) {
+                return winningMove
+            }
+            if level == .expert,
+               let blockingMove = candidates.first(where: { blocksAlignment($0, owners: owners) }) {
+                return blockingMove
+            }
+        }
+
+        return candidates.max { lhs, rhs in score(lhs) < score(rhs) }
+
+        func score(_ move: GraphWarAIMove) -> Double {
+            var next = owners
+            next[move.from] = 0
+            next[move.to] = 2
+            if let captured = move.capturedNode { next[captured] = 0 }
+            var value = evaluate(spec: spec, owners: next)
+            let tieBreak = (seed ^ UInt64(move.from * 131 + move.to * 17)) % 997
+            value += Double(tieBreak) / 10_000
+            if level == .expert {
+                let replies = captureMoves(spec: spec, owners: next, side: 1, forcedFrom: nil)
+                if !replies.isEmpty {
+                    let worstReply = replies.map { reply -> Double in
+                        var afterReply = next
+                        afterReply[reply.from] = 0
+                        afterReply[reply.to] = 1
+                        if let captured = reply.capturedNode { afterReply[captured] = 0 }
+                        return evaluate(spec: spec, owners: afterReply)
+                    }.min() ?? value
+                    value = min(value, worstReply)
+                }
+            }
+            return value
+        }
+    }
+
+    private static func captureMoves(spec: GraphWarSpec, owners: [Int], side: Int, forcedFrom: Int?) -> [GraphWarAIMove] {
+        spec.jumps.compactMap { jump in
+            guard (forcedFrom == nil || jump.from == forcedFrom),
+                  owners[jump.from] == side,
+                  owners[jump.over] == (side == 1 ? 2 : 1),
+                  owners[jump.to] == 0 else { return nil }
+            return GraphWarAIMove(from: jump.from, to: jump.to, capturedNode: jump.over)
+        }
+    }
+
+    private static func stepMoves(spec: GraphWarSpec, owners: [Int], side: Int) -> [GraphWarAIMove] {
+        var moves: [GraphWarAIMove] = []
+        for (from, owner) in owners.enumerated() where owner == side {
+            for (a, b) in spec.edges {
+                let to = a == from ? b : (b == from ? a : -1)
+                if owners.indices.contains(to), owners[to] == 0 {
+                    moves.append(GraphWarAIMove(from: from, to: to))
+                }
+            }
+        }
+        return moves
+    }
+
+    private static func evaluate(spec: GraphWarSpec, owners: [Int]) -> Double {
+        let pieceWeight = spec.isHuntGame ? 18.0 : 42.0
+        var score = Double(owners.filter { $0 == 2 }.count - owners.filter { $0 == 1 }.count) * pieceWeight
+        for node in spec.nodes {
+            let distance = abs(node.x - 0.5) + abs(node.y - 0.5)
+            if owners[node.id] == 2 { score += (1.0 - distance) * 2.0 }
+            if owners[node.id] == 1 { score -= (1.0 - distance) * 2.0 }
+        }
+        score += Double(stepMoves(spec: spec, owners: owners, side: 2).count - stepMoves(spec: spec, owners: owners, side: 1).count)
+        score += Double(captureMoves(spec: spec, owners: owners, side: 2, forcedFrom: nil).count - captureMoves(spec: spec, owners: owners, side: 1, forcedFrom: nil).count) * 8
+        if spec.puzzleID == "tant_fant" {
+            for line in alignmentLines {
+                let aiCount = line.filter { owners.indices.contains($0) && owners[$0] == 2 }.count
+                let playerCount = line.filter { owners.indices.contains($0) && owners[$0] == 1 }.count
+                if aiCount == 3 && line != [0, 1, 2] { score += 1_000 }
+                else if aiCount == 2 && playerCount == 0 { score += 25 }
+                if playerCount == 3 && line != [6, 7, 8] { score -= 1_000 }
+                else if playerCount == 2 && aiCount == 0 { score -= 40 }
+            }
+        }
+        return score
+    }
+
+    private static func completesAlignment(_ move: GraphWarAIMove, owners: [Int], side: Int) -> Bool {
+        var next = owners
+        next[move.from] = 0
+        next[move.to] = side
+        if let captured = move.capturedNode { next[captured] = 0 }
+        return alignmentLines.contains { line in
+            !line.allSatisfy { owners[$0] == side } && line.allSatisfy { next.indices.contains($0) && next[$0] == side }
+        }
+    }
+
+    private static func blocksAlignment(_ move: GraphWarAIMove, owners: [Int]) -> Bool {
+        alignmentLines.contains { line in
+            line.contains(move.to) &&
+                line.filter { owners.indices.contains($0) && owners[$0] == 1 }.count == 2 &&
+                line.filter { owners.indices.contains($0) && owners[$0] == 0 }.count == 1
+        }
+    }
+}
+
 // MARK: - 2. 8x8 Chaturanga & Ashtapada Spec
 public struct ChaturangaPiece: Sendable, Equatable {
     public enum Kind: String, Sendable { case raja = "R", mantri = "M", gaja = "G", ashva = "A", ratha = "T", padati = "P" }

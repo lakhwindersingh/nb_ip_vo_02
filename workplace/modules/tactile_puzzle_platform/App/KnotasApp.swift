@@ -13,7 +13,7 @@ final class KnotasAccessState: ObservableObject {
     @Published var isProcessingPurchase = false
     @Published var purchaseStatusMessage: String? = nil
 
-    private let storeKit = StoreKit2EntitlementService(initialTier: .pro)
+    private let storeKit = StoreKit2EntitlementService(initialTier: .free)
 
     init() {
         Task {

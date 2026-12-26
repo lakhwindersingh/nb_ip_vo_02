@@ -31,6 +31,7 @@ public final class RoomBoardSession: ObservableObject {
         let meta = RoomGameCatalog.metadata(for: gameID)
         let clamped = min(max(seatCount, meta.minPlayers), meta.maxPlayers)
         self.seatCount = clamped
+        self.p2p.maximumRemoteSeats = max(1, clamped - 1)
         self.snapshot = RoomRulesEngine.initialSnapshot(gameID: gameID, seatCount: clamped)
         wireP2P()
     }
@@ -40,31 +41,43 @@ public final class RoomBoardSession: ObservableObject {
             guard let self, self.p2p.isHosting else { return }
             self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: self.snapshot))
         }
-        p2p.onMessageReceived = { [weak self] msg in
+        p2p.onMessageReceived = { [weak self] msg, peerName, senderSeat in
             guard let self else { return }
             switch msg.kind {
             case .roomSnapshot:
-                if let snap = msg.snapshot {
-                    self.gameID = snap.gameID
-                    self.seatCount = snap.seatCount
-                    self.snapshot = snap
-                    self.selectedCell = nil
-                    self.legalTargets = []
-                    self.errorBanner = nil
-                }
+                guard senderSeat == 0, let snap = msg.snapshot, RoomRulesEngine.isValidSnapshot(snap) else { return }
+                self.gameID = snap.gameID
+                self.seatCount = snap.seatCount
+                self.p2p.maximumRemoteSeats = max(1, snap.seatCount - 1)
+                self.snapshot = snap
+                self.selectedCell = nil
+                self.legalTargets = []
+                self.errorBanner = nil
+                self.passCurtainSeat = (self.topology == .passAndPlay && !snap.isFinished) ? snap.currentSeat : nil
             case .turnAction:
-                guard let move = msg.move else { return }
+                guard self.p2p.isHosting,
+                      let move = msg.move,
+                      let senderSeat,
+                      senderSeat > 0,
+                      senderSeat == move.seat,
+                      move.sequence == self.snapshot.turnSequence + 1 else {
+                    if self.p2p.isHosting {
+                        self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: self.snapshot), toPeerNamed: peerName)
+                    }
+                    return
+                }
                 if case .success(let next) = RoomRulesEngine.applyMove(move, to: self.snapshot) {
                     self.snapshot = next
                     self.selectedCell = nil
                     self.legalTargets = []
                     self.errorBanner = nil
-                    if self.p2p.isHosting {
-                        self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: next))
-                    }
+                    self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: next))
+                } else {
+                    self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: self.snapshot), toPeerNamed: peerName)
                 }
             case .rematchRequest:
-                self.resetGame(seed: msg.seed ?? UInt64.random(in: 1...UInt64.max), broadcast: false)
+                guard self.p2p.isHosting, let senderSeat, senderSeat > 0, msg.seat == senderSeat else { return }
+                self.resetGame(seed: msg.seed ?? UInt64.random(in: 1...UInt64.max), broadcast: true)
             case .seatAssignment:
                 break
             }
@@ -76,6 +89,7 @@ public final class RoomBoardSession: ObservableObject {
         let meta = RoomGameCatalog.metadata(for: newGame)
         let desired = seatCount ?? self.seatCount
         self.seatCount = min(max(desired, meta.minPlayers), meta.maxPlayers)
+        p2p.maximumRemoteSeats = max(1, self.seatCount - 1)
         resetGame(seed: UInt64.random(in: 1...UInt64.max), broadcast: true)
     }
 
@@ -92,7 +106,7 @@ public final class RoomBoardSession: ObservableObject {
     }
 
     public var isLocalTurnAllowed: Bool {
-        guard snapshot.winnerSeat == nil else { return false }
+        guard !snapshot.isFinished else { return false }
         switch topology {
         case .syncedMirror, .centerTable:
             return p2p.connectedPeers.isEmpty || snapshot.currentSeat == p2p.localSeatIndex
@@ -106,6 +120,10 @@ public final class RoomBoardSession: ObservableObject {
     public func handleTap(cell: Int) {
         guard isLocalTurnAllowed else {
             errorBanner = "Wait for Seat \(snapshot.currentSeat + 1)'s turn."
+            return
+        }
+        guard snapshot.boardCells.indices.contains(cell) else {
+            errorBanner = "Selected board cell is out of range."
             return
         }
         errorBanner = nil
@@ -220,11 +238,15 @@ public final class RoomBoardSession: ObservableObject {
             selectedCell = nil
             legalTargets = []
             errorBanner = nil
-            if topology == .passAndPlay && next.winnerSeat == nil && next.currentSeat != previousSeat {
+            if topology == .passAndPlay && !next.isFinished && next.currentSeat != previousSeat {
                 passCurtainSeat = next.currentSeat
             }
-            if !p2p.connectedPeers.isEmpty {
-                p2p.send(RoomP2PMessage(kind: .turnAction, seat: move.seat, move: move))
+            if !p2p.connectedPeers.isEmpty && (topology == .syncedMirror || topology == .centerTable) {
+                if p2p.isHosting {
+                    p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: next))
+                } else {
+                    p2p.sendToHost(RoomP2PMessage(kind: .turnAction, seat: move.seat, move: move))
+                }
             }
             scheduleAIIfNeeded()
         case .failure(let err):
@@ -233,11 +255,11 @@ public final class RoomBoardSession: ObservableObject {
     }
 
     private func scheduleAIIfNeeded() {
-        guard topology == .vsAI, snapshot.winnerSeat == nil, snapshot.currentSeat != 0 else { return }
+        guard topology == .vsAI, !snapshot.isFinished, snapshot.currentSeat != 0 else { return }
         let expectedSeq = snapshot.turnSequence
         Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 450_000_000)
-            guard let self, self.topology == .vsAI, self.snapshot.winnerSeat == nil,
+            guard let self, self.topology == .vsAI, !self.snapshot.isFinished,
                   self.snapshot.turnSequence == expectedSeq, self.snapshot.currentSeat != 0 else { return }
             if let aiMove = RoomRulesEngine.pickAIMove(for: self.snapshot) {
                 self.submitMove(aiMove)

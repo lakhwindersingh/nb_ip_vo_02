@@ -4,7 +4,7 @@ import IndianGamesUI
 
 @MainActor
 final class VargaAccessState: ObservableObject {
-    @Published var entitlement: EntitlementTier = .pro
+    @Published var entitlement: EntitlementTier = .free
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var paywallReason: String? = nil
@@ -13,7 +13,7 @@ final class VargaAccessState: ObservableObject {
     @Published var isProcessingPurchase = false
     @Published var purchaseStatusMessage: String? = nil
 
-    private let storeKit = StoreKit2EntitlementService(initialTier: .pro)
+    private let storeKit = StoreKit2EntitlementService()
 
     init() {
         Task {
@@ -24,11 +24,13 @@ final class VargaAccessState: ObservableObject {
                     if newTier == .pro {
                         self.paywallReason = nil
                         self.purchaseStatusMessage = "Payment verified — Varga Pro activated!"
+                    } else {
+                        self.purchaseStatusMessage = "No active Pro purchase found."
                     }
                 }
             }
             let refreshed = await storeKit.refreshEntitlements()
-            if refreshed == .pro { self.entitlement = .pro }
+            self.entitlement = refreshed
         }
     }
 

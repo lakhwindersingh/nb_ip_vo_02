@@ -82,25 +82,49 @@ public struct RoomStateSnapshot: Codable, Equatable, Sendable {
     public var boardCells: [Int]
     public var extraData: [String: Int]
     public var edgeOwners: [String: Int]
+    public var isDraw: Bool
 
+    public init(
+        gameID: RoomGameID,
+        seed: UInt64,
+        seatCount: Int,
+        currentSeat: Int,
+        turnSequence: UInt64,
+        winnerSeat: Int?,
+        isDraw: Bool = false,
+        statusMessage: String,
+        lastDice: [Int],
+        boardCells: [Int],
+        extraData: [String: Int],
+        edgeOwners: [String: Int]
+    ) {
+        self.gameID = gameID
+        self.seed = seed
+        self.seatCount = seatCount
+        self.currentSeat = currentSeat
+        self.turnSequence = turnSequence
+        self.winnerSeat = winnerSeat
+        self.isDraw = isDraw
+        self.statusMessage = statusMessage
+        self.lastDice = lastDice
+        self.boardCells = boardCells
+        self.extraData = extraData
+        self.edgeOwners = edgeOwners
+    }
+
+    public var isFinished: Bool { winnerSeat != nil || isDraw }
+
+    /// Stable non-cryptographic fingerprint for comparing complete, versioned snapshots.
     public var stateHash: String {
         var hash: UInt64 = 14695981039346656037
-        func mix(_ value: UInt64) {
-            hash ^= value
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        var data = Data("RoomStateSnapshot/v2\0".utf8)
+        guard let encoded = try? encoder.encode(self) else { return "unavailable" }
+        data.append(encoded)
+        for byte in data {
+            hash ^= UInt64(byte)
             hash = hash &* 1099511628211
-        }
-        for byte in gameID.rawValue.utf8 { mix(UInt64(byte)) }
-        mix(UInt64(seatCount))
-        mix(UInt64(currentSeat))
-        mix(turnSequence)
-        for cell in boardCells { mix(UInt64(bitPattern: Int64(cell))) }
-        for key in extraData.keys.sorted() {
-            for b in key.utf8 { mix(UInt64(b)) }
-            mix(UInt64(bitPattern: Int64(extraData[key] ?? 0)))
-        }
-        for key in edgeOwners.keys.sorted() {
-            for b in key.utf8 { mix(UInt64(b)) }
-            mix(UInt64(bitPattern: Int64(edgeOwners[key] ?? 0)))
         }
         return String(format: "%016llx", hash)
     }

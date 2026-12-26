@@ -1,18 +1,99 @@
 import Foundation
 import MultipeerConnectivity
 
+public struct ChakraPlayedCardSnapshot: Codable, Sendable {
+    public let seat: Int
+    public let cardID: String
+
+    public init(seat: Int, cardID: String) {
+        self.seat = seat
+        self.cardID = cardID
+    }
+}
+
+public struct ChakraMatchSnapshot: Codable, Sendable {
+    public let hands: [[String]]
+    public let trickWins: [Int]
+    public let currentTrick: [ChakraPlayedCardSnapshot]
+    public let playedCardIDs: [String]
+    public let currentTurnSeat: Int
+    public let sequence: UInt64
+    public let mistakes: Int
+    public let hintsUsed: Int
+    public let elapsedSeconds: Int
+    public let solved: Bool
+    public let isLost: Bool
+
+    public init(
+        hands: [[String]],
+        trickWins: [Int],
+        currentTrick: [ChakraPlayedCardSnapshot],
+        playedCardIDs: [String],
+        currentTurnSeat: Int,
+        sequence: UInt64,
+        mistakes: Int,
+        hintsUsed: Int,
+        elapsedSeconds: Int,
+        solved: Bool,
+        isLost: Bool
+    ) {
+        self.hands = hands
+        self.trickWins = trickWins
+        self.currentTrick = currentTrick
+        self.playedCardIDs = playedCardIDs
+        self.currentTurnSeat = currentTurnSeat
+        self.sequence = sequence
+        self.mistakes = mistakes
+        self.hintsUsed = hintsUsed
+        self.elapsedSeconds = elapsedSeconds
+        self.solved = solved
+        self.isLost = isLost
+    }
+}
+
 public struct ChakraP2PMessage: Codable, Sendable {
     public enum Kind: String, Codable, Sendable {
         case seatAssignment
+        case matchStart
         case playCard
+        case snapshotRequest
         case resetRound
     }
     public let kind: Kind
     public let seat: Int
     public let cardID: String?
     public let seed: UInt64?
-    public init(kind: Kind, seat: Int, cardID: String? = nil, seed: UInt64? = nil) {
-        self.kind = kind; self.seat = seat; self.cardID = cardID; self.seed = seed
+    public let sequence: UInt64?
+    public let protocolVersion: Int
+    public let gameID: String?
+    public let level: String?
+    public let settings: ChakraGameSettings?
+    public let snapshot: ChakraMatchSnapshot?
+    public let seatAssignments: [String: Int]?
+    public init(
+        kind: Kind,
+        seat: Int,
+        cardID: String? = nil,
+        seed: UInt64? = nil,
+        sequence: UInt64? = nil,
+        protocolVersion: Int = 2,
+        gameID: String? = nil,
+        level: String? = nil,
+        settings: ChakraGameSettings? = nil,
+        snapshot: ChakraMatchSnapshot? = nil,
+        seatAssignments: [String: Int]? = nil
+    ) {
+        self.kind = kind
+        self.seat = seat
+        self.cardID = cardID
+        self.seed = seed
+        self.sequence = sequence
+        self.protocolVersion = protocolVersion
+        self.gameID = gameID
+        self.level = level
+        self.settings = settings
+        self.snapshot = snapshot
+        self.seatAssignments = seatAssignments
     }
 }
 
@@ -30,12 +111,24 @@ public final class ChakraP2PService: NSObject, ObservableObject {
     @Published public private(set) var isBrowsing = false
     @Published public private(set) var localSeatIndex: Int = 0
     @Published public var statusText: String = "Offline — Host or Join a nearby table (no server required)."
+    public var maximumRemoteSeats = 5
+    public var localPeerName: String { peerID.displayName }
+    public var seatAssignments: [String: Int] {
+        var assignments = seatByPeerName
+        assignments[peerID.displayName] = 0
+        return assignments
+    }
 
-    public var onMessageReceived: ((ChakraP2PMessage) -> Void)?
+    public var onMessageReceived: ((ChakraP2PMessage, String, Int?) -> Void)?
+    public var onCardMessageReceived: ((ChakraP2PMessage, String, Int?) -> Void)?
+    public var onPeerConnected: ((String, Int) -> Void)?
     private var hostPeerMap: [String: MCPeerID] = [:]
+    private var seatByPeerName: [String: Int] = [:]
+    private var hostPeerName: String?
 
-    public init(displayName: String = "Chakra Player") {
-        self.peerID = MCPeerID(displayName: displayName)
+    public init(displayName: String? = nil) {
+        let uniqueDisplayName = displayName ?? "Chakra-\(UUID().uuidString.prefix(8))"
+        self.peerID = MCPeerID(displayName: uniqueDisplayName)
         super.init()
     }
 
@@ -83,6 +176,13 @@ public final class ChakraP2PService: NSObject, ObservableObject {
         try? s.send(data, toPeers: s.connectedPeers, with: .reliable)
     }
 
+    public func send(_ message: ChakraP2PMessage, toPeerNamed peerName: String) {
+        guard let s = session,
+              let peer = s.connectedPeers.first(where: { $0.displayName == peerName }),
+              let data = try? JSONEncoder().encode(message) else { return }
+        try? s.send(data, toPeers: [peer], with: .reliable)
+    }
+
     public func stopAll() {
         advertiser?.stopAdvertisingPeer(); advertiser = nil
         browser?.stopBrowsingForPeers(); browser = nil
@@ -90,6 +190,8 @@ public final class ChakraP2PService: NSObject, ObservableObject {
         connectedPeers = []
         discoveredHosts = []
         hostPeerMap = [:]
+        seatByPeerName = [:]
+        hostPeerName = nil
         isHosting = false
         isBrowsing = false
         localSeatIndex = 0
@@ -110,21 +212,40 @@ extension ChakraP2PService: MCSessionDelegate {
             guard let self else { return }
             self.connectedPeers = peers
             self.statusText = peers.isEmpty ? "Waiting for peers..." : "Connected peers: \(peers.joined(separator: ", "))"
-            if self.isHosting, isConnected, let idx = peers.firstIndex(of: peerName) {
-                self.send(ChakraP2PMessage(kind: .seatAssignment, seat: idx + 1))
+            if self.isHosting, isConnected {
+                let seat = self.seatByPeerName[peerName] ?? (1...self.maximumRemoteSeats).first { candidate in
+                    !self.seatByPeerName.values.contains(candidate)
+                }
+                if let seat {
+                    self.seatByPeerName[peerName] = seat
+                    self.send(ChakraP2PMessage(kind: .seatAssignment, seat: seat), toPeerNamed: peerName)
+                    self.onPeerConnected?(peerName, seat)
+                } else {
+                    self.statusText = "Nearby table is full."
+                }
+            } else if !self.isHosting, isConnected, self.hostPeerName == nil {
+                self.hostPeerName = peerName
+            } else if !isConnected {
+                self.seatByPeerName.removeValue(forKey: peerName)
             }
         }
     }
 
     nonisolated public func session(_ session: MCSession, didReceive data: Data, fromPeer peerID: MCPeerID) {
+        guard data.count <= 1_000_000 else { return }
         guard let msg = try? JSONDecoder().decode(ChakraP2PMessage.self, from: data) else { return }
+        guard msg.protocolVersion == 2 else { return }
+        let peerName = peerID.displayName
         Task { @MainActor [weak self] in
             guard let self else { return }
             if msg.kind == .seatAssignment {
+                guard !self.isHosting, peerName == self.hostPeerName, (1...self.maximumRemoteSeats).contains(msg.seat) else { return }
                 self.localSeatIndex = msg.seat
                 self.statusText = "Assigned to Seat \(msg.seat + 1)."
             }
-            self.onMessageReceived?(msg)
+            let senderSeat = self.isHosting ? self.seatByPeerName[peerName] : (peerName == self.hostPeerName ? 0 : nil)
+            self.onMessageReceived?(msg, peerName, senderSeat)
+            self.onCardMessageReceived?(msg, peerName, senderSeat)
         }
     }
 

@@ -2,7 +2,7 @@ import Foundation
 
 public enum SudokuVariantValidators {
     private static func validateStandard9x9(_ grid: [[Int]], prefix: String = "") -> [String] {
-        guard grid.count == 9 else { return ["\(prefix)expected 9x9 grid"] }
+        guard grid.count == 9, grid.allSatisfy({ $0.count == 9 }) else { return ["\(prefix)expected 9x9 grid"] }
         var errors = NumberGridValidators.validateLatinSquare(grid).errors
         for br in stride(from: 0, to: 9, by: 3) {
             for bc in stride(from: 0, to: 9, by: 3) {
@@ -15,7 +15,7 @@ public enum SudokuVariantValidators {
 
     public static func validateSudokuX(_ grid: [[Int]]) -> ValidationResult {
         var errors = validateStandard9x9(grid)
-        if grid.count == 9 {
+        if grid.count == 9, grid.allSatisfy({ $0.count == 9 }) {
             let diag1 = (0..<9).map { grid[$0][$0] }
             let diag2 = (0..<9).map { grid[$0][8 - $0] }
             errors.append(contentsOf: checkUniqueUnit(diag1, expectedMax: 9, label: "main diagonal"))
@@ -27,8 +27,15 @@ public enum SudokuVariantValidators {
     public static func validateJigsawSudoku(grid: [[Int]], regions: [[GridCoord]]) -> ValidationResult {
         let n = grid.count
         var errors = NumberGridValidators.validateLatinSquare(grid).errors
+        guard n > 0, grid.allSatisfy({ $0.count == n }) else {
+            return ValidationResult(valid: false, errors: errors)
+        }
         if regions.count != n { errors.append("expected \(n) irregular regions") }
         for (idx, cells) in regions.enumerated() {
+            guard cells.count == n, cells.allSatisfy({ (0..<n).contains($0.row) && (0..<n).contains($0.col) }) else {
+                errors.append("region \(idx) has invalid size or cell coordinates")
+                continue
+            }
             let vals = cells.map { grid[$0.row][$0.col] }
             errors.append(contentsOf: checkUniqueUnit(vals, expectedMax: n, label: "region \(idx)"))
         }

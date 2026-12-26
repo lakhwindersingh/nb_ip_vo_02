@@ -73,6 +73,17 @@ public struct TransferSpec: Sendable {
     public let conflictPairs: [(Int, Int)]
     public let boatCapacity: Int
     public let initialFrogs: [Int] // Frog Leap: 1 = Right-facing, 2 = Left-facing, 0 = Empty
+    public let solutionMoves: [TransferMove]
+}
+
+public struct TransferMove: Sendable, Equatable {
+    public let from: Int
+    public let to: Int
+
+    public init(from: Int, to: Int) {
+        self.from = from
+        self.to = to
+    }
 }
 
 // MARK: - 5. Gear & Coupled-Dial Lock Spec
@@ -212,6 +223,7 @@ public enum TactileLibrary {
             var target = (0..<size).map { r in (0..<size).map { c in r * size + c + 1 } }
             target[size - 1][size - 1] = 0
             var board = target
+            var scrambleMoves: [(Int, Int)] = []
             var br = size - 1, bc = size - 1
             let steps = (level == .beginner ? 12 : (level == .intermediate ? 24 : 38)) + clampedStage * 2
             var prev: (Int, Int) = (-1, -1)
@@ -222,6 +234,7 @@ public enum TactileLibrary {
                     return (nr, nc)
                 }
                 if let pick = nbrs.randomElement(using: &rng) {
+                    scrambleMoves.append((br, bc))
                     board[br][bc] = board[pick.0][pick.1]
                     board[pick.0][pick.1] = 0
                     prev = (br, bc)
@@ -230,10 +243,11 @@ public enum TactileLibrary {
             }
             if board == target {
                 let nr = br > 0 ? br - 1 : br + 1
+                scrambleMoves.append((br, bc))
                 board[br][bc] = board[nr][bc]
                 board[nr][bc] = 0
             }
-            return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: board, targetGrid: target, hintSequence: [], blocks: [], exitRow: 0, exitCol: 0)
+            return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: board, targetGrid: target, hintSequence: scrambleMoves.reversed(), blocks: [], exitRow: 0, exitCol: 0)
 
         case "lights_out_matrix":
             let size = level == .beginner ? 3 : (level == .intermediate ? 4 : 5)
@@ -308,9 +322,8 @@ public enum TactileLibrary {
         case "rush_hour_blocks":
             var cars = [
                 SlidingBlock(id: "Red", row: 2, col: 0, height: 1, width: 2, isHero: true, horizontalOnly: true, verticalOnly: false),
-                SlidingBlock(id: "B1", row: 0, col: 2, height: 3, width: 1, isHero: false, horizontalOnly: false, verticalOnly: true),
-                SlidingBlock(id: "B2", row: 3, col: 2, height: 2, width: 1, isHero: false, horizontalOnly: false, verticalOnly: true),
-                SlidingBlock(id: "B3", row: 1, col: 4, height: 3, width: 1, isHero: false, horizontalOnly: false, verticalOnly: true),
+                SlidingBlock(id: "B1", row: 0, col: 2, height: 2, width: 1, isHero: false, horizontalOnly: false, verticalOnly: true),
+                SlidingBlock(id: "B2", row: 1, col: 4, height: 3, width: 1, isHero: false, horizontalOnly: false, verticalOnly: true),
                 SlidingBlock(id: "H1", row: 0, col: 3, height: 1, width: 2, isHero: false, horizontalOnly: true, verticalOnly: false),
             ]
             if level == .beginner { cars = Array(cars.prefix(3)) }
@@ -343,10 +356,12 @@ public enum TactileLibrary {
         // Generate a guaranteed-solvable multi-mirror path starting from (0,0) moving Right (dr=0, dc=1)
         // Value: 0 = empty, 1 = '/', 2 = '\', -1 = obstacle block, 9 = sensor
         var bestGrid = Array(repeating: Array(repeating: 0, count: size), count: size)
+        var bestSolutionGrid = bestGrid
         var bestMirrors: [(Int, Int)] = []
 
         for _ in 0..<25 {
             var g = Array(repeating: Array(repeating: 0, count: size), count: size)
+            var solutionGrid = g
             var r = 0, c = 0, dr = 0, dc = 1
             var pathCells = Set<Int>([0])
             var mirrors: [(Int, Int, Int)] = [] // (r, c, solvedType)
@@ -386,6 +401,7 @@ public enum TactileLibrary {
                 // '/': (0,1)->(-1,0), (0,-1)->(1,0), (-1,0)->(0,1), (1,0)->(0,-1) => ndr == -dc && ndc == -dr
                 let mType = (ndr == -dc && ndc == -dr) ? 1 : 2
                 mirrors.append((r, c, mType))
+                solutionGrid[r][c] = mType
                 dr = ndr; dc = ndc
 
                 if stepIdx == targetMirrors - 1 {
@@ -401,6 +417,7 @@ public enum TactileLibrary {
                     while (fr, fc) != sensor { pathCells.insert(fr * size + fc); fr += dr; fc += dc }
                     pathCells.insert(sensor.0 * size + sensor.1)
                     g[sensor.0][sensor.1] = 9
+                    solutionGrid[sensor.0][sensor.1] = 9
                 }
             }
 
@@ -416,24 +433,29 @@ public enum TactileLibrary {
                     let ocol = Int.random(in: 0..<size, using: &rng)
                     if !pathCells.contains(orow * size + ocol) && g[orow][ocol] == 0 {
                         g[orow][ocol] = -1
+                        solutionGrid[orow][ocol] = -1
                         placedObs += 1
                     }
                 }
                 bestGrid = g
+                bestSolutionGrid = solutionGrid
                 bestMirrors = mirrors.map { ($0.0, $0.1) }
                 break
             }
         }
 
         if bestMirrors.isEmpty {
-            // Deterministic fallback 3-mirror Z-path
+            var solution = Array(repeating: Array(repeating: 0, count: size), count: size)
+            solution[0][size - 2] = 2
+            solution[size - 2][size - 2] = 1
+            solution[size - 2][1] = 2
+            solution[0][1] = 9
+            bestSolutionGrid = solution
+            bestGrid = solution
             bestGrid[0][size - 2] = 1
-            bestGrid[size - 2][size - 2] = 1
-            bestGrid[size - 2][1] = 1
-            bestGrid[size - 1][1] = 9
             bestMirrors = [(0, size - 2), (size - 2, size - 2), (size - 2, 1)]
         }
-        return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: bestGrid, targetGrid: [], hintSequence: bestMirrors, blocks: [], exitRow: 0, exitCol: 0)
+        return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: bestGrid, targetGrid: bestSolutionGrid, hintSequence: bestMirrors, blocks: [], exitRow: 0, exitCol: 0)
     }
 
     // 4. Transfer & Crossing Engine
@@ -443,28 +465,42 @@ public enum TactileLibrary {
         switch id {
         case "water_sort_tubes":
             let colorCount = level == .beginner ? 3 : (level == .intermediate ? 4 : 5)
-            var pool: [Int] = []
-            for color in 1...colorCount {
-                pool.append(contentsOf: Array(repeating: color, count: 4))
+            var tubes = (1...colorCount).map { Array(repeating: $0, count: 4) } + [[], []]
+            let scrambleSteps = (level == .beginner ? 10 : (level == .intermediate ? 20 : 32)) + clampedStage
+            var scramble: [TransferMove] = []
+            for _ in 0..<scrambleSteps {
+                var candidates: [TransferMove] = []
+                for from in tubes.indices where !tubes[from].isEmpty {
+                    let color = tubes[from][tubes[from].count - 1]
+                    for to in tubes.indices where to != from && tubes[to].count < 4 && (tubes[to].last == nil || tubes[to].last == color) {
+                        if let previous = scramble.last, previous.from == to && previous.to == from { continue }
+                        candidates.append(TransferMove(from: from, to: to))
+                    }
+                }
+                guard let move = candidates.randomElement(using: &rng) else { break }
+                let color = tubes[move.from].removeLast()
+                tubes[move.to].append(color)
+                scramble.append(move)
             }
-            pool.shuffle(using: &rng)
-            var tubes: [[Int]] = []
-            for i in 0..<colorCount {
-                tubes.append(Array(pool[(i * 4)..<((i + 1) * 4)]))
+            if tubes.allSatisfy({ $0.isEmpty || ($0.count == 4 && Set($0).count == 1) }),
+               let from = tubes.indices.first(where: { tubes[$0].count == 4 }),
+               let to = tubes.indices.first(where: { tubes[$0].isEmpty }) {
+                let color = tubes[from].removeLast()
+                tubes[to].append(color)
+                scramble.append(TransferMove(from: from, to: to))
             }
-            tubes.append([])
-            tubes.append([])
-            return TransferSpec(puzzleID: id, initialTubes: tubes, tubeCapacity: 4, passengerNames: [], conflictPairs: [], boatCapacity: 1, initialFrogs: [])
+            let solution = scramble.reversed().map { TransferMove(from: $0.to, to: $0.from) }
+            return TransferSpec(puzzleID: id, initialTubes: tubes, tubeCapacity: 4, passengerNames: [], conflictPairs: [], boatCapacity: 1, initialFrogs: [], solutionMoves: solution)
 
         case "river_crossing_logic":
             let names = ["Wolf", "Goat", "Cabbage"]
             let conflicts = [(0, 1), (1, 2)] // Wolf-Goat, Goat-Cabbage
-            return TransferSpec(puzzleID: id, initialTubes: [], tubeCapacity: 0, passengerNames: names, conflictPairs: conflicts, boatCapacity: 1, initialFrogs: [])
+            return TransferSpec(puzzleID: id, initialTubes: [], tubeCapacity: 0, passengerNames: names, conflictPairs: conflicts, boatCapacity: 1, initialFrogs: [], solutionMoves: [])
 
         default: // frog_leap_swap
             let n = level == .beginner ? 2 : (level == .intermediate ? 3 : 4)
             let frogs = Array(repeating: 1, count: n) + [0] + Array(repeating: 2, count: n)
-            return TransferSpec(puzzleID: id, initialTubes: [], tubeCapacity: 0, passengerNames: [], conflictPairs: [], boatCapacity: 1, initialFrogs: frogs)
+            return TransferSpec(puzzleID: id, initialTubes: [], tubeCapacity: 0, passengerNames: [], conflictPairs: [], boatCapacity: 1, initialFrogs: frogs, solutionMoves: [])
         }
     }
 

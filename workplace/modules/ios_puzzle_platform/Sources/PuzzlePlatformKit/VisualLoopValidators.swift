@@ -16,6 +16,15 @@ public struct GridEdge: Hashable, Sendable {
 }
 
 public enum VisualLoopValidators {
+    private static func hasRectangularShape(_ grid: [[Int]]) -> Bool {
+        guard let width = grid.first?.count, width > 0 else { return false }
+        return grid.allSatisfy { $0.count == width }
+    }
+
+    private static func isValid(_ coordinate: GridCoord, rows: Int, cols: Int) -> Bool {
+        (0..<rows).contains(coordinate.row) && (0..<cols).contains(coordinate.col)
+    }
+
     private static func runLengths(_ line: [Int]) -> [Int] {
         var runs: [Int] = []
         var cur = 0
@@ -39,15 +48,26 @@ public enum VisualLoopValidators {
         var errors: [String] = []
         let rows = grid.count
         let cols = rows > 0 ? grid[0].count : 0
-        guard rows > 0, cols > 0, rowClues.count == rows, colClues.count == cols else {
+        guard hasRectangularShape(grid), rowClues.count == rows, colClues.count == cols else {
             return ValidationResult(valid: false, errors: ["Nonogram grid/clue dimensions mismatch."])
+        }
+        guard grid.joined().allSatisfy({ $0 == 0 || $0 == 1 }) else {
+            return ValidationResult(valid: false, errors: ["Nonogram cells must be 0 or 1."])
         }
         for r in 0..<rows {
             let expected = rowClues[r].isEmpty ? [0] : rowClues[r]
+            if expected != [0] && expected.contains(where: { $0 <= 0 }) {
+                errors.append("row \(r) clue values must be positive")
+                continue
+            }
             if runLengths(grid[r]) != expected { errors.append("row \(r) run mismatch") }
         }
         for c in 0..<cols {
             let expected = colClues[c].isEmpty ? [0] : colClues[c]
+            if expected != [0] && expected.contains(where: { $0 <= 0 }) {
+                errors.append("col \(c) clue values must be positive")
+                continue
+            }
             let col = (0..<rows).map { grid[$0][c] }
             if runLengths(col) != expected { errors.append("col \(c) run mismatch") }
         }
@@ -63,6 +83,11 @@ public enum VisualLoopValidators {
             return ValidationResult(valid: false, errors: ["Slitherlink loop cannot be empty"])
         }
         var errors: [String] = []
+        guard edgeSet.allSatisfy({ $0.a.row >= 0 && $0.a.col >= 0 && $0.b.row >= 0 && $0.b.col >= 0 }) else {
+            return ValidationResult(valid: false, errors: ["Slitherlink coordinates cannot be negative."])
+        }
+        let maxRow = edgeSet.flatMap { [$0.a.row, $0.b.row] }.max() ?? 0
+        let maxCol = edgeSet.flatMap { [$0.a.col, $0.b.col] }.max() ?? 0
         var adj: [GridCoord: [GridCoord]] = [:]
         for e in edgeSet {
             if abs(e.a.row - e.b.row) + abs(e.a.col - e.b.col) != 1 {
@@ -91,6 +116,14 @@ public enum VisualLoopValidators {
         for (cell, target) in cellClues {
             let r = cell.row
             let c = cell.col
+            guard r >= 0, c >= 0, r < maxRow, c < maxCol else {
+                errors.append("cell \(cell) is outside the Slitherlink grid")
+                continue
+            }
+            guard (0...3).contains(target) else {
+                errors.append("cell \(cell) clue must be between 0 and 3")
+                continue
+            }
             let sides = [
                 GridEdge(GridCoord(r, c), GridCoord(r, c + 1)),
                 GridEdge(GridCoord(r + 1, c), GridCoord(r + 1, c + 1)),
@@ -110,6 +143,16 @@ public enum VisualLoopValidators {
         let rows = shaded.count
         let cols = rows > 0 ? shaded[0].count : 0
         var errors: [String] = []
+        guard hasRectangularShape(shaded) else {
+            return ValidationResult(valid: false, errors: ["Nurikabe grid must be a non-empty rectangle."])
+        }
+        guard shaded.joined().allSatisfy({ $0 == 0 || $0 == 1 }) else {
+            return ValidationResult(valid: false, errors: ["Nurikabe cells must be 0 or 1."])
+        }
+        for (pos, clue) in clues where !isValid(pos, rows: rows, cols: cols) || clue < 1 {
+            errors.append("Clue at \(pos) has an invalid coordinate or value.")
+        }
+        guard errors.isEmpty else { return ValidationResult(valid: false, errors: errors) }
 
         for (pos, clue) in clues where shaded[pos.row][pos.col] != 0 {
             errors.append("Clue \(clue) at Row \(pos.row + 1), Col \(pos.col + 1) cannot be shaded as sea.")
@@ -173,6 +216,10 @@ public enum VisualLoopValidators {
         bridges: [(a: GridCoord, b: GridCoord, count: Int)]
     ) -> ValidationResult {
         var errors: [String] = []
+        for (coord, target) in islands {
+            if coord.row < 0 || coord.col < 0 { errors.append("island coordinates cannot be negative") }
+            if !(1...8).contains(target) { errors.append("island target must be between 1 and 8") }
+        }
         var degrees = Dictionary(uniqueKeysWithValues: islands.keys.map { ($0, 0) })
         var adj: [GridCoord: Set<GridCoord>] = Dictionary(uniqueKeysWithValues: islands.keys.map { ($0, []) })
         var horiz: [(r: Int, c1: Int, c2: Int)] = []

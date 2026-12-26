@@ -93,9 +93,83 @@ public enum RoomRulesEngine {
         }
     }
 
+    public static func isValidSnapshot(_ snapshot: RoomStateSnapshot) -> Bool {
+        let metadata = RoomGameCatalog.metadata(for: snapshot.gameID)
+        guard (metadata.minPlayers...metadata.maxPlayers).contains(snapshot.seatCount),
+              (0..<snapshot.seatCount).contains(snapshot.currentSeat),
+              snapshot.winnerSeat.map({ (0..<snapshot.seatCount).contains($0) }) ?? true,
+              !(snapshot.isDraw && snapshot.winnerSeat != nil),
+              snapshot.turnSequence < UInt64.max,
+              snapshot.statusMessage.count <= 2_048,
+              snapshot.extraData.count <= 64,
+              snapshot.extraData.keys.allSatisfy({ $0.count <= 64 }),
+              snapshot.extraData.values.allSatisfy({ (0...100).contains($0) }),
+              snapshot.lastDice.count <= 4,
+              snapshot.lastDice.allSatisfy({ (1...6).contains($0) }) else { return false }
+        switch snapshot.gameID {
+        case .ludo, .snakesAndLadders:
+            guard snapshot.lastDice.count <= 1 else { return false }
+        case .backgammon:
+            guard snapshot.lastDice.count <= 4 else { return false }
+        default:
+            guard snapshot.lastDice.isEmpty else { return false }
+        }
+        let expectedCells: Int
+        switch snapshot.gameID {
+        case .chineseCheckers: expectedCells = RoomBoardLayouts.chineseCheckersCoords.count
+        case .ludo: expectedCells = snapshot.seatCount * 4
+        case .snakesAndLadders: expectedCells = snapshot.seatCount
+        case .nineMensMorris: expectedCells = 24
+        case .halma: expectedCells = 100
+        case .mancala: expectedCells = 14
+        case .reversi: expectedCells = 64
+        case .fourInARow: expectedCells = 42
+        case .dotsAndBoxes: expectedCells = 16
+        case .checkers: expectedCells = 64
+        case .backgammon: expectedCells = 24
+        case .foxAndGeese: expectedCells = 33
+        }
+        guard snapshot.boardCells.count == expectedCells else { return false }
+        switch snapshot.gameID {
+        case .chineseCheckers, .halma:
+            guard snapshot.boardCells.allSatisfy({ $0 == -1 || (0..<snapshot.seatCount).contains($0) }) else { return false }
+        case .ludo:
+            guard snapshot.boardCells.allSatisfy({ (-1...56).contains($0) }) else { return false }
+        case .snakesAndLadders:
+            guard snapshot.boardCells.allSatisfy({ (0...100).contains($0) }) else { return false }
+        case .nineMensMorris, .reversi, .fourInARow, .dotsAndBoxes:
+            guard snapshot.boardCells.allSatisfy({ $0 == -1 || (0..<snapshot.seatCount).contains($0) }) else { return false }
+        case .mancala:
+            guard snapshot.boardCells.allSatisfy({ (0...48).contains($0) }), snapshot.boardCells.reduce(0, +) == 48 else { return false }
+        case .checkers:
+            guard snapshot.boardCells.allSatisfy({ (-2...2).contains($0) }) else { return false }
+        case .backgammon:
+            guard snapshot.boardCells.allSatisfy({ (-15...15).contains($0) }) else { return false }
+        case .foxAndGeese:
+            guard snapshot.boardCells.allSatisfy({ (-1...1).contains($0) }) else { return false }
+        }
+        if snapshot.gameID == .dotsAndBoxes {
+            guard snapshot.edgeOwners.count <= 40,
+                  snapshot.edgeOwners.allSatisfy({ isValidDotsEdge($0.key) && (0..<snapshot.seatCount).contains($0.value) }) else { return false }
+        } else if !snapshot.edgeOwners.isEmpty {
+            return false
+        }
+        return true
+    }
+
+    private static func isValidDotsEdge(_ key: String) -> Bool {
+        let parts = key.split(separator: "_")
+        guard parts.count == 3, let row = Int(parts[1]), let col = Int(parts[2]) else { return false }
+        switch parts[0] {
+        case "h": return (0...4).contains(row) && (0..<4).contains(col)
+        case "v": return (0..<4).contains(row) && (0...4).contains(col)
+        default: return false
+        }
+    }
+
     // MARK: - Legal Targets Query
     public static func legalTargets(in snapshot: RoomStateSnapshot, from: Int?) -> Set<Int> {
-        guard snapshot.winnerSeat == nil else { return [] }
+        guard isValidSnapshot(snapshot), !snapshot.isFinished else { return [] }
         let seat = snapshot.currentSeat
         switch snapshot.gameID {
         case .chineseCheckers:
@@ -204,7 +278,9 @@ public enum RoomRulesEngine {
 
     // MARK: - Apply Move
     public static func applyMove(_ move: RoomMove, to snapshot: RoomStateSnapshot) -> Result<RoomStateSnapshot, RoomEngineError> {
-        guard snapshot.winnerSeat == nil else { return .failure(.gameAlreadyFinished) }
+        guard isValidSnapshot(snapshot) else { return .failure(.invalidMove("Invalid game state.")) }
+        guard !snapshot.isFinished else { return .failure(.gameAlreadyFinished) }
+        guard (0..<snapshot.seatCount).contains(move.seat) else { return .failure(.invalidMove("Invalid player seat.")) }
         guard move.seat == snapshot.currentSeat else { return .failure(.outOfTurn) }
 
         var next = snapshot
@@ -213,7 +289,10 @@ public enum RoomRulesEngine {
 
         switch snapshot.gameID {
         case .chineseCheckers:
-            guard let from = move.from, let to = move.to else { return .failure(.invalidMove("Select marble and destination.")) }
+            guard let from = move.from, let to = move.to,
+                  next.boardCells.indices.contains(from), next.boardCells.indices.contains(to) else {
+                return .failure(.invalidMove("Select valid marble and destination cells."))
+            }
             let targets = chineseCheckersTargets(cells: next.boardCells, from: from)
             guard next.boardCells[from] == seat, targets.contains(to) else { return .failure(.invalidMove("Illegal Chinese Checkers move.")) }
             next.boardCells[from] = -1
@@ -230,7 +309,10 @@ public enum RoomRulesEngine {
             return .success(next)
 
         case .halma:
-            guard let from = move.from, let to = move.to else { return .failure(.invalidMove("Select piece and destination.")) }
+            guard let from = move.from, let to = move.to,
+                  next.boardCells.indices.contains(from), next.boardCells.indices.contains(to) else {
+                return .failure(.invalidMove("Select valid piece and destination cells."))
+            }
             let targets = halmaTargets(cells: next.boardCells, from: from)
             guard next.boardCells[from] == seat, targets.contains(to) else { return .failure(.invalidMove("Illegal Halma move.")) }
             next.boardCells[from] = -1
@@ -247,7 +329,9 @@ public enum RoomRulesEngine {
             return .success(next)
 
         case .snakesAndLadders:
-            let roll = move.diceRoll ?? Int.random(in: 1...6)
+            guard let roll = move.diceRoll, (1...6).contains(roll) else {
+                return .failure(.invalidMove("Dice roll must be between 1 and 6."))
+            }
             next.lastDice = [roll]
             let currentPos = next.boardCells[seat]
             let candidate = currentPos + roll
@@ -277,6 +361,7 @@ public enum RoomRulesEngine {
 
         case .ludo:
             if let roll = move.diceRoll, move.to == nil {
+                guard (1...6).contains(roll) else { return .failure(.invalidMove("Dice roll must be between 1 and 6.")) }
                 next.lastDice = [roll]
                 next.extraData["needsRoll"] = 0
                 let movable = legalTargets(in: next, from: nil)
@@ -422,7 +507,7 @@ public enum RoomRulesEngine {
                     next.winnerSeat = 1
                     next.statusMessage = "Seat 2 wins \(next.boardCells[13])–\(next.boardCells[6])!"
                 } else {
-                    next.winnerSeat = 0
+                    next.isDraw = true
                     next.statusMessage = "Draw \(next.boardCells[6])–\(next.boardCells[13])!"
                 }
                 return .success(next)
@@ -455,8 +540,13 @@ public enum RoomRulesEngine {
                 } else {
                     let s0 = next.boardCells.filter { $0 == 0 }.count
                     let s1 = next.boardCells.filter { $0 == 1 }.count
-                    next.winnerSeat = s0 >= s1 ? 0 : 1
-                    next.statusMessage = "Game Over! Seat 1: \(s0) • Seat 2: \(s1)"
+                    if s0 == s1 {
+                        next.isDraw = true
+                        next.statusMessage = "Game Over — Draw! Seat 1: \(s0) • Seat 2: \(s1)"
+                    } else {
+                        next.winnerSeat = s0 > s1 ? 0 : 1
+                        next.statusMessage = "Game Over! Seat 1: \(s0) • Seat 2: \(s1)"
+                    }
                 }
             }
             return .success(next)
@@ -476,7 +566,7 @@ public enum RoomRulesEngine {
                 next.winnerSeat = seat
                 next.statusMessage = "Seat \(seat + 1) connects 4 in a row and wins!"
             } else if !next.boardCells.contains(-1) {
-                next.winnerSeat = 0
+                next.isDraw = true
                 next.statusMessage = "Board full — Draw!"
             } else {
                 next.currentSeat = 1 - seat
@@ -485,7 +575,7 @@ public enum RoomRulesEngine {
             return .success(next)
 
         case .dotsAndBoxes:
-            guard let key = move.edgeKey, next.edgeOwners[key] == nil else {
+            guard let key = move.edgeKey, isValidDotsEdge(key), next.edgeOwners[key] == nil else {
                 return .failure(.invalidMove("Tap an unclaimed edge."))
             }
             next.edgeOwners[key] = seat
@@ -506,14 +596,16 @@ public enum RoomRulesEngine {
                 }
             }
             if !next.boardCells.contains(-1) {
-                var bestSeat = 0
-                var bestCount = -1
-                for s in 0..<next.seatCount {
-                    let cnt = next.boardCells.filter { $0 == s }.count
-                    if cnt > bestCount { bestCount = cnt; bestSeat = s }
+                let counts = (0..<next.seatCount).map { seat in next.boardCells.filter { $0 == seat }.count }
+                let bestCount = counts.max() ?? 0
+                let leaders = counts.indices.filter { counts[$0] == bestCount }
+                if leaders.count > 1 {
+                    next.isDraw = true
+                    next.statusMessage = "Draw — tied at \(bestCount) boxes."
+                } else if let winner = leaders.first {
+                    next.winnerSeat = winner
+                    next.statusMessage = "Seat \(winner + 1) wins with \(bestCount) boxes!"
                 }
-                next.winnerSeat = bestSeat
-                next.statusMessage = "Seat \(bestSeat + 1) wins with \(bestCount) boxes!"
             } else if claimedAny {
                 next.statusMessage = "Box claimed! Seat \(seat + 1) gets another turn."
             } else {
@@ -523,7 +615,10 @@ public enum RoomRulesEngine {
             return .success(next)
 
         case .checkers:
-            guard let from = move.from, let to = move.to else { return .failure(.invalidMove("Select piece and square.")) }
+            guard let from = move.from, let to = move.to,
+                  next.boardCells.indices.contains(from), next.boardCells.indices.contains(to) else {
+                return .failure(.invalidMove("Select valid piece and square."))
+            }
             let moves = checkersMoves(cells: next.boardCells, from: from, seat: seat)
             guard let chosen = moves.first(where: { $0.to == to }) else {
                 return .failure(.invalidMove("Illegal Checkers move."))
@@ -553,8 +648,11 @@ public enum RoomRulesEngine {
 
         case .backgammon:
             if let roll = move.diceRoll, move.to == nil {
-                let d1 = roll / 10 > 0 ? roll / 10 : Int.random(in: 1...6)
-                let d2 = roll % 10 > 0 ? roll % 10 : Int.random(in: 1...6)
+                let d1 = roll / 10
+                let d2 = roll % 10
+                guard (1...6).contains(d1), (1...6).contains(d2) else {
+                    return .failure(.invalidMove("Backgammon dice must each be between 1 and 6."))
+                }
                 next.lastDice = d1 == d2 ? [d1, d1, d1, d1] : [d1, d2]
                 next.extraData["needsRoll"] = 0
                 if !hasBackgammonLegalMoves(snapshot: next) {
@@ -576,6 +674,7 @@ public enum RoomRulesEngine {
             let dir = seat == 0 ? 1 : -1
             let usedDie: Int
             if (next.extraData[barKey] ?? 0) > 0 && move.from == nil {
+                guard (0..<24).contains(to) else { return .failure(.invalidMove("Bar entry destination is out of range.")) }
                 let d = seat == 0 ? (to + 1) : (24 - to)
                 guard let idx = next.lastDice.firstIndex(of: d), canLandBackgammon(cells: next.boardCells, point: to, seat: seat) else {
                     return .failure(.invalidMove("Must enter from Bar using an available die."))
@@ -584,6 +683,9 @@ public enum RoomRulesEngine {
                 next.extraData[barKey] = (next.extraData[barKey] ?? 1) - 1
             } else {
                 guard let from = move.from, from >= 0, from < 24 else { return .failure(.invalidMove("Select a point.")) }
+                guard (0..<24).contains(to) || to == (seat == 0 ? 24 : -1) else {
+                    return .failure(.invalidMove("Backgammon destination is out of range."))
+                }
                 let diff = (to - from) * dir
                 guard diff > 0 else { return .failure(.invalidMove("Checkers move forward only.")) }
                 if to == 24 || to == -1 {
@@ -633,7 +735,10 @@ public enum RoomRulesEngine {
             return .success(next)
 
         case .foxAndGeese:
-            guard let from = move.from, let to = move.to else { return .failure(.invalidMove("Select piece and destination.")) }
+            guard let from = move.from, let to = move.to,
+                  next.boardCells.indices.contains(from), next.boardCells.indices.contains(to) else {
+                return .failure(.invalidMove("Select valid piece and destination cells."))
+            }
             let moves = foxAndGeeseMoves(cells: next.boardCells, from: from, seat: seat)
             guard let chosen = moves.first(where: { $0.to == to }) else {
                 return .failure(.invalidMove("Illegal Fox & Geese move."))
@@ -658,7 +763,7 @@ public enum RoomRulesEngine {
 
     // MARK: - AI Move Picker
     public static func pickAIMove(for snapshot: RoomStateSnapshot) -> RoomMove? {
-        guard snapshot.winnerSeat == nil else { return nil }
+        guard isValidSnapshot(snapshot), !snapshot.isFinished else { return nil }
         let seat = snapshot.currentSeat
         let seq = snapshot.turnSequence + 1
 

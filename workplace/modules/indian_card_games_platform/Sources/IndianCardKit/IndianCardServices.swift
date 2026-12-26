@@ -1,4 +1,12 @@
 import Foundation
+#if canImport(StoreKit)
+import StoreKit
+#endif
+
+private final class CardQuotaLock: @unchecked Sendable {
+    static let shared = CardQuotaLock()
+    let lock = NSLock()
+}
 
 public struct DailyPlayQuotaManager: @unchecked Sendable {
     public static let maxFreePlaysPerGamePerDay = 3
@@ -9,7 +17,11 @@ public struct DailyPlayQuotaManager: @unchecked Sendable {
         let c = cal.dateComponents([.year, .month, .day], from: date)
         return "chakra.quota.\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
     }
-    public func playsUsedToday(for gameID: String, on date: Date = Date()) -> Int { defaults.integer(forKey: key(for: gameID, on: date)) }
+    public func playsUsedToday(for gameID: String, on date: Date = Date()) -> Int {
+        CardQuotaLock.shared.lock.lock()
+        defer { CardQuotaLock.shared.lock.unlock() }
+        return defaults.integer(forKey: key(for: gameID, on: date))
+    }
     public func remainingPlays(for entry: IndianCardGameEntry, isProUnlocked: Bool, on date: Date = Date()) -> Int {
         if isProUnlocked || entry.tier == .paid { return isProUnlocked ? .max : 0 }
         return max(0, Self.maxFreePlaysPerGamePerDay - playsUsedToday(for: entry.id, on: date))
@@ -17,9 +29,26 @@ public struct DailyPlayQuotaManager: @unchecked Sendable {
     public func canPlay(_ entry: IndianCardGameEntry, isProUnlocked: Bool, on date: Date = Date()) -> Bool {
         isProUnlocked || (entry.tier == .free && playsUsedToday(for: entry.id, on: date) < Self.maxFreePlaysPerGamePerDay)
     }
+
+    public func consumePlay(for entry: IndianCardGameEntry, isProUnlocked: Bool, on date: Date = Date()) -> Bool {
+        if isProUnlocked { return true }
+        guard entry.tier == .free else { return false }
+        CardQuotaLock.shared.lock.lock()
+        defer { CardQuotaLock.shared.lock.unlock() }
+        let k = key(for: entry.id, on: date)
+        let used = defaults.integer(forKey: k)
+        guard used < Self.maxFreePlaysPerGamePerDay else { return false }
+        defaults.set(used + 1, forKey: k)
+        return true
+    }
+
     public func recordPlay(for gameID: String, on date: Date = Date()) {
+        CardQuotaLock.shared.lock.lock()
+        defer { CardQuotaLock.shared.lock.unlock() }
         let k = key(for: gameID, on: date)
-        defaults.set(defaults.integer(forKey: k) + 1, forKey: k)
+        let used = defaults.integer(forKey: k)
+        guard used < Self.maxFreePlaysPerGamePerDay else { return }
+        defaults.set(used + 1, forKey: k)
     }
 }
 
@@ -62,20 +91,99 @@ public enum EntitlementTier: String, Sendable, Codable { case free, pro }
 
 public enum StoreKit2ProductCatalog {
     public static let proMonthlyID = "com.neutronbinary.chakra.pro.monthly"
+    public static let proAnnualID = "com.neutronbinary.chakra.pro.annual"
     public static let proLifetimeID = "com.neutronbinary.chakra.pro.lifetime"
 }
 
-@MainActor
-public final class StoreKit2EntitlementService: ObservableObject {
-    @Published public private(set) var tier: EntitlementTier
-    private let defaults: UserDefaults
-    private let key = "chakra.entitlement.tier"
-    public init(defaults: UserDefaults = .standard) {
-        self.defaults = defaults
-        let raw = defaults.string(forKey: key) ?? EntitlementTier.free.rawValue
-        self.tier = EntitlementTier(rawValue: raw) ?? .free
+public actor StoreKit2EntitlementService {
+    public static let proProductIDs: [String] = [
+        StoreKit2ProductCatalog.proMonthlyID,
+        StoreKit2ProductCatalog.proAnnualID,
+        StoreKit2ProductCatalog.proLifetimeID,
+    ]
+
+    private var tier: EntitlementTier
+    private var updatesTask: Task<Void, Never>?
+
+    public init() { self.tier = .free }
+
+    deinit { updatesTask?.cancel() }
+
+    public func currentTier() -> EntitlementTier { tier }
+
+    public func startTransactionListener(onEntitlementUpdated: @escaping @Sendable (EntitlementTier) -> Void) {
+        #if canImport(StoreKit)
+        updatesTask?.cancel()
+        updatesTask = Task {
+            for await verification in Transaction.updates {
+                guard case .verified(let transaction) = verification else { continue }
+                await transaction.finish()
+                let updatedTier = await self.refreshEntitlements()
+                onEntitlementUpdated(updatedTier)
+            }
+        }
+        #endif
     }
-    public var isProUnlocked: Bool { tier == .pro }
-    public func activatePro() { tier = .pro; defaults.set(tier.rawValue, forKey: key) }
-    public func restoreFreeForTesting() { tier = .free; defaults.set(tier.rawValue, forKey: key) }
+
+    @discardableResult
+    public func refreshEntitlements() async -> EntitlementTier {
+        #if canImport(StoreKit)
+        for await verification in Transaction.currentEntitlements {
+            if case .verified(let transaction) = verification,
+               Self.proProductIDs.contains(transaction.productID),
+               transaction.revocationDate == nil {
+                tier = .pro
+                return .pro
+            }
+        }
+        #endif
+        tier = .free
+        return tier
+    }
+
+    public func purchasePro() async -> (tier: EntitlementTier, message: String) {
+        #if canImport(StoreKit)
+        do {
+            let products = try await Product.products(for: Self.proProductIDs)
+            guard let product = products.first else {
+                let currentTier = await refreshEntitlements()
+                return (currentTier, "No Pro products are currently available from the App Store.")
+            }
+            let result = try await product.purchase()
+            switch result {
+            case .success(let verification):
+                guard case .verified(let transaction) = verification else {
+                    return (tier, "Purchase could not be verified by the App Store.")
+                }
+                guard Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil else {
+                    await transaction.finish()
+                    return (await refreshEntitlements(), "Purchase is not an active Chakra Pro entitlement.")
+                }
+                tier = .pro
+                await transaction.finish()
+                return (.pro, "Payment verified — Chakra Pro is now active!")
+            case .pending:
+                return (tier, "Payment pending approval — Pro will activate automatically once approved.")
+            case .userCancelled:
+                return (tier, "Purchase cancelled.")
+            @unknown default:
+                return (tier, "Unknown StoreKit purchase state.")
+            }
+        } catch {
+            return (tier, "StoreKit error: \(error.localizedDescription)")
+        }
+        #else
+        return (tier, "StoreKit is unavailable on this platform.")
+        #endif
+    }
+
+    public func restorePurchases() async -> (tier: EntitlementTier, message: String) {
+        #if canImport(StoreKit)
+        try? await AppStore.sync()
+        let updated = await refreshEntitlements()
+        return (updated, updated == .pro ? "Chakra Pro purchases restored!" : "No active Chakra Pro purchases found.")
+        #else
+        return (tier, "StoreKit restore is unavailable on this platform.")
+        #endif
+    }
 }

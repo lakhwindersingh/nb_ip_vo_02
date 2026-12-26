@@ -9,13 +9,25 @@ final class ChakraAccessState: ObservableObject {
     @Published var activeGame: IndianCardGameEntry? = nil
     @Published var paywallGame: IndianCardGameEntry? = nil
     @Published var quota = DailyPlayQuotaManager()
-    @Published var entitlement = StoreKit2EntitlementService()
+    @Published var isPro: Bool = false
+    @Published var isProcessingPurchase: Bool = false
+    @Published var purchaseStatus: String? = nil
+    private let storeKit = StoreKit2EntitlementService()
 
-    var isPro: Bool { entitlement.isProUnlocked }
+    init() {
+        Task {
+            let tier = await storeKit.refreshEntitlements()
+            self.isPro = (tier == .pro)
+            await storeKit.startTransactionListener { [weak self] updatedTier in
+                Task { @MainActor in
+                    self?.isPro = (updatedTier == .pro)
+                }
+            }
+        }
+    }
 
     func launchGame(_ entry: IndianCardGameEntry) {
-        if quota.canPlay(entry, isProUnlocked: isPro) {
-            quota.recordPlay(for: entry.id)
+        if quota.consumePlay(for: entry, isProUnlocked: isPro) {
             activeGame = entry
         } else {
             paywallGame = entry
@@ -34,9 +46,27 @@ final class ChakraAccessState: ObservableObject {
         stats.save()
     }
 
-    func unlockPro() {
-        entitlement.activatePro()
-        if let pending = paywallGame {
+    func unlockPro() async {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        let result = await storeKit.purchasePro()
+        isPro = (result.tier == .pro)
+        purchaseStatus = result.message
+        isProcessingPurchase = false
+        if isPro, let pending = paywallGame {
+            paywallGame = nil
+            activeGame = pending
+        }
+    }
+
+    func restorePurchases() async {
+        guard !isProcessingPurchase else { return }
+        isProcessingPurchase = true
+        let result = await storeKit.restorePurchases()
+        isPro = (result.tier == .pro)
+        purchaseStatus = result.message
+        isProcessingPurchase = false
+        if isPro, let pending = paywallGame {
             paywallGame = nil
             activeGame = pending
         }
@@ -441,10 +471,30 @@ struct ChakraPaywallSheet: View {
                 Text("Unlock Chakra Pro").font(.title2.bold())
                 Text("Free Tier allows 3 plays/day on free decks. Activate Chakra Pro to unlock all 16 Mughal Ganjifa, Dashabatar & Odishan Ganjapa decks with unlimited daily play.")
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.horizontal)
-                Button("Activate Chakra Pro (StoreKit 2)") {
-                    access.unlockPro()
-                    dismiss()
-                }.buttonStyle(ChakraPrimaryButtonStyle())
+                if let status = access.purchaseStatus {
+                    Text(status)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                Button {
+                    Task { await access.unlockPro() }
+                } label: {
+                    if access.isProcessingPurchase {
+                        ProgressView().tint(.white).frame(maxWidth: .infinity)
+                    } else {
+                        Text("Upgrade to Chakra Pro (StoreKit 2)").frame(maxWidth: .infinity)
+                    }
+                }
+                .disabled(access.isProcessingPurchase)
+                .buttonStyle(ChakraPrimaryButtonStyle())
+
+                Button("Restore Purchases") {
+                    Task { await access.restorePurchases() }
+                }
+                .disabled(access.isProcessingPurchase)
+                .buttonStyle(ChakraSecondaryButtonStyle())
+
                 Button("Not Now") { dismiss() }.buttonStyle(ChakraSecondaryButtonStyle())
             }
             .padding()

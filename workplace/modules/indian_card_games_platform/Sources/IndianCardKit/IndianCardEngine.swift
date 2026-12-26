@@ -80,28 +80,28 @@ public struct GanjifaCard: Sendable, Hashable, Identifiable {
     public var power: Int { rank.effectivePower(polarity: suit.polarity) }
 }
 
-public enum ChakraRoundLength: String, CaseIterable, Identifiable, Sendable {
+public enum ChakraRoundLength: String, CaseIterable, Identifiable, Sendable, Codable {
     case quick12 = "Quick (12)"
     case standard24 = "Standard (24)"
     case fullDeck = "Full Deck"
     public var id: String { rawValue }
 }
 
-public enum ChakraDayNightMode: String, CaseIterable, Identifiable, Sendable {
+public enum ChakraDayNightMode: String, CaseIterable, Identifiable, Sendable, Codable {
     case auto = "Auto"
     case daytime = "Day (Surkh)"
     case nighttime = "Night (Safed)"
     public var id: String { rawValue }
 }
 
-public enum ChakraPlayMode: String, CaseIterable, Identifiable, Sendable {
+public enum ChakraPlayMode: String, CaseIterable, Identifiable, Sendable, Codable {
     case vsAI = "Vs AI"
     case passAndPlay = "Pass & Play"
     case p2pNearby = "P2P Nearby"
     public var id: String { rawValue }
 }
 
-public struct ChakraGameSettings: Sendable, Equatable {
+public struct ChakraGameSettings: Sendable, Equatable, Codable {
     public var customSeatCount: Int?
     public var roundLength: ChakraRoundLength
     public var dayNightMode: ChakraDayNightMode
@@ -131,6 +131,8 @@ public struct ChakraGameSettings: Sendable, Equatable {
 
 public struct ChakraMatchSpec: Sendable {
     public let puzzleID: String
+    public let level: DifficultyLevel
+    public let seed: UInt64
     public let suits: [GanjifaSuit]
     public let allCards: [GanjifaCard]
     public let hands: [[GanjifaCard]]
@@ -282,6 +284,8 @@ public enum ChakraLibrary {
 
         return ChakraMatchSpec(
             puzzleID: entry.id,
+            level: level,
+            seed: seed,
             suits: fullSuits,
             allCards: dealtCards,
             hands: hands,

@@ -13,6 +13,9 @@ import Testing
 
         for level in DifficultyLevel.allCases {
             let spec = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42)
+            let repeated = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42)
+            #expect(spec.seed == 42)
+            #expect(spec.hands.map { $0.map(\.id) } == repeated.hands.map { $0.map(\.id) })
             #expect(spec.hands.count == entry.seatCount)
             #expect(spec.hands.allSatisfy { !$0.isEmpty })
             #expect(spec.suits.count == entry.suitCount)
@@ -31,4 +34,61 @@ import Testing
             #expect(lead != nil)
         }
     }
+}
+
+@Test func freePlayQuotaPersistsAndConsumesAtomically() {
+    let suiteName = "chakra.quota.tests.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let entry = IndianCardCatalog.shared.entries.first { $0.tier == .free }!
+    let date = Date(timeIntervalSince1970: 1_735_689_600)
+    let quota = DailyPlayQuotaManager(defaults: defaults)
+
+    for _ in 0..<DailyPlayQuotaManager.maxFreePlaysPerGamePerDay {
+        #expect(quota.consumePlay(for: entry, isProUnlocked: false, on: date))
+    }
+    #expect(!quota.consumePlay(for: entry, isProUnlocked: false, on: date))
+    #expect(DailyPlayQuotaManager(defaults: defaults).remainingPlays(for: entry, isProUnlocked: false, on: date) == 0)
+    #expect(quota.remainingPlays(for: entry, isProUnlocked: false, on: date.addingTimeInterval(86_400)) == 3)
+}
+
+@Test func nearbyMatchPayloadRoundTripsVersionedSettingsAndSnapshot() throws {
+    let entry = IndianCardCatalog.shared.entries[0]
+    let settings = ChakraGameSettings(customSeatCount: 4, roundLength: .standard24, dayNightMode: .nighttime, playMode: .p2pNearby)
+    let spec = ChakraLibrary.matchSpec(for: entry, level: .intermediate, seed: 123, settings: settings)
+    let snapshot = ChakraMatchSnapshot(
+        hands: spec.hands.map { $0.map(\.id) },
+        trickWins: Array(repeating: 0, count: spec.seatCount),
+        currentTrick: [],
+        playedCardIDs: [],
+        currentTurnSeat: spec.openingSeat,
+        sequence: 0,
+        mistakes: 0,
+        hintsUsed: 0,
+        elapsedSeconds: 0,
+        solved: false,
+        isLost: false
+    )
+    let message = ChakraP2PMessage(
+        kind: .matchStart,
+        seat: 0,
+        seed: spec.seed,
+        gameID: entry.id,
+        level: spec.level.rawValue,
+        settings: settings,
+        snapshot: snapshot,
+        seatAssignments: ["host": 0, "client": 1]
+    )
+    let data = try JSONEncoder().encode(message)
+    let decoded = try JSONDecoder().decode(ChakraP2PMessage.self, from: data)
+    #expect(decoded.protocolVersion == 2)
+    #expect(decoded.settings == settings)
+    #expect(decoded.snapshot?.hands == snapshot.hands)
+    #expect(decoded.snapshot?.currentTurnSeat == spec.openingSeat)
+    #expect(decoded.seatAssignments == ["host": 0, "client": 1])
+}
+
+@Test func entitlementServiceStartsWithoutLocalProGrant() async {
+    let service = StoreKit2EntitlementService()
+    #expect(await service.currentTier() == .free)
 }

@@ -952,14 +952,16 @@ public enum PlayableLibrary {
         case .beginner:
             let edges = [
                 GridEdge(GridCoord(0, 0), GridCoord(0, 1)),
-                GridEdge(GridCoord(0, 1), GridCoord(1, 1)),
+                GridEdge(GridCoord(0, 1), GridCoord(0, 2)),
+                GridEdge(GridCoord(0, 2), GridCoord(1, 2)),
+                GridEdge(GridCoord(1, 2), GridCoord(1, 1)),
                 GridEdge(GridCoord(1, 1), GridCoord(1, 0)),
                 GridEdge(GridCoord(1, 0), GridCoord(0, 0)),
             ]
             base = SlitherlinkSpec(
                 rows: 2, cols: 2,
-                clues: [GridCoord(0, 0): 4, GridCoord(0, 1): 1, GridCoord(1, 0): 1],
-                initialEdges: [edges[0], edges[3]],
+                clues: [GridCoord(0, 0): 3, GridCoord(0, 1): 3],
+                initialEdges: [edges[0], edges[5]],
                 solutionEdges: edges
             )
         case .intermediate:

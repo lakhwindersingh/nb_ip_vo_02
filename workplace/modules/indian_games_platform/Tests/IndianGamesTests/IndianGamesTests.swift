@@ -39,3 +39,86 @@ import Testing
         }
     }
 }
+
+@Test func freePlayQuotaPersistsPerGameAndDate() {
+    let suiteName = "varga.quota.tests.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let catalog = IndianCatalog.shared
+    let freeEntry = catalog.entries.first { $0.tier == .free }!
+    let otherFreeEntry = catalog.entries.first { $0.tier == .free && $0.id != freeEntry.id }!
+    let date = Date(timeIntervalSince1970: 1_735_689_600)
+    let quota = DailyPlayQuotaManager(defaults: defaults)
+
+    for _ in 0..<DailyPlayQuotaManager.freeDailyLimitPerGame {
+        #expect(quota.consumePlay(for: freeEntry, entitlement: .free, on: date))
+    }
+    #expect(!quota.consumePlay(for: freeEntry, entitlement: .free, on: date))
+    #expect(DailyPlayQuotaManager(defaults: defaults).remainingPlays(for: freeEntry, entitlement: .free, on: date) == 0)
+    #expect(quota.remainingPlays(for: otherFreeEntry, entitlement: .free, on: date) == 3)
+    #expect(quota.remainingPlays(for: freeEntry, entitlement: .free, on: date.addingTimeInterval(86_400)) == 3)
+    #expect(quota.consumePlay(for: freeEntry, entitlement: .pro, on: date))
+}
+
+@Test func entitlementServiceStartsFreeWithoutTestUnlock() async {
+    let service = StoreKit2EntitlementService()
+    #expect(await service.currentTier() == .free)
+}
+
+@Test func graphWarAIProducesLegalDifficultyAwareMoves() {
+    let nonGraphIDs: Set<String> = [
+        "chaturanga", "ashtapada", "dasapada", "chomal_ishto",
+        "pachisi", "chaupar", "dayakattai", "gyan_chauper",
+        "pallanguzhi", "carrom_strike",
+    ]
+    for entry in IndianCatalog.shared.entries where !nonGraphIDs.contains(entry.id) {
+        for level in DifficultyLevel.allCases {
+            let spec = IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: 42)
+            guard let move = GraphWarAI.chooseMove(spec: spec, owners: spec.initialOwners, level: level, seed: 42) else {
+                Issue.record("AI produced no opening move for \(entry.id) at \(level).")
+                continue
+            }
+            #expect(spec.initialOwners[move.from] == 2)
+            #expect(spec.initialOwners[move.to] == 0)
+            if let captured = move.capturedNode {
+                #expect(spec.initialOwners[captured] == 1)
+            } else {
+                #expect(spec.edges.contains { ($0.0 == move.from && $0.1 == move.to) || ($0.1 == move.from && $0.0 == move.to) })
+            }
+        }
+    }
+}
+
+@Test func graphWarAIHonorsForcedCaptureContinuation() {
+    let spec = GraphWarSpec(
+        puzzleID: "test_chain",
+        nodes: (0..<3).map { BoardNode(id: $0, x: Double($0) / 2, y: 0.5) },
+        edges: [(0, 2)],
+        jumps: [JumpTriple(0, 1, 2)],
+        initialOwners: [2, 1, 0],
+        initialDropReserve: 0,
+        isHuntGame: false,
+        captureTargetToWin: 0,
+        isConcentricCircle: false,
+        ringCount: 0
+    )
+    #expect(GraphWarAI.chooseMove(spec: spec, owners: [2, 1, 0], level: .expert, forcedFrom: 0) == GraphWarAIMove(from: 0, to: 2, capturedNode: 1))
+}
+
+@Test func higherGraphWarDifficultyFindsImmediateAlignment() {
+    let spec = GraphWarSpec(
+        puzzleID: "tant_fant",
+        nodes: (0..<9).map { BoardNode(id: $0, x: Double($0 % 3) / 2, y: Double($0 / 3) / 2) },
+        edges: [(3, 4), (3, 2)],
+        jumps: [],
+        initialOwners: [],
+        initialDropReserve: 0,
+        isHuntGame: false,
+        captureTargetToWin: 0,
+        isConcentricCircle: false,
+        ringCount: 0
+    )
+    let owners = [2, 2, 0, 2, 0, 0, 1, 1, 0]
+    #expect(GraphWarAI.chooseMove(spec: spec, owners: owners, level: .beginner)?.to == 4)
+    #expect(GraphWarAI.chooseMove(spec: spec, owners: owners, level: .intermediate)?.to == 2)
+}

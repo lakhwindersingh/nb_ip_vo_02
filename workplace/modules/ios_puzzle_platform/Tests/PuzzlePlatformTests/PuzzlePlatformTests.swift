@@ -50,11 +50,13 @@ private func makeStandard9x9() -> [[Int]] {
         [4, 3, 2, 1],
     ]
     #expect(NumberGridValidators.validateLatinSquare(latin).valid)
+    #expect(!NumberGridValidators.validateLatinSquare([[1, 2], [2]]).valid)
 
     let base = makeStandard9x9()
     let cages = [(3, [GridCoord(0, 0), GridCoord(0, 1)]), (42, (2..<9).map { GridCoord(0, $0) })]
     #expect(NumberGridValidators.validateKillerSudoku(grid: base, cages: cages).valid)
     #expect(!NumberGridValidators.validateKillerSudoku(grid: base, cages: [(99, [GridCoord(0, 0), GridCoord(0, 1)])]).valid)
+    #expect(!NumberGridValidators.validateKillerSudoku(grid: base, cages: [(3, [GridCoord(-1, 0)])]).valid)
 
     #expect(NumberGridValidators.validateKakuro(runs: [(3, [1, 2]), (24, [7, 8, 9])]).valid)
     #expect(!NumberGridValidators.validateKakuro(runs: [(4, [2, 2])]).valid)
@@ -66,11 +68,14 @@ private func makeStandard9x9() -> [[Int]] {
         (4, "=", [GridCoord(1, 1)]),
     ]
     #expect(NumberGridValidators.validateKenKen(grid: latin, cages: kenkenCages).valid)
+    #expect(!NumberGridValidators.validateKenKen(grid: latin, cages: [(1, "+", [GridCoord(4, 0)])]).valid)
 
     #expect(NumberGridValidators.validateFutoshiki(grid: latin, inequalities: [(GridCoord(0, 0), "<", GridCoord(0, 1))]).valid)
     #expect(!NumberGridValidators.validateFutoshiki(grid: latin, inequalities: [(GridCoord(0, 0), ">", GridCoord(0, 1))]).valid)
+    #expect(!NumberGridValidators.validateFutoshiki(grid: latin, inequalities: [(GridCoord(-1, 0), "<", GridCoord(0, 1))]).valid)
 
     #expect(NumberGridValidators.validateSkyscrapers(grid: latin, top: [3, 2, 2, 1], bottom: [1, 2, 2, 3], left: [4, 2, 2, 1], right: [1, 2, 2, 4]).valid)
+    #expect(!NumberGridValidators.validateSkyscrapers(grid: latin, top: [nil], bottom: [nil], left: [nil], right: [nil]).valid)
 }
 
 @Test func visualLoopAndSudokuVariantValidators() {
@@ -83,13 +88,18 @@ private func makeStandard9x9() -> [[Int]] {
         GridEdge(GridCoord(1, 1), GridCoord(1, 0)),
         GridEdge(GridCoord(1, 0), GridCoord(0, 0)),
     ]
-    #expect(VisualLoopValidators.validateSlitherlink(cellClues: [GridCoord(0, 0): 4, GridCoord(0, 1): 1], edges: loopEdges).valid)
+    #expect(VisualLoopValidators.validateSlitherlink(cellClues: [:], edges: loopEdges).valid)
+    #expect(!VisualLoopValidators.validateSlitherlink(cellClues: [GridCoord(0, 0): 4], edges: loopEdges).valid)
+    #expect(!VisualLoopValidators.validateSlitherlink(cellClues: [GridCoord(-1, 0): 2], edges: loopEdges).valid)
+    #expect(!VisualLoopValidators.validateSlitherlink(cellClues: [GridCoord(Int.max, 0): 0], edges: loopEdges).valid)
+    #expect(!VisualLoopValidators.validateNonogram(grid: [[1, 0], [1]], rowClues: [[1], [1]], colClues: [[2], [0]]).valid)
 
     let nurikabe = [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
     #expect(VisualLoopValidators.validateNurikabe(shaded: nurikabe, clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1]).valid)
     // Verify Nurikabe rejects shading a clue cell
     let badNurikabe = [[1, 1, 0], [1, 1, 1], [0, 1, 0]]
     #expect(!VisualLoopValidators.validateNurikabe(shaded: badNurikabe, clues: [GridCoord(0, 0): 1, GridCoord(0, 2): 1, GridCoord(2, 0): 1, GridCoord(2, 2): 1]).valid)
+    #expect(!VisualLoopValidators.validateNurikabe(shaded: nurikabe, clues: [GridCoord(3, 0): 1]).valid)
 
     let islands = [GridCoord(0, 0): 2, GridCoord(0, 2): 3, GridCoord(2, 2): 1]
     let bridges = [(GridCoord(0, 0), GridCoord(0, 2), 2), (GridCoord(0, 2), GridCoord(2, 2), 1)]
@@ -103,6 +113,7 @@ private func makeStandard9x9() -> [[Int]] {
     }
     #expect(SudokuVariantValidators.validateJigsawSudoku(grid: base, regions: regions).valid)
     #expect(!SudokuVariantValidators.validateSudokuX(base).valid)
+    #expect(!SudokuVariantValidators.validateSudokuX([[1], [2]]).valid)
     #expect(!SudokuVariantValidators.validateSamuraiSudoku(["tl": base, "tr": base, "center": base, "bl": base, "br": base]).valid)
 }
 

@@ -6,6 +6,7 @@ public struct ChakraGameHostView: View {
     @State private var level: DifficultyLevel
     @State private var settings = ChakraGameSettings()
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
+    @State private var pendingSnapshot: ChakraMatchSnapshot?
     @State private var showSettings = false
     @State private var showP2PLobby = false
     @StateObject private var p2p = ChakraP2PService()
@@ -37,6 +38,7 @@ public struct ChakraGameHostView: View {
                     Image(systemName: "slider.horizontal.3")
                 }
                 .buttonStyle(ChakraSecondaryButtonStyle())
+                .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
 
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
@@ -45,14 +47,15 @@ public struct ChakraGameHostView: View {
                     }
                 }
                 .buttonStyle(ChakraSecondaryButtonStyle())
+                .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
             }
             .padding(.horizontal, 10)
 
             let spec = ChakraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
-            ChakraTableView(entry: entry, spec: spec, settings: settings, p2p: p2p) { won, secs in
+            ChakraTableView(entry: entry, spec: spec, settings: settings, p2p: p2p, initialSnapshot: pendingSnapshot) { won, secs in
                 onMatchComplete?(level, won, secs)
             }
-            .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)")
+            .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)-\(settings.showHukmBadges)-\(settings.dimIllegalCards)-\(settings.strictRevokeGuard)-\(pendingSnapshot?.sequence ?? 0)")
 
             Spacer(minLength: 0)
         }
@@ -69,9 +72,35 @@ public struct ChakraGameHostView: View {
             }
         }
         .onAppear {
-            p2p.onMessageReceived = { msg in
-                if msg.kind == .resetRound, let s = msg.seed {
-                    puzzleSeed = s
+            p2p.onMessageReceived = { msg, _, senderSeat in
+                guard senderSeat == 0 else { return }
+                switch msg.kind {
+                case .resetRound:
+                    guard msg.seat == 0, let seed = msg.seed else { return }
+                    pendingSnapshot = nil
+                    puzzleSeed = seed
+                case .matchStart:
+                    guard msg.protocolVersion == 2,
+                          msg.seat == 0,
+                          msg.gameID == entry.id,
+                          let seed = msg.seed,
+                          let rawLevel = msg.level,
+                          let newLevel = DifficultyLevel(rawValue: rawLevel),
+                          let newSettings = msg.settings,
+                          let snapshot = msg.snapshot,
+                          let seatAssignments = msg.seatAssignments,
+                          seatAssignments[p2p.localPeerName] == p2p.localSeatIndex,
+                          Set(seatAssignments.values).count == seatAssignments.count,
+                          seatAssignments.values.allSatisfy({ (0..<snapshot.hands.count).contains($0) }),
+                          newSettings.customSeatCount.map({ (2...5).contains($0) }) ?? true else { return }
+                    var synchronizedSettings = newSettings
+                    synchronizedSettings.playMode = .p2pNearby
+                    level = newLevel
+                    settings = synchronizedSettings
+                    puzzleSeed = seed
+                    pendingSnapshot = snapshot
+                case .seatAssignment, .playCard, .snapshotRequest:
+                    break
                 }
             }
         }
@@ -106,15 +135,19 @@ public struct ChakraTableView: View {
     @State private var status: String
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
+    @State private var turnSequence: UInt64 = 0
+    @State private var didApplyInitialSnapshot = false
 
     private let maxHints = 10
     private let maxMistakes = 5
+    public let initialSnapshot: ChakraMatchSnapshot?
 
-    public init(entry: IndianCardGameEntry, spec: ChakraMatchSpec, settings: ChakraGameSettings = ChakraGameSettings(), p2p: ChakraP2PService, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianCardGameEntry, spec: ChakraMatchSpec, settings: ChakraGameSettings = ChakraGameSettings(), p2p: ChakraP2PService, initialSnapshot: ChakraMatchSnapshot? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
         self.settings = settings
         self.p2p = p2p
+        self.initialSnapshot = initialSnapshot
         self.onComplete = onComplete
         _hands = State(initialValue: spec.hands)
         _trickWins = State(initialValue: Array(repeating: 0, count: spec.seatCount))
@@ -287,12 +320,14 @@ public struct ChakraTableView: View {
                 HStack(spacing: 8) {
                     Button("Reset") {
                         resetMatch()
-                    }.buttonStyle(ChakraSecondaryButtonStyle())
+                    }
+                    .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
+                    .buttonStyle(ChakraSecondaryButtonStyle())
 
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyHint()
                     }
-                    .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost)
+                    .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
                     .buttonStyle(ChakraSecondaryButtonStyle())
                 }
 
@@ -304,21 +339,141 @@ public struct ChakraTableView: View {
             }
         }
         .onAppear {
+            p2p.maximumRemoteSeats = max(1, spec.seatCount - 1)
             if settings.playMode == .vsAI && spec.openingSeat != 0 && currentTrick.isEmpty && playedIDs.isEmpty {
                 runAITurns(startingAt: spec.openingSeat)
             } else if settings.playMode == .p2pNearby {
-                p2p.onMessageReceived = { msg in
-                    handleP2PMessage(msg)
+                p2p.onCardMessageReceived = { msg, peerName, senderSeat in
+                    handleP2PMessage(msg, senderPeerName: peerName, senderSeat: senderSeat)
+                }
+                if p2p.isHosting {
+                    p2p.onPeerConnected = { peerName, _ in
+                        sendMatchStart(to: peerName)
+                    }
+                    if !p2p.connectedPeers.isEmpty {
+                        sendMatchStart()
+                    }
+                    let connectedHumanSeats = p2p.connectedPeers.count + 1
+                    if currentTurnSeat >= connectedHumanSeats {
+                        runAITurns(startingAt: currentTurnSeat, humanLimit: connectedHumanSeats)
+                    }
+                }
+                if !didApplyInitialSnapshot, let initialSnapshot {
+                    if restoreSnapshot(initialSnapshot) {
+                        status = "Restored authoritative nearby match state."
+                    } else {
+                        status = "Received an invalid match snapshot; waiting for a fresh host state."
+                    }
+                    didApplyInitialSnapshot = true
                 }
             }
         }
-        .onDisappear { turnTask?.cancel(); turnTask = nil }
+        .onDisappear {
+            turnTask?.cancel(); turnTask = nil
+            p2p.onCardMessageReceived = nil
+            p2p.onPeerConnected = nil
+        }
+    }
+
+    private func sendMatchStart(to peerName: String? = nil) {
+        guard p2p.isHosting, settings.playMode == .p2pNearby else { return }
+        var wireSettings = settings
+        if wireSettings.dayNightMode == .auto {
+            let hour = Calendar.current.component(.hour, from: Date())
+            wireSettings.dayNightMode = (6..<18).contains(hour) ? .daytime : .nighttime
+        }
+        let snapshot = ChakraMatchSnapshot(
+            hands: hands.map { $0.map(\.id) },
+            trickWins: trickWins,
+            currentTrick: currentTrick.map { ChakraPlayedCardSnapshot(seat: $0.seat, cardID: $0.card.id) },
+            playedCardIDs: playedIDs.sorted(),
+            currentTurnSeat: currentTurnSeat,
+            sequence: turnSequence,
+            mistakes: mistakes,
+            hintsUsed: hintsUsed,
+            elapsedSeconds: elapsedNow(),
+            solved: solved,
+            isLost: isLost
+        )
+        let message = ChakraP2PMessage(
+            kind: .matchStart,
+            seat: 0,
+            seed: spec.seed,
+            protocolVersion: 1,
+            gameID: entry.id,
+            level: spec.level.rawValue,
+            settings: wireSettings,
+            snapshot: snapshot,
+            seatAssignments: p2p.seatAssignments
+        )
+        if let peerName {
+            p2p.send(message, toPeerNamed: peerName)
+        } else {
+            p2p.send(message)
+        }
+    }
+
+    private func restoreSnapshot(_ snapshot: ChakraMatchSnapshot) -> Bool {
+        let seatCount = spec.seatCount
+        let cardsByID = Dictionary(uniqueKeysWithValues: spec.allCards.map { ($0.id, $0) })
+        let allCardIDs = Set(cardsByID.keys)
+        let snapshotHandIDs = snapshot.hands.flatMap { $0 }
+        let handIDs = Set(snapshotHandIDs)
+        let playedCardIDs = Set(snapshot.playedCardIDs)
+        let trickCardIDs = snapshot.currentTrick.map(\.cardID)
+        guard snapshot.hands.count == seatCount,
+              snapshot.trickWins.count == seatCount,
+              snapshot.trickWins.allSatisfy({ (0...spec.allCards.count).contains($0) }),
+              (0..<seatCount).contains(snapshot.currentTurnSeat),
+              (0...maxMistakes).contains(snapshot.mistakes),
+              (0...maxHints).contains(snapshot.hintsUsed),
+              (0...(365 * 24 * 60 * 60)).contains(snapshot.elapsedSeconds),
+              !(snapshot.solved && snapshot.isLost),
+              snapshotHandIDs.count == handIDs.count,
+              snapshot.playedCardIDs.count == playedCardIDs.count,
+              handIDs.isDisjoint(with: playedCardIDs),
+              handIDs.union(playedCardIDs) == allCardIDs,
+              playedCardIDs.allSatisfy({ cardsByID[$0] != nil }),
+              snapshot.currentTrick.count < seatCount,
+              trickCardIDs.count == Set(trickCardIDs).count,
+              trickCardIDs.allSatisfy({ playedCardIDs.contains($0) }),
+              Set(snapshot.currentTrick.map(\.seat)).count == snapshot.currentTrick.count,
+              snapshot.currentTrick.allSatisfy({ (0..<seatCount).contains($0.seat) }),
+              snapshot.sequence == UInt64(playedCardIDs.count) else { return false }
+        let expectedPlayedCount = snapshot.trickWins.reduce(0, +) * seatCount + snapshot.currentTrick.count
+        guard expectedPlayedCount == playedCardIDs.count else { return false }
+        if let lastPlay = snapshot.currentTrick.last,
+           snapshot.currentTurnSeat != (lastPlay.seat + 1) % seatCount { return false }
+        let restoredHands = snapshot.hands.map { ids in ids.compactMap { cardsByID[$0] } }
+        let restoredTrick = snapshot.currentTrick.compactMap { play -> (seat: Int, card: GanjifaCard)? in
+            guard let card = cardsByID[play.cardID] else { return nil }
+            return (seat: play.seat, card: card)
+        }
+        guard restoredHands.map(\.count) == snapshot.hands.map(\.count),
+              restoredTrick.count == snapshot.currentTrick.count else { return false }
+        hands = restoredHands
+        trickWins = snapshot.trickWins
+        currentTrick = restoredTrick
+        playedIDs = playedCardIDs
+        currentTurnSeat = snapshot.currentTurnSeat
+        turnSequence = snapshot.sequence
+        mistakes = snapshot.mistakes
+        hintsUsed = snapshot.hintsUsed
+        solved = snapshot.solved
+        isLost = snapshot.isLost
+        hasRecorded = snapshot.solved || snapshot.isLost
+        isAITurn = false
+        passCurtainSeat = nil
+        startDate = Date().addingTimeInterval(TimeInterval(-snapshot.elapsedSeconds))
+        frozenSecs = snapshot.solved || snapshot.isLost ? snapshot.elapsedSeconds : nil
+        return true
     }
 
     private func resetMatch() {
         turnTask?.cancel(); turnTask = nil
         hands = spec.hands
         trickWins = Array(repeating: 0, count: spec.seatCount)
+        turnSequence = 0
         currentTrick = []; playedIDs = []; currentTurnSeat = spec.openingSeat
         passCurtainSeat = settings.playMode == .passAndPlay ? spec.openingSeat : nil
         mistakes = 0; hintsUsed = 0; hintedCardID = nil; isAITurn = false
@@ -327,6 +482,12 @@ public struct ChakraTableView: View {
         status = "\(spec.openingLeadNote) \(spec.openingSeat == 0 ? "You" : "Seat \(spec.openingSeat + 1)") lead\(spec.openingSeat == 0 ? "" : "s")."
         if settings.playMode == .vsAI && spec.openingSeat != 0 {
             runAITurns(startingAt: spec.openingSeat)
+        } else if settings.playMode == .p2pNearby && p2p.isHosting {
+            let connectedHumanSeats = p2p.connectedPeers.count + 1
+            if spec.openingSeat >= connectedHumanSeats {
+                runAITurns(startingAt: spec.openingSeat, humanLimit: connectedHumanSeats)
+            }
+            p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: spec.seed))
         }
     }
 
@@ -378,7 +539,7 @@ public struct ChakraTableView: View {
     }
 
     private func playHumanCard(_ card: GanjifaCard, seat: Int) {
-        guard currentTurnSeat == seat && !isAITurn && !solved && !isLost else { return }
+        guard hands.indices.contains(seat), currentTurnSeat == seat && !isAITurn && !solved && !isLost else { return }
         let legal = HukmCommandEngine.legalCards(in: hands[seat], ledSuit: ledSuit)
         if settings.strictRevokeGuard && !legal.contains(where: { $0.id == card.id }) {
             mistakes += 1
@@ -392,24 +553,62 @@ public struct ChakraTableView: View {
             return
         }
         hintedCardID = nil
+        turnSequence += 1
         hands[seat].removeAll { $0.id == card.id }
         playedIDs.insert(card.id)
         currentTrick.append((seat: seat, card: card))
         if settings.playMode == .p2pNearby {
-            p2p.send(ChakraP2PMessage(kind: .playCard, seat: seat, cardID: card.id))
+            p2p.send(ChakraP2PMessage(kind: .playCard, seat: seat, cardID: card.id, sequence: turnSequence))
         }
         advanceAfterPlay()
     }
 
-    private func handleP2PMessage(_ msg: ChakraP2PMessage) {
-        guard msg.kind == .playCard, let cid = msg.cardID, msg.seat != activeViewingSeat else { return }
-        if let card = hands[msg.seat].first(where: { $0.id == cid }) {
-            hands[msg.seat].removeAll { $0.id == cid }
-            playedIDs.insert(cid)
-            currentTrick.append((seat: msg.seat, card: card))
-            status = "Seat \(msg.seat + 1) played \(card.suit.name) \(card.rank.shortLabel)."
-            advanceAfterPlay()
+    private func handleP2PMessage(_ msg: ChakraP2PMessage, senderPeerName: String, senderSeat: Int?) {
+        guard msg.protocolVersion == 2 else { return }
+        if msg.kind == .snapshotRequest, p2p.isHosting {
+            guard let senderSeat, senderSeat > 0, msg.seat == senderSeat else { return }
+            sendMatchStart(to: senderPeerName)
+            return
         }
+        guard msg.kind == .playCard else { return }
+        if p2p.isHosting {
+            guard senderSeat == msg.seat else { return }
+        } else {
+            guard senderSeat == 0 else { return }
+        }
+        guard let cid = msg.cardID,
+              let sequence = msg.sequence,
+              hands.indices.contains(msg.seat),
+              let card = hands[msg.seat].first(where: { $0.id == cid }),
+              !playedIDs.contains(cid),
+              currentTurnSeat == msg.seat,
+              sequence == turnSequence + 1,
+              !solved, !isLost else {
+            if p2p.isHosting, let senderSeat, senderSeat > 0 {
+                sendMatchStart(to: senderPeerName)
+            } else if !p2p.isHosting {
+                p2p.send(ChakraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
+            }
+            return
+        }
+        let legal = HukmCommandEngine.legalCards(in: hands[msg.seat], ledSuit: ledSuit)
+        guard !settings.strictRevokeGuard || legal.contains(where: { $0.id == cid }) else {
+            if p2p.isHosting {
+                sendMatchStart(to: senderPeerName)
+            } else {
+                p2p.send(ChakraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
+            }
+            return
+        }
+        turnSequence = sequence
+        hands[msg.seat].removeAll { $0.id == cid }
+        playedIDs.insert(cid)
+        currentTrick.append((seat: msg.seat, card: card))
+        status = "Seat \(msg.seat + 1) played \(card.suit.name) \(card.rank.shortLabel)."
+        if p2p.isHosting {
+            p2p.send(ChakraP2PMessage(kind: .playCard, seat: msg.seat, cardID: cid, sequence: sequence))
+        }
+        advanceAfterPlay()
     }
 
     private func advanceAfterPlay() {
@@ -453,11 +652,12 @@ public struct ChakraTableView: View {
                 let led = currentTrick.first?.card.suit
                 let winPow = currentTrick.filter { $0.card.suit.id == led?.id }.map(\.card.power).max()
                 if let pick = HukmCommandEngine.bestPlay(hand: hands[s], ledSuit: led, currentWinningPower: winPow, playedIDs: playedIDs, allCards: spec.allCards) {
+                    turnSequence += 1
                     hands[s].removeAll { $0.id == pick.id }
                     playedIDs.insert(pick.id)
                     currentTrick.append((seat: s, card: pick))
                     if settings.playMode == .p2pNearby {
-                        p2p.send(ChakraP2PMessage(kind: .playCard, seat: s, cardID: pick.id))
+                        p2p.send(ChakraP2PMessage(kind: .playCard, seat: s, cardID: pick.id, sequence: turnSequence))
                     }
                     status = "Seat \(s + 1) played \(pick.suit.name) \(pick.rank.shortLabel)."
                 }

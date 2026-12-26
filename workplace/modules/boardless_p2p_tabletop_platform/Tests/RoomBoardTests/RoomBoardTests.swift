@@ -10,6 +10,7 @@ func all12BoardlessGamesInitializeValidateMovesAndHashDeterministically() throws
         let snap1 = RoomRulesEngine.initialSnapshot(gameID: meta.id, seatCount: meta.minPlayers, seed: 42)
         let snap2 = RoomRulesEngine.initialSnapshot(gameID: meta.id, seatCount: meta.minPlayers, seed: 42)
         #expect(snap1.stateHash == snap2.stateHash)
+        #expect(RoomRulesEngine.isValidSnapshot(snap1))
         #expect(!meta.howToPlaySteps.isEmpty)
         #expect(!meta.strategies.isEmpty)
         #expect(!meta.winCondition.isEmpty)
@@ -39,6 +40,98 @@ func roomP2PMessageCodableRoundTrip() throws {
     #expect(decoded.kind == .roomSnapshot)
     #expect(decoded.snapshot?.stateHash == snap.stateHash)
     #expect(decoded.snapshot?.seatCount == 4)
+    #expect(decoded.protocolVersion == 2)
+}
+
+@Test
+func snapshotHashCoversSeedDiceAndTerminalState() {
+    let initial = RoomRulesEngine.initialSnapshot(gameID: .backgammon, seatCount: 2, seed: 42)
+    var changed = initial
+    changed.seed += 1
+    #expect(changed.stateHash != initial.stateHash)
+    changed = initial
+    changed.lastDice = [2, 5]
+    #expect(changed.stateHash != initial.stateHash)
+    changed = initial
+    changed.winnerSeat = 1
+    #expect(changed.stateHash != initial.stateHash)
+    changed = initial
+    changed.isDraw = true
+    #expect(changed.stateHash != initial.stateHash)
+}
+
+@Test
+func invalidNetworkMovesAndSnapshotShapesAreRejected() {
+    let chinese = RoomRulesEngine.initialSnapshot(gameID: .chineseCheckers, seatCount: 2, seed: 7)
+    if case .success = RoomRulesEngine.applyMove(RoomMove(seat: 0, from: Int.max, to: 0, sequence: 1), to: chinese) {
+        Issue.record("Out-of-range Chinese Checkers move was accepted.")
+    }
+    var malformed = chinese
+    malformed.boardCells = []
+    #expect(!RoomRulesEngine.isValidSnapshot(malformed))
+    if case .success = RoomRulesEngine.applyMove(RoomMove(seat: 0, from: 0, to: 1, sequence: 1), to: malformed) {
+        Issue.record("Malformed board snapshot was accepted.")
+    }
+    let snakes = RoomRulesEngine.initialSnapshot(gameID: .snakesAndLadders, seatCount: 2, seed: 7)
+    if case .success = RoomRulesEngine.applyMove(RoomMove(seat: 0, diceRoll: 99, sequence: 1), to: snakes) {
+        Issue.record("Out-of-range dice roll was accepted.")
+    }
+}
+
+@Test
+func everyRoomGameAcceptsSeveralLegalStateTransitions() {
+    for metadata in RoomGameCatalog.allGames {
+        var state = RoomRulesEngine.initialSnapshot(gameID: metadata.id, seatCount: metadata.minPlayers, seed: 91)
+        var acceptedMoves = 0
+        for _ in 0..<4 where !state.isFinished {
+            guard let move = RoomRulesEngine.pickAIMove(for: state) else { break }
+            switch RoomRulesEngine.applyMove(move, to: state) {
+            case .success(let next):
+                state = next
+                acceptedMoves += 1
+                #expect(RoomRulesEngine.isValidSnapshot(state))
+            case .failure(let error):
+                Issue.record("AI transition failed for \(metadata.id.rawValue): \(error.localizedDescription)")
+            }
+        }
+        #expect(acceptedMoves > 0)
+    }
+}
+
+@Test
+func scoringGamesRepresentTiesAsDraws() {
+    var mancala = RoomRulesEngine.initialSnapshot(gameID: .mancala, seatCount: 2, seed: 1)
+    mancala.boardCells = [0, 0, 0, 0, 0, 1, 23, 0, 0, 0, 0, 0, 0, 24]
+    if case .success(let result) = RoomRulesEngine.applyMove(RoomMove(seat: 0, from: 5, sequence: 1), to: mancala) {
+        #expect(result.isDraw)
+        #expect(result.winnerSeat == nil)
+        #expect(result.isFinished)
+    } else {
+        Issue.record("A legal final Mancala move was rejected.")
+    }
+
+    var dots = RoomRulesEngine.initialSnapshot(gameID: .dotsAndBoxes, seatCount: 4, seed: 1)
+    dots.currentSeat = 3
+    dots.boardCells = [-1] + Array(repeating: 0, count: 4) + Array(repeating: 1, count: 4) + Array(repeating: 2, count: 4) + Array(repeating: 3, count: 3)
+    for row in 0...4 {
+        for col in 0..<4 {
+            let key = "h_\(row)_\(col)"
+            if key != "h_0_0" { dots.edgeOwners[key] = 0 }
+        }
+    }
+    for row in 0..<4 {
+        for col in 0...4 {
+            let key = "v_\(row)_\(col)"
+            dots.edgeOwners[key] = 0
+        }
+    }
+    #expect(RoomRulesEngine.isValidSnapshot(dots))
+    if case .success(let result) = RoomRulesEngine.applyMove(RoomMove(seat: 3, edgeKey: "h_0_0", sequence: 1), to: dots) {
+        #expect(result.isDraw)
+        #expect(result.winnerSeat == nil)
+    } else {
+        Issue.record("The final tied Dots-and-Boxes edge was rejected.")
+    }
 }
 
 @Test @MainActor
@@ -50,4 +143,7 @@ func roomBoardSessionSwitchesAcrossAll12Games() async throws {
         #expect(session.snapshot.gameID == meta.id)
         #expect(session.snapshot.turnSequence == 0)
     }
+    session.handleTap(cell: Int.max)
+    #expect(session.snapshot.turnSequence == 0)
+    #expect(session.errorBanner != nil)
 }

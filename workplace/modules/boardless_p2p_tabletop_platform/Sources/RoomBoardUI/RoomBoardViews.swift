@@ -94,17 +94,19 @@ public struct RoomBoardRootView: View {
             .tint(Color(red: 0.24, green: 0.34, blue: 0.68))
 
             if showSplash {
-                RoomBoardSplashView()
-                    .transition(.opacity)
-                    .zIndex(10)
+                RoomBoardSplashView {
+                    withAnimation(.easeOut(duration: 0.3)) { showSplash = false }
+                }
+                .transition(.opacity)
+                .zIndex(10)
             }
         }
         .sheet(isPresented: $showP2PSheet) {
             RoomBoardP2PLobbySheet(session: session)
         }
         .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                withAnimation(.easeOut(duration: 0.3)) { showSplash = false }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.4) {
+                withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
             }
         }
     }
@@ -182,6 +184,16 @@ public struct RoomBoardRootView: View {
                         ForEach(RoomBoardTheme.allCases) { th in
                             Text(th.rawValue).tag(th)
                         }
+                    }
+                    .pickerStyle(.menu)
+                    .modifier(RoomBoardControlPillModifier())
+
+                    Picker("Size", selection: $session.boardZoom) {
+                        Text("80%").tag(0.8)
+                        Text("90%").tag(0.9)
+                        Text("100%").tag(1.0)
+                        Text("115%").tag(1.15)
+                        Text("130%").tag(1.3)
                     }
                     .pickerStyle(.menu)
                     .modifier(RoomBoardControlPillModifier())
@@ -371,6 +383,9 @@ public struct RoomBoardP2PLobbySheet: View {
         NavigationStack {
             List {
                 Section("Near-Field Room Status (Zero Server)") {
+                    Text("Designed for players in the same room in close proximity. Nearby devices act as synchronized virtual boards and enforce turn-by-turn fair-play rules automatically.")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(.secondary)
                     Text(session.p2p.statusText)
                         .font(.system(.subheadline, design: .rounded))
                     HStack(spacing: 10) {
@@ -478,10 +493,11 @@ public struct RoomBoardRulesView: View {
 
                     HStack {
                         Spacer()
-                        Text("NEUTRON BINARY")
-                            .font(.system(.caption2, design: .rounded).weight(.bold))
-                            .tracking(2.5)
-                            .foregroundStyle(.secondary)
+                        Image("NeutronBinaryLogoHorizontal")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 34)
+                            .opacity(0.9)
                         Spacer()
                     }
                     .padding(.top, 8)
@@ -538,10 +554,11 @@ public struct RoomBoardPrivacyView: View {
 
                     HStack {
                         Spacer()
-                        Text("NEUTRON BINARY")
-                            .font(.system(.caption2, design: .rounded).weight(.bold))
-                            .tracking(2.5)
-                            .foregroundStyle(.secondary)
+                        Image("NeutronBinaryLogoHorizontal")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 34)
+                            .opacity(0.9)
                         Spacer()
                     }
                     .padding(.top, 8)
@@ -574,24 +591,62 @@ public struct RoomBoardPrivacyView: View {
 
 // MARK: - Splash Screen
 private struct RoomBoardSplashView: View {
+    var onDismiss: () -> Void
+
     var body: some View {
         ZStack {
-            Color(red: 0.08, green: 0.11, blue: 0.16).ignoresSafeArea()
-            VStack(spacing: 14) {
+            LinearGradient(
+                colors: [Color(red: 0.07, green: 0.10, blue: 0.16), Color(red: 0.12, green: 0.16, blue: 0.24)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+
+            VStack(spacing: 16) {
+                Spacer()
                 Image("RoomBoardHeroBanner")
                     .resizable()
                     .scaledToFit()
-                    .frame(maxWidth: 300)
+                    .frame(maxWidth: 310)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .shadow(radius: 12)
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.white.opacity(0.18), lineWidth: 1))
+                    .shadow(color: .black.opacity(0.45), radius: 14, x: 0, y: 6)
+
                 Text("RoomBoard")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.35), radius: 2, x: 0, y: 2)
+
                 Text("Boardless Near-Field P2P Tabletop")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.75))
+                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .foregroundStyle(Color(red: 0.78, green: 0.85, blue: 1.0))
+
+                VStack(spacing: 6) {
+                    Label("Play Together in Close Proximity", systemImage: "person.2.wave.2.fill")
+                        .font(.system(.footnote, design: .rounded).weight(.bold))
+                        .foregroundStyle(.white)
+                    Text("Designed to be played in the same room without a physical board. Nearby devices mimic the tabletop board and enforce fair-play rules automatically.")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.82))
+                        .multilineTextAlignment(.center)
+                        .lineSpacing(2)
+                }
+                .padding(14)
+                .background(Color.white.opacity(0.08))
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.white.opacity(0.16), lineWidth: 1))
+
+                Spacer()
+
+                Image("NeutronBinaryLogoHorizontal")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 34)
+                    .padding(.bottom, 8)
             }
             .padding(24)
         }
+        .contentShape(Rectangle())
+        .onTapGesture { onDismiss() }
     }
 }

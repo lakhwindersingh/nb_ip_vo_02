@@ -13,6 +13,7 @@ public final class RoomBoardSession: ObservableObject {
         }
     }
     @Published public var boardTheme: RoomBoardTheme = .beechwood
+    @Published public var boardZoom: Double = 1.0
     @Published public var seatCount: Int
     @Published public var snapshot: RoomStateSnapshot
     @Published public var selectedCell: Int?

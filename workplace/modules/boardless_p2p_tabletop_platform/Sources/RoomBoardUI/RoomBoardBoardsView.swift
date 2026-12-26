@@ -20,7 +20,16 @@ public struct RoomBoardCanvasView: View {
 
             boardContent
                 .padding(10)
+                .scaleEffect(session.snapshot.gameID == .chineseCheckers ? 1.0 : CGFloat(session.boardZoom))
+                .gesture(
+                    MagnificationGesture()
+                        .onChanged { value in
+                            let clamped = min(max(Double(value), 0.75), 1.45)
+                            session.boardZoom = clamped
+                        }
+                )
         }
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .aspectRatio(1, contentMode: .fit)
     }
 
@@ -135,7 +144,7 @@ private struct ChineseCheckersBoardView: View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
-            let scale = min(w, h) / 18.0
+            let scale = (min(w, h) / 20.5) * CGFloat(session.boardZoom)
             let cx = w / 2
             let cy = h / 2
             ZStack {

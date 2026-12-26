@@ -30,7 +30,7 @@ autonomous_execution:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: [indian_circular_card_games_platform, indian_heritage_board_and_war_games_platform, tactile_knot_and_mechanical_puzzle_platform]
+  successors: [boardless_p2p_tabletop_platform, indian_circular_card_games_platform, indian_heritage_board_and_war_games_platform, tactile_knot_and_mechanical_puzzle_platform]
   emits:
     capabilities: [1_5s_startup_splash_screen_with_hero_banner_subtle_attribution, banner_integrated_root_tab_headers, comfyui_automated_asset_pipeline, human_readable_filter_capsule_dropdowns, light_dark_high_contrast_aaa_color_mode_parity, normalized_compact_button_single_row_keypad_styles, obsidian_prussian_sapphire_solar_gold_palette_tokens, sectioned_spatial_grids_32pt_32dp_edge_hit_targets, uniform_1_based_rule_check_messaging_win]
     specs: [.nb/context/contracts/cross_platform_design_tokens_contract.yaml, workplace/config/puzzle_design_tokens.yaml]

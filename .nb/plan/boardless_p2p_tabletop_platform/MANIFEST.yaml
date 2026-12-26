@@ -1,0 +1,93 @@
+schema_version: '3.0'
+plan_id: boardless_p2p_tabletop_platform
+plan_name: Boardless P2P Tabletop Platform (RoomBoard)
+name: Boardless P2P Tabletop Platform (RoomBoard)
+version: 1.0.0
+layer: 1
+status: SPECIFICATION
+plan_type: layered_domain_plan
+capability_rating: Domain
+maturity:
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.0.0
+  detailed: 1.0.0
+  readme: 1.0.0
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain plan for RoomBoard (by Neutron Binary),
+  a zero-server, near-field peer-to-peer ("boardless") tabletop platform for iOS (MultipeerConnectivity)
+  and Android (Nearby Connections) where multiple devices in the same room act as
+  synchronized virtual boards for 12 copyright-safe, public-domain turn-by-turn games
+  (Chinese Checkers, Ludo, Snakes & Ladders, Nine Men''s Morris, Halma, Mancala, Reversi,
+  Four-in-a-Row, Dots & Boxes, Checkers, Backgammon, and Fox & Geese), complete with
+  Comfy Cloud 3D transparent assets, step-by-step rules, deduced strategies, AI bot
+  fill-in, Pass & Play fallback, and comprehensive P2P privacy & liability disclaimers.
+
+  '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, Game State Schemas & Design Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/boardless_p2p_tabletop_platform/)
+key_capabilities:
+- near_p2p_room_discovery_and_sync
+- virtual_board_multi_device_topology
+- public_domain_12_game_turn_engine
+- deterministic_ai_opponent_and_pass_play
+- comfy_cloud_3d_tabletop_assets
+- structured_rules_and_strategy_coach
+- p2p_local_network_privacy_and_disclaimers
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - master_siri_ai_app_intents_foundation
+  - master_android_assistant_app_actions_foundation
+  - master_cross_platform_voice_ui_design_system
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities:
+    - comfy_cloud_3d_tabletop_assets
+    - deterministic_ai_opponent_and_pass_play
+    - near_p2p_room_discovery_and_sync
+    - p2p_local_network_privacy_and_disclaimers
+    - public_domain_12_game_turn_engine
+    - structured_rules_and_strategy_coach
+    - virtual_board_multi_device_topology
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

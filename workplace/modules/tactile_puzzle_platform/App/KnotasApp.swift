@@ -103,6 +103,12 @@ struct KnotasApp: App {
                 }
             }
             .task {
+                if let capID = ProcessInfo.processInfo.environment["APPSTORE_CAPTURE_GAME"],
+                   let entry = TactileCatalog.shared.entry(for: capID) {
+                    showSplash = false
+                    access.activeGame = entry
+                    return
+                }
                 try? await Task.sleep(for: .seconds(1.5))
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
             }

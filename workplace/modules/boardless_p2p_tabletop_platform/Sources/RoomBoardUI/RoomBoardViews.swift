@@ -105,6 +105,12 @@ public struct RoomBoardRootView: View {
             RoomBoardP2PLobbySheet(session: session)
         }
         .onAppear {
+            if let capID = ProcessInfo.processInfo.environment["APPSTORE_CAPTURE_GAME"],
+               let gid = RoomGameID(rawValue: capID) {
+                showSplash = false
+                session.switchGame(gid)
+                return
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.4) {
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
             }

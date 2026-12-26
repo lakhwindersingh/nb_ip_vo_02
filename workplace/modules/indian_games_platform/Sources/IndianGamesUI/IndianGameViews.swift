@@ -1470,7 +1470,11 @@ public struct MancalaCarromBoardView: View {
                     .foregroundStyle(count == 0 ? .secondary : .primary)
             }
             .frame(maxWidth: .infinity, minHeight: 64)
-        }.buttonStyle(.plain).disabled(!isPlayer || count == 0 || isSowing || solved || isLost)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isPlayer ? "Your pit \(idx + 1), \(count) seeds" : "Opponent pit \(idx - 6), \(count) seeds")
+        .disabled(!isPlayer || count == 0 || isSowing || solved || isLost)
     }
 
     private func startSowing(from startPit: Int, isPlayerTurn: Bool) {

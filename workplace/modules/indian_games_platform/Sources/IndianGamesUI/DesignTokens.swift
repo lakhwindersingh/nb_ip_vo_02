@@ -46,6 +46,7 @@ private struct VargaGlassSurface: ViewModifier {
                     shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom), lineWidth: 1.5)
                     shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(0.48), lineWidth: 1)
                 }
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .background(
@@ -254,6 +255,7 @@ public struct Varga3DBoardModifier: ViewModifier {
                     shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: 1.2)
                     shape.strokeBorder(tint.opacity(0.40), lineWidth: 1.2)
                 }
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .background(
@@ -322,12 +324,15 @@ public struct VargaStripedCardChrome: ViewModifier {
             }
             .overlay(alignment: .leading) {
                 Rectangle().fill(LinearGradient(colors: [stripeColor, stripeColor.opacity(0.75)], startPoint: .top, endPoint: .bottom)).frame(width: 4.5)
+                    .allowsHitTesting(false)
             }
             .overlay(alignment: .bottom) {
                 Rectangle().fill(stripeColor.opacity(0.22)).frame(height: 1.5)
+                    .allowsHitTesting(false)
             }
             .overlay {
                 shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                    .allowsHitTesting(false)
             }
             .clipShape(shape)
             .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)

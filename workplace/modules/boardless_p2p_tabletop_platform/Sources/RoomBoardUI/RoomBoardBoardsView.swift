@@ -1,0 +1,769 @@
+import SwiftUI
+import RoomBoardKit
+
+public struct RoomBoardCanvasView: View {
+    @ObservedObject public var session: RoomBoardSession
+
+    public init(session: RoomBoardSession) {
+        self.session = session
+    }
+
+    public var body: some View {
+        ZStack {
+            boardBackground
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(Color.black.opacity(0.22), lineWidth: 1.5)
+                )
+                .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 4)
+
+            boardContent
+                .padding(10)
+        }
+        .aspectRatio(1, contentMode: .fit)
+    }
+
+    @ViewBuilder
+    private var boardBackground: some View {
+        switch session.boardTheme {
+        case .beechwood:
+            LinearGradient(colors: [Color(red: 0.92, green: 0.83, blue: 0.69), Color(red: 0.83, green: 0.71, blue: 0.54)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        case .slateMarble:
+            LinearGradient(colors: [Color(red: 0.88, green: 0.90, blue: 0.93), Color(red: 0.76, green: 0.80, blue: 0.85)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        case .midnightFelt:
+            LinearGradient(colors: [Color(red: 0.14, green: 0.22, blue: 0.26), Color(red: 0.09, green: 0.14, blue: 0.18)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+    }
+
+    @ViewBuilder
+    private var boardContent: some View {
+        switch session.gameID {
+        case .chineseCheckers:
+            ChineseCheckersBoardView(session: session)
+        case .ludo:
+            LudoBoardView(session: session)
+        case .snakesAndLadders:
+            SnakesAndLaddersBoardView(session: session)
+        case .nineMensMorris:
+            NineMensMorrisBoardView(session: session)
+        case .halma:
+            HalmaBoardView(session: session)
+        case .mancala:
+            MancalaBoardView(session: session)
+        case .reversi:
+            ReversiBoardView(session: session)
+        case .fourInARow:
+            FourInARowBoardView(session: session)
+        case .dotsAndBoxes:
+            DotsAndBoxesBoardView(session: session)
+        case .checkers:
+            CheckersBoardView(session: session)
+        case .backgammon:
+            BackgammonBoardView(session: session)
+        case .foxAndGeese:
+            FoxAndGeeseBoardView(session: session)
+        }
+    }
+}
+
+// MARK: - Shared 3D Token
+struct Token3DView: View {
+    let color: Color
+    let size: CGFloat
+    var isSelected: Bool = false
+    var isKing: Bool = false
+    var label: String? = nil
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    RadialGradient(
+                        colors: [color.opacity(0.85), color, color.opacity(0.65)],
+                        center: .topLeading,
+                        startRadius: 1,
+                        endRadius: size * 0.75
+                    )
+                )
+                .frame(width: size, height: size)
+                .overlay(
+                    Circle()
+                        .stroke(isSelected ? Color.yellow : Color.white.opacity(0.65), lineWidth: isSelected ? 2.5 : 1)
+                )
+                .shadow(color: .black.opacity(0.35), radius: 2, x: 0, y: 2)
+
+            if isKing {
+                Image(systemName: "crown.fill")
+                    .font(.system(size: size * 0.45, weight: .bold))
+                    .foregroundStyle(.yellow)
+            } else if let label {
+                Text(label)
+                    .font(.system(size: size * 0.42, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+            }
+        }
+    }
+}
+
+func seatColor(_ seat: Int) -> Color {
+    let palette: [Color] = [
+        Color(red: 0.85, green: 0.22, blue: 0.23),
+        Color(red: 0.15, green: 0.39, blue: 0.92),
+        Color(red: 0.09, green: 0.64, blue: 0.29),
+        Color(red: 0.85, green: 0.47, blue: 0.02),
+        Color(red: 0.49, green: 0.23, blue: 0.93),
+        Color(red: 0.06, green: 0.46, blue: 0.43)
+    ]
+    return palette[abs(seat) % palette.count]
+}
+
+// MARK: - 1. Chinese Checkers
+private struct ChineseCheckersBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            let scale = min(w, h) / 18.0
+            let cx = w / 2
+            let cy = h / 2
+            ZStack {
+                ForEach(0..<RoomBoardLayouts.chineseCheckersCoords.count, id: \.self) { idx in
+                    let coord = RoomBoardLayouts.chineseCheckersCoords[idx]
+                    let x = cx + (CGFloat(coord.q) + CGFloat(coord.r) * 0.5) * scale * 1.12
+                    let y = cy + CGFloat(coord.r) * scale * 0.96
+                    let cell = session.snapshot.boardCells[idx]
+                    let isTarget = session.legalTargets.contains(idx)
+                    let isSelected = session.selectedCell == idx
+
+                    Button {
+                        session.handleTap(cell: idx)
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(isTarget ? Color.yellow.opacity(0.45) : Color.black.opacity(0.18))
+                                .frame(width: scale * 0.84, height: scale * 0.84)
+                            if cell >= 0 {
+                                Token3DView(color: seatColor(cell), size: scale * 0.78, isSelected: isSelected)
+                            } else if isTarget {
+                                Circle()
+                                    .stroke(Color.yellow, lineWidth: 2)
+                                    .frame(width: scale * 0.76, height: scale * 0.76)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: x, y: y)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 2. Ludo
+private struct LudoBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    private static let trackCoords: [(Int, Int)] = [
+        (1, 6), (2, 6), (3, 6), (4, 6), (5, 6),
+        (6, 5), (6, 4), (6, 3), (6, 2), (6, 1), (6, 0),
+        (7, 0), (8, 0),
+        (8, 1), (8, 2), (8, 3), (8, 4), (8, 5),
+        (9, 6), (10, 6), (11, 6), (12, 6), (13, 6), (14, 6),
+        (14, 7), (14, 8),
+        (13, 8), (12, 8), (11, 8), (10, 8), (9, 8),
+        (8, 9), (8, 10), (8, 11), (8, 12), (8, 13), (8, 14),
+        (7, 14), (6, 14),
+        (6, 13), (6, 12), (6, 11), (6, 10), (6, 9),
+        (5, 8), (4, 8), (3, 8), (2, 8), (1, 8), (0, 8),
+        (0, 7), (0, 6)
+    ]
+
+    private func gridCoord(seat: Int, relPos: Int, tokenIdx: Int) -> (CGFloat, CGFloat) {
+        if relPos < 0 {
+            let yardBases: [(CGFloat, CGFloat)] = [(2, 2), (11, 2), (11, 11), (2, 11)]
+            let base = yardBases[seat]
+            let dx = CGFloat(tokenIdx % 2) * 1.8
+            let dy = CGFloat(tokenIdx / 2) * 1.8
+            return (base.0 + dx, base.1 + dy)
+        }
+        if relPos <= 50 {
+            let global = (RoomBoardLayouts.ludoStartSquares[seat] + relPos) % 52
+            let pt = Self.trackCoords[global]
+            return (CGFloat(pt.0) + 0.5, CGFloat(pt.1) + 0.5)
+        }
+        let step = min(relPos - 50, 6)
+        switch seat {
+        case 0: return (CGFloat(step) + 0.5, 7.5)
+        case 1: return (7.5, CGFloat(step) + 0.5)
+        case 2: return (14.5 - CGFloat(step), 7.5)
+        default: return (7.5, 14.5 - CGFloat(step))
+        }
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let cell = side / 15.0
+            ZStack {
+                // 4 corner yards
+                ForEach(0..<4, id: \.self) { s in
+                    let xOff: CGFloat = (s == 1 || s == 2) ? 9 * cell : 0
+                    let yOff: CGFloat = (s == 2 || s == 3) ? 9 * cell : 0
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(seatColor(s).opacity(0.24))
+                        .frame(width: 6 * cell, height: 6 * cell)
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(seatColor(s), lineWidth: 2))
+                        .position(x: xOff + 3 * cell, y: yOff + 3 * cell)
+                }
+
+                // 52 outer track squares
+                ForEach(0..<52, id: \.self) { idx in
+                    let pt = Self.trackCoords[idx]
+                    let isSafe = RoomBoardLayouts.ludoSafeTrackSquares.contains(idx)
+                    Rectangle()
+                        .fill(isSafe ? Color.yellow.opacity(0.32) : Color.white.opacity(0.75))
+                        .frame(width: cell - 1, height: cell - 1)
+                        .overlay(Rectangle().stroke(Color.black.opacity(0.22), lineWidth: 0.6))
+                        .overlay(isSafe ? Image(systemName: "star.fill").font(.system(size: cell * 0.45)).foregroundStyle(.orange.opacity(0.7)) : nil)
+                        .position(x: (CGFloat(pt.0) + 0.5) * cell, y: (CGFloat(pt.1) + 0.5) * cell)
+                }
+
+                // Center home
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color.white.opacity(0.85))
+                    .frame(width: 3 * cell, height: 3 * cell)
+                    .overlay(Image(systemName: "trophy.fill").foregroundStyle(.orange))
+                    .position(x: 7.5 * cell, y: 7.5 * cell)
+
+                // Player tokens
+                let movable = session.snapshot.extraData["needsRoll"] == 0 ? RoomRulesEngine.legalTargets(in: session.snapshot, from: nil) : []
+                ForEach(0..<session.snapshot.seatCount, id: \.self) { s in
+                    ForEach(0..<4, id: \.self) { t in
+                        let rel = session.snapshot.boardCells[s * 4 + t]
+                        let pos = gridCoord(seat: s, relPos: rel, tokenIdx: t)
+                        let canTap = (s == session.snapshot.currentSeat) && movable.contains(t)
+                        Button {
+                            if canTap { session.handleTap(cell: t) }
+                        } label: {
+                            Token3DView(color: seatColor(s), size: cell * 0.82, isSelected: canTap, label: "\(t + 1)")
+                        }
+                        .buttonStyle(.plain)
+                        .position(x: pos.0 * cell, y: pos.1 * cell)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 3. Snakes & Ladders
+private struct SnakesAndLaddersBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    private func centerOfSquare(_ sq: Int, cell: CGFloat) -> CGPoint {
+        let zeroIdx = max(0, min(99, sq - 1))
+        let rowFromBottom = zeroIdx / 10
+        let colRaw = zeroIdx % 10
+        let col = (rowFromBottom % 2 == 0) ? colRaw : (9 - colRaw)
+        let row = 9 - rowFromBottom
+        return CGPoint(x: (CGFloat(col) + 0.5) * cell, y: (CGFloat(row) + 0.5) * cell)
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let cell = side / 10.0
+            ZStack {
+                ForEach(1...100, id: \.self) { sq in
+                    let pt = centerOfSquare(sq, cell: cell)
+                    let isLadder = RoomBoardLayouts.snakesAndLaddersLadders[sq] != nil
+                    let isSnake = RoomBoardLayouts.snakesAndLaddersSnakes[sq] != nil
+                    ZStack {
+                        Rectangle()
+                            .fill(isLadder ? Color.green.opacity(0.22) : (isSnake ? Color.red.opacity(0.20) : ((sq % 2 == 0) ? Color.white.opacity(0.72) : Color.white.opacity(0.48))))
+                            .frame(width: cell - 1, height: cell - 1)
+                            .overlay(Rectangle().stroke(Color.black.opacity(0.15), lineWidth: 0.5))
+                        Text("\(sq)")
+                            .font(.system(size: cell * 0.30, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.black.opacity(0.7))
+                    }
+                    .position(pt)
+                }
+
+                // Ladders
+                ForEach(Array(RoomBoardLayouts.snakesAndLaddersLadders.keys.sorted()), id: \.self) { start in
+                    if let end = RoomBoardLayouts.snakesAndLaddersLadders[start] {
+                        let p1 = centerOfSquare(start, cell: cell)
+                        let p2 = centerOfSquare(end, cell: cell)
+                        Path { path in
+                            path.move(to: p1)
+                            path.addLine(to: p2)
+                        }
+                        .stroke(Color.green.opacity(0.75), style: StrokeStyle(lineWidth: 3.5, lineCap: .round, dash: [4, 3]))
+                    }
+                }
+
+                // Snakes
+                ForEach(Array(RoomBoardLayouts.snakesAndLaddersSnakes.keys.sorted()), id: \.self) { head in
+                    if let tail = RoomBoardLayouts.snakesAndLaddersSnakes[head] {
+                        let p1 = centerOfSquare(head, cell: cell)
+                        let p2 = centerOfSquare(tail, cell: cell)
+                        Path { path in
+                            path.move(to: p1)
+                            path.addQuadCurve(to: p2, control: CGPoint(x: (p1.x + p2.x) / 2 + 16, y: (p1.y + p2.y) / 2))
+                        }
+                        .stroke(Color.red.opacity(0.75), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
+                    }
+                }
+
+                // Pawns
+                ForEach(0..<session.snapshot.seatCount, id: \.self) { s in
+                    let sq = session.snapshot.boardCells[s]
+                    if sq > 0 {
+                        let pt = centerOfSquare(sq, cell: cell)
+                        let jitter = CGFloat(s - 1) * 3.5
+                        Token3DView(color: seatColor(s), size: cell * 0.62, label: "\(s + 1)")
+                            .position(x: pt.x + jitter, y: pt.y)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 4. Nine Men's Morris
+private struct NineMensMorrisBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let step = side / 7.0
+            ZStack {
+                // Lines
+                ForEach(0..<RoomBoardLayouts.morrisAdjacency.count, id: \.self) { i in
+                    let p1 = RoomBoardLayouts.morrisPoints[i]
+                    ForEach(RoomBoardLayouts.morrisAdjacency[i], id: \.self) { j in
+                        if i < j {
+                            let p2 = RoomBoardLayouts.morrisPoints[j]
+                            Path { path in
+                                path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
+                                path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
+                            }
+                            .stroke(Color.black.opacity(0.55), lineWidth: 2.5)
+                        }
+                    }
+                }
+
+                // Nodes
+                ForEach(0..<24, id: \.self) { idx in
+                    let pt = RoomBoardLayouts.morrisPoints[idx]
+                    let cell = session.snapshot.boardCells[idx]
+                    let isTarget = session.legalTargets.contains(idx)
+                    let isSelected = session.selectedCell == idx
+                    Button {
+                        session.handleTap(cell: idx)
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(isTarget ? Color.yellow.opacity(0.6) : Color.black.opacity(0.25))
+                                .frame(width: step * 0.45, height: step * 0.45)
+                            if cell >= 0 {
+                                Token3DView(color: seatColor(cell), size: step * 0.72, isSelected: isSelected)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: (CGFloat(pt.x) + 0.5) * step, y: (CGFloat(pt.y) + 0.5) * step)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 5. Halma (10x10)
+private struct HalmaBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let cell = side / 10.0
+            VStack(spacing: 1) {
+                ForEach(0..<10, id: \.self) { r in
+                    HStack(spacing: 1) {
+                        ForEach(0..<10, id: \.self) { c in
+                            let idx = r * 10 + c
+                            let val = session.snapshot.boardCells[idx]
+                            let isTarget = session.legalTargets.contains(idx)
+                            let isSelected = session.selectedCell == idx
+                            Button {
+                                session.handleTap(cell: idx)
+                            } label: {
+                                ZStack {
+                                    Rectangle()
+                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (((r + c) % 2 == 0) ? Color.white.opacity(0.55) : Color.black.opacity(0.12)))
+                                    if val >= 0 {
+                                        Token3DView(color: seatColor(val), size: cell * 0.72, isSelected: isSelected)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 6. Mancala (Kalah)
+private struct MancalaBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        HStack(spacing: 8) {
+            // Seat 2 Store (13)
+            storeView(count: session.snapshot.boardCells[13], label: "S2", color: seatColor(1))
+
+            VStack(spacing: 12) {
+                // Top row: Seat 2 pits (12 down to 7)
+                HStack(spacing: 6) {
+                    ForEach((7...12).reversed(), id: \.self) { pit in
+                        pitButton(pit: pit, seat: 1)
+                    }
+                }
+                // Bottom row: Seat 1 pits (0 up to 5)
+                HStack(spacing: 6) {
+                    ForEach(0..<6, id: \.self) { pit in
+                        pitButton(pit: pit, seat: 0)
+                    }
+                }
+            }
+
+            // Seat 1 Store (6)
+            storeView(count: session.snapshot.boardCells[6], label: "S1", color: seatColor(0))
+        }
+        .padding(8)
+    }
+
+    private func storeView(count: Int, label: String, color: Color) -> some View {
+        VStack(spacing: 4) {
+            Text(label).font(.caption2.bold()).foregroundStyle(color)
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color.black.opacity(0.2))
+                .frame(width: 44, height: 150)
+                .overlay(
+                    Text("\(count)")
+                        .font(.title2.bold())
+                        .foregroundStyle(.white)
+                )
+        }
+    }
+
+    private func pitButton(pit: Int, seat: Int) -> some View {
+        let count = session.snapshot.boardCells[pit]
+        let isActive = (session.snapshot.currentSeat == seat) && count > 0
+        return Button {
+            if isActive { session.handleTap(cell: pit) }
+        } label: {
+            Circle()
+                .fill(isActive ? seatColor(seat).opacity(0.32) : Color.black.opacity(0.18))
+                .frame(width: 36, height: 36)
+                .overlay(Circle().stroke(isActive ? seatColor(seat) : Color.white.opacity(0.25), lineWidth: 1.5))
+                .overlay(Text("\(count)").font(.headline.bold()).foregroundStyle(.white))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - 7. Reversi (8x8)
+private struct ReversiBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        let valid = RoomRulesEngine.legalTargets(in: session.snapshot, from: nil)
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let cell = side / 8.0
+            VStack(spacing: 1.5) {
+                ForEach(0..<8, id: \.self) { r in
+                    HStack(spacing: 1.5) {
+                        ForEach(0..<8, id: \.self) { c in
+                            let idx = r * 8 + c
+                            let val = session.snapshot.boardCells[idx]
+                            let isLegal = valid.contains(idx)
+                            Button {
+                                if isLegal { session.handleTap(cell: idx) }
+                            } label: {
+                                ZStack {
+                                    Rectangle().fill(Color(red: 0.11, green: 0.44, blue: 0.27))
+                                    if val >= 0 {
+                                        Token3DView(color: val == 0 ? .black : .white, size: cell * 0.78)
+                                    } else if isLegal {
+                                        Circle().fill(Color.yellow.opacity(0.55)).frame(width: cell * 0.25, height: cell * 0.25)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 8. Four-in-a-Row (7x6)
+private struct FourInARowBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let cell = w / 7.0
+            VStack(spacing: 4) {
+                ForEach(0..<6, id: \.self) { r in
+                    HStack(spacing: 4) {
+                        ForEach(0..<7, id: \.self) { c in
+                            let val = session.snapshot.boardCells[r * 7 + c]
+                            Button {
+                                session.handleTap(cell: c)
+                            } label: {
+                                ZStack {
+                                    Circle().fill(Color.black.opacity(0.28))
+                                    if val >= 0 {
+                                        Token3DView(color: seatColor(val), size: cell * 0.78)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+            .padding(6)
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.blue.opacity(0.65)))
+        }
+    }
+}
+
+// MARK: - 9. Dots & Boxes (4x4 boxes = 5x5 dots)
+private struct DotsAndBoxesBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let step = side / 4.4
+            let offset = step * 0.2
+            ZStack {
+                // Claimed boxes
+                ForEach(0..<4, id: \.self) { r in
+                    ForEach(0..<4, id: \.self) { c in
+                        let owner = session.snapshot.boardCells[r * 4 + c]
+                        if owner >= 0 {
+                            Rectangle()
+                                .fill(seatColor(owner).opacity(0.35))
+                                .frame(width: step - 8, height: step - 8)
+                                .overlay(Text("S\(owner + 1)").font(.caption.bold()).foregroundStyle(seatColor(owner)))
+                                .position(x: offset + (CGFloat(c) + 0.5) * step, y: offset + (CGFloat(r) + 0.5) * step)
+                        }
+                    }
+                }
+
+                // Horizontal edges
+                ForEach(0...4, id: \.self) { r in
+                    ForEach(0..<4, id: \.self) { c in
+                        let key = "h_\(r)_\(c)"
+                        let owner = session.snapshot.edgeOwners[key]
+                        Button {
+                            session.handleEdgeTap(key)
+                        } label: {
+                            Capsule()
+                                .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
+                                .frame(width: step - 12, height: 8)
+                        }
+                        .buttonStyle(.plain)
+                        .position(x: offset + (CGFloat(c) + 0.5) * step, y: offset + CGFloat(r) * step)
+                    }
+                }
+
+                // Vertical edges
+                ForEach(0..<4, id: \.self) { r in
+                    ForEach(0...4, id: \.self) { c in
+                        let key = "v_\(r)_\(c)"
+                        let owner = session.snapshot.edgeOwners[key]
+                        Button {
+                            session.handleEdgeTap(key)
+                        } label: {
+                            Capsule()
+                                .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
+                                .frame(width: 8, height: step - 12)
+                        }
+                        .buttonStyle(.plain)
+                        .position(x: offset + CGFloat(c) * step, y: offset + (CGFloat(r) + 0.5) * step)
+                    }
+                }
+
+                // Dots
+                ForEach(0...4, id: \.self) { r in
+                    ForEach(0...4, id: \.self) { c in
+                        Circle()
+                            .fill(Color.primary)
+                            .frame(width: 10, height: 10)
+                            .position(x: offset + CGFloat(c) * step, y: offset + CGFloat(r) * step)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 10. Checkers (8x8)
+private struct CheckersBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let cell = side / 8.0
+            VStack(spacing: 0) {
+                ForEach(0..<8, id: \.self) { r in
+                    HStack(spacing: 0) {
+                        ForEach(0..<8, id: \.self) { c in
+                            let idx = r * 8 + c
+                            let val = session.snapshot.boardCells[idx]
+                            let isDark = (r + c) % 2 == 1
+                            let isTarget = session.legalTargets.contains(idx)
+                            let isSelected = session.selectedCell == idx
+                            Button {
+                                session.handleTap(cell: idx)
+                            } label: {
+                                ZStack {
+                                    Rectangle()
+                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (isDark ? Color(red: 0.36, green: 0.24, blue: 0.16) : Color(red: 0.92, green: 0.85, blue: 0.72)))
+                                    if val != 0 {
+                                        Token3DView(color: val > 0 ? seatColor(0) : seatColor(1), size: cell * 0.76, isSelected: isSelected, isKing: abs(val) == 2)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 11. Backgammon (24 Points)
+private struct BackgammonBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        VStack(spacing: 8) {
+            // Top 12 points (12..23)
+            HStack(spacing: 2) {
+                ForEach(12..<24, id: \.self) { pt in
+                    pointColumn(pt: pt, top: true)
+                }
+            }
+            // Bar & Off summary
+            HStack {
+                Text("Bar S1: \(session.snapshot.extraData["bar0"] ?? 0) • Off: \(session.snapshot.extraData["off0"] ?? 0)")
+                Spacer()
+                Text("Bar S2: \(session.snapshot.extraData["bar1"] ?? 0) • Off: \(session.snapshot.extraData["off1"] ?? 0)")
+            }
+            .font(.caption2.bold())
+            .padding(.horizontal, 6)
+            // Bottom 12 points (11 down to 0)
+            HStack(spacing: 2) {
+                ForEach((0..<12).reversed(), id: \.self) { pt in
+                    pointColumn(pt: pt, top: false)
+                }
+            }
+        }
+    }
+
+    private func pointColumn(pt: Int, top: Bool) -> some View {
+        let val = session.snapshot.boardCells[pt]
+        let count = abs(val)
+        let owner = val > 0 ? 0 : 1
+        let isTarget = session.legalTargets.contains(pt)
+        let isSelected = session.selectedCell == pt
+        return Button {
+            session.handleTap(cell: pt)
+        } label: {
+            VStack(spacing: 2) {
+                if !top { Spacer() }
+                ForEach(0..<min(count, 5), id: \.self) { _ in
+                    Token3DView(color: seatColor(owner), size: 18, isSelected: isSelected)
+                }
+                if count > 5 {
+                    Text("+\(count - 5)").font(.system(size: 9, weight: .bold))
+                }
+                if top { Spacer() }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(isTarget ? Color.yellow.opacity(0.45) : (pt % 2 == 0 ? Color.brown.opacity(0.28) : Color.black.opacity(0.14)))
+            )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - 12. Fox & Geese (33-point Cross)
+private struct FoxAndGeeseBoardView: View {
+    @ObservedObject var session: RoomBoardSession
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let step = side / 7.0
+            ZStack {
+                ForEach(0..<33, id: \.self) { i in
+                    let p1 = RoomBoardLayouts.foxCrossPoints[i]
+                    ForEach(RoomBoardLayouts.foxCrossNeighbors(of: i), id: \.self) { j in
+                        if i < j {
+                            let p2 = RoomBoardLayouts.foxCrossPoints[j]
+                            Path { path in
+                                path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
+                                path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
+                            }
+                            .stroke(Color.black.opacity(0.45), lineWidth: 2)
+                        }
+                    }
+                }
+
+                ForEach(0..<33, id: \.self) { idx in
+                    let pt = RoomBoardLayouts.foxCrossPoints[idx]
+                    let val = session.snapshot.boardCells[idx]
+                    let isTarget = session.legalTargets.contains(idx)
+                    let isSelected = session.selectedCell == idx
+                    Button {
+                        session.handleTap(cell: idx)
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(isTarget ? Color.yellow.opacity(0.55) : Color.black.opacity(0.20))
+                                .frame(width: step * 0.42, height: step * 0.42)
+                            if val == 0 {
+                                Token3DView(color: .white, size: step * 0.72, isSelected: isSelected, label: "G")
+                            } else if val == 1 {
+                                Token3DView(color: seatColor(0), size: step * 0.78, isSelected: isSelected, label: "F")
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: (CGFloat(pt.x) + 0.5) * step, y: (CGFloat(pt.y) + 0.5) * step)
+                }
+            }
+        }
+    }
+}

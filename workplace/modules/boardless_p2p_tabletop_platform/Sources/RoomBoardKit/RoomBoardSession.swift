@@ -1,0 +1,224 @@
+import Foundation
+import SwiftUI
+
+@MainActor
+public final class RoomBoardSession: ObservableObject {
+    @Published public var gameID: RoomGameID
+    @Published public var topology: RoomTopology = .vsAI
+    @Published public var boardTheme: RoomBoardTheme = .beechwood
+    @Published public var seatCount: Int
+    @Published public var snapshot: RoomStateSnapshot
+    @Published public var selectedCell: Int?
+    @Published public var legalTargets: Set<Int> = []
+    @Published public var passCurtainSeat: Int?
+    @Published public var isControllerOnlyOnThisDevice = false
+    @Published public var errorBanner: String?
+
+    public let p2p = RoomP2PService(displayName: "RoomBoard-\(Int.random(in: 100...999))")
+
+    public init(gameID: RoomGameID = .chineseCheckers, seatCount: Int = 2) {
+        self.gameID = gameID
+        let meta = RoomGameCatalog.metadata(for: gameID)
+        let clamped = min(max(seatCount, meta.minPlayers), meta.maxPlayers)
+        self.seatCount = clamped
+        self.snapshot = RoomRulesEngine.initialSnapshot(gameID: gameID, seatCount: clamped)
+        wireP2P()
+    }
+
+    private func wireP2P() {
+        p2p.onPeerConnected = { [weak self] _, _ in
+            guard let self, self.p2p.isHosting else { return }
+            self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: self.snapshot))
+        }
+        p2p.onMessageReceived = { [weak self] msg in
+            guard let self else { return }
+            switch msg.kind {
+            case .roomSnapshot:
+                if let snap = msg.snapshot {
+                    self.gameID = snap.gameID
+                    self.seatCount = snap.seatCount
+                    self.snapshot = snap
+                    self.selectedCell = nil
+                    self.legalTargets = []
+                    self.errorBanner = nil
+                }
+            case .turnAction:
+                guard let move = msg.move else { return }
+                if case .success(let next) = RoomRulesEngine.applyMove(move, to: self.snapshot) {
+                    self.snapshot = next
+                    self.selectedCell = nil
+                    self.legalTargets = []
+                    self.errorBanner = nil
+                    if self.p2p.isHosting {
+                        self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: next))
+                    }
+                }
+            case .rematchRequest:
+                self.resetGame(seed: msg.seed ?? UInt64.random(in: 1...UInt64.max), broadcast: false)
+            case .seatAssignment:
+                break
+            }
+        }
+    }
+
+    public func switchGame(_ newGame: RoomGameID, seatCount: Int? = nil) {
+        gameID = newGame
+        let meta = RoomGameCatalog.metadata(for: newGame)
+        let desired = seatCount ?? self.seatCount
+        self.seatCount = min(max(desired, meta.minPlayers), meta.maxPlayers)
+        resetGame(seed: UInt64.random(in: 1...UInt64.max), broadcast: true)
+    }
+
+    public func resetGame(seed: UInt64 = UInt64.random(in: 1...UInt64.max), broadcast: Bool = true) {
+        snapshot = RoomRulesEngine.initialSnapshot(gameID: gameID, seatCount: seatCount, seed: seed)
+        selectedCell = nil
+        legalTargets = []
+        errorBanner = nil
+        passCurtainSeat = (topology == .passAndPlay) ? snapshot.currentSeat : nil
+        if broadcast && p2p.isHosting {
+            p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: snapshot))
+        }
+        scheduleAIIfNeeded()
+    }
+
+    public var isLocalTurnAllowed: Bool {
+        guard snapshot.winnerSeat == nil else { return false }
+        switch topology {
+        case .syncedMirror, .centerTable:
+            return p2p.connectedPeers.isEmpty || snapshot.currentSeat == p2p.localSeatIndex
+        case .passAndPlay:
+            return passCurtainSeat == nil
+        case .vsAI:
+            return snapshot.currentSeat == 0
+        }
+    }
+
+    public func handleTap(cell: Int) {
+        guard isLocalTurnAllowed else {
+            errorBanner = "Wait for Seat \(snapshot.currentSeat + 1)'s turn."
+            return
+        }
+        errorBanner = nil
+
+        switch gameID {
+        case .mancala, .reversi, .fourInARow:
+            submitMove(RoomMove(seat: snapshot.currentSeat, from: gameID == .mancala ? cell : nil, to: gameID == .mancala ? nil : cell, sequence: snapshot.turnSequence + 1))
+
+        case .nineMensMorris:
+            let placed = snapshot.extraData["placed\(snapshot.currentSeat)"] ?? 0
+            if (snapshot.extraData["capturePending"] ?? 0) == 1 || placed < 9 {
+                submitMove(RoomMove(seat: snapshot.currentSeat, to: cell, sequence: snapshot.turnSequence + 1))
+            } else if let from = selectedCell {
+                if from == cell { selectedCell = nil; legalTargets = []; return }
+                if snapshot.boardCells[cell] == snapshot.currentSeat {
+                    selectedCell = cell
+                    legalTargets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                } else {
+                    submitMove(RoomMove(seat: snapshot.currentSeat, from: from, to: cell, sequence: snapshot.turnSequence + 1))
+                }
+            } else if snapshot.boardCells[cell] == snapshot.currentSeat {
+                selectedCell = cell
+                legalTargets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+            }
+
+        case .ludo:
+            if (snapshot.extraData["needsRoll"] ?? 1) == 0 {
+                submitMove(RoomMove(seat: snapshot.currentSeat, to: cell, sequence: snapshot.turnSequence + 1))
+            }
+
+        case .backgammon:
+            if (snapshot.extraData["bar\(snapshot.currentSeat)"] ?? 0) > 0 {
+                submitMove(RoomMove(seat: snapshot.currentSeat, from: nil, to: cell, sequence: snapshot.turnSequence + 1))
+                return
+            }
+            if let from = selectedCell {
+                if from == cell { selectedCell = nil; legalTargets = []; return }
+                if legalTargets.contains(cell) {
+                    submitMove(RoomMove(seat: snapshot.currentSeat, from: from, to: cell, sequence: snapshot.turnSequence + 1))
+                } else {
+                    selectedCell = cell
+                    legalTargets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                }
+            } else {
+                let targets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                if !targets.isEmpty {
+                    selectedCell = cell
+                    legalTargets = targets
+                }
+            }
+
+        case .chineseCheckers, .halma, .checkers, .foxAndGeese:
+            if let from = selectedCell {
+                if from == cell { selectedCell = nil; legalTargets = []; return }
+                if legalTargets.contains(cell) {
+                    submitMove(RoomMove(seat: snapshot.currentSeat, from: from, to: cell, sequence: snapshot.turnSequence + 1))
+                } else {
+                    let targets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                    if !targets.isEmpty {
+                        selectedCell = cell
+                        legalTargets = targets
+                    }
+                }
+            } else {
+                let targets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                if !targets.isEmpty {
+                    selectedCell = cell
+                    legalTargets = targets
+                }
+            }
+
+        case .snakesAndLadders, .dotsAndBoxes:
+            break
+        }
+    }
+
+    public func handleEdgeTap(_ edgeKey: String) {
+        guard isLocalTurnAllowed, gameID == .dotsAndBoxes else { return }
+        submitMove(RoomMove(seat: snapshot.currentSeat, edgeKey: edgeKey, sequence: snapshot.turnSequence + 1))
+    }
+
+    public func rollDice() {
+        guard isLocalTurnAllowed else { return }
+        if gameID == .backgammon {
+            let d1 = Int.random(in: 1...6)
+            let d2 = Int.random(in: 1...6)
+            submitMove(RoomMove(seat: snapshot.currentSeat, diceRoll: d1 * 10 + d2, sequence: snapshot.turnSequence + 1))
+        } else {
+            let roll = Int.random(in: 1...6)
+            submitMove(RoomMove(seat: snapshot.currentSeat, diceRoll: roll, sequence: snapshot.turnSequence + 1))
+        }
+    }
+
+    public func submitMove(_ move: RoomMove) {
+        switch RoomRulesEngine.applyMove(move, to: snapshot) {
+        case .success(let next):
+            let previousSeat = snapshot.currentSeat
+            snapshot = next
+            selectedCell = nil
+            legalTargets = []
+            errorBanner = nil
+            if topology == .passAndPlay && next.winnerSeat == nil && next.currentSeat != previousSeat {
+                passCurtainSeat = next.currentSeat
+            }
+            if !p2p.connectedPeers.isEmpty {
+                p2p.send(RoomP2PMessage(kind: .turnAction, seat: move.seat, move: move))
+            }
+            scheduleAIIfNeeded()
+        case .failure(let err):
+            errorBanner = err.localizedDescription
+        }
+    }
+
+    private func scheduleAIIfNeeded() {
+        guard topology == .vsAI, snapshot.winnerSeat == nil, snapshot.currentSeat != 0 else { return }
+        let expectedSeq = snapshot.turnSequence
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            guard let self, self.topology == .vsAI, self.snapshot.winnerSeat == nil,
+                  self.snapshot.turnSequence == expectedSeq, self.snapshot.currentSeat != 0 else { return }
+            if let aiMove = RoomRulesEngine.pickAIMove(for: self.snapshot) {
+                self.submitMove(aiMove)
+            }
+        }
+    }
+}

@@ -77,6 +77,7 @@ public struct GraphWarBoardView: View {
     @State private var selectedNode: Int? = nil
     @State private var playerCaptures = 0
     @State private var aiCaptures = 0
+    @State private var nonCapturePlies = 0
     @State private var mistakes = 0
     @State private var hintsUsed = 0
     @State private var solved = false
@@ -167,6 +168,7 @@ public struct GraphWarBoardView: View {
                                 ctx.stroke(p, with: .color(lineColor), style: edgeStyle)
                             }
                         }
+                        .drawingGroup(opaque: false)
 
                         ForEach(spec.nodes, id: \.id) { node in
                             let owner = owners[node.id]
@@ -219,7 +221,7 @@ public struct GraphWarBoardView: View {
                 HStack(spacing: 8) {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
-                        selectedNode = nil; playerCaptures = 0; aiCaptures = 0
+                        selectedNode = nil; playerCaptures = 0; aiCaptures = 0; nonCapturePlies = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Board reset."
                     }.buttonStyle(VargaSecondaryButtonStyle())
@@ -263,11 +265,13 @@ public struct GraphWarBoardView: View {
         if let jmp = spec.jumps.first(where: { $0.from == src && $0.to == id && owners[$0.over] == 2 }) {
             owners[src] = 0; owners[jmp.over] = 0; owners[id] = 1
             playerCaptures += 1
+            nonCapturePlies = 0
             status = "Captured AI piece!"
             if checkWinOrLossAfterPlayer() { return }
             performAITurn()
         } else if areAdjacent(src, id) {
             owners[src] = 0; owners[id] = 1
+            nonCapturePlies += 1
             if checkWinOrLossAfterPlayer() { return }
             performAITurn()
         } else {
@@ -278,8 +282,7 @@ public struct GraphWarBoardView: View {
     private func checkWinOrLossAfterPlayer() -> Bool {
         if entry.id == "tant_fant" {
             let lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
-            // Exclude player home row [6,7,8]
-            if lines.dropLast(0).contains(where: { $0 != [6,7,8] && $0.allSatisfy { owners[$0] == 1 } }) {
+            if lines.contains(where: { $0 != [6,7,8] && $0.allSatisfy { owners[$0] == 1 } }) {
                 markOutcome(won: true, msg: "3-in-a-row alignment! Win recorded.")
                 return true
             }
@@ -294,6 +297,9 @@ public struct GraphWarBoardView: View {
         } else if !owners.contains(2) {
             markOutcome(won: true, msg: "All opposing war pieces captured! Win recorded.")
             return true
+        } else if nonCapturePlies >= 20 && owners.filter({ $0 == 1 }).count == 1 && owners.filter({ $0 == 2 }).count == 1 {
+            markOutcome(won: true, msg: "20-ply 1v1 stalemate resolved cleanly.")
+            return true
         }
         return false
     }
@@ -303,6 +309,7 @@ public struct GraphWarBoardView: View {
         if let jmp = spec.jumps.first(where: { owners[$0.from] == 2 && owners[$0.over] == 1 && owners[$0.to] == 0 }) {
             owners[jmp.from] = 0; owners[jmp.over] = 0; owners[jmp.to] = 2
             aiCaptures += 1
+            nonCapturePlies = 0
             if spec.isHuntGame && aiCaptures >= spec.captureTargetToWin {
                 markOutcome(won: false, msg: "AI reached \(spec.captureTargetToWin) captures. Loss recorded.")
                 return
@@ -320,6 +327,14 @@ public struct GraphWarBoardView: View {
                 let target = a == u ? b : (b == u ? a : -1)
                 if target != -1 && owners[target] == 0 {
                     owners[u] = 0; owners[target] = 2
+                    nonCapturePlies += 1
+                    if entry.id == "tant_fant" {
+                        let lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+                        if lines.contains(where: { $0 != [0,1,2] && $0.allSatisfy { owners[$0] == 2 } }) {
+                            markOutcome(won: false, msg: "AI formed 3-in-a-row! Loss recorded.")
+                            return
+                        }
+                    }
                     status = dropReserve > 0 ? "AI moved. Tap an empty point to drop (\(dropReserve) left)." : "AI moved. Your turn."
                     return
                 }
@@ -494,6 +509,7 @@ public struct ChaturangaBoardView: View {
                             ctx.stroke(hPath, with: .color(gridColor), style: dash)
                         }
                     }
+                    .drawingGroup(opaque: false)
                     .allowsHitTesting(false)
                 }
                 .padding(4).varga3DBoard().padding(.horizontal, 6)
@@ -504,6 +520,12 @@ public struct ChaturangaBoardView: View {
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Reset."
                     }.buttonStyle(VargaSecondaryButtonStyle())
+
+                    Button("Hint (\(maxHints - hintsUsed))") {
+                        applyChaturangaHint()
+                    }
+                    .disabled(hintsUsed >= maxHints || solved || isLost)
+                    .buttonStyle(VargaSecondaryButtonStyle())
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
@@ -543,18 +565,10 @@ public struct ChaturangaBoardView: View {
         guard let piece = board[sel.0][sel.1] else { return }
         if let dest = board[r][c], dest.isGold { recordMistake("Cannot capture your own piece."); return }
 
-        let dr = r - sel.0, dc = c - sel.1
-        let legal: Bool
-        switch piece.kind {
-        case .raja: legal = max(abs(dr), abs(dc)) == 1
-        case .mantri: legal = abs(dr) == 1 && abs(dc) == 1
-        case .gaja: legal = abs(dr) == 2 && abs(dc) == 2 // Classical 2-diagonal leap
-        case .ashva: legal = abs(dr) * abs(dc) == 2
-        case .ratha: legal = (dr == 0 || dc == 0) && isClearLine(from: sel, to: (r, c))
-        case .padati:
-            legal = (dr == -1 && dc == 0 && board[r][c] == nil) || (dr == -1 && abs(dc) == 1 && board[r][c] != nil)
+        guard isLegalMove(piece: piece, from: sel, to: (r, c)) else {
+            recordMistake("Illegal \(piece.kind.rawValue) move.")
+            return
         }
-        guard legal else { recordMistake("Illegal \(piece.kind.rawValue) move."); return }
 
         let capturedRaja = board[r][c]?.kind == .raja
         board[sel.0][sel.1] = nil
@@ -565,13 +579,86 @@ public struct ChaturangaBoardView: View {
             status = "Captured enemy Raja! Victory recorded."
             return
         }
-        // Simple AI reply: move any black piece forward or capture
+        performChaturangaAI()
+    }
+
+    private func isLegalMove(piece: ChaturangaPiece, from: (Int, Int), to: (Int, Int)) -> Bool {
+        if let dest = board[to.0][to.1], dest.isGold == piece.isGold { return false }
+        let dr = to.0 - from.0, dc = to.1 - from.1
+        switch piece.kind {
+        case .raja: return max(abs(dr), abs(dc)) == 1
+        case .mantri: return abs(dr) == 1 && abs(dc) == 1
+        case .gaja: return abs(dr) == 2 && abs(dc) == 2
+        case .ashva: return abs(dr) * abs(dc) == 2
+        case .ratha: return (dr == 0 || dc == 0) && isClearLine(from: from, to: to)
+        case .padati:
+            let dir = piece.isGold ? -1 : 1
+            return (dr == dir && dc == 0 && board[to.0][to.1] == nil) || (dr == dir && abs(dc) == 1 && board[to.0][to.1] != nil)
+        }
+    }
+
+    private func pieceValue(_ kind: ChaturangaPiece.Kind) -> Int {
+        switch kind {
+        case .raja: 100
+        case .ratha: 9
+        case .mantri: 5
+        case .ashva: 4
+        case .gaja: 3
+        case .padati: 1
+        }
+    }
+
+    private func performChaturangaAI() {
+        var bestMove: (from: (Int, Int), to: (Int, Int), score: Int)? = nil
         for ar in 0..<8 {
             for ac in 0..<8 {
-                if let ap = board[ar][ac], !ap.isGold, ar + 1 < 8, board[ar + 1][ac]?.isGold != false {
-                    board[ar][ac] = nil; board[ar + 1][ac] = ap
-                    status = "Moved. AI replied."
-                    return
+                guard let ap = board[ar][ac], !ap.isGold else { continue }
+                for tr in 0..<8 {
+                    for tc in 0..<8 {
+                        guard isLegalMove(piece: ap, from: (ar, ac), to: (tr, tc)) else { continue }
+                        let capScore = board[tr][tc].map { pieceValue($0.kind) * 10 } ?? 0
+                        let advanceScore = (tr - ar)
+                        let score = capScore + advanceScore
+                        if bestMove == nil || score > bestMove!.score {
+                            bestMove = ((ar, ac), (tr, tc), score)
+                        }
+                    }
+                }
+            }
+        }
+        guard let move = bestMove else {
+            solved = true
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
+            status = "AI has no legal moves! Victory recorded."
+            return
+        }
+        let capturedGoldRaja = board[move.to.0][move.to.1]?.kind == .raja
+        let movedPiece = board[move.from.0][move.from.1]!
+        board[move.from.0][move.from.1] = nil
+        board[move.to.0][move.to.1] = (movedPiece.kind == .padati && move.to.0 == 7) ? ChaturangaPiece(kind: .mantri, isGold: false) : movedPiece
+        if capturedGoldRaja {
+            isLost = true
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
+            status = "AI captured your Raja! Loss recorded."
+        } else {
+            status = "Moved. AI replied."
+        }
+    }
+
+    private func applyChaturangaHint() {
+        guard hintsUsed < maxHints && !solved && !isLost else { return }
+        for r in 0..<8 {
+            for c in 0..<8 {
+                guard let p = board[r][c], p.isGold else { continue }
+                for tr in 0..<8 {
+                    for tc in 0..<8 where isLegalMove(piece: p, from: (r, c), to: (tr, tc)) {
+                        if board[tr][tc] != nil || p.kind == .padati || p.kind == .ashva {
+                            hintsUsed += 1
+                            selected = (r, c)
+                            status = "Hint: try moving \(p.kind.rawValue) to (\(tr + 1),\(tc + 1)). (\(maxHints - hintsUsed) left)"
+                            return
+                        }
+                    }
                 }
             }
         }
@@ -657,7 +744,10 @@ public struct CowrieRaceBoardView: View {
                     Spacer()
                     Button("Roll") { rollTurn() }.buttonStyle(VargaPrimaryButtonStyle())
                 }
-                .padding(.horizontal, 12).padding(.vertical, 6).varga3DBoard().padding(.horizontal, 6)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.white.opacity(0.25), lineWidth: 1))
+                .padding(.horizontal, 6)
 
                 if entry.id == "gyan_chauper" {
                     gyanChauperBoard
@@ -751,6 +841,7 @@ public struct CowrieRaceBoardView: View {
                     }
                     ctx.stroke(navPath, with: .color(gridColor.opacity(0.45)), style: StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [2, 5]))
                 }
+                .drawingGroup(opaque: false)
                 .allowsHitTesting(false)
 
                 // Virtue Ladders (Vidya, Dharma, Satya, Bhakti...) & Karma Snakes (Krodha, Ahankara, Lobha...)
@@ -896,6 +987,7 @@ public struct CowrieRaceBoardView: View {
                     let cRect = CGRect(x: canvasSize.width * 0.5 - 30, y: canvasSize.height * 0.5 - 30, width: 60, height: 60)
                     ctx.stroke(Path(roundedRect: cRect, cornerRadius: 10), with: .color(accentColor), style: StrokeStyle(lineWidth: 1.6, dash: [4, 3]))
                 }
+                .drawingGroup(opaque: false)
                 Text("Charkoni")
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(VargaDesignTokens.accentGold.opacity(0.85))
@@ -929,10 +1021,14 @@ public struct CowrieRaceBoardView: View {
         let label = spec.diceLabels.randomElement() ?? "1"
         lastRoll = label
         let step = Int(label.components(separatedBy: " ").first ?? "1") ?? 1
-        if playerPos + step <= spec.trackLength { playerPos += step }
-        if let up = spec.ladders[playerPos] { playerPos = up; status = "Virtue Ladder! Climbed to \(up)." }
-        else if let dn = spec.snakes[playerPos] { playerPos = dn; status = "Karma Snake! Slid to \(dn)." }
-        else { status = "Advanced \(step) to square \(playerPos)." }
+        if playerPos + step <= spec.trackLength {
+            playerPos += step
+            if let up = spec.ladders[playerPos] { playerPos = up; status = "Virtue Ladder! Climbed to \(up)." }
+            else if let dn = spec.snakes[playerPos] { playerPos = dn; status = "Karma Snake! Slid to \(dn)." }
+            else { status = "Advanced \(step) to square \(playerPos)." }
+        } else {
+            status = "Rolled \(step) — need exact \(spec.trackLength - playerPos) to reach \(spec.trackLength)."
+        }
 
         if playerPos == spec.trackLength {
             solved = true
@@ -940,10 +1036,13 @@ public struct CowrieRaceBoardView: View {
             status = "Reached \(spec.trackLength)! Victory recorded."
             return
         }
-        let aiStep = Int.random(in: 1...4)
-        if aiPos + aiStep <= spec.trackLength { aiPos += aiStep }
-        if let up = spec.ladders[aiPos] { aiPos = up }
-        else if let dn = spec.snakes[aiPos] { aiPos = dn }
+        let aiLabel = spec.diceLabels.randomElement() ?? "1"
+        let aiStep = Int(aiLabel.components(separatedBy: " ").first ?? "1") ?? 1
+        if aiPos + aiStep <= spec.trackLength {
+            aiPos += aiStep
+            if let up = spec.ladders[aiPos] { aiPos = up }
+            else if let dn = spec.snakes[aiPos] { aiPos = dn }
+        }
         if aiPos == spec.trackLength {
             isLost = true
             if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
@@ -964,6 +1063,8 @@ public struct MancalaCarromBoardView: View {
     @State private var activePit: Int? = nil
     @State private var isSowing = false
     @State private var queenPotted = false
+    @State private var queenPendingCover = false
+    @State private var turnTask: Task<Void, Never>? = nil
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
@@ -1064,8 +1165,9 @@ public struct MancalaCarromBoardView: View {
 
                 HStack(spacing: 10) {
                     Button("Reset") {
+                        turnTask?.cancel(); turnTask = nil
                         pits = spec.initialPits; playerScore = 0; aiScore = 0
-                        activePit = nil; isSowing = false; queenPotted = false
+                        activePit = nil; isSowing = false; queenPotted = false; queenPendingCover = false
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
                         status = "Board reset."
@@ -1075,6 +1177,7 @@ public struct MancalaCarromBoardView: View {
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary).multilineTextAlignment(.center).padding(.horizontal)
             }
         }
+        .onDisappear { turnTask?.cancel(); turnTask = nil }
     }
 
     private func pitView(idx: Int, isPlayer: Bool) -> some View {
@@ -1123,7 +1226,8 @@ public struct MancalaCarromBoardView: View {
     private func startSowing(from startPit: Int, isPlayerTurn: Bool) {
         guard !isSowing && !solved && !isLost else { return }
         isSowing = true
-        Task { @MainActor in
+        turnTask?.cancel()
+        turnTask = Task { @MainActor in
             var cur = startPit
             var seeds = pits[cur]
             pits[cur] = 0
@@ -1131,6 +1235,7 @@ public struct MancalaCarromBoardView: View {
             status = isPlayerTurn ? "Sowing from your pit \(startPit + 1)..." : "AI sowing from pit \(startPit - 6)..."
             while seeds > 0 {
                 try? await Task.sleep(nanoseconds: 120_000_000)
+                if Task.isCancelled { return }
                 cur = (cur + 1) % 14
                 pits[cur] += 1
                 seeds -= 1
@@ -1163,6 +1268,7 @@ public struct MancalaCarromBoardView: View {
             if isPlayerTurn {
                 if let aiPit = (7..<14).first(where: { pits[$0] > 0 }) {
                     try? await Task.sleep(nanoseconds: 250_000_000)
+                    if Task.isCancelled { return }
                     startSowing(from: aiPit, isPlayerTurn: false)
                 }
             } else {
@@ -1174,16 +1280,32 @@ public struct MancalaCarromBoardView: View {
     private func shootCarrom(potQueen: Bool) {
         guard !solved && !isLost else { return }
         if potQueen {
-            queenPotted = true; playerScore += 3
-            status = "Queen potted! Cover with a White pocket."
+            queenPotted = true
+            queenPendingCover = true
+            status = "Queen potted! Now Pocket White to cover (+3 bonus)."
+            return
+        }
+        playerScore += 1
+        if queenPendingCover {
+            queenPendingCover = false
+            playerScore += 3
+            status = "Queen covered (+3)! \(max(0, spec.carromDiscCount - playerScore)) left."
         } else {
-            playerScore += 1
-            if playerScore >= spec.carromDiscCount {
-                solved = true
-                if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
-                status = "Board cleared! Victory recorded."
-            } else {
-                status = "Pocketed White! \(spec.carromDiscCount - playerScore) left."
+            status = "Pocketed White! \(max(0, spec.carromDiscCount - playerScore)) left."
+        }
+        if playerScore >= spec.carromDiscCount {
+            solved = true
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
+            status = "Board cleared! Victory recorded."
+            return
+        }
+        // AI counter-shot
+        if Bool.random() {
+            aiScore += 1
+            if aiScore >= spec.carromDiscCount {
+                isLost = true
+                if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
+                status = "AI cleared all Black discs first! Loss recorded."
             }
         }
     }
@@ -1208,6 +1330,7 @@ public struct AshtapadaSpiralBoardView: View {
     @State private var canRoll: Bool = true
     @State private var isAITurn: Bool = false
     @State private var lastRollText: String = "-"
+    @State private var turnTask: Task<Void, Never>? = nil
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
@@ -1315,7 +1438,8 @@ public struct AshtapadaSpiralBoardView: View {
                     }
                 }
                 .padding(.horizontal, 10).padding(.vertical, 6)
-                .varga3DBoard()
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.white.opacity(0.25), lineWidth: 1))
                 .padding(.horizontal, 6)
 
                 // N x N Interactive Spiral Board
@@ -1337,6 +1461,7 @@ public struct AshtapadaSpiralBoardView: View {
                     .padding(.horizontal)
             }
         }
+        .onDisappear { turnTask?.cancel(); turnTask = nil }
     }
 
     private var canEnterWithSelectedThrow: Bool {
@@ -1408,6 +1533,7 @@ public struct AshtapadaSpiralBoardView: View {
                     }
                     ctx.stroke(spiral, with: .color(activeTheme.inlayAccentColor(isDark: isDark).opacity(0.42)), style: StrokeStyle(lineWidth: 1.25, lineCap: .round, dash: [2, 5]))
                 }
+                .drawingGroup(opaque: false)
                 .allowsHitTesting(false)
 
                 // Render all players' active pieces on the board
@@ -1457,6 +1583,7 @@ public struct AshtapadaSpiralBoardView: View {
     }
 
     private func resetBoard(count: Int) {
+        turnTask?.cancel(); turnTask = nil
         positions = Array(repeating: [0, -1], count: count)
         pendingThrows = []
         selectedThrowIdx = 0
@@ -1563,23 +1690,7 @@ public struct AshtapadaSpiralBoardView: View {
         selectedThrowIdx = 0
 
         // Check capture on target if on board & outside safe square
-        if target < pathCount {
-            let coord = spec.playerPaths[player][target]
-            let key = "\(coord.0),\(coord.1)"
-            if !spec.safeCoords.contains(key) {
-                for opp in 0..<playerCount where opp != player {
-                    let oppMatches = positions[opp].indices.filter {
-                        let opPos = positions[opp][$0]
-                        return opPos >= 0 && opPos < pathCount && spec.playerPaths[opp][opPos] == coord
-                    }
-                    // Twin protection: only capture if opponent has a single piece on that square
-                    if oppMatches.count == 1 {
-                        positions[opp][oppMatches[0]] = -1
-                        status = "\(playerName(player)) captured \(playerName(opp))!"
-                    }
-                }
-            }
-        }
+        resolveCaptures(player: player, target: target)
 
         if positions[player].allSatisfy({ $0 >= pathCount }) {
             let won = player == 0
@@ -1603,15 +1714,34 @@ public struct AshtapadaSpiralBoardView: View {
         }
     }
 
+    private func resolveCaptures(player: Int, target: Int) {
+        guard target < pathCount else { return }
+        let coord = spec.playerPaths[player][target]
+        let key = "\(coord.0),\(coord.1)"
+        guard !spec.safeCoords.contains(key) else { return }
+        for opp in 0..<playerCount where opp != player {
+            let oppMatches = positions[opp].indices.filter {
+                let opPos = positions[opp][$0]
+                return opPos >= 0 && opPos < pathCount && spec.playerPaths[opp][opPos] == coord
+            }
+            if oppMatches.count == 1 {
+                positions[opp][oppMatches[0]] = -1
+                status = "\(playerName(player)) captured \(playerName(opp))!"
+            }
+        }
+    }
+
     private func endPlayerTurn() {
         pendingThrows = []
         selectedThrowIdx = 0
         canRoll = false
         isAITurn = true
-        Task { @MainActor in
+        turnTask?.cancel()
+        turnTask = Task { @MainActor in
             for ai in 1..<playerCount {
                 guard !solved && !isLost else { break }
                 try? await Task.sleep(nanoseconds: 350_000_000)
+                if Task.isCancelled { return }
                 var aiRolls: [Int] = []
                 while aiRolls.count < 4 {
                     let r = rollCowrieValue()
@@ -1622,8 +1752,10 @@ public struct AshtapadaSpiralBoardView: View {
                     guard !solved && !isLost else { break }
                     if r == 1, let res = positions[ai].firstIndex(of: -1) {
                         positions[ai][res] = 0
+                        resolveCaptures(player: ai, target: 0)
                     } else if let idx = positions[ai].firstIndex(where: { $0 >= 0 && $0 + r <= pathCount }) {
                         positions[ai][idx] += r
+                        resolveCaptures(player: ai, target: positions[ai][idx])
                     }
                     if positions[ai].allSatisfy({ $0 >= pathCount }) {
                         isLost = true

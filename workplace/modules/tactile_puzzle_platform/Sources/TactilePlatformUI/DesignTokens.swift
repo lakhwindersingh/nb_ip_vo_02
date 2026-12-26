@@ -98,20 +98,62 @@ public struct KnotasSecondaryButtonStyle: ButtonStyle {
     }
 }
 
+public enum KnotasBoardTheme: String, CaseIterable, Identifiable, Sendable {
+    case marble = "Marble"
+    case sandalwood = "Sandalwood"
+    case jade = "Jade"
+    public var id: String { rawValue }
+    public var textureName: String {
+        switch self {
+        case .marble: "BoardTex_Marble"
+        case .sandalwood: "BoardTex_Sandalwood"
+        case .jade: "BoardTex_Jade"
+        }
+    }
+}
+
+public struct KnotasThemePicker: View {
+    @AppStorage("knotas_board_theme") private var themeRaw: String = KnotasBoardTheme.marble.rawValue
+    public init() {}
+    public var body: some View {
+        Picker("Theme", selection: $themeRaw) {
+            ForEach(KnotasBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
+public struct KnotasAssetThemeModifier: ViewModifier {
+    @AppStorage("knotas_board_theme") private var themeRaw: String = KnotasBoardTheme.marble.rawValue
+    public init() {}
+    private var theme: KnotasBoardTheme { KnotasBoardTheme(rawValue: themeRaw) ?? .marble }
+    public func body(content: Content) -> some View {
+        switch theme {
+        case .marble: content
+        case .sandalwood: content.hueRotation(.degrees(-14)).saturation(0.92).colorMultiply(Color(red: 1.0, green: 0.93, blue: 0.84))
+        case .jade: content.hueRotation(.degrees(95)).saturation(1.08).contrast(1.06)
+        }
+    }
+}
+
 public struct Knotas3DBoardModifier: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("knotas_board_theme") private var themeRaw: String = KnotasBoardTheme.marble.rawValue
     public var tint: Color
     public var cornerRadius: CGFloat
+    private var theme: KnotasBoardTheme { KnotasBoardTheme(rawValue: themeRaw) ?? .marble }
+
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let isDark = colorScheme == .dark
         content
             .background {
                 ZStack {
-                    shape.fill(.ultraThinMaterial)
-                    Image("InGame_BoardTray")
+                    Image(theme.textureName)
                         .resizable()
                         .scaledToFill()
-                        .opacity(0.14)
-                    shape.fill(LinearGradient(colors: [Color.white.opacity(0.14), tint.opacity(0.07)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85)
+                    shape.fill(LinearGradient(colors: [Color.white.opacity(isDark ? 0.06 : 0.14), tint.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
             .overlay {

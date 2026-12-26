@@ -98,45 +98,119 @@ public struct VargaSecondaryButtonStyle: ButtonStyle {
     }
 }
 
+public enum VargaBoardTheme: String, CaseIterable, Identifiable, Sendable {
+    case marble = "Marble"
+    case sandalwood = "Sandalwood"
+    case jade = "Jade"
+
+    public var id: String { rawValue }
+
+    public var textureName: String {
+        switch self {
+        case .marble: "BoardTex_Marble"
+        case .sandalwood: "BoardTex_Sandalwood"
+        case .jade: "BoardTex_Jade"
+        }
+    }
+
+    public var lineColor: Color {
+        switch self {
+        case .marble: VargaDesignTokens.accentBrandLight
+        case .sandalwood: Color(red: 0.48, green: 0.28, blue: 0.12)
+        case .jade: Color(red: 0.36, green: 0.88, blue: 0.68)
+        }
+    }
+
+    public var accentColor: Color {
+        switch self {
+        case .marble: VargaDesignTokens.accentGold
+        case .sandalwood: Color(red: 0.80, green: 0.52, blue: 0.16)
+        case .jade: Color(red: 0.92, green: 0.34, blue: 0.42)
+        }
+    }
+}
+
+public struct VargaThemePicker: View {
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    public init() {}
+    public var body: some View {
+        Picker("Theme", selection: $themeRaw) {
+            ForEach(VargaBoardTheme.allCases) { t in
+                Text(t.rawValue).tag(t.rawValue)
+            }
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
+public struct VargaAssetThemeModifier: ViewModifier {
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    public let isPlayer: Bool
+    public init(isPlayer: Bool = true) { self.isPlayer = isPlayer }
+
+    private var theme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+
+    public func body(content: Content) -> some View {
+        switch theme {
+        case .marble:
+            content
+        case .sandalwood:
+            content
+                .hueRotation(.degrees(isPlayer ? -14 : 22))
+                .saturation(isPlayer ? 0.92 : 0.78)
+                .colorMultiply(isPlayer ? Color(red: 1.0, green: 0.93, blue: 0.84) : Color(red: 0.92, green: 0.96, blue: 0.94))
+        case .jade:
+            content
+                .hueRotation(.degrees(isPlayer ? 95 : 132))
+                .saturation(1.08)
+                .contrast(1.06)
+        }
+    }
+}
+
 public struct VargaMarbleBoardSurface: View {
     @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
     public init() {}
+
+    private var theme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
 
     public var body: some View {
         let isDark = colorScheme == .dark
         ZStack {
+            Image(theme.textureName)
+                .resizable()
+                .scaledToFill()
+                .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.88)
             LinearGradient(
-                colors: isDark
-                    ? [Color(red: 0.067, green: 0.086, blue: 0.122), Color(red: 0.098, green: 0.125, blue: 0.176), Color(red: 0.055, green: 0.071, blue: 0.102)]
-                    : [Color(red: 0.965, green: 0.953, blue: 0.925), Color(red: 0.925, green: 0.906, blue: 0.867), Color(red: 0.953, green: 0.937, blue: 0.902)],
+                colors: baseGradient(isDark: isDark),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            Canvas { ctx, size in
-                let veinColor = isDark
-                    ? Color.white.opacity(0.055)
-                    : Color(red: 0.42, green: 0.37, blue: 0.30).opacity(0.085)
-                let goldVein = VargaDesignTokens.accentGold.opacity(isDark ? 0.09 : 0.08)
-
-                let veins: [(CGPoint, CGPoint, CGPoint, CGPoint, Bool)] = [
-                    (CGPoint(x: 0, y: size.height * 0.18), CGPoint(x: size.width * 0.35, y: size.height * 0.10), CGPoint(x: size.width * 0.65, y: size.height * 0.34), CGPoint(x: size.width, y: size.height * 0.24), false),
-                    (CGPoint(x: 0, y: size.height * 0.62), CGPoint(x: size.width * 0.28, y: size.height * 0.72), CGPoint(x: size.width * 0.72, y: size.height * 0.48), CGPoint(x: size.width, y: size.height * 0.68), true),
-                    (CGPoint(x: size.width * 0.15, y: 0), CGPoint(x: size.width * 0.32, y: size.height * 0.42), CGPoint(x: size.width * 0.58, y: size.height * 0.66), CGPoint(x: size.width * 0.82, y: size.height), false),
-                    (CGPoint(x: size.width * 0.75, y: 0), CGPoint(x: size.width * 0.52, y: size.height * 0.28), CGPoint(x: size.width * 0.40, y: size.height * 0.75), CGPoint(x: size.width * 0.20, y: size.height), true)
-                ]
-                for (p0, c1, c2, p1, isGold) in veins {
-                    var path = Path()
-                    path.move(to: p0)
-                    path.addCurve(to: p1, control1: c1, control2: c2)
-                    ctx.stroke(path, with: .color(isGold ? goldVein : veinColor), lineWidth: isGold ? 1.1 : 1.8)
-                }
-            }
+            .opacity(isDark ? 0.72 : 0.22)
             RadialGradient(
-                colors: [Color.white.opacity(isDark ? 0.05 : 0.22), Color.clear],
+                colors: [Color.white.opacity(isDark ? 0.05 : 0.18), Color.clear],
                 center: .topLeading,
                 startRadius: 10,
-                endRadius: 340
+                endRadius: 360
             )
+        }
+    }
+
+    private func baseGradient(isDark: Bool) -> [Color] {
+        switch theme {
+        case .marble:
+            return isDark
+                ? [Color(red: 0.067, green: 0.086, blue: 0.122), Color(red: 0.098, green: 0.125, blue: 0.176)]
+                : [Color(red: 0.965, green: 0.953, blue: 0.925), Color(red: 0.915, green: 0.896, blue: 0.857)]
+        case .sandalwood:
+            return isDark
+                ? [Color(red: 0.18, green: 0.11, blue: 0.06), Color(red: 0.12, green: 0.07, blue: 0.04)]
+                : [Color(red: 0.93, green: 0.82, blue: 0.67), Color(red: 0.85, green: 0.71, blue: 0.53)]
+        case .jade:
+            return isDark
+                ? [Color(red: 0.04, green: 0.13, blue: 0.11), Color(red: 0.03, green: 0.08, blue: 0.07)]
+                : [Color(red: 0.78, green: 0.89, blue: 0.84), Color(red: 0.66, green: 0.81, blue: 0.75)]
         }
     }
 }
@@ -200,6 +274,9 @@ public extension View {
     }
     func varga3DTile(cornerRadius: CGFloat = 6, borderColor: Color = Color.primary.opacity(0.28), borderWidth: CGFloat = 1, depth: CGFloat = 1.5) -> some View {
         modifier(Varga3DTileModifier(cornerRadius: cornerRadius, borderColor: borderColor, borderWidth: borderWidth, depth: depth))
+    }
+    func vargaAssetTheme(isPlayer: Bool = true) -> some View {
+        modifier(VargaAssetThemeModifier(isPlayer: isPlayer))
     }
 }
 

@@ -100,10 +100,38 @@ private struct DokusGlassSurface: ViewModifier {
     }
 }
 
-/// 3D beveled board container with extruded base, frosted surface, and crisp dual outlines.
+public enum DokusBoardTheme: String, CaseIterable, Identifiable, Sendable {
+    case marble = "Marble"
+    case sandalwood = "Sandalwood"
+    case jade = "Jade"
+    public var id: String { rawValue }
+    public var textureName: String {
+        switch self {
+        case .marble: "BoardTex_Marble"
+        case .sandalwood: "BoardTex_Sandalwood"
+        case .jade: "BoardTex_Jade"
+        }
+    }
+}
+
+public struct DokusThemePicker: View {
+    @AppStorage("dokus_board_theme") private var themeRaw: String = DokusBoardTheme.marble.rawValue
+    public init() {}
+    public var body: some View {
+        Picker("Theme", selection: $themeRaw) {
+            ForEach(DokusBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
+/// 3D beveled board container with extruded base, themed surface, and crisp dual outlines.
 public struct Dokus3DBoardModifier: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("dokus_board_theme") private var themeRaw: String = DokusBoardTheme.marble.rawValue
     public var tint: Color
     public var cornerRadius: CGFloat
+    private var theme: DokusBoardTheme { DokusBoardTheme(rawValue: themeRaw) ?? .marble }
 
     public init(tint: Color = PuzzleDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) {
         self.tint = tint
@@ -112,13 +140,17 @@ public struct Dokus3DBoardModifier: ViewModifier {
 
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let isDark = colorScheme == .dark
         content
             .background {
                 ZStack {
-                    shape.fill(.ultraThinMaterial)
+                    Image(theme.textureName)
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85)
                     shape.fill(
                         LinearGradient(
-                            colors: [Color.white.opacity(0.14), tint.opacity(0.07)],
+                            colors: [Color.white.opacity(isDark ? 0.06 : 0.14), tint.opacity(0.06)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )

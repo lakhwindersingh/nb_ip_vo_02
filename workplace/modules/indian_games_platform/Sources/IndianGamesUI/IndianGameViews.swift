@@ -14,18 +14,15 @@ public struct VargaGameHostView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             HStack(spacing: 8) {
-                Text(entry.category.displayName)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                Spacer()
+                VargaThemePicker()
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                 }
                 .buttonStyle(VargaSecondaryButtonStyle())
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 10)
 
             Group {
                 switch entry.id {
@@ -182,11 +179,12 @@ public struct GraphWarBoardView: View {
                                         Image(owner == 1 ? playerSprite : aiSprite)
                                             .resizable()
                                             .scaledToFit()
-                                            .frame(width: 52, height: 52)
+                                            .frame(width: 54, height: 54)
+                                            .vargaAssetTheme(isPlayer: owner == 1)
                                             .shadow(color: .black.opacity(0.32), radius: 3.5, x: 0, y: 2)
                                     }
                                 }
-                                .frame(width: 56, height: 56)
+                                .frame(width: 58, height: 58)
                                 .contentShape(Circle())
                             }
                             .buttonStyle(.plain)
@@ -194,10 +192,10 @@ public struct GraphWarBoardView: View {
                         }
                     }
                 }
-                .frame(height: 360)
-                .padding(14)
+                .frame(minHeight: 420, maxHeight: 460)
+                .padding(8)
                 .varga3DBoard()
-                .padding(.horizontal)
+                .padding(.horizontal, 6)
 
                 HStack(spacing: 8) {
                     Button("Reset") {
@@ -434,7 +432,8 @@ public struct ChaturangaBoardView: View {
                                                 Image(chaturangaAssetName(for: p))
                                                     .resizable()
                                                     .scaledToFit()
-                                                    .padding(1.5)
+                                                    .padding(1)
+                                                    .vargaAssetTheme(isPlayer: p.isGold)
                                                     .shadow(color: .black.opacity(0.32), radius: 2, x: 0, y: 1.5)
                                             } else if isCastle {
                                                 Text("✕")
@@ -472,7 +471,7 @@ public struct ChaturangaBoardView: View {
                     }
                     .allowsHitTesting(false)
                 }
-                .padding(8).varga3DBoard().padding(.horizontal)
+                .padding(4).varga3DBoard().padding(.horizontal, 6)
 
                 HStack(spacing: 8) {
                     Button("Reset") {
@@ -615,20 +614,21 @@ public struct CowrieRaceBoardView: View {
                 LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
                     .padding(.horizontal)
 
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
                     Image("InGame_Cowrie")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 84, height: 84)
-                        .shadow(color: .black.opacity(0.28), radius: 4, x: 0, y: 2.5)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("You: \(playerPos) / \(spec.trackLength)").font(.subheadline.bold())
-                        Text("AI: \(aiPos) / \(spec.trackLength)  •  Last Throw: \(lastRoll)").font(.caption).foregroundStyle(.secondary)
+                        .frame(width: 60, height: 60)
+                        .vargaAssetTheme(isPlayer: true)
+                        .shadow(color: .black.opacity(0.28), radius: 3, x: 0, y: 2)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("You: \(playerPos)/\(spec.trackLength) • AI: \(aiPos)/\(spec.trackLength)").font(.caption.bold())
+                        Text("Last Throw: \(lastRoll)").font(.caption2).foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button("Roll") { rollTurn() }.buttonStyle(VargaPrimaryButtonStyle())
                 }
-                .padding(12).varga3DBoard().padding(.horizontal)
+                .padding(.horizontal, 12).padding(.vertical, 6).varga3DBoard().padding(.horizontal, 6)
 
                 if entry.id == "gyan_chauper" {
                     gyanChauperBoard
@@ -728,7 +728,8 @@ public struct CowrieRaceBoardView: View {
                 if aiPos > 0 {
                     let pt = gyanCenter(for: aiPos, in: size)
                     Image("InGame_WarriorSapphire")
-                        .resizable().scaledToFit().frame(width: 28, height: 28)
+                        .resizable().scaledToFit().frame(width: 30, height: 30)
+                        .vargaAssetTheme(isPlayer: false)
                         .shadow(color: .black.opacity(0.32), radius: 2, x: 0, y: 1.5)
                         .position(x: pt.x + 4, y: pt.y + 4)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
@@ -736,7 +737,8 @@ public struct CowrieRaceBoardView: View {
                 if playerPos > 0 {
                     let pt = gyanCenter(for: playerPos, in: size)
                     Image("InGame_WarriorGold")
-                        .resizable().scaledToFit().frame(width: 32, height: 32)
+                        .resizable().scaledToFit().frame(width: 34, height: 34)
+                        .vargaAssetTheme(isPlayer: true)
                         .shadow(color: .black.opacity(0.35), radius: 2.5, x: 0, y: 1.5)
                         .position(x: pt.x - 3, y: pt.y - 3)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
@@ -744,7 +746,7 @@ public struct CowrieRaceBoardView: View {
             }
         }
         .aspectRatio(1, contentMode: .fit)
-        .padding(8).varga3DBoard().padding(.horizontal)
+        .padding(4).varga3DBoard().padding(.horizontal, 6)
     }
 
     private func crossTrackPoint(step: Int, in size: CGSize) -> CGPoint {
@@ -795,7 +797,8 @@ public struct CowrieRaceBoardView: View {
                 if aiPos > 0 {
                     let pt = crossTrackPoint(step: aiPos, in: size)
                     Image("InGame_WarriorSapphire")
-                        .resizable().scaledToFit().frame(width: 42, height: 42)
+                        .resizable().scaledToFit().frame(width: 44, height: 44)
+                        .vargaAssetTheme(isPlayer: false)
                         .shadow(color: .black.opacity(0.32), radius: 3, x: 0, y: 2)
                         .position(x: pt.x + 6, y: pt.y + 6)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
@@ -803,15 +806,16 @@ public struct CowrieRaceBoardView: View {
                 if playerPos > 0 {
                     let pt = crossTrackPoint(step: playerPos, in: size)
                     Image("InGame_WarriorGold")
-                        .resizable().scaledToFit().frame(width: 46, height: 46)
+                        .resizable().scaledToFit().frame(width: 48, height: 48)
+                        .vargaAssetTheme(isPlayer: true)
                         .shadow(color: .black.opacity(0.35), radius: 3, x: 0, y: 2)
                         .position(x: pt.x - 4, y: pt.y - 4)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
                 }
             }
         }
-        .frame(height: 310)
-        .padding(12).varga3DBoard().padding(.horizontal)
+        .frame(height: 390)
+        .padding(8).varga3DBoard().padding(.horizontal, 6)
     }
 
     private func rollTurn() {
@@ -911,7 +915,7 @@ public struct MancalaCarromBoardView: View {
                         Text("Your Pits (Gold)")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(VargaDesignTokens.accentGold)
-                    }.padding(14).varga3DBoard().padding(.horizontal)
+                    }.padding(10).varga3DBoard().padding(.horizontal, 6)
                 } else {
                     ZStack {
                         Canvas { ctx, size in
@@ -933,7 +937,8 @@ public struct MancalaCarromBoardView: View {
                             Image("InGame_CarromStriker")
                                 .resizable()
                                 .scaledToFit()
-                                .frame(width: 136, height: 136)
+                                .frame(width: 144, height: 144)
+                                .vargaAssetTheme(isPlayer: true)
                                 .shadow(color: .black.opacity(0.34), radius: 5, x: 0, y: 3)
                             Text("Remaining Men: \(max(0, spec.carromDiscCount - playerScore)) • Queen: \(queenPotted ? "Potted" : "On Board")")
                                 .font(.caption.bold())
@@ -944,7 +949,7 @@ public struct MancalaCarromBoardView: View {
                                 }
                             }
                         }
-                    }.frame(maxWidth: .infinity).padding(22).varga3DBoard().padding(.horizontal)
+                    }.frame(maxWidth: .infinity, minHeight: 330).padding(16).varga3DBoard().padding(.horizontal, 6)
                 }
 
                 HStack(spacing: 10) {
@@ -989,6 +994,7 @@ public struct MancalaCarromBoardView: View {
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: 24, height: 24)
+                                    .vargaAssetTheme(isPlayer: isPlayer)
                                     .shadow(color: .black.opacity(0.28), radius: 1.5, x: 0, y: 1)
                                     .offset(x: cos(angle) * rad, y: sin(angle) * rad)
                             }

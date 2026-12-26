@@ -14,7 +14,7 @@ public struct TactileGameHostView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             HStack(spacing: 8) {
                 Picker("Difficulty", selection: $level) {
                     ForEach(DifficultyLevel.allCases) { lvl in
@@ -28,7 +28,9 @@ public struct TactileGameHostView: View {
                 }
                 .buttonStyle(KnotasSecondaryButtonStyle())
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 10)
+            KnotasThemePicker()
+                .padding(.horizontal, 10)
             .onChange(of: level) { _, _ in
                 puzzleSeed = UInt64.random(in: 2...UInt64.max)
             }

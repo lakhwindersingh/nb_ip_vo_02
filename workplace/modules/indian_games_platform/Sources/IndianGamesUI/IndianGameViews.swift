@@ -905,7 +905,7 @@ public struct CowrieRaceBoardView: View {
                         let label = virtueName(for: start)
                         ZStack {
                             Image("InGame_GyanLadder")
-                                .resizable(resizingMode: .stretch)
+                                .resizable(capInsets: EdgeInsets(top: 28, leading: 0, bottom: 28, trailing: 0), resizingMode: .stretch)
                                 .frame(width: 22, height: max(28, len))
                                 .rotationEffect(.radians(angle))
                                 .opacity(0.90)
@@ -930,7 +930,7 @@ public struct CowrieRaceBoardView: View {
                         let label = viceName(for: start)
                         ZStack {
                             Image("InGame_GyanSnake")
-                                .resizable(resizingMode: .stretch)
+                                .resizable(capInsets: EdgeInsets(top: 28, leading: 0, bottom: 28, trailing: 0), resizingMode: .stretch)
                                 .frame(width: 26, height: max(30, len))
                                 .rotationEffect(.radians(angle))
                                 .opacity(0.90)

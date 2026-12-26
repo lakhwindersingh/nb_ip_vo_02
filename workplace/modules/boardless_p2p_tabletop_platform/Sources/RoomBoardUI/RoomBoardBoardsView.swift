@@ -37,11 +37,20 @@ public struct RoomBoardCanvasView: View {
     private var boardBackground: some View {
         switch session.boardTheme {
         case .beechwood:
-            LinearGradient(colors: [Color(red: 0.92, green: 0.83, blue: 0.69), Color(red: 0.83, green: 0.71, blue: 0.54)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.92, green: 0.83, blue: 0.69), Color(red: 0.83, green: 0.71, blue: 0.54)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Image("BoardTex_Sandalwood").resizable().scaledToFill().opacity(0.24)
+            }
         case .slateMarble:
-            LinearGradient(colors: [Color(red: 0.88, green: 0.90, blue: 0.93), Color(red: 0.76, green: 0.80, blue: 0.85)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.88, green: 0.90, blue: 0.93), Color(red: 0.76, green: 0.80, blue: 0.85)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Image("BoardTex_Marble").resizable().scaledToFill().opacity(0.28)
+            }
         case .midnightFelt:
-            LinearGradient(colors: [Color(red: 0.14, green: 0.22, blue: 0.26), Color(red: 0.09, green: 0.14, blue: 0.18)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.14, green: 0.22, blue: 0.26), Color(red: 0.09, green: 0.14, blue: 0.18)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Image("BoardTex_Jade").resizable().scaledToFill().opacity(0.22)
+            }
         }
     }
 
@@ -311,29 +320,35 @@ private struct SnakesAndLaddersBoardView: View {
                     .position(pt)
                 }
 
-                // Ladders
+                // Ladders (consistent stretchable Comfy asset)
                 ForEach(Array(RoomBoardLayouts.snakesAndLaddersLadders.keys.sorted()), id: \.self) { start in
                     if let end = RoomBoardLayouts.snakesAndLaddersLadders[start] {
                         let p1 = centerOfSquare(start, cell: cell)
                         let p2 = centerOfSquare(end, cell: cell)
-                        Path { path in
-                            path.move(to: p1)
-                            path.addLine(to: p2)
-                        }
-                        .stroke(Color.green.opacity(0.75), style: StrokeStyle(lineWidth: 3.5, lineCap: .round, dash: [4, 3]))
+                        let len = hypot(p2.x - p1.x, p2.y - p1.y)
+                        let angle = atan2(p2.y - p1.y, p2.x - p1.x) + .pi / 2
+                        Image("InGame_GyanLadder")
+                            .resizable(capInsets: EdgeInsets(top: 28, leading: 0, bottom: 28, trailing: 0), resizingMode: .stretch)
+                            .frame(width: max(18, cell * 0.55), height: max(28, len))
+                            .rotationEffect(.radians(angle))
+                            .opacity(0.92)
+                            .position(x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2)
                     }
                 }
 
-                // Snakes
+                // Snakes (consistent stretchable Comfy asset)
                 ForEach(Array(RoomBoardLayouts.snakesAndLaddersSnakes.keys.sorted()), id: \.self) { head in
                     if let tail = RoomBoardLayouts.snakesAndLaddersSnakes[head] {
                         let p1 = centerOfSquare(head, cell: cell)
                         let p2 = centerOfSquare(tail, cell: cell)
-                        Path { path in
-                            path.move(to: p1)
-                            path.addQuadCurve(to: p2, control: CGPoint(x: (p1.x + p2.x) / 2 + 16, y: (p1.y + p2.y) / 2))
-                        }
-                        .stroke(Color.red.opacity(0.75), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
+                        let len = hypot(p2.x - p1.x, p2.y - p1.y)
+                        let angle = atan2(p2.y - p1.y, p2.x - p1.x) - .pi / 2
+                        Image("InGame_GyanSnake")
+                            .resizable(capInsets: EdgeInsets(top: 28, leading: 0, bottom: 28, trailing: 0), resizingMode: .stretch)
+                            .frame(width: max(22, cell * 0.65), height: max(30, len))
+                            .rotationEffect(.radians(angle))
+                            .opacity(0.92)
+                            .position(x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2)
                     }
                 }
 

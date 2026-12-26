@@ -1,6 +1,43 @@
 import SwiftUI
 import RoomBoardKit
 
+private enum RoomBoardAdaptiveColors {
+    static func page(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark
+            ? Color(red: 0.08, green: 0.09, blue: 0.12)
+            : Color(red: 0.96, green: 0.97, blue: 0.98)
+    }
+
+    static func card(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark
+            ? Color(red: 0.14, green: 0.16, blue: 0.20)
+            : .white
+    }
+
+    static func gameRow(_ index: Int, for colorScheme: ColorScheme) -> Color {
+        if colorScheme == .dark {
+            return index % 2 == 0
+                ? Color(red: 0.14, green: 0.16, blue: 0.20)
+                : Color(red: 0.17, green: 0.19, blue: 0.24)
+        }
+        return index % 2 == 0 ? .white : Color(red: 0.95, green: 0.96, blue: 0.97)
+    }
+
+    static func badge(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? .white.opacity(0.10) : .black.opacity(0.06)
+    }
+
+    static func outline(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? .white.opacity(0.12) : .black.opacity(0.08)
+    }
+
+    static func accent(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark
+            ? Color(red: 0.66, green: 0.75, blue: 1.0)
+            : Color(red: 0.24, green: 0.34, blue: 0.68)
+    }
+}
+
 // MARK: - Neutron Binary Standardized 3D Glassy Button & Pill Styles
 public struct RoomBoardGlassyButtonStyle: ButtonStyle {
     public var tint: Color = Color(red: 0.24, green: 0.34, blue: 0.68)
@@ -46,6 +83,8 @@ public struct RoomBoardGlassyButtonStyle: ButtonStyle {
 }
 
 private struct RoomBoardControlPillModifier: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+
     func body(content: Content) -> some View {
         content
             .font(.caption.weight(.semibold))
@@ -54,11 +93,11 @@ private struct RoomBoardControlPillModifier: ViewModifier {
             .padding(.vertical, 6)
             .background(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Color(red: 0.94, green: 0.95, blue: 0.97))
+                    .fill(RoomBoardAdaptiveColors.card(for: colorScheme))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(Color.black.opacity(0.10), lineWidth: 1)
+                    .stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1)
             )
             .shadow(color: .black.opacity(0.06), radius: 2, x: 0, y: 1)
     }
@@ -66,6 +105,7 @@ private struct RoomBoardControlPillModifier: ViewModifier {
 
 public struct RoomBoardRootView: View {
     @StateObject private var session = RoomBoardSession(gameID: .chineseCheckers, seatCount: 2)
+    @Environment(\.colorScheme) private var colorScheme
     @State private var selectedTab: Int = 0
     @State private var showP2PSheet = false
     @State private var showSplash = true
@@ -91,7 +131,7 @@ public struct RoomBoardRootView: View {
                     .tabItem { Label("Privacy", systemImage: "hand.raised.fill") }
                     .tag(3)
             }
-            .tint(Color(red: 0.24, green: 0.34, blue: 0.68))
+            .tint(RoomBoardAdaptiveColors.accent(for: colorScheme))
 
             if showSplash {
                 RoomBoardSplashView {
@@ -305,7 +345,7 @@ public struct RoomBoardRootView: View {
         VStack(spacing: 14) {
             Image(systemName: "ipad.landscape")
                 .font(.system(size: 44))
-                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
+                .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
             Text("Center-Table Controller Mode")
                 .font(.system(.title3, design: .rounded).weight(.bold))
             Text("The shared board is displayed on the center tablet. Use this phone as Seat \(session.p2p.localSeatIndex + 1)'s turn & dice controller.")
@@ -315,13 +355,13 @@ public struct RoomBoardRootView: View {
                 .padding(.horizontal)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(red: 0.94, green: 0.95, blue: 0.97))
+        .background(RoomBoardAdaptiveColors.page(for: colorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.black.opacity(0.1), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1))
         .padding(.horizontal, 12)
     }
 
-    // MARK: - Games List Tab (Clean White & Grey Stripes)
+    // MARK: - Games List Tab
     private var gamesListTab: some View {
         NavigationStack {
             List(Array(RoomGameCatalog.allGames.enumerated()), id: \.element.id) { idx, meta in
@@ -351,7 +391,7 @@ public struct RoomBoardRootView: View {
                                     .font(.system(.caption2, design: .rounded).weight(.semibold))
                                     .padding(.horizontal, 6)
                                     .padding(.vertical, 2)
-                                    .background(Color.black.opacity(0.06))
+                                    .background(RoomBoardAdaptiveColors.badge(for: colorScheme))
                                     .clipShape(Capsule())
                                 Text(meta.origin)
                                     .font(.system(.caption2, design: .rounded))
@@ -363,7 +403,7 @@ public struct RoomBoardRootView: View {
                         if session.gameID == meta.id {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.title3)
-                                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
+                                .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
                         } else {
                             Image(systemName: "play.circle.fill")
                                 .font(.title3)
@@ -376,7 +416,7 @@ public struct RoomBoardRootView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
-                .listRowBackground(idx % 2 == 0 ? Color.white : Color(red: 0.95, green: 0.96, blue: 0.97))
+                .listRowBackground(RoomBoardAdaptiveColors.gameRow(idx, for: colorScheme))
             }
             .listStyle(.plain)
             .navigationTitle("Boardless Games (12)")
@@ -449,6 +489,7 @@ public struct RoomBoardP2PLobbySheet: View {
 public struct RoomBoardRulesView: View {
     public let metadata: RoomGameMetadata
     @Binding public var boardTheme: RoomBoardTheme
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(metadata: RoomGameMetadata, boardTheme: Binding<RoomBoardTheme>) {
         self.metadata = metadata
@@ -534,7 +575,7 @@ public struct RoomBoardRulesView: View {
                 }
                 .padding(16)
             }
-            .background(Color(red: 0.96, green: 0.97, blue: 0.98))
+            .background(RoomBoardAdaptiveColors.page(for: colorScheme))
             .navigationTitle("Rules & Coach")
         }
     }
@@ -543,20 +584,22 @@ public struct RoomBoardRulesView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: icon)
                 .font(.system(.headline, design: .rounded).weight(.bold))
-                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
+                .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
             content()
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white)
+        .background(RoomBoardAdaptiveColors.card(for: colorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(Color.black.opacity(0.08), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1))
         .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 2)
     }
 }
 
 // MARK: - Privacy & Disclaimers View
 public struct RoomBoardPrivacyView: View {
+    @Environment(\.colorScheme) private var colorScheme
+
     public var body: some View {
         NavigationStack {
             ScrollView {
@@ -595,7 +638,7 @@ public struct RoomBoardPrivacyView: View {
                 }
                 .padding(16)
             }
-            .background(Color(red: 0.96, green: 0.97, blue: 0.98))
+            .background(RoomBoardAdaptiveColors.page(for: colorScheme))
             .navigationTitle("Privacy & Disclaimers")
         }
     }
@@ -604,7 +647,7 @@ public struct RoomBoardPrivacyView: View {
         VStack(alignment: .leading, spacing: 8) {
             Label(title, systemImage: icon)
                 .font(.system(.headline, design: .rounded).weight(.bold))
-                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
+                .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
             Text(body)
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(.secondary)
@@ -612,9 +655,9 @@ public struct RoomBoardPrivacyView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white)
+        .background(RoomBoardAdaptiveColors.card(for: colorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(Color.black.opacity(0.08), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1))
         .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 2)
     }
 }

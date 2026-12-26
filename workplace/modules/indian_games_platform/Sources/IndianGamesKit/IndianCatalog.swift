@@ -151,6 +151,22 @@ public extension IndianCatalog {
             strategyTip: "Park lead pawns on Castle squares while waiting for exact center entry."
         ),
         IndianGameEntry(
+            id: "dasapada", name: "Daśapada", region: "Ancient India",
+            category: .chaturangaAndAlignment, tier: .paid,
+            summary: "10×10 ancient spiral cowrie-race board with 100 squares and cross-cut sanctuaries.",
+            historicalEvidence: "Mentioned alongside Ashtapada in early Buddhist & Sanskrit texts (10×10 cross-cut grid).",
+            ambiguityResolution: "2–4 players enter on a 1 with 4 cowries (all-backs = 8), spiraling counterclockwise inward with twin protection.",
+            strategyTip: "Bank 1s and 8s during bonus rolls to sprint past exposed outer-ring corners."
+        ),
+        IndianGameEntry(
+            id: "chomal_ishto", name: "Chomal Ishto", region: "Gujarat",
+            category: .chaturangaAndAlignment, tier: .free,
+            summary: "Compact 5×5 Gujarati cowrie-shell spiral race with cross-cut safe squares.",
+            historicalEvidence: "Traditional 5×5 Gujarati tabletop race played with 4 cowrie shells and marked safe squares.",
+            ambiguityResolution: "2–4 players spiral counterclockwise from their side center to the central (2,2) sanctuary; twins resist single captures.",
+            strategyTip: "Pair your two pieces into a twin early on the center cross-cut to block rivals."
+        ),
+        IndianGameEntry(
             id: "tant_fant", name: "Tant Fant", region: "India",
             category: .chaturangaAndAlignment, tier: .free,
             summary: "3×3 alignment strategy: form 3-in-a-row outside your starting row.",

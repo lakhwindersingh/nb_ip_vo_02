@@ -62,6 +62,21 @@ public struct Board8x8Spec: Sendable {
     public let spiralOrder: [(Int, Int)]
 }
 
+public struct SpiralRaceSpec: Sendable {
+    public let puzzleID: String
+    public let gridSize: Int
+    public let piecesPerPlayer: Int
+    public let safeCoords: Set<String> // "r,c"
+    public let playerPaths: [[(Int, Int)]] // 4 players, each counterclockwise spiral to center
+    public init(puzzleID: String, gridSize: Int, piecesPerPlayer: Int, safeCoords: Set<String>, playerPaths: [[(Int, Int)]]) {
+        self.puzzleID = puzzleID
+        self.gridSize = gridSize
+        self.piecesPerPlayer = piecesPerPlayer
+        self.safeCoords = safeCoords
+        self.playerPaths = playerPaths
+    }
+}
+
 // MARK: - 3. Cross-Circle Race & Karma Spec (Pachisi, Chaupar, Dayakattai, Gyan Chauper)
 public struct RaceBoardSpec: Sendable {
     public let puzzleID: String
@@ -351,6 +366,55 @@ public enum IndianGamesLibrary {
             }
         }
         return Board8x8Spec(puzzleID: id, initialBoard: board, castleCoords: castles, spiralOrder: [])
+    }
+
+    public static func spiralRaceSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> SpiralRaceSpec {
+        let n = id == "dasapada" ? 10 : (id == "chomal_ishto" ? 5 : 8)
+        let mid = n / 2
+        let midLow = (n - 1) / 2
+
+        var safe = Set<String>()
+        // Corners
+        for (r, c) in [(0, 0), (0, n - 1), (n - 1, 0), (n - 1, n - 1)] { safe.insert("\(r),\(c)") }
+        // Side centers & central sanctuary
+        for r in [midLow, mid] {
+            safe.insert("\(r),0"); safe.insert("\(r),\(n - 1)")
+            for c in [midLow, mid] { safe.insert("\(r),\(c)") }
+        }
+        for c in [midLow, mid] {
+            safe.insert("0,\(c)"); safe.insert("\(n - 1),\(c)")
+        }
+
+        // Build counterclockwise spiral paths per player starting from each side center
+        // Ring-by-ring counterclockwise perimeter: bottom->right->top->left
+        func ringCCW(layer: Int) -> [(Int, Int)] {
+            let minI = layer, maxI = n - 1 - layer
+            if minI > maxI { return [] }
+            if minI == maxI { return [(minI, minI)] }
+            var pts: [(Int, Int)] = []
+            for c in minI..<maxI { pts.append((maxI, c)) }       // bottom L->R
+            for r in stride(from: maxI, to: minI, by: -1) { pts.append((r, maxI)) } // right B->T
+            for c in stride(from: maxI, to: minI, by: -1) { pts.append((minI, c)) } // top R->L
+            for r in minI..<maxI { pts.append((r, minI)) }       // left T->B
+            return pts
+        }
+
+        let outer = ringCCW(layer: 0)
+        let entryCoords: [(Int, Int)] = [
+            (n - 1, mid),     // P1 Bottom
+            (0, midLow),      // P2 Top
+            (midLow, n - 1),  // P3 Right
+            (mid, 0)          // P4 Left
+        ]
+
+        let innerLayers = (1..<(n + 1) / 2).flatMap { ringCCW(layer: $0) }
+        var paths: [[(Int, Int)]] = []
+        for entry in entryCoords {
+            let startIdx = outer.firstIndex(where: { $0 == entry }) ?? 0
+            let rotatedOuter = Array(outer[startIdx...] + outer[..<startIdx])
+            paths.append(rotatedOuter + innerLayers)
+        }
+        return SpiralRaceSpec(puzzleID: id, gridSize: n, piecesPerPlayer: 2, safeCoords: safe, playerPaths: paths)
     }
 
     public static func raceSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> RaceBoardSpec {

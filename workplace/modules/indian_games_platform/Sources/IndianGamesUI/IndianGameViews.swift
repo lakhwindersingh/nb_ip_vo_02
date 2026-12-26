@@ -26,8 +26,14 @@ public struct VargaGameHostView: View {
 
             Group {
                 switch entry.id {
-                case "chaturanga", "ashtapada":
+                case "chaturanga":
                     ChaturangaBoardView(entry: entry, spec: IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
+                        onMatchComplete?(level, won, secs)
+                    }
+                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                case "ashtapada", "dasapada", "chomal_ishto":
+                    AshtapadaSpiralBoardView(entry: entry, spec: IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
@@ -93,6 +99,10 @@ public struct GraphWarBoardView: View {
             : "Tap your Gold piece, then an adjacent empty point or leap over Sapphire.")
     }
 
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
     private var playerSprite: String {
@@ -132,13 +142,16 @@ public struct GraphWarBoardView: View {
                     let h = geo.size.height
                     ZStack {
                         Canvas { ctx, size in
-                            let ringStyle = StrokeStyle(lineWidth: 1.25, lineCap: .round, dash: [2.5, 4.5])
-                            let edgeStyle = StrokeStyle(lineWidth: 1.35, lineCap: .round, dash: [4.5, 4.5])
-                            let lineColor = VargaDesignTokens.accentBrandLight.opacity(0.42)
+                            let isDark = colorScheme == .dark
+                            let ringStyle = StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [2.5, 4.5])
+                            let edgeStyle = StrokeStyle(lineWidth: 1.65, lineCap: .round, dash: [5.5, 4.0])
+                            let grooveColor = isDark ? Color.black.opacity(0.45) : Color.white.opacity(0.42)
+                            let lineColor = activeTheme.inlayLineColor(isDark: isDark)
                             if spec.isConcentricCircle {
                                 for r in 1...spec.ringCount {
                                     let rad = 0.11 * Double(r) * min(size.width, size.height)
                                     let rect = CGRect(x: size.width * 0.5 - rad, y: size.height * 0.5 - rad, width: rad * 2, height: rad * 2)
+                                    ctx.stroke(Path(ellipseIn: rect.offsetBy(dx: 0, dy: 0.8)), with: .color(grooveColor), style: ringStyle)
                                     ctx.stroke(Path(ellipseIn: rect), with: .color(lineColor), style: ringStyle)
                                 }
                             }
@@ -147,6 +160,10 @@ public struct GraphWarBoardView: View {
                                 var p = Path()
                                 p.move(to: CGPoint(x: a.x * size.width, y: a.y * size.height))
                                 p.addLine(to: CGPoint(x: b.x * size.width, y: b.y * size.height))
+                                var groove = Path()
+                                groove.move(to: CGPoint(x: a.x * size.width, y: a.y * size.height + 0.8))
+                                groove.addLine(to: CGPoint(x: b.x * size.width, y: b.y * size.height + 0.8))
+                                ctx.stroke(groove, with: .color(grooveColor), style: edgeStyle)
                                 ctx.stroke(p, with: .color(lineColor), style: edgeStyle)
                             }
                         }
@@ -159,16 +176,18 @@ public struct GraphWarBoardView: View {
                             } label: {
                                 ZStack {
                                     if owner == 0 {
+                                        let nodeColor = activeTheme.inlayLineColor(isDark: colorScheme == .dark)
+                                        let selColor = activeTheme.inlayAccentColor(isDark: colorScheme == .dark)
                                         Circle()
-                                            .fill(isSel ? VargaDesignTokens.accentGold.opacity(0.45) : VargaDesignTokens.accentBrandLight.opacity(0.28))
-                                            .frame(width: 9, height: 9)
+                                            .fill(isSel ? selColor.opacity(0.55) : nodeColor.opacity(0.50))
+                                            .frame(width: 9.5, height: 9.5)
                                             .overlay(
                                                 Circle()
                                                     .strokeBorder(
-                                                        isSel ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight.opacity(0.45),
-                                                        style: StrokeStyle(lineWidth: 1, dash: [2, 2])
+                                                        isSel ? selColor : nodeColor.opacity(0.85),
+                                                        style: StrokeStyle(lineWidth: 1.25, dash: [2.5, 2.5])
                                                     )
-                                                    .frame(width: 15, height: 15)
+                                                    .frame(width: 17, height: 17)
                                             )
                                     } else {
                                         if isSel {
@@ -385,6 +404,10 @@ public struct ChaturangaBoardView: View {
         _board = State(initialValue: spec.initialBoard)
     }
 
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
     public var body: some View {
@@ -454,18 +477,20 @@ public struct ChaturangaBoardView: View {
                         }
                     }
                     Canvas { ctx, size in
-                        let dash = StrokeStyle(lineWidth: 0.9, dash: [3, 3])
-                        let gridColor = VargaDesignTokens.accentBrandLight.opacity(0.28)
+                        let isDark = colorScheme == .dark
+                        let dash = StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [3.5, 3.0])
+                        let grooveColor = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.38)
+                        let gridColor = activeTheme.inlayLineColor(isDark: isDark)
                         for i in 1..<8 {
                             let x = size.width * CGFloat(i) / 8.0
                             let y = size.height * CGFloat(i) / 8.0
-                            var vPath = Path()
-                            vPath.move(to: CGPoint(x: x, y: 0))
-                            vPath.addLine(to: CGPoint(x: x, y: size.height))
+                            var vGroove = Path(); vGroove.move(to: CGPoint(x: x + 0.6, y: 0)); vGroove.addLine(to: CGPoint(x: x + 0.6, y: size.height))
+                            ctx.stroke(vGroove, with: .color(grooveColor), style: dash)
+                            var vPath = Path(); vPath.move(to: CGPoint(x: x, y: 0)); vPath.addLine(to: CGPoint(x: x, y: size.height))
                             ctx.stroke(vPath, with: .color(gridColor), style: dash)
-                            var hPath = Path()
-                            hPath.move(to: CGPoint(x: 0, y: y))
-                            hPath.addLine(to: CGPoint(x: size.width, y: y))
+                            var hGroove = Path(); hGroove.move(to: CGPoint(x: 0, y: y + 0.6)); hGroove.addLine(to: CGPoint(x: size.width, y: y + 0.6))
+                            ctx.stroke(hGroove, with: .color(grooveColor), style: dash)
+                            var hPath = Path(); hPath.move(to: CGPoint(x: 0, y: y)); hPath.addLine(to: CGPoint(x: size.width, y: y))
                             ctx.stroke(hPath, with: .color(gridColor), style: dash)
                         }
                     }
@@ -606,6 +631,10 @@ public struct CowrieRaceBoardView: View {
         self.entry = entry; self.spec = spec; self.onComplete = onComplete
     }
 
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
     public var body: some View {
@@ -698,29 +727,52 @@ public struct CowrieRaceBoardView: View {
                 }
 
                 Canvas { ctx, canvasSize in
-                    let dash = StrokeStyle(lineWidth: 0.75, dash: [2.5, 2.5])
-                    let gridColor = VargaDesignTokens.accentBrandLight.opacity(0.24)
+                    let isDark = colorScheme == .dark
+                    let groove = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.40)
+                    let dash = StrokeStyle(lineWidth: 1.0, lineCap: .round, dash: [3, 3])
+                    let gridColor = activeTheme.inlayLineColor(isDark: isDark)
                     for i in 1..<10 {
                         let x = canvasSize.width * CGFloat(i) / 10.0
                         let y = canvasSize.height * CGFloat(i) / 10.0
+                        var vg = Path(); vg.move(to: CGPoint(x: x + 0.6, y: 0)); vg.addLine(to: CGPoint(x: x + 0.6, y: canvasSize.height))
+                        ctx.stroke(vg, with: .color(groove), style: dash)
                         var vp = Path(); vp.move(to: CGPoint(x: x, y: 0)); vp.addLine(to: CGPoint(x: x, y: canvasSize.height))
                         ctx.stroke(vp, with: .color(gridColor), style: dash)
+                        var hg = Path(); hg.move(to: CGPoint(x: 0, y: y + 0.6)); hg.addLine(to: CGPoint(x: canvasSize.width, y: y + 0.6))
+                        ctx.stroke(hg, with: .color(groove), style: dash)
                         var hp = Path(); hp.move(to: CGPoint(x: 0, y: y)); hp.addLine(to: CGPoint(x: canvasSize.width, y: y))
                         ctx.stroke(hp, with: .color(gridColor), style: dash)
                     }
+                    // Subtle dotted boustrophedon progression path (1 -> 100)
+                    var navPath = Path()
+                    for sq in 1...100 {
+                        let pt = gyanCenter(for: sq, in: canvasSize)
+                        if sq == 1 { navPath.move(to: pt) } else { navPath.addLine(to: pt) }
+                    }
+                    ctx.stroke(navPath, with: .color(gridColor.opacity(0.45)), style: StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [2, 5]))
+
+                    // Virtue Ladders (etched double-dashed brass/gold rails)
+                    let ladderColor = activeTheme.inlayAccentColor(isDark: isDark)
                     for (start, end) in spec.ladders {
                         let p1 = gyanCenter(for: start, in: canvasSize)
                         let p2 = gyanCenter(for: end, in: canvasSize)
                         var lp = Path(); lp.move(to: p1); lp.addLine(to: p2)
-                        ctx.stroke(lp, with: .color(VargaDesignTokens.accentGold.opacity(0.68)), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [4, 3]))
+                        ctx.stroke(lp, with: .color(groove), style: StrokeStyle(lineWidth: 3.6, lineCap: .round, dash: [5, 3]))
+                        ctx.stroke(lp, with: .color(ladderColor), style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [5, 3]))
+                        ctx.fill(Path(ellipseIn: CGRect(x: p1.x - 3.5, y: p1.y - 3.5, width: 7, height: 7)), with: .color(ladderColor))
+                        ctx.fill(Path(ellipseIn: CGRect(x: p2.x - 3.5, y: p2.y - 3.5, width: 7, height: 7)), with: .color(ladderColor))
                     }
+                    // Karma Snakes (curved dashed-dotted serpent paths)
+                    let snakeColor = isDark ? Color(red: 0.98, green: 0.42, blue: 0.46).opacity(0.85) : Color(red: 0.78, green: 0.14, blue: 0.20).opacity(0.82)
                     for (start, end) in spec.snakes {
                         let p1 = gyanCenter(for: start, in: canvasSize)
                         let p2 = gyanCenter(for: end, in: canvasSize)
                         var sp = Path(); sp.move(to: p1)
-                        let mid = CGPoint(x: (p1.x + p2.x) * 0.5 + 14, y: (p1.y + p2.y) * 0.5)
+                        let mid = CGPoint(x: (p1.x + p2.x) * 0.5 + 16, y: (p1.y + p2.y) * 0.5)
                         sp.addQuadCurve(to: p2, control: mid)
-                        ctx.stroke(sp, with: .color(Color.red.opacity(0.55)), style: StrokeStyle(lineWidth: 1.8, lineCap: .round, dash: [3, 3]))
+                        ctx.stroke(sp, with: .color(groove), style: StrokeStyle(lineWidth: 3.4, lineCap: .round, dash: [4, 3, 1.5, 3]))
+                        ctx.stroke(sp, with: .color(snakeColor), style: StrokeStyle(lineWidth: 2.0, lineCap: .round, dash: [4, 3, 1.5, 3]))
+                        ctx.fill(Path(ellipseIn: CGRect(x: p1.x - 3.5, y: p1.y - 3.5, width: 7, height: 7)), with: .color(snakeColor))
                     }
                 }
                 .allowsHitTesting(false)
@@ -766,29 +818,34 @@ public struct CowrieRaceBoardView: View {
             let size = geo.size
             ZStack {
                 Canvas { ctx, canvasSize in
-                    let dash = StrokeStyle(lineWidth: 1.35, lineCap: .round, dash: [4, 4])
+                    let isDark = colorScheme == .dark
+                    let groove = isDark ? Color.black.opacity(0.42) : Color.white.opacity(0.42)
+                    let lineColor = activeTheme.inlayLineColor(isDark: isDark)
+                    let accentColor = activeTheme.inlayAccentColor(isDark: isDark)
+                    let dash = StrokeStyle(lineWidth: 1.65, lineCap: .round, dash: [5, 4])
                     var track = Path()
                     for s in 1...spec.trackLength {
                         let pt = crossTrackPoint(step: s, in: canvasSize)
                         if s == 1 { track.move(to: pt) } else { track.addLine(to: pt) }
                     }
-                    ctx.stroke(track, with: .color(VargaDesignTokens.accentBrandLight.opacity(0.40)), style: dash)
+                    ctx.stroke(track, with: .color(groove), style: StrokeStyle(lineWidth: 2.6, lineCap: .round, dash: [5, 4]))
+                    ctx.stroke(track, with: .color(lineColor), style: dash)
 
                     for s in 1...spec.trackLength {
                         let pt = crossTrackPoint(step: s, in: canvasSize)
                         let isSafe = spec.safeSquares.contains(s)
-                        let r: CGFloat = isSafe ? 9 : 4.5
+                        let r: CGFloat = isSafe ? 9.5 : 4.5
                         let rect = CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)
                         if isSafe {
-                            ctx.fill(Path(ellipseIn: rect), with: .color(VargaDesignTokens.accentGold.opacity(0.28)))
-                            ctx.stroke(Path(ellipseIn: rect), with: .color(VargaDesignTokens.accentGold.opacity(0.75)), style: StrokeStyle(lineWidth: 1.2, dash: [2, 2]))
+                            ctx.fill(Path(ellipseIn: rect), with: .color(accentColor.opacity(0.28)))
+                            ctx.stroke(Path(ellipseIn: rect), with: .color(accentColor), style: StrokeStyle(lineWidth: 1.35, dash: [2.5, 2]))
                         } else {
-                            ctx.fill(Path(ellipseIn: rect), with: .color(VargaDesignTokens.accentBrandLight.opacity(0.26)))
+                            ctx.fill(Path(ellipseIn: rect), with: .color(lineColor.opacity(0.70)))
                         }
                     }
                     // Central Charkoni sanctuary
-                    let cRect = CGRect(x: canvasSize.width * 0.5 - 28, y: canvasSize.height * 0.5 - 28, width: 56, height: 56)
-                    ctx.stroke(Path(roundedRect: cRect, cornerRadius: 10), with: .color(VargaDesignTokens.accentGold.opacity(0.65)), style: StrokeStyle(lineWidth: 1.4, dash: [3, 3]))
+                    let cRect = CGRect(x: canvasSize.width * 0.5 - 30, y: canvasSize.height * 0.5 - 30, width: 60, height: 60)
+                    ctx.stroke(Path(roundedRect: cRect, cornerRadius: 10), with: .color(accentColor), style: StrokeStyle(lineWidth: 1.6, dash: [4, 3]))
                 }
                 Text("Charkoni")
                     .font(.caption2.weight(.semibold))
@@ -869,6 +926,10 @@ public struct MancalaCarromBoardView: View {
         self.entry = entry; self.spec = spec; self.onComplete = onComplete
         _pits = State(initialValue: spec.initialPits)
     }
+
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -1075,6 +1136,457 @@ public struct MancalaCarromBoardView: View {
             } else {
                 status = "Pocketed White! \(spec.carromDiscCount - playerScore) left."
             }
+        }
+    }
+}
+
+// MARK: - 5. Ashtapada, Dasapada & Chomal Ishto (2-4 Player Spiral Race)
+public struct AshtapadaSpiralBoardView: View {
+    public let entry: IndianGameEntry
+    public let spec: SpiralRaceSpec
+    public let onComplete: ((Bool, Int) -> Void)?
+
+    @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+
+    @State private var playerCount: Int = 2
+    // positions[playerIdx][pieceIdx]: -1 = reserve, 0..<pathCount = on spiral, pathCount = finished
+    @State private var positions: [[Int]] = [[-1, -1], [-1, -1]]
+    @State private var pendingThrows: [Int] = []
+    @State private var selectedThrowIdx: Int = 0
+    @State private var canRoll: Bool = true
+    @State private var isAITurn: Bool = false
+    @State private var lastRollText: String = "-"
+    @State private var solved = false
+    @State private var isLost = false
+    @State private var hasRecorded = false
+    @State private var status = "Throw 4 cowries! Roll 1 to enter; 1/4/8 grant bonus rolls."
+    @State private var startDate = Date()
+    @State private var frozenSecs: Int? = nil
+
+    public init(entry: IndianGameEntry, spec: SpiralRaceSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+        self.entry = entry
+        self.spec = spec
+        self.onComplete = onComplete
+    }
+
+    private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
+    private var pathCount: Int { spec.playerPaths[0].count }
+
+    private func playerColor(_ p: Int) -> Color {
+        switch p {
+        case 0: VargaDesignTokens.accentGold
+        case 1: VargaDesignTokens.accentBrandDark
+        case 2: Color(red: 0.16, green: 0.72, blue: 0.48)
+        default: Color(red: 0.88, green: 0.28, blue: 0.34)
+        }
+    }
+
+    private func playerName(_ p: Int) -> String {
+        switch p {
+        case 0: "You"
+        case 1: "AI-2"
+        case 2: "AI-3"
+        default: "AI-4"
+        }
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(spacing: 8) {
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                    .padding(.horizontal, 10)
+
+                Picker("Players", selection: $playerCount) {
+                    Text("2 Players").tag(2)
+                    Text("3 Players").tag(3)
+                    Text("4 Players").tag(4)
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 10)
+                .onChange(of: playerCount) { _, newCount in
+                    resetBoard(count: newCount)
+                }
+
+                // Compact Cowrie Throw & Banked Rolls Bar
+                HStack(spacing: 10) {
+                    Image("InGame_Cowrie")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 50, height: 50)
+                        .vargaAssetTheme(isPlayer: true)
+                        .shadow(color: .black.opacity(0.28), radius: 2.5, x: 0, y: 1.5)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            ForEach(0..<playerCount, id: \.self) { p in
+                                let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
+                                HStack(spacing: 3) {
+                                    Circle().fill(playerColor(p)).frame(width: 7, height: 7)
+                                    Text("\(playerName(p)):\(homeCount)/2")
+                                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                }
+                            }
+                        }
+                        if pendingThrows.isEmpty {
+                            Text("Last Cowrie: \(lastRollText)")
+                                .font(.caption2).foregroundStyle(.secondary)
+                        } else {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 5) {
+                                    ForEach(Array(pendingThrows.enumerated()), id: \.offset) { idx, val in
+                                        Button("\(val)") {
+                                            selectedThrowIdx = idx
+                                        }
+                                        .font(.caption2.monospacedDigit().bold())
+                                        .padding(.horizontal, 8).padding(.vertical, 3)
+                                        .background(selectedThrowIdx == idx ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight.opacity(0.22))
+                                        .foregroundStyle(selectedThrowIdx == idx ? .white : .primary)
+                                        .clipShape(Capsule())
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer()
+
+                    if canRoll {
+                        Button("Throw") { throwCowries() }
+                            .buttonStyle(VargaPrimaryButtonStyle())
+                            .disabled(isAITurn || solved || isLost)
+                    } else if canEnterWithSelectedThrow {
+                        Button("Enter") { enterPiece() }
+                            .buttonStyle(VargaPrimaryButtonStyle(tint: VargaDesignTokens.accentGold))
+                    } else {
+                        Button("Pass") { endPlayerTurn() }
+                            .buttonStyle(VargaSecondaryButtonStyle())
+                    }
+                }
+                .padding(.horizontal, 10).padding(.vertical, 6)
+                .varga3DBoard()
+                .padding(.horizontal, 6)
+
+                // N x N Interactive Spiral Board
+                spiralGridBoard
+
+                HStack(spacing: 10) {
+                    Button("Reset") { resetBoard(count: playerCount) }
+                        .buttonStyle(VargaSecondaryButtonStyle())
+                    if !canRoll && !pendingThrows.isEmpty {
+                        Button("Auto Move") { autoMovePlayer() }
+                            .buttonStyle(VargaSecondaryButtonStyle())
+                    }
+                }
+
+                Text(status)
+                    .font(.footnote)
+                    .foregroundStyle(solved ? .green : (isLost ? .red : .secondary))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
+            }
+        }
+    }
+
+    private var canEnterWithSelectedThrow: Bool {
+        guard !canRoll, pendingThrows.indices.contains(selectedThrowIdx), pendingThrows[selectedThrowIdx] == 1 else { return false }
+        return positions.indices.contains(0) && positions[0].contains(-1)
+    }
+
+    private var spiralGridBoard: some View {
+        let n = spec.gridSize
+        return GeometryReader { geo in
+            let size = geo.size
+            let cw = size.width / CGFloat(n)
+            let ch = size.height / CGFloat(n)
+            ZStack {
+                VStack(spacing: 0) {
+                    ForEach(0..<n, id: \.self) { r in
+                        HStack(spacing: 0) {
+                            ForEach(0..<n, id: \.self) { c in
+                                let isSafe = spec.safeCoords.contains("\(r),\(c)")
+                                let isCenter = (r == n / 2 || r == (n - 1) / 2) && (c == n / 2 || c == (n - 1) / 2)
+                                Button {
+                                    tapCell(r: r, c: c)
+                                } label: {
+                                    ZStack {
+                                        Rectangle()
+                                            .fill(
+                                                isCenter
+                                                ? VargaDesignTokens.accentGold.opacity(0.18)
+                                                : (isSafe
+                                                   ? VargaDesignTokens.accentGold.opacity(0.08)
+                                                   : ((r + c).isMultiple(of: 2) ? Color.clear : VargaDesignTokens.accentBrandLight.opacity(0.05)))
+                                            )
+                                        if isSafe {
+                                            Text("✕")
+                                                .font(.system(size: n >= 10 ? 9 : 11, weight: .bold))
+                                                .foregroundStyle(activeTheme.inlayAccentColor(isDark: colorScheme == .dark).opacity(0.65))
+                                        }
+                                    }
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+
+                // Etched dashed-dotted grid + subtle counterclockwise spiral path
+                Canvas { ctx, canvasSize in
+                    let isDark = colorScheme == .dark
+                    let groove = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.38)
+                    let lineColor = activeTheme.inlayLineColor(isDark: isDark)
+                    let dash = StrokeStyle(lineWidth: 1.0, lineCap: .round, dash: [3, 3])
+                    for i in 1..<n {
+                        let x = canvasSize.width * CGFloat(i) / CGFloat(n)
+                        let y = canvasSize.height * CGFloat(i) / CGFloat(n)
+                        var vp = Path(); vp.move(to: CGPoint(x: x, y: 0)); vp.addLine(to: CGPoint(x: x, y: canvasSize.height))
+                        ctx.stroke(vp, with: .color(groove), style: StyleWithGroove(dash))
+                        ctx.stroke(vp, with: .color(lineColor), style: dash)
+                        var hp = Path(); hp.move(to: CGPoint(x: 0, y: y)); hp.addLine(to: CGPoint(x: canvasSize.width, y: y))
+                        ctx.stroke(hp, with: .color(groove), style: StyleWithGroove(dash))
+                        ctx.stroke(hp, with: .color(lineColor), style: dash)
+                    }
+                    // Subtle dotted counterclockwise spiral path for Player 1
+                    var spiral = Path()
+                    for (idx, coord) in spec.playerPaths[0].enumerated() {
+                        let pt = CGPoint(x: (CGFloat(coord.1) + 0.5) * cw, y: (CGFloat(coord.0) + 0.5) * ch)
+                        if idx == 0 { spiral.move(to: pt) } else { spiral.addLine(to: pt) }
+                    }
+                    ctx.stroke(spiral, with: .color(activeTheme.inlayAccentColor(isDark: isDark).opacity(0.42)), style: StrokeStyle(lineWidth: 1.25, lineCap: .round, dash: [2, 5]))
+                }
+                .allowsHitTesting(false)
+
+                // Render all players' active pieces on the board
+                ForEach(0..<playerCount, id: \.self) { p in
+                    if positions.indices.contains(p) {
+                        let grouped = Dictionary(grouping: positions[p].enumerated().filter { $0.element >= 0 && $0.element < pathCount }, by: { $0.element })
+                        ForEach(Array(grouped.keys.sorted()), id: \.self) { stepIdx in
+                            let coord = spec.playerPaths[p][stepIdx]
+                            let stackCount = grouped[stepIdx]?.count ?? 1
+                            let offsetShift = CGFloat(p - 1) * 3.0
+                            ZStack(alignment: .topTrailing) {
+                                Image(p == 0 ? "InGame_WarriorGold" : "InGame_WarriorSapphire")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: min(cw, ch) * 0.78, height: min(cw, ch) * 0.78)
+                                    .hueRotation(.degrees(p == 2 ? 125 : (p == 3 ? 165 : 0)))
+                                    .vargaAssetTheme(isPlayer: p == 0)
+                                    .shadow(color: .black.opacity(0.32), radius: 2, x: 0, y: 1.5)
+                                if stackCount > 1 {
+                                    Text("×\(stackCount)")
+                                        .font(.system(size: 8, weight: .heavy, design: .monospaced))
+                                        .padding(.horizontal, 3).padding(.vertical, 1)
+                                        .background(playerColor(p))
+                                        .foregroundStyle(.white)
+                                        .clipShape(Capsule())
+                                }
+                            }
+                            .position(
+                                x: (CGFloat(coord.1) + 0.5) * cw + offsetShift,
+                                y: (CGFloat(coord.0) + 0.5) * ch + offsetShift
+                            )
+                            .allowsHitTesting(false)
+                            .animation(.spring(response: 0.3, dampingFraction: 0.78), value: positions)
+                        }
+                    }
+                }
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .padding(4)
+        .varga3DBoard()
+        .padding(.horizontal, 6)
+    }
+
+    private func StyleWithGroove(_ base: StrokeStyle) -> StrokeStyle {
+        StrokeStyle(lineWidth: base.lineWidth + 0.8, lineCap: base.lineCap, dash: base.dash)
+    }
+
+    private func resetBoard(count: Int) {
+        positions = Array(repeating: Array(repeating: -1, count: spec.piecesPerPlayer), count: count)
+        pendingThrows = []
+        selectedThrowIdx = 0
+        canRoll = true
+        isAITurn = false
+        lastRollText = "-"
+        solved = false
+        isLost = false
+        hasRecorded = false
+        startDate = Date()
+        frozenSecs = nil
+        status = "\(count)-Player \(entry.name). Roll 1 on 4 cowries to enter!"
+    }
+
+    private func rollCowrieValue() -> Int {
+        // 4 cowrie shells: 0 mouths = 8 (Ashta), 1..4 mouths = 1..4
+        var mouths = 0
+        for _ in 0..<4 { if Bool.random() { mouths += 1 } }
+        return mouths == 0 ? 8 : mouths
+    }
+
+    private func throwCowries() {
+        guard canRoll && !isAITurn && !solved && !isLost else { return }
+        let val = rollCowrieValue()
+        lastRollText = val == 8 ? "8 (Ashta)" : "\(val)"
+        pendingThrows.append(val)
+        selectedThrowIdx = 0
+
+        if val == 1 || val == 4 || val == 8 {
+            status = "Rolled \(lastRollText)! Bonus roll — throw again!"
+        } else {
+            canRoll = false
+            if !hasAnyLegalPlayerMove() {
+                status = "Rolled \(val). No legal moves available — passing to AI."
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 550_000_000)
+                    endPlayerTurn()
+                }
+            } else {
+                status = "Rolled \(val). Tap Enter or tap your piece to apply \(pendingThrows)."
+            }
+        }
+    }
+
+    private func hasAnyLegalPlayerMove() -> Bool {
+        for t in pendingThrows {
+            if t == 1 && positions[0].contains(-1) { return true }
+            if positions[0].contains(where: { $0 >= 0 && $0 + t <= pathCount }) { return true }
+        }
+        return false
+    }
+
+    private func enterPiece() {
+        guard canEnterWithSelectedThrow, let resIdx = positions[0].firstIndex(of: -1) else { return }
+        applyMove(player: 0, pieceIdx: resIdx, throwIdx: selectedThrowIdx)
+    }
+
+    private func tapCell(r: Int, c: Int) {
+        guard !canRoll && !isAITurn && !solved && !isLost else { return }
+        guard pendingThrows.indices.contains(selectedThrowIdx) else { return }
+        // Check if player tapped one of their active pieces at (r, c)
+        for pIdx in 0..<positions[0].count {
+            let pos = positions[0][pIdx]
+            if pos >= 0 && pos < pathCount && spec.playerPaths[0][pos] == (r, c) {
+                applyMove(player: 0, pieceIdx: pIdx, throwIdx: selectedThrowIdx)
+                return
+            }
+        }
+        // If tapped entry square and throw is 1, enter reserve piece
+        if spec.playerPaths[0][0] == (r, c) && canEnterWithSelectedThrow {
+            enterPiece()
+        }
+    }
+
+    private func autoMovePlayer() {
+        guard !canRoll && !isAITurn && !pendingThrows.isEmpty else { return }
+        let tIdx = selectedThrowIdx < pendingThrows.count ? selectedThrowIdx : 0
+        let val = pendingThrows[tIdx]
+        if let pIdx = positions[0].firstIndex(where: { $0 >= 0 && $0 + val <= pathCount }) {
+            applyMove(player: 0, pieceIdx: pIdx, throwIdx: tIdx)
+        } else if val == 1, let resIdx = positions[0].firstIndex(of: -1) {
+            applyMove(player: 0, pieceIdx: resIdx, throwIdx: tIdx)
+        } else {
+            pendingThrows.remove(at: tIdx)
+            selectedThrowIdx = 0
+            if pendingThrows.isEmpty || !hasAnyLegalPlayerMove() { endPlayerTurn() }
+        }
+    }
+
+    private func applyMove(player: Int, pieceIdx: Int, throwIdx: Int) {
+        let val = pendingThrows[throwIdx]
+        let cur = positions[player][pieceIdx]
+        let target: Int
+        if cur == -1 {
+            guard val == 1 else { status = "Need a 1 to enter from reserve."; return }
+            target = 0
+        } else {
+            guard cur + val <= pathCount else { status = "Exact roll needed for center sanctuary."; return }
+            target = cur + val
+        }
+
+        positions[player][pieceIdx] = target
+        pendingThrows.remove(at: throwIdx)
+        selectedThrowIdx = 0
+
+        // Check capture on target if on board & outside safe square
+        if target < pathCount {
+            let coord = spec.playerPaths[player][target]
+            let key = "\(coord.0),\(coord.1)"
+            if !spec.safeCoords.contains(key) {
+                for opp in 0..<playerCount where opp != player {
+                    let oppMatches = positions[opp].indices.filter {
+                        let opPos = positions[opp][$0]
+                        return opPos >= 0 && opPos < pathCount && spec.playerPaths[opp][opPos] == coord
+                    }
+                    // Twin protection: only capture if opponent has a single piece on that square
+                    if oppMatches.count == 1 {
+                        positions[opp][oppMatches[0]] = -1
+                        status = "\(playerName(player)) captured \(playerName(opp))!"
+                    }
+                }
+            }
+        }
+
+        if positions[player].allSatisfy({ $0 >= pathCount }) {
+            let won = player == 0
+            if won { solved = true } else { isLost = true }
+            if !hasRecorded {
+                hasRecorded = true
+                let s = elapsedNow()
+                frozenSecs = s
+                onComplete?(won, s)
+            }
+            status = won ? "All pieces reached sanctuary! Victory recorded." : "\(playerName(player)) finished first. Loss recorded."
+            return
+        }
+
+        if player == 0 {
+            if pendingThrows.isEmpty || !hasAnyLegalPlayerMove() {
+                endPlayerTurn()
+            } else {
+                status = "Applied! Remaining throws: \(pendingThrows)"
+            }
+        }
+    }
+
+    private func endPlayerTurn() {
+        pendingThrows = []
+        selectedThrowIdx = 0
+        canRoll = false
+        isAITurn = true
+        Task { @MainActor in
+            for ai in 1..<playerCount {
+                guard !solved && !isLost else { break }
+                try? await Task.sleep(nanoseconds: 350_000_000)
+                var aiRolls: [Int] = []
+                while aiRolls.count < 4 {
+                    let r = rollCowrieValue()
+                    aiRolls.append(r)
+                    if r != 1 && r != 4 && r != 8 { break }
+                }
+                for r in aiRolls {
+                    guard !solved && !isLost else { break }
+                    if r == 1, let res = positions[ai].firstIndex(of: -1) {
+                        positions[ai][res] = 0
+                    } else if let idx = positions[ai].firstIndex(where: { $0 >= 0 && $0 + r <= pathCount }) {
+                        positions[ai][idx] += r
+                    }
+                    if positions[ai].allSatisfy({ $0 >= pathCount }) {
+                        isLost = true
+                        if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
+                        status = "\(playerName(ai)) reached sanctuary first!"
+                        isAITurn = false
+                        return
+                    }
+                }
+                status = "\(playerName(ai)) rolled \(aiRolls). Your turn!"
+            }
+            isAITurn = false
+            canRoll = true
         }
     }
 }

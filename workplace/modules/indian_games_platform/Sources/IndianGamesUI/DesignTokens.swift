@@ -128,6 +128,28 @@ public enum VargaBoardTheme: String, CaseIterable, Identifiable, Sendable {
         case .jade: Color(red: 0.92, green: 0.34, blue: 0.42)
         }
     }
+
+    public func inlayLineColor(isDark: Bool) -> Color {
+        switch self {
+        case .marble:
+            return isDark ? Color(red: 0.62, green: 0.80, blue: 0.98).opacity(0.65) : Color(red: 0.12, green: 0.25, blue: 0.42).opacity(0.62)
+        case .sandalwood:
+            return isDark ? Color(red: 0.98, green: 0.86, blue: 0.58).opacity(0.65) : Color(red: 0.32, green: 0.16, blue: 0.06).opacity(0.65)
+        case .jade:
+            return isDark ? Color(red: 0.68, green: 0.96, blue: 0.84).opacity(0.68) : Color(red: 0.04, green: 0.32, blue: 0.24).opacity(0.68)
+        }
+    }
+
+    public func inlayAccentColor(isDark: Bool) -> Color {
+        switch self {
+        case .marble:
+            return isDark ? Color(red: 0.99, green: 0.78, blue: 0.24).opacity(0.85) : Color(red: 0.76, green: 0.42, blue: 0.02).opacity(0.82)
+        case .sandalwood:
+            return isDark ? Color(red: 0.99, green: 0.80, blue: 0.34).opacity(0.85) : Color(red: 0.68, green: 0.38, blue: 0.04).opacity(0.85)
+        case .jade:
+            return isDark ? Color(red: 0.98, green: 0.48, blue: 0.54).opacity(0.85) : Color(red: 0.72, green: 0.16, blue: 0.24).opacity(0.82)
+        }
+    }
 }
 
 public struct VargaThemePicker: View {

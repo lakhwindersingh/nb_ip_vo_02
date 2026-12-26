@@ -2,17 +2,21 @@ import Foundation
 import Testing
 @testable import IndianGamesKit
 
-@Test func all18IndianGamesCatalogAndSpecs() {
+@Test func all20IndianGamesCatalogAndSpecs() {
     let catalog = IndianCatalog.shared
-    #expect(catalog.entries.count == 18)
+    #expect(catalog.entries.count == 20)
     for entry in catalog.entries {
         #expect(!entry.historicalEvidence.isEmpty)
         #expect(!entry.ambiguityResolution.isEmpty)
         for level in DifficultyLevel.allCases {
             switch entry.id {
-            case "chaturanga", "ashtapada":
+            case "chaturanga":
                 let spec = IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: 42)
                 #expect(spec.initialBoard.count == 8)
+            case "ashtapada", "dasapada", "chomal_ishto":
+                let spec = IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: 42)
+                #expect(spec.playerPaths.count == 4)
+                #expect(spec.playerPaths[0].count == spec.gridSize * spec.gridSize)
             case "pachisi", "chaupar", "dayakattai", "gyan_chauper":
                 let spec = IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: 42)
                 #expect(spec.trackLength >= 36)

@@ -15,11 +15,11 @@ final class ChakraAccessState: ObservableObject {
     private let storeKit = StoreKit2EntitlementService()
 
     init() {
-        Task {
+        Task { [weak self, storeKit = self.storeKit] in
             let tier = await storeKit.refreshEntitlements()
-            self.isPro = (tier == .pro)
+            self?.isPro = (tier == .pro)
             await storeKit.startTransactionListener { [weak self] updatedTier in
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
                     self?.isPro = (updatedTier == .pro)
                 }
             }

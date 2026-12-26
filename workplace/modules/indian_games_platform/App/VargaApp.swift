@@ -16,9 +16,9 @@ final class VargaAccessState: ObservableObject {
     private let storeKit = StoreKit2EntitlementService()
 
     init() {
-        Task {
+        Task { [weak self, storeKit = self.storeKit] in
             await storeKit.startTransactionListener { [weak self] newTier in
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
                     guard let self else { return }
                     self.entitlement = newTier
                     if newTier == .pro {
@@ -30,6 +30,7 @@ final class VargaAccessState: ObservableObject {
                 }
             }
             let refreshed = await storeKit.refreshEntitlements()
+            guard let self else { return }
             self.entitlement = refreshed
         }
     }

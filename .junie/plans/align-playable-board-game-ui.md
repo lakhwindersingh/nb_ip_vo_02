@@ -9,13 +9,15 @@ Unify the visual presentation of Varga’s playable board games so players see c
 
 ### Scope
 - **In scope:** The five game families routed by `VargaGameHostView`: `GraphWarBoardView`, `ChaturangaBoardView`, `CowrieRaceBoardView`, `MancalaCarromBoardView`, and `AshtapadaSpiralBoardView`; standardize their surrounding gameplay chrome using the established Varga look.
-- **Preserve:** Game-specific board geometry, pieces, move affordances, theme selection (`Marble`, `Sandalwood`, `Jade`), rules, and state transitions.
+- **Preserve:** Game-specific board geometry, piece identity and move affordances, theme selection (`Marble`, `Sandalwood`, `Jade`), rules, and state transitions; scale boards and grids to their available space without changing their logical layouts.
 - **Out of scope:** Changes to other app packages, game mechanics, catalog, persistence, or networking.
 
 ### Acceptance Criteria
 - Every playable board game uses a consistent hierarchy for title/timer, score or turn context, board surface, actions, and status/outcome feedback.
 - Shared controls and panels reuse Varga’s existing visual language, including `VargaPrimaryButtonStyle`, `VargaSecondaryButtonStyle`, and themed board treatment.
 - Existing per-game actions, enabled/disabled states, dynamic stats, accessibility labels, and light/dark theme behavior remain intact.
+- Peg-like pieces are rendered from a consistent top-down perspective rather than angled 3D imagery.
+- Boards and grids adapt their rendered dimensions to available compact and regular layouts while remaining legible and playable.
 
 # Technical Design
 
@@ -23,7 +25,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 `VargaGameHostView` in `IndianGameViews.swift` dispatches catalog entries to five independent SwiftUI board views. These views already use `LiveSolveTimerCard`, but their surrounding layouts diverge: `GraphWarBoardView` presents plain-text counters, `ChaturangaBoardView` and `MancalaCarromBoardView` use `varga3DBoard()` panels, and `CowrieRaceBoardView` uses a material panel; reset and status controls also differ in placement. `DesignTokens.swift` already owns `VargaDesignTokens`, glass button styles, `Varga3DBoardModifier`, the board theme, and `LiveSolveTimerCard`. Neighboring puzzle gameplay provides a useful compact-control-bar precedent in `ios_puzzle_platform/Sources/PuzzlePlatformUI/PlayableGameViews.swift`.
 
 ### Proposed Changes
-Add focused reusable gameplay-chrome components in `IndianGamesUI/VargaGameChrome.swift`, styled exclusively through the existing Varga tokens and modifiers. Update `VargaGameHostView` and the five board views in `IndianGameViews.swift` to compose a common vertical hierarchy and consistent stat/action/status panels; retain each view’s domain-specific content and board drawing. The shared component should accept content (such as score, turn, or roll details) rather than encode game rules.
+Add focused reusable gameplay-chrome components in `IndianGamesUI/VargaGameChrome.swift`, styled exclusively through the existing Varga tokens and modifiers. Update `VargaGameHostView` and the five board views in `IndianGameViews.swift` to compose a common vertical hierarchy and consistent stat/action/status panels; retain each view’s domain-specific content and board drawing. Render peg-like pieces as flat top-down tokens and size board geometry from available container dimensions, preserving logical game coordinates and interactions. The shared component should accept content (such as score, turn, or roll details) rather than encode game rules.
 
 ```mermaid
 graph TD
@@ -42,29 +44,44 @@ Avoid over-generalizing unlike game controls into one API; keep shared chrome pr
 - Run `swift test --package-path workplace/modules/indian_games_platform` to ensure the UI target and existing game behavior still compile and pass.
 - Build and visually inspect representative games from all five families in light and dark appearances and at compact and regular device sizes.
 - Check that themed board surfaces, score/status legibility, control availability, and VoiceOver labels remain correct after the layout changes.
+- Check that top-down pieces remain distinguishable and board cells remain tappable at compact and regular widths.
 
 ### Test Changes
 Existing `IndianGamesTests` primarily cover kit behavior; add focused view/component coverage only where it can validate stable behavior without coupling tests to fragile layout implementation details.
 
 # Delivery Steps
 
-### * Step 1: Introduce shared Varga gameplay chrome
+### ✓ Step 1: Introduce shared Varga gameplay chrome
 The Varga game host and reusable presentation components provide a consistent gameplay frame and styling baseline.
 
 - Add `IndianGamesUI/VargaGameChrome.swift` with reusable title/timer, stat-panel, action-row, and status-panel presentation primitives.
 - Use existing `VargaDesignTokens`, `LiveSolveTimerCard`, button styles, and themed-board modifiers rather than creating a parallel palette or style system.
-- Update `VargaGameHostView` in `IndianGameViews.swift` to place the shared `New` action consistently without changing how it resets the selected game.
+- Update `VargaGameHostView` in `IndianGameViews.swift` to place the shared `New` action beside per-game actions at the lower-right edge of the board, without changing how it resets the selected game.
 
-###   Step 2: Align graph and grid board families
+### ✓ Step 2: Align graph and grid board families
 Graph War, Chaturanga, and spiral-race games use the shared chrome while retaining their distinct boards and legal controls.
 
 - Migrate `GraphWarBoardView`, `ChaturangaBoardView`, and `AshtapadaSpiralBoardView` in `IndianGameViews.swift` to the common timer, context/stat, action, and status hierarchy.
 - Preserve board drawing, game-specific score and reserve details, hints, reset behavior, disabled states, and theme-sensitive rendering.
 - Build the Indian games package and correct any compile or interaction regressions introduced by the shared composition.
 
-###   Step 3: Align race and mancala board families
+### ✓ Step 3: Align race and mancala board families
 Cowrie race and Mancala/Carrom games match the same gameplay presentation and pass package-level validation.
 
 - Migrate `CowrieRaceBoardView` and `MancalaCarromBoardView` in `IndianGameViews.swift` to the shared panel, action, and status treatments.
 - Preserve roll/sowing/shooting controls, per-game statistics, asynchronous turn behavior, and win/loss feedback.
 - Run `swift test --package-path workplace/modules/indian_games_platform` and visually check one representative game per family in light/dark mode and compact/regular layouts.
+
+### ✓ Step 4: Render top-down pegs and adapt board dimensions
+Varga peg-like pieces use a clear top-down appearance and each board/grid scales to its available playable area.
+
+- Replace angled peg-like imagery with reusable top-down tokens while retaining theme colors and player distinction.
+- Derive rendered cell, node, and piece sizes from available geometry for compact and regular layouts without changing game rules or logical coordinates.
+- Build and test the Indian games package; inspect board layouts at compact and regular sizes in light and dark appearances.
+
+### ✓ Step 5: Move New beside board actions
+The `New` action appears at the lower-right of every Varga game’s board, on the same action row as `Hint` and `Reset` where those controls are available.
+
+- Remove the host-level top placement and compose `New` with each game’s existing board actions without changing reset behavior.
+- Keep action ordering, spacing, and enabled states consistent across all five game families.
+- Build and test the Indian games package and verify all game families expose the relocated action.

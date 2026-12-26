@@ -305,9 +305,14 @@ struct DokusTabBanner: View {
                         .foregroundStyle(.white)
                     Text(subtitle)
                         .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.72))
+                        .foregroundStyle(.white.opacity(0.80))
                 }
                 Spacer()
+                Image("NeutronBinaryIcon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 26, height: 26)
+                    .opacity(0.90)
             }
             .padding(.horizontal, 14)
         }
@@ -554,59 +559,78 @@ struct RulesAndTutorialsView: View {
                         rulesSectionHeader("Select Game")
                     }
 
-                    if let spec = catalog.rules(for: selectedID) {
+                    if let entry = catalog.entry(for: selectedID), let spec = catalog.rules(for: selectedID) {
                         Section {
-                            Text(spec.gridSetup)
-                                .font(.subheadline)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .modifier(DokusStripedCardChrome(index: 0))
-                                .listRowSeparator(.hidden)
-                                .listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-
-                            ForEach(Array(spec.winConditions.enumerated()), id: \.offset) { idx, win in
-                                Label(win, systemImage: "checkmark.circle.fill")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.primary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(DokusStripedCardChrome(index: idx + 1))
-                                    .listRowSeparator(.hidden)
-                                    .listRowBackground(Color.clear)
-                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                            }
-
-                            ForEach(Array(spec.forbiddenStates.enumerated()), id: \.offset) { idx, bad in
-                                Label(bad, systemImage: "xmark.octagon.fill")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.red)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(DokusStripedCardChrome(index: spec.winConditions.count + idx + 1))
-                                    .listRowSeparator(.hidden)
-                                    .listRowBackground(Color.clear)
-                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                            }
-                        } header: {
-                            rulesSectionHeader("Rules & Setup")
-                        }
-
-                        Section {
-                            ForEach(Array(spec.heuristics.enumerated()), id: \.element.name) { idx, tip in
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(tip.name)
-                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                        .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
-                                    Text(tip.description)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                            let steps = [spec.gridSetup] + spec.winConditions + spec.forbiddenStates.map { "Avoid: \($0)" }
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("How to Play (Step-by-Step)")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(Array(steps.enumerated()), id: \.offset) { sIdx, step in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Text("\(sIdx + 1)")
+                                            .font(.caption2.monospacedDigit().bold())
+                                            .foregroundStyle(.white)
+                                            .frame(width: 18, height: 18)
+                                            .background(PuzzleDesignTokens.accentBrandLight)
+                                            .clipShape(Circle())
+                                        Text(step).font(.caption).foregroundStyle(.secondary)
+                                    }
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .modifier(DokusStripedCardChrome(index: idx))
-                                .listRowSeparator(.hidden)
-                                .listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(DokusStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Puzzle Background & Heritage")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text("\(entry.tagline) — \(entry.whyPeopleLikeIt)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(DokusStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Playable Rules & Conventions")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text("Setup: \(spec.gridSetup) Win: \(spec.winConditions.joined(separator: " • "))")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(DokusStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Winning Strategies")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(Array(spec.heuristics.enumerated()), id: \.element.name) { _, tip in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Image(systemName: "lightbulb.fill")
+                                            .font(.caption2)
+                                            .foregroundStyle(PuzzleDesignTokens.accentGold)
+                                            .padding(.top, 2)
+                                        Text("\(tip.name): \(tip.description)")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(DokusStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                         } header: {
-                            rulesSectionHeader("No-Guessing Strategy")
+                            rulesSectionHeader("Rules, Background & Strategy")
                         }
                     }
 
@@ -904,45 +928,37 @@ struct DokusStripedGameCard: View {
     let entry: PuzzleEntry
     let thumbnailName: String?
 
-    private var stripeColor: Color {
-        index.isMultiple(of: 2)
-            ? PuzzleDesignTokens.accentBrandLight
-            : PuzzleDesignTokens.accentGold
-    }
-
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             if let thumbnailName {
                 Image(thumbnailName)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 44, height: 44)
-                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    .frame(width: 36, height: 36)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
                             .stroke(Color.white.opacity(0.45), lineWidth: 1)
                     )
-                    .shadow(color: Color.black.opacity(0.14), radius: 2, x: 0, y: 1)
             }
 
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(title)
-                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                        .foregroundStyle(.primary)
-                        .shadow(color: stripeColor.opacity(0.18), radius: 0.5, x: 0, y: 1)
-                    TierAndQuotaBadge(entry: entry)
-                    Spacer(minLength: 4)
-                    if let pace = entry.paces.first {
-                        PaceDifficultyBadge(pace: pace)
-                    }
-                }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                    .foregroundStyle(.primary)
+                TierAndQuotaBadge(entry: entry)
                 if let subtitle {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
+            }
+            Spacer()
+            if let pace = entry.paces.first {
+                Text(pace.displayName)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
             }
         }
         .modifier(DokusStripedCardChrome(index: index))

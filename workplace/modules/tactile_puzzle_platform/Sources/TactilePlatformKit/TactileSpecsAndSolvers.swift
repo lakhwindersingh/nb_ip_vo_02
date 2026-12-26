@@ -88,20 +88,23 @@ public struct DialLockSpec: Sendable {
 // MARK: - Library & Solvable Generators
 
 public enum TactileLibrary {
-    private static func saltedSeed(_ seed: UInt64, level: DifficultyLevel) -> UInt64 {
+    private static func saltedSeed(_ seed: UInt64, level: DifficultyLevel, stage: Int = 1) -> UInt64 {
+        let clampedStage = UInt64(max(1, min(20, stage)))
         let salt: UInt64 = level == .beginner ? 0x1357_9BDF_2468_ACE0 : (level == .intermediate ? 0x2468_ACE0_1357_9BDF : 0x9E37_79B9_7F4A_7C15)
-        return seed ^ salt
+        return seed ^ salt ^ (clampedStage &* 0x517C_C1B7_2722_0A95)
     }
 
     // 1. Planar & Topological Knot Engine
-    public static func untangleSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> UntangleSpec {
-        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level))
+    public static func untangleSpec(for id: String, level: DifficultyLevel, seed: UInt64, stage: Int = 1) -> UntangleSpec {
+        let clampedStage = max(1, min(20, stage))
+        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level, stage: clampedStage))
+        let stageBonus = (clampedStage - 1) / 5
         let count: Int
         switch id {
-        case "untangle_planarity": count = level == .beginner ? 6 : (level == .intermediate ? 9 : 12)
-        case "knot_rope_unlink": count = level == .beginner ? 5 : (level == .intermediate ? 7 : 10)
-        case "wire_loop_maze": count = level == .beginner ? 6 : (level == .intermediate ? 8 : 11)
-        default: count = level == .beginner ? 6 : (level == .intermediate ? 8 : 10)
+        case "untangle_planarity": count = (level == .beginner ? 6 : (level == .intermediate ? 9 : 12)) + stageBonus
+        case "knot_rope_unlink": count = (level == .beginner ? 5 : (level == .intermediate ? 7 : 10)) + stageBonus
+        case "wire_loop_maze": count = (level == .beginner ? 6 : (level == .intermediate ? 8 : 11)) + stageBonus
+        default: count = (level == .beginner ? 6 : (level == .intermediate ? 8 : 10)) + stageBonus
         }
 
         // Solved planar positions arranged cleanly on a convex polygon + inner chords
@@ -164,8 +167,9 @@ public enum TactileLibrary {
     }
 
     // 2. Tower & Binary Ring Engine
-    public static func towerSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> TowerSpec {
-        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level))
+    public static func towerSpec(for id: String, level: DifficultyLevel, seed: UInt64, stage: Int = 1) -> TowerSpec {
+        let clampedStage = max(1, min(20, stage))
+        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level, stage: clampedStage))
         if id == "chinese_rings" {
             let n = level == .beginner ? 4 : (level == .intermediate ? 5 : 6)
             var rings = Array(repeating: 1, count: n)
@@ -194,8 +198,9 @@ public enum TactileLibrary {
     }
 
     // 3. Sliding, Matrix & Grid Engine
-    public static func gridSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> TactileGridSpec {
-        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level))
+    public static func gridSpec(for id: String, level: DifficultyLevel, seed: UInt64, stage: Int = 1) -> TactileGridSpec {
+        let clampedStage = max(1, min(20, stage))
+        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level, stage: clampedStage))
         switch id {
         case "fifteen_puzzle":
             let size = level == .beginner ? 3 : 4
@@ -203,7 +208,7 @@ public enum TactileLibrary {
             target[size - 1][size - 1] = 0
             var board = target
             var br = size - 1, bc = size - 1
-            let steps = level == .beginner ? 14 : (level == .intermediate ? 28 : 44)
+            let steps = (level == .beginner ? 12 : (level == .intermediate ? 24 : 38)) + clampedStage * 2
             var prev: (Int, Int) = (-1, -1)
             for _ in 0..<steps {
                 let nbrs = [(-1, 0), (1, 0), (0, -1), (0, 1)].compactMap { dr, dc -> (Int, Int)? in
@@ -224,7 +229,8 @@ public enum TactileLibrary {
             let size = level == .beginner ? 3 : (level == .intermediate ? 4 : 5)
             let empty = Array(repeating: Array(repeating: 0, count: size), count: size)
             var grid = empty
-            let taps = level == .beginner ? 3 : (level == .intermediate ? 5 : 7)
+            let baseTaps = level == .beginner ? 3 : (level == .intermediate ? 5 : 7)
+            let taps = min(size * size - 1, baseTaps + (clampedStage - 1) / 4)
             var seq: [(Int, Int)] = []
             var used = Set<Int>()
             while seq.count < taps {
@@ -305,12 +311,10 @@ public enum TactileLibrary {
             return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: g, targetGrid: [], hintSequence: [(startR, startC)], blocks: [], exitRow: startR, exitCol: startC)
 
         case "laser_mirror_grid":
-            let size = level == .beginner ? 5 : 6
-            // 0 = empty, 1 = '/' mirror, 2 = '\' mirror, 9 = sensor
-            var g = Array(repeating: Array(repeating: 0, count: size), count: size)
-            g[0][size - 1] = Bool.random(using: &rng) ? 1 : 2
-            g[size - 1][size - 1] = 9
-            return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: g, targetGrid: [], hintSequence: [(0, size - 1)], blocks: [], exitRow: 0, exitCol: 0)
+            let size = level == .beginner ? 5 : (level == .intermediate ? 6 : 7)
+            let targetMirrors = min(8, (level == .beginner ? 2 : (level == .intermediate ? 4 : 5)) + (clampedStage - 1) / 4)
+            let obstacles = (level == .beginner ? 1 : (level == .intermediate ? 3 : 5)) + (clampedStage - 1) / 4
+            return buildLaserMirrorGrid(id: id, size: size, targetMirrors: targetMirrors, obstacleCount: obstacles, rng: &rng)
 
         default: // pentomino_packing
             let size = level == .beginner ? 4 : 5
@@ -321,9 +325,107 @@ public enum TactileLibrary {
         }
     }
 
+    private static func buildLaserMirrorGrid(id: String, size: Int, targetMirrors: Int, obstacleCount: Int, rng: inout SeededRandomGenerator) -> TactileGridSpec {
+        // Generate a guaranteed-solvable multi-mirror path starting from (0,0) moving Right (dr=0, dc=1)
+        // Value: 0 = empty, 1 = '/', 2 = '\', -1 = obstacle block, 9 = sensor
+        var bestGrid = Array(repeating: Array(repeating: 0, count: size), count: size)
+        var bestMirrors: [(Int, Int)] = []
+
+        for _ in 0..<25 {
+            var g = Array(repeating: Array(repeating: 0, count: size), count: size)
+            var r = 0, c = 0, dr = 0, dc = 1
+            var pathCells = Set<Int>([0])
+            var mirrors: [(Int, Int, Int)] = [] // (r, c, solvedType)
+            var failed = false
+
+            for stepIdx in 0..<targetMirrors {
+                // Collect valid forward cells in current direction (at least 1 step away)
+                var candidates: [(Int, Int)] = []
+                var nr = r + dr, nc = c + dc
+                while (0..<size).contains(nr) && (0..<size).contains(nc) {
+                    if !pathCells.contains(nr * size + nc) {
+                        candidates.append((nr, nc))
+                    } else {
+                        break
+                    }
+                    nr += dr; nc += dc
+                }
+                guard let turnCell = candidates.randomElement(using: &rng) else { failed = true; break }
+                // Mark segment cells as on-path
+                var sr = r + dr, sc = c + dc
+                while (sr, sc) != turnCell {
+                    pathCells.insert(sr * size + sc)
+                    sr += dr; sc += dc
+                }
+                pathCells.insert(turnCell.0 * size + turnCell.1)
+                r = turnCell.0; c = turnCell.1
+
+                // Choose perpendicular turn (90 deg) that has at least 1 free cell ahead
+                let perpDirs = dr == 0 ? [(-1, 0), (1, 0)] : [(0, -1), (0, 1)]
+                let validTurns = perpDirs.filter { ndr, ndc in
+                    let tr = r + ndr, tc = c + ndc
+                    return (0..<size).contains(tr) && (0..<size).contains(tc) && !pathCells.contains(tr * size + tc)
+                }
+                guard let (ndr, ndc) = validTurns.randomElement(using: &rng) else { failed = true; break }
+
+                // Determine mirror type: 1 = '/', 2 = '\'
+                // '/': (0,1)->(-1,0), (0,-1)->(1,0), (-1,0)->(0,1), (1,0)->(0,-1) => ndr == -dc && ndc == -dr
+                let mType = (ndr == -dc && ndc == -dr) ? 1 : 2
+                mirrors.append((r, c, mType))
+                dr = ndr; dc = ndc
+
+                if stepIdx == targetMirrors - 1 {
+                    // Place sensor 9 along final ray
+                    var endOpts: [(Int, Int)] = []
+                    var er = r + dr, ec = c + dc
+                    while (0..<size).contains(er) && (0..<size).contains(ec) {
+                        if !pathCells.contains(er * size + ec) { endOpts.append((er, ec)) } else { break }
+                        er += dr; ec += dc
+                    }
+                    guard let sensor = endOpts.randomElement(using: &rng) else { failed = true; break }
+                    var fr = r + dr, fc = c + dc
+                    while (fr, fc) != sensor { pathCells.insert(fr * size + fc); fr += dr; fc += dc }
+                    pathCells.insert(sensor.0 * size + sensor.1)
+                    g[sensor.0][sensor.1] = 9
+                }
+            }
+
+            if !failed && mirrors.count == targetMirrors {
+                // Scramble mirrors (flip 1 <-> 2) so puzzle starts unsolved
+                for (idx, (mr, mc, solvedType)) in mirrors.enumerated() {
+                    g[mr][mc] = idx == 0 ? (solvedType == 1 ? 2 : 1) : (Bool.random(using: &rng) ? 1 : 2)
+                }
+                // Place off-path obstacles (-1)
+                var placedObs = 0
+                for _ in 0..<(obstacleCount * 4) where placedObs < obstacleCount {
+                    let orow = Int.random(in: 0..<size, using: &rng)
+                    let ocol = Int.random(in: 0..<size, using: &rng)
+                    if !pathCells.contains(orow * size + ocol) && g[orow][ocol] == 0 {
+                        g[orow][ocol] = -1
+                        placedObs += 1
+                    }
+                }
+                bestGrid = g
+                bestMirrors = mirrors.map { ($0.0, $0.1) }
+                break
+            }
+        }
+
+        if bestMirrors.isEmpty {
+            // Deterministic fallback 3-mirror Z-path
+            bestGrid[0][size - 2] = 1
+            bestGrid[size - 2][size - 2] = 1
+            bestGrid[size - 2][1] = 1
+            bestGrid[size - 1][1] = 9
+            bestMirrors = [(0, size - 2), (size - 2, size - 2), (size - 2, 1)]
+        }
+        return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: bestGrid, targetGrid: [], hintSequence: bestMirrors, blocks: [], exitRow: 0, exitCol: 0)
+    }
+
     // 4. Transfer & Crossing Engine
-    public static func transferSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> TransferSpec {
-        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level))
+    public static func transferSpec(for id: String, level: DifficultyLevel, seed: UInt64, stage: Int = 1) -> TransferSpec {
+        let clampedStage = max(1, min(20, stage))
+        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level, stage: clampedStage))
         switch id {
         case "water_sort_tubes":
             let colorCount = level == .beginner ? 3 : (level == .intermediate ? 4 : 5)
@@ -353,8 +455,9 @@ public enum TactileLibrary {
     }
 
     // 5. Gear & Coupled-Dial Lock Engine
-    public static func dialLockSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> DialLockSpec {
-        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level))
+    public static func dialLockSpec(for id: String, level: DifficultyLevel, seed: UInt64, stage: Int = 1) -> DialLockSpec {
+        let clampedStage = max(1, min(20, stage))
+        var rng = SeededRandomGenerator(seed: saltedSeed(seed, level: level, stage: clampedStage))
         let count = level == .beginner ? 3 : (level == .intermediate ? 4 : 5)
         let mod = level == .beginner ? 4 : (level == .intermediate ? 6 : 8)
         var couplings: [[Int]] = []
@@ -365,7 +468,7 @@ public enum TactileLibrary {
             couplings.append(row)
         }
         var dials = Array(repeating: 0, count: count)
-        let scrambleSteps = level == .beginner ? 3 : (level == .intermediate ? 5 : 8)
+        let scrambleSteps = (level == .beginner ? 3 : (level == .intermediate ? 5 : 8)) + (clampedStage - 1) / 3
         var undoTurns: [Int] = []
         for _ in 0..<scrambleSteps {
             let pick = Int.random(in: 0..<count, using: &rng)

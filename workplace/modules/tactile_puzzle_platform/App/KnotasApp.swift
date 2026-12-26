@@ -325,29 +325,64 @@ struct KnotasRulesCoachView: View {
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
 
-                    if let spec = catalog.rules(for: selectedID) {
+                    if let entry = catalog.entry(for: selectedID), let spec = catalog.rules(for: selectedID) {
                         Section {
-                            Text(spec.setup).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
-                                .modifier(KnotasStripedCardChrome(index: 0))
-                                .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                            ForEach(Array(spec.winConditions.enumerated()), id: \.offset) { idx, win in
-                                Label(win, systemImage: "checkmark.circle.fill").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(KnotasStripedCardChrome(index: idx + 1))
-                                    .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                            }
-                            ForEach(Array(spec.forbiddenMoves.enumerated()), id: \.offset) { idx, bad in
-                                Label(bad, systemImage: "xmark.octagon.fill").font(.subheadline).foregroundStyle(.red).frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(KnotasStripedCardChrome(index: idx + 2))
-                                    .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                            }
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("AI Coach Strategy").font(.system(.subheadline, design: .rounded).weight(.bold))
-                                Text(spec.strategyTip).font(.caption).foregroundStyle(.secondary)
+                            let steps = [spec.setup] + spec.winConditions + spec.forbiddenMoves.map { "Avoid: \($0)" }
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("How to Play (Step-by-Step)").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(Array(steps.enumerated()), id: \.offset) { sIdx, step in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Text("\(sIdx + 1)")
+                                            .font(.caption2.monospacedDigit().bold())
+                                            .foregroundStyle(.white)
+                                            .frame(width: 18, height: 18)
+                                            .background(KnotasDesignTokens.accentBrandLight)
+                                            .clipShape(Circle())
+                                        Text(step).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .modifier(KnotasStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                        } header: { headerText("Rules & Strategy") }
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Puzzle Background & Par").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text("\(entry.description) Benchmark: \(entry.parSummary) (\(entry.category.displayName)).").font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(KnotasStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Playable Rules & Conventions").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text("Win: \(spec.winConditions.joined(separator: " • ")) Forbidden: \(spec.forbiddenMoves.joined(separator: " • "))").font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(KnotasStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Winning Strategies").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                HStack(alignment: .top, spacing: 6) {
+                                    Image(systemName: "lightbulb.fill")
+                                        .font(.caption2)
+                                        .foregroundStyle(KnotasDesignTokens.accentGold)
+                                        .padding(.top, 2)
+                                    Text(spec.strategyTip).font(.caption).foregroundStyle(.secondary)
+                                }
+                                HStack(alignment: .top, spacing: 6) {
+                                    Image(systemName: "lightbulb.fill")
+                                        .font(.caption2)
+                                        .foregroundStyle(KnotasDesignTokens.accentGold)
+                                        .padding(.top, 2)
+                                    Text("Use Stage 1–20 progression per difficulty to master patterns from simple layouts to deep multi-step solves.").font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(KnotasStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        } header: { headerText("Rules, Background & Strategy") }
                     }
 
                     Section {

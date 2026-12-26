@@ -4,13 +4,28 @@ import TactilePlatformKit
 public struct TactileGameHostView: View {
     public let entry: TactilePuzzleEntry
     @State private var level: DifficultyLevel
+    @State private var stage: Int = 1
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
+    @State private var advanceTask: Task<Void, Never>? = nil
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: TactilePuzzleEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
         self.entry = entry
         _level = State(initialValue: level)
         self.onMatchComplete = onMatchComplete
+    }
+
+    private func handleMatchComplete(won: Bool, secs: Int) {
+        onMatchComplete?(level, won, secs)
+        if won && stage < 20 {
+            advanceTask?.cancel()
+            advanceTask = Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 1_100_000_000)
+                if Task.isCancelled { return }
+                stage += 1
+                puzzleSeed = UInt64.random(in: 2...UInt64.max)
+            }
+        }
     }
 
     public var body: some View {
@@ -24,52 +39,73 @@ public struct TactileGameHostView: View {
                 .pickerStyle(.segmented)
 
                 Button("New") {
+                    advanceTask?.cancel()
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                 }
                 .buttonStyle(KnotasSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
-            KnotasThemePicker()
-                .padding(.horizontal, 10)
+            HStack(spacing: 8) {
+                KnotasThemePicker()
+                HStack(spacing: 4) {
+                    Button {
+                        if stage > 1 { advanceTask?.cancel(); stage -= 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
+                    } label: { Image(systemName: "chevron.left").font(.caption2.bold()) }
+                    .disabled(stage <= 1)
+                    Text("Stage \(stage)/20")
+                        .font(.caption2.monospacedDigit().bold())
+                    Button {
+                        if stage < 20 { advanceTask?.cancel(); stage += 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
+                    } label: { Image(systemName: "chevron.right").font(.caption2.bold()) }
+                    .disabled(stage >= 20)
+                }
+                .padding(.horizontal, 8).padding(.vertical, 5)
+                .background(KnotasDesignTokens.accentBrandLight.opacity(0.12))
+                .clipShape(Capsule())
+            }
+            .padding(.horizontal, 10)
             .onChange(of: level) { _, _ in
+                advanceTask?.cancel()
+                stage = 1
                 puzzleSeed = UInt64.random(in: 2...UInt64.max)
             }
 
             Group {
                 switch entry.id {
                 case "untangle_planarity", "knot_rope_unlink", "wire_loop_maze", "cats_cradle_weave":
-                    UntangleBoardView(entry: entry, spec: TactileLibrary.untangleSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    UntangleBoardView(entry: entry, spec: TactileLibrary.untangleSpec(for: entry.id, level: level, seed: puzzleSeed, stage: stage)) { won, secs in
+                        handleMatchComplete(won: won, secs: secs)
                     }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+                    .id("\(entry.id)-\(level.rawValue)-\(stage)-\(puzzleSeed)")
 
                 case "tower_of_hanoi", "reves_puzzle_4peg", "chinese_rings":
-                    TowerAndRingsBoardView(entry: entry, spec: TactileLibrary.towerSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    TowerAndRingsBoardView(entry: entry, spec: TactileLibrary.towerSpec(for: entry.id, level: level, seed: puzzleSeed, stage: stage)) { won, secs in
+                        handleMatchComplete(won: won, secs: secs)
                     }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+                    .id("\(entry.id)-\(level.rawValue)-\(stage)-\(puzzleSeed)")
 
                 case "water_sort_tubes", "river_crossing_logic", "frog_leap_swap":
-                    TransferBoardView(entry: entry, spec: TactileLibrary.transferSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    TransferBoardView(entry: entry, spec: TactileLibrary.transferSpec(for: entry.id, level: level, seed: puzzleSeed, stage: stage)) { won, secs in
+                        handleMatchComplete(won: won, secs: secs)
                     }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+                    .id("\(entry.id)-\(level.rawValue)-\(stage)-\(puzzleSeed)")
 
                 case "gear_train_lock", "cryptex_dial_lock":
-                    DialLockBoardView(entry: entry, spec: TactileLibrary.dialLockSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    DialLockBoardView(entry: entry, spec: TactileLibrary.dialLockSpec(for: entry.id, level: level, seed: puzzleSeed, stage: stage)) { won, secs in
+                        handleMatchComplete(won: won, secs: secs)
                     }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+                    .id("\(entry.id)-\(level.rawValue)-\(stage)-\(puzzleSeed)")
 
                 default:
-                    TactileGridBoardView(entry: entry, spec: TactileLibrary.gridSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    TactileGridBoardView(entry: entry, spec: TactileLibrary.gridSpec(for: entry.id, level: level, seed: puzzleSeed, stage: stage)) { won, secs in
+                        handleMatchComplete(won: won, secs: secs)
                     }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+                    .id("\(entry.id)-\(level.rawValue)-\(stage)-\(puzzleSeed)")
                 }
             }
             Spacer(minLength: 0)
         }
+        .onDisappear { advanceTask?.cancel(); advanceTask = nil }
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -315,15 +351,15 @@ public struct TowerAndRingsBoardView: View {
                                         .frame(width: 8, height: 132)
                                         .padding(.bottom, 18)
 
-                                    VStack(spacing: 3) {
+                                    VStack(spacing: 2) {
                                         Spacer()
                                         ForEach(pegs[pIdx].reversed(), id: \.self) { disc in
                                             let width = CGFloat(28 + disc * (spec.pegCount == 4 ? 11 : 14))
-                                            Image(disc.isMultiple(of: 2) ? "InGame_HanoiDiscSapphire" : "InGame_HanoiDiscGold")
-                                                .resizable()
-                                                .scaledToFill()
-                                                .frame(width: width, height: 22)
-                                                .knotas3DTile(cornerRadius: 6, borderColor: .white.opacity(0.60), borderWidth: 1, depth: 2)
+                                            Image(disc.isMultiple(of: 2) ? "InGame_HanoiBrickSapphire" : "InGame_HanoiBrickGold")
+                                                .resizable(capInsets: EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12), resizingMode: .stretch)
+                                                .frame(width: width, height: 21)
+                                                .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                                                .shadow(color: .black.opacity(0.28), radius: 2, x: 0, y: 1.5)
                                         }
                                         Rectangle()
                                             .fill(pIdx == spec.pegCount - 1 ? Color.green : Color.primary.opacity(0.5))
@@ -548,43 +584,80 @@ public struct TactileGridBoardView: View {
                         }
                     }
                 } else {
-                    VStack(spacing: 5) {
-                        ForEach(0..<spec.rows, id: \.self) { r in
-                            HStack(spacing: 5) {
-                                ForEach(0..<spec.cols, id: \.self) { c in
-                                    let val = grid[r][c]
-                                    let isSel = selectedCell.map { $0.0 == r && $0.1 == c } ?? false
-                                    Button {
-                                        tapGridCell(r, c)
-                                    } label: {
-                                        ZStack {
-                                            RoundedRectangle(cornerRadius: 7)
-                                                .fill(tileFill(r: r, c: c, val: val))
-                                            if spec.puzzleID == "knights_tour_board" && r == knightPos.0 && c == knightPos.1 {
-                                                Image("InGame_GoldKnight")
-                                                    .resizable()
-                                                    .scaledToFill()
-                                                    .clipShape(RoundedRectangle(cornerRadius: 7))
-                                            } else if spec.puzzleID == "peg_solitaire" && val == 1 {
-                                                Image("InGame_SolitairePeg")
-                                                    .resizable()
-                                                    .scaledToFill()
-                                                    .padding(4)
-                                                    .clipShape(Circle())
-                                            } else {
-                                                Text(tileLabel(r: r, c: c, val: val))
-                                                    .font(.subheadline.monospacedDigit().bold())
-                                                    .foregroundStyle(val == 1 || spec.puzzleID == "fifteen_puzzle" ? .white : .primary)
+                    ZStack {
+                        VStack(spacing: 5) {
+                            ForEach(0..<spec.rows, id: \.self) { r in
+                                HStack(spacing: 5) {
+                                    ForEach(0..<spec.cols, id: \.self) { c in
+                                        let val = grid[r][c]
+                                        let isSel = selectedCell.map { $0.0 == r && $0.1 == c } ?? false
+                                        Button {
+                                            tapGridCell(r, c)
+                                        } label: {
+                                            ZStack {
+                                                RoundedRectangle(cornerRadius: 7)
+                                                    .fill(tileFill(r: r, c: c, val: val))
+                                                if spec.puzzleID == "knights_tour_board" && r == knightPos.0 && c == knightPos.1 {
+                                                    Image("InGame_GoldKnight")
+                                                        .resizable()
+                                                        .scaledToFill()
+                                                        .clipShape(RoundedRectangle(cornerRadius: 7))
+                                                } else if spec.puzzleID == "peg_solitaire" && val == 1 {
+                                                    Image("InGame_SolitairePeg")
+                                                        .resizable()
+                                                        .scaledToFill()
+                                                        .padding(4)
+                                                        .clipShape(Circle())
+                                                } else if spec.puzzleID == "laser_mirror_grid" {
+                                                    if r == 0 && c == 0 {
+                                                        Image("InGame_LaserEmitter")
+                                                            .resizable().scaledToFit().padding(2)
+                                                    } else if val == 9 {
+                                                        Image("InGame_LaserSensor")
+                                                            .resizable().scaledToFit().padding(2)
+                                                    } else if val == 1 || val == 2 {
+                                                        Image("InGame_LaserMirror")
+                                                            .resizable().scaledToFit().padding(2)
+                                                            .rotationEffect(.degrees(val == 1 ? 45 : -45))
+                                                    } else if val == -1 {
+                                                        RoundedRectangle(cornerRadius: 5)
+                                                            .fill(Color.black.opacity(0.65))
+                                                            .overlay(Image(systemName: "xmark").font(.caption2).foregroundStyle(.white.opacity(0.4)))
+                                                            .padding(2)
+                                                    }
+                                                } else {
+                                                    Text(tileLabel(r: r, c: c, val: val))
+                                                        .font(.subheadline.monospacedDigit().bold())
+                                                        .foregroundStyle(val == 1 || spec.puzzleID == "fifteen_puzzle" ? .white : .primary)
+                                                }
                                             }
+                                            .frame(maxWidth: .infinity)
+                                            .aspectRatio(1, contentMode: .fit)
+                                            .knotas3DTile(cornerRadius: 7, borderColor: isSel ? KnotasDesignTokens.accentGold : .primary.opacity(0.30), borderWidth: isSel ? 2 : 1)
                                         }
-                                        .frame(maxWidth: .infinity)
-                                        .aspectRatio(1, contentMode: .fit)
-                                        .knotas3DTile(cornerRadius: 7, borderColor: isSel ? KnotasDesignTokens.accentGold : .primary.opacity(0.30), borderWidth: isSel ? 2 : 1)
+                                        .buttonStyle(.plain)
+                                        .disabled(val == -1 && spec.puzzleID != "laser_mirror_grid" ? true : (spec.puzzleID == "laser_mirror_grid" && (val == -1 || val == 9 || (r == 0 && c == 0))))
                                     }
-                                    .buttonStyle(.plain)
-                                    .disabled(val == -1)
                                 }
                             }
+                        }
+
+                        if spec.puzzleID == "laser_mirror_grid" {
+                            let ray = traceLaserRay()
+                            Canvas { ctx, size in
+                                guard ray.points.count >= 2 else { return }
+                                let cw = size.width / CGFloat(spec.cols)
+                                let ch = size.height / CGFloat(spec.rows)
+                                var path = Path()
+                                for (idx, pt) in ray.points.enumerated() {
+                                    let cgPt = CGPoint(x: (CGFloat(pt.1) + 0.5) * cw, y: (CGFloat(pt.0) + 0.5) * ch)
+                                    if idx == 0 { path.move(to: cgPt) } else { path.addLine(to: cgPt) }
+                                }
+                                let beamColor = ray.hitSensor ? Color.green : Color.cyan
+                                ctx.stroke(path, with: .color(beamColor.opacity(0.38)), style: StrokeStyle(lineWidth: 6, lineCap: .round, lineJoin: .round))
+                                ctx.stroke(path, with: .color(beamColor), style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
+                            }
+                            .allowsHitTesting(false)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -702,15 +775,46 @@ public struct TactileGridBoardView: View {
             if stepCount == spec.rows * spec.cols { winGrid("Full Knight's Tour! Win recorded.") }
 
         case "laser_mirror_grid":
-            if grid[r][c] != 9 { grid[r][c] = (grid[r][c] + 1) % 3 }
-            if grid.flatMap({ $0 }).contains(1) || grid.flatMap({ $0 }).contains(2) {
-                if grid[0][spec.cols - 1] == 2 { winGrid("Beam hit target sensor! Win recorded.") }
+            guard !(r == 0 && c == 0), grid[r][c] != 9, grid[r][c] != -1 else { return }
+            if grid[r][c] == 1 { grid[r][c] = 2 }
+            else if grid[r][c] == 2 { grid[r][c] = 1 }
+            else { grid[r][c] = 1 }
+            let ray = traceLaserRay()
+            if ray.hitSensor {
+                winGrid("Beam hit target sensor! Advancing to next stage...")
+            } else {
+                status = "Rotated mirror at (\(r + 1),\(c + 1)). Beam path: \(ray.points.count) cells."
             }
 
         default: // pentomino_packing
             grid[r][c] ^= 1
             if grid == spec.targetGrid { winGrid("Silhouette packed! Win recorded.") }
         }
+    }
+
+    private func traceLaserRay() -> (points: [(Int, Int)], hitSensor: Bool) {
+        var r = 0, c = 0, dr = 0, dc = 1
+        var pts: [(Int, Int)] = [(0, 0)]
+        var visited = Set<Int>()
+        for _ in 0..<(spec.rows * spec.cols * 2) {
+            let nr = r + dr, nc = c + dc
+            guard (0..<spec.rows).contains(nr), (0..<spec.cols).contains(nc) else { break }
+            let val = grid[nr][nc]
+            if val == -1 { break } // Hit obstacle
+            pts.append((nr, nc))
+            if val == 9 { return (pts, true) }
+            let stateKey = (nr * spec.cols + nc) * 16 + ((dr + 1) * 4 + (dc + 1))
+            if !visited.insert(stateKey).inserted { break }
+            r = nr; c = nc
+            if val == 1 { // '/'
+                let ndr = -dc, ndc = -dr
+                dr = ndr; dc = ndc
+            } else if val == 2 { // '\'
+                let ndr = dc, ndc = dr
+                dr = ndr; dc = ndc
+            }
+        }
+        return (pts, false)
     }
 
     private func findZero() -> (Int, Int)? {

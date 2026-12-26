@@ -332,6 +332,12 @@ struct KnotasRulesCoachView: View {
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
 
+                    Section {
+                        KnotasThemePicker()
+                            .modifier(KnotasStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Board Appearance") }
+
                     if let entry = catalog.entry(for: selectedID), let spec = catalog.rules(for: selectedID) {
                         Section {
                             let steps = [spec.setup] + spec.winConditions + spec.forbiddenMoves.map { "Avoid: \($0)" }

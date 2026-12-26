@@ -289,6 +289,12 @@ struct ChakraRulesHistoryView: View {
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
 
+                    Section {
+                        ChakraThemePicker()
+                            .modifier(ChakraStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Board Appearance") }
+
                     if let entry = catalog.entry(for: selectedID) {
                         Section {
                             let guide = catalog.guide(for: entry)

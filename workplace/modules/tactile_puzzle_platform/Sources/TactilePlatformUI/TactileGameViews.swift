@@ -46,7 +46,6 @@ public struct TactileGameHostView: View {
             }
             .padding(.horizontal, 10)
             HStack(spacing: 8) {
-                KnotasThemePicker()
                 HStack(spacing: 4) {
                     Button {
                         if stage > 1 { advanceTask?.cancel(); stage -= 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
@@ -212,6 +211,7 @@ public struct UntangleBoardView: View {
                 .padding(8)
                 .knotas3DBoard()
                 .padding(.horizontal)
+                .allowsHitTesting(!solved && !isLost)
 
                 HStack(spacing: 8) {
                     Button("Reset") {
@@ -229,7 +229,7 @@ public struct UntangleBoardView: View {
                             status = "Snapped node \(idx + 1) to planar coordinate (\(maxHints - hintsUsed) left)."
                         }
                     }
-                    .disabled(hintsUsed >= maxHints)
+                    .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(KnotasSecondaryButtonStyle())
 
                     Button("Check") {
@@ -256,7 +256,9 @@ public struct UntangleBoardView: View {
                                 status = "\(crossings) crossing(s) remain (Mistake \(mistakes)/\(maxMistakes))."
                             }
                         }
-                    }.buttonStyle(KnotasPrimaryButtonStyle(tint: solved ? .green : KnotasDesignTokens.accentBrandLight))
+                    }
+                    .disabled(solved || isLost)
+                    .buttonStyle(KnotasPrimaryButtonStyle(tint: solved ? .green : KnotasDesignTokens.accentBrandLight))
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
@@ -337,6 +339,7 @@ public struct TowerAndRingsBoardView: View {
                     .padding(12)
                     .knotas3DBoard()
                     .padding(.horizontal)
+                    .disabled(solved || isLost)
                 } else {
                     HStack(alignment: .bottom, spacing: 10) {
                         ForEach(0..<spec.pegCount, id: \.self) { pIdx in
@@ -380,6 +383,7 @@ public struct TowerAndRingsBoardView: View {
                     .padding(10)
                     .knotas3DBoard()
                     .padding(.horizontal)
+                    .disabled(solved || isLost)
                 }
 
                 HStack(spacing: 8) {
@@ -393,7 +397,7 @@ public struct TowerAndRingsBoardView: View {
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyTowerHint()
                     }
-                    .disabled(hintsUsed >= maxHints)
+                    .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(KnotasSecondaryButtonStyle())
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary).multilineTextAlignment(.center).padding(.horizontal)
@@ -566,7 +570,9 @@ public struct TactileGridBoardView: View {
                                             .frame(maxWidth: .infinity)
                                             .aspectRatio(1, contentMode: .fit)
                                             .knotas3DTile(cornerRadius: 7, borderColor: occupant?.id == selectedBlockID ? .yellow : .primary.opacity(0.25), borderWidth: occupant?.id == selectedBlockID ? 2 : 1)
-                                        }.buttonStyle(.plain)
+                                        }
+                                        .buttonStyle(.plain)
+                                        .disabled(solved || isLost || occupant == nil)
                                     }
                                 }
                             }
@@ -577,10 +583,18 @@ public struct TactileGridBoardView: View {
                         .padding(.horizontal)
 
                         HStack(spacing: 8) {
-                            Button("◀") { moveSelectedBlock(dr: 0, dc: -1) }.buttonStyle(KnotasSecondaryButtonStyle())
-                            Button("▲") { moveSelectedBlock(dr: -1, dc: 0) }.buttonStyle(KnotasSecondaryButtonStyle())
-                            Button("▼") { moveSelectedBlock(dr: 1, dc: 0) }.buttonStyle(KnotasSecondaryButtonStyle())
-                            Button("▶") { moveSelectedBlock(dr: 0, dc: 1) }.buttonStyle(KnotasSecondaryButtonStyle())
+                            Button("◀") { moveSelectedBlock(dr: 0, dc: -1) }
+                                .buttonStyle(KnotasSecondaryButtonStyle())
+                                .disabled(!canMoveSelectedBlock(dr: 0, dc: -1))
+                            Button("▲") { moveSelectedBlock(dr: -1, dc: 0) }
+                                .buttonStyle(KnotasSecondaryButtonStyle())
+                                .disabled(!canMoveSelectedBlock(dr: -1, dc: 0))
+                            Button("▼") { moveSelectedBlock(dr: 1, dc: 0) }
+                                .buttonStyle(KnotasSecondaryButtonStyle())
+                                .disabled(!canMoveSelectedBlock(dr: 1, dc: 0))
+                            Button("▶") { moveSelectedBlock(dr: 0, dc: 1) }
+                                .buttonStyle(KnotasSecondaryButtonStyle())
+                                .disabled(!canMoveSelectedBlock(dr: 0, dc: 1))
                         }
                     }
                 } else {
@@ -636,7 +650,7 @@ public struct TactileGridBoardView: View {
                                             .knotas3DTile(cornerRadius: 7, borderColor: isSel ? KnotasDesignTokens.accentGold : .primary.opacity(0.30), borderWidth: isSel ? 2 : 1)
                                         }
                                         .buttonStyle(.plain)
-                                        .disabled(val == -1 && spec.puzzleID != "laser_mirror_grid" ? true : (spec.puzzleID == "laser_mirror_grid" && (val == -1 || val == 9 || (r == 0 && c == 0))))
+                                        .disabled(solved || isLost || (val == -1 && spec.puzzleID != "laser_mirror_grid") || (spec.puzzleID == "laser_mirror_grid" && (val == -1 || val == 9 || (r == 0 && c == 0))))
                                     }
                                 }
                             }
@@ -677,7 +691,7 @@ public struct TactileGridBoardView: View {
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyGridHint()
                     }
-                    .disabled(hintsUsed >= maxHints)
+                    .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(KnotasSecondaryButtonStyle())
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
@@ -705,6 +719,25 @@ public struct TactileGridBoardView: View {
         case "knights_tour_board": return (r == knightPos.0 && c == knightPos.1) ? "♞" : (val > 0 ? "\(val)" : "")
         case "laser_mirror_grid": return val == 1 ? "/" : (val == 2 ? "\\" : (val == 9 ? "◎" : ""))
         default: return val == 1 ? "■" : ""
+        }
+    }
+
+    private func canMoveSelectedBlock(dr: Int, dc: Int) -> Bool {
+        guard !solved && !isLost,
+              let id = selectedBlockID,
+              let idx = blocks.firstIndex(where: { $0.id == id }) else { return false }
+        let block = blocks[idx]
+        guard !(block.horizontalOnly && dr != 0), !(block.verticalOnly && dc != 0) else { return false }
+        let nextRow = block.row + dr
+        let nextCol = block.col + dc
+        guard nextRow >= 0, nextCol >= 0,
+              nextRow + block.height <= spec.rows,
+              nextCol + block.width <= spec.cols else { return false }
+        return !blocks.enumerated().contains { otherIndex, other in
+            guard otherIndex != idx else { return false }
+            let rowsOverlap = nextRow < other.row + other.height && nextRow + block.height > other.row
+            let columnsOverlap = nextCol < other.col + other.width && nextCol + block.width > other.col
+            return rowsOverlap && columnsOverlap
         }
     }
 
@@ -932,7 +965,9 @@ public struct TransferBoardView: View {
                                 .padding(5)
                                 .frame(maxWidth: .infinity, minHeight: 112, maxHeight: 112)
                                 .knotas3DTile(cornerRadius: 12, borderColor: isSel ? KnotasDesignTokens.accentGold : KnotasDesignTokens.accentBrandLight, borderWidth: isSel ? 2.5 : 1.5)
-                            }.buttonStyle(.plain)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(solved || isLost || (selectedTube == nil && tubes[idx].isEmpty))
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -958,6 +993,7 @@ public struct TransferBoardView: View {
                                         }
                                     }
                                     .buttonStyle(KnotasSecondaryButtonStyle())
+                                    .disabled(solved || isLost || !boatOnLeft)
                                 }
                             }
                         }.frame(maxWidth: .infinity)
@@ -969,7 +1005,9 @@ public struct TransferBoardView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.45), lineWidth: 1))
                             Text(boatOnLeft ? "→" : "←").font(.caption.bold())
-                            Button("Row Empty") { rowEmpty() }.buttonStyle(KnotasSecondaryButtonStyle())
+                            Button("Row Empty") { rowEmpty() }
+                                .buttonStyle(KnotasSecondaryButtonStyle())
+                                .disabled(solved || isLost)
                         }.frame(maxWidth: .infinity)
                         VStack {
                             Text("Right Bank").font(.caption.bold())
@@ -988,6 +1026,7 @@ public struct TransferBoardView: View {
                                         }
                                     }
                                     .buttonStyle(KnotasSecondaryButtonStyle())
+                                    .disabled(solved || isLost || boatOnLeft)
                                 }
                             }
                         }.frame(maxWidth: .infinity)
@@ -1019,7 +1058,9 @@ public struct TransferBoardView: View {
                                 }
                                 .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
                                 .knotas3DTile(cornerRadius: 8)
-                            }.buttonStyle(.plain)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(solved || isLost || frogs[idx] == 0)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -1192,6 +1233,7 @@ public struct DialLockBoardView: View {
                 .padding(12)
                 .knotas3DBoard()
                 .padding(.horizontal)
+                .disabled(solved || isLost)
 
                 HStack(spacing: 8) {
                     Button("Reset") {
@@ -1207,7 +1249,7 @@ public struct DialLockBoardView: View {
                             status = "Hint: stepped Dial \(pick + 1) back (\(maxHints - hintsUsed) left)."
                         }
                     }
-                    .disabled(hintsUsed >= maxHints)
+                    .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(KnotasSecondaryButtonStyle())
 
                     Button("Check") {
@@ -1226,7 +1268,9 @@ public struct DialLockBoardView: View {
                                 status = "Dials not aligned at 0 (Mistake \(mistakes)/\(maxMistakes))."
                             }
                         }
-                    }.buttonStyle(KnotasPrimaryButtonStyle(tint: solved ? .green : KnotasDesignTokens.accentBrandLight))
+                    }
+                    .disabled(solved || isLost)
+                    .buttonStyle(KnotasPrimaryButtonStyle(tint: solved ? .green : KnotasDesignTokens.accentBrandLight))
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }

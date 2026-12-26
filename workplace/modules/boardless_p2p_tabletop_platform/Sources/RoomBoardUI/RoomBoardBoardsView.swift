@@ -182,6 +182,7 @@ private struct ChineseCheckersBoardView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .disabled(!isTarget && cell != session.snapshot.currentSeat)
                     .position(x: x, y: y)
                 }
             }
@@ -278,6 +279,7 @@ private struct LudoBoardView: View {
                             Token3DView(color: seatColor(s), size: cell * 0.82, isSelected: canTap, label: "\(t + 1)")
                         }
                         .buttonStyle(.plain)
+                        .disabled(!canTap)
                         .position(x: pos.0 * cell, y: pos.1 * cell)
                     }
                 }
@@ -410,6 +412,7 @@ private struct NineMensMorrisBoardView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .disabled(!isTarget && cell != session.snapshot.currentSeat)
                     .position(x: (CGFloat(pt.x) + 0.5) * step, y: (CGFloat(pt.y) + 0.5) * step)
                 }
             }
@@ -445,6 +448,7 @@ private struct HalmaBoardView: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            .disabled(!isTarget && val != session.snapshot.currentSeat)
                         }
                     }
                 }
@@ -510,6 +514,7 @@ private struct MancalaBoardView: View {
                 .overlay(Text("\(count)").font(.headline.bold()).foregroundStyle(.white))
         }
         .buttonStyle(.plain)
+        .disabled(!isActive)
     }
 }
 
@@ -542,6 +547,7 @@ private struct ReversiBoardView: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            .disabled(!isLegal)
                         }
                     }
                 }
@@ -563,6 +569,7 @@ private struct FourInARowBoardView: View {
                     HStack(spacing: 4) {
                         ForEach(0..<7, id: \.self) { c in
                             let val = session.snapshot.boardCells[safe: r * 7 + c] ?? -1
+                            let columnAvailable = (session.snapshot.boardCells[safe: c] ?? -1) < 0
                             Button {
                                 session.handleTap(cell: c)
                             } label: {
@@ -574,6 +581,7 @@ private struct FourInARowBoardView: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            .disabled(!columnAvailable)
                         }
                     }
                 }
@@ -621,6 +629,7 @@ private struct DotsAndBoxesBoardView: View {
                                 .frame(width: step - 12, height: 8)
                         }
                         .buttonStyle(.plain)
+                        .disabled(owner != nil)
                         .position(x: offset + (CGFloat(c) + 0.5) * step, y: offset + CGFloat(r) * step)
                     }
                 }
@@ -638,6 +647,7 @@ private struct DotsAndBoxesBoardView: View {
                                 .frame(width: 8, height: step - 12)
                         }
                         .buttonStyle(.plain)
+                        .disabled(owner != nil)
                         .position(x: offset + CGFloat(c) * step, y: offset + (CGFloat(r) + 0.5) * step)
                     }
                 }
@@ -685,6 +695,7 @@ private struct CheckersBoardView: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            .disabled(!isTarget && (val == 0 || (session.snapshot.currentSeat == 0 ? val < 0 : val > 0)))
                         }
                     }
                 }
@@ -728,6 +739,7 @@ private struct BackgammonBoardView: View {
         let owner = val > 0 ? 0 : 1
         let isTarget = session.legalTargets.contains(pt) || session.hintTargetCell == pt
         let isSelected = session.selectedCell == pt
+        let isCurrentPiece = count > 0 && (session.snapshot.currentSeat == 0 ? val > 0 : val < 0)
         return Button {
             session.handleTap(cell: pt)
         } label: {
@@ -748,6 +760,7 @@ private struct BackgammonBoardView: View {
             )
         }
         .buttonStyle(.plain)
+        .disabled(!isTarget && !isCurrentPiece)
     }
 }
 
@@ -794,6 +807,7 @@ private struct FoxAndGeeseBoardView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .disabled(!isTarget && val != (session.snapshot.currentSeat == 0 ? 0 : 1))
                     .position(x: (CGFloat(pt.x) + 0.5) * step, y: (CGFloat(pt.y) + 0.5) * step)
                 }
             }

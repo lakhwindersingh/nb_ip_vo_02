@@ -21,8 +21,6 @@ public struct ChakraGameHostView: View {
     public var body: some View {
         VStack(spacing: 6) {
             HStack(spacing: 6) {
-                ChakraThemePicker()
-
                 if settings.playMode == .p2pNearby {
                     Button {
                         showP2PLobby = true
@@ -38,7 +36,7 @@ public struct ChakraGameHostView: View {
                     Image(systemName: "slider.horizontal.3")
                 }
                 .buttonStyle(ChakraSecondaryButtonStyle())
-                .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
+                .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
 
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
@@ -295,6 +293,7 @@ public struct ChakraTableView: View {
                                     claimHukmSweep()
                                 }
                                 .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                                .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
                             }
                         }
                         .padding(.horizontal, 10)
@@ -310,7 +309,7 @@ public struct ChakraTableView: View {
                                     circularCardView(card: card, size: 62, isDimmed: settings.dimIllegalCards && !isLegal, isHinted: isHinted)
                                 }
                                 .buttonStyle(.plain)
-                                .disabled(isAITurn || currentTurnSeat != seat || solved || isLost)
+                                .disabled(!isLegal || isAITurn || currentTurnSeat != seat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
                             }
                         }
                         .padding(.horizontal, 10)
@@ -321,7 +320,7 @@ public struct ChakraTableView: View {
                     Button("Reset") {
                         resetMatch()
                     }
-                    .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
+                    .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
                     .buttonStyle(ChakraSecondaryButtonStyle())
 
                     Button("Hint (\(maxHints - hintsUsed))") {
@@ -809,10 +808,14 @@ public struct ChakraP2PLobbySheet: View {
                     HStack(spacing: 10) {
                         Button(p2p.isHosting ? "Hosting..." : "Host Table") {
                             p2p.startHosting()
-                        }.buttonStyle(ChakraPrimaryButtonStyle())
+                        }
+                        .buttonStyle(ChakraPrimaryButtonStyle())
+                        .disabled(p2p.isHosting || p2p.isBrowsing || !p2p.connectedPeers.isEmpty)
                         Button(p2p.isBrowsing ? "Browsing..." : "Join Nearby") {
                             p2p.startBrowsing()
-                        }.buttonStyle(ChakraSecondaryButtonStyle())
+                        }
+                        .buttonStyle(ChakraSecondaryButtonStyle())
+                        .disabled(p2p.isHosting || p2p.isBrowsing || !p2p.connectedPeers.isEmpty)
                     }
                     if p2p.isHosting || !p2p.connectedPeers.isEmpty {
                         Button("Deal Synced Round") {
@@ -820,7 +823,9 @@ public struct ChakraP2PLobbySheet: View {
                             p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: seed))
                             onSyncSeed(seed)
                             dismiss()
-                        }.buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                        }
+                        .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                        .disabled(!p2p.isHosting)
                     }
                 }
 
@@ -830,6 +835,7 @@ public struct ChakraP2PLobbySheet: View {
                             Button("Join \(host)") {
                                 p2p.joinHost(named: host)
                             }
+                            .disabled(p2p.isHosting || !p2p.connectedPeers.isEmpty)
                         }
                     }
                 }
@@ -847,6 +853,7 @@ public struct ChakraP2PLobbySheet: View {
                     Button("Disconnect", role: .destructive) {
                         p2p.stopAll()
                     }
+                    .disabled(!p2p.isHosting && !p2p.isBrowsing && p2p.connectedPeers.isEmpty)
                 }
             }
             .navigationTitle("Nearby P2P Table")

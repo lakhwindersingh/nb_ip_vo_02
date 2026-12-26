@@ -35,8 +35,6 @@ public struct PlayableGameHostView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
-            DokusThemePicker()
-                .padding(.horizontal, 10)
             .onChange(of: level) { _, _ in
                 puzzleSeed = UInt64.random(in: 2...UInt64.max)
             }
@@ -194,6 +192,11 @@ public struct NumberGridGameView: View {
         spec.size >= 9 ? 36 : (spec.size >= 5 ? 52 : 62)
     }
 
+    private var canEditSelectedCell: Bool {
+        guard !isSolved, !isLost, let selectedCell else { return false }
+        return spec.initialGrid[selectedCell.row][selectedCell.col] == 0
+    }
+
     private func extraGap(after index: Int) -> CGFloat {
         if spec.size == 9 && (index == 2 || index == 5) { return 6 }
         if spec.size == 4 && index == 1 && (spec.puzzleID == "rondoku" || spec.puzzleID == "nyt_pips" || spec.puzzleID == "clues_by_sam") {
@@ -221,6 +224,7 @@ public struct NumberGridGameView: View {
                         pencilMode.toggle()
                     }
                     .buttonStyle(DokusSecondaryButtonStyle(isActive: pencilMode))
+                    .disabled(isSolved || isLost)
 
                     Button("AAA") {
                         highContrast.toggle()
@@ -236,13 +240,13 @@ public struct NumberGridGameView: View {
                         }
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
-                    .disabled(undoStack.isEmpty)
+                    .disabled(undoStack.isEmpty || isSolved || isLost)
 
                     Button("Erase") {
                         eraseSelected()
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
-                    .disabled(selectedCell == nil)
+                    .disabled(selectedCell == nil || isSolved || isLost)
 
                     Button("Give Up") {
                         grid = spec.solution
@@ -255,6 +259,7 @@ public struct NumberGridGameView: View {
                         statusBanner = "Loss recorded. Solution revealed."
                     }
                     .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+                    .disabled(isSolved || isLost)
 
                     Button("Reset") {
                         grid = spec.initialGrid
@@ -310,6 +315,7 @@ public struct NumberGridGameView: View {
                 }
                 .padding(8)
                 .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+                .disabled(isSolved || isLost)
 
                 // Skyscrapers Bottom Clues
                 if !spec.skyBottom.isEmpty {
@@ -350,6 +356,7 @@ public struct NumberGridGameView: View {
                     }
                 }
                 .padding(.horizontal)
+                .disabled(!canEditSelectedCell)
 
                 // Action Row: Hint & Check
                 HStack(spacing: 10) {
@@ -370,13 +377,14 @@ public struct NumberGridGameView: View {
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .disabled(hintsUsed >= maxHints)
+                    .disabled(hintsUsed >= maxHints || isSolved || isLost)
                     .buttonStyle(DokusSecondaryButtonStyle())
 
                     Button("Check Solution") {
                         checkBoardCompletion()
                     }
                     .frame(maxWidth: .infinity)
+                    .disabled(isSolved || isLost)
                     .buttonStyle(DokusPrimaryButtonStyle(tint: isSolved ? .green : PuzzleDesignTokens.accentBrandLight))
                 }
                 .padding(.horizontal)
@@ -809,12 +817,14 @@ public struct NonogramGameView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .disabled(solved || isLost)
                         }
                     }
                 }
             }
             .padding(10)
             .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .disabled(solved || isLost)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -841,6 +851,7 @@ public struct NonogramGameView: View {
                     status = "Loss recorded. Solution revealed."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+                .disabled(solved || isLost)
 
                 Button("Overlap Hint (\(maxHints - hintsUsed))") {
                     guard hintsUsed < maxHints else {
@@ -856,7 +867,7 @@ public struct NonogramGameView: View {
                         }
                     }
                 }
-                .disabled(hintsUsed >= maxHints)
+                .disabled(hintsUsed >= maxHints || solved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
@@ -872,6 +883,7 @@ public struct NonogramGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Nonograms (Picross)") : (res.errors.first ?? "Check clues.")
                 }
+                .disabled(solved || isLost)
                 .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
@@ -998,6 +1010,7 @@ public struct SlitherlinkGameView: View {
             }
             .padding(12)
             .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .disabled(solved || isLost)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -1028,6 +1041,7 @@ public struct SlitherlinkGameView: View {
                     status = "Loss recorded. Loop revealed."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+                .disabled(solved || isLost)
 
                 Button("Loop Hint (\(maxHints - hintsUsed))") {
                     guard hintsUsed < maxHints else {
@@ -1040,7 +1054,7 @@ public struct SlitherlinkGameView: View {
                         status = "Added forced loop segment Row \(next.a.row + 1), Col \(next.a.col + 1) (\(maxHints - hintsUsed) left)."
                     }
                 }
-                .disabled(hintsUsed >= maxHints)
+                .disabled(hintsUsed >= maxHints || solved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check Loop") {
@@ -1056,6 +1070,7 @@ public struct SlitherlinkGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Slitherlink") : (res.errors.first ?? "Keep connecting.")
                 }
+                .disabled(solved || isLost)
                 .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
@@ -1206,6 +1221,7 @@ public struct NurikabeGameView: View {
                     status = "Loss recorded. Sea revealed."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+                .disabled(solved || isLost)
 
                 Button("Sea Hint (\(maxHints - hintsUsed))") {
                     guard hintsUsed < maxHints else {
@@ -1221,7 +1237,7 @@ public struct NurikabeGameView: View {
                         }
                     }
                 }
-                .disabled(hintsUsed >= maxHints)
+                .disabled(hintsUsed >= maxHints || solved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
@@ -1399,6 +1415,7 @@ public struct HashiGameView: View {
             }
             .padding(10)
             .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .disabled(solved || isLost)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -1450,7 +1467,7 @@ public struct HashiGameView: View {
                         }
                     }
                 }
-                .disabled(hintsUsed >= maxHints)
+                .disabled(hintsUsed >= maxHints || solved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
@@ -1599,6 +1616,7 @@ public struct SamuraiSudokuGameView: View {
             .frame(maxHeight: 340)
             .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
             .padding(.horizontal, 8)
+            .disabled(isSolved || isLost)
 
             HStack(spacing: 5) {
                 ForEach(1...9, id: \.self) { num in
@@ -1609,6 +1627,7 @@ public struct SamuraiSudokuGameView: View {
                 }
             }
             .padding(.horizontal)
+            .disabled(selected == nil || isSolved || isLost)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -1623,6 +1642,7 @@ public struct SamuraiSudokuGameView: View {
                     statusBanner = "Samurai grids reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
+                .disabled(selected == nil || isSolved || isLost)
 
                 Button("Erase") {
                     applySamuraiDigit(0)
@@ -1632,7 +1652,7 @@ public struct SamuraiSudokuGameView: View {
                 Button("Hint (\(maxHints - hintsUsed))") {
                     applySamuraiHint()
                 }
-                .disabled(hintsUsed >= maxHints)
+                .disabled(hintsUsed >= maxHints || isSolved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
@@ -1646,6 +1666,7 @@ public struct SamuraiSudokuGameView: View {
                     statusBanner = "Loss recorded. All 5 grids revealed."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
+                .disabled(isSolved || isLost)
 
                 Button("Check All 5") {
                     let emptyCount = grids.values.reduce(0) { acc, g in
@@ -1667,6 +1688,7 @@ public struct SamuraiSudokuGameView: View {
                     }
                     statusBanner = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Samurai Sudoku") : (res.errors.first ?? "Check grids.")
                 }
+                .disabled(isSolved || isLost)
                 .buttonStyle(DokusPrimaryButtonStyle(tint: isSolved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             .padding(.horizontal)

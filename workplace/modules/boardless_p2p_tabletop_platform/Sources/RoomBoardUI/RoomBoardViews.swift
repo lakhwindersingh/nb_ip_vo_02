@@ -83,7 +83,7 @@ public struct RoomBoardRootView: View {
                     .tabItem { Label("Games", systemImage: "square.grid.2x2.fill") }
                     .tag(1)
 
-                RoomBoardRulesView(metadata: RoomGameCatalog.metadata(for: session.gameID))
+                RoomBoardRulesView(metadata: RoomGameCatalog.metadata(for: session.gameID), boardTheme: $session.boardTheme)
                     .tabItem { Label("Rules & Coach", systemImage: "book.fill") }
                     .tag(2)
 
@@ -164,6 +164,7 @@ public struct RoomBoardRootView: View {
                     }
                     .pickerStyle(.menu)
                     .modifier(RoomBoardControlPillModifier())
+                    .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
 
                     Picker("Mode", selection: $session.topology) {
                         ForEach(RoomTopology.allCases) { t in
@@ -172,6 +173,7 @@ public struct RoomBoardRootView: View {
                     }
                     .pickerStyle(.menu)
                     .modifier(RoomBoardControlPillModifier())
+                    .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
 
                     if meta.maxPlayers > meta.minPlayers {
                         Picker("Players", selection: Binding(
@@ -184,15 +186,8 @@ public struct RoomBoardRootView: View {
                         }
                         .pickerStyle(.menu)
                         .modifier(RoomBoardControlPillModifier())
+                        .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
                     }
-
-                    Picker("Board", selection: $session.boardTheme) {
-                        ForEach(RoomBoardTheme.allCases) { th in
-                            Text(th.rawValue).tag(th)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .modifier(RoomBoardControlPillModifier())
 
                     Picker("Size", selection: $session.boardZoom) {
                         Text("80%").tag(0.8)
@@ -220,6 +215,7 @@ public struct RoomBoardRootView: View {
                         session.resetGame()
                     }
                     .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.08, green: 0.52, blue: 0.48), compact: true))
+                    .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
                 }
                 .padding(.horizontal, 12)
             }
@@ -263,6 +259,7 @@ public struct RoomBoardRootView: View {
                 } else {
                     RoomBoardCanvasView(session: session)
                         .padding(.horizontal, 8)
+                        .disabled(!session.isLocalTurnAllowed)
                 }
 
                 if let passSeat = session.passCurtainSeat {
@@ -378,6 +375,7 @@ public struct RoomBoardRootView: View {
                     .padding(.vertical, 5)
                 }
                 .buttonStyle(.plain)
+                .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
                 .listRowBackground(idx % 2 == 0 ? Color.white : Color(red: 0.95, green: 0.96, blue: 0.97))
             }
             .listStyle(.plain)
@@ -403,10 +401,13 @@ public struct RoomBoardP2PLobbySheet: View {
                     HStack(spacing: 10) {
                         Button("Host Room") { session.p2p.startHosting() }
                             .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.24, green: 0.34, blue: 0.68), compact: true))
+                            .disabled(session.p2p.isHosting || session.p2p.isBrowsing || !session.p2p.connectedPeers.isEmpty)
                         Button("Join Nearby") { session.p2p.startBrowsing() }
                             .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.08, green: 0.52, blue: 0.48), compact: true))
+                            .disabled(session.p2p.isHosting || session.p2p.isBrowsing || !session.p2p.connectedPeers.isEmpty)
                         Button("Disconnect") { session.p2p.stopAll() }
                             .buttonStyle(RoomBoardGlassyButtonStyle(tint: .gray, compact: true))
+                            .disabled(!session.p2p.isHosting && !session.p2p.isBrowsing && session.p2p.connectedPeers.isEmpty)
                     }
                     .padding(.vertical, 4)
                 }
@@ -418,6 +419,7 @@ public struct RoomBoardP2PLobbySheet: View {
                                 session.p2p.joinHost(named: host)
                             }
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .disabled(session.p2p.isHosting || !session.p2p.connectedPeers.isEmpty)
                         }
                     }
                 }
@@ -446,6 +448,12 @@ public struct RoomBoardP2PLobbySheet: View {
 // MARK: - Rules & Coach View
 public struct RoomBoardRulesView: View {
     public let metadata: RoomGameMetadata
+    @Binding public var boardTheme: RoomBoardTheme
+
+    public init(metadata: RoomGameMetadata, boardTheme: Binding<RoomBoardTheme>) {
+        self.metadata = metadata
+        self._boardTheme = boardTheme
+    }
 
     public var body: some View {
         NavigationStack {
@@ -465,6 +473,16 @@ public struct RoomBoardRulesView: View {
                                 .font(.system(.caption, design: .rounded))
                                 .foregroundStyle(.secondary)
                         }
+                    }
+
+                    sectionCard(title: "Board Appearance", icon: "square.3.layers.3d") {
+                        Picker("Board", selection: $boardTheme) {
+                            ForEach(RoomBoardTheme.allCases) { theme in
+                                Text(theme.rawValue).tag(theme)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .modifier(RoomBoardControlPillModifier())
                     }
 
                     sectionCard(title: "How to Play", icon: "list.number") {

@@ -331,82 +331,17 @@ struct DokusTabBanner: View {
 
 struct DiscoverPuzzlesView: View {
     @EnvironmentObject private var access: AppAccessState
-    @State private var selectedVibe: PuzzleVibe? = nil
-    @State private var selectedPace: GridSizePace? = nil
-    @State private var selectedFormat: PlayFormat? = nil
-    @State private var isListening = false
-    @State private var voiceBanner: String? = nil
 
     private let recommender = PreferenceRecommender()
 
     private var results: [RankedPuzzle] {
-        recommender.recommend(PreferenceQuery(vibe: selectedVibe, pace: selectedPace, format: selectedFormat))
+        recommender.recommend(PreferenceQuery())
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 10) {
                 DokusTabBanner(title: "Udokus", subtitle: "No-Guessing Logic • by Neutron Binary")
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        Menu {
-                            Button("Any Vibe") { selectedVibe = nil }
-                            ForEach(PuzzleVibe.allCases, id: \.self) { vibe in
-                                Button(vibe.displayName) { selectedVibe = vibe }
-                            }
-                        } label: {
-                            Label("Vibe: \(selectedVibe?.displayName ?? "Any")", systemImage: "chevron.down")
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
-                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.11))
-                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
-                                .clipShape(Capsule())
-                        }
-
-                        Menu {
-                            Button("Any Pace") { selectedPace = nil }
-                            ForEach(GridSizePace.allCases, id: \.self) { pace in
-                                Button(pace.displayName) { selectedPace = pace }
-                            }
-                        } label: {
-                            Label("Pace: \(selectedPace?.displayName ?? "Any")", systemImage: "chevron.down")
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
-                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.11))
-                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
-                                .clipShape(Capsule())
-                        }
-
-                        Menu {
-                            Button("Any Format") { selectedFormat = nil }
-                            ForEach(PlayFormat.allCases, id: \.self) { fmt in
-                                Button(fmt.displayName) { selectedFormat = fmt }
-                            }
-                        } label: {
-                            Label("Format: \(selectedFormat?.displayName ?? "Any")", systemImage: "chevron.down")
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
-                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.11))
-                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
-                                .clipShape(Capsule())
-                        }
-                    }
-                    .padding(.horizontal)
-                }
-
-                if let voiceBanner {
-                    Text(voiceBanner)
-                        .font(.caption)
-                        .padding(10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(PuzzleDesignTokens.voiceListeningPulse.opacity(0.12))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .padding(.horizontal)
-                }
 
                 List(Array(results.enumerated()), id: \.element.puzzle.id) { idx, item in
                     Button {
@@ -427,15 +362,6 @@ struct DiscoverPuzzlesView: View {
                 }
                 .listStyle(.plain)
 
-                VoiceCommandBar(isListening: isListening) {
-                    isListening.toggle()
-                    let turn = VoiceDialogRouter.disambiguatePreferences(
-                        PreferenceQuery(vibe: selectedVibe, pace: selectedPace, format: selectedFormat)
-                    )
-                    voiceBanner = turn.prompt
-                }
-                .padding(.horizontal)
-                .padding(.bottom, 8)
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
@@ -564,6 +490,16 @@ struct RulesAndTutorialsView: View {
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: {
                         rulesSectionHeader("Select Game")
+                    }
+
+                    Section {
+                        DokusThemePicker()
+                            .modifier(DokusStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: {
+                        rulesSectionHeader("Board Appearance")
                     }
 
                     if let entry = catalog.entry(for: selectedID), let spec = catalog.rules(for: selectedID) {

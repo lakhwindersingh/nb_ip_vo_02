@@ -16,7 +16,6 @@ public struct VargaGameHostView: View {
     public var body: some View {
         VStack(spacing: 6) {
             HStack(spacing: 8) {
-                VargaThemePicker()
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                 }
@@ -226,6 +225,7 @@ public struct GraphWarBoardView: View {
                                 .contentShape(Circle())
                             }
                             .buttonStyle(.plain)
+                            .disabled(solved || isLost)
                             .position(x: node.x * w, y: node.y * h)
                         }
 
@@ -258,7 +258,7 @@ public struct GraphWarBoardView: View {
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyHint()
                     }
-                    .disabled(hintsUsed >= maxHints)
+                    .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(VargaSecondaryButtonStyle())
                 }
                 Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary).multilineTextAlignment(.center).padding(.horizontal)
@@ -523,7 +523,9 @@ public struct ChaturangaBoardView: View {
                             Text("Last Cowrie Throw: \(lastCowrie == 0 ? "-" : "\(lastCowrie)")").font(.caption2).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Button("Throw Cowries") { throwAshtapada() }.buttonStyle(VargaPrimaryButtonStyle())
+                        Button("Throw Cowries") { throwAshtapada() }
+                            .buttonStyle(VargaPrimaryButtonStyle())
+                            .disabled(solved || isLost)
                     }
                     .padding(12).varga3DBoard().padding(.horizontal)
                 }
@@ -582,7 +584,9 @@ public struct ChaturangaBoardView: View {
                                         }
                                         .frame(maxWidth: .infinity).aspectRatio(1, contentMode: .fit)
                                         .contentShape(Rectangle())
-                                    }.buttonStyle(.plain)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .disabled(entry.id != "chaturanga" || solved || isLost)
                                 }
                             }
                         }
@@ -878,7 +882,9 @@ public struct CowrieRaceBoardView: View {
                         Text("Last Throw: \(lastRoll)").font(.caption2).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Button("Roll") { rollTurn() }.buttonStyle(VargaPrimaryButtonStyle())
+                    Button("Roll") { rollTurn() }
+                        .buttonStyle(VargaPrimaryButtonStyle())
+                        .disabled(solved || isLost)
                 }
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -1350,9 +1356,13 @@ public struct MancalaCarromBoardView: View {
                             Text("Remaining Men: \(max(0, spec.carromDiscCount - playerScore)) • Queen: \(queenPotted ? "Potted" : "On Board")")
                                 .font(.caption.bold())
                             HStack(spacing: 10) {
-                                Button("Pocket White") { shootCarrom(potQueen: false) }.buttonStyle(VargaPrimaryButtonStyle())
+                                Button("Pocket White") { shootCarrom(potQueen: false) }
+                                    .buttonStyle(VargaPrimaryButtonStyle())
+                                    .disabled(solved || isLost)
                                 if !queenPotted {
-                                    Button("Pot Queen") { shootCarrom(potQueen: true) }.buttonStyle(VargaSecondaryButtonStyle(tint: .red))
+                                    Button("Pot Queen") { shootCarrom(potQueen: true) }
+                                        .buttonStyle(VargaSecondaryButtonStyle(tint: .red))
+                                        .disabled(solved || isLost)
                                 }
                             }
                         }
@@ -1630,6 +1640,7 @@ public struct AshtapadaSpiralBoardView: View {
                                         .background(selectedThrowIdx == idx ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight.opacity(0.22))
                                         .foregroundStyle(selectedThrowIdx == idx ? .white : .primary)
                                         .clipShape(Capsule())
+                                        .disabled(isAITurn || solved || isLost)
                                     }
                                 }
                             }
@@ -1645,9 +1656,11 @@ public struct AshtapadaSpiralBoardView: View {
                     } else if canEnterWithSelectedThrow {
                         Button("Enter") { enterPiece() }
                             .buttonStyle(VargaPrimaryButtonStyle(tint: VargaDesignTokens.accentGold))
-                    } else {
+                            .disabled(isAITurn || solved || isLost)
+                    } else if !hasAnyLegalPlayerMove() {
                         Button("Pass") { endPlayerTurn() }
                             .buttonStyle(VargaSecondaryButtonStyle())
+                            .disabled(isAITurn || solved || isLost || pendingThrows.isEmpty)
                     }
                 }
                 .padding(.horizontal, 10).padding(.vertical, 6)
@@ -1664,6 +1677,7 @@ public struct AshtapadaSpiralBoardView: View {
                     if !canRoll && !pendingThrows.isEmpty {
                         Button("Auto Move") { autoMovePlayer() }
                             .buttonStyle(VargaSecondaryButtonStyle())
+                            .disabled(isAITurn || solved || isLost || !hasAnyLegalPlayerMove())
                     }
                 }
 
@@ -1680,6 +1694,17 @@ public struct AshtapadaSpiralBoardView: View {
     private var canEnterWithSelectedThrow: Bool {
         guard !canRoll, pendingThrows.indices.contains(selectedThrowIdx), pendingThrows[selectedThrowIdx] == 1 else { return false }
         return positions.indices.contains(0) && positions[0].contains(-1)
+    }
+
+    private func canTapPlayerPiece(at row: Int, col: Int) -> Bool {
+        guard !canRoll, !isAITurn, !solved, !isLost,
+              pendingThrows.indices.contains(selectedThrowIdx),
+              positions.indices.contains(0), spec.playerPaths.indices.contains(0) else { return false }
+        if canEnterWithSelectedThrow && spec.playerPaths[0][0] == (row, col) { return true }
+        let value = pendingThrows[selectedThrowIdx]
+        return positions[0].contains { position in
+            position >= 0 && position < pathCount && position + value <= finishIndex && spec.playerPaths[0][position] == (row, col)
+        }
     }
 
     private var spiralGridBoard: some View {
@@ -1717,6 +1742,7 @@ public struct AshtapadaSpiralBoardView: View {
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
+                                .disabled(!canTapPlayerPiece(at: r, col: c))
                             }
                         }
                     }

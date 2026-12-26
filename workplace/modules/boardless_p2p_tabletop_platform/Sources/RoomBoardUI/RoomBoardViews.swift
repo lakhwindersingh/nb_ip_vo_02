@@ -1,30 +1,66 @@
 import SwiftUI
 import RoomBoardKit
 
+// MARK: - Neutron Binary Standardized 3D Glassy Button & Pill Styles
 public struct RoomBoardGlassyButtonStyle: ButtonStyle {
-    public var tint: Color = .blue
-    public init(tint: Color = .blue) { self.tint = tint }
+    public var tint: Color = Color(red: 0.24, green: 0.34, blue: 0.68)
+    public var compact: Bool = false
+
+    public init(tint: Color = Color(red: 0.24, green: 0.34, blue: 0.68), compact: Bool = false) {
+        self.tint = tint
+        self.compact = compact
+    }
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 14)
-            .padding(.vertical, 9)
+            .font(compact ? .caption.weight(.semibold) : .subheadline.weight(.semibold))
+            .fontDesign(.rounded)
+            .padding(.horizontal, compact ? 11 : 14)
+            .padding(.vertical, compact ? 7 : 9)
             .background(
-                LinearGradient(
-                    colors: [tint.opacity(configuration.isPressed ? 0.65 : 0.85), tint.opacity(configuration.isPressed ? 0.9 : 1.0)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
+                ZStack {
+                    LinearGradient(
+                        colors: [
+                            tint.opacity(configuration.isPressed ? 0.72 : 0.92),
+                            tint.opacity(configuration.isPressed ? 0.95 : 1.0)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.28), Color.clear],
+                        startPoint: .top,
+                        endPoint: .center
+                    )
+                }
             )
             .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
                     .stroke(Color.white.opacity(0.45), lineWidth: 1)
             )
-            .shadow(color: tint.opacity(0.32), radius: 4, x: 0, y: 2)
+            .shadow(color: tint.opacity(0.28), radius: 3, x: 0, y: 2)
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
+    }
+}
+
+private struct RoomBoardControlPillModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.caption.weight(.semibold))
+            .fontDesign(.rounded)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color(red: 0.94, green: 0.95, blue: 0.97))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(Color.black.opacity(0.10), lineWidth: 1)
+            )
+            .shadow(color: .black.opacity(0.06), radius: 2, x: 0, y: 1)
     }
 }
 
@@ -55,6 +91,7 @@ public struct RoomBoardRootView: View {
                     .tabItem { Label("Privacy", systemImage: "hand.raised.fill") }
                     .tag(3)
             }
+            .tint(Color(red: 0.24, green: 0.34, blue: 0.68))
 
             if showSplash {
                 RoomBoardSplashView()
@@ -66,8 +103,8 @@ public struct RoomBoardRootView: View {
             RoomBoardP2PLobbySheet(session: session)
         }
         .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
-                withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                withAnimation(.easeOut(duration: 0.3)) { showSplash = false }
             }
         }
     }
@@ -78,11 +115,19 @@ public struct RoomBoardRootView: View {
         return VStack(spacing: 8) {
             // Compact Top Banner
             HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("RoomBoard • \(meta.title)")
-                        .font(.headline.weight(.bold))
-                    Text(session.p2p.connectedPeers.isEmpty ? session.topology.rawValue : "P2P Room • \(session.p2p.connectedPeers.count + 1) Devices")
-                        .font(.caption)
+                Image(meta.tileAssetName)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 34, height: 34)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.black.opacity(0.15), lineWidth: 1))
+
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(meta.title)
+                        .font(.system(.headline, design: .rounded).weight(.bold))
+                        .shadow(color: .black.opacity(0.08), radius: 1, x: 0, y: 1)
+                    Text(session.p2p.connectedPeers.isEmpty ? "RoomBoard • \(session.topology.rawValue)" : "P2P Room • \(session.p2p.connectedPeers.count + 1) Devices")
+                        .font(.system(.caption2, design: .rounded).weight(.medium))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -91,13 +136,14 @@ public struct RoomBoardRootView: View {
                 } label: {
                     Label("Room P2P", systemImage: "antenna.radiowaves.left.and.right")
                 }
-                .buttonStyle(RoomBoardGlassyButtonStyle(tint: .indigo))
+                .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.24, green: 0.34, blue: 0.68), compact: true))
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.vertical, 6)
             .background(.ultraThinMaterial)
+            .overlay(Rectangle().frame(height: 0.5).foregroundStyle(Color.black.opacity(0.08)), alignment: .bottom)
 
-            // Controls Bar
+            // Uniform Control Pills
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     Picker("Game", selection: Binding(
@@ -109,6 +155,7 @@ public struct RoomBoardRootView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .modifier(RoomBoardControlPillModifier())
 
                     Picker("Mode", selection: $session.topology) {
                         ForEach(RoomTopology.allCases) { t in
@@ -116,6 +163,7 @@ public struct RoomBoardRootView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .modifier(RoomBoardControlPillModifier())
 
                     if meta.maxPlayers > meta.minPlayers {
                         Picker("Players", selection: Binding(
@@ -127,6 +175,7 @@ public struct RoomBoardRootView: View {
                             }
                         }
                         .pickerStyle(.menu)
+                        .modifier(RoomBoardControlPillModifier())
                     }
 
                     Picker("Board", selection: $session.boardTheme) {
@@ -135,44 +184,50 @@ public struct RoomBoardRootView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .modifier(RoomBoardControlPillModifier())
 
                     if session.topology == .centerTable {
                         Toggle("Controller", isOn: $session.isControllerOnlyOnThisDevice)
                             .toggleStyle(.button)
-                            .font(.caption.bold())
+                            .font(.system(.caption, design: .rounded).weight(.semibold))
                     }
 
                     Button("New") {
                         session.resetGame()
                     }
-                    .buttonStyle(RoomBoardGlassyButtonStyle(tint: .teal))
+                    .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.08, green: 0.52, blue: 0.48), compact: true))
                 }
                 .padding(.horizontal, 12)
             }
 
-            // Status Banner
-            HStack {
+            // Status Pill
+            HStack(spacing: 8) {
                 Circle()
                     .fill(seatColor(session.snapshot.currentSeat))
-                    .frame(width: 12, height: 12)
+                    .frame(width: 11, height: 11)
+                    .overlay(Circle().stroke(Color.white.opacity(0.6), lineWidth: 1))
                 Text(session.snapshot.statusMessage)
-                    .font(.footnote.weight(.semibold))
+                    .font(.system(.footnote, design: .rounded).weight(.medium))
                     .lineLimit(2)
                 Spacer()
                 if !session.snapshot.lastDice.isEmpty {
                     Text("Dice: \(session.snapshot.lastDice.map(String.init).joined(separator: ", "))")
-                        .font(.footnote.bold())
-                        .padding(.horizontal, 8)
+                        .font(.system(.caption, design: .rounded).weight(.bold))
+                        .padding(.horizontal, 9)
                         .padding(.vertical, 4)
-                        .background(Color.orange.opacity(0.2))
+                        .background(Color.orange.opacity(0.18))
                         .clipShape(Capsule())
                 }
             }
             .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(Color(red: 0.94, green: 0.95, blue: 0.97))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .padding(.horizontal, 10)
 
             if let err = session.errorBanner {
                 Text(err)
-                    .font(.caption.bold())
+                    .font(.system(.caption, design: .rounded).weight(.semibold))
                     .foregroundStyle(.red)
                     .padding(.horizontal, 12)
             }
@@ -189,9 +244,9 @@ public struct RoomBoardRootView: View {
                 if let passSeat = session.passCurtainSeat {
                     VStack(spacing: 14) {
                         Text("Pass Device to Seat \(passSeat + 1)")
-                            .font(.title3.bold())
+                            .font(.system(.title3, design: .rounded).weight(.bold))
                         Text("Tap Ready when Seat \(passSeat + 1) is holding the device.")
-                            .font(.subheadline)
+                            .font(.system(.subheadline, design: .rounded))
                             .foregroundStyle(.secondary)
                         Button("Seat \(passSeat + 1) Ready") {
                             session.passCurtainSeat = nil
@@ -201,13 +256,13 @@ public struct RoomBoardRootView: View {
                     .padding(24)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.ultraThickMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .padding(12)
                 }
             }
             .frame(maxHeight: .infinity)
 
-            // Dice Roll Action (for Ludo, Snakes & Ladders, Backgammon)
+            // Dice Roll Action
             if session.gameID == .snakesAndLadders ||
                (session.gameID == .ludo && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
                (session.gameID == .backgammon && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) {
@@ -219,32 +274,33 @@ public struct RoomBoardRootView: View {
                 }
                 .buttonStyle(RoomBoardGlassyButtonStyle(tint: seatColor(session.snapshot.currentSeat)))
                 .disabled(!session.isLocalTurnAllowed)
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 14)
                 .padding(.bottom, 6)
             }
         }
     }
 
     private var controllerOnlyView: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 14) {
             Image(systemName: "ipad.landscape")
-                .font(.system(size: 46))
-                .foregroundStyle(.indigo)
+                .font(.system(size: 44))
+                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
             Text("Center-Table Controller Mode")
-                .font(.title3.bold())
+                .font(.system(.title3, design: .rounded).weight(.bold))
             Text("The shared board is displayed on the center tablet. Use this phone as Seat \(session.p2p.localSeatIndex + 1)'s turn & dice controller.")
-                .font(.subheadline)
+                .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.secondary.opacity(0.08))
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .background(Color(red: 0.94, green: 0.95, blue: 0.97))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.black.opacity(0.1), lineWidth: 1))
         .padding(.horizontal, 12)
     }
 
-    // MARK: - Games List Tab (White & Grey Stripes)
+    // MARK: - Games List Tab (Clean White & Grey Stripes)
     private var gamesListTab: some View {
         NavigationStack {
             List(Array(RoomGameCatalog.allGames.enumerated()), id: \.element.id) { idx, meta in
@@ -256,37 +312,49 @@ public struct RoomBoardRootView: View {
                         Image(meta.tileAssetName)
                             .resizable()
                             .scaledToFill()
-                            .frame(width: 58, height: 58)
+                            .frame(width: 56, height: 56)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.black.opacity(0.12), lineWidth: 1))
+                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.black.opacity(0.14), lineWidth: 1))
                             .shadow(color: .black.opacity(0.12), radius: 3, x: 0, y: 2)
 
                         VStack(alignment: .leading, spacing: 3) {
                             Text(meta.title)
-                                .font(.headline.weight(.bold))
+                                .font(.system(.headline, design: .rounded).weight(.bold))
                                 .foregroundStyle(.primary)
+                                .shadow(color: .black.opacity(0.06), radius: 0.5, x: 0, y: 1)
                             Text(meta.subtitle)
-                                .font(.subheadline)
+                                .font(.system(.subheadline, design: .rounded))
                                 .foregroundStyle(.secondary)
-                            Text("\(meta.minPlayers)–\(meta.maxPlayers) Players • \(meta.origin)")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
+                            HStack(spacing: 6) {
+                                Text("\(meta.minPlayers)–\(meta.maxPlayers)P")
+                                    .font(.system(.caption2, design: .rounded).weight(.semibold))
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Color.black.opacity(0.06))
+                                    .clipShape(Capsule())
+                                Text(meta.origin)
+                                    .font(.system(.caption2, design: .rounded))
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
                         }
                         Spacer()
                         if session.gameID == meta.id {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(.indigo)
+                                .font(.title3)
+                                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
                         } else {
-                            Image(systemName: "play.circle")
-                                .foregroundStyle(.secondary)
+                            Image(systemName: "play.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(.secondary.opacity(0.55))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 5)
                 }
                 .buttonStyle(.plain)
-                .listRowBackground(idx % 2 == 0 ? Color.white : Color(white: 0.94))
+                .listRowBackground(idx % 2 == 0 ? Color.white : Color(red: 0.95, green: 0.96, blue: 0.97))
             }
             .listStyle(.plain)
             .navigationTitle("Boardless Games (12)")
@@ -304,15 +372,16 @@ public struct RoomBoardP2PLobbySheet: View {
             List {
                 Section("Near-Field Room Status (Zero Server)") {
                     Text(session.p2p.statusText)
-                        .font(.subheadline)
-                    HStack(spacing: 12) {
+                        .font(.system(.subheadline, design: .rounded))
+                    HStack(spacing: 10) {
                         Button("Host Room") { session.p2p.startHosting() }
-                            .buttonStyle(RoomBoardGlassyButtonStyle(tint: .indigo))
+                            .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.24, green: 0.34, blue: 0.68), compact: true))
                         Button("Join Nearby") { session.p2p.startBrowsing() }
-                            .buttonStyle(RoomBoardGlassyButtonStyle(tint: .teal))
+                            .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.08, green: 0.52, blue: 0.48), compact: true))
                         Button("Disconnect") { session.p2p.stopAll() }
-                            .buttonStyle(RoomBoardGlassyButtonStyle(tint: .gray))
+                            .buttonStyle(RoomBoardGlassyButtonStyle(tint: .gray, compact: true))
                     }
+                    .padding(.vertical, 4)
                 }
 
                 if !session.p2p.discoveredHosts.isEmpty {
@@ -321,6 +390,7 @@ public struct RoomBoardP2PLobbySheet: View {
                             Button("Join \(host)") {
                                 session.p2p.joinHost(named: host)
                             }
+                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
                         }
                     }
                 }
@@ -328,9 +398,10 @@ public struct RoomBoardP2PLobbySheet: View {
                 if !session.p2p.connectedPeers.isEmpty {
                     Section("Connected Devices") {
                         Text("Local Seat: Seat \(session.p2p.localSeatIndex + 1)")
-                            .font(.subheadline.bold())
+                            .font(.system(.subheadline, design: .rounded).weight(.bold))
                         ForEach(session.p2p.connectedPeers, id: \.self) { peer in
                             Label(peer, systemImage: "iphone.radiowaves.left.and.right")
+                                .font(.system(.subheadline, design: .rounded))
                         }
                     }
                 }
@@ -352,32 +423,55 @@ public struct RoomBoardRulesView: View {
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text(metadata.title)
-                        .font(.title2.bold())
-                    Text(metadata.origin)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 12) {
+                        Image(metadata.tileAssetName)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 54, height: 54)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.black.opacity(0.12), lineWidth: 1))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(metadata.title)
+                                .font(.system(.title3, design: .rounded).weight(.bold))
+                            Text(metadata.origin)
+                                .font(.system(.caption, design: .rounded))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
 
-                    groupBox(title: "How to Play", icon: "list.number") {
+                    sectionCard(title: "How to Play", icon: "list.number") {
                         ForEach(Array(metadata.howToPlaySteps.enumerated()), id: \.offset) { idx, step in
-                            HStack(alignment: .top, spacing: 8) {
-                                Text("\(idx + 1).").bold().foregroundStyle(.indigo)
-                                Text(step).font(.subheadline)
+                            HStack(alignment: .top, spacing: 10) {
+                                Text("\(idx + 1)")
+                                    .font(.system(.caption, design: .rounded).weight(.bold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 22, height: 22)
+                                    .background(Color(red: 0.24, green: 0.34, blue: 0.68))
+                                    .clipShape(Circle())
+                                Text(step)
+                                    .font(.system(.subheadline, design: .rounded))
+                                    .lineSpacing(2)
                             }
                         }
                     }
 
-                    groupBox(title: "Win Condition", icon: "trophy.fill") {
+                    sectionCard(title: "Win Condition", icon: "trophy.fill") {
                         Text(metadata.winCondition)
-                            .font(.subheadline.weight(.medium))
+                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .lineSpacing(2)
                     }
 
-                    groupBox(title: "Strategies & Tips", icon: "lightbulb.fill") {
+                    sectionCard(title: "Strategies & Tips", icon: "lightbulb.fill") {
                         ForEach(metadata.strategies, id: \.self) { tip in
                             HStack(alignment: .top, spacing: 8) {
-                                Text("•").bold().foregroundStyle(.orange)
-                                Text(tip).font(.subheadline)
+                                Image(systemName: "sparkle")
+                                    .font(.caption)
+                                    .foregroundStyle(.orange)
+                                    .padding(.top, 3)
+                                Text(tip)
+                                    .font(.system(.subheadline, design: .rounded))
+                                    .lineSpacing(2)
                             }
                         }
                     }
@@ -385,30 +479,33 @@ public struct RoomBoardRulesView: View {
                     HStack {
                         Spacer()
                         Text("NEUTRON BINARY")
-                            .font(.caption.weight(.bold))
-                            .tracking(2)
+                            .font(.system(.caption2, design: .rounded).weight(.bold))
+                            .tracking(2.5)
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
-                    .padding(.top, 12)
+                    .padding(.top, 8)
                 }
                 .padding(16)
             }
+            .background(Color(red: 0.96, green: 0.97, blue: 0.98))
             .navigationTitle("Rules & Coach")
         }
     }
 
-    private func groupBox<Content: View>(title: String, icon: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+    private func sectionCard<Content: View>(title: String, icon: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: icon)
-                .font(.headline)
-                .foregroundStyle(.indigo)
+                .font(.system(.headline, design: .rounded).weight(.bold))
+                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
             content()
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(white: 0.96))
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(Color.black.opacity(0.08), lineWidth: 1))
+        .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 2)
     }
 }
 
@@ -417,20 +514,24 @@ public struct RoomBoardPrivacyView: View {
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     policyCard(
+                        icon: "wifi.router.fill",
                         title: "Zero-Server Local P2P Privacy",
                         body: "RoomBoard requires no account, login, or internet server. Local Network and Bluetooth permissions are used exclusively to discover nearby players in the same room and synchronize board state. All match state lives in volatile memory and is discarded when the room closes."
                     )
                     policyCard(
+                        icon: "checkmark.seal.fill",
                         title: "Public Domain & Non-Affiliation",
                         body: "All 12 games in RoomBoard implement traditional public-domain rulesets with original Neutron Binary names and 3D artwork. RoomBoard is not affiliated with, endorsed by, or associated with any commercial board game publisher or trademark holder."
                     )
                     policyCard(
+                        icon: "die.face.5.fill",
                         title: "Fair-Play & RNG Transparency",
                         body: "Dice rolls in Ludo, Snakes & Ladders, and Backgammon use the host device's cryptographically seeded system random generator and are broadcast with turn sequence numbers to every connected device."
                     )
                     policyCard(
+                        icon: "shield.lefthalf.filled",
                         title: "Liability & Device Safety",
                         body: "RoomBoard is provided 'as is' without warranties of any kind. Neutron Binary is not liable for interrupted local Wi-Fi/Bluetooth connections, battery usage, or physical handling of devices during Pass & Play."
                     )
@@ -438,8 +539,8 @@ public struct RoomBoardPrivacyView: View {
                     HStack {
                         Spacer()
                         Text("NEUTRON BINARY")
-                            .font(.caption.weight(.bold))
-                            .tracking(2)
+                            .font(.system(.caption2, design: .rounded).weight(.bold))
+                            .tracking(2.5)
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
@@ -447,19 +548,27 @@ public struct RoomBoardPrivacyView: View {
                 }
                 .padding(16)
             }
+            .background(Color(red: 0.96, green: 0.97, blue: 0.98))
             .navigationTitle("Privacy & Disclaimers")
         }
     }
 
-    private func policyCard(title: String, body: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.headline).foregroundStyle(.indigo)
-            Text(body).font(.subheadline).foregroundStyle(.secondary)
+    private func policyCard(icon: String, title: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(title, systemImage: icon)
+                .font(.system(.headline, design: .rounded).weight(.bold))
+                .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
+            Text(body)
+                .font(.system(.subheadline, design: .rounded))
+                .foregroundStyle(.secondary)
+                .lineSpacing(2)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(white: 0.96))
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(Color.black.opacity(0.08), lineWidth: 1))
+        .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 2)
     }
 }
 
@@ -472,14 +581,14 @@ private struct RoomBoardSplashView: View {
                 Image("RoomBoardHeroBanner")
                     .resizable()
                     .scaledToFit()
-                    .frame(maxWidth: 320)
+                    .frame(maxWidth: 300)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .shadow(radius: 12)
                 Text("RoomBoard")
-                    .font(.largeTitle.bold())
+                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
                 Text("Boardless Near-Field P2P Tabletop")
-                    .font(.subheadline)
+                    .font(.system(.subheadline, design: .rounded))
                     .foregroundStyle(.white.opacity(0.75))
             }
             .padding(24)

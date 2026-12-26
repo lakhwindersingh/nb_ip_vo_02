@@ -38,32 +38,41 @@ public struct RoomBoardCanvasView: View {
 
     @ViewBuilder
     private var boardContent: some View {
-        switch session.gameID {
-        case .chineseCheckers:
-            ChineseCheckersBoardView(session: session)
-        case .ludo:
-            LudoBoardView(session: session)
-        case .snakesAndLadders:
-            SnakesAndLaddersBoardView(session: session)
-        case .nineMensMorris:
-            NineMensMorrisBoardView(session: session)
-        case .halma:
-            HalmaBoardView(session: session)
-        case .mancala:
-            MancalaBoardView(session: session)
-        case .reversi:
-            ReversiBoardView(session: session)
-        case .fourInARow:
-            FourInARowBoardView(session: session)
-        case .dotsAndBoxes:
-            DotsAndBoxesBoardView(session: session)
-        case .checkers:
-            CheckersBoardView(session: session)
-        case .backgammon:
-            BackgammonBoardView(session: session)
-        case .foxAndGeese:
-            FoxAndGeeseBoardView(session: session)
+        Group {
+            switch session.snapshot.gameID {
+            case .chineseCheckers:
+                ChineseCheckersBoardView(session: session)
+            case .ludo:
+                LudoBoardView(session: session)
+            case .snakesAndLadders:
+                SnakesAndLaddersBoardView(session: session)
+            case .nineMensMorris:
+                NineMensMorrisBoardView(session: session)
+            case .halma:
+                HalmaBoardView(session: session)
+            case .mancala:
+                MancalaBoardView(session: session)
+            case .reversi:
+                ReversiBoardView(session: session)
+            case .fourInARow:
+                FourInARowBoardView(session: session)
+            case .dotsAndBoxes:
+                DotsAndBoxesBoardView(session: session)
+            case .checkers:
+                CheckersBoardView(session: session)
+            case .backgammon:
+                BackgammonBoardView(session: session)
+            case .foxAndGeese:
+                FoxAndGeeseBoardView(session: session)
+            }
         }
+        .id(session.snapshot.gameID)
+    }
+}
+
+private extension Array {
+    subscript(safe index: Int) -> Element? {
+        indices.contains(index) ? self[index] : nil
     }
 }
 
@@ -134,7 +143,7 @@ private struct ChineseCheckersBoardView: View {
                     let coord = RoomBoardLayouts.chineseCheckersCoords[idx]
                     let x = cx + (CGFloat(coord.q) + CGFloat(coord.r) * 0.5) * scale * 1.12
                     let y = cy + CGFloat(coord.r) * scale * 0.96
-                    let cell = session.snapshot.boardCells[idx]
+                    let cell = session.snapshot.boardCells[safe: idx] ?? -1
                     let isTarget = session.legalTargets.contains(idx)
                     let isSelected = session.selectedCell == idx
 
@@ -242,7 +251,7 @@ private struct LudoBoardView: View {
                 let movable = session.snapshot.extraData["needsRoll"] == 0 ? RoomRulesEngine.legalTargets(in: session.snapshot, from: nil) : []
                 ForEach(0..<session.snapshot.seatCount, id: \.self) { s in
                     ForEach(0..<4, id: \.self) { t in
-                        let rel = session.snapshot.boardCells[s * 4 + t]
+                        let rel = session.snapshot.boardCells[safe: s * 4 + t] ?? -1
                         let pos = gridCoord(seat: s, relPos: rel, tokenIdx: t)
                         let canTap = (s == session.snapshot.currentSeat) && movable.contains(t)
                         Button {
@@ -321,7 +330,7 @@ private struct SnakesAndLaddersBoardView: View {
 
                 // Pawns
                 ForEach(0..<session.snapshot.seatCount, id: \.self) { s in
-                    let sq = session.snapshot.boardCells[s]
+                    let sq = session.snapshot.boardCells[safe: s] ?? 0
                     if sq > 0 {
                         let pt = centerOfSquare(sq, cell: cell)
                         let jitter = CGFloat(s - 1) * 3.5
@@ -361,7 +370,7 @@ private struct NineMensMorrisBoardView: View {
                 // Nodes
                 ForEach(0..<24, id: \.self) { idx in
                     let pt = RoomBoardLayouts.morrisPoints[idx]
-                    let cell = session.snapshot.boardCells[idx]
+                    let cell = session.snapshot.boardCells[safe: idx] ?? -1
                     let isTarget = session.legalTargets.contains(idx)
                     let isSelected = session.selectedCell == idx
                     Button {
@@ -397,7 +406,7 @@ private struct HalmaBoardView: View {
                     HStack(spacing: 1) {
                         ForEach(0..<10, id: \.self) { c in
                             let idx = r * 10 + c
-                            let val = session.snapshot.boardCells[idx]
+                            let val = session.snapshot.boardCells[safe: idx] ?? -1
                             let isTarget = session.legalTargets.contains(idx)
                             let isSelected = session.selectedCell == idx
                             Button {
@@ -427,7 +436,7 @@ private struct MancalaBoardView: View {
     var body: some View {
         HStack(spacing: 8) {
             // Seat 2 Store (13)
-            storeView(count: session.snapshot.boardCells[13], label: "S2", color: seatColor(1))
+            storeView(count: session.snapshot.boardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1))
 
             VStack(spacing: 12) {
                 // Top row: Seat 2 pits (12 down to 7)
@@ -445,7 +454,7 @@ private struct MancalaBoardView: View {
             }
 
             // Seat 1 Store (6)
-            storeView(count: session.snapshot.boardCells[6], label: "S1", color: seatColor(0))
+            storeView(count: session.snapshot.boardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0))
         }
         .padding(8)
     }
@@ -465,7 +474,7 @@ private struct MancalaBoardView: View {
     }
 
     private func pitButton(pit: Int, seat: Int) -> some View {
-        let count = session.snapshot.boardCells[pit]
+        let count = session.snapshot.boardCells[safe: pit] ?? 0
         let isActive = (session.snapshot.currentSeat == seat) && count > 0
         return Button {
             if isActive { session.handleTap(cell: pit) }
@@ -494,7 +503,7 @@ private struct ReversiBoardView: View {
                     HStack(spacing: 1.5) {
                         ForEach(0..<8, id: \.self) { c in
                             let idx = r * 8 + c
-                            let val = session.snapshot.boardCells[idx]
+                            let val = session.snapshot.boardCells[safe: idx] ?? -1
                             let isLegal = valid.contains(idx)
                             Button {
                                 if isLegal { session.handleTap(cell: idx) }
@@ -529,7 +538,7 @@ private struct FourInARowBoardView: View {
                 ForEach(0..<6, id: \.self) { r in
                     HStack(spacing: 4) {
                         ForEach(0..<7, id: \.self) { c in
-                            let val = session.snapshot.boardCells[r * 7 + c]
+                            let val = session.snapshot.boardCells[safe: r * 7 + c] ?? -1
                             Button {
                                 session.handleTap(cell: c)
                             } label: {
@@ -564,7 +573,7 @@ private struct DotsAndBoxesBoardView: View {
                 // Claimed boxes
                 ForEach(0..<4, id: \.self) { r in
                     ForEach(0..<4, id: \.self) { c in
-                        let owner = session.snapshot.boardCells[r * 4 + c]
+                        let owner = session.snapshot.boardCells[safe: r * 4 + c] ?? -1
                         if owner >= 0 {
                             Rectangle()
                                 .fill(seatColor(owner).opacity(0.35))
@@ -636,7 +645,7 @@ private struct CheckersBoardView: View {
                     HStack(spacing: 0) {
                         ForEach(0..<8, id: \.self) { c in
                             let idx = r * 8 + c
-                            let val = session.snapshot.boardCells[idx]
+                            let val = session.snapshot.boardCells[safe: idx] ?? 0
                             let isDark = (r + c) % 2 == 1
                             let isTarget = session.legalTargets.contains(idx)
                             let isSelected = session.selectedCell == idx
@@ -690,7 +699,7 @@ private struct BackgammonBoardView: View {
     }
 
     private func pointColumn(pt: Int, top: Bool) -> some View {
-        let val = session.snapshot.boardCells[pt]
+        let val = session.snapshot.boardCells[safe: pt] ?? 0
         let count = abs(val)
         let owner = val > 0 ? 0 : 1
         let isTarget = session.legalTargets.contains(pt)

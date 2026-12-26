@@ -1,0 +1,540 @@
+{
+  "plan_id": "boardless_p2p_tabletop_platform",
+  "plan_dir": ".nb/plan/boardless_p2p_tabletop_platform",
+  "total_items": 76,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "near_p2p_room_discovery_and_sync",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "virtual_board_multi_device_topology",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "public_domain_12_game_turn_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "deterministic_ai_opponent_and_pass_play",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "comfy_cloud_3d_tabletop_assets",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "structured_rules_and_strategy_coach",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "p2p_local_network_privacy_and_disclaimers",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "concise.md",
+      "description": "**Chinese Checkers** (*Sternhalma*, 1892) — 2–6P star hex hop race.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "concise.md",
+      "description": "**Ludo** (*Pachisi* derivative) — 2–4P cross-and-circle dice race.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "concise.md",
+      "description": "**Snakes & Ladders** (*Moksha Patam*) — 2–6P numbered grid race with chutes & climbs.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "concise.md",
+      "description": "**Nine Men's Morris** (*Mills*) — 2P 3-in-a-row mill & capture.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "concise.md",
+      "description": "**Halma** (1883) — 2 or 4P 16×16 square-grid hop race.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "**Mancala (Kalah)** — 2P pit count-and-capture sowing game.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "**Reversi** (1883) — 2P 8×8 disk-flipping territorial game.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "**Four-in-a-Row** (traditional gravity grid) — 2P 7×6 vertical connect race.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "**Dots & Boxes** (1889) — 2–4P edge-drawing box capture.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "**Checkers (Draughts)** — 2P 8×8 diagonal capture & kinging.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "**Backgammon** — 2P 24-point race & bearing-off.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "**Fox & Geese** (*Halatafl*) — 2P asymmetric hunt & blockade.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Near P2P Transport (`RoomP2PService`)**: Host-authoritative turn ledger with deterministic state hash, automatic seat assignment, reconnect/resync snapshot, and zero backend servers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "**Virtual Board Topologies**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "**Synced Mirror Board**: Every device displays the full board; only the active seat's device accepts moves.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "**Center-Table + Controller Mode**: One shared tablet displays the board while phones act as turn/dice controllers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "**Pass & Play + AI Bot Fill-In**: Play solo or mix human peers with AI bots in the same room.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "**Comfy Cloud 3D Assets**: Unified transparent PNG tokens, pawns, dice, and 3D game tiles following `master_neutron_binary_look_and_feel_standard`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "concise.md",
+      "description": "**Rules, Strategies, Privacy & Disclaimers**: Built-in step-by-step `How to Play`, `Strategy & Tips`, local-network P2P privacy notice, and public-domain / non-affiliation / liability disclaimers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "detailed.md",
+      "description": "**Synced Mirror Board (Default)**: Every device renders the exact same board state. The active player's device highlights legal moves and unlocks input; other devices show a live spectator/waiting banner (`Seat 2's Turn`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "detailed.md",
+      "description": "**Center-Table + Controller Mode**: A tablet placed in the middle of the room can be pinned to `Tabletop Display` while phones act as lightweight turn/dice controllers, preserving the social feel of gathering around a table.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "**Mixed Room + AI Fill-In & Pass-and-Play**: Empty seats can be filled by deterministic AI bots, or a single device can run in `Pass & Play` mode with optional turn hand-off confirmation.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "detailed.md",
+      "description": "**iOS**: `MultipeerConnectivity` (`MCSession` with `.required` encryption, `MCNearbyServiceAdvertiser`, `MCNearbyServiceBrowser`, service type `_roomboard._tcp` / `_roomboard._udp`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "detailed.md",
+      "description": "**Android**: Google `Nearby Connections` (`Strategy.P2P_STAR`, service ID `com.neutronbinary.roomboard`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "detailed.md",
+      "description": "**Message Envelope (`RoomP2PMessage`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "detailed.md",
+      "description": "`roomSnapshot(seed: UInt64, gameID: String, seatCount: Int, turnIndex: Int, stateHash: String, payload: Data)` — sent by Host on join or reconnect so late/reconnecting devices snap to exact board state.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "detailed.md",
+      "description": "`seatAssignment(seatIndex: Int, playerName: String, isAI: Bool)`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "`turnAction(seatIndex: Int, sequence: UInt64, action: GameActionPayload, resultingHash: String)` — validated by Host before broadcasting to all peers; rejects out-of-turn or illegal moves.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "`rematchRequest(seed: UInt64)`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "**iOS (`Info.plist`)**: `NSLocalNetworkUsageDescription` (\"RoomBoard uses local Wi-Fi and Bluetooth to connect nearby players in the same room without a server.\") + `NSBonjourServices` (`_roomboard._tcp`, `_roomboard._udp`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "**Android (`AndroidManifest.xml`)**: `BLUETOOTH_SCAN`, `BLUETOOTH_ADVERTISE`, `BLUETOOTH_CONNECT`, `NEARBY_WIFI_DEVICES` (`neverForLocation`), `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "**Historical Origin**: Concise provenance confirming public-domain heritage (e.g., *Sternhalma* 1892, *Halma* 1883, *Moksha Patam*, *Halatafl*).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "**Step-by-Step How to Play**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "**Setup** (seat count, starting pieces, opening turn).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "**Turn Flow** (dice roll or placement/movement rules, chain-jumps, extra turns).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "**Win / Loss & Edge Rules** (exact finish, stalemate, mandatory capture, 5-mistake strict mode option).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "**Strategies & Tips** (curated tactical guidance per game):",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "*Chinese Checkers*: Build \"ladder\" bridges in the center hexes so trailing marbles can chain-hop 4–6 steps in one turn; avoid stranding a single rear marble.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-046",
+      "source": "detailed.md",
+      "description": "*Ludo*: Keep pairs on safe star squares, prioritize advancing one vanguard token while guarding home entry, and calculate capture odds (`1/6`) before leaving a safe tile.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-047",
+      "source": "detailed.md",
+      "description": "*Snakes & Ladders*: Pure chance with configurable house-rule toggles (`Exact 100` vs. `Bounce Back`, `Bonus Roll on 6`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-048",
+      "source": "detailed.md",
+      "description": "*Nine Men's Morris*: Control the 4 inner-to-middle cross intersections early; aim for a \"double-mill\" shuttle where one piece toggles between two mills every turn.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-049",
+      "source": "detailed.md",
+      "description": "*Halma*: Mirror-bridge across the center diagonal and deny opponent landing squares in the target camp.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-050",
+      "source": "detailed.md",
+      "description": "*Mancala*: Open with the pit that lands in your store (`pit 1` in 4-seed Kalah) for an immediate extra turn; keep a sparse pit empty to set up opposite-pit captures.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-051",
+      "source": "detailed.md",
+      "description": "*Reversi*: Avoid X-squares (`B2, G2, B7, G7`) and C-squares until you control the adjacent corner; minimize early disk count (\"quiet play\") to preserve mobility.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-052",
+      "source": "detailed.md",
+      "description": "*Four-in-a-Row*: Control the center column (`column 4`) to maximize 4-in-a-row diagonals; build odd/even parity threats.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-053",
+      "source": "detailed.md",
+      "description": "*Dots & Boxes*: Count long chains and use the \"double-dealing\" sacrifice (give away 2 boxes at the end of a chain to keep control of the next chain).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-054",
+      "source": "detailed.md",
+      "description": "*Checkers*: Advance in cohesive back-row triangles, protect the back rank to delay opponent kings, and force trades when ahead by 1+ pieces.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-055",
+      "source": "detailed.md",
+      "description": "*Backgammon*: Establish 5-point and bar-point primes early, avoid leaving exposed blots within 6 pips of opponent checkers, and race when ahead in pip count.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-056",
+      "source": "detailed.md",
+      "description": "*Fox & Geese*: Geese advance as an unbroken phalanx from the bottom without leaving gaps; the Fox probes the flanks to force isolated geese and open jump lanes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-057",
+      "source": "detailed.md",
+      "description": "**Prompt Uniformity Rules**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-058",
+      "source": "detailed.md",
+      "description": "Single isolated 3D object per asset, centered with 15% breathing margin, **100% transparent PNG background** (`alpha_matting`), soft neutral studio key light from top-left, subtle ambient occlusion shadow, zero text/watermarks.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-059",
+      "source": "detailed.md",
+      "description": "**Shared Material Palette**: Polished beechwood / slate marble board accents, matte anodized aluminum & glazed ceramic player tokens in 6 high-contrast colorblind-safe hues (Crimson, Cobalt, Emerald, Amber, Plum, Ivory).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-060",
+      "source": "detailed.md",
+      "description": "**Asset List**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-061",
+      "source": "detailed.md",
+      "description": "12 unified square **Game Tile Icons** (uniform scale & lighting across the home grid).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-062",
+      "source": "detailed.md",
+      "description": "**In-Game 3D Tokens**: Star marbles (6 colors), Ludo pawns (6 colors), Chess/Checker disks & crowned kings, Mancala glass seeds, 3D ivory dice faces `1–6`, Fox & Goose figurines, and subtle tile textures for Snakes & Ladders / Backgammon points.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-063",
+      "source": "detailed.md",
+      "description": "**Zero-Server Local P2P Privacy Notice**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-064",
+      "source": "detailed.md",
+      "description": "No accounts, no analytics SDKs, no cloud servers, and no internet transmission of gameplay.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-065",
+      "source": "detailed.md",
+      "description": "Local Network / Bluetooth permissions are used **exclusively** for in-room peer discovery and board state synchronization. Session data lives in volatile memory and is discarded when the room closes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-066",
+      "source": "detailed.md",
+      "description": "**Copyright & Non-Affiliation Disclaimer**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-067",
+      "source": "detailed.md",
+      "description": "All 12 games use traditional public-domain rules and original Neutron Binary names/artwork. RoomBoard is not affiliated with, endorsed by, or associated with any commercial board game publisher or trademark holder.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-068",
+      "source": "detailed.md",
+      "description": "**Fair-Play & RNG Transparency Disclaimer**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-069",
+      "source": "detailed.md",
+      "description": "Dice rolls (`Ludo`, `Snakes & Ladders`, `Backgammon`) use the host device's cryptographically seeded system RNG (`SystemRandomNumberGenerator` / `SecureRandom`), broadcast with turn sequence numbers to prevent tampering.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-070",
+      "source": "detailed.md",
+      "description": "**General Liability & Device Safety Disclaimer**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-071",
+      "source": "detailed.md",
+      "description": "Provided \"as is\" without warranties; Neutron Binary is not liable for interrupted local Wi-Fi/Bluetooth sessions, battery usage, or physical device handling during Pass & Play.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-072",
+      "source": "detailed.md",
+      "description": "**Milestone 1 — `RoomP2PService` & Wire Protocol**: iOS `MultipeerConnectivity` + Android `Nearby Connections` host-authoritative sync, snapshot recovery, and unit-tested `RoomP2PMessage` codec.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-073",
+      "source": "detailed.md",
+      "description": "**Milestone 2 — 12-Game Deterministic Turn Engine**: Pure Swift (`RoomBoardKit`) & Kotlin engines for all 12 games, plus heuristic AI bots and legal-move validators.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-074",
+      "source": "detailed.md",
+      "description": "**Milestone 3 — Comfy Cloud 3D Asset Pipeline**: Generate and bundle transparent 3D tokens, dice, and 12 uniform game tiles.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-075",
+      "source": "detailed.md",
+      "description": "**Milestone 4 — SwiftUI / Compose UI, Rules & Disclaimers**: Synced Mirror Board, Center-Table mode, Pass & Play curtain, `Rules & Coach` (How to Play + Strategies), and `Privacy & Disclaimers` views.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-076",
+      "source": "detailed.md",
+      "description": "**Milestone 5 — Verification & Parity Gate**: 100% unit test pass rate across all 12 engines + P2P state hashing, simulator/emulator launch, and `percipience gate` / `validate_dag.py` green.",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

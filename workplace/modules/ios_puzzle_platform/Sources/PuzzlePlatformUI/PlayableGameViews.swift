@@ -98,7 +98,7 @@ public struct NumberGridGameView: View {
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
     @State private var mistakes = 0
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
@@ -367,6 +367,17 @@ public struct NumberGridGameView: View {
                         }
                         if let hint = PuzzleDeductionEngine.nextNumberHint(spec: spec, current: grid) {
                             hintsUsed += 1
+                            if hintsUsed >= maxHints {
+                                isLost = true
+                                if !hasRecordedOutcome {
+                                    hasRecordedOutcome = true
+                                    let secs = elapsedNow()
+                                    frozenElapsedSeconds = secs
+                                    onComplete?(false, secs)
+                                }
+                                statusBanner = "Game Over — 5/5 hints used. Loss recorded."
+                                return
+                            }
                             selectedCell = hint.coord
                             if let coord = hint.coord, let val = hint.suggestedValue {
                                 grid[coord.row][coord.col] = val
@@ -734,7 +745,7 @@ public struct NonogramGameView: View {
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
     @State private var mistakes = 0
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
@@ -861,8 +872,19 @@ public struct NonogramGameView: View {
                     }
                     for r in 0..<spec.rows {
                         for c in 0..<spec.cols where spec.solution[r][c] == 1 && grid[r][c] != 1 {
-                            grid[r][c] = 1
                             hintsUsed += 1
+                            if hintsUsed >= maxHints {
+                                isLost = true
+                                if !hasRecordedOutcome {
+                                    hasRecordedOutcome = true
+                                    let secs = elapsedNow()
+                                    frozenElapsedSeconds = secs
+                                    onComplete?(false, secs)
+                                }
+                                status = "Game Over — 5/5 hints used. Loss recorded."
+                                return
+                            }
+                            grid[r][c] = 1
                             status = "Overlap Rule: shaded forced cell Row \(r + 1), Col \(c + 1) (\(maxHints - hintsUsed) left)."
                             return
                         }
@@ -905,7 +927,7 @@ public struct SlitherlinkGameView: View {
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
     @State private var mistakes = 0
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
@@ -1051,8 +1073,19 @@ public struct SlitherlinkGameView: View {
                         return
                     }
                     if let next = spec.solutionEdges.first(where: { edgeStates[$0, default: 0] != 1 }) {
-                        edgeStates[next] = 1
                         hintsUsed += 1
+                        if hintsUsed >= maxHints {
+                            isLost = true
+                            if !hasRecordedOutcome {
+                                hasRecordedOutcome = true
+                                let secs = elapsedNow()
+                                frozenElapsedSeconds = secs
+                                onComplete?(false, secs)
+                            }
+                            status = "Game Over — 5/5 hints used. Loss recorded."
+                            return
+                        }
+                        edgeStates[next] = 1
                         status = "Added forced loop segment Row \(next.a.row + 1), Col \(next.a.col + 1) (\(maxHints - hintsUsed) left)."
                     }
                 }
@@ -1119,7 +1152,7 @@ public struct NurikabeGameView: View {
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
     @State private var mistakes = 0
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
@@ -1233,8 +1266,19 @@ public struct NurikabeGameView: View {
                     }
                     for r in 0..<spec.rows {
                         for c in 0..<spec.cols where spec.solutionShaded[r][c] == 1 && shaded[r][c] == 0 {
-                            shaded[r][c] = 1
                             hintsUsed += 1
+                            if hintsUsed >= maxHints {
+                                isLost = true
+                                if !hasRecordedOutcome {
+                                    hasRecordedOutcome = true
+                                    let secs = elapsedNow()
+                                    frozenElapsedSeconds = secs
+                                    onComplete?(false, secs)
+                                }
+                                status = "Game Over — 5/5 hints used. Loss recorded."
+                                return
+                            }
+                            shaded[r][c] = 1
                             status = "Island-1 / Separation Rule: shaded sea cell Row \(r + 1), Col \(c + 1) (\(maxHints - hintsUsed) left)."
                             return
                         }
@@ -1275,7 +1319,7 @@ public struct HashiGameView: View {
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
     @State private var mistakes = 0
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
@@ -1464,8 +1508,19 @@ public struct HashiGameView: View {
                     for br in spec.solutionBridges {
                         let edge = GridEdge(br.a, br.b)
                         if bridgeCounts[edge, default: 0] != br.count {
-                            bridgeCounts[edge] = br.count
                             hintsUsed += 1
+                            if hintsUsed >= maxHints {
+                                isLost = true
+                                if !hasRecordedOutcome {
+                                    hasRecordedOutcome = true
+                                    let secs = elapsedNow()
+                                    frozenElapsedSeconds = secs
+                                    onComplete?(false, secs)
+                                }
+                                status = "Game Over — 5/5 hints used. Loss recorded."
+                                return
+                            }
+                            bridgeCounts[edge] = br.count
                             status = "Capacity Saturation: set \(br.count) bridge(s) between Row \(br.a.row + 1), Col \(br.a.col + 1) and Row \(br.b.row + 1), Col \(br.b.col + 1) (\(maxHints - hintsUsed) left)."
                             return
                         }
@@ -1540,7 +1595,7 @@ public struct SamuraiSudokuGameView: View {
     @State private var hasRecordedOutcome = false
     @State private var hintsUsed = 0
     @State private var mistakes = 0
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int? = nil
@@ -1780,6 +1835,17 @@ public struct SamuraiSudokuGameView: View {
                 for c in 0..<9 where cur[r][c] == 0 {
                     let val = sol[r][c]
                     hintsUsed += 1
+                    if hintsUsed >= maxHints {
+                        isLost = true
+                        if !hasRecordedOutcome {
+                            hasRecordedOutcome = true
+                            let secs = elapsedNow()
+                            frozenElapsedSeconds = secs
+                            onComplete?(false, secs)
+                        }
+                        statusBanner = "Game Over — 5/5 hints used. Loss recorded."
+                        return
+                    }
                     setSamuraiCell(gridKey: key, row: r, col: c, value: val)
                     selected = (key, r, c)
                     statusBanner = "Hint: placed \(val) in \(key.uppercased()) Row \(r + 1), Col \(c + 1) (\(maxHints - hintsUsed) left)."

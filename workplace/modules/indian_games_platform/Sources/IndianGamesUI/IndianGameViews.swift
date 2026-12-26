@@ -89,7 +89,7 @@ public struct GraphWarBoardView: View {
     @State private var status: String
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     private var allowsCaptureChains: Bool {
@@ -419,6 +419,10 @@ public struct GraphWarBoardView: View {
     private func applyHint() {
         guard !solved && !isLost && hintsUsed < maxHints else { return }
         hintsUsed += 1
+        if hintsUsed >= maxHints {
+            markOutcome(won: false, msg: "Game Over — 5/5 hints used. Loss recorded.")
+            return
+        }
         if dropReserve > 0, let empty = owners.firstIndex(of: 0) {
             hintFromNode = nil
             hintToNode = empty
@@ -490,7 +494,7 @@ public struct ChaturangaBoardView: View {
     @State private var status = "Play classical 8×8 Ashtapada rules."
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     public init(entry: IndianGameEntry, spec: Board8x8Spec, onComplete: ((Bool, Int) -> Void)? = nil) {
@@ -791,6 +795,17 @@ public struct ChaturangaBoardView: View {
                     for tc in 0..<8 where isLegalMove(piece: p, from: (r, c), to: (tr, tc)) {
                         if board[tr][tc] != nil || p.kind == .padati || p.kind == .ashva {
                             hintsUsed += 1
+                            if hintsUsed >= maxHints {
+                                isLost = true
+                                if !hasRecorded {
+                                    hasRecorded = true
+                                    let secs = elapsedNow()
+                                    frozenSecs = secs
+                                    onComplete?(false, secs)
+                                }
+                                status = "Game Over — 5/5 hints used. Loss recorded."
+                                return
+                            }
                             selected = (r, c)
                             hintTarget = (tr, tc)
                             status = "Hint: move \(p.kind.rawValue) to green pointer (\(tr + 1),\(tc + 1)). (\(maxHints - hintsUsed) left)"

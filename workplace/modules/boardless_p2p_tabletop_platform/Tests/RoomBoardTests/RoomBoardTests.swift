@@ -40,7 +40,12 @@ func roomP2PMessageCodableRoundTrip() throws {
     #expect(decoded.kind == .roomSnapshot)
     #expect(decoded.snapshot?.stateHash == snap.stateHash)
     #expect(decoded.snapshot?.seatCount == 4)
-    #expect(decoded.protocolVersion == 2)
+    #expect(decoded.protocolVersion == 3)
+
+    let hintRequest = RoomP2PMessage(kind: .hintRequest, seat: 1)
+    let decodedHintRequest = try JSONDecoder().decode(RoomP2PMessage.self, from: JSONEncoder().encode(hintRequest))
+    #expect(decodedHintRequest.kind == .hintRequest)
+    #expect(decodedHintRequest.seat == 1)
 }
 
 @Test
@@ -76,6 +81,9 @@ func invalidNetworkMovesAndSnapshotShapesAreRejected() {
     if case .success = RoomRulesEngine.applyMove(RoomMove(seat: 0, diceRoll: 99, sequence: 1), to: snakes) {
         Issue.record("Out-of-range dice roll was accepted.")
     }
+    var overHintLimit = chinese
+    overHintLimit.extraData["hintsUsed"] = 6
+    #expect(!RoomRulesEngine.isValidSnapshot(overHintLimit))
 }
 
 @Test
@@ -146,4 +154,24 @@ func roomBoardSessionSwitchesAcrossAll12Games() async throws {
     session.handleTap(cell: Int.max)
     #expect(session.snapshot.turnSequence == 0)
     #expect(session.errorBanner != nil)
+}
+
+@Test @MainActor
+func roomBoardFifthHintEndsTheMatchAndResetRestoresBudget() {
+    let session = RoomBoardSession(gameID: .chineseCheckers, seatCount: 2)
+    for hintNumber in 1..<5 {
+        session.triggerHint()
+        #expect(session.hintsUsed == hintNumber)
+        #expect(!session.snapshot.isFinished)
+    }
+
+    session.triggerHint()
+    #expect(session.hintsUsed == 5)
+    #expect(session.snapshot.isFinished)
+    #expect(session.snapshot.winnerSeat == 1)
+    #expect(session.snapshot.statusMessage.contains("lost after using 5 hints"))
+
+    session.resetGame()
+    #expect(session.hintsUsed == 0)
+    #expect(!session.snapshot.isFinished)
 }

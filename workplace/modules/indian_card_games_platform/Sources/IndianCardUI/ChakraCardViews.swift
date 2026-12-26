@@ -136,7 +136,7 @@ public struct ChakraTableView: View {
     @State private var turnSequence: UInt64 = 0
     @State private var didApplyInitialSnapshot = false
 
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
     public let initialSnapshot: ChakraMatchSnapshot?
 
@@ -736,6 +736,18 @@ public struct ChakraTableView: View {
         let winPow = currentTrick.filter { $0.card.suit.id == ledSuit?.id }.map(\.card.power).max()
         if let rec = HukmCommandEngine.bestPlay(hand: hands[seat], ledSuit: ledSuit, currentWinningPower: winPow, playedIDs: playedIDs, allCards: spec.allCards) {
             hintsUsed += 1
+            if hintsUsed >= maxHints {
+                isLost = true
+                if !hasRecorded {
+                    hasRecorded = true
+                    let s = elapsedNow()
+                    frozenSecs = s
+                    onComplete?(false, s)
+                }
+                status = "Game Over — 5/5 hints used. Loss recorded."
+                sendMatchStart()
+                return
+            }
             hintedCardID = rec.id
             status = "Coach Hint: Play \(rec.suit.name) \(rec.rank.shortLabel) (\(rec.suit.polarity.label)). (\(maxHints - hintsUsed) left)"
         }

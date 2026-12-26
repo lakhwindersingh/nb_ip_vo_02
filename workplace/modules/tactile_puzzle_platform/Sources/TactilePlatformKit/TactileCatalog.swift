@@ -118,7 +118,7 @@ public extension TactileCatalog {
         case "knights_tour_board":
             return TactileRulesSpec(puzzleID: e.id, name: e.name, setup: "Chessboard with knight starting on a corner square.", winConditions: ["Visit every square on the board exactly once."], forbiddenMoves: ["Non-knight moves or revisiting an already visited square."], strategyTip: "Use Warnsdorff's rule: always jump to the square with the fewest onward exits.")
         default:
-            return TactileRulesSpec(puzzleID: e.id, name: e.name, setup: e.description, winConditions: ["Reach the target configuration (\(e.parSummary))."], forbiddenMoves: ["Violating physical or topological constraints (5 mistakes = Game Over)."], strategyTip: "Use AI Optimal Hint (up to 10/game) to inspect the next shortest-path step.")
+            return TactileRulesSpec(puzzleID: e.id, name: e.name, setup: e.description, winConditions: ["Reach the target configuration (\(e.parSummary))."], forbiddenMoves: ["Violating physical or topological constraints (5 mistakes = Game Over)."], strategyTip: "Use AI Optimal Hint (up to 5/game) to inspect the next shortest-path step.")
         }
     }
 }

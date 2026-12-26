@@ -6,6 +6,7 @@ public struct RoomP2PMessage: Codable, Sendable {
         case roomSnapshot
         case seatAssignment
         case turnAction
+        case hintRequest
         case rematchRequest
     }
 
@@ -24,7 +25,7 @@ public struct RoomP2PMessage: Codable, Sendable {
         snapshot: RoomStateSnapshot? = nil,
         move: RoomMove? = nil,
         seed: UInt64? = nil,
-        protocolVersion: Int = 2
+        protocolVersion: Int = 3
     ) {
         self.kind = kind
         self.seat = seat
@@ -174,7 +175,7 @@ extension RoomP2PService: MCSessionDelegate {
     nonisolated public func session(_ session: MCSession, didReceive data: Data, fromPeer peerID: MCPeerID) {
         guard data.count <= 1_000_000 else { return }
         guard let msg = try? JSONDecoder().decode(RoomP2PMessage.self, from: data) else { return }
-        guard msg.protocolVersion == 2 else { return }
+        guard msg.protocolVersion == 3 else { return }
         let peerName = peerID.displayName
         Task { @MainActor [weak self] in
             guard let self else { return }

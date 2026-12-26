@@ -104,6 +104,7 @@ public enum RoomRulesEngine {
               snapshot.extraData.count <= 64,
               snapshot.extraData.keys.allSatisfy({ $0.count <= 64 }),
               snapshot.extraData.values.allSatisfy({ (0...100).contains($0) }),
+              (0...5).contains(snapshot.extraData["hintsUsed"] ?? 0),
               snapshot.lastDice.count <= 4,
               snapshot.lastDice.allSatisfy({ (1...6).contains($0) }) else { return false }
         switch snapshot.gameID {

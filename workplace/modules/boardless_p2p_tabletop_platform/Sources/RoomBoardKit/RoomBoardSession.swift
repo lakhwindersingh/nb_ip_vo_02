@@ -24,6 +24,9 @@ public final class RoomBoardSession: ObservableObject {
     @Published public var isControllerOnlyOnThisDevice = false
     @Published public var errorBanner: String?
 
+    public var hintsUsed: Int { snapshot.extraData["hintsUsed"] ?? 0 }
+    private let maxHints = 5
+
     public let p2p = RoomP2PService(displayName: "RoomBoard-\(Int.random(in: 100...999))")
 
     public init(gameID: RoomGameID = .chineseCheckers, seatCount: Int = 2) {
@@ -75,6 +78,18 @@ public final class RoomBoardSession: ObservableObject {
                 } else {
                     self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: self.snapshot), toPeerNamed: peerName)
                 }
+            case .hintRequest:
+                guard self.p2p.isHosting,
+                      let senderSeat,
+                      senderSeat > 0,
+                      senderSeat == msg.seat,
+                      senderSeat == self.snapshot.currentSeat else {
+                    if self.p2p.isHosting {
+                        self.p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: self.snapshot), toPeerNamed: peerName)
+                    }
+                    return
+                }
+                self.applyHint()
             case .rematchRequest:
                 guard self.p2p.isHosting, let senderSeat, senderSeat > 0, msg.seat == senderSeat else { return }
                 self.resetGame(seed: msg.seed ?? UInt64.random(in: 1...UInt64.max), broadcast: true)
@@ -218,14 +233,53 @@ public final class RoomBoardSession: ObservableObject {
     }
 
     public func triggerHint() {
-        guard isLocalTurnAllowed, let move = RoomRulesEngine.pickAIMove(for: snapshot) else { return }
+        guard isLocalTurnAllowed else { return }
+        if !p2p.connectedPeers.isEmpty && !p2p.isHosting {
+            p2p.send(RoomP2PMessage(kind: .hintRequest, seat: p2p.localSeatIndex))
+            errorBanner = "Hint request sent to the host."
+            return
+        }
+        applyHint()
+    }
+
+    private func applyHint() {
+        guard !snapshot.isFinished,
+              let move = RoomRulesEngine.pickAIMove(for: snapshot) else {
+            if p2p.isHosting {
+                p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: snapshot))
+            }
+            return
+        }
+        var next = snapshot
+        let nextHintCount = hintsUsed + 1
+        next.extraData["hintsUsed"] = nextHintCount
+        if nextHintCount >= maxHints {
+            let winner = (snapshot.currentSeat + 1) % snapshot.seatCount
+            next.winnerSeat = winner
+            next.statusMessage = "Seat \(snapshot.currentSeat + 1) lost after using 5 hints. Seat \(winner + 1) wins."
+            selectedCell = nil
+            legalTargets = []
+            hintTargetCell = nil
+            hintEdgeKey = nil
+            snapshot = next
+            errorBanner = nil
+            if p2p.isHosting {
+                p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: snapshot))
+            }
+            return
+        }
+
+        snapshot = next
         selectedCell = move.from
         if let from = move.from {
             legalTargets = RoomRulesEngine.legalTargets(in: snapshot, from: from)
         }
         hintTargetCell = move.to ?? move.from
         hintEdgeKey = move.edgeKey
-        errorBanner = nil
+        errorBanner = "Hint \(nextHintCount)/\(maxHints) used."
+        if p2p.isHosting {
+            p2p.send(RoomP2PMessage(kind: .roomSnapshot, seat: 0, snapshot: snapshot))
+        }
     }
 
     public func submitMove(_ move: RoomMove) {

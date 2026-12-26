@@ -127,7 +127,7 @@ public struct UntangleBoardView: View {
     @State private var status = "Drag nodes until zero rope segments cross."
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     public init(entry: TactilePuzzleEntry, spec: UntangleSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
@@ -223,8 +223,19 @@ public struct UntangleBoardView: View {
                     Button("Hint (\(maxHints - hintsUsed))") {
                         guard hintsUsed < maxHints else { return }
                         if let idx = (0..<spec.nodeCount).first(where: { abs(positions[$0].x - spec.solvedPositions[$0].x) > 0.03 || abs(positions[$0].y - spec.solvedPositions[$0].y) > 0.03 }) {
-                            positions[idx] = spec.solvedPositions[idx]
                             hintsUsed += 1
+                            if hintsUsed >= maxHints {
+                                isLost = true
+                                if !hasRecorded {
+                                    hasRecorded = true
+                                    let secs = elapsedNow()
+                                    frozenSecs = secs
+                                    onComplete?(false, secs)
+                                }
+                                status = "Game Over — 5/5 hints used. Loss recorded."
+                                return
+                            }
+                            positions[idx] = spec.solvedPositions[idx]
                             status = "Snapped node \(idx + 1) to planar coordinate (\(maxHints - hintsUsed) left)."
                         }
                     }
@@ -283,7 +294,7 @@ public struct TowerAndRingsBoardView: View {
     @State private var status: String
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     public init(entry: TactilePuzzleEntry, spec: TowerSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
@@ -445,6 +456,17 @@ public struct TowerAndRingsBoardView: View {
     private func applyTowerHint() {
         guard !solved && !isLost && hintsUsed < maxHints else { return }
         hintsUsed += 1
+        if hintsUsed >= maxHints {
+            isLost = true
+            if !hasRecorded {
+                hasRecorded = true
+                let secs = elapsedNow()
+                frozenSecs = secs
+                onComplete?(false, secs)
+            }
+            status = "Game Over — 5/5 hints used. Loss recorded."
+            return
+        }
         if spec.puzzleID == "chinese_rings" {
             if let idx = rings.firstIndex(of: 1) {
                 if idx == 0 || (rings[idx - 1] == 1 && (0..<(idx - 1)).allSatisfy { rings[$0] == 0 }) {
@@ -524,7 +546,7 @@ public struct TactileGridBoardView: View {
     @State private var status: String
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     public init(entry: TactilePuzzleEntry, spec: TactileGridSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
@@ -855,6 +877,17 @@ public struct TactileGridBoardView: View {
     private func applyGridHint() {
         guard !solved && !isLost && hintsUsed < maxHints else { return }
         hintsUsed += 1
+        if hintsUsed >= maxHints {
+            isLost = true
+            if !hasRecorded {
+                hasRecorded = true
+                let secs = elapsedNow()
+                frozenSecs = secs
+                onComplete?(false, secs)
+            }
+            status = "Game Over — 5/5 hints used. Loss recorded."
+            return
+        }
         if spec.puzzleID == "knights_tour_board" {
             let jumps = [(-2,-1),(-2,1),(-1,-2),(-1,2),(1,-2),(1,2),(2,-1),(2,1)]
             let valid = jumps.compactMap { dr, dc -> (Int, Int)? in
@@ -920,7 +953,7 @@ public struct TransferBoardView: View {
     @State private var status = "Tap tubes/passengers/frogs to solve."
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     private static let liquidColors: [Color] = [.clear, .red, .orange, KnotasDesignTokens.accentGoldBright, .green, KnotasDesignTokens.accentBrandDark]
@@ -1182,7 +1215,7 @@ public struct DialLockBoardView: View {
     @State private var status = "Rotate coupled dials until all read 0."
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
-    private let maxHints = 10
+    private let maxHints = 5
     private let maxMistakes = 5
 
     public init(entry: TactilePuzzleEntry, spec: DialLockSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
@@ -1239,6 +1272,17 @@ public struct DialLockBoardView: View {
                     Button("Hint (\(maxHints - hintsUsed))") {
                         guard !solved && !isLost && hintsUsed < maxHints else { return }
                         hintsUsed += 1
+                        if hintsUsed >= maxHints {
+                            isLost = true
+                            if !hasRecorded {
+                                hasRecorded = true
+                                let secs = elapsedNow()
+                                frozenSecs = secs
+                                onComplete?(false, secs)
+                            }
+                            status = "Game Over — 5/5 hints used. Loss recorded."
+                            return
+                        }
                         if let pick = (0..<spec.dialCount).first(where: { dials[$0] != 0 }) {
                             turnDial(pick, delta: spec.modulus - 1)
                             status = "Hint: stepped Dial \(pick + 1) back (\(maxHints - hintsUsed) left)."

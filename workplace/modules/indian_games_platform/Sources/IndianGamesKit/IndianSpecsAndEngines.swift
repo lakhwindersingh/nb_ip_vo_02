@@ -369,7 +369,7 @@ public enum IndianGamesLibrary {
     }
 
     public static func spiralRaceSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> SpiralRaceSpec {
-        let n = id == "dasapada" ? 10 : (id == "chomal_ishto" ? 5 : 8)
+        let n = id == "dasapada" ? 10 : (id == "chomal_ishto" ? 5 : (id == "dayakattai" ? 7 : 8))
         let mid = n / 2
         let midLow = (n - 1) / 2
 
@@ -414,7 +414,7 @@ public enum IndianGamesLibrary {
             let rotatedOuter = Array(outer[startIdx...] + outer[..<startIdx])
             paths.append(rotatedOuter + innerLayers)
         }
-        return SpiralRaceSpec(puzzleID: id, gridSize: n, piecesPerPlayer: 2, safeCoords: safe, playerPaths: paths)
+        return SpiralRaceSpec(puzzleID: id, gridSize: n, piecesPerPlayer: id == "dayakattai" ? 4 : 2, safeCoords: safe, playerPaths: paths)
     }
 
     public static func raceSpec(for id: String, level: DifficultyLevel, seed: UInt64) -> RaceBoardSpec {
@@ -432,7 +432,7 @@ public enum IndianGamesLibrary {
         case "dayakattai":
             return RaceBoardSpec(puzzleID: id, trackLength: 36, pawnCount: 2, safeSquares: [1, 8, 16, 24, 36], ladders: [:], snakes: [:], diceLabels: ["1 (Dayam)", "2", "3", "4", "5", "6", "12"])
         default: // pachisi
-            return RaceBoardSpec(puzzleID: id, trackLength: 36, pawnCount: 2, safeSquares: [1, 9, 18, 27, 36], ladders: [:], snakes: [:], diceLabels: ["2", "3", "4", "6", "10", "25"])
+            return RaceBoardSpec(puzzleID: id, trackLength: 68, pawnCount: 4, safeSquares: [1, 9, 14, 22, 27, 35, 40, 48, 53, 61, 68], ladders: [:], snakes: [:], diceLabels: ["2", "3", "4", "5", "6", "10", "25"])
         }
     }
 

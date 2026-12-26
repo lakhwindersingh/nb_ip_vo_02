@@ -32,13 +32,13 @@ public struct VargaGameHostView: View {
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
-                case "ashtapada", "dasapada", "chomal_ishto":
+                case "ashtapada", "dasapada", "chomal_ishto", "dayakattai":
                     AshtapadaSpiralBoardView(entry: entry, spec: IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
-                case "pachisi", "chaupar", "dayakattai", "gyan_chauper":
+                case "pachisi", "chaupar", "gyan_chauper":
                     CowrieRaceBoardView(entry: entry, spec: IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
                     }
@@ -755,8 +755,8 @@ public struct CowrieRaceBoardView: View {
     public let spec: RaceBoardSpec
     public let onComplete: ((Bool, Int) -> Void)?
 
-    @State private var playerPos = 1
-    @State private var aiPos = 1
+    @State private var playerPos = 0
+    @State private var aiPos = 0
     @State private var lastRoll = "-"
     @State private var solved = false
     @State private var isLost = false
@@ -1067,16 +1067,49 @@ public struct CowrieRaceBoardView: View {
         .padding(8).varga3DBoard().padding(.horizontal, 6)
     }
 
+    private func throwRaceDice() -> (step: Int, label: String, bonus: Bool) {
+        if entry.id == "pachisi" {
+            // 6 cowries: 0 up = 25 (bonus), 1 up = 10 (bonus), 2..5 up = 2..5, 6 up = 6 (bonus)
+            var up = 0
+            for _ in 0..<6 { if Bool.random() { up += 1 } }
+            switch up {
+            case 0: return (25, "25 (Pachisi!)", true)
+            case 1: return (10, "10 (Dasa!)", true)
+            case 6: return (6, "6 (Chakka!)", true)
+            default: return (up, "\(up)", false)
+            }
+        }
+        let label = spec.diceLabels.randomElement() ?? "1"
+        let step = Int(label.components(separatedBy: " ").first ?? "1") ?? 1
+        return (step, label, false)
+    }
+
     private func rollTurn() {
         guard !solved && !isLost else { return }
-        let label = spec.diceLabels.randomElement() ?? "1"
-        lastRoll = label
-        let step = Int(label.components(separatedBy: " ").first ?? "1") ?? 1
-        if playerPos + step <= spec.trackLength {
+        let roll = throwRaceDice()
+        lastRoll = roll.label
+        let step = roll.step
+        var earnedBonus = roll.bonus
+
+        if entry.id == "pachisi" && playerPos == 0 {
+            if step == 6 || step == 10 || step == 25 {
+                playerPos = 1
+                status = "Grace throw \(roll.label)! Entered from Charkoni — roll again!"
+                return
+            } else {
+                status = "Rolled \(roll.label) — need 6, 10, or 25 to exit Charkoni."
+            }
+        } else if playerPos + step <= spec.trackLength {
             playerPos += step
             if let up = spec.ladders[playerPos] { playerPos = up; status = "Virtue Ladder! Climbed to \(up)." }
             else if let dn = spec.snakes[playerPos] { playerPos = dn; status = "Karma Snake! Slid to \(dn)." }
-            else { status = "Advanced \(step) to square \(playerPos)." }
+            else if entry.id == "pachisi" && playerPos == aiPos && aiPos > 0 && !spec.safeSquares.contains(playerPos) {
+                aiPos = 0
+                earnedBonus = true
+                status = "Captured Sapphire at \(playerPos)! Bonus roll!"
+            } else {
+                status = "Advanced \(step) to square \(playerPos)."
+            }
         } else {
             status = "Rolled \(step) — need exact \(spec.trackLength - playerPos) to reach \(spec.trackLength)."
         }
@@ -1084,20 +1117,38 @@ public struct CowrieRaceBoardView: View {
         if playerPos == spec.trackLength {
             solved = true
             if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
-            status = "Reached \(spec.trackLength)! Victory recorded."
+            status = "Reached \(spec.trackLength) (Charkoni)! Victory recorded."
             return
         }
-        let aiLabel = spec.diceLabels.randomElement() ?? "1"
-        let aiStep = Int(aiLabel.components(separatedBy: " ").first ?? "1") ?? 1
-        if aiPos + aiStep <= spec.trackLength {
-            aiPos += aiStep
-            if let up = spec.ladders[aiPos] { aiPos = up }
-            else if let dn = spec.snakes[aiPos] { aiPos = dn }
-        }
-        if aiPos == spec.trackLength {
-            isLost = true
-            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
-            status = "AI finished first. Loss recorded."
+
+        if earnedBonus { return }
+
+        // AI turn (loops on bonus throws)
+        var aiContinue = true
+        var guardRolls = 0
+        while aiContinue && guardRolls < 4 && !solved && !isLost {
+            guardRolls += 1
+            let aiRoll = throwRaceDice()
+            let aiStep = aiRoll.step
+            aiContinue = aiRoll.bonus
+            if entry.id == "pachisi" && aiPos == 0 {
+                if aiStep == 6 || aiStep == 10 || aiStep == 25 { aiPos = 1 }
+            } else if aiPos + aiStep <= spec.trackLength {
+                aiPos += aiStep
+                if let up = spec.ladders[aiPos] { aiPos = up }
+                else if let dn = spec.snakes[aiPos] { aiPos = dn }
+                else if entry.id == "pachisi" && aiPos == playerPos && playerPos > 0 && !spec.safeSquares.contains(aiPos) {
+                    playerPos = 0
+                    aiContinue = true
+                    status = "Sapphire captured you back to Charkoni!"
+                }
+            }
+            if aiPos == spec.trackLength {
+                isLost = true
+                if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
+                status = "AI finished first. Loss recorded."
+                return
+            }
         }
     }
 }
@@ -1650,9 +1701,15 @@ public struct AshtapadaSpiralBoardView: View {
         StrokeStyle(lineWidth: base.lineWidth + 0.8, lineCap: base.lineCap, dash: base.dash)
     }
 
+    private var finishIndex: Int { spec.gridSize % 2 == 1 ? pathCount - 1 : pathCount }
+
     private func resetBoard(count: Int) {
         turnTask?.cancel(); turnTask = nil
-        positions = Array(repeating: [0, -1], count: count)
+        if entry.id == "dayakattai" {
+            positions = Array(repeating: Array(repeating: -1, count: spec.piecesPerPlayer), count: count)
+        } else {
+            positions = Array(repeating: [0, -1], count: count)
+        }
         pendingThrows = []
         selectedThrowIdx = 0
         canRoll = true
@@ -1663,24 +1720,41 @@ public struct AshtapadaSpiralBoardView: View {
         hasRecorded = false
         startDate = Date()
         frozenSecs = nil
-        status = "\(count)-Player \(entry.name). 1 piece on board, 1 in reserve (roll 1 to enter)."
+        status = entry.id == "dayakattai"
+            ? "\(count)-Player Dayakattai (7×7). Roll 1 (Daayam) to enter a piece!"
+            : "\(count)-Player \(entry.name). 1 piece on board, 1 in reserve (roll 1 to enter)."
     }
 
     private func rollCowrieValue() -> Int {
+        if entry.id == "dayakattai" {
+            // Two 4-sided brass stick dice with faces {0, 1, 2, 3}; (0,0) = 12
+            let d1 = Int.random(in: 0...3)
+            let d2 = Int.random(in: 0...3)
+            return (d1 == 0 && d2 == 0) ? 12 : (d1 + d2)
+        }
         // 4 cowrie shells: 0 mouths = 8 (Ashta), 1..4 mouths = 1..4
         var mouths = 0
         for _ in 0..<4 { if Bool.random() { mouths += 1 } }
         return mouths == 0 ? 8 : mouths
     }
 
+    private func isBonusRoll(_ val: Int) -> Bool {
+        if entry.id == "dayakattai" {
+            return val == 1 || val == 5 || val == 6 || val == 12
+        }
+        return val == 1 || val == 4 || val == 8
+    }
+
     private func throwCowries() {
         guard canRoll && !isAITurn && !solved && !isLost else { return }
         let val = rollCowrieValue()
-        lastRollText = val == 8 ? "8 (Ashta)" : "\(val)"
+        lastRollText = entry.id == "dayakattai"
+            ? (val == 1 ? "1 (Daayam)" : (val == 12 ? "12 (Baran)" : "\(val)"))
+            : (val == 8 ? "8 (Ashta)" : "\(val)")
         pendingThrows.append(val)
         selectedThrowIdx = 0
 
-        if val == 1 || val == 4 || val == 8 {
+        if isBonusRoll(val) {
             status = "Rolled \(lastRollText)! Bonus roll — throw again!"
         } else {
             canRoll = false
@@ -1699,7 +1773,7 @@ public struct AshtapadaSpiralBoardView: View {
     private func hasAnyLegalPlayerMove() -> Bool {
         for t in pendingThrows {
             if t == 1 && positions[0].contains(-1) { return true }
-            if positions[0].contains(where: { $0 >= 0 && $0 + t <= pathCount }) { return true }
+            if positions[0].contains(where: { $0 >= 0 && $0 + t <= finishIndex }) { return true }
         }
         return false
     }
@@ -1730,7 +1804,7 @@ public struct AshtapadaSpiralBoardView: View {
         guard !canRoll && !isAITurn && !pendingThrows.isEmpty else { return }
         let tIdx = selectedThrowIdx < pendingThrows.count ? selectedThrowIdx : 0
         let val = pendingThrows[tIdx]
-        if let pIdx = positions[0].firstIndex(where: { $0 >= 0 && $0 + val <= pathCount }) {
+        if let pIdx = positions[0].firstIndex(where: { $0 >= 0 && $0 + val <= finishIndex }) {
             applyMove(player: 0, pieceIdx: pIdx, throwIdx: tIdx)
         } else if val == 1, let resIdx = positions[0].firstIndex(of: -1) {
             applyMove(player: 0, pieceIdx: resIdx, throwIdx: tIdx)
@@ -1749,7 +1823,7 @@ public struct AshtapadaSpiralBoardView: View {
             guard val == 1 else { status = "Need a 1 to enter from reserve."; return }
             target = 0
         } else {
-            guard cur + val <= pathCount else { status = "Exact roll needed for center sanctuary."; return }
+            guard cur + val <= finishIndex else { status = "Exact roll needed for center sanctuary."; return }
             target = cur + val
         }
 
@@ -1760,7 +1834,7 @@ public struct AshtapadaSpiralBoardView: View {
         // Check capture on target if on board & outside safe square
         resolveCaptures(player: player, target: target)
 
-        if positions[player].allSatisfy({ $0 >= pathCount }) {
+        if positions[player].allSatisfy({ $0 >= finishIndex }) {
             let won = player == 0
             if won { solved = true } else { isLost = true }
             if !hasRecorded {
@@ -1814,18 +1888,18 @@ public struct AshtapadaSpiralBoardView: View {
                 while aiRolls.count < 4 {
                     let r = rollCowrieValue()
                     aiRolls.append(r)
-                    if r != 1 && r != 4 && r != 8 { break }
+                    if !isBonusRoll(r) { break }
                 }
                 for r in aiRolls {
                     guard !solved && !isLost else { break }
                     if r == 1, let res = positions[ai].firstIndex(of: -1) {
                         positions[ai][res] = 0
                         resolveCaptures(player: ai, target: 0)
-                    } else if let idx = positions[ai].firstIndex(where: { $0 >= 0 && $0 + r <= pathCount }) {
+                    } else if let idx = positions[ai].firstIndex(where: { $0 >= 0 && $0 + r <= finishIndex }) {
                         positions[ai][idx] += r
                         resolveCaptures(player: ai, target: positions[ai][idx])
                     }
-                    if positions[ai].allSatisfy({ $0 >= pathCount }) {
+                    if positions[ai].allSatisfy({ $0 >= finishIndex }) {
                         isLost = true
                         if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
                         status = "\(playerName(ai)) reached sanctuary first!"

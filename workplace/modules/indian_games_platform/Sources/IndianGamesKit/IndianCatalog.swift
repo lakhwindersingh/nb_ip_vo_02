@@ -470,12 +470,12 @@ public extension IndianCatalog {
         ),
         "pachisi": IndianGameGuide(
             id: "pachisi",
-            historyAndOrigin: "Known as the royal 'National Game of India' and famously played by Emperor Akbar on giant marble courtyards at Fatehpur Sikri using courtiers as living pieces, Pachisi is a 4-arm cross race with cowrie shells.",
+            historyAndOrigin: "Known as the royal 'National Game of India' ('Pachis' = 25) and played by Emperor Akbar at Fatehpur Sikri, Pachisi uses 6 cowrie shells on a 4-arm cruciform board with Castle safe squares and the central Charkoni.",
             howToPlaySteps: [
-                "Setup: Player (Gold) and AI (Sapphire) race around the 36-step cruciform Charkoni circuit.",
-                "Cowrie Throw: Tap Roll to cast cowries (scoring 2, 3, 4, 6, 10, or 25 'Pachis').",
-                "Safe Castles: Highlighted castle squares along the arms protect pieces from capture.",
-                "Victory: First player to reach square 36 (central Charkoni) wins."
+                "Six Cowrie Shells: 0 mouths up = 25 (bonus roll), 1 up = 10 (bonus roll), 2–5 up = 2–5, 6 up = 6 (bonus roll).",
+                "Grace Entry: Roll a 6, 10, or 25 to exit the central Charkoni onto square 1.",
+                "Safe Castles & Captures: Marked Castle squares protect from capture; landing on an opponent elsewhere sends them back to Charkoni and grants a bonus roll.",
+                "Victory: First player to return to square 68 (central Charkoni) on an exact throw wins."
             ],
             strategies: [
                 "Aim to land on safe Charkoni castle squares during mid-race.",
@@ -500,12 +500,12 @@ public extension IndianCatalog {
         ),
         "dayakattai": IndianGameGuide(
             id: "dayakattai",
-            historyAndOrigin: "A beloved South Indian (Tamil Nadu) cross-race game played with a pair of heavy brass 4-sided long dice called 'Dayam', where rolling 1 (Dayam), 5, 6, or 12 unlocks rapid bonus momentum.",
+            historyAndOrigin: "A beloved South Indian (Tamil Nadu) spiral-board race game played on a 7×7 (49-square) grid with a pair of 4-sided brass long dice marked 0, 1, 2, 3. Rolling 1 (Daayam), 5, 6, or 12 (double-zero) grants bonus rolls.",
             howToPlaySteps: [
-                "Setup: Race your Gold token around the 36-square cross circuit against Sapphire.",
-                "Brass Dice: Tap Roll to cast Dayakattai throws (1 Dayam, 2, 3, 4, 5, 6, or 12).",
-                "Safe Malai: Marked gold squares along the cross serve as safe rests.",
-                "Victory: Reach square 36 first to win."
+                "Setup: Each player starts with 4 pieces in reserve off the 7×7 spiral board.",
+                "Brass Dice: Roll the two 4-sided stick dice ({0,1,2,3} each). Rolling 1 (Daayam), 5, 6, or 12 (0+0) grants an extra roll.",
+                "Entry & Safe X Squares: A roll of 1 (Daayam) is required to enter a piece onto your side-center start square. Marked X squares are safe from capture.",
+                "Capturing & Pazham: Landing on a single rival outside an X square sends it back to reserve. First to bring all pieces to the central Pazham square wins."
             ],
             strategies: [
                 "Use 12-rolls to leap entire cross arms in a single turn.",

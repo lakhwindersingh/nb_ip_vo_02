@@ -39,6 +39,9 @@ public enum VisualLoopValidators {
         var errors: [String] = []
         let rows = grid.count
         let cols = rows > 0 ? grid[0].count : 0
+        guard rows > 0, cols > 0, rowClues.count == rows, colClues.count == cols else {
+            return ValidationResult(valid: false, errors: ["Nonogram grid/clue dimensions mismatch."])
+        }
         for r in 0..<rows {
             let expected = rowClues[r].isEmpty ? [0] : rowClues[r]
             if runLengths(grid[r]) != expected { errors.append("row \(r) run mismatch") }
@@ -174,10 +177,20 @@ public enum VisualLoopValidators {
         var adj: [GridCoord: Set<GridCoord>] = Dictionary(uniqueKeysWithValues: islands.keys.map { ($0, []) })
         var horiz: [(r: Int, c1: Int, c2: Int)] = []
         var vert: [(c: Int, r1: Int, r2: Int)] = []
+        var seenEdges = Set<GridEdge>()
 
         for br in bridges {
             guard islands[br.a] != nil, islands[br.b] != nil else {
                 errors.append("bridge references unknown island")
+                continue
+            }
+            if br.a == br.b {
+                errors.append("self-loop bridge at \(br.a)")
+                continue
+            }
+            let edge = GridEdge(br.a, br.b)
+            if !seenEdges.insert(edge).inserted {
+                errors.append("duplicate bridge between \(br.a) and \(br.b)")
                 continue
             }
             if br.count != 1 && br.count != 2 { errors.append("bridge count must be 1 or 2") }
@@ -185,15 +198,23 @@ public enum VisualLoopValidators {
                 errors.append("bridge must be orthogonal")
                 continue
             }
+            if br.a.row == br.b.row {
+                let c1 = min(br.a.col, br.b.col), c2 = max(br.a.col, br.b.col)
+                if islands.keys.contains(where: { $0.row == br.a.row && $0.col > c1 && $0.col < c2 }) {
+                    errors.append("bridge jumps over intermediate island on row \(br.a.row)")
+                }
+                horiz.append((br.a.row, c1, c2))
+            } else {
+                let r1 = min(br.a.row, br.b.row), r2 = max(br.a.row, br.b.row)
+                if islands.keys.contains(where: { $0.col == br.a.col && $0.row > r1 && $0.row < r2 }) {
+                    errors.append("bridge jumps over intermediate island on col \(br.a.col)")
+                }
+                vert.append((br.a.col, r1, r2))
+            }
             degrees[br.a, default: 0] += br.count
             degrees[br.b, default: 0] += br.count
             adj[br.a, default: []].insert(br.b)
             adj[br.b, default: []].insert(br.a)
-            if br.a.row == br.b.row {
-                horiz.append((br.a.row, min(br.a.col, br.b.col), max(br.a.col, br.b.col)))
-            } else {
-                vert.append((br.a.col, min(br.a.row, br.b.row), max(br.a.row, br.b.row)))
-            }
         }
 
         for h in horiz {

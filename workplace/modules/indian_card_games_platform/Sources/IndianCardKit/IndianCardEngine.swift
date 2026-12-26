@@ -60,7 +60,8 @@ public enum GanjifaRank: Sendable, Hashable {
         case .mirRaja: return 100
         case .wazirPradhan: return 90
         case .pip(let n):
-            return polarity == .strongHigh10 ? n : (11 - n)
+            let clamped = min(max(n, 1), 10)
+            return polarity == .strongHigh10 ? clamped : (11 - clamped)
         }
     }
 }
@@ -275,6 +276,10 @@ public enum ChakraLibrary {
             }
         }
 
+        let finalNote = resolvedCardID == nil
+            ? "\(openingNote) (Short deal — Seat 1 leads.)"
+            : openingNote
+
         return ChakraMatchSpec(
             puzzleID: entry.id,
             suits: fullSuits,
@@ -282,7 +287,7 @@ public enum ChakraLibrary {
             hands: hands,
             seatCount: seats,
             isPartnership: entry.id == "chaukas_ganjifa" && seats == 4,
-            openingLeadNote: openingNote,
+            openingLeadNote: finalNote,
             openingSeat: resolvedOpeningSeat,
             openingCardID: resolvedCardID
         )
@@ -323,11 +328,13 @@ public enum HukmCommandEngine {
                 // Cannot win: slough lowest in led suit
                 return following.min(by: { $0.power < $1.power })
             }
-            // Void in led suit: slough lowest Weak-suit card
-            if let weakLow = legal.filter({ $0.suit.polarity == .weakHigh1 }).min(by: { $0.power < $1.power }) {
+            // Void in led suit: slough lowest overall card (preferring Weak-suit only on equal or lower power)
+            let overallMin = legal.min(by: { $0.power < $1.power })
+            if let weakLow = legal.filter({ $0.suit.polarity == .weakHigh1 }).min(by: { $0.power < $1.power }),
+               let minCard = overallMin, weakLow.power <= minCard.power {
                 return weakLow
             }
-            return legal.min(by: { $0.power < $1.power })
+            return overallMin
         }
 
         // Leading: prefer guaranteed Hukm card, otherwise highest court card

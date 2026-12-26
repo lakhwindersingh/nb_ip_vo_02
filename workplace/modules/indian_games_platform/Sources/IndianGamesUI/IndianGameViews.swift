@@ -336,13 +336,26 @@ public struct GraphWarBoardView: View {
                         }
                     }
                     status = dropReserve > 0 ? "AI moved. Tap an empty point to drop (\(dropReserve) left)." : "AI moved. Your turn."
+                    if dropReserve == 0 && !hasPlayerGraphMove() {
+                        markOutcome(won: false, msg: "You have no legal moves left! Loss recorded.")
+                    }
                     return
                 }
             }
         }
-        if spec.isHuntGame {
-            markOutcome(won: true, msg: "AI immobilized! Win recorded.")
+        markOutcome(won: true, msg: spec.isHuntGame ? "AI immobilized! Win recorded." : "AI has no legal moves! Win recorded.")
+    }
+
+    private func hasPlayerGraphMove() -> Bool {
+        if owners.indices.contains(where: { idx in spec.jumps.contains { $0.from == idx && owners[idx] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 } }) {
+            return true
         }
+        for u in owners.indices where owners[u] == 1 {
+            if spec.edges.contains(where: { ($0.0 == u && owners[$0.1] == 0) || ($0.1 == u && owners[$0.0] == 0) }) {
+                return true
+            }
+        }
+        return false
     }
 
     private func applyHint() {
@@ -579,7 +592,23 @@ public struct ChaturangaBoardView: View {
             status = "Captured enemy Raja! Victory recorded."
             return
         }
+        if isBareKing(isGold: false) {
+            solved = true
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
+            status = "Enemy reduced to bare Raja! Victory recorded."
+            return
+        }
         performChaturangaAI()
+    }
+
+    private func isBareKing(isGold: Bool) -> Bool {
+        var count = 0
+        for r in 0..<8 {
+            for c in 0..<8 {
+                if let p = board[r][c], p.isGold == isGold { count += 1 }
+            }
+        }
+        return count == 1
     }
 
     private func isLegalMove(piece: ChaturangaPiece, from: (Int, Int), to: (Int, Int)) -> Bool {
@@ -640,9 +669,31 @@ public struct ChaturangaBoardView: View {
             isLost = true
             if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
             status = "AI captured your Raja! Loss recorded."
+        } else if isBareKing(isGold: true) {
+            isLost = true
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
+            status = "Reduced to bare Raja! Loss recorded."
+        } else if !hasAnyChaturangaMove(isGold: true) {
+            isLost = true
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
+            status = "Stalemate — no legal moves! Loss recorded."
         } else {
             status = "Moved. AI replied."
         }
+    }
+
+    private func hasAnyChaturangaMove(isGold: Bool) -> Bool {
+        for r in 0..<8 {
+            for c in 0..<8 {
+                guard let p = board[r][c], p.isGold == isGold else { continue }
+                for tr in 0..<8 {
+                    for tc in 0..<8 {
+                        if isLegalMove(piece: p, from: (r, c), to: (tr, tc)) { return true }
+                    }
+                }
+            }
+        }
+        return false
     }
 
     private func applyChaturangaHint() {
@@ -1259,6 +1310,9 @@ public struct MancalaCarromBoardView: View {
             isSowing = false
 
             if pits.reduce(0, +) <= 4 {
+                playerScore += pits[0..<7].reduce(0, +)
+                aiScore += pits[7..<14].reduce(0, +)
+                pits = Array(repeating: 0, count: 14)
                 solved = playerScore >= aiScore; isLost = !solved
                 if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
                 status = solved ? "Pallanguzhi won! \(playerScore)-\(aiScore)" : "AI won \(aiScore)-\(playerScore)."
@@ -1270,9 +1324,23 @@ public struct MancalaCarromBoardView: View {
                     try? await Task.sleep(nanoseconds: 250_000_000)
                     if Task.isCancelled { return }
                     startSowing(from: aiPit, isPlayerTurn: false)
+                } else {
+                    playerScore += pits[0..<7].reduce(0, +)
+                    pits = Array(repeating: 0, count: 14)
+                    solved = playerScore >= aiScore; isLost = !solved
+                    if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
+                    status = solved ? "AI out of seeds! You win \(playerScore)-\(aiScore)." : "Game over \(playerScore)-\(aiScore)."
                 }
             } else {
-                status = "Your turn — tap a Gold pit to sow."
+                if !(0..<7).contains(where: { pits[$0] > 0 }) {
+                    aiScore += pits[7..<14].reduce(0, +)
+                    pits = Array(repeating: 0, count: 14)
+                    solved = playerScore >= aiScore; isLost = !solved
+                    if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
+                    status = solved ? "Out of seeds! You win \(playerScore)-\(aiScore)." : "Out of seeds! AI wins \(aiScore)-\(playerScore)."
+                } else {
+                    status = "Your turn — tap a Gold pit to sow."
+                }
             }
         }
     }

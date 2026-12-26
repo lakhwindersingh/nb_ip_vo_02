@@ -25,6 +25,7 @@ public struct ValidationResult: Sendable {
 }
 
 func checkUniqueUnit(_ values: [Int], expectedMax: Int, label: String) -> [String] {
+    guard expectedMax > 0 else { return ["\(label) grid cannot be empty."] }
     let expected = Set(1...expectedMax)
     if values.count != expectedMax || Set(values) != expected {
         return ["\(label) must contain 1–\(expectedMax) without repeats."]
@@ -35,6 +36,7 @@ func checkUniqueUnit(_ values: [Int], expectedMax: Int, label: String) -> [Strin
 public enum NumberGridValidators {
     public static func validateLatinSquare(_ grid: [[Int]]) -> ValidationResult {
         let n = grid.count
+        guard n > 0 else { return ValidationResult(valid: false, errors: ["Grid cannot be empty."]) }
         var errors: [String] = []
         for (r, row) in grid.enumerated() {
             errors.append(contentsOf: checkUniqueUnit(row, expectedMax: n, label: "Row \(r + 1)"))

@@ -785,7 +785,8 @@ public struct NonogramGameView: View {
                                         }
                                         status = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
                                     } else {
-                                        status = "Wrong shade at Row \(r + 1), Col \(c + 1) (Mistake \(mistakes)/\(maxMistakes))."
+                                        grid[r][c] = 2
+                                        status = "Wrong shade at Row \(r + 1), Col \(c + 1) — marked × (Mistake \(mistakes)/\(maxMistakes))."
                                     }
                                     return
                                 }
@@ -1080,7 +1081,8 @@ public struct SlitherlinkGameView: View {
                 }
                 status = "Game Over — \(maxMistakes)/\(maxMistakes) mistakes reached. Loss recorded."
             } else {
-                status = "Wrong edge at Row \(edge.a.row + 1), Col \(edge.a.col + 1) (Mistake \(mistakes)/\(maxMistakes))."
+                edgeStates[edge] = 2
+                status = "Wrong edge at Row \(edge.a.row + 1), Col \(edge.a.col + 1) — marked × (Mistake \(mistakes)/\(maxMistakes))."
             }
             return
         }
@@ -1418,6 +1420,7 @@ public struct HashiGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
+                    isLost = true
                     var sol: [GridEdge: Int] = [:]
                     for br in spec.solutionBridges { sol[GridEdge(br.a, br.b)] = br.count }
                     bridgeCounts = sol
@@ -1429,6 +1432,7 @@ public struct HashiGameView: View {
                     }
                     status = "Loss recorded. Bridges revealed."
                 }
+                .disabled(solved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
                 Button("Hint (\(maxHints - hintsUsed))") {
@@ -1450,6 +1454,7 @@ public struct HashiGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Check") {
+                    guard !isLost else { return }
                     let active = bridgeCounts.compactMap { edge, c -> (GridCoord, GridCoord, Int)? in
                         c > 0 ? (edge.a, edge.b, c) : nil
                     }
@@ -1464,6 +1469,7 @@ public struct HashiGameView: View {
                     }
                     status = res.valid ? RuleMessageStandard.solvedBanner(gameName: "Hashi") : (res.errors.first ?? "Check bridge counts.")
                 }
+                .disabled(solved || isLost)
                 .buttonStyle(DokusPrimaryButtonStyle(tint: solved ? .green : PuzzleDesignTokens.accentBrandLight))
             }
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
@@ -1473,8 +1479,9 @@ public struct HashiGameView: View {
 
     private func cycleHashiBridge(_ edge: GridEdge) {
         guard !solved && !isLost else { return }
-        let next = (bridgeCounts[edge, default: 0] + 1) % 3
+        let current = bridgeCounts[edge, default: 0]
         let expected = spec.solutionBridges.first(where: { GridEdge($0.a, $0.b) == edge })?.count ?? 0
+        let next = (expected == 1 && current == 1) ? 0 : (current + 1) % 3
         if next > expected {
             mistakes += 1
             if mistakes >= maxMistakes {

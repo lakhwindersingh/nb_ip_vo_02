@@ -126,17 +126,22 @@ public enum TactileLibrary {
         }
 
         // Scramble vertex positions around circle so edges cross
+        let edgeList = Array(edges).sorted { $0.u != $1.u ? $0.u < $1.u : $0.v < $1.v }
         var perm = Array(0..<count)
-        perm.shuffle(using: &rng)
-        if perm == Array(0..<count) { perm.swapAt(0, count / 2) }
-        let initial = (0..<count).map { solved[perm[$0]] }
+        var initial = solved
+        for _ in 0..<20 {
+            perm.shuffle(using: &rng)
+            if perm == Array(0..<count) { perm.swapAt(0, count / 2) }
+            initial = (0..<count).map { solved[perm[$0]] }
+            if countCrossings(positions: initial, edges: edgeList) > 0 { break }
+        }
 
         return UntangleSpec(
             puzzleID: id,
             nodeCount: count,
             initialPositions: initial,
             solvedPositions: solved,
-            edges: Array(edges).sorted { $0.u != $1.u ? $0.u < $1.u : $0.v < $1.v }
+            edges: edgeList
         )
     }
 
@@ -223,6 +228,11 @@ public enum TactileLibrary {
                     br = pick.0; bc = pick.1
                 }
             }
+            if board == target {
+                let nr = br > 0 ? br - 1 : br + 1
+                board[br][bc] = board[nr][bc]
+                board[nr][bc] = 0
+            }
             return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: board, targetGrid: target, hintSequence: [], blocks: [], exitRow: 0, exitCol: 0)
 
         case "lights_out_matrix":
@@ -246,6 +256,10 @@ public enum TactileLibrary {
                         }
                     }
                 }
+            }
+            if !grid.contains(where: { $0.contains(1) }) {
+                seq.append((0, 0))
+                for (dr, dc) in [(0,0),(1,0),(0,1)] { grid[dr][dc] ^= 1 }
             }
             return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: grid, targetGrid: empty, hintSequence: seq, blocks: [], exitRow: 0, exitCol: 0)
 

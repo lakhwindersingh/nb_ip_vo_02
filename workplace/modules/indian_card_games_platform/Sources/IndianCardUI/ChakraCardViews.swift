@@ -493,6 +493,11 @@ public struct ChakraTableView: View {
             passCurtainSeat = winSeat
         } else if settings.playMode == .vsAI && winSeat != 0 {
             runAITurns(startingAt: winSeat)
+        } else if settings.playMode == .p2pNearby && p2p.isHosting {
+            let connectedHumanSeats = p2p.connectedPeers.count + 1
+            if winSeat >= connectedHumanSeats {
+                runAITurns(startingAt: winSeat, humanLimit: connectedHumanSeats)
+            }
         }
     }
 
@@ -505,7 +510,7 @@ public struct ChakraTableView: View {
     }
 
     private func finishRound() {
-        let me = activeViewingSeat
+        let me = settings.playMode == .passAndPlay ? 0 : activeViewingSeat
         let playerTotal = spec.isPartnership ? (trickWins[me] + trickWins[(me + 2) % spec.seatCount]) : trickWins[me]
         let bestOpponent: Int
         if spec.isPartnership {
@@ -513,15 +518,20 @@ public struct ChakraTableView: View {
         } else {
             bestOpponent = (0..<spec.seatCount).filter { $0 != me }.map { trickWins[$0] }.max() ?? 0
         }
-        let won = playerTotal >= bestOpponent
-        if won { solved = true } else { isLost = true }
+        let won = playerTotal > bestOpponent
+        let tied = playerTotal == bestOpponent
+        if won || tied { solved = true } else { isLost = true }
         if !hasRecorded {
             hasRecorded = true
             let s = elapsedNow()
             frozenSecs = s
             onComplete?(won, s)
         }
-        status = won ? "Round won (\(playerTotal) vs \(bestOpponent) tricks)! Victory recorded." : "Round lost (\(playerTotal) vs \(bestOpponent) tricks)."
+        if tied {
+            status = "Round tied (\(playerTotal)–\(bestOpponent) tricks)!"
+        } else {
+            status = won ? "Round won (\(playerTotal) vs \(bestOpponent) tricks)! Victory recorded." : "Round lost (\(playerTotal) vs \(bestOpponent) tricks)."
+        }
     }
 
     private func applyHint() {

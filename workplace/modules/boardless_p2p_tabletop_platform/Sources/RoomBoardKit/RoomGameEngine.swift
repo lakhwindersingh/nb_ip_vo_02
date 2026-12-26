@@ -347,9 +347,9 @@ public enum RoomRulesEngine {
                 let opp = 1 - seat
                 let oppPlaced = next.extraData["placed\(opp)"] ?? 0
                 let oppCount = next.boardCells.filter { $0 == opp }.count
-                if oppPlaced >= 9 && oppCount < 3 {
+                if oppPlaced >= 9 && (oppCount < 3 || !hasMorrisLegalMoves(cells: next.boardCells, placed: oppPlaced, seat: opp)) {
                     next.winnerSeat = seat
-                    next.statusMessage = "Seat \(seat + 1) reduces opponent below 3 pieces and wins!"
+                    next.statusMessage = oppCount < 3 ? "Seat \(seat + 1) reduces opponent below 3 pieces and wins!" : "Opponent has no legal moves — Seat \(seat + 1) wins!"
                 } else {
                     next.currentSeat = opp
                     next.statusMessage = "Piece captured! Seat \(opp + 1)'s turn."
@@ -373,9 +373,14 @@ public enum RoomRulesEngine {
                 next.statusMessage = "Mill formed! Tap an opponent piece to remove."
             } else {
                 let opp = 1 - seat
-                next.currentSeat = opp
                 let oppPlaced = next.extraData["placed\(opp)"] ?? 0
-                next.statusMessage = oppPlaced < 9 ? "Seat \(opp + 1): Place a piece." : "Seat \(opp + 1): Slide a piece."
+                if oppPlaced >= 9 && !hasMorrisLegalMoves(cells: next.boardCells, placed: oppPlaced, seat: opp) {
+                    next.winnerSeat = seat
+                    next.statusMessage = "Opponent blocked with no legal moves — Seat \(seat + 1) wins!"
+                } else {
+                    next.currentSeat = opp
+                    next.statusMessage = oppPlaced < 9 ? "Seat \(opp + 1): Place a piece." : "Seat \(opp + 1): Slide a piece."
+                }
             }
             return .success(next)
 
@@ -532,9 +537,14 @@ public enum RoomRulesEngine {
             else { next.boardCells[to] = piece }
             let opp = 1 - seat
             let oppHasPieces = next.boardCells.contains { opp == 0 ? $0 > 0 : $0 < 0 }
-            if !oppHasPieces {
+            let oppCanMove = oppHasPieces && (0..<64).contains { idx in
+                let p = next.boardCells[idx]
+                guard (opp == 0 && p > 0) || (opp == 1 && p < 0) else { return false }
+                return !checkersMoves(cells: next.boardCells, from: idx, seat: opp).isEmpty
+            }
+            if !oppCanMove {
                 next.winnerSeat = seat
-                next.statusMessage = "Seat \(seat + 1) captures all opponent pieces and wins!"
+                next.statusMessage = oppHasPieces ? "Opponent has no legal moves — Seat \(seat + 1) wins!" : "Seat \(seat + 1) captures all opponent pieces and wins!"
             } else {
                 next.currentSeat = opp
                 next.statusMessage = "Seat \(opp + 1)'s turn."
@@ -547,7 +557,14 @@ public enum RoomRulesEngine {
                 let d2 = roll % 10 > 0 ? roll % 10 : Int.random(in: 1...6)
                 next.lastDice = d1 == d2 ? [d1, d1, d1, d1] : [d1, d2]
                 next.extraData["needsRoll"] = 0
-                next.statusMessage = "Seat \(seat + 1) rolled \(d1) & \(d2)."
+                if !hasBackgammonLegalMoves(snapshot: next) {
+                    next.lastDice = []
+                    next.currentSeat = 1 - seat
+                    next.extraData["needsRoll"] = 1
+                    next.statusMessage = "Seat \(seat + 1) rolled \(d1) & \(d2) with no legal moves. Seat \(next.currentSeat + 1)'s turn."
+                } else {
+                    next.statusMessage = "Seat \(seat + 1) rolled \(d1) & \(d2)."
+                }
                 return .success(next)
             }
             guard let to = move.to, !next.lastDice.isEmpty else {
@@ -574,8 +591,9 @@ public enum RoomRulesEngine {
                         return .failure(.invalidMove("Move all checkers to home quadrant before bearing off."))
                     }
                     if let exact = next.lastDice.firstIndex(of: diff) { usedDie = exact }
-                    else if let higher = next.lastDice.firstIndex(where: { $0 >= diff }) { usedDie = higher }
-                    else { return .failure(.invalidMove("No die available to bear off.")) }
+                    else if !hasHigherBackgammonChecker(cells: next.boardCells, from: from, seat: seat),
+                            let higher = next.lastDice.firstIndex(where: { $0 >= diff }) { usedDie = higher }
+                    else { return .failure(.invalidMove("No legal die available to bear off from this point.")) }
                     next.boardCells[from] -= dir
                     next.extraData[offKey] = (next.extraData[offKey] ?? 0) + 1
                     next.lastDice.remove(at: usedDie)
@@ -604,7 +622,8 @@ public enum RoomRulesEngine {
                 next.boardCells[to] += dir
             }
             next.lastDice.remove(at: usedDie)
-            if next.lastDice.isEmpty {
+            if next.lastDice.isEmpty || !hasBackgammonLegalMoves(snapshot: next) {
+                next.lastDice = []
                 next.currentSeat = 1 - seat
                 next.extraData["needsRoll"] = 1
                 next.statusMessage = "Seat \(next.currentSeat + 1)'s turn — roll dice."
@@ -930,6 +949,34 @@ public enum RoomRulesEngine {
         } else {
             return (6..<24).allSatisfy { cells[$0] >= 0 }
         }
+    }
+
+    private static func hasHigherBackgammonChecker(cells: [Int], from: Int, seat: Int) -> Bool {
+        if seat == 0 {
+            return (18..<from).contains { cells[$0] > 0 }
+        } else {
+            return ((from + 1)...5).contains { cells[$0] < 0 }
+        }
+    }
+
+    private static func hasBackgammonLegalMoves(snapshot: RoomStateSnapshot) -> Bool {
+        let seat = snapshot.currentSeat
+        if (snapshot.extraData["bar\(seat)"] ?? 0) > 0 {
+            return !legalTargets(in: snapshot, from: nil).isEmpty
+        }
+        return (0..<24).contains { !legalTargets(in: snapshot, from: $0).isEmpty }
+    }
+
+    private static func hasMorrisLegalMoves(cells: [Int], placed: Int, seat: Int) -> Bool {
+        if placed < 9 { return cells.contains(-1) }
+        let count = cells.filter { $0 == seat }.count
+        if count == 3 { return cells.contains(-1) }
+        for idx in 0..<24 where cells[idx] == seat {
+            if RoomBoardLayouts.morrisAdjacency[idx].contains(where: { cells[$0] == -1 }) {
+                return true
+            }
+        }
+        return false
     }
 }
 

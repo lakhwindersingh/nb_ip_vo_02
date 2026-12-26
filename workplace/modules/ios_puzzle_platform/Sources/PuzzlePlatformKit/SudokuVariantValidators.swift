@@ -25,11 +25,12 @@ public enum SudokuVariantValidators {
     }
 
     public static func validateJigsawSudoku(grid: [[Int]], regions: [[GridCoord]]) -> ValidationResult {
+        let n = grid.count
         var errors = NumberGridValidators.validateLatinSquare(grid).errors
-        if regions.count != 9 { errors.append("expected 9 irregular regions") }
+        if regions.count != n { errors.append("expected \(n) irregular regions") }
         for (idx, cells) in regions.enumerated() {
             let vals = cells.map { grid[$0.row][$0.col] }
-            errors.append(contentsOf: checkUniqueUnit(vals, expectedMax: 9, label: "region \(idx)"))
+            errors.append(contentsOf: checkUniqueUnit(vals, expectedMax: n, label: "region \(idx)"))
         }
         return ValidationResult(valid: errors.isEmpty, errors: errors)
     }

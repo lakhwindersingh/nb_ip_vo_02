@@ -752,6 +752,8 @@ public struct TactileGridBoardView: View {
         case "peg_solitaire":
             if let sel = selectedCell {
                 selectedCell = nil
+                if sel == (r, c) { return }
+                if grid[r][c] == 1 { selectedCell = (r, c); return }
                 let dr = r - sel.0, dc = c - sel.1
                 if (abs(dr) == 2 && dc == 0) || (abs(dc) == 2 && dr == 0),
                    grid[sel.0][sel.1] == 1, grid[sel.0 + dr/2][sel.1 + dc/2] == 1, grid[r][c] == 0 {
@@ -775,10 +777,8 @@ public struct TactileGridBoardView: View {
             if stepCount == spec.rows * spec.cols { winGrid("Full Knight's Tour! Win recorded.") }
 
         case "laser_mirror_grid":
-            guard !(r == 0 && c == 0), grid[r][c] != 9, grid[r][c] != -1 else { return }
-            if grid[r][c] == 1 { grid[r][c] = 2 }
-            else if grid[r][c] == 2 { grid[r][c] = 1 }
-            else { grid[r][c] = 1 }
+            guard grid[r][c] == 1 || grid[r][c] == 2 else { return }
+            grid[r][c] = (grid[r][c] == 1) ? 2 : 1
             let ray = traceLaserRay()
             if ray.hitSensor {
                 winGrid("Beam hit target sensor! Advancing to next stage...")
@@ -1074,6 +1074,8 @@ public struct TransferBoardView: View {
         boatOnLeft.toggle()
         let unattended = boatOnLeft ? rightBank : leftBank
         for (a, b) in spec.conflictPairs where unattended.contains(a) && unattended.contains(b) {
+            if fromLeft { rightBank.remove(idx); leftBank.insert(idx) } else { leftBank.remove(idx); rightBank.insert(idx) }
+            boatOnLeft.toggle()
             recordMistake("\(spec.passengerNames[a]) & \(spec.passengerNames[b]) left unattended!")
             return
         }
@@ -1085,7 +1087,9 @@ public struct TransferBoardView: View {
         boatOnLeft.toggle()
         let unattended = boatOnLeft ? rightBank : leftBank
         for (a, b) in spec.conflictPairs where unattended.contains(a) && unattended.contains(b) {
+            boatOnLeft.toggle()
             recordMistake("\(spec.passengerNames[a]) & \(spec.passengerNames[b]) left unattended!")
+            return
         }
     }
 

@@ -75,9 +75,9 @@ public enum EntitlementTier: String, Sendable, Codable {
 
 public actor StoreKit2EntitlementService {
     public static let proProductIDs: [String] = [
-        "com.neutronbinary.dokus.pro.monthly",
-        "com.neutronbinary.dokus.pro.annual",
-        "com.neutronbinary.dokus.pro.lifetime",
+        "com.neutronbinary.udokus.pro.monthly",
+        "com.neutronbinary.udokus.pro.annual",
+        "com.neutronbinary.udokus.pro.lifetime",
     ]
 
     private var tier: EntitlementTier
@@ -157,7 +157,7 @@ public actor StoreKit2EntitlementService {
                 }
                 tier = .pro
                 await transaction.finish()
-                return (.pro, "Payment verified — Dokus Pro is now active!")
+                return (.pro, "Payment verified — Udokus Pro is now active!")
             case .pending:
                 return (tier, "Payment pending approval — Pro will activate automatically once approved.")
             case .userCancelled:

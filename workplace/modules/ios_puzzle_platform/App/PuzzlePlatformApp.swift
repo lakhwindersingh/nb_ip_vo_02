@@ -25,7 +25,7 @@ final class AppAccessState: ObservableObject {
                     self.entitlement = newTier
                     if newTier == .pro {
                         self.paywallReason = nil
-                        self.purchaseStatusMessage = "Payment verified — Dokus Pro activated!"
+                        self.purchaseStatusMessage = "Payment verified — Udokus Pro activated!"
                     }
                 }
             }
@@ -80,7 +80,7 @@ final class AppAccessState: ObservableObject {
             self.entitlement = tier
             self.isProcessingPurchase = false
             self.purchaseStatusMessage = tier == .pro
-                ? "Purchases restored — Dokus Pro active!"
+                ? "Purchases restored — Udokus Pro active!"
                 : "No active Pro purchase found."
             if tier == .pro {
                 self.paywallReason = nil
@@ -149,7 +149,7 @@ struct DokusSplashView: View {
                     .padding(.horizontal, 24)
 
                 VStack(spacing: 6) {
-                    Text("Dokus")
+                    Text("Udokus")
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                     Text("No-Guessing Logic Puzzles")
@@ -183,7 +183,7 @@ struct TierPaywallSheet: View {
             Image(systemName: "crown.fill")
                 .font(.system(size: 48))
                 .foregroundStyle(.yellow)
-            Text("Dokus Pro")
+            Text("Udokus Pro")
                 .font(.title2.bold())
             Text(message)
                 .font(.body)
@@ -235,7 +235,7 @@ struct TierPaywallSheet: View {
             .font(.footnote.weight(.medium))
             .foregroundStyle(.secondary)
 
-            Text("Dokus • by Neutron Binary")
+            Text("Udokus • by Neutron Binary")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.top, 4)
@@ -345,7 +345,7 @@ struct DiscoverPuzzlesView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 10) {
-                DokusTabBanner(title: "Dokus", subtitle: "No-Guessing Logic • by Neutron Binary")
+                DokusTabBanner(title: "Udokus", subtitle: "No-Guessing Logic • by Neutron Binary")
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -660,8 +660,8 @@ struct RulesAndTutorialsView: View {
                             LegalDocumentView(
                                 title: "Privacy Policy",
                                 sections: [
-                                    ("1. On-Device Architecture", "Dokus is engineered around local, on-device processing. Your puzzle boards, solve timers, daily streaks, and voice or camera inputs remain on your device by default."),
-                                    ("2. Data We Do Not Collect", "No raw voice transcripts leave your device (Siri App Intents & Gemini App Functions run locally). No camera or screenshot OCR images are uploaded to cloud servers. Dokus contains zero third-party ad SDKs or cross-app tracking."),
+                                    ("1. On-Device Architecture", "Udokus is engineered around local, on-device processing. Your puzzle boards, solve timers, daily streaks, and voice or camera inputs remain on your device by default."),
+                                    ("2. Data We Do Not Collect", "No raw voice transcripts leave your device (Siri App Intents & Gemini App Functions run locally). No camera or screenshot OCR images are uploaded to cloud servers. Udokus contains zero third-party ad SDKs or cross-app tracking."),
                                     ("3. On-Device PII Redaction", "Before any OCR caption or diagnostic note is stored locally, PrivacyRedactor automatically strips email addresses and phone numbers on-device."),
                                     ("4. Optional Permissions", "Camera/Photos (only for scanning physical puzzles), Calendar/Reminders (only for scheduling 5-minute daily logic breaks), and Siri/Assistant (only for hands-free discovery and hints)."),
                                     ("5. Local Storage & StoreKit 2", "Game state, pencilmarks, Win:Loss history, and daily 3-play quotas are stored locally. Pro purchases are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details."),
@@ -681,13 +681,13 @@ struct RulesAndTutorialsView: View {
                             LegalDocumentView(
                                 title: "Disclaimers & Terms",
                                 sections: [
-                                    ("1. Third-Party Trademarks & Portals", "KenKen® / CalcuDoku, The New York Times (Pips, Wordle, Connections), Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Dokus and Neutron Binary are not affiliated with, endorsed by, or sponsored by these publishers."),
+                                    ("1. Third-Party Trademarks & Portals", "KenKen® / CalcuDoku, The New York Times (Pips, Wordle, Connections), Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Udokus and Neutron Binary are not affiliated with, endorsed by, or sponsored by these publishers."),
                                     ("2. External Links", "External portal links open in your system browser and are governed by each provider's own terms and privacy policies."),
                                     ("3. Gameplay & OCR Accuracy", "Built-in puzzles, validators, and AI Tutorial Coach hints are deterministically verified. Always review OCR-scanned clues in the diff review sheet before solving."),
-                                    ("4. Free & Pro Tier Terms", "Free Tier includes core games with up to 3 plays per game per day. Dokus Pro unlocks all 21 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
-                                    ("5. As-Is Warranty Disclaimer", "Dokus is provided \"AS IS\" and \"AS AVAILABLE\" without express or implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted error-free operation."),
-                                    ("6. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data, solve history, or device functionality arising from use of Dokus."),
-                                    ("7. Indemnification & Governing Law", "You agree to use Dokus solely for lawful personal entertainment and cognitive training and indemnify Neutron Binary against claims arising from misuse.")
+                                    ("4. Free & Pro Tier Terms", "Free Tier includes core games with up to 3 plays per game per day. Udokus Pro unlocks all 21 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
+                                    ("5. As-Is Warranty Disclaimer", "Udokus is provided \"AS IS\" and \"AS AVAILABLE\" without express or implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted error-free operation."),
+                                    ("6. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data, solve history, or device functionality arising from use of Udokus."),
+                                    ("7. Indemnification & Governing Law", "You agree to use Udokus solely for lawful personal entertainment and cognitive training and indemnify Neutron Binary against claims arising from misuse.")
                                 ]
                             )
                         } label: {
@@ -705,9 +705,9 @@ struct RulesAndTutorialsView: View {
                         LegalDocumentView(
                             title: "Compliance & Accessibility",
                             sections: [
-                                ("WCAG AA & AAA Modes", "Dokus supports WCAG AA (>= 4.5:1) by default and a one-tap AAA High-Contrast mode (>= 7.0:1) on number grids, with 44pt–48pt interactive tap targets."),
+                                ("WCAG AA & AAA Modes", "Udokus supports WCAG AA (>= 4.5:1) by default and a one-tap AAA High-Contrast mode (>= 7.0:1) on number grids, with 44pt–48pt interactive tap targets."),
                                 ("Voice & Silent Headset Policy", "Supports hands-free Siri discovery and silent AirPods/Bluetooth chime mode for distraction-free focus."),
-                                ("Publisher Attribution", "Dokus v1.0 • © 2026 Neutron Binary. All core documentation is maintained under workplace/docs/.")
+                                ("Publisher Attribution", "Udokus v1.0 • © 2026 Neutron Binary. All core documentation is maintained under workplace/docs/.")
                             ]
                         )
                     }
@@ -728,7 +728,7 @@ struct RulesAndTutorialsView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                     HStack {
-                        Text("Dokus v1.0")
+                        Text("Udokus v1.0")
                             .font(.system(.caption, design: .rounded).weight(.semibold))
                         Spacer()
                         Text("by Neutron Binary")

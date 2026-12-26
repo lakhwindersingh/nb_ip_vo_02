@@ -586,7 +586,7 @@ struct RulesAndTutorialsView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Puzzle Background & Heritage")
                                     .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                Text("\(entry.tagline) — \(entry.whyPeopleLikeIt)")
+                                Text("\(entry.name) — \(entry.vibes.map(\.displayName).joined(separator: ", ")) • Grids: \(entry.typicalGridSizes.joined(separator: ", "))")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }

@@ -655,7 +655,9 @@ struct RulesAndTutorialsView: View {
                                     ("2. External Links", "External portal links open in your system browser and are governed by each provider's own terms and privacy policies."),
                                     ("3. Gameplay & OCR Accuracy", "Built-in puzzles, validators, and AI Tutorial Coach hints are deterministically verified. Always review OCR-scanned clues in the diff review sheet before solving."),
                                     ("4. Free & Pro Tier Terms", "Free Tier includes core games with up to 3 plays per game per day. Dokus Pro unlocks all 21 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
-                                    ("5. Limitation of Liability", "Dokus is provided \"as is\" for entertainment and cognitive training without warranties of uninterrupted availability.")
+                                    ("5. As-Is Warranty Disclaimer", "Dokus is provided \"AS IS\" and \"AS AVAILABLE\" without express or implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted error-free operation."),
+                                    ("6. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data, solve history, or device functionality arising from use of Dokus."),
+                                    ("7. Indemnification & Governing Law", "You agree to use Dokus solely for lawful personal entertainment and cognitive training and indemnify Neutron Binary against claims arising from misuse.")
                                 ]
                             )
                         } label: {

@@ -86,6 +86,9 @@ public struct NumberGridGameView: View {
     public let spec: NumberPuzzleSpec
     public let onComplete: ((Bool, Int) -> Void)?
 
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     @State private var grid: [[Int]]
     @State private var undoStack: [[[Int]]] = []
     @State private var notes: [[Set<Int>]]
@@ -188,8 +191,19 @@ public struct NumberGridGameView: View {
         self.kakuroClueByCoord = Dictionary(uniqueKeysWithValues: spec.kakuroClues.map { ($0.coord, $0) })
     }
 
+    private var isRegularWidth: Bool {
+        horizontalSizeClass == .regular
+    }
+
+    private var adaptiveAccent: Color {
+        colorScheme == .dark ? PuzzleDesignTokens.accentBrandDark : PuzzleDesignTokens.accentBrandLight
+    }
+
     private var cellSize: CGFloat {
-        spec.size >= 9 ? 36 : (spec.size >= 5 ? 52 : 62)
+        if isRegularWidth {
+            return spec.size >= 9 ? 64 : (spec.size >= 5 ? 80 : 96)
+        }
+        return spec.size >= 9 ? 36 : (spec.size >= 5 ? 52 : 62)
     }
 
     private var canEditSelectedCell: Bool {
@@ -462,12 +476,13 @@ public struct NumberGridGameView: View {
                         } else {
                             Text("\(val)")
                                 .font(.system(size: spec.size >= 9 ? 16 : 22, weight: isGiven ? .bold : .medium, design: .monospaced))
-                                .foregroundStyle(isGiven ? .primary : PuzzleDesignTokens.accentBrandLight)
+                                .font(.system(size: isRegularWidth ? 26 : 16, weight: isGiven ? .bold : .semibold, design: .rounded))
+                                .foregroundStyle(isGiven ? .primary : adaptiveAccent)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
                     } else if !notes[row][col].isEmpty {
                         Text(notes[row][col].sorted().map(String.init).joined())
-                            .font(.system(size: 9, design: .monospaced))
+                            .font(.system(size: isRegularWidth ? 13 : 9, design: .monospaced))
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
@@ -475,19 +490,19 @@ public struct NumberGridGameView: View {
                 .frame(width: cellSize, height: cellSize)
                 .contentShape(Rectangle())
                 .dokus3DTile(
-                    cornerRadius: 6,
-                    borderColor: isSelected ? PuzzleDesignTokens.accentBrandLight : Color.primary.opacity(highContrast ? 0.85 : 0.30),
+                    cornerRadius: isRegularWidth ? 10 : 6,
+                    borderColor: isSelected ? adaptiveAccent : Color.primary.opacity(highContrast ? 0.85 : 0.30),
                     borderWidth: isSelected ? 2.5 : 1,
                     depth: 1.5
                 )
-                .shadow(color: isSelected ? PuzzleDesignTokens.accentBrandLight.opacity(0.28) : .clear, radius: isSelected ? 3 : 0, x: 0, y: 1)
+                .shadow(color: isSelected ? adaptiveAccent.opacity(0.35) : .clear, radius: isSelected ? 4 : 0, x: 0, y: 1)
             }
             .buttonStyle(.plain)
         }
     }
 
     private func cellBackground(row: Int, col: Int, isGiven: Bool, isSelected: Bool) -> Color {
-        if isSelected { return PuzzleDesignTokens.accentBrandLight.opacity(0.22) }
+        if isSelected { return adaptiveAccent.opacity(colorScheme == .dark ? 0.30 : 0.22) }
         if spec.puzzleID == "sudoku_x" && (row == col || row + col == 8) {
             return Color.blue.opacity(0.10)
         }
@@ -738,6 +753,9 @@ private extension Color {
 public struct NonogramGameView: View {
     public let spec: NonogramSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     @State private var grid: [[Int]]
     @State private var status = "Tap cells to shade; tap again to mark X."
     @State private var solved = false

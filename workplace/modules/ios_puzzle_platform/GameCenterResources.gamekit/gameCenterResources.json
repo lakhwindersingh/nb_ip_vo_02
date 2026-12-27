@@ -3,6 +3,25 @@
     "version" : "2024-11-15"
   },
   "resources" : {
+    "gameActivities" : [
+      {
+        "archived" : false,
+        "maximumPlayersCount" : 10,
+        "minimumPlayersCount" : 1,
+        "playStyle" : null,
+        "properties" : {
 
+        },
+        "referenceName" : "GameCounter",
+        "supportsPartyCode" : true,
+        "vendorIdentifier" : "GameCounter"
+      }
+    ],
+    "gameActivityDefaultImages" : {
+      "GameCounter" : {
+        "localID" : "GameCounter",
+        "url" : "GameActivityImage-GameCounter.png"
+      }
+    }
   }
 }

@@ -258,10 +258,14 @@ public struct Dokus3DTileModifier: ViewModifier {
 
 /// Editorial compact glassy button styles for Dokus.
 public struct DokusPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
 
     public func makeBody(configuration: Configuration) -> some View {
+        let resolvedTint = (colorScheme == .dark && tint == PuzzleDesignTokens.accentBrandLight)
+            ? Color(red: 0.14, green: 0.45, blue: 0.78)
+            : tint
         configuration.label
             .font(.footnote.weight(.semibold))
             .lineLimit(1)
@@ -270,11 +274,12 @@ public struct DokusPrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, 6)
             .frame(minHeight: 36)
             .foregroundStyle(.white)
-            .modifier(DokusGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
+            .modifier(DokusGlassSurface(tint: resolvedTint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
 public struct DokusSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public var isActive: Bool
     public init(tint: Color = PuzzleDesignTokens.accentBrandLight, isActive: Bool = false) {
@@ -283,6 +288,19 @@ public struct DokusSecondaryButtonStyle: ButtonStyle {
     }
 
     public func makeBody(configuration: Configuration) -> some View {
+        let isDark = colorScheme == .dark
+        let surfaceTint: Color = {
+            if !isDark { return tint }
+            if tint == .red { return Color(red: 0.98, green: 0.42, blue: 0.42) }
+            if tint == PuzzleDesignTokens.accentBrandLight { return PuzzleDesignTokens.accentBrandDark }
+            return tint
+        }()
+        let labelColor: Color = {
+            if isActive { return isDark ? Color(red: 0.04, green: 0.08, blue: 0.14) : .white }
+            if !isDark { return tint }
+            if tint == .red { return Color(red: 1.0, green: 0.56, blue: 0.56) }
+            return Color(red: 0.90, green: 0.96, blue: 1.0)
+        }()
         configuration.label
             .font(.caption.weight(.semibold))
             .lineLimit(1)
@@ -290,22 +308,26 @@ public struct DokusSecondaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
             .frame(minHeight: 32)
-            .foregroundStyle(isActive ? .white : tint)
-            .modifier(DokusGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
+            .foregroundStyle(labelColor)
+            .modifier(DokusGlassSurface(tint: surfaceTint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
 public struct DokusKeypadButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public init(tint: Color = PuzzleDesignTokens.accentBrandLight) { self.tint = tint }
 
     public func makeBody(configuration: Configuration) -> some View {
+        let resolvedTint = (colorScheme == .dark && tint == PuzzleDesignTokens.accentBrandLight)
+            ? Color(red: 0.14, green: 0.45, blue: 0.78)
+            : tint
         configuration.label
             .font(.subheadline.monospacedDigit().weight(.semibold))
             .padding(.horizontal, 4)
             .padding(.vertical, 4)
             .frame(maxWidth: .infinity, minHeight: 36, maxHeight: 38)
             .foregroundStyle(.white)
-            .modifier(DokusGlassSurface(tint: tint, cornerRadius: 9, isFilled: true, isPressed: configuration.isPressed))
+            .modifier(DokusGlassSurface(tint: resolvedTint, cornerRadius: 9, isFilled: true, isPressed: configuration.isPressed))
     }
 }

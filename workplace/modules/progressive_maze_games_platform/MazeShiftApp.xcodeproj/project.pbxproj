@@ -250,7 +250,7 @@
 
 /* Begin XCConfigurationList section */
 		B70000010000000000000001 /* Build configuration list for PBXProject "MazeShiftApp" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				BB0000010000000000000001 /* Debug */,
 				BB0000020000000000000001 /* Release */,
@@ -259,7 +259,7 @@
 			defaultConfigurationName = Debug;
 		};
 		B70000020000000000000001 /* Build configuration list for PBXNativeTarget "MazeShiftApp" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				BB0000030000000000000001 /* Debug */,
 				BB0000040000000000000001 /* Release */,

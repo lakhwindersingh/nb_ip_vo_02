@@ -1,7 +1,7 @@
 import Foundation
 
 /// Deterministic SplitMix64 generator for reproducible progressive maze stages.
-public struct MazeSeedRNG: Sendable {
+public struct MazeSeedRNG: Codable, Sendable {
     private var state: UInt64
 
     public init(seed: UInt64) {

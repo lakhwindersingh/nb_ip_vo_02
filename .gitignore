@@ -6,3 +6,4 @@
 .env
 .env.*
 *.env
+/workplace/modules/progressive_maze_games_platform/.build/

@@ -407,6 +407,20 @@ struct PasaCowrieRulesHistoryView: View {
 
                     Section {
                         HStack {
+                            Text("Tier Mode (Testing)")
+                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            Spacer()
+                            Picker("Tier", selection: $access.entitlement) {
+                                Text("Free (3/day)").tag(EntitlementTier.free)
+                                Text("Pro (All 20)").tag(EntitlementTier.pro)
+                            }
+                            .pickerStyle(.segmented)
+                            .frame(maxWidth: 190)
+                        }
+                        .modifier(PasaCowrieStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                        HStack {
                             Spacer()
                             Image("NeutronBinaryLogoHorizontal")
                                 .resizable()

@@ -5,7 +5,7 @@ import SiriFoundationKit
 
 @MainActor
 final class AppAccessState: ObservableObject {
-    @Published var entitlement: EntitlementTier = .pro
+    @Published var entitlement: EntitlementTier = .free
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var paywallReason: String? = nil
@@ -648,22 +648,6 @@ struct RulesAndTutorialsView: View {
                             ]
                         )
                     }
-                    HStack {
-                        Text("Tier Mode (Testing)")
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                        Spacer()
-                        Picker("Tier", selection: $access.entitlement) {
-                            Text("Free (3/day)").tag(EntitlementTier.free)
-                            Text("Pro (All 21)").tag(EntitlementTier.pro)
-                        }
-                        .pickerStyle(.segmented)
-                        .frame(maxWidth: 190)
-                    }
-                    .modifier(DokusStripedCardChrome(index: 0))
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-
                     HStack {
                         Text("Udokus v1.0")
                             .font(.system(.caption, design: .rounded).weight(.semibold))

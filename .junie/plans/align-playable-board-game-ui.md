@@ -184,7 +184,7 @@ Chaturanga uses polished, top-down coin-style piece artwork generated with Comfy
 - Derive Gold/Sapphire and light/dark variants from each generated master so the player/opponent silhouettes remain exactly matched.
 - Keep existing asset names and game behavior; validate image/asset metadata, package tests, simulator build, and diff cleanliness.
 
-### * Step 19: Extend coin-style artwork across remaining PasaCowrie pieces
+### ✓ Step 19: Extend coin-style artwork across remaining PasaCowrie pieces
 Suitable non-Chaturanga game pieces follow the polished coin-art standard without erasing game-specific identity or converting functional board objects into tokens.
 
 - Audit in-game piece usage and existing art; retain coin-style pieces that already satisfy the standard and identify only verified gaps.

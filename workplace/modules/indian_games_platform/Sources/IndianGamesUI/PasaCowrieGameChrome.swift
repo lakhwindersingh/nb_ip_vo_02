@@ -78,6 +78,46 @@ public struct PasaCowrieGameplayStatPanel<Content: View>: View {
     }
 }
 
+public struct PasaCowrieThrowResultView: View {
+    public let faces: [Bool]
+    public let result: String
+
+    public init(faces: [Bool], result: String) {
+        self.faces = faces
+        self.result = result
+    }
+
+    private var mouthUpCount: Int { faces.filter { $0 }.count }
+
+    public var body: some View {
+        HStack(spacing: 5) {
+            Text("Throw")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary)
+
+            HStack(spacing: 1) {
+                ForEach(Array(faces.enumerated()), id: \.offset) { _, mouthUp in
+                    Image("InGame_Cowrie")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 19, height: 22)
+                        .rotationEffect(.degrees(mouthUp ? 0 : 180))
+                        .accessibilityHidden(true)
+                }
+            }
+
+            Text(result)
+                .font(.caption2.monospacedDigit().weight(.bold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Cowrie throw")
+        .accessibilityValue("\(mouthUpCount) mouth up, \(faces.count - mouthUpCount) mouth down. Result \(result).")
+    }
+}
+
 public struct PasaCowrieGameplayActionRow<Content: View>: View {
     private let content: Content
 

@@ -92,3 +92,33 @@ import Testing
     let service = StoreKit2EntitlementService()
     #expect(await service.currentTier() == .free)
 }
+
+@Test func privacyAndDisclaimersInvariants() {
+    let registry = ChakraLegalRegistry.shared
+    #expect(registry.sections.count >= 8)
+
+    let privacySections = registry.sections(for: .privacy)
+    #expect(privacySections.count >= 3)
+    let allPrivacyText = privacySections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allPrivacyText.contains("zero telemetry") || allPrivacyText.contains("on-device"))
+    #expect(allPrivacyText.contains("coppa"))
+    #expect(allPrivacyText.contains("storekit"))
+
+    let disclaimerSections = registry.sections(for: .disclaimers)
+    #expect(disclaimerSections.count >= 3)
+    let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allDisclaimerText.contains("simulated") || allDisclaimerText.contains("gambling"))
+    #expect(allDisclaimerText.contains("no real-money") || allDisclaimerText.contains("zero real-money"))
+    #expect(allDisclaimerText.contains("shuffling") || allDisclaimerText.contains("fisher-yates"))
+
+    let complianceSections = registry.sections(for: .compliance)
+    #expect(complianceSections.count >= 2)
+    let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
+    #expect(allComplianceText.contains("highest possible standards"))
+
+    let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(!allLegalText.contains("context engineering"))
+    #expect(!allLegalText.contains("quad-space"))
+    #expect(!allLegalText.contains("certified"))
+}

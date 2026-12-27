@@ -594,49 +594,27 @@ struct RulesAndTutorialsView: View {
 
                     Section {
                         NavigationLink {
-                            LegalDocumentView(
-                                title: "Privacy Policy",
-                                sections: [
-                                    ("1. On-Device Architecture", "Udokus is engineered around local, on-device processing. Your puzzle boards, solve timers, daily streaks, and voice or camera inputs remain on your device by default."),
-                                    ("2. Data We Do Not Collect", "No raw voice transcripts leave your device (Siri App Intents & Gemini App Functions run locally). No camera or screenshot OCR images are uploaded to cloud servers. Udokus contains zero third-party ad SDKs or cross-app tracking."),
-                                    ("3. On-Device PII Redaction", "Before any OCR caption or diagnostic note is stored locally, PrivacyRedactor automatically strips email addresses and phone numbers on-device."),
-                                    ("4. Optional Permissions", "Camera/Photos (only for scanning physical puzzles), Calendar/Reminders (only for scheduling 5-minute daily logic breaks), and Siri/Assistant (only for hands-free discovery and hints)."),
-                                    ("5. Local Storage & StoreKit 2", "Game state, pencilmarks, Win:Loss history, and daily 3-play quotas are stored locally. Pro purchases are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details."),
-                                    ("6. App Store Privacy Summary", "Data Not Collected / Data Not Linked to You for core offline gameplay and on-device OCR.")
-                                ]
-                            )
+                            PuzzlePrivacyAndDisclaimersView()
                         } label: {
-                            Text("Privacy Policy")
-                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            HStack(spacing: 12) {
+                                Image(systemName: "lock.shield.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(PuzzleDesignTokens.accentGold)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Privacy & Legal Disclaimers")
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                    Text("100% On-Device • Unique Solutions • COPPA Safe • Standards")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
                         .modifier(DokusStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-
-                        NavigationLink {
-                            LegalDocumentView(
-                                title: "Disclaimers & Terms",
-                                sections: [
-                                    ("1. Third-Party Trademarks & Portals", "KenKen® / CalcuDoku, The New York Times (Pips, Wordle, Connections), Clues by Sam, Colorku, Tiwanaku, Rondoku, Conceptis Puzzles, PuzzleMix, and Mind Games are trademarks of their respective owners. Udokus and Neutron Binary are not affiliated with, endorsed by, or sponsored by these publishers."),
-                                    ("2. External Links", "External portal links open in your system browser and are governed by each provider's own terms and privacy policies."),
-                                    ("3. Gameplay & OCR Accuracy", "Built-in puzzles, validators, and AI Tutorial Coach hints are deterministically verified. Always review OCR-scanned clues in the diff review sheet before solving."),
-                                    ("4. Free & Pro Tier Terms", "Free Tier includes core games with up to 3 plays per game per day. Udokus Pro unlocks all 21 games and unlimited daily plays via StoreKit 2. Subscriptions auto-renew unless canceled at least 24 hours before renewal in App Store settings."),
-                                    ("5. As-Is Warranty Disclaimer", "Udokus is provided \"AS IS\" and \"AS AVAILABLE\" without express or implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted error-free operation."),
-                                    ("6. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data, solve history, or device functionality arising from use of Udokus."),
-                                    ("7. Indemnification & Governing Law", "You agree to use Udokus solely for lawful personal entertainment and cognitive training and indemnify Neutron Binary against claims arising from misuse.")
-                                ]
-                            )
-                        } label: {
-                            Text("Disclaimers & Terms of Use")
-                                .font(.system(.subheadline, design: .rounded).weight(.bold))
-                        }
-                        .modifier(DokusStripedCardChrome(index: 1))
-                        .listRowSeparator(.hidden)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: {
-                        rulesSectionHeader("Privacy, Disclaimers & Documentation")
+                        rulesSectionHeader("Privacy, Disclaimers & Standards")
                     }
                     NavigationLink("Compliance & Accessibility") {
                         LegalDocumentView(

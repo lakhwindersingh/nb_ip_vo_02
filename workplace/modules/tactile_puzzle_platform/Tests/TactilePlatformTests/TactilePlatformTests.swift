@@ -285,3 +285,32 @@ private func laserReachesSensor(_ grid: [[Int]]) -> Bool {
     let lInt = TactileLibrary.gridSpec(for: "lights_out_matrix", level: .intermediate, seed: 10)
     #expect(lBeg.rows != lInt.rows)
 }
+
+@Test func privacyAndDisclaimersInvariants() {
+    let registry = KnotasLegalRegistry.shared
+    #expect(registry.sections.count >= 8)
+
+    let privacySections = registry.sections(for: .privacy)
+    #expect(privacySections.count >= 3)
+    let allPrivacyText = privacySections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allPrivacyText.contains("zero telemetry") || allPrivacyText.contains("on-device"))
+    #expect(allPrivacyText.contains("coppa"))
+    #expect(allPrivacyText.contains("storekit"))
+
+    let disclaimerSections = registry.sections(for: .disclaimers)
+    #expect(disclaimerSections.count >= 3)
+    let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allDisclaimerText.contains("clean-room"))
+    #expect(allDisclaimerText.contains("haptic") || allDisclaimerText.contains("ergonomics") || allDisclaimerText.contains("sensory"))
+
+    let complianceSections = registry.sections(for: .compliance)
+    #expect(complianceSections.count >= 2)
+    let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
+    #expect(allComplianceText.contains("highest possible standards"))
+
+    let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(!allLegalText.contains("context engineering"))
+    #expect(!allLegalText.contains("quad-space"))
+    #expect(!allLegalText.contains("certified"))
+}

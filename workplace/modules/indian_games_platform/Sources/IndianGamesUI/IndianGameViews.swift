@@ -992,6 +992,7 @@ public struct CowrieRaceBoardView: View {
     @State private var aiPositions: [Int]
     @State private var selectedPlayerPiece = 0
     @State private var lastRoll = "-"
+    @State private var lastCowrieFaces: [Bool]?
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
@@ -1048,7 +1049,11 @@ public struct CowrieRaceBoardView: View {
                             .shadow(color: .black.opacity(0.28), radius: 3, x: 0, y: 2)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("You: \(playerPos)/\(spec.trackLength) • AI: \(aiPos)/\(spec.trackLength)").font(.caption.bold())
-                            Text("Last Throw: \(lastRoll)").font(.caption2).foregroundStyle(.secondary)
+                            if let lastCowrieFaces {
+                                PasaCowrieThrowResultView(faces: lastCowrieFaces, result: lastRoll)
+                            } else {
+                                Text("Last Throw: \(lastRoll)").font(.caption2).foregroundStyle(.secondary)
+                            }
                             if playerPositions.count > 1 {
                                 Menu("Pawn \(selectedPlayerPiece + 1) · \(playerPositions[selectedPlayerPiece])") {
                                     ForEach(playerPositions.indices, id: \.self) { pieceIndex in
@@ -1079,6 +1084,7 @@ public struct CowrieRaceBoardView: View {
                         aiPositions = playerPositions
                         selectedPlayerPiece = 0
                         lastRoll = "-"
+                        lastCowrieFaces = nil
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
                         status = entry.id == "pachisi"
@@ -1375,16 +1381,16 @@ public struct CowrieRaceBoardView: View {
         .accessibilityValue("Your furthest pawn is at square \(playerPos) of \(spec.trackLength); opponent's furthest pawn is at square \(aiPos). Last throw: \(lastRoll).")
     }
 
-    private func throwRaceDice() -> (step: Int, label: String, bonus: Bool) {
+    private func throwRaceDice() -> (step: Int, label: String, bonus: Bool, cowrieFaces: [Bool]?) {
         if entry.id == "pachisi" {
             // 6 cowries: 0 up = 25 (bonus), 1 up = 10 (bonus), 2..5 up = 2..5, 6 up = 6 (bonus)
-            var up = 0
-            for _ in 0..<6 { if Bool.random() { up += 1 } }
+            let cowrieFaces = (0..<6).map { _ in Bool.random() }
+            let up = cowrieFaces.filter { $0 }.count
             switch up {
-            case 0: return (25, "25 (Pachisi!)", true)
-            case 1: return (10, "10 (Dasa!)", true)
-            case 6: return (6, "6 (Chakka!)", true)
-            default: return (up, "\(up)", false)
+            case 0: return (25, "25 (Pachisi!)", true, cowrieFaces)
+            case 1: return (10, "10 (Dasa!)", true, cowrieFaces)
+            case 6: return (6, "6 (Chakka!)", true, cowrieFaces)
+            default: return (up, "\(up)", false, cowrieFaces)
             }
         }
         if entry.id == "chaupar" {
@@ -1394,17 +1400,18 @@ public struct CowrieRaceBoardView: View {
             let d2 = faces.randomElement() ?? 2
             let d3 = faces.randomElement() ?? 5
             let total = d1 + d2 + d3
-            return (total, "\(d1)+\(d2)+\(d3) = \(total)", d1 == d2 && d2 == d3)
+            return (total, "\(d1)+\(d2)+\(d3) = \(total)", d1 == d2 && d2 == d3, nil)
         }
         let label = spec.diceLabels.randomElement() ?? "1"
         let step = Int(label.components(separatedBy: " ").first ?? "1") ?? 1
-        return (step, label, false)
+        return (step, label, false, nil)
     }
 
     private func rollTurn() {
         guard !solved && !isLost else { return }
         let roll = throwRaceDice()
         lastRoll = roll.label
+        lastCowrieFaces = roll.cowrieFaces
         let step = roll.step
         var earnedBonus = roll.bonus
         guard playerPositions.indices.contains(selectedPlayerPiece) else { return }
@@ -1945,6 +1952,7 @@ public struct AshtapadaSpiralBoardView: View {
     @State private var canRoll: Bool = true
     @State private var isAITurn: Bool = false
     @State private var lastRollText: String = "-"
+    @State private var lastCowrieFaces: [Bool]?
     @State private var turnTask: Task<Void, Never>? = nil
     @State private var solved = false
     @State private var isLost = false
@@ -2031,9 +2039,14 @@ public struct AshtapadaSpiralBoardView: View {
                                         }
                                     }
                                 }
+                                if let lastCowrieFaces {
+                                    PasaCowrieThrowResultView(faces: lastCowrieFaces, result: lastRollText)
+                                }
                                 if pendingThrows.isEmpty {
-                                    Text("Last Cowrie: \(lastRollText)")
-                                        .font(.caption2).foregroundStyle(.secondary)
+                                    if lastCowrieFaces == nil {
+                                        Text("Last Throw: \(lastRollText)")
+                                            .font(.caption2).foregroundStyle(.secondary)
+                                    }
                                 } else {
                                     ScrollView(.horizontal, showsIndicators: false) {
                                         HStack(spacing: 5) {
@@ -2314,6 +2327,7 @@ public struct AshtapadaSpiralBoardView: View {
         canRoll = true
         isAITurn = false
         lastRollText = "-"
+        lastCowrieFaces = nil
         solved = false
         isLost = false
         hasRecorded = false
@@ -2324,17 +2338,17 @@ public struct AshtapadaSpiralBoardView: View {
             : "\(count)-Player \(entry.name). 1 piece on board, 1 in reserve (roll 1 to enter)."
     }
 
-    private func rollCowrieValue() -> Int {
+    private func rollCowrieValue() -> (value: Int, faces: [Bool]?) {
         if entry.id == "dayakattai" {
             // Two 4-sided brass stick dice with faces {0, 1, 2, 3}; (0,0) = 12
             let d1 = Int.random(in: 0...3)
             let d2 = Int.random(in: 0...3)
-            return (d1 == 0 && d2 == 0) ? 12 : (d1 + d2)
+            return ((d1 == 0 && d2 == 0) ? 12 : (d1 + d2), nil)
         }
         // 4 cowrie shells: 0 mouths = 8 (Ashta), 1..4 mouths = 1..4
-        var mouths = 0
-        for _ in 0..<4 { if Bool.random() { mouths += 1 } }
-        return mouths == 0 ? 8 : mouths
+        let faces = (0..<4).map { _ in Bool.random() }
+        let mouths = faces.filter { $0 }.count
+        return (mouths == 0 ? 8 : mouths, faces)
     }
 
     private func isBonusRoll(_ val: Int) -> Bool {
@@ -2346,7 +2360,9 @@ public struct AshtapadaSpiralBoardView: View {
 
     private func throwCowries() {
         guard canRoll && !isAITurn && !solved && !isLost else { return }
-        let val = rollCowrieValue()
+        let roll = rollCowrieValue()
+        let val = roll.value
+        lastCowrieFaces = roll.faces
         lastRollText = entry.id == "dayakattai"
             ? (val == 1 ? "1 (Daayam)" : (val == 12 ? "12 (Baran)" : "\(val)"))
             : (val == 8 ? "8 (Ashta)" : "\(val)")
@@ -2485,7 +2501,7 @@ public struct AshtapadaSpiralBoardView: View {
                 if Task.isCancelled { return }
                 var aiRolls: [Int] = []
                 while aiRolls.count < stageProfile.maximumRaceBonusRolls {
-                    let r = rollCowrieValue()
+                    let r = rollCowrieValue().value
                     aiRolls.append(r)
                     if !isBonusRoll(r) { break }
                 }

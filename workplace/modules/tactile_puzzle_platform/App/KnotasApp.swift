@@ -400,34 +400,24 @@ struct KnotasRulesCoachView: View {
 
                     Section {
                         NavigationLink {
-                            KnotasLegalDocView(title: "Privacy Policy", sections: [
-                                ("1. On-Device Processing & Zero Tracking", "Knotas runs all topological, recursive, and state-machine solvers strictly on your device. Neutron Binary collects zero personal identifiers, zero behavioral analytics, and includes no third-party advertising or tracking SDKs."),
-                                ("2. Local Storage & Match History", "Game boards, Win:Loss records, daily quotas, hints, and theme preferences remain exclusively in local device storage and are erased if the app is deleted."),
-                                ("3. StoreKit 2 & Payment Privacy", "Knotas Pro subscriptions and unlocks are processed natively via Apple StoreKit 2; Neutron Binary never receives, accesses, or stores payment card or Apple ID details."),
-                                ("4. Children's Privacy (COPPA / GDPR-K)", "Knotas does not knowingly collect or store personal data from children under 13 or any user."),
-                                ("5. Policy Updates", "Material updates to this Privacy Policy will be reflected directly in this section of the app.")
-                            ])
+                            KnotasPrivacyAndDisclaimersView()
                         } label: {
-                            Text("Privacy Policy").font(.system(.subheadline, design: .rounded).weight(.bold))
+                            HStack(spacing: 12) {
+                                Image(systemName: "lock.shield.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(KnotasDesignTokens.accentGold)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Privacy & Legal Disclaimers")
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                    Text("100% On-Device • Sensory Comfort • COPPA Safe • Standards")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
                         .modifier(KnotasStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-
-                        NavigationLink {
-                            KnotasLegalDocView(title: "Disclaimers & Terms", sections: [
-                                ("1. As-Is Warranty Disclaimer", "Knotas is provided \"AS IS\" and \"AS AVAILABLE\" without express or implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted error-free operation."),
-                                ("2. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data, progress, or device functionality arising from use of Knotas."),
-                                ("3. Recreational & Educational Purpose Only", "Knotas is strictly for recreational puzzle-solving and spatial reasoning; no professional advice, wagering, or real-money rewards are offered."),
-                                ("4. Classic Puzzle Heritage", "Knotas includes original digital implementations of classic mathematical and mechanical puzzles such as Tower of Hanoi, Baguenaudier (Chinese Rings), Klotski, and Knight's Tour."),
-                                ("5. Free & Pro Tiers", "Free Tier offers 9 core games (3 plays/day each). Knotas Pro unlocks all 20 games and unlimited daily plays via Apple StoreKit 2, subject to Apple App Store terms."),
-                                ("6. Indemnification & Governing Law", "You agree to use Knotas lawfully and indemnify Neutron Binary against claims arising from misuse, governed by applicable laws.")
-                            ])
-                        } label: {
-                            Text("Disclaimers & Terms of Use").font(.system(.subheadline, design: .rounded).weight(.bold))
-                        }
-                        .modifier(KnotasStripedCardChrome(index: 1))
-                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Privacy & Disclaimers") }
+                    } header: { headerText("Privacy, Disclaimers & Standards") }
 
                     Section {
                         HStack {

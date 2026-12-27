@@ -352,34 +352,24 @@ struct ChakraRulesHistoryView: View {
 
                     Section {
                         NavigationLink {
-                            ChakraLegalDocView(title: "Privacy Policy", sections: [
-                                ("1. On-Device Processing & Zero Tracking", "Chakra runs all trick-taking engines, Hukm evaluators, and AI opponents strictly on your device. Neutron Binary collects zero personal identifiers, zero behavioral analytics, and includes no third-party advertising or tracking SDKs."),
-                                ("2. Local Storage & Match History", "Win:Loss match records, daily play quotas, and theme preferences remain exclusively in local device storage and are removed if the app is deleted."),
-                                ("3. StoreKit 2 & Payment Privacy", "All Chakra Pro unlocks are handled natively by Apple StoreKit 2; Neutron Binary never receives payment card details or Apple ID credentials."),
-                                ("4. Children's Privacy (COPPA / GDPR-K)", "Chakra does not knowingly collect or store personal data from children under 13 or any user."),
-                                ("5. Policy Updates", "Material updates to this Privacy Policy are reflected directly in this section.")
-                            ])
+                            ChakraPrivacyAndDisclaimersView()
                         } label: {
-                            Text("Privacy Policy").font(.system(.subheadline, design: .rounded).weight(.bold))
+                            HStack(spacing: 12) {
+                                Image(systemName: "lock.shield.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(ChakraDesignTokens.accentGold)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Privacy & Legal Disclaimers")
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                    Text("100% On-Device • Simulated Play • NO Real-Money Gambling • Standards")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
                         }
                         .modifier(ChakraStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-
-                        NavigationLink {
-                            ChakraLegalDocView(title: "Disclaimers & Terms", sections: [
-                                ("1. As-Is Warranty Disclaimer", "Chakra is provided \"AS IS\" and \"AS AVAILABLE\" without express or implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted error-free operation."),
-                                ("2. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data or progress arising from use of Chakra."),
-                                ("3. Recreational & Cultural Purpose Only", "Chakra is strictly for cultural education and recreational card play; no real-money wagering, gambling, or financial advice is offered."),
-                                ("4. Regional Ganjifa & Ganjapa Traditions", "Mughal Ganjifa, Bishnupur Dashabatar, and Odishan Ganjapa preserve diverse regional conventions; Chakra documents its standardized playable rule choices transparently."),
-                                ("5. Free & Pro Tiers", "Free Tier includes core games (3 plays/day each). Chakra Pro unlocks all 16 games and unlimited daily plays via Apple StoreKit 2."),
-                                ("6. Indemnification & Governing Law", "You agree to use Chakra lawfully and indemnify Neutron Binary against claims arising from misuse, governed by applicable laws.")
-                            ])
-                        } label: {
-                            Text("Disclaimers & Terms of Use").font(.system(.subheadline, design: .rounded).weight(.bold))
-                        }
-                        .modifier(ChakraStripedCardChrome(index: 1))
-                        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Privacy & Disclaimers") }
+                    } header: { headerText("Privacy, Disclaimers & Standards") }
 
                     Section {
                         HStack {

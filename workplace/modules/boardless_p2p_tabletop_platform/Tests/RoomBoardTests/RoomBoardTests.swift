@@ -175,3 +175,33 @@ func roomBoardFifthHintEndsTheMatchAndResetRestoresBudget() {
     #expect(session.hintsUsed == 0)
     #expect(!session.snapshot.isFinished)
 }
+
+@Test
+func privacyAndDisclaimersInvariants() {
+    let registry = RoomBoardLegalRegistry.shared
+    #expect(registry.sections.count >= 8)
+
+    let privacySections = registry.sections(for: .privacy)
+    #expect(privacySections.count >= 3)
+    let allPrivacyText = privacySections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allPrivacyText.contains("p2p") || allPrivacyText.contains("multipeer"))
+    #expect(allPrivacyText.contains("camera") || allPrivacyText.contains("spatial"))
+    #expect(allPrivacyText.contains("coppa"))
+
+    let disclaimerSections = registry.sections(for: .disclaimers)
+    #expect(disclaimerSections.count >= 3)
+    let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allDisclaimerText.contains("public domain") || allDisclaimerText.contains("heritage"))
+    #expect(allDisclaimerText.contains("prng") || allDisclaimerText.contains("random") || allDisclaimerText.contains("dice"))
+
+    let complianceSections = registry.sections(for: .compliance)
+    #expect(complianceSections.count >= 2)
+    let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
+    #expect(allComplianceText.contains("highest possible standards"))
+
+    let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(!allLegalText.contains("context engineering"))
+    #expect(!allLegalText.contains("quad-space"))
+    #expect(!allLegalText.contains("certified"))
+}

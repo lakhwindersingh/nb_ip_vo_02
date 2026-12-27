@@ -213,3 +213,33 @@ import Testing
     #expect(dayakattaiPositions == Array(repeating: Array(repeating: -1, count: dayakattai.piecesPerPlayer), count: 2))
     #expect(AshtapadaSpiralBoardView.initialPositions(for: "ashtapada", piecesPerPlayer: 2, playerCount: 2) == [[0, -1], [0, -1]])
 }
+
+@Test func privacyAndDisclaimersInvariants() {
+    let registry = PasaCowrieLegalRegistry.shared
+    #expect(registry.sections.count >= 8)
+
+    let privacySections = registry.sections(for: .privacy)
+    #expect(privacySections.count >= 3)
+    let allPrivacyText = privacySections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allPrivacyText.contains("zero telemetry") || allPrivacyText.contains("on-device"))
+    #expect(allPrivacyText.contains("coppa"))
+    #expect(allPrivacyText.contains("storekit"))
+
+    let disclaimerSections = registry.sections(for: .disclaimers)
+    #expect(disclaimerSections.count >= 3)
+    let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allDisclaimerText.contains("gambling") || allDisclaimerText.contains("wagering"))
+    #expect(allDisclaimerText.contains("public domain") || allDisclaimerText.contains("heritage"))
+    #expect(allDisclaimerText.contains("rng") || allDisclaimerText.contains("random"))
+
+    let complianceSections = registry.sections(for: .compliance)
+    #expect(complianceSections.count >= 2)
+    let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
+    #expect(allComplianceText.contains("highest possible standards"))
+
+    let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+    #expect(!allLegalText.contains("context engineering"))
+    #expect(!allLegalText.contains("quad-space"))
+    #expect(!allLegalText.contains("certified"))
+}

@@ -3,7 +3,7 @@ import IndianGamesKit
 import IndianGamesUI
 
 @MainActor
-final class VargaAccessState: ObservableObject {
+final class PasaCowrieAccessState: ObservableObject {
     @Published var entitlement: EntitlementTier = .free
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
@@ -79,25 +79,25 @@ final class VargaAccessState: ObservableObject {
 private struct PaywallItem: Identifiable { let id = UUID(); let message: String }
 
 @main
-struct VargaApp: App {
-    @StateObject private var access = VargaAccessState()
+struct PasaCowrieApp: App {
+    @StateObject private var access = PasaCowrieAccessState()
     @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
             ZStack {
-                VargaMainTabView()
+                PasaCowrieMainTabView()
                     .environmentObject(access)
                     .sheet(item: Binding(
                         get: { access.paywallReason.map { PaywallItem(message: $0) } },
                         set: { if $0 == nil { access.paywallReason = nil } }
                     )) { item in
-                        VargaPaywallSheet(message: item.message)
+                        PasaCowriePaywallSheet(message: item.message)
                             .environmentObject(access)
                     }
 
                 if showSplash {
-                    VargaSplashView()
+                    PasaCowrieSplashView()
                         .transition(.opacity)
                         .zIndex(1)
                 }
@@ -116,20 +116,20 @@ struct VargaApp: App {
     }
 }
 
-struct VargaSplashView: View {
+struct PasaCowrieSplashView: View {
     var body: some View {
         ZStack {
-            VargaDesignTokens.surfacePrimaryDark.ignoresSafeArea()
+            PasaCowrieDesignTokens.surfacePrimaryDark.ignoresSafeArea()
             VStack(spacing: 18) {
                 Spacer()
-                Image("VargaHeroBanner")
+                Image("PasaCowrieHeroBanner")
                     .resizable().scaledToFill().frame(height: 180)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
-                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(VargaDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(PasaCowrieDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
                     .padding(.horizontal, 24)
                 VStack(spacing: 6) {
                     Text("PasaCowrie").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(.white)
-                    Text("Indian Heritage Board & War Games").font(.subheadline).foregroundStyle(VargaDesignTokens.accentBrandDark)
+                    Text("Indian Heritage Board & War Games").font(.subheadline).foregroundStyle(PasaCowrieDesignTokens.accentBrandDark)
                 }
                 Spacer()
                 Text("by Neutron Binary").font(.caption2).foregroundStyle(.white.opacity(0.55)).padding(.bottom, 28)
@@ -138,18 +138,18 @@ struct VargaSplashView: View {
     }
 }
 
-struct VargaMainTabView: View {
+struct PasaCowrieMainTabView: View {
     var body: some View {
         TabView {
-            VargaDiscoverView().tabItem { Label("PasaCowrie", systemImage: "crown.fill") }
-            VargaPlayHubView().tabItem { Label("Play", systemImage: "play.circle.fill") }
-            VargaRulesHistoryView().tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
+            PasaCowrieDiscoverView().tabItem { Label("PasaCowrie", systemImage: "crown.fill") }
+            PasaCowriePlayHubView().tabItem { Label("Play", systemImage: "play.circle.fill") }
+            PasaCowrieRulesHistoryView().tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
         }
     }
 }
 
-struct VargaDiscoverView: View {
-    @EnvironmentObject private var access: VargaAccessState
+struct PasaCowrieDiscoverView: View {
+    @EnvironmentObject private var access: PasaCowrieAccessState
     @State private var selectedCategory: IndianGameCategory? = nil
     private let catalog = IndianCatalog.shared
 
@@ -161,15 +161,15 @@ struct VargaDiscoverView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                VargaTabBanner(title: "PasaCowrie", subtitle: "18 Indian Board & War Games • by Neutron Binary")
+                PasaCowrieTabBanner(title: "PasaCowrie", subtitle: "18 Indian Board & War Games • by Neutron Binary")
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         Button("All (18)") { selectedCategory = nil }
-                            .buttonStyle(VargaSecondaryButtonStyle(isActive: selectedCategory == nil))
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle(isActive: selectedCategory == nil))
                         ForEach(IndianGameCategory.allCases, id: \.self) { cat in
                             Button(cat.displayName) { selectedCategory = cat }
-                                .buttonStyle(VargaSecondaryButtonStyle(isActive: selectedCategory == cat))
+                                .buttonStyle(PasaCowrieSecondaryButtonStyle(isActive: selectedCategory == cat))
                         }
                     }
                     .padding(.horizontal)
@@ -188,20 +188,20 @@ struct VargaDiscoverView: View {
                                 HStack(spacing: 6) {
                                     Text(entry.name)
                                         .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                        .shadow(color: VargaDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
-                                    VargaTierBadge(entry: entry)
+                                        .shadow(color: PasaCowrieDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                    PasaCowrieTierBadge(entry: entry)
                                     Spacer()
                                     Text(entry.region)
                                         .font(.caption2.weight(.semibold))
                                         .padding(.horizontal, 7).padding(.vertical, 3)
-                                        .background(VargaDesignTokens.accentGold.opacity(0.14))
-                                        .foregroundStyle(VargaDesignTokens.accentGold)
+                                        .background(PasaCowrieDesignTokens.accentGold.opacity(0.14))
+                                        .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                                         .clipShape(Capsule())
                                 }
                                 Text(entry.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                             }
                         }
-                        .modifier(VargaStripedCardChrome(index: idx))
+                        .modifier(PasaCowrieStripedCardChrome(index: idx))
                     }
                     .buttonStyle(.plain)
                     .listRowSeparator(.hidden).listRowBackground(Color.clear)
@@ -211,7 +211,7 @@ struct VargaDiscoverView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
-                VargaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                PasaCowrieGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
                 }
             }
@@ -219,14 +219,14 @@ struct VargaDiscoverView: View {
     }
 }
 
-struct VargaPlayHubView: View {
-    @EnvironmentObject private var access: VargaAccessState
+struct PasaCowriePlayHubView: View {
+    @EnvironmentObject private var access: PasaCowrieAccessState
     private let catalog = IndianCatalog.shared
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                VargaTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Heritage Games • by Neutron Binary")
+                PasaCowrieTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Heritage Games • by Neutron Binary")
 
                 HStack {
                     Text("Traditional Heritage Rules")
@@ -234,13 +234,13 @@ struct VargaPlayHubView: View {
                         .foregroundStyle(.secondary)
                     Spacer()
                     NavigationLink {
-                        VargaMatchHistoryView()
+                        PasaCowrieMatchHistoryView()
                     } label: {
                         Text(access.stats.summaryRatio)
                             .font(.caption.monospacedDigit().bold())
                             .padding(.horizontal, 8).padding(.vertical, 5)
-                            .background(VargaDesignTokens.accentBrandLight.opacity(0.14))
-                            .foregroundStyle(VargaDesignTokens.accentBrandLight)
+                            .background(PasaCowrieDesignTokens.accentBrandLight.opacity(0.14))
+                            .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
                             .clipShape(Capsule())
                     }
                 }
@@ -262,20 +262,20 @@ struct VargaPlayHubView: View {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name)
                                                 .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                                .shadow(color: VargaDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
-                                            VargaTierBadge(entry: entry)
+                                                .shadow(color: PasaCowrieDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                                            PasaCowrieTierBadge(entry: entry)
                                         }
                                         Spacer()
                                         Text(entry.region).font(.caption2).foregroundStyle(.secondary)
                                     }
-                                    .modifier(VargaStripedCardChrome(index: idx))
+                                    .modifier(PasaCowrieStripedCardChrome(index: idx))
                                 }
                                 .buttonStyle(.plain)
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: {
-                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(VargaDesignTokens.accentBrandLight)
+                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
                         }
                     }
                 }
@@ -283,7 +283,7 @@ struct VargaPlayHubView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
-                VargaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                PasaCowrieGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
                 }
             }
@@ -291,15 +291,15 @@ struct VargaPlayHubView: View {
     }
 }
 
-struct VargaRulesHistoryView: View {
-    @EnvironmentObject private var access: VargaAccessState
+struct PasaCowrieRulesHistoryView: View {
+    @EnvironmentObject private var access: PasaCowrieAccessState
     private let catalog = IndianCatalog.shared
     @State private var selectedID = "lau_kata_kati"
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                VargaTabBanner(title: "Rules & History", subtitle: "Historical Reconstruction & Legal • by Neutron Binary")
+                PasaCowrieTabBanner(title: "Rules & History", subtitle: "Historical Reconstruction & Legal • by Neutron Binary")
 
                 List {
                     Section {
@@ -307,13 +307,13 @@ struct VargaRulesHistoryView: View {
                             ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
                         }
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                        .modifier(VargaStripedCardChrome(index: 0))
+                        .modifier(PasaCowrieStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
 
                     Section {
-                        VargaThemePicker()
-                            .modifier(VargaStripedCardChrome(index: 1))
+                        PasaCowrieThemePicker()
+                            .modifier(PasaCowrieStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Board Appearance") }
 
@@ -328,14 +328,14 @@ struct VargaRulesHistoryView: View {
                                             .font(.caption2.monospacedDigit().bold())
                                             .foregroundStyle(.white)
                                             .frame(width: 18, height: 18)
-                                            .background(VargaDesignTokens.accentBrandLight)
+                                            .background(PasaCowrieDesignTokens.accentBrandLight)
                                             .clipShape(Circle())
                                         Text(step).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(VargaStripedCardChrome(index: 0))
+                            .modifier(PasaCowrieStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -343,7 +343,7 @@ struct VargaRulesHistoryView: View {
                                 Text(guide.historyAndOrigin).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(VargaStripedCardChrome(index: 1))
+                            .modifier(PasaCowrieStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -351,7 +351,7 @@ struct VargaRulesHistoryView: View {
                                 Text(entry.ambiguityResolution).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(VargaStripedCardChrome(index: 0))
+                            .modifier(PasaCowrieStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 6) {
@@ -360,21 +360,21 @@ struct VargaRulesHistoryView: View {
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "lightbulb.fill")
                                             .font(.caption2)
-                                            .foregroundStyle(VargaDesignTokens.accentGold)
+                                            .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                                             .padding(.top, 2)
                                         Text(strat).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(VargaStripedCardChrome(index: 1))
+                            .modifier(PasaCowrieStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                         } header: { headerText("Rules, History & Strategy") }
                     }
 
                     Section {
                         NavigationLink {
-                            VargaLegalDocView(title: "Privacy Policy", sections: [
+                            PasaCowrieLegalDocView(title: "Privacy Policy", sections: [
                                 ("1. On-Device Processing & Zero Tracking", "PasaCowrie runs all game engines, rule validators, timers, and AI opponents strictly on your device. Neutron Binary collects zero personal identifiers, zero behavioral analytics, and includes no third-party advertising or tracking SDKs."),
                                 ("2. Local Storage & Match History", "Win:Loss match records, daily play quotas, and board theme preferences are stored exclusively in local device storage. Deleting the app permanently removes all locally stored data."),
                                 ("3. StoreKit 2 & Payment Privacy", "All PasaCowrie Pro unlocks and purchases are processed natively by Apple StoreKit 2. Neutron Binary never receives, accesses, or stores payment card numbers, billing addresses, or Apple ID credentials."),
@@ -385,11 +385,11 @@ struct VargaRulesHistoryView: View {
                         } label: {
                             Text("Privacy Policy").font(.system(.subheadline, design: .rounded).weight(.bold))
                         }
-                        .modifier(VargaStripedCardChrome(index: 0))
+                        .modifier(PasaCowrieStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                         NavigationLink {
-                            VargaLegalDocView(title: "Disclaimers & Terms", sections: [
+                            PasaCowrieLegalDocView(title: "Disclaimers & Terms", sections: [
                                 ("1. As-Is Warranty Disclaimer", "PasaCowrie is provided \"AS IS\" and \"AS AVAILABLE\" without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, non-infringement, or uninterrupted error-free operation."),
                                 ("2. Limitation of Liability", "To the maximum extent permitted by applicable law, Neutron Binary and its developers shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or any loss of data, match history, or device functionality arising out of or related to your use of PasaCowrie."),
                                 ("3. Recreational & Cultural Purpose Only", "PasaCowrie is intended solely for entertainment, strategy, and cultural education. No real-money wagering, gambling, or financial advice is offered or implied."),
@@ -401,7 +401,7 @@ struct VargaRulesHistoryView: View {
                         } label: {
                             Text("Disclaimers & Terms of Use").font(.system(.subheadline, design: .rounded).weight(.bold))
                         }
-                        .modifier(VargaStripedCardChrome(index: 1))
+                        .modifier(PasaCowrieStripedCardChrome(index: 1))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Privacy & Disclaimers") }
 
@@ -426,16 +426,16 @@ struct VargaRulesHistoryView: View {
     }
 
     private func headerText(_ t: String) -> some View {
-        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(VargaDesignTokens.accentBrandLight)
+        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
     }
 }
 
-struct VargaLegalDocView: View {
+struct PasaCowrieLegalDocView: View {
     let title: String
     let sections: [(String, String)]
     var body: some View {
         VStack(spacing: 8) {
-            VargaTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
+            PasaCowrieTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
             List {
                 ForEach(Array(sections.enumerated()), id: \.element.0) { idx, sec in
                     VStack(alignment: .leading, spacing: 6) {
@@ -443,7 +443,7 @@ struct VargaLegalDocView: View {
                         Text(sec.1).font(.caption).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .modifier(VargaStripedCardChrome(index: idx))
+                    .modifier(PasaCowrieStripedCardChrome(index: idx))
                     .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                 }
             }
@@ -456,8 +456,8 @@ struct VargaLegalDocView: View {
     }
 }
 
-struct VargaMatchHistoryView: View {
-    @EnvironmentObject private var access: VargaAccessState
+struct PasaCowrieMatchHistoryView: View {
+    @EnvironmentObject private var access: PasaCowrieAccessState
     var body: some View {
         List {
             Section("Overall Record") {
@@ -482,16 +482,16 @@ struct VargaMatchHistoryView: View {
     }
 }
 
-struct VargaTierBadge: View {
-    @EnvironmentObject private var access: VargaAccessState
+struct PasaCowrieTierBadge: View {
+    @EnvironmentObject private var access: PasaCowrieAccessState
     let entry: IndianGameEntry
     var body: some View {
         HStack(spacing: 4) {
             Text(entry.tier == .free ? "FREE" : "PRO")
                 .font(.system(size: 10, weight: .bold))
                 .padding(.horizontal, 6).padding(.vertical, 2)
-                .background((entry.tier == .free ? Color.green : VargaDesignTokens.accentGold).opacity(0.16))
-                .foregroundStyle(entry.tier == .free ? Color.green : VargaDesignTokens.accentGold)
+                .background((entry.tier == .free ? Color.green : PasaCowrieDesignTokens.accentGold).opacity(0.16))
+                .foregroundStyle(entry.tier == .free ? Color.green : PasaCowrieDesignTokens.accentGold)
                 .clipShape(Capsule())
             if access.entitlement == .free && entry.tier == .free, let rem = access.quota.remainingPlays(for: entry, entitlement: .free) {
                 Text("\(rem)/3 left").font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
@@ -500,9 +500,9 @@ struct VargaTierBadge: View {
     }
 }
 
-struct VargaPaywallSheet: View {
+struct PasaCowriePaywallSheet: View {
     let message: String
-    @EnvironmentObject private var access: VargaAccessState
+    @EnvironmentObject private var access: PasaCowrieAccessState
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -517,10 +517,10 @@ struct VargaPaywallSheet: View {
                 else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
             }
             .disabled(access.isProcessingPurchase)
-            .buttonStyle(VargaPrimaryButtonStyle())
+            .buttonStyle(PasaCowriePrimaryButtonStyle())
             .padding(.horizontal)
 
-            Button("Restore Purchases") { access.restorePurchases() }.buttonStyle(VargaSecondaryButtonStyle())
+            Button("Restore Purchases") { access.restorePurchases() }.buttonStyle(PasaCowrieSecondaryButtonStyle())
             Button("Stay on Free Tier") { dismiss() }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
         }
         .padding()

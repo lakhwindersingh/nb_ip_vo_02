@@ -1,7 +1,7 @@
 import SwiftUI
 import IndianGamesKit
 
-public struct VargaGameHostView: View {
+public struct PasaCowrieGameHostView: View {
     public let entry: IndianGameEntry
     @State private var level: DifficultyLevel
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
@@ -107,8 +107,8 @@ public struct GraphWarBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
-    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
+    private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -131,9 +131,9 @@ public struct GraphWarBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                VargaGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
 
-                VargaGameplayStatPanel {
+                PasaCowrieGameplayStatPanel {
                     HStack {
                         Text(dropReserve > 0 ? "Reserve: \(dropReserve)" : "Gold: \(owners.filter { $0 == 1 }.count)")
                         Spacer()
@@ -148,7 +148,7 @@ public struct GraphWarBoardView: View {
                     let h = geo.size.height
                     let boardSide = min(w, h)
                     let pegSize = min(42, max(23, boardSide * 0.11))
-                    let hitSize = min(58, max(VargaDesignTokens.minTapTarget, boardSide * 0.15))
+                    let hitSize = min(58, max(PasaCowrieDesignTokens.minTapTarget, boardSide * 0.15))
                     ZStack {
                         Canvas { ctx, size in
                             let isDark = colorScheme == .dark
@@ -203,12 +203,12 @@ public struct GraphWarBoardView: View {
                                     } else {
                                         if isSel {
                                             Circle()
-                                                .strokeBorder(VargaDesignTokens.accentGold, style: StrokeStyle(lineWidth: 2, dash: [3, 3]))
+                                                .strokeBorder(PasaCowrieDesignTokens.accentGold, style: StrokeStyle(lineWidth: 2, dash: [3, 3]))
                                                 .frame(width: pegSize + 8, height: pegSize + 8)
                                         }
-                                        VargaTopDownPeg(
+                                        PasaCowrieTopDownPeg(
                                             label: owner == 1 ? playerPegLabel : aiPegLabel,
-                                            tint: owner == 1 ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight,
+                                            tint: owner == 1 ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight,
                                             size: pegSize
                                         )
                                     }
@@ -246,28 +246,28 @@ public struct GraphWarBoardView: View {
                 .varga3DBoard()
                 .padding(.horizontal, 6)
 
-                VargaGameplayActionRow {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
                         selectedNode = nil; forcedCaptureNode = nil; hintFromNode = nil; hintToNode = nil
                         playerCaptures = 0; aiCaptures = 0; nonCapturePlies = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Board reset."
-                    }.buttonStyle(VargaSecondaryButtonStyle())
+                    }.buttonStyle(PasaCowrieSecondaryButtonStyle())
 
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyHint()
                     }
                     .disabled(hintsUsed >= maxHints || solved || isLost)
-                    .buttonStyle(VargaSecondaryButtonStyle())
+                    .buttonStyle(PasaCowrieSecondaryButtonStyle())
 
                     if let onNewGame {
                         Spacer(minLength: 0)
                         Button("New", action: onNewGame)
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-                VargaGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
+                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
         }
     }
@@ -514,17 +514,17 @@ public struct ChaturangaBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
-    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
+    private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                VargaGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
 
-                VargaGameplayStatPanel {
+                PasaCowrieGameplayStatPanel {
                     if entry.id == "ashtapada" {
                         HStack(spacing: 12) {
                             Image("InGame_Cowrie")
@@ -563,16 +563,16 @@ public struct ChaturangaBoardView: View {
                                                     isHintTarget
                                                     ? Color.green.opacity(0.32)
                                                     : (isSel
-                                                       ? VargaDesignTokens.accentGold.opacity(0.28)
+                                                       ? PasaCowrieDesignTokens.accentGold.opacity(0.28)
                                                        : (isCastle
-                                                          ? VargaDesignTokens.accentGold.opacity(0.11)
-                                                          : ((r + c).isMultiple(of: 2) ? Color.clear : VargaDesignTokens.accentBrandLight.opacity(0.08))))
+                                                          ? PasaCowrieDesignTokens.accentGold.opacity(0.11)
+                                                          : ((r + c).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.08))))
                                                 )
                                             if let p = piece {
                                                 GeometryReader { cell in
-                                                    VargaTopDownPeg(
+                                                    PasaCowrieTopDownPeg(
                                                         label: chaturangaPegLabel(for: p),
-                                                        tint: p.isGold ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight,
+                                                        tint: p.isGold ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight,
                                                         size: min(cell.size.width, cell.size.height) * 0.72
                                                     )
                                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -580,11 +580,11 @@ public struct ChaturangaBoardView: View {
                                             } else if isCastle {
                                                 Text("✕")
                                                     .font(.caption2)
-                                                    .foregroundStyle(VargaDesignTokens.accentGold.opacity(0.55))
+                                                    .foregroundStyle(PasaCowrieDesignTokens.accentGold.opacity(0.55))
                                             }
                                             if isSel {
                                                 RoundedRectangle(cornerRadius: 4)
-                                                    .strokeBorder(VargaDesignTokens.accentGold, style: StrokeStyle(lineWidth: 1.8, dash: [3, 2]))
+                                                    .strokeBorder(PasaCowrieDesignTokens.accentGold, style: StrokeStyle(lineWidth: 1.8, dash: [3, 2]))
                                                     .padding(1.5)
                                             }
                                             if isHintTarget {
@@ -631,30 +631,30 @@ public struct ChaturangaBoardView: View {
                 .vargaResponsiveBoard(maxWidth: 640)
                 .padding(4).varga3DBoard().padding(.horizontal, 6)
 
-                VargaGameplayActionRow {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         board = spec.initialBoard; selected = nil; hintTarget = nil; playerPos = 0; aiPos = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil; status = "Reset."
-                    }.buttonStyle(VargaSecondaryButtonStyle())
+                    }.buttonStyle(PasaCowrieSecondaryButtonStyle())
 
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyChaturangaHint()
                     }
                     .disabled(hintsUsed >= maxHints || solved || isLost)
-                    .buttonStyle(VargaSecondaryButtonStyle())
+                    .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     if entry.id == "ashtapada" {
                         Button("Throw Cowries") { throwAshtapada() }
-                            .buttonStyle(VargaPrimaryButtonStyle())
+                            .buttonStyle(PasaCowriePrimaryButtonStyle())
                             .disabled(solved || isLost)
                     }
                     if let onNewGame {
                         Spacer(minLength: 0)
                         Button("New", action: onNewGame)
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-                VargaGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
+                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
         }
     }
@@ -903,8 +903,8 @@ public struct CowrieRaceBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
-    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
+    private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
     private var startingPosition: Int { Self.startingPosition(for: entry.id) }
 
     static func startingPosition(for gameID: String) -> Int {
@@ -916,9 +916,9 @@ public struct CowrieRaceBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                VargaGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
 
-                VargaGameplayStatPanel {
+                PasaCowrieGameplayStatPanel {
                     HStack(spacing: 12) {
                         Image("InGame_Cowrie")
                             .resizable()
@@ -940,7 +940,7 @@ public struct CowrieRaceBoardView: View {
                     cruciformRaceBoard
                 }
 
-                VargaGameplayActionRow {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         playerPos = startingPosition; aiPos = startingPosition; lastRoll = "-"
                         solved = false; isLost = false; hasRecorded = false
@@ -948,18 +948,18 @@ public struct CowrieRaceBoardView: View {
                         status = entry.id == "pachisi"
                             ? "Board reset. Throw 6, 10, or 25 to leave Charkoni."
                             : "Board reset. Throw cowries to begin."
-                    }.buttonStyle(VargaSecondaryButtonStyle())
+                    }.buttonStyle(PasaCowrieSecondaryButtonStyle())
                     Button("Roll") { rollTurn() }
-                        .buttonStyle(VargaPrimaryButtonStyle())
+                        .buttonStyle(PasaCowriePrimaryButtonStyle())
                         .disabled(solved || isLost)
                     if let onNewGame {
                         Spacer(minLength: 0)
                         Button("New", action: onNewGame)
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
 
-                VargaGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
+                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
         }
     }
@@ -993,12 +993,12 @@ public struct CowrieRaceBoardView: View {
                                     Rectangle()
                                         .fill(
                                             sq == 100
-                                            ? VargaDesignTokens.accentGold.opacity(0.24)
+                                            ? PasaCowrieDesignTokens.accentGold.opacity(0.24)
                                             : (isLadderStart
-                                               ? VargaDesignTokens.accentGold.opacity(0.11)
+                                               ? PasaCowrieDesignTokens.accentGold.opacity(0.11)
                                                : (isSnakeStart
                                                   ? Color.red.opacity(0.10)
-                                                  : ((row + col).isMultiple(of: 2) ? Color.clear : VargaDesignTokens.accentBrandLight.opacity(0.06))))
+                                                  : ((row + col).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.06))))
                                         )
                                     Text("\(sq)")
                                         .font(.system(size: max(6, min(10, size.width * 0.024)), weight: .semibold, design: .monospaced))
@@ -1057,7 +1057,7 @@ public struct CowrieRaceBoardView: View {
                             Text(label)
                                 .font(.system(size: max(6, cellSize * 0.19), weight: .heavy, design: .rounded))
                                 .padding(.horizontal, 4).padding(.vertical, 1)
-                                .background(VargaDesignTokens.accentGold.opacity(0.90))
+                                .background(PasaCowrieDesignTokens.accentGold.opacity(0.90))
                                 .foregroundStyle(.white)
                                 .clipShape(Capsule())
                         }
@@ -1094,13 +1094,13 @@ public struct CowrieRaceBoardView: View {
 
                 if aiPos > 0 {
                     let pt = gyanCenter(for: aiPos, in: size)
-                    VargaTopDownPeg(label: "A", tint: VargaDesignTokens.accentBrandLight, size: min(size.width, size.height) * 0.068)
+                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: min(size.width, size.height) * 0.068)
                         .position(x: pt.x + 4, y: pt.y + 4)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
                 }
                 if playerPos > 0 {
                     let pt = gyanCenter(for: playerPos, in: size)
-                    VargaTopDownPeg(label: "Y", tint: VargaDesignTokens.accentGold, size: min(size.width, size.height) * 0.076)
+                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: min(size.width, size.height) * 0.076)
                         .position(x: pt.x - 3, y: pt.y - 3)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
                 }
@@ -1183,31 +1183,31 @@ public struct CowrieRaceBoardView: View {
                 .drawingGroup(opaque: false)
                 Text("Charkoni")
                     .font(.system(size: max(8, min(size.width, size.height) * 0.026), weight: .semibold))
-                    .foregroundStyle(VargaDesignTokens.accentGold.opacity(0.85))
+                    .foregroundStyle(PasaCowrieDesignTokens.accentGold.opacity(0.85))
 
                 if entry.id == "pachisi" && aiPos == 0 {
                     let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
-                    VargaTopDownPeg(label: "A", tint: VargaDesignTokens.accentBrandLight, size: pegSize)
+                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
                         .position(x: size.width * 0.5 + pegSize * 0.55, y: size.height * 0.5)
                         .allowsHitTesting(false)
                 }
                 if entry.id == "pachisi" && playerPos == 0 {
                     let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
-                    VargaTopDownPeg(label: "Y", tint: VargaDesignTokens.accentGold, size: pegSize)
+                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
                         .position(x: size.width * 0.5 - pegSize * 0.55, y: size.height * 0.5)
                         .allowsHitTesting(false)
                 }
                 if aiPos > 0 {
                     let pt = crossTrackPoint(step: aiPos, in: size)
                     let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
-                    VargaTopDownPeg(label: "A", tint: VargaDesignTokens.accentBrandLight, size: pegSize)
+                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
                         .position(x: pt.x + pegSize * 0.12, y: pt.y + pegSize * 0.12)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
                 }
                 if playerPos > 0 {
                     let pt = crossTrackPoint(step: playerPos, in: size)
                     let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
-                    VargaTopDownPeg(label: "Y", tint: VargaDesignTokens.accentGold, size: pegSize)
+                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
                         .position(x: pt.x - pegSize * 0.08, y: pt.y - pegSize * 0.08)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
                 }
@@ -1340,24 +1340,24 @@ public struct MancalaCarromBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
-    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
+    private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                VargaGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
 
-                VargaGameplayStatPanel {
+                PasaCowrieGameplayStatPanel {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Label("You: \(playerScore)", systemImage: "crown.fill")
-                                .foregroundStyle(VargaDesignTokens.accentGold)
+                                .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                             Spacer()
                             Label("AI: \(aiScore)", systemImage: "cpu")
-                                .foregroundStyle(VargaDesignTokens.accentBrandLight)
+                                .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
                         }
                         .font(.subheadline.monospacedDigit().bold())
                         if entry.id == "carrom_strike" {
@@ -1379,13 +1379,13 @@ public struct MancalaCarromBoardView: View {
                         }
                         HStack(spacing: 8) {
                             Rectangle()
-                                .stroke(VargaDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                                .stroke(PasaCowrieDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
                                 .frame(height: 1)
                             Text("Pasu = 4")
                                 .font(.caption2.monospacedDigit())
                                 .foregroundStyle(.secondary)
                             Rectangle()
-                                .stroke(VargaDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                                .stroke(PasaCowrieDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
                                 .frame(height: 1)
                         }
                         HStack(spacing: 6) {
@@ -1395,7 +1395,7 @@ public struct MancalaCarromBoardView: View {
                         }
                         Text("Your Pits (Gold)")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(VargaDesignTokens.accentGold)
+                            .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                     }
                     .vargaBoardWidth(maxWidth: 620)
                     .padding(10).varga3DBoard().padding(.horizontal, 6)
@@ -1408,24 +1408,24 @@ public struct MancalaCarromBoardView: View {
                                 let r = min(size.width, size.height) * 0.21
                                 ctx.stroke(
                                     Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: r * 2, height: r * 2)),
-                                    with: .color(VargaDesignTokens.accentGold.opacity(0.45)),
+                                    with: .color(PasaCowrieDesignTokens.accentGold.opacity(0.45)),
                                     style: StrokeStyle(lineWidth: max(1, side * 0.004), dash: [side * 0.014, side * 0.011])
                                 )
                                 let inset = min(size.width, size.height) * 0.046
                                 ctx.stroke(
                                     Path(roundedRect: CGRect(x: inset, y: inset, width: size.width - inset * 2, height: size.height - inset * 2), cornerRadius: side * 0.03),
-                                    with: .color(VargaDesignTokens.accentBrandLight.opacity(0.32)),
+                                    with: .color(PasaCowrieDesignTokens.accentBrandLight.opacity(0.32)),
                                     style: StrokeStyle(lineWidth: max(1, side * 0.003), dash: [side * 0.011, side * 0.011])
                                 )
                             }
-                            VargaTopDownPeg(label: "S", tint: VargaDesignTokens.accentGold, size: side * 0.25)
+                            PasaCowrieTopDownPeg(label: "S", tint: PasaCowrieDesignTokens.accentGold, size: side * 0.25)
                         }
                     }
                     .vargaResponsiveBoard(maxWidth: 620)
                     .padding(8).varga3DBoard().padding(.horizontal, 6)
                 }
 
-                VargaGameplayActionRow {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         turnTask?.cancel(); turnTask = nil
                         pits = spec.initialPits; playerScore = 0; aiScore = 0
@@ -1433,25 +1433,25 @@ public struct MancalaCarromBoardView: View {
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
                         status = "Board reset."
-                    }.buttonStyle(VargaSecondaryButtonStyle())
+                    }.buttonStyle(PasaCowrieSecondaryButtonStyle())
                     if entry.id == "carrom_strike" {
                         Button("Pocket White") { shootCarrom(potQueen: false) }
-                            .buttonStyle(VargaPrimaryButtonStyle())
+                            .buttonStyle(PasaCowriePrimaryButtonStyle())
                             .disabled(solved || isLost)
                         if !queenPotted {
                             Button("Pot Queen") { shootCarrom(potQueen: true) }
-                                .buttonStyle(VargaSecondaryButtonStyle(tint: .red))
+                                .buttonStyle(PasaCowrieSecondaryButtonStyle(tint: .red))
                                 .disabled(solved || isLost)
                         }
                     }
                     if let onNewGame {
                         Spacer(minLength: 0)
                         Button("New", action: onNewGame)
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
 
-                VargaGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
+                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
         }
         .onDisappear { turnTask?.cancel(); turnTask = nil }
@@ -1467,11 +1467,11 @@ public struct MancalaCarromBoardView: View {
             VStack(spacing: 4) {
                 ZStack {
                     Circle()
-                        .fill((isActive ? VargaDesignTokens.accentGold : (isPlayer ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight)).opacity(isActive ? 0.24 : 0.08))
+                        .fill((isActive ? PasaCowrieDesignTokens.accentGold : (isPlayer ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight)).opacity(isActive ? 0.24 : 0.08))
                         .overlay(
                             Circle()
                                 .strokeBorder(
-                                    (isActive ? VargaDesignTokens.accentGold : (isPlayer ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight)).opacity(isActive ? 0.95 : 0.45),
+                                    (isActive ? PasaCowrieDesignTokens.accentGold : (isPlayer ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight)).opacity(isActive ? 0.95 : 0.45),
                                     style: StrokeStyle(lineWidth: isActive ? 2.2 : 1.25, dash: [4, 3])
                                 )
                         )
@@ -1481,7 +1481,7 @@ public struct MancalaCarromBoardView: View {
                                 let angle = Double(sIdx) * (2.0 * Double.pi / Double(max(1, visibleSeeds)))
                                 let rad: CGFloat = visibleSeeds == 1 ? 0 : 8
                                 Circle()
-                                    .fill(isPlayer ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight)
+                                    .fill(isPlayer ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight)
                                     .overlay(Circle().strokeBorder(Color.white.opacity(0.82), lineWidth: 1))
                                     .frame(width: 11, height: 11)
                                     .offset(x: cos(angle) * rad, y: sin(angle) * rad)
@@ -1615,8 +1615,8 @@ public struct AshtapadaSpiralBoardView: View {
     public let onNewGame: (() -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
-    private var activeTheme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
+    private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
     @State private var playerCount: Int = 2
     // positions[playerIdx][pieceIdx]: -1 = reserve, 0..<pathCount = on spiral, pathCount = finished
@@ -1652,8 +1652,8 @@ public struct AshtapadaSpiralBoardView: View {
 
     private func playerColor(_ p: Int) -> Color {
         switch p {
-        case 0: VargaDesignTokens.accentGold
-        case 1: VargaDesignTokens.accentBrandDark
+        case 0: PasaCowrieDesignTokens.accentGold
+        case 1: PasaCowrieDesignTokens.accentBrandDark
         case 2: Color(red: 0.16, green: 0.72, blue: 0.48)
         default: Color(red: 0.88, green: 0.28, blue: 0.34)
         }
@@ -1671,9 +1671,9 @@ public struct AshtapadaSpiralBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                VargaGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
+                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
 
-                VargaGameplayStatPanel(title: "Players") {
+                PasaCowrieGameplayStatPanel(title: "Players") {
                     Picker("Players", selection: $playerCount) {
                         Text("2 Players").tag(2)
                         Text("3 Players").tag(3)
@@ -1685,7 +1685,7 @@ public struct AshtapadaSpiralBoardView: View {
                     }
                 }
 
-                VargaGameplayStatPanel {
+                PasaCowrieGameplayStatPanel {
                     HStack(spacing: 10) {
                         Image("InGame_Cowrie")
                             .resizable()
@@ -1717,7 +1717,7 @@ public struct AshtapadaSpiralBoardView: View {
                                             }
                                             .font(.caption2.monospacedDigit().bold())
                                             .padding(.horizontal, 8).padding(.vertical, 3)
-                                            .background(selectedThrowIdx == idx ? VargaDesignTokens.accentGold : VargaDesignTokens.accentBrandLight.opacity(0.22))
+                                            .background(selectedThrowIdx == idx ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight.opacity(0.22))
                                             .foregroundStyle(selectedThrowIdx == idx ? .white : .primary)
                                             .clipShape(Capsule())
                                             .disabled(isAITurn || solved || isLost)
@@ -1732,35 +1732,35 @@ public struct AshtapadaSpiralBoardView: View {
                 // N x N Interactive Spiral Board
                 spiralGridBoard
 
-                VargaGameplayActionRow {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") { resetBoard(count: playerCount) }
-                        .buttonStyle(VargaSecondaryButtonStyle())
+                        .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     if canRoll {
                         Button("Throw") { throwCowries() }
-                            .buttonStyle(VargaPrimaryButtonStyle())
+                            .buttonStyle(PasaCowriePrimaryButtonStyle())
                             .disabled(isAITurn || solved || isLost)
                     } else if canEnterWithSelectedThrow {
                         Button("Enter") { enterPiece() }
-                            .buttonStyle(VargaPrimaryButtonStyle(tint: VargaDesignTokens.accentGold))
+                            .buttonStyle(PasaCowriePrimaryButtonStyle(tint: PasaCowrieDesignTokens.accentGold))
                             .disabled(isAITurn || solved || isLost)
                     } else if !hasAnyLegalPlayerMove() {
                         Button("Pass") { endPlayerTurn() }
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                             .disabled(isAITurn || solved || isLost || pendingThrows.isEmpty)
                     }
                     if !canRoll && !pendingThrows.isEmpty {
                         Button("Auto Move") { autoMovePlayer() }
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                             .disabled(isAITurn || solved || isLost || !hasAnyLegalPlayerMove())
                     }
                     if let onNewGame {
                         Spacer(minLength: 0)
                         Button("New", action: onNewGame)
-                            .buttonStyle(VargaSecondaryButtonStyle())
+                            .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
 
-                VargaGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
+                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
         }
         .onDisappear { turnTask?.cancel(); turnTask = nil }
@@ -1802,10 +1802,10 @@ public struct AshtapadaSpiralBoardView: View {
                                         Rectangle()
                                             .fill(
                                                 isCenter
-                                                ? VargaDesignTokens.accentGold.opacity(0.18)
+                                                ? PasaCowrieDesignTokens.accentGold.opacity(0.18)
                                                 : (isSafe
-                                                   ? VargaDesignTokens.accentGold.opacity(0.08)
-                                                   : ((r + c).isMultiple(of: 2) ? Color.clear : VargaDesignTokens.accentBrandLight.opacity(0.05)))
+                                                   ? PasaCowrieDesignTokens.accentGold.opacity(0.08)
+                                                   : ((r + c).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.05)))
                                             )
                                         if isSafe {
                                             Text("✕")
@@ -1859,7 +1859,7 @@ public struct AshtapadaSpiralBoardView: View {
                             let stackCount = grouped[stepIdx]?.count ?? 1
                             let offsetShift = CGFloat(p - 1) * 3.0
                             ZStack(alignment: .topTrailing) {
-                                VargaTopDownPeg(
+                                PasaCowrieTopDownPeg(
                                     label: p == 0 ? "Y" : "\(p + 1)",
                                     tint: playerColor(p),
                                     size: min(cw, ch) * 0.68

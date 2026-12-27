@@ -1,6 +1,6 @@
 import SwiftUI
 
-public struct VargaGameplayHeader: View {
+public struct PasaCowrieGameplayHeader: View {
     public let title: String
     public let startDate: Date
     public let isPaused: Bool
@@ -38,7 +38,7 @@ public struct VargaGameplayHeader: View {
     }
 }
 
-public struct VargaGameplayStatPanel<Content: View>: View {
+public struct PasaCowrieGameplayStatPanel<Content: View>: View {
     public let title: String?
     private let content: Content
 
@@ -62,7 +62,7 @@ public struct VargaGameplayStatPanel<Content: View>: View {
     }
 }
 
-public struct VargaGameplayActionRow<Content: View>: View {
+public struct PasaCowrieGameplayActionRow<Content: View>: View {
     private let content: Content
 
     public init(@ViewBuilder content: () -> Content) {
@@ -78,7 +78,7 @@ public struct VargaGameplayActionRow<Content: View>: View {
     }
 }
 
-public struct VargaTopDownPeg: View {
+public struct PasaCowrieTopDownPeg: View {
     public let label: String
     public let tint: Color
     public let size: CGFloat
@@ -108,7 +108,7 @@ public struct VargaTopDownPeg: View {
     }
 }
 
-public struct VargaResponsiveBoardModifier: ViewModifier {
+public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
     public let maxWidth: CGFloat
 
     public init(maxWidth: CGFloat = 640) {
@@ -125,7 +125,7 @@ public struct VargaResponsiveBoardModifier: ViewModifier {
 
 public extension View {
     func vargaResponsiveBoard(maxWidth: CGFloat = 640) -> some View {
-        modifier(VargaResponsiveBoardModifier(maxWidth: maxWidth))
+        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth))
     }
 
     func vargaBoardWidth(maxWidth: CGFloat = 640) -> some View {
@@ -134,14 +134,14 @@ public extension View {
     }
 }
 
-public enum VargaGameplayStatusKind {
+public enum PasaCowrieGameplayStatusKind {
     case message
     case victory
     case defeat
 
     fileprivate var tint: Color {
         switch self {
-        case .message: VargaDesignTokens.accentBrandLight
+        case .message: PasaCowrieDesignTokens.accentBrandLight
         case .victory: .green
         case .defeat: .red
         }
@@ -156,11 +156,11 @@ public enum VargaGameplayStatusKind {
     }
 }
 
-public struct VargaGameplayStatusPanel: View {
+public struct PasaCowrieGameplayStatusPanel: View {
     public let message: String
-    public let kind: VargaGameplayStatusKind
+    public let kind: PasaCowrieGameplayStatusKind
 
-    public init(message: String, kind: VargaGameplayStatusKind = .message) {
+    public init(message: String, kind: PasaCowrieGameplayStatusKind = .message) {
         self.message = message
         self.kind = kind
     }

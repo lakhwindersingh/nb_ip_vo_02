@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum VargaDesignTokens {
+public enum PasaCowrieDesignTokens {
     public static let minTapTarget: CGFloat = 44
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0
@@ -11,7 +11,7 @@ public enum VargaDesignTokens {
     public static let accentGoldBright = Color(red: 0.984, green: 0.749, blue: 0.141)    // #FBBF24
 }
 
-private struct VargaGlassSurface: ViewModifier {
+private struct PasaCowrieGlassSurface: ViewModifier {
     let tint: Color
     let cornerRadius: CGFloat
     let isFilled: Bool
@@ -63,9 +63,9 @@ private struct VargaGlassSurface: ViewModifier {
     }
 }
 
-public struct VargaPrimaryButtonStyle: ButtonStyle {
+public struct PasaCowriePrimaryButtonStyle: ButtonStyle {
     public var tint: Color
-    public init(tint: Color = VargaDesignTokens.accentBrandLight) { self.tint = tint }
+    public init(tint: Color = PasaCowrieDesignTokens.accentBrandLight) { self.tint = tint }
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.footnote.weight(.semibold))
@@ -73,17 +73,17 @@ public struct VargaPrimaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .frame(minHeight: VargaDesignTokens.minTapTarget)
+            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
             .foregroundStyle(.white)
-            .modifier(VargaGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
+            .modifier(PasaCowrieGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
             .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 }
 
-public struct VargaSecondaryButtonStyle: ButtonStyle {
+public struct PasaCowrieSecondaryButtonStyle: ButtonStyle {
     public var tint: Color
     public var isActive: Bool
-    public init(tint: Color = VargaDesignTokens.accentBrandLight, isActive: Bool = false) {
+    public init(tint: Color = PasaCowrieDesignTokens.accentBrandLight, isActive: Bool = false) {
         self.tint = tint
         self.isActive = isActive
     }
@@ -94,14 +94,14 @@ public struct VargaSecondaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .frame(minHeight: VargaDesignTokens.minTapTarget)
+            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
             .foregroundStyle(isActive ? .white : tint)
-            .modifier(VargaGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
+            .modifier(PasaCowrieGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
             .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
     }
 }
 
-public enum VargaBoardTheme: String, CaseIterable, Identifiable, Sendable {
+public enum PasaCowrieBoardTheme: String, CaseIterable, Identifiable, Sendable {
     case marble = "Marble"
     case sandalwood = "Sandalwood"
     case jade = "Jade"
@@ -118,7 +118,7 @@ public enum VargaBoardTheme: String, CaseIterable, Identifiable, Sendable {
 
     public var lineColor: Color {
         switch self {
-        case .marble: VargaDesignTokens.accentBrandLight
+        case .marble: PasaCowrieDesignTokens.accentBrandLight
         case .sandalwood: Color(red: 0.48, green: 0.28, blue: 0.12)
         case .jade: Color(red: 0.36, green: 0.88, blue: 0.68)
         }
@@ -126,7 +126,7 @@ public enum VargaBoardTheme: String, CaseIterable, Identifiable, Sendable {
 
     public var accentColor: Color {
         switch self {
-        case .marble: VargaDesignTokens.accentGold
+        case .marble: PasaCowrieDesignTokens.accentGold
         case .sandalwood: Color(red: 0.80, green: 0.52, blue: 0.16)
         case .jade: Color(red: 0.92, green: 0.34, blue: 0.42)
         }
@@ -155,12 +155,12 @@ public enum VargaBoardTheme: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-public struct VargaThemePicker: View {
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+public struct PasaCowrieThemePicker: View {
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     public init() {}
     public var body: some View {
         Picker("Theme", selection: $themeRaw) {
-            ForEach(VargaBoardTheme.allCases) { t in
+            ForEach(PasaCowrieBoardTheme.allCases) { t in
                 Text(t.rawValue).tag(t.rawValue)
             }
         }
@@ -168,12 +168,12 @@ public struct VargaThemePicker: View {
     }
 }
 
-public struct VargaAssetThemeModifier: ViewModifier {
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+public struct PasaCowrieAssetThemeModifier: ViewModifier {
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     public let isPlayer: Bool
     public init(isPlayer: Bool = true) { self.isPlayer = isPlayer }
 
-    private var theme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var theme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
     public func body(content: Content) -> some View {
         switch theme {
@@ -193,12 +193,12 @@ public struct VargaAssetThemeModifier: ViewModifier {
     }
 }
 
-public struct VargaMarbleBoardSurface: View {
+public struct PasaCowrieMarbleBoardSurface: View {
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("varga_board_theme") private var themeRaw: String = VargaBoardTheme.marble.rawValue
+    @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     public init() {}
 
-    private var theme: VargaBoardTheme { VargaBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var theme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
     public var body: some View {
         let isDark = colorScheme == .dark
@@ -240,7 +240,7 @@ public struct VargaMarbleBoardSurface: View {
     }
 }
 
-public struct Varga3DBoardModifier: ViewModifier {
+public struct PasaCowrie3DBoardModifier: ViewModifier {
     public var tint: Color
     public var cornerRadius: CGFloat
     public func body(content: Content) -> some View {
@@ -248,7 +248,7 @@ public struct Varga3DBoardModifier: ViewModifier {
         content
             .background {
                 ZStack {
-                    VargaMarbleBoardSurface()
+                    PasaCowrieMarbleBoardSurface()
                     shape.fill(tint.opacity(0.04))
                 }
             }
@@ -270,7 +270,7 @@ public struct Varga3DBoardModifier: ViewModifier {
     }
 }
 
-public struct Varga3DTileModifier: ViewModifier {
+public struct PasaCowrie3DTileModifier: ViewModifier {
     public var cornerRadius: CGFloat
     public var borderColor: Color
     public var borderWidth: CGFloat
@@ -295,18 +295,18 @@ public struct Varga3DTileModifier: ViewModifier {
 }
 
 public extension View {
-    func varga3DBoard(tint: Color = VargaDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
-        modifier(Varga3DBoardModifier(tint: tint, cornerRadius: cornerRadius))
+    func varga3DBoard(tint: Color = PasaCowrieDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
+        modifier(PasaCowrie3DBoardModifier(tint: tint, cornerRadius: cornerRadius))
     }
     func varga3DTile(cornerRadius: CGFloat = 6, borderColor: Color = Color.primary.opacity(0.28), borderWidth: CGFloat = 1, depth: CGFloat = 1.5) -> some View {
-        modifier(Varga3DTileModifier(cornerRadius: cornerRadius, borderColor: borderColor, borderWidth: borderWidth, depth: depth))
+        modifier(PasaCowrie3DTileModifier(cornerRadius: cornerRadius, borderColor: borderColor, borderWidth: borderWidth, depth: depth))
     }
     func vargaAssetTheme(isPlayer: Bool = true) -> some View {
-        modifier(VargaAssetThemeModifier(isPlayer: isPlayer))
+        modifier(PasaCowrieAssetThemeModifier(isPlayer: isPlayer))
     }
 }
 
-public struct VargaStripedCardChrome: ViewModifier {
+public struct PasaCowrieStripedCardChrome: ViewModifier {
     public let index: Int
     public init(index: Int) { self.index = index }
     private var stripeColor: Color {
@@ -341,20 +341,20 @@ public struct VargaStripedCardChrome: ViewModifier {
     }
 }
 
-public struct VargaTabBanner: View {
+public struct PasaCowrieTabBanner: View {
     public let title: String
     public let subtitle: String
     public init(title: String, subtitle: String) { self.title = title; self.subtitle = subtitle }
     public var body: some View {
         ZStack(alignment: .leading) {
-            Image("VargaHeroBanner")
+            Image("PasaCowrieHeroBanner")
                 .resizable()
                 .scaledToFill()
                 .frame(height: 54)
                 .clipped()
                 .overlay(
                     LinearGradient(
-                        colors: [VargaDesignTokens.surfacePrimaryDark.opacity(0.86), VargaDesignTokens.surfacePrimaryDark.opacity(0.45)],
+                        colors: [PasaCowrieDesignTokens.surfacePrimaryDark.opacity(0.86), PasaCowrieDesignTokens.surfacePrimaryDark.opacity(0.45)],
                         startPoint: .leading,
                         endPoint: .trailing
                     )
@@ -409,10 +409,10 @@ public struct LiveSolveTimerCard: View {
                     Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
                 }
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? VargaDesignTokens.accentGold : .secondary))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PasaCowrieDesignTokens.accentGold : .secondary))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 4)
-                .background((mistakes >= maxMistakes ? Color.red : VargaDesignTokens.accentBrandLight).opacity(0.08))
+                .background((mistakes >= maxMistakes ? Color.red : PasaCowrieDesignTokens.accentBrandLight).opacity(0.08))
                 .clipShape(Capsule())
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
@@ -428,7 +428,7 @@ public struct LiveSolveTimerCard: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(VargaDesignTokens.surfacePrimaryLight.opacity(0.15))
+        .background(PasaCowrieDesignTokens.surfacePrimaryLight.opacity(0.15))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -443,7 +443,7 @@ public struct MistakeCounterPill: View {
         HStack(spacing: 6) {
             Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
                 .font(.caption)
-                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? VargaDesignTokens.accentGold : .secondary))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PasaCowrieDesignTokens.accentGold : .secondary))
             Text("Mistakes: \(mistakes) / \(maxMistakes)")
                 .font(.caption.monospacedDigit().weight(.semibold))
                 .foregroundStyle(mistakes >= maxMistakes ? .red : .primary)
@@ -460,7 +460,7 @@ public struct MistakeCounterPill: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
-        .background((mistakes >= maxMistakes ? Color.red : VargaDesignTokens.accentBrandLight).opacity(0.08))
+        .background((mistakes >= maxMistakes ? Color.red : PasaCowrieDesignTokens.accentBrandLight).opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .padding(.horizontal)
     }

@@ -7,16 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000010000000000000001 /* App/VargaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* App/VargaApp.swift */; };
+		A10000010000000000000001 /* App/PasaCowrieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* App/PasaCowrieApp.swift */; };
 		A10000020000000000000001 /* IndianGamesKit in Frameworks */ = {isa = PBXBuildFile; productRef = A30000010000000000000001 /* IndianGamesKit */; };
 		A10000030000000000000001 /* IndianGamesUI in Frameworks */ = {isa = PBXBuildFile; productRef = A30000020000000000000001 /* IndianGamesUI */; };
 		A10000050000000000000001 /* App/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* App/Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A20000010000000000000001 /* App/VargaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VargaApp.swift; sourceTree = "<group>"; };
+		A20000010000000000000001 /* App/PasaCowrieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/PasaCowrieApp.swift; sourceTree = "<group>"; };
 		A20000020000000000000001 /* App/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
-		A20000030000000000000001 /* Varga.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Varga.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000030000000000000001 /* PasaCowrie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PasaCowrie.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000040000000000000001 /* App/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -36,7 +36,7 @@
 		A50000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				A20000010000000000000001 /* App/VargaApp.swift */,
+				A20000010000000000000001 /* App/PasaCowrieApp.swift */,
 				A20000020000000000000001 /* App/Info.plist */,
 				A20000040000000000000001 /* App/Assets.xcassets */,
 				A50000020000000000000001 /* Products */,
@@ -46,7 +46,7 @@
 		A50000020000000000000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A20000030000000000000001 /* Varga.app */,
+				A20000030000000000000001 /* PasaCowrie.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -54,9 +54,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A60000010000000000000001 /* VargaApp */ = {
+		A60000010000000000000001 /* PasaCowrieApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A70000020000000000000001 /* Build configuration list for PBXNativeTarget "VargaApp" */;
+			buildConfigurationList = A70000020000000000000001 /* Build configuration list for PBXNativeTarget "PasaCowrieApp" */;
 			buildPhases = (
 				A80000010000000000000001 /* Sources */,
 				A40000010000000000000001 /* Frameworks */,
@@ -66,13 +66,13 @@
 			);
 			dependencies = (
 			);
-			name = VargaApp;
+			name = PasaCowrieApp;
 			packageProductDependencies = (
 				A30000010000000000000001 /* IndianGamesKit */,
 				A30000020000000000000001 /* IndianGamesUI */,
 			);
-			productName = VargaApp;
-			productReference = A20000030000000000000001 /* Varga.app */;
+			productName = PasaCowrieApp;
+			productReference = A20000030000000000000001 /* PasaCowrie.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +85,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = A70000010000000000000001 /* Build configuration list for PBXProject "VargaApp" */;
+			buildConfigurationList = A70000010000000000000001 /* Build configuration list for PBXProject "PasaCowrieApp" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -101,7 +101,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A60000010000000000000001 /* VargaApp */,
+				A60000010000000000000001 /* PasaCowrieApp */,
 			);
 		};
 /* End PBXProject section */
@@ -122,7 +122,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000010000000000000001 /* App/VargaApp.swift in Sources */,
+				A10000010000000000000001 /* App/PasaCowrieApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -160,8 +160,8 @@
 				DEVELOPMENT_TEAM = 9NNYVAWRJ7;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.varga;
-				PRODUCT_NAME = Varga;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.pasacowrie;
+				PRODUCT_NAME = PasaCowrie;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -176,8 +176,8 @@
 				DEVELOPMENT_TEAM = 9NNYVAWRJ7;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.varga;
-				PRODUCT_NAME = Varga;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.pasacowrie;
+				PRODUCT_NAME = PasaCowrie;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -186,7 +186,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A70000010000000000000001 /* Build configuration list for PBXProject "VargaApp" */ = {
+		A70000010000000000000001 /* Build configuration list for PBXProject "PasaCowrieApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AB0000010000000000000001 /* Debug */,
@@ -195,7 +195,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		A70000020000000000000001 /* Build configuration list for PBXNativeTarget "VargaApp" */ = {
+		A70000020000000000000001 /* Build configuration list for PBXNativeTarget "PasaCowrieApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AB0000030000000000000001 /* Debug */,

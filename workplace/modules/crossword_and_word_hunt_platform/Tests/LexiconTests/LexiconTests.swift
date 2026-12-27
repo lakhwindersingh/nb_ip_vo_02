@@ -351,4 +351,38 @@ struct LexiconTests {
         #expect(CleanRoomLexicon.shared.isValidWord("SUPERNOVA"))
         #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "EXOPLANET" })
     }
+
+    @Test("Privacy policy and legal disclaimers cover on-device zero-telemetry, COPPA, health, and clean-room invariants")
+    func privacyAndDisclaimersInvariants() {
+        let registry = LexiconLegalRegistry.shared
+        #expect(registry.sections.count >= 10)
+
+        // 1. Privacy Categories & Zero Telemetry
+        let privacySections = registry.sections(for: .privacy)
+        #expect(privacySections.count >= 4)
+        let allPrivacyText = privacySections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+        #expect(allPrivacyText.contains("zero telemetry") || allPrivacyText.contains("on-device"))
+        #expect(allPrivacyText.contains("coppa"))
+        #expect(allPrivacyText.contains("storekit"))
+        #expect(allPrivacyText.contains("apple intelligence") || allPrivacyText.contains("ai coach"))
+
+        // 2. Disclaimers: Clean-Room & Trademark Non-Affiliation
+        let disclaimerSections = registry.sections(for: .disclaimers)
+        #expect(disclaimerSections.count >= 3)
+        let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+        #expect(allDisclaimerText.contains("clean-room"))
+        #expect(allDisclaimerText.contains("not affiliated with") || allDisclaimerText.contains("trademark"))
+        #expect(allDisclaimerText.contains("hasbro") || allDisclaimerText.contains("scrabble") || allDisclaimerText.contains("new york times"))
+
+        // 3. Health & Non-Medical Cognitive Wellness
+        #expect(allDisclaimerText.contains("not a medical device"))
+        #expect(allDisclaimerText.contains("dementia") || allDisclaimerText.contains("alzheimer"))
+
+        // 4. ADA & Accessibility Standards
+        let complianceSections = registry.sections(for: .compliance)
+        #expect(complianceSections.count >= 2)
+        let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+        #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
+        #expect(allComplianceText.contains("44x44") || allComplianceText.contains("wcag"))
+    }
 }

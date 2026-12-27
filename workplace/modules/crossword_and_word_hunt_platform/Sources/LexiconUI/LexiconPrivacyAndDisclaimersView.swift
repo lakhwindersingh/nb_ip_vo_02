@@ -24,7 +24,9 @@ public struct LexiconPrivacyAndDisclaimersView: View {
             .padding()
         }
         .navigationTitle("Privacy & Disclaimers")
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
     }
 
     private var headerCard: some View {

@@ -1,0 +1,97 @@
+schema_version: '3.0'
+plan_id: crossword_and_word_hunt_platform
+plan_name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
+name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
+version: 1.0.0
+layer: 1
+status: SPECIFICATION
+plan_type: layered_domain_plan
+capability_rating: Domain
+maturity:
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.0.0
+  detailed: 1.0.0
+  readme: 1.0.0
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain plan for LexiconForge (by Neutron Binary),
+  a copyright-safe 20-game crossword and word-hunt platform for iOS and Android built
+  strictly on public-domain word mechanics, original clue banks, and clean-room bundled
+  lexicons (zero trademarked brand names such as Scrabble, Boggle, Wordle, or Strands).
+  Spans 10 Crossword Grid variants (American Symmetrical, Cryptic Wordplay, British
+  Lattice, Quote Acrostic, Scandinavian Arrowword, Fill-In Criss-Cross, Cipher Codeword,
+  Diagramless Grid, Skeleton Numberless Grid, Spiral & Cross) and 10 Word-Hunt & Connection
+  games (8-Way Word Search, Theme Path Weave, Adjacent Letter Rush, Target Letter
+  Wheel, Word Ladder, Anagram Twist Hunt, End-Link Word Chain, Hidden Passage Scan,
+  Perimeter Side-Hop, EchoWord Deduction Grid), featuring Comfy Cloud 3D tabletop
+  board/tile assets, glitch-free touch tracing & smart keyboard/pencil controls, and
+  deterministic seed puzzle validation.
+
+  '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, Lexicon Schemas & Design Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/crossword_and_word_hunt_platform/)
+key_capabilities:
+- clean_room_public_domain_lexicon_and_clue_engine
+- ten_crossword_grid_variants_engine
+- ten_word_hunt_and_letter_path_engine
+- comfy_cloud_3d_editorial_boards_and_tiles
+- glitch_free_touch_path_tracing_wheel_and_grid_input
+- progressive_seed_generator_and_boundary_invariants
+- haptics_accessibility_and_voice_intents
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - master_siri_ai_app_intents_foundation
+  - master_android_assistant_app_actions_foundation
+  - master_cross_platform_voice_ui_design_system
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities:
+    - clean_room_public_domain_lexicon_and_clue_engine
+    - comfy_cloud_3d_editorial_boards_and_tiles
+    - glitch_free_touch_path_tracing_wheel_and_grid_input
+    - haptics_accessibility_and_voice_intents
+    - progressive_seed_generator_and_boundary_invariants
+    - ten_crossword_grid_variants_engine
+    - ten_word_hunt_and_letter_path_engine
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

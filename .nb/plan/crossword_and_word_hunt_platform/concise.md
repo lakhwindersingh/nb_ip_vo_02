@@ -1,0 +1,75 @@
+---
+plan_id: crossword_and_word_hunt_platform
+name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
+version: 1.0.0
+maturity:
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_3d_editorial_boards_and_tiles, glitch_free_touch_path_tracing_wheel_and_grid_input, haptics_accessibility_and_voice_intents, progressive_seed_generator_and_boundary_invariants, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
+    specs: []
+---
+
+# LexiconForge — Copyright-Safe Crossword & Word-Hunt Platform (Concise Plan)
+
+## Objective
+Deliver **LexiconForge** (by **Neutron Binary**), a 20-game crossword and word-hunt platform for iOS and Android strictly grounded in **public-domain word mechanics**, **original in-house clue sets**, and **non-trademarked titles** (never referencing *Scrabble*, *Boggle*, *Wordle*, or *Strands*).
+
+## 20-Game Catalog
+
+### 1. Crossword-Style Grid Games (10 Games)
+1. **American Symmetrical Crossword** (`american_crossword`) — 180° rotational symmetry; every cell checked both Across & Down.
+2. **Cryptic Wordplay Crossword** (`cryptic_crossword`) — Original clues pairing straight definition + clean wordplay indicator (anagram, hidden word, reversal).
+3. **British-Style Lattice Crossword** (`lattice_crossword`) — Classic lattice geometry with fewer intersections (~50% checked letters) + rich clue solving.
+4. **Quote Acrostic Grid** (`acrostic_quote`) — Solved clue answers map by cell number into a public-domain quotation grid.
+5. **Scandinavian Arrowword** (`arrowword_scandi`) — Compact grid embedding short clues + directional arrows directly inside divider cells.
+6. **Fill-In Criss-Cross** (`criss_cross_fill_in`) — Blank interlocking grid paired with a length-sorted word bank and zero clues.
+7. **Cipher Codeword 1–26** (`cipher_codeword`) — Clueless grid mapping numbers `1–26` uniquely to A–Z with starter seed letters.
+8. **Diagramless Mystery Grid** (`diagramless_grid`) — Fixed grid bounds where players toggle black block squares themselves as answers emerge.
+9. **Skeleton Numberless Grid** (`skeleton_crossword`) — Given black/white grid + unnumbered clues; deduce starting coordinates and numbering.
+10. **Spiral & Cross Lattice** (`spiral_crossword`) — Continuous inward-winding spiral path intersecting standard Across/Down words.
+
+### 2. Word Hunt & Letter-Connection Games (10 Games)
+11. **Classic 8-Way Word Search** (`classic_word_search`) — Horizontal, vertical, diagonal, forward/reverse word search with crisp snap-line tracing.
+12. **Theme Path Weave** (`theme_path_weave`) — Twisting non-overlapping theme paths consuming 100% of grid letters plus a spanning anchor word.
+13. **Adjacent Letter Rush** (`boggle_adjacent_rush`) — 4×4 / 5×5 timed adjacent-letter trace rush with word-length scoring tiers.
+14. **Target Letter Wheel** (`target_letter_wheel`) — Circular letter wheel requiring 1 mandatory center letter in every word + pangram bonus.
+15. **One-Step Word Ladder** (`word_ladder`) — Transform Start word to Target word changing 1 letter per valid intermediate rung.
+16. **Anagram Twist Hunt** (`anagram_pangram_hunt`) — 6–8 scrambled letter tiles; uncover 3+ letter sub-words and the full-length pangram.
+17. **End-Link Word Chain** (`shiritori_word_chain`) — Sequential chain where each entry starts with the previous word's final letter(s).
+18. **Hidden Passage Scan** (`hidden_passage_hunt`) — Clean micro-prose paragraph concealing target words spanning word boundaries.
+19. **Perimeter Side-Hop** (`perimeter_chain_box`) — Four-sided letter square chaining consecutive letters across *different* sides to exhaust all perimeter letters.
+20. **EchoWord Deduction Grid** (`logic_word_deduction`) — Classic 5-letter logic deduction with exact-position (Gold) vs. present-misplaced (Sapphire) peg feedback.
+
+## Core Platform Pillars
+- **Copyright-Safe IP & Original Content**: Public-domain grids/rules only; curated offline word list + original Neutron Binary clue authoring + historical public-domain quotes.
+- **Editorial Comfy Cloud 3D Visuals**: Crisp ivory/parchment & obsidian-slate tactile letter tiles, wood/stone/editorial board textures, clear Gold (exact/active) vs. Sapphire (present/crossed) vs. Emerald (solved) color coding, and ≥ 4.5:1 light/dark readability.
+- **Glitch-Free Touch Ergonomics**: Smart auto-advance cursor & Across/Down toggle on crosswords, magnetic 8-way angle-snapping on Word Search/Rush/Path Weave, non-overlapping circular wheel hit zones (`Target Letter Wheel`), custom zero-autocorrect keyboard bar, and 13-inch iPad responsive split layout (`Grid` + `Active Clue Drawer`).
+- **Boundaries & Fair Play**: Live letter/word validation, Check Letter / Check Word / Reveal / Undo without softlocks, diagramless block-undo, and deterministic stage seeds.

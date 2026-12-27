@@ -17,18 +17,36 @@ public enum MazePillar: String, CaseIterable, Codable, Sendable {
 }
 
 public enum MazeDifficulty: String, CaseIterable, Codable, Sendable, Identifiable {
-    case stage1 = "Stage 1"
-    case stage2 = "Stage 2"
-    case stage3 = "Stage 3"
-    case master = "Master"
+    case beginner = "Beginner"
+    case intermediate = "Intermediate"
+    case expert = "Expert"
 
     public var id: String { rawValue }
     public var levelNumber: Int {
         switch self {
-        case .stage1: 1
-        case .stage2: 2
-        case .stage3: 3
-        case .master: 4
+        case .beginner: 1
+        case .intermediate: 2
+        case .expert: 3
+        }
+    }
+
+    public var guidance: String {
+        switch self {
+        case .beginner: "Slower challenge growth gives you more time to learn each maze."
+        case .intermediate: "The standard campaign progression and challenge curve."
+        case .expert: "Starts several stages deeper with denser boards and stronger pressure."
+        }
+    }
+
+    public func gameplayStage(forCampaignStage campaignStage: Int) -> Int {
+        let safeStage = max(1, campaignStage)
+        switch self {
+        case .beginner:
+            return max(1, (safeStage + 1) / 2)
+        case .intermediate:
+            return safeStage
+        case .expert:
+            return min(100, safeStage + 3)
         }
     }
 }

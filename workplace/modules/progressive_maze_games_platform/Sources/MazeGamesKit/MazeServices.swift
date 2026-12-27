@@ -131,6 +131,58 @@ public struct MazeStatsStore: Sendable, Codable {
     }
 }
 
+public struct MazeCampaignProgress: Sendable, Codable {
+    private var stageByTrack: [String: Int] = [:]
+
+    private static let storageKey = "com.neutronbinary.mazeshift.campaignProgress.v1"
+
+    public init(legacyIntermediateStages: [String: Int] = [:]) {
+        for (gameID, stage) in legacyIntermediateStages where stage > 1 {
+            stageByTrack[Self.trackKey(gameID: gameID, difficulty: .intermediate)] = stage
+        }
+    }
+
+    public func currentStage(
+        gameID: String,
+        difficulty: MazeDifficulty
+    ) -> Int {
+        max(1, stageByTrack[Self.trackKey(gameID: gameID, difficulty: difficulty), default: 1])
+    }
+
+    public mutating func recordWin(
+        gameID: String,
+        difficulty: MazeDifficulty,
+        completedStage: Int,
+        maximumStage: Int
+    ) {
+        let key = Self.trackKey(gameID: gameID, difficulty: difficulty)
+        let nextStage = min(max(1, maximumStage), max(1, completedStage + 1))
+        stageByTrack[key] = max(stageByTrack[key, default: 1], nextStage)
+    }
+
+    public static func load(
+        defaults: UserDefaults = .standard,
+        legacyIntermediateStages: [String: Int] = [:]
+    ) -> MazeCampaignProgress {
+        guard let data = defaults.data(forKey: storageKey),
+              let progress = try? JSONDecoder().decode(MazeCampaignProgress.self, from: data) else {
+            let migratedProgress = MazeCampaignProgress(legacyIntermediateStages: legacyIntermediateStages)
+            migratedProgress.save(defaults: defaults)
+            return migratedProgress
+        }
+        return progress
+    }
+
+    public func save(defaults: UserDefaults = .standard) {
+        guard let data = try? JSONEncoder().encode(self) else { return }
+        defaults.set(data, forKey: Self.storageKey)
+    }
+
+    private static func trackKey(gameID: String, difficulty: MazeDifficulty) -> String {
+        "\(gameID):\(difficulty.rawValue)"
+    }
+}
+
 public actor MazeStoreKitEntitlementService {
     public static let proProductID = "com.neutronbinary.mazeshift.pro.unlock"
 

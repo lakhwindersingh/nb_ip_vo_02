@@ -12,13 +12,19 @@ final class MazeShiftAccessState: ObservableObject {
     @Published var activeGame: MazeGameEntry? = nil
     @Published var selectedPillar: MazePillar? = nil
     @Published var paywallReason: String? = nil
-    @Published var stats: MazeStatsStore = MazeStatsStore.load()
+    @Published var stats: MazeStatsStore
+    @Published var campaignProgress: MazeCampaignProgress
     @Published var isProcessingPurchase = false
     @Published var purchaseMessage: String? = nil
 
     private let storeKit = MazeStoreKitEntitlementService()
 
     init() {
+        let savedStats = MazeStatsStore.load()
+        stats = savedStats
+        campaignProgress = MazeCampaignProgress.load(
+            legacyIntermediateStages: savedStats.byGame.mapValues(\.highestStage)
+        )
         Task {
             let refreshed = await storeKit.refreshEntitlements()
             self.entitlement = refreshed
@@ -35,9 +41,18 @@ final class MazeShiftAccessState: ObservableObject {
         }
     }
 
-    func recordOutcome(entry: MazeGameEntry, stage: Int, won: Bool, elapsedSeconds: Int) {
+    func recordOutcome(entry: MazeGameEntry, difficulty: MazeDifficulty, stage: Int, won: Bool, elapsedSeconds: Int) {
         stats.recordMatch(gameID: entry.id, gameName: entry.name, stage: stage, won: won, elapsedSeconds: elapsedSeconds)
         stats.save()
+        if won {
+            campaignProgress.recordWin(
+                gameID: entry.id,
+                difficulty: difficulty,
+                completedStage: stage,
+                maximumStage: entry.maxCampaignLevels
+            )
+            campaignProgress.save()
+        }
     }
 
     func upgradeToPro() {
@@ -128,6 +143,11 @@ struct MazeShiftSplashView: View {
 struct MazeShiftMainTabView: View {
     @EnvironmentObject private var access: MazeShiftAccessState
     @AppStorage("mazeshift_theme") private var themeRaw = MazeBoardTheme.obsidianSlate.rawValue
+    @AppStorage("mazeshift_difficulty") private var difficultyRaw = MazeDifficulty.intermediate.rawValue
+
+    private var selectedDifficulty: MazeDifficulty {
+        MazeDifficulty(rawValue: difficultyRaw) ?? .intermediate
+    }
 
     var body: some View {
         TabView {
@@ -140,9 +160,24 @@ struct MazeShiftMainTabView: View {
         }
         .fullScreenCover(item: $access.activeGame) { entry in
             NavigationStack {
-                let startStage = access.stats.byGame[entry.id]?.highestStage ?? 1
-                MazeGameRouterView(entry: entry, initialStage: min(entry.maxCampaignLevels, max(1, startStage))) { stage, won, secs in
-                    access.recordOutcome(entry: entry, stage: stage, won: won, elapsedSeconds: secs)
+                let campaignStage = min(
+                    entry.maxCampaignLevels,
+                    access.campaignProgress.currentStage(
+                        gameID: entry.id,
+                        difficulty: selectedDifficulty
+                    )
+                )
+                MazeGameRouterView(
+                    entry: entry,
+                    initialStage: selectedDifficulty.gameplayStage(forCampaignStage: campaignStage)
+                ) { _, won, secs in
+                    access.recordOutcome(
+                        entry: entry,
+                        difficulty: selectedDifficulty,
+                        stage: campaignStage,
+                        won: won,
+                        elapsedSeconds: secs
+                    )
                 }
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
@@ -184,7 +219,11 @@ struct MazeShiftMainTabView: View {
                                             Image(systemName: "lock.fill")
                                                 .foregroundStyle(MazeDesignTokens.accentGold)
                                         } else {
-                                            Text("Lv \(access.stats.byGame[entry.id]?.highestStage ?? 1)")
+                                            let campaignStage = access.campaignProgress.currentStage(
+                                                gameID: entry.id,
+                                                difficulty: selectedDifficulty
+                                            )
+                                            Text("\(selectedDifficulty.rawValue) · Lv \(min(entry.maxCampaignLevels, campaignStage))")
                                                 .font(.caption2.bold().monospacedDigit())
                                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                                 .background(Capsule().fill(MazeDesignTokens.accentGold.opacity(0.2)))
@@ -248,6 +287,16 @@ struct MazeShiftMainTabView: View {
     private var settingsTab: some View {
         NavigationStack {
             Form {
+                Section("Game Difficulty") {
+                    Picker("Level", selection: $difficultyRaw) {
+                        ForEach(MazeDifficulty.allCases) { difficulty in
+                            Text(difficulty.rawValue).tag(difficulty.rawValue)
+                        }
+                    }
+                    Text(selectedDifficulty.guidance)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 Section("Board Theme") {
                     Picker("Surface", selection: $themeRaw) {
                         ForEach(MazeBoardTheme.allCases) { t in

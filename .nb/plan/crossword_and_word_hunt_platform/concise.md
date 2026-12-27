@@ -33,7 +33,7 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
+    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
     specs: []
 ---
 
@@ -70,7 +70,8 @@ Deliver **LexiconForge** (by **Neutron Binary**), a 20-game crossword and word-h
 
 ## Core Platform Pillars
 - **Copyright-Safe IP & Original Content**: Public-domain grids/rules only; curated offline word list + original Neutron Binary clue authoring + historical public-domain quotes.
-- **Minimalist Comfy Cloud Boards**: Uncluttered paper/stone/linen surfaces (`BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary`) paired with tactile letter plaques, circular wheel/spiral discs, and `≥ 4.5:1` light/dark readability.
+- **Minimalist Comfy Cloud Boards (ADA / Senior-Tuned)**: Matte, low-noise paper/stone surfaces (`BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary`) with zero texture clutter behind letters, AAA (`≥ 7:1`) letter-tile contrast, distinct embossed colorblind-safe tile shapes (`✓` Gold, `≈` Sapphire, `✕` Crimson), and large legible clue numbers.
+- **ADA & Senior Citizen Ergonomics (WCAG 2.2 AA)**: **`≥ 48 × 48 pt`** tap targets, **Dynamic Type (up to AX3)** + dedicated **Large Print Mode**, **Tap-or-Drag** fallback (no mandatory finger-dragging for tremors), **Untimed Comfort Mode** toggle on timed hunts, labeled buttons (never icon-only), full **VoiceOver + Rotor** cell announcements, and `@Environment(\.accessibilityReduceMotion)` calm transitions.
 - **Animated Interactions (`ReduceMotion`-Aware)**: Spring tile pops, row-by-row 3D card-flip reveals (`EchoWord`), smooth `Canvas` trace ribbons, shuffle rearrangements, and gentle invalid-word shakes.
 - **Free & Pro Tiering (StoreKit 2)**: **14 core games free** (up to 3 daily plays/game + Beginner/Intermediate grids); **Pro** unlocks unlimited plays, **6 specialist games** (*Cryptic, Quote Acrostic, Diagramless, Skeleton, Spiral & Cross, Theme Path Weave*), Master tiers, unlimited hints, and AI coaching.
 - **Device-Adaptive Boards & Widgets**: iPhone vertical grid + sticky clue ribbon + custom zero-autocorrect keyboard; 13-inch iPad balanced 2-column `Grid + Clue Drawer`; `WidgetKit` (`LexiconDailyWidget`) in Small/Medium/Large families.

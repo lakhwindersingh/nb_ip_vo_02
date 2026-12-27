@@ -66,6 +66,7 @@ key_capabilities:
 - device_adaptive_ipad_iphone_layouts_and_widgets
 - memory_mapped_trie_performance_and_boundary_invariants
 - on_device_apple_ai_nl_and_foundation_models_coaching
+- ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls
 - haptics_accessibility_and_voice_intents
 dependencies:
   requires:
@@ -83,6 +84,7 @@ plan_dag:
   successors: []
   emits:
     capabilities:
+    - ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls
     - clean_room_public_domain_lexicon_and_clue_engine
     - comfy_cloud_minimalist_editorial_boards_and_tiles
     - device_adaptive_ipad_iphone_layouts_and_widgets

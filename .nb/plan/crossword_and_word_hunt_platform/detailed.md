@@ -33,7 +33,7 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
+    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
     specs: []
 ---
 
@@ -83,16 +83,20 @@ plan_dag:
 | 19 | `perimeter_chain_box` (**Perimeter Side-Hop**) | 12 letters across 4 box sides; disallows same-side consecutive hops (locked visually in red); next word begins with previous word's final letter; clear all 12 letters in ≤ Par words. |
 | 20 | `logic_word_deduction` (**EchoWord Deduction Grid**) | 6-row × 5-letter logic grid with custom on-screen keyboard dynamically tinted Gold (exact), Sapphire (present), or Charcoal (absent). |
 
-## 4. Minimalist Comfy Cloud Boards, Color Coding & Animated Interactions
-### 4.1 Minimalist Comfy Cloud Assets (`flux1-dev-fp8.safetensors`)
-- **Uncluttered Board Textures**: `BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary` keep ultra-low visual frequency in center cells so black/white typography maintains `≥ 4.5:1` contrast in Light & Dark modes.
-- **Sculpted Specialty Boards**: Transparent-exterior circular/frame boards for `Target Letter Wheel` (`LexBoard_WheelRing`), `Spiral & Cross` (`LexBoard_SpiralDisc`), and `Perimeter Side-Hop` (`LexBoard_PerimeterFrame`).
-- **Tile Plaques & Status Colors**: Active/Exact Match (**Antique Gold** `#D97706`/`#FBBF24`), Present/Crossing (**Royal Sapphire** `#1A4B8C`/`#38BDF8`), Solved/Verified (**Emerald Jade** `#1E8C5A`), Conflict (**Hazard Crimson** `#E03C31`).
+## 4. Minimalist Comfy Cloud Boards, ADA Asset Standards & Animated Interactions
+### 4.1 ADA / Senior-Tuned Comfy Cloud Assets (`flux1-dev-fp8.safetensors`)
+- **Zero-Clutter Matte Centers**: `BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary` and tile plaques (`LexTile_Ivory`, `LexTile_Obsidian`, `LexTile_GoldExact`, `LexTile_SapphirePresent`, `LexTile_EmeraldSolved`, `LexTile_ConflictCrimson`) are prompted with **flat matte solid centers** and subtle outer bevels—eliminating interior marbling/noise behind letters or crossword cell numbers so seniors with low vision or cataracts enjoy **`≥ 7:1` (AAA preferred, `≥ 4.5:1` minimum)** text contrast in Light & Dark modes.
+- **Colorblind-Safe Dual Encoding (WCAG 1.4.1)**: Every Comfy Cloud status tile embeds a distinct silhouette/corner mark alongside color: Exact Match (**Gold + Checkmark / Double Rim `✓`**), Present (**Sapphire + Dashed Rim `≈`**), Solved (**Emerald + Seal**), Conflict/Locked (**Crimson + Diagonal Slash `✕`**).
+- **Sculpted Specialty Boards**: Minimalist high-contrast circular/frame boards (`LexBoard_WheelRing`, `LexBoard_SpiralDisc`, `LexBoard_PerimeterFrame`) with wide letter separation (`≥ 10 pt` spacing).
 
-### 4.2 Animated Interactions (`@Environment(\.accessibilityReduceMotion)`)
-- **Tile & Key Micro-Physics**: `.spring(response: 0.22, dampingFraction: 0.75)` scale bounce on entry, plus `rotation3DEffect` staggered row-flip reveal on `EchoWord Deduction Grid` submissions.
-- **Smooth Trace Ribbons & Shuffle**: High-FPS `Canvas` bezier/capsule path trails on `Word Search`, `Theme Path Weave`, `Adjacent Rush`, and `Target Wheel`; radial spring rearrangement on `Shuffle`; gentle horizontal damped oscillation on rejected words.
-- **Focus Continuity**: `matchedGeometryEffect` ring glides smoothly when stepping clues (`Across` ↔ `Down`) or auto-advancing across cells.
+### 4.2 ADA & Senior-Friendly Ergonomics (WCAG 2.2 AA)
+- **Touch & Motor Accessibility**: All buttons, letter-wheel spokes, keyboard caps, and clue rows enforce **`≥ 48 × 48 pt`** hit areas. Every drag/trace puzzle (*Word Search*, *Theme Path Weave*, *Adjacent Rush*, *Target Wheel*) also supports **Tap-Start → Tap-End** or **Tap-Each-Tile + Submit** so users with hand tremors never have to hold continuous drags.
+- **Large Print, Zoom & Untimed Comfort**: Full `DynamicTypeSize` scaling (`xSmall` through `accessibility3` via `@ScaledMetric`), a 1-tap **Large Print / Zoom Active Word** mode for dense crosswords, **text-labeled action buttons** (`New`, `Undo`, `Check`, `Hint`, `Clear`), and an **Untimed / Zen Mode** default toggle on timed games (*Adjacent Letter Rush*).
+- **Assistive Technology & Sensory Options**: Every cell exposes full VoiceOver labels (`"Row 2, Column 3, Across 4: letter E"` or `"blank"`), VoiceOver Rotor actions (`Next Clue`, `Next Empty Cell`), full **Switch Control / Keyboard Navigation**, and **High-Contrast Mode** override.
+
+### 4.3 Animated Interactions (`@Environment(\.accessibilityReduceMotion)`)
+- **Tile & Key Micro-Physics**: Gentle `.spring(response: 0.22, dampingFraction: 0.75)` pop on entry and staggered 3D card-flip reveal in *EchoWord*; when `accessibilityReduceMotion` is enabled, automatically replaces 3D flips, shakes, and radial shuffles with calm crossfades (`0.18s`).
+- **Smooth Trace Ribbons & Focus Continuity**: High-FPS `Canvas` capsule trails on path games and `matchedGeometryEffect` active-clue rings.
 
 ## 5. Free vs. Pro Tier Model (Feature-Deduced)
 | Tier | Included Games & Limits | Features & Tools |

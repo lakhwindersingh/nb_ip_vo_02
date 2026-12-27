@@ -15,6 +15,22 @@ public struct PasaCowrieGameHostView: View {
 
     public var body: some View {
         VStack(spacing: 6) {
+            HStack(spacing: 8) {
+                Picker("Difficulty", selection: $level) {
+                    ForEach(DifficultyLevel.allCases) { lvl in
+                        Text(lvl.displayName).tag(lvl)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                Button("New", action: startNewGame)
+                    .buttonStyle(PasaCowrieSecondaryButtonStyle())
+            }
+            .padding(.horizontal, 10)
+            .onChange(of: level) { _, _ in
+                startNewGame()
+            }
+
             Group {
                 switch entry.id {
                 case "chaturanga":
@@ -241,6 +257,8 @@ public struct GraphWarBoardView: View {
                         }
                     }
                 }
+                .allowsHitTesting(!solved && !isLost)
+                .clipped()
                 .vargaResponsiveBoard(maxWidth: 640)
                 .padding(8)
                 .varga3DBoard()

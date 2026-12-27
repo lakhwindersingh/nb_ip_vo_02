@@ -1,0 +1,484 @@
+{
+  "plan_id": "progressive_maze_games_platform",
+  "plan_dir": ".nb/plan/progressive_maze_games_platform",
+  "total_items": 68,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "shifting_geometry_and_non_euclidean_maze_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "sensory_stealth_and_acoustic_navigation_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "fluid_swarm_tilt_and_tactical_card_maze_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "path_building_td_tile_paint_and_arena_brawl_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "progressive_campaign_and_seed_level_generator",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "comfy_cloud_3d_maze_tokens_and_tiles",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "glitch_free_touch_and_tilt_input_system",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "boundary_condition_and_anti_softlock_invariants",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.key_capabilities",
+      "description": "haptic_spatial_audio_and_voice_intents",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "concise.md",
+      "description": "**Hyperbolic Maze** (*HyperRogue*-inspired) — Non-Euclidean Poincaré-disk hyperbolic tiling; collect treasure & evade monsters as deeper lands unlock.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "concise.md",
+      "description": "**Camera Shift** (*Nymphiad*-inspired) — Maze-platformer where every camera pan/shift physically alters wall & platform geometry.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "concise.md",
+      "description": "**Sliding Rooms** (*Maze of the Mini-taur*-inspired) — Slide, rotate, and rearrange modular labyrinth rooms in real time to connect a path to the exit.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "**Multi-Floor Citadel** (*DraculaR*-inspired) — Multi-floor castle where altering rooms on one floor dynamically mutates maze rules across other floors.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "**Morphing Labyrinth** (*Living Labyrinth*-inspired) — Continuously morphing corridors where walls phase open and seal on rhythmic/step cycles.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "**Acoustic Stalker** (*NOX*-inspired) — Brutalist maze where a pursuing hunter tracks noise; manage sprint vs. crouch/tiptoe decibel radius.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "**Blind Echo** (*Mind Its Steps*-inspired) — Hidden avatar position; deduce exact cell via stereo audio/haptic wall echoes and step counts.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "**Flash Memory** (*LHOIP*-inspired) — Brief exit & trap flash before pitch darkness; race the timer from short-term spatial memory.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "**WhiteOut: Hidden Path** (*WhiteOut*-inspired) — Invisible labyrinth where walls and safe tiles reveal only upon probe/contact.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "**Torch Radius** (*Hollow Ground*-inspired) — Near-total darkness with a tight visibility cone and escalating hazards across deeper levels.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Guard Cones** (*StealthMaze*-inspired) — Procedural line-of-sight stealth; time dashes around rotating/patrolling guard vision cones.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "**Swarm Tide** (*Liquid War*-inspired) — Cursor-guided fluid particle swarm flowing through corridors to engulf and convert rival AI swarms.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "**Card Labyrinth** (*Through The Dalia*-inspired) — Tactical card-driven roguelike where your hand of movement, shield, and warp cards governs survival.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "**Timing Steps 3D** (*Maze 3D*-inspired) — 10-level turn-based campaign using a precision timing-bar skill check to earn movement steps past always-on traps.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "**Tilt Ball Maze** (*Rolling Maze*-inspired) — Accelerometer / touch-tilt board physics rolling a sphere past pitfalls toward the goal.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "**Ice Block Push** (*Penguin PUSH*-inspired) — Frictionless ice sliding + block-shoving combat to crush patrolling foes across progressive ice stages.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "concise.md",
+      "description": "**Maze Forge TD** (*Maze Forge TD*-inspired) — Draw and forge maze walls yourself to route enemy waves past defensive towers, plus endless mode.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "concise.md",
+      "description": "**Tile Painter** (*Tilez*-inspired) — 15 progressively tighter levels where every step flips floor tiles; paint 100% of the maze without trapping yourself.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "concise.md",
+      "description": "**Node Intrusion** (*MAX HACKR V4.0*-inspired) — Cyber-intrusion graph maze navigating hostile network nodes before security trace reaches 100%.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "concise.md",
+      "description": "**Arena Spell Brawl** (*Beer Gnomes & Gold*-inspired) — 2–3P competitive maze arena racing for gold while casting sabotage spells (AI bots + Pass & Play).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "concise.md",
+      "description": "**Clean-Room Copyright-Safe Design**: Original Neutron Binary titles, codebases, and procedural/seeded level packs.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "concise.md",
+      "description": "**Comfy Cloud Asset & Visual Standards**: Transparent RGBA sprites (`white_bg_to_clean_rgba`, zero cast shadow) with strict **Actor (Gold/Ivory) vs. Opponent (Lapis Sapphire / Emerald / Ruby) vs. Hazard (Amber-Crimson) vs. Reward (Luminous Gem)** color separation, consistent cell-relative proportions (`0.85–0.90` Hero/Goal, `0.74–0.80` Actors/Guards, `0.42–0.52` Collectibles/Traps), and adaptive light/dark board themes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "concise.md",
+      "description": "**Rules, Boundary Conditions & Anti-Softlock**: Explicit per-game rules/coach, A*/BFS path-connectivity guards (`Sliding Rooms`, `Maze Forge TD`), physics sub-stepping (`Tilt Ball Maze`), coordinate clamping (`Hyperbolic Maze`), and `Undo`/`Hint`/`Reset`/`New` recovery.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "concise.md",
+      "description": "**Glitch-Free Touch & Tilt Ergonomics (iPhone & 13-inch iPad)**: ≥ 44 pt tap targets + dead-zoned swipes, persistent swarm beacon, separated Draw/Erase/Tower modes, calibrated `CoreMotion` + virtual gimbal fallback (`Tilt Ball Maze`), and `CADisplayLink`-synced timing bar (`Timing Steps 3D`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "concise.md",
+      "description": "**Sensory & Voice Integration**: `CoreHaptics` + spatial audio cues for blind/acoustic modes, plus Siri App Intents & Android App Actions.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "**Core Engine (`MazeGamesKit`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "`MazeGameCatalog`: Metadata, category pillar, progression curve, difficulty tiers, and how-to-play/strategy coach for all 20 games.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "`MazeSeedRNG` (`SplitMix64`): Deterministic seeded level generation for reproducible campaigns, daily challenges, and unit tests.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "Four specialized simulation sub-engines matching the four pillars:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "`GeometryTwistEngine` (Hyperbolic Poincaré projection, camera-coupled tile state, sliding/rotating room chunks, multi-floor rule coupling, phase-wall clocks).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "`SensoryStealthEngine` (Noise-propagation BFS/Dijkstra, stereo echo & haptic distance cues, flash-reveal countdowns, contact-reveal fog, vision-cone raycasting).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "`PhysicsFluidEngine` (Gradient-field particle swarm solver, roguelike deck/hand state machine, timing-bar step allocator, 2D rigid-body tilt integration, ice-slide & block-crush grid).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "`BuilderBrawlEngine` (A* enemy pathing around user-drawn TD walls, Hamiltonian/full-coverage tile-flipping solver, security-trace graph traversal, multi-actor spell brawl loop).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "**UI & Chrome (`MazeGamesUI`)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "Follows `master_neutron_binary_look_and_feel_standard`: high-contrast light & dark mode support, responsive iPhone + 13-inch iPad board scaling, persistent HUD (`Level`, `Moves/Timer`, `New`, `Undo`, `Hint`, `Reset`), and dedicated `Rules & Strategy` sheets.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "**Sensory Feedback**: `CoreHaptics` proximity pulses (for `Blind Echo` and `Acoustic Stalker`) and subtle synthesized audio cues with mute toggle.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-046",
+      "source": "detailed.md",
+      "description": "**Viewpoint Lock**: Top-down orthographic flat-lay for 2D/top-down mazes; 3/4 isometric silhouette *only* in `Timing Steps 3D` and `Multi-Floor Citadel`—never mixed on the same board.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-047",
+      "source": "detailed.md",
+      "description": "**Cell-Relative Proportions**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-048",
+      "source": "detailed.md",
+      "description": "**Exit Gate / Boss / Hero**: `0.85–0.90 × cellSize`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-049",
+      "source": "detailed.md",
+      "description": "**Standard Actor / Guard / Stalker / Ice Block**: `0.74–0.80 × cellSize`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-050",
+      "source": "detailed.md",
+      "description": "**Collectibles / Traps / Treasures / Embers**: `0.42–0.52 × cellSize` (keeps floor geometry visible underneath)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-051",
+      "source": "detailed.md",
+      "description": "**Fluid Swarm Particles (`Swarm Tide`)**: `0.22–0.28 × cellSize`",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-052",
+      "source": "detailed.md",
+      "description": "**Modular Wall / Room Tiles**: `1.00 × cellSize` edge-to-edge seamless join.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-053",
+      "source": "detailed.md",
+      "description": "**Adaptive Backgrounds**: Transparent sprites sit over `MazeBoardTheme` surfaces (`Obsidian Slate`, `Warm Parchment`, `Cyber Grid`, `Frosted Ice`) enforcing ≥ 4.5:1 contrast in both Light and Dark modes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-054",
+      "source": "detailed.md",
+      "description": "**Path-Connectivity Guards (`Sliding Rooms`, `Maze Forge TD`)**: Real-time A* / BFS check runs *before* committing any wall placement or room slide; moves that seal all paths to the exit are rejected with a gentle shake + toast (`\"Cannot block all paths\"`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-055",
+      "source": "detailed.md",
+      "description": "**Camera & Multi-Floor Safety (`Camera Shift`, `Multi-Floor Citadel`)**: Minimum 1-tile safe corridor invariant after camera shifts; shifting a wall onto the player safely nudges or blocks the shift rather than crushing/softlocking.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-056",
+      "source": "detailed.md",
+      "description": "**Hyperbolic Coordinate Clamping (`Hyperbolic Maze`)**: Poincaré-disk coordinates are re-normalized (`|z| < 0.98`) and snapped to canonical tile IDs after each move to prevent floating-point drift.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-057",
+      "source": "detailed.md",
+      "description": "**Physics Sub-Stepping & Edge Forgiveness (`Tilt Ball Maze`, `Ice Block Push`)**: `Tilt Ball Maze` runs 4× physics sub-steps per frame to prevent wall tunneling at high tilt angles, with `0.65 × ballRadius` center-over-pit threshold so grazing a pit rim doesn't unfairly kill the player. `Ice Block Push` crushes enemies only when pinned against a solid wall/boundary and validates block spawn positions.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-058",
+      "source": "detailed.md",
+      "description": "**Dead-End & Meter Recovery (`Tile Painter`, `Node Intrusion`, `Stealth` games)**: `Tile Painter` includes single-step `Undo` + dead-end highlight; `Node Intrusion` clamps trace `[0, 100]`; vision cones in `Guard Cones` use wall-occluded raycasting.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-059",
+      "source": "detailed.md",
+      "description": "**Hybrid Tap + Dead-Zoned Swipe (Grid Games)**: Players can either **tap an adjacent cell** (≥ 44×44 pt hit target) or **swipe** with an `18 pt` dead-zone and `120 ms` direction latch so resting a palm/thumb on iPad never triggers erratic double-moves.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-060",
+      "source": "detailed.md",
+      "description": "**Calibrated Tilt + Virtual Gimbal (`Tilt Ball Maze`)**: `CoreMotion` accelerometer includes a one-tap **Calibrate Neutral Angle** button (playable flat on a desk or reclined at 45°) plus a zero-drift **On-Screen Virtual Gimbal Pad** fallback (also enabling full Simulator testing).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-061",
+      "source": "detailed.md",
+      "description": "**Persistent Beacon Drag (`Swarm Tide`)**: Touching or dragging places a persistent target beacon; lifting your finger leaves the beacon active so the swarm keeps flowing smoothly.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-062",
+      "source": "detailed.md",
+      "description": "**Mode-Locked Wall Forging (`Maze Forge TD`)**: Explicit `Draw Wall` / `Erase` / `Place Tower` segmented toggle prevents accidental wall edits when panning/zooming with two fingers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-063",
+      "source": "detailed.md",
+      "description": "**Unambiguous Room Manipulation (`Sliding Rooms`)**: Direct single-finger drag snaps rooms to grid slots magnetically; a dedicated corner **Rotate 90°** tap badge prevents drag-vs-rotate confusion.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-064",
+      "source": "detailed.md",
+      "description": "**Separated Camera Control (`Camera Shift`)**: Dedicated 2-finger pan or thumb-friendly **Camera Shift Pad** kept separate from hero movement.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-065",
+      "source": "detailed.md",
+      "description": "**Zero-Lag Timing Check (`Timing Steps 3D`)**: Full-width `≥ 56 pt` bottom **STOP** button synced to `CADisplayLink` for deterministic frame-accurate stops.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-066",
+      "source": "detailed.md",
+      "description": "**Responsive iPad Scaling**: `MazeResponsiveBoardModifier` caps board width cleanly on 13-inch iPad while keeping `New`, `Undo`, `Hint`, `Reset`, and touch pads within comfortable thumb reach.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-067",
+      "source": "detailed.md",
+      "description": "**Unit & Invariant Tests**: `swift test` covering all 20 engines (deterministic seed reproducibility, anti-softlock A*/BFS validation, physics sub-stepping, hyperbolic coordinate normalization, vision-cone wall occlusion, and fluid swarm particle conservation).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-068",
+      "source": "detailed.md",
+      "description": "**UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify `New`, `Undo`, `Hint`, `Reset`, touch/gimbal controls, dark/light contrast, and progression unlocks across all 20 games.",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

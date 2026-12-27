@@ -207,6 +207,9 @@ public struct UntangleBoardView: View {
                     }
                 }
                 .frame(height: 290)
+                .contentShape(Rectangle())
+                .clipped()
+                .zIndex(0)
                 .padding(8)
                 .knotas3DBoard()
                 .padding(.horizontal)

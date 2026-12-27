@@ -1441,6 +1441,9 @@ public struct MancalaCarromBoardView: View {
                             PasaCowrieTopDownPeg(label: "S", tint: PasaCowrieDesignTokens.accentGold, size: side * 0.34)
                         }
                     }
+                    .contentShape(Rectangle())
+                    .clipped()
+                    .zIndex(0)
                     .vargaResponsiveBoard(maxWidth: 620)
                     .padding(8).varga3DBoard().padding(.horizontal, 6)
                 }
@@ -1904,6 +1907,9 @@ public struct AshtapadaSpiralBoardView: View {
                 }
             }
         }
+        .contentShape(Rectangle())
+        .clipped()
+        .zIndex(0)
         .vargaResponsiveBoard(maxWidth: 640)
         .padding(4)
         .varga3DBoard()

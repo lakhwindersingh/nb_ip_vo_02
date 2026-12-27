@@ -299,6 +299,9 @@ public struct RoomBoardRootView: View {
                 } else {
                     RoomBoardCanvasView(session: session)
                         .padding(.horizontal, 8)
+                        .contentShape(Rectangle())
+                        .clipped()
+                        .zIndex(0)
                         .disabled(!session.isLocalTurnAllowed)
                 }
 

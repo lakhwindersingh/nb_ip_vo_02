@@ -49,6 +49,7 @@ public struct PasaCowrieGameplayHeader: View {
         )
         .varga3DBoard(cornerRadius: 14)
         .padding(.horizontal, 10)
+        .vargaBoardWidth(maxWidth: 840)
     }
 }
 
@@ -73,6 +74,7 @@ public struct PasaCowrieGameplayStatPanel<Content: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .varga3DBoard(cornerRadius: 14)
+        .vargaBoardWidth(maxWidth: 840)
     }
 }
 
@@ -94,6 +96,7 @@ public struct PasaCowrieGameplayActionRow<Content: View>: View {
         .padding(.horizontal, 10)
         .contentShape(Rectangle())
         .zIndex(10)
+        .vargaBoardWidth(maxWidth: 840)
     }
 }
 
@@ -272,6 +275,46 @@ public struct PasaCowrieGameplayStatusPanel: View {
         .padding(12)
         .varga3DBoard(tint: kind.tint, cornerRadius: 14)
         .padding(.horizontal, 10)
+        .vargaBoardWidth(maxWidth: 840)
         .accessibilityElement(children: .combine)
+    }
+}
+
+public struct PasaCowrieGameplayControlStatusLayout<Actions: View>: View {
+    public let message: String
+    public let kind: PasaCowrieGameplayStatusKind
+    private let actions: Actions
+
+    public init(
+        message: String,
+        kind: PasaCowrieGameplayStatusKind = .message,
+        @ViewBuilder actions: () -> Actions
+    ) {
+        self.message = message
+        self.kind = kind
+        self.actions = actions()
+    }
+
+    public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 8) {
+                PasaCowrieGameplayStatusPanel(message: message, kind: kind)
+                    .frame(minWidth: 250, maxWidth: .infinity, alignment: .leading)
+                PasaCowrieGameplayActionRow {
+                    actions
+                }
+                .frame(minWidth: 250, maxWidth: .infinity)
+            }
+            .frame(maxWidth: 840)
+
+            VStack(spacing: 8) {
+                PasaCowrieGameplayActionRow {
+                    actions
+                }
+                PasaCowrieGameplayStatusPanel(message: message, kind: kind)
+            }
+            .frame(maxWidth: 840)
+        }
+        .frame(maxWidth: .infinity)
     }
 }

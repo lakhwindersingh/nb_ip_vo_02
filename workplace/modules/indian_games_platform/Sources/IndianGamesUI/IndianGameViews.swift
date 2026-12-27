@@ -30,23 +30,28 @@ public struct PasaCowrieGameHostView: View {
                             Text(lvl.displayName).tag(lvl)
                         }
                     }
-                    .pickerStyle(.segmented)
-                    .frame(maxWidth: .infinity)
+                    .pickerStyle(.menu)
+                    .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+                    .accessibilityValue(level.displayName)
+
+                    Spacer(minLength: 4)
+
+                    Text(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+                         ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
+                         : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                        .accessibilityLabel(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+                                            ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+                                            : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
                 }
                 .padding(.horizontal, 10)
+                .vargaBoardWidth(maxWidth: 840)
                 .onChange(of: level) { _, newLevel in
                     campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
                     startNewGame()
                 }
-
-                Text(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
-                     ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
-                     : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
-                    .font(.caption.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
-                                        ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
-                                        : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
 
                 Group {
                     switch entry.id {
@@ -302,7 +307,7 @@ public struct GraphWarBoardView: View {
                 .varga3DBoard()
                 .padding(.horizontal, 6)
 
-                PasaCowrieGameplayActionRow {
+                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
                         selectedNode = nil; forcedCaptureNode = nil; hintFromNode = nil; hintToNode = nil
@@ -323,7 +328,6 @@ public struct GraphWarBoardView: View {
                             .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
             .padding(.bottom, 96)
         }
@@ -706,7 +710,7 @@ public struct ChaturangaBoardView: View {
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)
                 .padding(4).varga3DBoard().padding(.horizontal, 6)
 
-                PasaCowrieGameplayActionRow {
+                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
                         board = spec.initialBoard; selected = nil; hintTarget = nil; playerPos = 0; aiPos = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
@@ -729,7 +733,6 @@ public struct ChaturangaBoardView: View {
                             .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
             .padding(.bottom, 96)
         }
@@ -1070,7 +1073,7 @@ public struct CowrieRaceBoardView: View {
                     cruciformRaceBoard
                 }
 
-                PasaCowrieGameplayActionRow {
+                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
                         playerPositions = Self.initialPositions(for: entry.id, maximumPieces: spec.pawnCount, stage: stage)
                         aiPositions = playerPositions
@@ -1091,8 +1094,6 @@ public struct CowrieRaceBoardView: View {
                             .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-
-                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
             .padding(.bottom, 96)
         }
@@ -1668,7 +1669,7 @@ public struct MancalaCarromBoardView: View {
                     .accessibilityValue("Your pocketed men: \(playerScore). Opponent's pocketed men: \(aiScore). Queen \(queenPotted ? "potted" : "on the board").")
                 }
 
-                PasaCowrieGameplayActionRow {
+                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
                         turnTask?.cancel(); turnTask = nil
                         pits = spec.initialPits; playerScore = 0; aiScore = 0
@@ -1693,8 +1694,6 @@ public struct MancalaCarromBoardView: View {
                             .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-
-                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
             .padding(.bottom, 96)
         }
@@ -1996,66 +1995,69 @@ public struct AshtapadaSpiralBoardView: View {
             VStack(spacing: 8) {
                 PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
 
-                PasaCowrieGameplayStatPanel(title: "Players") {
-                    Picker("Players", selection: $playerCount) {
-                        Text("2 Players").tag(2)
-                        Text("3 Players").tag(3)
-                        Text("4 Players").tag(4)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 280, maximum: 420), spacing: 10)], spacing: 8) {
+                    PasaCowrieGameplayStatPanel(title: "Players") {
+                        Picker("Players", selection: $playerCount) {
+                            Text("2 Players").tag(2)
+                            Text("3 Players").tag(3)
+                            Text("4 Players").tag(4)
+                        }
+                        .pickerStyle(.menu)
+                        .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+                        .onChange(of: playerCount) { _, newCount in
+                            resetBoard(count: newCount)
+                        }
                     }
-                    .pickerStyle(.segmented)
-                    .onChange(of: playerCount) { _, newCount in
-                        resetBoard(count: newCount)
-                    }
-                }
 
-                PasaCowrieGameplayStatPanel {
-                    HStack(spacing: 10) {
-                        Image("InGame_Cowrie")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 50, height: 50)
-                            .vargaAssetTheme(isPlayer: true)
-                            .shadow(color: .black.opacity(0.28), radius: 2.5, x: 0, y: 1.5)
+                    PasaCowrieGameplayStatPanel {
+                        HStack(spacing: 10) {
+                            Image("InGame_Cowrie")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 50, height: 50)
+                                .vargaAssetTheme(isPlayer: true)
+                                .shadow(color: .black.opacity(0.28), radius: 2.5, x: 0, y: 1.5)
 
-                        VStack(alignment: .leading, spacing: 3) {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 8) {
-                                    ForEach(0..<playerCount, id: \.self) { p in
-                                        let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
-                                        HStack(spacing: 4) {
-                                            Circle().fill(playerColor(p)).frame(width: 8, height: 8)
-                                            Text("\(playerName(p)): \(homeCount)/2")
-                                                .font(.caption.monospacedDigit().weight(.bold))
+                            VStack(alignment: .leading, spacing: 3) {
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 8) {
+                                        ForEach(0..<playerCount, id: \.self) { p in
+                                            let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
+                                            HStack(spacing: 4) {
+                                                Circle().fill(playerColor(p)).frame(width: 8, height: 8)
+                                                Text("\(playerName(p)): \(homeCount)/2")
+                                                    .font(.caption.monospacedDigit().weight(.bold))
+                                            }
                                         }
                                     }
                                 }
-                            }
-                            if pendingThrows.isEmpty {
-                                Text("Last Cowrie: \(lastRollText)")
-                                    .font(.caption2).foregroundStyle(.secondary)
-                            } else {
-                                ScrollView(.horizontal, showsIndicators: false) {
-                                    HStack(spacing: 5) {
-                                        ForEach(Array(pendingThrows.enumerated()), id: \.offset) { idx, val in
-                                            Button {
-                                                selectedThrowIdx = idx
-                                            } label: {
-                                                HStack(spacing: 4) {
-                                                    Text("\(val)")
-                                                    if selectedThrowIdx == idx {
-                                                        Image(systemName: "checkmark")
-                                                            .accessibilityHidden(true)
+                                if pendingThrows.isEmpty {
+                                    Text("Last Cowrie: \(lastRollText)")
+                                        .font(.caption2).foregroundStyle(.secondary)
+                                } else {
+                                    ScrollView(.horizontal, showsIndicators: false) {
+                                        HStack(spacing: 5) {
+                                            ForEach(Array(pendingThrows.enumerated()), id: \.offset) { idx, val in
+                                                Button {
+                                                    selectedThrowIdx = idx
+                                                } label: {
+                                                    HStack(spacing: 4) {
+                                                        Text("\(val)")
+                                                        if selectedThrowIdx == idx {
+                                                            Image(systemName: "checkmark")
+                                                                .accessibilityHidden(true)
+                                                        }
                                                     }
+                                                    .frame(minWidth: PasaCowrieDesignTokens.minTapTarget, minHeight: PasaCowrieDesignTokens.minTapTarget)
                                                 }
-                                                .frame(minWidth: PasaCowrieDesignTokens.minTapTarget, minHeight: PasaCowrieDesignTokens.minTapTarget)
+                                                .font(.caption.monospacedDigit().bold())
+                                                .background(selectedThrowIdx == idx ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight.opacity(0.22))
+                                                .foregroundStyle(selectedThrowIdx == idx ? .white : .primary)
+                                                .clipShape(Capsule())
+                                                .accessibilityLabel("Cowrie throw \(val)")
+                                                .accessibilityValue(selectedThrowIdx == idx ? "Selected" : "Not selected")
+                                                .disabled(isAITurn || solved || isLost)
                                             }
-                                            .font(.caption.monospacedDigit().bold())
-                                            .background(selectedThrowIdx == idx ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight.opacity(0.22))
-                                            .foregroundStyle(selectedThrowIdx == idx ? .white : .primary)
-                                            .clipShape(Capsule())
-                                            .accessibilityLabel("Cowrie throw \(val)")
-                                            .accessibilityValue(selectedThrowIdx == idx ? "Selected" : "Not selected")
-                                            .disabled(isAITurn || solved || isLost)
                                         }
                                     }
                                 }
@@ -2063,11 +2065,13 @@ public struct AshtapadaSpiralBoardView: View {
                         }
                     }
                 }
+                .frame(maxWidth: 840)
+                .frame(maxWidth: .infinity)
 
                 // N x N Interactive Spiral Board
                 spiralGridBoard
 
-                PasaCowrieGameplayActionRow {
+                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") { resetBoard(count: playerCount) }
                         .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     if canRoll {
@@ -2094,8 +2098,6 @@ public struct AshtapadaSpiralBoardView: View {
                             .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     }
                 }
-
-                PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
             .padding(.bottom, 96)
         }

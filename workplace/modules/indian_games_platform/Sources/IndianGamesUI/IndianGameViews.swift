@@ -1,5 +1,8 @@
 import SwiftUI
 import IndianGamesKit
+#if canImport(UIKit)
+import UIKit
+#endif
 
 public struct PasaCowrieGameHostView: View {
     public let entry: IndianGameEntry
@@ -20,69 +23,67 @@ public struct PasaCowrieGameHostView: View {
 
     public var body: some View {
         GeometryReader { proxy in
-        VStack(spacing: 6) {
-            HStack(spacing: 8) {
-                Picker("Difficulty", selection: $level) {
-                    ForEach(DifficultyLevel.allCases) { lvl in
-                        Text(lvl.displayName).tag(lvl)
+            VStack(spacing: 6) {
+                HStack(spacing: 8) {
+                    Picker("Difficulty", selection: $level) {
+                        ForEach(DifficultyLevel.allCases) { lvl in
+                            Text(lvl.displayName).tag(lvl)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(maxWidth: .infinity)
+                }
+                .padding(.horizontal, 10)
+                .onChange(of: level) { _, newLevel in
+                    campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
+                    startNewGame()
+                }
+
+                Text(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+                     ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
+                     : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
+                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+                                        ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+                                        : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
+
+                Group {
+                    switch entry.id {
+                    case "chaturanga":
+                        ChaturangaBoardView(entry: entry, spec: IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                    case "ashtapada", "dasapada", "chomal_ishto", "dayakattai":
+                        AshtapadaSpiralBoardView(entry: entry, spec: IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                    case "pachisi", "chaupar", "gyan_chauper":
+                        CowrieRaceBoardView(entry: entry, spec: IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                    case "pallanguzhi", "carrom_strike":
+                        MancalaCarromBoardView(entry: entry, spec: IndianGamesLibrary.mancalaCarromSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                    default:
+                        GraphWarBoardView(entry: entry, spec: IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
                     }
                 }
-                .pickerStyle(.segmented)
-
-                Button("New", action: startNewGame)
-                    .buttonStyle(PasaCowrieSecondaryButtonStyle())
+                Spacer(minLength: 0)
             }
-            .padding(.horizontal, 10)
-            .onChange(of: level) { _, newLevel in
-                campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
-                startNewGame()
-            }
-
-            Text(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
-                 ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
-                 : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
-                .font(.caption.weight(.semibold).monospacedDigit())
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
-                                    ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
-                                    : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
-
-            Group {
-                switch entry.id {
-                case "chaturanga":
-                    ChaturangaBoardView(entry: entry, spec: IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
-                        handleMatchCompletion(won: won, elapsedSeconds: secs)
-                    }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
-
-                case "ashtapada", "dasapada", "chomal_ishto", "dayakattai":
-                    AshtapadaSpiralBoardView(entry: entry, spec: IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
-                        handleMatchCompletion(won: won, elapsedSeconds: secs)
-                    }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
-
-                case "pachisi", "chaupar", "gyan_chauper":
-                    CowrieRaceBoardView(entry: entry, spec: IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
-                        handleMatchCompletion(won: won, elapsedSeconds: secs)
-                    }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
-
-                case "pallanguzhi", "carrom_strike":
-                    MancalaCarromBoardView(entry: entry, spec: IndianGamesLibrary.mancalaCarromSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
-                        handleMatchCompletion(won: won, elapsedSeconds: secs)
-                    }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
-
-                default:
-                    GraphWarBoardView(entry: entry, spec: IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
-                        handleMatchCompletion(won: won, elapsedSeconds: secs)
-                    }
-                    .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .environment(\.pasaCowrieAvailableBoardWidth, max(0, proxy.size.width - 24))
+            .environment(\.pasaCowrieAvailableBoardWidth, max(0, proxy.size.width - 24))
         }
         .navigationTitle(entry.name)
         #if os(iOS)
@@ -324,6 +325,7 @@ public struct GraphWarBoardView: View {
                 }
                 PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
+            .padding(.bottom, 96)
         }
     }
 
@@ -578,7 +580,14 @@ public struct ChaturangaBoardView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
-    private var boardSide: CGFloat { min(640, max(352, availableBoardWidth > 0 ? availableBoardWidth : 352)) }
+    private var boardSide: CGFloat {
+#if canImport(UIKit)
+        let fallbackWidth: CGFloat = UIDevice.current.userInterfaceIdiom == .pad ? 600 : 352
+#else
+        let fallbackWidth: CGFloat = 352
+#endif
+        return min(640, max(352, availableBoardWidth > 0 ? availableBoardWidth : fallbackWidth))
+    }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -722,6 +731,7 @@ public struct ChaturangaBoardView: View {
                 }
                 PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
+            .padding(.bottom, 96)
         }
     }
 
@@ -1084,6 +1094,7 @@ public struct CowrieRaceBoardView: View {
 
                 PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
+            .padding(.bottom, 96)
         }
     }
 
@@ -1554,6 +1565,12 @@ public struct MancalaCarromBoardView: View {
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
     private var stageProfile: IndianGameStageProfile { IndianGameStageProfile(stage: stage) }
     private var aiStrategyTier: Int { stageProfile.strategyTier(for: level) }
+    private var scoreGoldColor: Color {
+        colorScheme == .dark ? PasaCowrieDesignTokens.accentGoldBright : Color(red: 0.51, green: 0.25, blue: 0.02)
+    }
+    private var scoreBlueColor: Color {
+        colorScheme == .dark ? PasaCowrieDesignTokens.accentBrandDark : PasaCowrieDesignTokens.accentBrandLight
+    }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -1566,10 +1583,10 @@ public struct MancalaCarromBoardView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Label("You: \(playerScore)", systemImage: "crown.fill")
-                                .foregroundStyle(PasaCowrieDesignTokens.accentGold)
+                                .foregroundStyle(scoreGoldColor)
                             Spacer()
                             Label("AI: \(aiScore)", systemImage: "cpu")
-                                .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
+                                .foregroundStyle(scoreBlueColor)
                         }
                         .font(.subheadline.monospacedDigit().bold())
                         if entry.id == "carrom_strike" {
@@ -1679,6 +1696,7 @@ public struct MancalaCarromBoardView: View {
 
                 PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
+            .padding(.bottom, 96)
         }
         .onDisappear { turnTask?.cancel(); turnTask = nil }
     }
@@ -2079,6 +2097,7 @@ public struct AshtapadaSpiralBoardView: View {
 
                 PasaCowrieGameplayStatusPanel(message: status, kind: solved ? .victory : (isLost ? .defeat : .message))
             }
+            .padding(.bottom, 96)
         }
         .onDisappear { turnTask?.cancel(); turnTask = nil }
     }

@@ -119,6 +119,62 @@ public struct StoryLoomState: Codable, Sendable {
             ],
             answers: [("VIOLIN", "Four-string instrument"), ("CAFE", "Sidewalk coffee table"), ("CANAL", "Historic city waterway"), ("ABBEY", "Quiet stone cloister"), ("ALPINE", "High mountain air")],
             decoys: ["OPERA", "PLAZA"]
+        ),
+        StoryTemplate(
+            topic: .asiaPacific,
+            title: "Lanterns by the Lotus Pond",
+            segments: [
+                "In old ",
+                ", warm scented ",
+                " steamed inside a quiet wooden ",
+                " while a floating pink ",
+                " glowed beneath emerald ",
+                " leaves."
+            ],
+            answers: [("KYOTO", "Historic temple city"), ("CHAI", "Spiced tea pour"), ("TEMPLE", "Shrine sanctuary"), ("LOTUS", "Floating pond bloom"), ("BAMBOO", "Tall hollow grass")],
+            decoys: ["JADE", "SILK"]
+        ),
+        StoryTemplate(
+            topic: .africa,
+            title: "Dawn Over the Savanna",
+            segments: [
+                "A herd of striped ",
+                " rested beside a cool palm ",
+                " near the broad ",
+                " river while a proud ",
+                " watched beneath flat-topped ",
+                " branches."
+            ],
+            answers: [("ZEBRA", "Striped savanna grazer"), ("OASIS", "Desert spring grove"), ("NILE", "Great African river"), ("LION", "Maned grassland cat"), ("ACACIA", "Umbrella savanna tree")],
+            decoys: ["DRUM", "DELTA"]
+        ),
+        StoryTemplate(
+            topic: .latinAmerica,
+            title: "High Above the Cloud Valley",
+            segments: [
+                "A woolly ",
+                " followed a steep trail along the rocky ",
+                " while a giant ",
+                " circled toward the green ",
+                " canopy before evening plaza ",
+                " began."
+            ],
+            answers: [("LLAMA", "Woolly Andean pack animal"), ("ANDES", "South American peak chain"), ("CONDOR", "High mountain glider"), ("AMAZON", "Vast tropical basin"), ("SAMBA", "Carnival street rhythm")],
+            decoys: ["SALSA", "CACAO"]
+        ),
+        StoryTemplate(
+            topic: .silkRoad,
+            title: "Starlight at the Vaulted Bazaar",
+            segments: [
+                "Patient ",
+                " trains stepped down golden ",
+                " carrying sweet dates and ",
+                " toward a lantern-lit ",
+                " paved in glazed courtyard ",
+                "."
+            ],
+            answers: [("CAMEL", "Resilient desert traveler"), ("DUNE", "Shifting sand ridge"), ("SAFFRON", "Crimson spice threads"), ("BAZAAR", "Vaulted merchant arcade"), ("MOSAIC", "Glazed tile pattern")],
+            decoys: ["CEDAR", "AMBER"]
         )
     ]
 
@@ -276,17 +332,17 @@ public struct SyllableBloomState: Codable, Sendable {
         SyllablePreset(topic: .science, words: [
             ("ORBIT", ["OR", "BIT"]),
             ("FOSSIL", ["FOS", "SIL"]),
-            ("QUARTZ", ["QUARTZ"]),
+            ("NEUTRON", ["NEU", "TRON"]),
             ("GALAXY", ["GA", "LAX", "Y"]),
-            ("BIOLOGY", ["BI", "OL", "O", "GY"]),
-            ("GEOLOGY", ["GE", "OL", "O", "GY"])
+            ("BIOLOGY", ["BI", "OLO", "GY"]),
+            ("GEOLOGY", ["GE", "OLO", "GY"])
         ]),
         SyllablePreset(topic: .history, words: [
             ("CASTLE", ["CAS", "TLE"]),
             ("RELIC", ["RE", "LIC"]),
             ("EMPIRE", ["EM", "PIRE"]),
             ("HISTORY", ["HIS", "TO", "RY"]),
-            ("SCROLL", ["SCROLL"]),
+            ("MONARCH", ["MON", "ARCH"]),
             ("LANTERN", ["LAN", "TERN"])
         ]),
         SyllablePreset(topic: .americana, words: [
@@ -304,6 +360,38 @@ public struct SyllableBloomState: Codable, Sendable {
             ("BISTRO", ["BIS", "TRO"]),
             ("VIOLIN", ["VI", "O", "LIN"]),
             ("SONATA", ["SO", "NA", "TA"])
+        ]),
+        SyllablePreset(topic: .asiaPacific, words: [
+            ("LOTUS", ["LO", "TUS"]),
+            ("KYOTO", ["KYO", "TO"]),
+            ("TEMPLE", ["TEM", "PLE"]),
+            ("BAMBOO", ["BAM", "BOO"]),
+            ("PAGODA", ["PA", "GO", "DA"]),
+            ("KIMONO", ["KI", "MO", "NO"])
+        ]),
+        SyllablePreset(topic: .africa, words: [
+            ("ZEBRA", ["ZE", "BRA"]),
+            ("DELTA", ["DEL", "TA"]),
+            ("RHINO", ["RHI", "NO"]),
+            ("SAFARI", ["SA", "FA", "RI"]),
+            ("SAHARA", ["SA", "HA", "RA"]),
+            ("SAVANNA", ["SA", "VAN", "NA"])
+        ]),
+        SyllablePreset(topic: .latinAmerica, words: [
+            ("LLAMA", ["LLA", "MA"]),
+            ("CONDOR", ["CON", "DOR"]),
+            ("SALSA", ["SAL", "SA"]),
+            ("FIESTA", ["FI", "ES", "TA"]),
+            ("AMAZON", ["AM", "A", "ZON"]),
+            ("CACAO", ["CA", "CA", "O"])
+        ]),
+        SyllablePreset(topic: .silkRoad, words: [
+            ("CAMEL", ["CA", "MEL"]),
+            ("AMBER", ["AM", "BER"]),
+            ("CEDAR", ["CE", "DAR"]),
+            ("BAZAAR", ["BA", "ZAAR"]),
+            ("MOSAIC", ["MO", "SA", "IC"]),
+            ("CARAVAN", ["CAR", "A", "VAN"])
         ])
     ]
 
@@ -438,13 +526,33 @@ public struct SoundTwinState: Codable, Sendable {
         ],
         .americana: [
             ("BARN", "YARN", "-ARN"), ("CORN", "HORN", "-ORN"), ("RAIL", "TRAIL", "-AIL"),
-            ("QUILT", "BUILT", "-ILT"), ("PIE", "SKY", "-IE"), ("RANCH", "BRANCH", "-ANCH"),
+            ("QUILT", "BUILT", "-ILT"), ("PIE", "SKY", "-Y / -IE"), ("RANCH", "BRANCH", "-ANCH"),
             ("CAKE", "LAKE", "-AKE"), ("WEST", "BEST", "-EST")
         ],
         .europe: [
             ("LUTE", "FLUTE", "-UTE"), ("ROME", "DOME", "-OME"), ("PIER", "CHEER", "-EER"),
             ("SWISS", "BLISS", "-ISS"), ("STONE", "THRONE", "-ONE"), ("BREAD", "THREAD", "-EAD"),
             ("SONG", "LONG", "-ONG"), ("PARK", "LARK", "-ARK")
+        ],
+        .asiaPacific: [
+            ("SILK", "MILK", "-ILK"), ("JADE", "SHADE", "-ADE"), ("RICE", "SPICE", "-ICE"),
+            ("CHAI", "SKY", "-I / -Y"), ("GONG", "SONG", "-ONG"), ("TEA", "SEA", "-EA"),
+            ("BAY", "RAY", "-AY"), ("COVE", "GROVE", "-OVE")
+        ],
+        .africa: [
+            ("NILE", "SMILE", "-ILE"), ("DRUM", "PLUM", "-UM"), ("SAND", "LAND", "-AND"),
+            ("ROAR", "SOAR", "-OAR"), ("PLAIN", "RAIN", "-AIN"), ("HERD", "BIRD", "-IRD"),
+            ("SUN", "RUN", "-UN"), ("DAWN", "LAWN", "-AWN")
+        ],
+        .latinAmerica: [
+            ("MAIZE", "GAZE", "-AZE"), ("COAST", "TOAST", "-OAST"), ("PEAK", "CREEK", "-EEK"),
+            ("GOLD", "OLD", "-OLD"), ("TRAIL", "SAIL", "-AIL"), ("HEAT", "BEAT", "-EAT"),
+            ("LINE", "VINE", "-INE"), ("GREEN", "QUEEN", "-EEN")
+        ],
+        .silkRoad: [
+            ("DUNE", "MOON", "-OON"), ("DATE", "GATE", "-ATE"), ("AMBER", "CAMBER", "-AMBER"),
+            ("TILE", "MILE", "-ILE"), ("SILK", "MILK", "-ILK"), ("GEM", "STEM", "-EM"),
+            ("LAMP", "CAMP", "-AMP"), ("STAR", "JAR", "-AR")
         ]
     ]
 
@@ -457,7 +565,7 @@ public struct SoundTwinState: Codable, Sendable {
         let pairCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
         let resolvedTopic: LexiconTopicPack = {
             if topic != .all { return topic }
-            let ordered: [LexiconTopicPack] = [.nature, .animals, .science, .history, .americana, .europe]
+            let ordered: [LexiconTopicPack] = [.nature, .animals, .science, .history, .americana, .europe, .asiaPacific, .africa, .latinAmerica, .silkRoad]
             return ordered[abs(stage - 1) % ordered.count]
         }()
         let source = banks[resolvedTopic] ?? banks[.nature]!
@@ -560,13 +668,23 @@ public struct CompassTrailState: Codable, Sendable {
         }
         if picked.isEmpty { picked = ["STAR", "OAK"] }
 
-        // Build a guaranteed snake/meander Hamiltonian path from (0,0) so every target letter sits in valid forward order.
+        // Alternate row-snake and column-snake walks across stages so boulders and trail turns vary naturally.
         var snakePath: [CellCoord] = []
-        for r in 0..<n {
-            if r % 2 == 0 {
-                for c in 0..<n { snakePath.append(CellCoord(r, c)) }
-            } else {
-                for c in stride(from: n - 1, through: 0, by: -1) { snakePath.append(CellCoord(r, c)) }
+        if stage % 2 == 1 {
+            for r in 0..<n {
+                if r % 2 == 0 {
+                    for c in 0..<n { snakePath.append(CellCoord(r, c)) }
+                } else {
+                    for c in stride(from: n - 1, through: 0, by: -1) { snakePath.append(CellCoord(r, c)) }
+                }
+            }
+        } else {
+            for c in 0..<n {
+                if c % 2 == 0 {
+                    for r in 0..<n { snakePath.append(CellCoord(r, c)) }
+                } else {
+                    for r in stride(from: n - 1, through: 0, by: -1) { snakePath.append(CellCoord(r, c)) }
+                }
             }
         }
         let flattened = picked.joined().map(String.init)
@@ -716,7 +834,7 @@ public struct PictureRebusState: Codable, Sendable {
         ("⭐", "STAR", "🐟", "FISH", "STARFISH", "Animals", "Five-armed ocean creature on tidal rocks"),
         ("🔥", "FIRE", "🪰", "FLY", "FIREFLY", "Animals", "Warm summer meadow beetle glowing at dusk"),
         ("🍯", "HONEY", "🐝", "BEE", "HONEYBEE", "Animals", "Pollinating hive worker carrying nectar"),
-        ("💧", "WATER", "⛰️", "FALL", "WATERFALL", "Nature", "Mountain stream plunging cleanly over stone cliffs"),
+        ("💧", "WATER", "🍂", "FALL", "WATERFALL", "Nature", "Mountain stream plunging cleanly over stone cliffs"),
         ("🌲", "PINE", "🍦", "CONE", "PINECONE", "Nature", "Woody evergreen seed vessel on forest floor"),
         ("🌕", "MOON", "💡", "LIGHT", "MOONLIGHT", "Science", "Reflected solar glow illuminating night skies"),
         ("📚", "BOOK", "🐛", "WORM", "BOOKWORM", "History", "Avid library reader who devours every volume"),
@@ -726,11 +844,14 @@ public struct PictureRebusState: Codable, Sendable {
         ("🚂", "RAIL", "🛣️", "ROAD", "RAILROAD", "Americana", "Steel track network uniting historic frontier towns"),
         ("🌽", "CORN", "🍞", "BREAD", "CORNBREAD", "Americana", "Warm golden skillet loaf baked at family suppers"),
         ("⛺", "CAMP", "🔥", "FIRE", "CAMPFIRE", "Americana", "Crackling outdoor hearth beneath clear starry skies"),
-        ("🦋", "BUTTER", "🪰", "FLY", "BUTTERFLY", "Nature", "Four-winged garden pollinator dancing over clover"),
+        ("🧈", "BUTTER", "🪰", "FLY", "BUTTERFLY", "Nature", "Four-winged garden pollinator dancing over clover"),
         ("❄️", "SNOW", "⚽", "BALL", "SNOWBALL", "Nature", "Packed winter orb tossed playfully in fresh powder"),
-        ("🏰", "SAND", "🏯", "CASTLE", "SANDCASTLE", "Europe & Culture", "Shoreline fortress sculpted along sunny beaches"),
+        ("🏖️", "SAND", "🏰", "CASTLE", "SANDCASTLE", "Europe & Culture", "Shoreline fortress sculpted along sunny beaches"),
         ("🗝️", "KEY", "🪵", "BOARD", "KEYBOARD", "Science", "Tactile rows of letter keys for writing"),
-        ("⌛", "CLOCK", "⚙️", "WORK", "CLOCKWORK", "Europe & Culture", "Precision brass gears ticking steadily inside towers")
+        ("⌛", "CLOCK", "⚙️", "WORK", "CLOCKWORK", "Europe & Culture", "Precision brass gears ticking steadily inside towers"),
+        ("🍵", "TEA", "🫖", "POT", "TEAPOT", "Asia & Pacific", "Porcelain kettle brewing warm jasmine or oolong"),
+        ("🌕", "MOON", "🍰", "CAKE", "MOONCAKE", "Asia & Pacific", "Golden lotus-paste pastry shared at autumn lantern festivals"),
+        ("🧣", "SILK", "🐛", "WORM", "SILKWORM", "Silk Road & Oasis", "Mulberry-feeding caterpillar spinning shining threads")
     ]
 
     public static func make(

@@ -18,11 +18,24 @@ public enum LexiconDesignTokens {
     public static let accentHazard = Color(red: 0.780, green: 0.145, blue: 0.145)
 }
 
+public enum LexiconTestTierMode: String, CaseIterable, Identifiable, Sendable {
+    case live = "StoreKit"
+    case forceFree = "Free (Test)"
+    case forcePro = "Pro (Test)"
+
+    public var id: String { rawValue }
+    public static let storageKey = "lexicon_test_tier_override"
+}
+
 public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
     case editorialIvory = "Editorial Ivory"
     case midnightInk = "Midnight Ink"
     case espressoLinen = "Espresso Linen"
     case sageLibrary = "Sage Library"
+    case kyotoCeladon = "Kyoto Celadon"
+    case saharaTerracotta = "Sahara Terracotta"
+    case andeanIndigo = "Andean Indigo"
+    case nordicFjord = "Nordic Fjord"
 
     public var id: String { rawValue }
 
@@ -32,6 +45,10 @@ public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
         case .midnightInk: "BoardTex_MidnightInk"
         case .espressoLinen: "BoardTex_EspressoLinen"
         case .sageLibrary: "BoardTex_SageLibrary"
+        case .kyotoCeladon: "BoardTex_KyotoCeladon"
+        case .saharaTerracotta: "BoardTex_SaharaTerracotta"
+        case .andeanIndigo: "BoardTex_AndeanIndigo"
+        case .nordicFjord: "BoardTex_NordicFjord"
         }
     }
 
@@ -41,6 +58,10 @@ public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
         case .midnightInk: isDark ? Color(red: 0.09, green: 0.11, blue: 0.15) : Color(red: 0.88, green: 0.90, blue: 0.93)
         case .espressoLinen: isDark ? Color(red: 0.17, green: 0.14, blue: 0.11) : Color(red: 0.94, green: 0.89, blue: 0.81)
         case .sageLibrary: isDark ? Color(red: 0.11, green: 0.15, blue: 0.13) : Color(red: 0.89, green: 0.93, blue: 0.88)
+        case .kyotoCeladon: isDark ? Color(red: 0.09, green: 0.15, blue: 0.14) : Color(red: 0.86, green: 0.93, blue: 0.89)
+        case .saharaTerracotta: isDark ? Color(red: 0.18, green: 0.12, blue: 0.10) : Color(red: 0.95, green: 0.87, blue: 0.80)
+        case .andeanIndigo: isDark ? Color(red: 0.10, green: 0.11, blue: 0.19) : Color(red: 0.88, green: 0.89, blue: 0.96)
+        case .nordicFjord: isDark ? Color(red: 0.09, green: 0.13, blue: 0.17) : Color(red: 0.86, green: 0.91, blue: 0.95)
         }
     }
 }
@@ -290,16 +311,34 @@ public struct LexiconGameplayHUD: View {
             }
 
             if let topic {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(LexiconTopicPack.allCases) { pack in
-                            let selected = topic.wrappedValue == pack
-                            Button(pack.rawValue) {
-                                topic.wrappedValue = pack
+                Menu {
+                    ForEach(LexiconTopicPack.allCases) { pack in
+                        Button {
+                            topic.wrappedValue = pack
+                        } label: {
+                            if topic.wrappedValue == pack {
+                                Label(pack.rawValue, systemImage: "checkmark")
+                            } else {
+                                Text(pack.rawValue)
                             }
-                            .buttonStyle(LexiconSecondaryButtonStyle(tint: selected ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentBrandLight))
                         }
                     }
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "globe")
+                        Text("Topic: \(topic.wrappedValue.rawValue)")
+                        Spacer(minLength: 4)
+                        Image(systemName: "chevron.down").font(.caption.weight(.bold))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(LexiconDesignTokens.accentBrandLight.opacity(0.12))
+                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.55), lineWidth: 1.4))
+                    )
+                    .foregroundStyle(.primary)
                 }
             }
 
@@ -356,6 +395,7 @@ public struct LexiconAppleDictionarySheet: UIViewControllerRepresentable {
 public struct LexiconRulesGuideSheet: View {
     public let entry: LexiconGameEntry
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(LexiconTestTierMode.storageKey) private var testTierRaw = LexiconTestTierMode.live.rawValue
 
     public init(entry: LexiconGameEntry) { self.entry = entry }
 
@@ -369,6 +409,23 @@ public struct LexiconRulesGuideSheet: View {
                     infoBox(title: "Touch & Comfort Controls", text: entry.touchMechanism, icon: "hand.tap.fill")
                     infoBox(title: "Senior & ADA Accessibility", text: entry.adaNote, icon: "accessibility")
                     infoBox(title: "Fair-Play Boundary Rule", text: entry.boundaryRule, icon: "checkmark.shield.fill")
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Tier Testing Mode (QA)", systemImage: "slider.horizontal.3")
+                            .font(.subheadline.bold())
+                        Text("Switch between StoreKit, Free (3/day + locked Pro), and Pro (all 25 unlocked) to test tier behavior.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Picker("Test Tier Mode", selection: $testTierRaw) {
+                            ForEach(LexiconTestTierMode.allCases) { mode in
+                                Text(mode.rawValue).tag(mode.rawValue)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(LexiconDesignTokens.accentBrandLight.opacity(0.10)))
 
                     VStack(alignment: .leading, spacing: 6) {
                         Label("How to Play", systemImage: "list.number").font(.headline)

@@ -134,6 +134,14 @@ public struct CrosswordSuiteGameView: View {
     }
 
     private var activeClueBannerText: String {
+        if puzzle.variant == .cipher_codeword {
+            let code = puzzle.isValidCoord(selectedCell.r, selectedCell.c) ? puzzle.cipherNumbers[selectedCell.r][selectedCell.c] : 0
+            if code > 0 {
+                let mapped = puzzle.cipherAssignments[code] ?? "?"
+                return "Cipher #\(code) (assigned: \(mapped)) — Deduce unique A–Z mapping with zero clues"
+            }
+            return "Tap any numbered square to decode Cipher #1–26"
+        }
         guard let cur = activeClue else { return "Select a white square to begin." }
         let dir = cur.isAcross ? "Across" : "Down"
         let prefix = puzzle.variant == .skeleton_crossword ? "Clue" : "\(cur.number) \(dir)"
@@ -144,14 +152,14 @@ public struct CrosswordSuiteGameView: View {
     }
 
     private var acrosticQuoteBanner: some View {
-        let filledCount = puzzle.userEntries.flatMap { $0 }.filter { !$0.isEmpty && $0 != "#" }.count
+        let solvedCount = puzzle.solvedLetterCount
         return VStack(alignment: .leading, spacing: 4) {
-            Text("Emerging Quote Transfer (\(filledCount) letters placed)")
+            Text("Emerging Quote Transfer (\(solvedCount) verified letters transferred)")
                 .font(.caption.bold())
                 .foregroundStyle(LexiconDesignTokens.accentGold)
             Text(puzzle.acrosticQuote.enumerated().map { idx, ch in
                 if ch == " " { return "  " }
-                return idx < filledCount ? String(ch) : "_"
+                return idx < solvedCount ? String(ch) : "_"
             }.joined(separator: " "))
             .font(largePrint ? .title3.monospaced().bold() : .subheadline.monospaced().bold())
         }
@@ -287,15 +295,56 @@ public struct CrosswordSuiteGameView: View {
             }
             .padding()
             .background(RoundedRectangle(cornerRadius: 14).fill(Color.secondary.opacity(0.08)))
+        } else if puzzle.variant == .cipher_codeword {
+            let maxCode = puzzle.cipherNumbers.flatMap { $0 }.max() ?? 1
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Cipher Key (1–\(maxCode) • No Clues)")
+                    .font(.subheadline.bold())
+                Text("Tap a cipher number or board square to assign each unique A–Z letter across every matching cell.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 74), spacing: 6)], spacing: 6) {
+                    ForEach(1...max(1, maxCode), id: \.self) { code in
+                        let assigned = puzzle.cipherAssignments[code] ?? "?"
+                        let isSelectedCode = puzzle.cipherNumbers[selectedCell.r][selectedCell.c] == code
+                        Button {
+                            for rr in 0..<puzzle.rows {
+                                for cc in 0..<puzzle.cols where puzzle.cipherNumbers[rr][cc] == code {
+                                    selectedCell = CellCoord(rr, cc)
+                                    return
+                                }
+                            }
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text("#\(code)")
+                                    .font(.caption.bold().monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                                Text(assigned)
+                                    .font(.subheadline.bold().monospaced())
+                                    .foregroundStyle(assigned == "?" ? Color.secondary : LexiconDesignTokens.accentEmerald)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .background(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .fill(isSelectedCode ? LexiconDesignTokens.accentGold.opacity(0.24) : Color.secondary.opacity(0.10))
+                                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(isSelectedCode ? LexiconDesignTokens.accentGold : Color.clear, lineWidth: 1.5))
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.secondary.opacity(0.06)))
         } else {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text(puzzle.variant == .cipher_codeword ? "Decode Cipher #1–26 using identical numbers" : "Clues")
+                    Text("Clues")
                         .font(.subheadline.bold())
                     Spacer()
                     #if canImport(UIKit)
-                    if let cur = activeClue {
-                        Button("Define Answer") {
+                    if let cur = activeClue, (puzzle.isClueSolved(cur) || puzzle.won) {
+                        Button("Define Solved") {
                             lookupTerm = cur.answer
                         }
                         .font(.caption.bold())

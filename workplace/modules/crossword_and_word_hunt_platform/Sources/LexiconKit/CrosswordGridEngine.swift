@@ -247,6 +247,10 @@ public struct CrosswordPuzzleState: Codable, Sendable {
             case .animals: return "EAGLES SOAR ABOVE ROCKY CANYONS"
             case .americana: return "MAPLE TRAILS LEAD ACROSS WIDE PRAIRIES"
             case .europe: return "ALPINE VALLEYS ECHO WITH CLASSICAL MUSIC"
+            case .asiaPacific: return "QUIET TEMPLE GARDENS BLOSSOM BESIDE LOTUS PONDS"
+            case .africa: return "GOLDEN SAVANNAS ECHO WITH ANCIENT DRUMS"
+            case .latinAmerica: return "HIGH ANDEAN PEAKS WATCH OVER GREEN VALLEYS"
+            case .silkRoad: return "STARLIT CARAVANS CARRY SPICES ACROSS GOLDEN DUNES"
             case .all: return "CURIOUS MINDS EXPLORE NATURE AND STARS"
             }
         }()
@@ -444,10 +448,33 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         return result
     }
 
+    public func isClueSolved(_ clue: CrosswordClue) -> Bool {
+        let chars = Array(clue.answer)
+        guard chars.count == clue.coords.count else { return false }
+        for (idx, coord) in clue.coords.enumerated() where isValidCoord(coord.r, coord.c) {
+            if userEntries[coord.r][coord.c] != String(chars[idx]) { return false }
+        }
+        return true
+    }
+
+    public var solvedLetterCount: Int {
+        var count = 0
+        for r in 0..<rows {
+            for c in 0..<cols where solution[r][c] != "#" && userEntries[r][c] == solution[r][c] {
+                count += 1
+            }
+        }
+        return count
+    }
+
     private mutating func evaluateVictory() {
         for r in 0..<rows {
             for c in 0..<cols {
                 let target = solution[r][c]
+                if variant == .diagramless_grid && userBlocks[r][c] != (target == "#") {
+                    won = false
+                    return
+                }
                 if target != "#" && userEntries[r][c] != target {
                     won = false
                     return
@@ -530,15 +557,15 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                     "#####NEST"
                 ]),
                 Template(grid: [
-                    "BASS#####",
-                    "ATOP#####",
-                    "ROAR#####",
-                    "EMPIRE###",
-                    "###NUT###",
-                    "###GNAWER",
-                    "#####LANE",
-                    "#####ODDS",
-                    "#####NEST"
+                    "BARE#####",
+                    "ATOM#####",
+                    "SOAP#####",
+                    "SPRING###",
+                    "###RUN###",
+                    "###ETALON",
+                    "#####WADE",
+                    "#####ENDS",
+                    "#####REST"
                 ])
             ]
         }

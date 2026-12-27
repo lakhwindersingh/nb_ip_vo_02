@@ -7,7 +7,7 @@ import AppIntents
 
 @MainActor
 final class LexiconAccessState: ObservableObject {
-    @Published var entitlement: LexiconEntitlementTier = .free
+    @Published var storeKitEntitlement: LexiconEntitlementTier = .free
     @Published var quota = LexiconDailyQuotaManager()
     @Published var activeGame: LexiconGameEntry? = nil
     @Published var selectedPillar: LexiconPillar? = nil
@@ -17,6 +17,17 @@ final class LexiconAccessState: ObservableObject {
     @Published var stats: LexiconStatsStore = LexiconStatsStore.load()
     @Published var isProcessingPurchase = false
     @Published var purchaseMessage: String? = nil
+    @AppStorage(LexiconTestTierMode.storageKey) var testTierRaw = LexiconTestTierMode.live.rawValue {
+        didSet { objectWillChange.send() }
+    }
+
+    var effectiveEntitlement: LexiconEntitlementTier {
+        switch LexiconTestTierMode(rawValue: testTierRaw) ?? .live {
+        case .live: return storeKitEntitlement
+        case .forceFree: return .free
+        case .forcePro: return .pro
+        }
+    }
 
     private let storeKit = LexiconStoreKitEntitlementService()
 
@@ -24,12 +35,12 @@ final class LexiconAccessState: ObservableObject {
         LexiconAppleAICoach.shared.indexGamesInSpotlight()
         Task {
             let refreshed = await storeKit.refreshEntitlements()
-            self.entitlement = refreshed
+            self.storeKitEntitlement = refreshed
         }
     }
 
     func launch(_ entry: LexiconGameEntry) {
-        if quota.recordPlay(for: entry, entitlement: entitlement) {
+        if quota.recordPlay(for: entry, entitlement: effectiveEntitlement) {
             activeGame = entry
         } else if entry.tier == .paid {
             paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all 25 games and unlimited daily plays."
@@ -48,10 +59,10 @@ final class LexiconAccessState: ObservableObject {
         isProcessingPurchase = true
         Task {
             let res = await storeKit.purchasePro()
-            entitlement = res.tier
+            storeKitEntitlement = res.tier
             purchaseMessage = res.message
             isProcessingPurchase = false
-            if res.tier == .pro { paywallReason = nil }
+            if effectiveEntitlement == .pro { paywallReason = nil }
         }
     }
 
@@ -60,10 +71,10 @@ final class LexiconAccessState: ObservableObject {
         isProcessingPurchase = true
         Task {
             let tier = await storeKit.restorePurchases()
-            entitlement = tier
+            storeKitEntitlement = tier
             purchaseMessage = tier == .pro ? "LexiconForge Pro restored!" : "No active Pro purchase found."
             isProcessingPurchase = false
-            if tier == .pro { paywallReason = nil }
+            if effectiveEntitlement == .pro { paywallReason = nil }
         }
     }
 }
@@ -132,6 +143,7 @@ struct LexiconMainTabView: View {
     @EnvironmentObject private var access: LexiconAccessState
     @AppStorage("lexicon_theme") private var themeRaw = LexiconBoardTheme.editorialIvory.rawValue
     @AppStorage("lexicon_large_print") private var largePrint = false
+    @AppStorage(LexiconTestTierMode.storageKey) private var testTierRaw = LexiconTestTierMode.live.rawValue
 
     var body: some View {
         TabView {
@@ -255,7 +267,7 @@ struct LexiconMainTabView: View {
                                             .scaledToFit()
                                             .frame(width: 64, height: 64)
                                         Spacer()
-                                        if entry.tier == .paid && access.entitlement == .free {
+                                        if entry.tier == .paid && access.effectiveEntitlement == .free {
                                             Label("Pro", systemImage: "lock.fill")
                                                 .font(.caption.bold())
                                                 .foregroundStyle(LexiconDesignTokens.accentGold)
@@ -327,8 +339,14 @@ struct LexiconMainTabView: View {
                         }
                     }
                 }
-                Section("LexiconForge Pro") {
-                    Text("Current Plan: \(access.entitlement.rawValue.uppercased())")
+                Section("LexiconForge Pro & Tier Testing") {
+                    Text("Effective Plan: \(access.effectiveEntitlement.rawValue.uppercased())")
+                    Picker("Tier Testing Mode", selection: $testTierRaw) {
+                        ForEach(LexiconTestTierMode.allCases) { mode in
+                            Text(mode.rawValue).tag(mode.rawValue)
+                        }
+                    }
+                    .pickerStyle(.segmented)
                     Button("Upgrade to Pro") { access.upgradeToPro() }
                     Button("Restore Purchases") { access.restorePurchases() }
                 }

@@ -22,8 +22,9 @@ public struct WordHuntSuiteGameView: View {
     @State private var wheelDraft: String = ""
     @State private var ladder: WordLadderState
     @State private var ladderDraft: String = ""
+    @State private var selectedLadderSlot: Int = 0
     @State private var anagram: AnagramTwistState
-    @State private var anagramDraft: String = ""
+    @State private var anagramPickedIndices: [Int] = []
     @State private var chain: EndLinkChainState
     @State private var chainDraft: String = ""
     @State private var passage: HiddenPassageState
@@ -266,6 +267,16 @@ public struct WordHuntSuiteGameView: View {
                     weavePath.removeAll()
                 }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
             }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 110))], spacing: 8) {
+                ForEach(themeWeave.targetWords, id: \.self) { w in
+                    let done = themeWeave.foundWords.contains(w)
+                    Text(done ? "✓ \(w)" : "\(w.count)-letter path")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(done ? LexiconDesignTokens.accentEmerald : .secondary)
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                }
+            }
         }
     }
 
@@ -311,6 +322,17 @@ public struct WordHuntSuiteGameView: View {
                     if rush.submitTrace(rushPath) != nil && rush.won { finish(won: true) }
                     rushPath.removeAll()
                 }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+            if !rush.foundWords.isEmpty {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 92))], spacing: 6) {
+                    ForEach(rush.foundWords, id: \.self) { w in
+                        Text("✓ \(w)")
+                            .font(.caption.bold())
+                            .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                    }
+                }
             }
         }
     }
@@ -367,12 +389,24 @@ public struct WordHuntSuiteGameView: View {
                     if wheel.won { finish(won: true) }
                 }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
             }
+            if !wheel.foundWords.isEmpty {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 96))], spacing: 6) {
+                    ForEach(wheel.foundWords, id: \.self) { w in
+                        Text("✓ \(w)")
+                            .font(.caption.bold())
+                            .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                    }
+                }
+            }
         }
     }
 
     // MARK: 15. Word Ladder
     private var wordLadderView: some View {
-        VStack(spacing: 12) {
+        let draftChars = Array(ladderDraft).map(String.init)
+        return VStack(spacing: 12) {
             VStack(spacing: 6) {
                 ForEach(ladder.rungs, id: \.self) { rung in
                     Text(rung)
@@ -385,17 +419,41 @@ public struct WordHuntSuiteGameView: View {
                     .foregroundStyle(LexiconDesignTokens.accentGold)
             }
 
-            Text("Next Rung: \(ladderDraft)")
-                .font(.title2.monospaced().bold())
+            HStack(spacing: 8) {
+                ForEach(0..<ladder.startWord.count, id: \.self) { idx in
+                    let ch = idx < draftChars.count ? draftChars[idx] : " "
+                    let isSel = idx == selectedLadderSlot
+                    Button {
+                        selectedLadderSlot = idx
+                    } label: {
+                        Text(ch)
+                            .font(.title2.monospaced().bold())
+                            .frame(width: 52, height: 52)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(isSel ? LexiconDesignTokens.accentGold : Color.secondary.opacity(0.15))
+                                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(isSel ? LexiconDesignTokens.accentGoldBright : Color.clear, lineWidth: 2))
+                            )
+                            .foregroundStyle(isSel ? .white : .primary)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Text("Tap a letter slot above, then pick the new letter to swap")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
             LexiconEditorialKeyboard(
                 onLetter: { ch in
-                    if ladderDraft.count >= ladder.startWord.count {
-                        ladderDraft = String(ladderDraft.dropLast()) + ch
-                    } else {
-                        ladderDraft.append(ch)
+                    var chars = Array(ladder.rungs.last ?? ladder.startWord).map(String.init)
+                    if selectedLadderSlot >= 0 && selectedLadderSlot < chars.count {
+                        chars[selectedLadderSlot] = ch
+                        ladderDraft = chars.joined()
                     }
                 },
-                onBackspace: { if !ladderDraft.isEmpty { ladderDraft.removeLast() } },
+                onBackspace: {
+                    ladderDraft = ladder.rungs.last ?? ladder.startWord
+                },
                 onSubmit: {
                     if ladder.pushRung(ladderDraft) {
                         hintMessage = nil
@@ -408,33 +466,62 @@ public struct WordHuntSuiteGameView: View {
     }
 
     // MARK: 16. Anagram Twist Hunt
+    private var currentAnagramDraft: String {
+        anagramPickedIndices.compactMap { idx in
+            (idx >= 0 && idx < anagram.rackLetters.count) ? anagram.rackLetters[idx] : nil
+        }.joined()
+    }
+
     private var anagramView: some View {
         VStack(spacing: 12) {
-            Text(anagramDraft.isEmpty ? "Tap tiles below" : anagramDraft)
+            Text(currentAnagramDraft.isEmpty ? "Tap tiles below" : currentAnagramDraft)
                 .font(.title2.bold().monospaced())
                 .frame(minHeight: 36)
             HStack(spacing: 8) {
-                ForEach(Array(anagram.rackLetters.enumerated()), id: \.offset) { _, ch in
+                ForEach(Array(anagram.rackLetters.enumerated()), id: \.offset) { idx, ch in
+                    let used = anagramPickedIndices.contains(idx)
                     Button {
-                        anagramDraft.append(ch)
+                        if let existing = anagramPickedIndices.firstIndex(of: idx) {
+                            anagramPickedIndices.remove(at: existing)
+                        } else {
+                            anagramPickedIndices.append(idx)
+                        }
                     } label: {
                         Text(ch)
                             .font(.title2.bold())
                             .frame(width: 50, height: 54)
-                            .background(RoundedRectangle(cornerRadius: 10).fill(LexiconDesignTokens.accentGold.opacity(0.22)))
+                            .background(RoundedRectangle(cornerRadius: 10).fill(used ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentGold.opacity(0.22)))
+                            .foregroundStyle(used ? .white : .primary)
                     }
                     .buttonStyle(.plain)
                 }
             }
-            HStack(spacing: 10) {
-                Button("Twist") { anagram.twist() }.buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
-                Button("Clear") { anagramDraft = "" }.buttonStyle(LexiconSecondaryButtonStyle())
+            HStack(spacing: 8) {
+                Button("Twist") {
+                    anagramPickedIndices.removeAll()
+                    anagram.twist()
+                }.buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+                Button("Back") {
+                    if !anagramPickedIndices.isEmpty { anagramPickedIndices.removeLast() }
+                }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Clear") { anagramPickedIndices.removeAll() }.buttonStyle(LexiconSecondaryButtonStyle())
                 Button("Submit") {
-                    let res = anagram.submit(anagramDraft)
+                    let res = anagram.submit(currentAnagramDraft)
                     hintMessage = res.msg
-                    anagramDraft = ""
+                    anagramPickedIndices.removeAll()
                     if anagram.won { finish(won: true) }
                 }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+            if !anagram.foundWords.isEmpty {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 96))], spacing: 6) {
+                    ForEach(anagram.foundWords, id: \.self) { w in
+                        Text("✓ \(w)")
+                            .font(.caption.bold())
+                            .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                    }
+                }
             }
         }
     }
@@ -475,6 +562,18 @@ public struct WordHuntSuiteGameView: View {
                 .font(largePrint ? .title3 : .body)
                 .padding()
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 108))], spacing: 8) {
+                ForEach(passage.targets, id: \.self) { w in
+                    let done = passage.foundTargets.contains(w)
+                    Text(done ? "✓ \(w)" : w)
+                        .font(.subheadline.bold())
+                        .strikethrough(done)
+                        .foregroundStyle(done ? LexiconDesignTokens.accentEmerald : .primary)
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                }
+            }
 
             Text("Type word spotted in passage: \(passageDraft)")
                 .font(.subheadline.bold().monospaced())
@@ -521,13 +620,32 @@ public struct WordHuntSuiteGameView: View {
                 }
             }
             HStack(spacing: 10) {
-                Button("Clear") { perimeterDraft = "" }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Back") {
+                    let minCount = perimeter.words.isEmpty ? 0 : 1
+                    if perimeterDraft.count > minCount { perimeterDraft.removeLast() }
+                }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Clear") {
+                    perimeterDraft = perimeter.words.last.map { String($0.suffix(1)) } ?? ""
+                }.buttonStyle(LexiconSecondaryButtonStyle())
                 Button("Submit") {
                     if perimeter.submitWord(perimeterDraft) {
                         perimeterDraft = perimeter.words.last.map { String($0.suffix(1)) } ?? ""
                         if perimeter.won { finish(won: true) }
                     }
                 }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+            if !perimeter.words.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(perimeter.words, id: \.self) { w in
+                            Text("✓ \(w)")
+                                .font(.caption.bold())
+                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                        }
+                    }
+                }
             }
         }
     }
@@ -631,8 +749,8 @@ public struct WordHuntSuiteGameView: View {
         case "theme_path_weave": themeWeave = ThemePathWeaveState.make(stage: s, topic: topic); weavePath = []
         case "boggle_adjacent_rush": rush = AdjacentRushState.make(stage: s, difficulty: difficulty); rushPath = []; rushSecondsLeft = 90
         case "target_letter_wheel": wheel = TargetWheelState.make(stage: s, topic: topic); wheelDraft = ""
-        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord
-        case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s, topic: topic); anagramDraft = ""
+        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord; selectedLadderSlot = 0
+        case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s, topic: topic); anagramPickedIndices = []
         case "shiritori_word_chain": chain = EndLinkChainState.make(stage: s); chainDraft = chain.requiredFirstLetter
         case "hidden_passage_hunt": passage = HiddenPassageState.make(stage: s, difficulty: difficulty, topic: topic); passageDraft = ""
         case "perimeter_chain_box": perimeter = PerimeterBoxState.make(stage: s); perimeterDraft = ""

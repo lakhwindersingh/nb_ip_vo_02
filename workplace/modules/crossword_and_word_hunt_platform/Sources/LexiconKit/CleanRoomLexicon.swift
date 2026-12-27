@@ -16,6 +16,10 @@ public enum LexiconTopicPack: String, CaseIterable, Codable, Sendable, Identifia
     case animals = "Animals"
     case americana = "Americana"
     case europe = "Europe & Culture"
+    case asiaPacific = "Asia & Pacific"
+    case africa = "Africa & Safari"
+    case latinAmerica = "Latin America"
+    case silkRoad = "Silk Road & Oasis"
 
     public var id: String { rawValue }
 }
@@ -269,19 +273,81 @@ public final class CleanRoomLexicon: @unchecked Sendable {
             LexiconClueEntry(answer: "BISTRO", straightClue: "Intimate neighborhood Paris dining room", crypticClue: "Cozy corner tavern serving warm bread (6)", category: "Europe & Culture"),
             LexiconClueEntry(answer: "VIOLIN", straightClue: "Crafted spruce-and-maple quartet instrument", crypticClue: "Classical four-stringed concert lead (6)", category: "Europe & Culture"),
             LexiconClueEntry(answer: "SONATA", straightClue: "Classical solo chamber piece in three movements", crypticClue: "Keyboard and strings concert composition (6)", category: "Europe & Culture"),
+
+            // Asia & Pacific Favorites (4, 5, 6, 7 letters)
+            LexiconClueEntry(answer: "SILK", straightClue: "Lustrous natural fiber woven along eastern looms", crypticClue: "Fine spun shimmer worn at court (4)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "JADE", straightClue: "Cool green gemstone carved into ancestral pendants", crypticClue: "Precious green river carving stone (4)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "RICE", straightClue: "Steamed paddy grain stapled across Asian kitchens", crypticClue: "Terraced hillside grain harvest (4)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "CHAI", straightClue: "Fragrant spiced milk tea simmered with cardamom", crypticClue: "Warm spiced saucer pour in India (4)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "LOTUS", straightClue: "Sacred floating blossom opening above quiet ponds", crypticClue: "Lost U settles atop calm pond bloom (5)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "KYOTO", straightClue: "Historic Japanese imperial capital of wooden shrines", crypticClue: "Old temple city framed by maples (5)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "CORAL", straightClue: "Living limestone reef thriving in warm Pacific lagoons", crypticClue: "Carol shifted into ocean reef builder (5)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "BAMBOO", straightClue: "Fast-growing hollow grass swaying in Asian groves", crypticClue: "Giant panda staple bending in breeze (6)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "TEMPLE", straightClue: "Carved stone sanctuary crowned with bell eaves", crypticClue: "Let me P arrange a peaceful shrine (6)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "PAGODA", straightClue: "Tiered timber spire overlooking terraced valleys", crypticClue: "Multi-eaved hillside tower (6)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "KIMONO", straightClue: "Long belted silk robe painted with crane motifs", crypticClue: "Moon KI woven into traditional robe (6)", category: "Asia & Pacific"),
+            LexiconClueEntry(answer: "MONSOON", straightClue: "Seasonal ocean wind bringing nourishing tropical rains", crypticClue: "Summer rainstorm sweeping coastal bays (7)", category: "Asia & Pacific"),
+
+            // Africa & Safari Favorites (4, 5, 6, 7 letters)
+            LexiconClueEntry(answer: "NILE", straightClue: "Northward-flowing river ribbon watering Egypt", crypticClue: "Line bent northward through the desert (4)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "LION", straightClue: "Golden-maned big cat resting beneath thorny trees", crypticClue: "Loin rearranged into savanna monarch (4)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "DRUM", straightClue: "Resonant wooden percussion echoing village gatherings", crypticClue: "Rhythm instrument carved from hardwood (4)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "OASIS", straightClue: "Spring-fed date palm grove ringed by golden sand", crypticClue: "Green water refuge amidst Sahara dunes (5)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "ZEBRA", straightClue: "Striped savanna equine grazing in close herds", crypticClue: "Bare Z pattern trotting across plains (5)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "DELTA", straightClue: "Fan-shaped wetland channels meeting the sea", crypticClue: "Later altered without R for river mouth (5)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "RHINO", straightClue: "Armored horned herbivore roaming grassland reserves", crypticClue: "Heavy grassland grazer with horn (5)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "IVORY", straightClue: "Warm cream carving hue named for tusk tones", crypticClue: "Piano-key cream shade (5)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "SAFARI", straightClue: "Guided wildlife expedition across open reserves", crypticClue: "Far Asia minus A becomes trail watch (6)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "BAOBAB", straightClue: "Massive bottle-trunked ancient tree of savanna plains", crypticClue: "Upside-down-looking African tree giant (6)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "ACACIA", straightClue: "Flat-topped umbrella tree shading grazing herds", crypticClue: "Umbrella canopy over savanna trails (6)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "SAHARA", straightClue: "Vast sun-washed erg and stone plateau of North Africa", crypticClue: "A rash A shifts into great desert (6)", category: "Africa & Safari"),
+            LexiconClueEntry(answer: "SAVANNA", straightClue: "Sunlit golden grassland dotted with umbrella trees", crypticClue: "Open tropical plain with seasonal rains (7)", category: "Africa & Safari"),
+
+            // Latin America Favorites (4, 5, 6 letters)
+            LexiconClueEntry(answer: "INCA", straightClue: "Master dry-stone builders of high Machu Picchu", crypticClue: "Cain shifts back to Andean civilization (4)", category: "Latin America"),
+            LexiconClueEntry(answer: "MAYA", straightClue: "Ancient astronomers of forested limestone pyramids", crypticClue: "Star-charting Yucatán builders (4)", category: "Latin America"),
+            LexiconClueEntry(answer: "ANDES", straightClue: "Longest continental mountain spine along western South America", crypticClue: "Danes shifted onto South American peaks (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "LLAMA", straightClue: "Woolly sure-footed pack animal of mountain passes", crypticClue: "Double-L grazer of high Peru (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "SALSA", straightClue: "Zesty tomato sauce or lively brass Caribbean dance", crypticClue: "Brass rhythm or garden dip (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "SAMBA", straightClue: "Upbeat Afro-Brazilian carnival street rhythm", crypticClue: "Rio festival drumbeat (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "TANGO", straightClue: "Dramatic partnered ballroom dance born in Buenos Aires", crypticClue: "Coat G on tan turns into Argentine dance (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "CACAO", straightClue: "Tropical orchard pod yielding pure dark chocolate", crypticClue: "Rainforest bean brewed into chocolate (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "GUAVA", straightClue: "Fragrant rose-fleshed tropical orchard fruit", crypticClue: "Sweet tropical juice nectar fruit (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "MAIZE", straightClue: "Multi-colored ancestral corn domesticated in Mesoamerica", crypticClue: "Ancient multicolored corn ears (5)", category: "Latin America"),
+            LexiconClueEntry(answer: "FIESTA", straightClue: "Joyful lantern-lit town celebration with music", crypticClue: "Is fate spun into plaza festival (6)", category: "Latin America"),
+            LexiconClueEntry(answer: "CONDOR", straightClue: "Giant black-and-white vulture riding Andean thermals", crypticClue: "No cord stops massive peak glider (6)", category: "Latin America"),
+            LexiconClueEntry(answer: "AMAZON", straightClue: "Earth's largest tropical river basin and rainforest", crypticClue: "Deep green basin of winding waters (6)", category: "Latin America"),
+
+            // Silk Road & Oasis Favorites (4, 5, 6, 7 letters)
+            LexiconClueEntry(answer: "DUNE", straightClue: "Wind-sculpted crescent crest of golden sand", crypticClue: "Shifting golden desert hill (4)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "DATE", straightClue: "Honey-sweet palm fruit packed by caravan travelers", crypticClue: "Oasis palm harvest or calendar mark (4)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "SPICE", straightClue: "Cinnamon, cardamom, or pepper traded across continents", crypticClue: "Fragrant seasoning from ancient markets (5)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "AMBER", straightClue: "Warm golden fossilized resin beads on merchant scales", crypticClue: "Beam R polished into honey gem (5)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "CEDAR", straightClue: "Aromatic Levantine highland timber of ancient fleets", crypticClue: "Raced around fragrant mountain pine (5)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "CAMEL", straightClue: "Resilient desert pack traveler built for sandy crossings", crypticClue: "Calm E crossing arid dunes (5)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "MYRRH", straightClue: "Aromatic desert tree resin prized in ancient apothecaries", crypticClue: "Fragrant resin packed beside frankincense (5)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "BAZAAR", straightClue: "Vaulted merchant arcade filled with carpets and copper", crypticClue: "Covered lantern market alley (6)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "MOSAIC", straightClue: "Geometric courtyard pattern inlaid with glazed tiles", crypticClue: "Tiled wall art shimmering in courtyards (6)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "DESERT", straightClue: "Sun-baked arid expanse cooled by starlit nights", crypticClue: "Treed S flipped into dry dunes (6)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "CARAVAN", straightClue: "Long merchant convoy crossing mountain passes together", crypticClue: "Traders uniting across desert trails (7)", category: "Silk Road & Oasis"),
+            LexiconClueEntry(answer: "SAFFRON", straightClue: "Crimson crocus threads dyeing rice golden", crypticClue: "Precious red threads seasoning pilaf (7)", category: "Silk Road & Oasis"),
         ]
 
         let extraWords = [
-            "ACE","ACT","ADD","AGE","AID","AIM","AIR","AND","ANT","ANY","APT","ARC","ARE","ARK","ARM","ART","ASH","ASK","ATE",
+            "ACE","ACT","ADD","AGE","AID","AIM","AIR","AND","ANT","ANY","APT","ARC","ARE","ARK","ARM","ART","ASH","ASK","ATE","ALE","APE","AWE",
             "BAD","BAG","BAN","BAR","BAT","BAY","BED","BEE","BEG","BET","BID","BIG","BIN","BIT","BOW","BOX","BOY","BUD","BUG","BUS","BUT","BUY",
-            "CAB","CAN","CAP","CAR","CAT","COB","COD","COG","COP","COT","COW","CRY","CUB","CUP","CUT",
+            "CAB","CAN","CAP","CAR","CAT","COB","COD","COG","COP","COT","COW","CRY","CUB","CUP","CUT","CAY",
             "DAB","DAM","DAY","DEN","DEW","DID","DIE","DIG","DIM","DIP","DOE","DOG","DON","DOT","DRY","DUE","DUG","DYE",
-            "EAR","EAT","EBB","EEL","EGG","ELF","ELK","ELM","END","ERA","EVE","EYE","EMU","FOG","FOX","FRY","FUN","FUR","GAS","GEM","ICE","ION","LAW","LOG","MAP","MUD","OAK","ORB","ORE","OWL","PAW","PEN","RAY","SKY","SUN","SEA","TEA","WAR",
-            "COLD","CORD","WORD","WARD","WORM","FORM","FOAM","ROAM","ROAD","LOAD","LEAD","LEND","LAND","HAND","BAND","SAID","SAIL","MAIL","TAIL","TALL","TELL","WELL","WALL","WALK","TALK","TALE","PALE","LINE","FINE","FIND","MIND","WING","RING","KING","SING",
+            "EAR","EAT","EBB","EEL","EGG","ELF","ELK","ELM","END","ERA","EVE","EYE","EMU","FOG","FOX","FRY","FUN","FUR","GAS","GEM","ICE","ION","KOI","LAW","LIE","LIP","LOG","MAP","MUD","NAP","NAY","NIL","NOT","OAK","OAT","OIL","ORB","ORE","OWL","PAN","PAW","PEA","PEN","PIE","PIN","PIT","POT","RAG","RAN","RAT","RAY","RED","ROB","ROD","ROW","SAT","SEA","SIP","SIT","SKY","SON","SUN","TAN","TEA","TEN","TIN","TOE","TON","TOP","TOY","TUB","VAN","VAT","WAR","WET","WIN","WIT","YON",
+            "COLD","CORD","WORD","WARD","WORM","FORM","FOAM","ROAM","ROAD","LOAD","LEAD","LEND","LAND","HAND","BAND","BOND","POND","FONT","FOOT","FORT","BOAT","COAT","BEAT","HEAT","HEAD","BARD","HARD","CARD","BONE","CONE","SAID","SAIL","MAIL","TAIL","TALL","TELL","WELL","WALL","WALK","TALK","TALE","PALE","LINE","FINE","FIND","MIND","WING","RING","KING","SING",
+            "BORE","ROBE","DOOR","GOOD","BOAR","SOAR","OARS","OATS","SILT","SLIT","LIST","STIR","TILE","TILT","TIRE","RITE","SITE","LIVE","LIVES","LIVER","SLIVER","VEIL","VILE","LOIN","OIL","OILS","SOIL","SILO","NOEL","OVEN","SOLO","OLIVE","NOVEL","SOLVE","LOOSE","NOISE","VOLE","VIOL","ANON","SNOT","STAN","SLATE","LATER","STONE","SHORE","ROAST","HERBS","PIER","PALM","GONG","ISLE","COVE",
             "QUIET","LIGHT","BREAD","CHAIR","TABLE","CLOUD","RIVER","PLANT","MUSIC","OCEAN","BRUSH","PAINT","SMILE","APPLE","GRAPE","PEACH","BERRY","CRISP","FRESH","SWEET","CLEAN","CLEAR","GREEN","BROWN","WHITE","BLACK","SHARP","ROUND","SOUND","FOUND","GRACE","TRACE","PEACE","SPACE","PLACE","FRAME","FLAME","BRAVE","CRANE","TRAIN","BRAIN","CHAIN","PLAIN","GRAIN","SPARK","CHARM","DREAM","STEAM",
             "GARDEN","HARBOR","SILVER","BRIDGE","MEADOW","LANTERN","COMPASS","HORIZON","ORCHARD","FEATHER","VOLCANO","GLACIER","HABITAT","KINGDOM","MONARCH","PLANETS","HISTORY","SCIENCE","ANIMALS","NATURAL","MAMMALS","SPECIES","NEUTRON","MINERAL","CRYSTAL","ECLIPSE","WEATHER","CLIMATE",
-            "JAZZ","BARN","CORN","RAIL","CAFE","LUTE","QUILT","MAPLE","DINER","CABIN","TRAIL","RODEO","OPERA","WALTZ","PLAZA","CANAL","ABBEY","FJORD","CANYON","PRAIRIE","ALPINE","BISTRO","VIOLIN","SONATA",
-            "SUNFLOWER","RAINBOW","STARFISH","FIREFLY","HONEYBEE","WATERFALL","PINECONE","MOONLIGHT","BOOKWORM","SEASHELL","BLUEBIRD","LIGHTHOUSE","RAILROAD","CORNBREAD","CAMPFIRE","BUTTERFLY","DRAGONFLY","SNOWBALL","SANDCASTLE","KEYBOARD","CLOCKWORK","FLUTE","THRONE","BRIGHT","YARN","VINE","CREEK","RANCH","BRANCH","SHELL","HOWL","SNAIL","TRUCK","WHEEL","THREAD","LARK"
+            "JAZZ","BARN","CORN","RAIL","CAFE","LUTE","QUILT","MAPLE","DINER","CABIN","TRAIL","RODEO","OPERA","WALTZ","PLAZA","CANAL","ABBEY","FJORD","CANYON","PRAIRIE","ALPINE","BISTRO","VIOLIN","SONATA","MAPLES",
+            "SILK","JADE","RICE","CHAI","LOTUS","KYOTO","CORAL","BAMBOO","TEMPLE","PAGODA","KIMONO","MONSOON","NILE","LION","DRUM","OASIS","ZEBRA","DELTA","RHINO","IVORY","SAFARI","BAOBAB","ACACIA","SAHARA","SAVANNA",
+            "INCA","MAYA","ANDES","LLAMA","SALSA","SAMBA","TANGO","CACAO","GUAVA","MAIZE","FIESTA","CONDOR","AMAZON","DUNE","DATE","SPICE","AMBER","CEDAR","CAMEL","MYRRH","BAZAAR","MOSAIC","DESERT","CARAVAN","SAFFRON",
+            "SUNFLOWER","RAINBOW","STARFISH","FIREFLY","HONEYBEE","WATERFALL","PINECONE","MOONLIGHT","BOOKWORM","SEASHELL","BLUEBIRD","LIGHTHOUSE","RAILROAD","CORNBREAD","CAMPFIRE","BUTTERFLY","DRAGONFLY","SNOWBALL","SANDCASTLE","KEYBOARD","CLOCKWORK","TEAPOT","MOONCAKE","SILKWORM",
+            "FLUTE","THRONE","BRIGHT","YARN","VINE","CREEK","RANCH","BRANCH","SHELL","HOWL","SNAIL","TRUCK","WHEEL","THREAD","LARK"
         ]
 
         self.entries = curated
@@ -341,6 +407,22 @@ public final class CleanRoomLexicon: @unchecked Sendable {
             ("Europe & Culture", "String violins echoed softly across the cobbled plaza while canal barges glided past an ancient stone abbey and bistro.", ["VIOLIN", "PLAZA", "CANAL", "ABBEY", "BISTRO"]),
             ("Europe & Culture", "Snowy alpine peaks towered over deep blue fjords as evening travelers gathered inside Vienna halls for waltzes and opera.", ["ALPINE", "FJORD", "WALTZ", "OPERA", "ARCH"])
         ]
+        let asiaPacific = [
+            ("Asia & Pacific", "Quiet lotus ponds mirror wooden temple eaves while warm jade tea steeps beneath slender bamboo groves in Kyoto.", ["LOTUS", "TEMPLE", "JADE", "BAMBOO", "KYOTO"]),
+            ("Asia & Pacific", "Lush monsoon rains water hillside rice paddies before glowing coral lagoons frame every silk harbor.", ["MONSOON", "RICE", "CORAL", "SILK", "HARBOR"])
+        ]
+        let africa = [
+            ("Africa & Safari", "Herds of striped zebra gather near a shady acacia oasis while steady village drums echo down the Nile delta.", ["ZEBRA", "ACACIA", "OASIS", "DRUM", "NILE"]),
+            ("Africa & Safari", "Morning safari guides track proud savanna lions past ancient baobab trunks beneath wide Sahara skies.", ["SAFARI", "SAVANNA", "LION", "BAOBAB", "SAHARA"])
+        ]
+        let latinAmerica = [
+            ("Latin America", "Graceful condors soar over wooly llamas along high Andes ridges above forested Amazon valleys.", ["CONDOR", "LLAMA", "ANDES", "AMAZON", "MAIZE"]),
+            ("Latin America", "Bright street fiesta lanterns glow with lively samba drums as cacao beans roast across warm plaza stalls.", ["FIESTA", "SAMBA", "CACAO", "PLAZA", "SALSA"])
+        ]
+        let silkRoad = [
+            ("Silk Road & Oasis", "Merchant camels cross crescent golden dunes carrying saffron, cedar chest spices, and warm amber into vaulted bazaars.", ["CAMEL", "DUNE", "SAFFRON", "CEDAR", "BAZAAR"]),
+            ("Silk Road & Oasis", "Starlit desert caravans unpack glazed mosaic lanterns and sweet palm dates beside quiet oasis springs.", ["DESERT", "CARAVAN", "MOSAIC", "DATE", "SPICE"])
+        ]
         let pool: [(String, String, [String])] = {
             switch topic {
             case .nature: return nature
@@ -349,7 +431,11 @@ public final class CleanRoomLexicon: @unchecked Sendable {
             case .animals: return animals
             case .americana: return americana
             case .europe: return europe
-            case .all: return nature + science + history + animals + americana + europe
+            case .asiaPacific: return asiaPacific
+            case .africa: return africa
+            case .latinAmerica: return latinAmerica
+            case .silkRoad: return silkRoad
+            case .all: return nature + science + history + animals + americana + europe + asiaPacific + africa + latinAmerica + silkRoad
             }
         }()
         let limit = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)

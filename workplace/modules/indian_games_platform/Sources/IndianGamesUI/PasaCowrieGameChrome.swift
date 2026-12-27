@@ -184,7 +184,12 @@ public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
     }
 
     public func body(content: Content) -> some View {
-        let proposedWidth = availableBoardWidth > 0 ? availableBoardWidth : minimumWidth
+#if canImport(UIKit)
+        let fallbackWidth = UIDevice.current.userInterfaceIdiom == .pad ? min(maxWidth, 600) : minimumWidth
+#else
+        let fallbackWidth = minimumWidth
+#endif
+        let proposedWidth = availableBoardWidth > 0 ? availableBoardWidth : fallbackWidth
         let boardWidth = min(maxWidth, max(minimumWidth, proposedWidth))
         Group {
             if minimumWidth > 0 {

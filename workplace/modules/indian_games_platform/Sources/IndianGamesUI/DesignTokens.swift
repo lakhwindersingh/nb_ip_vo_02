@@ -83,6 +83,7 @@ public struct PasaCowriePrimaryButtonStyle: ButtonStyle {
 }
 
 public struct PasaCowrieSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public var isActive: Bool
     public init(tint: Color = PasaCowrieDesignTokens.accentBrandLight, isActive: Bool = false) {
@@ -97,7 +98,7 @@ public struct PasaCowrieSecondaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
             .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-            .foregroundStyle(isActive ? .white : tint)
+            .foregroundStyle(isActive ? .white : (colorScheme == .dark ? Color.white : Color.primary))
             .modifier(PasaCowrieGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
             .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
     }

@@ -205,9 +205,96 @@ struct LexiconTests {
                     rebus.togglePoolLetter(at: idx)
                 }
             }
-            let solved = rebus.submitCurrent()
+        let solved = rebus.submitCurrent()
             #expect(solved)
         }
         #expect(rebus.won)
+    }
+
+    @Test("Global geography topics, distinct Expert grids, Diagramless block invariant, and 100% WordHunt solvability")
+    func globalAuditInvariants() {
+        // 1. Distinct Expert 9x9 grids & Diagramless requires black blocks to win
+        let exp1 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .expert)
+        let exp2 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 2, difficulty: .expert)
+        #expect(exp1.solution != exp2.solution)
+        for diff in LexiconDifficultyLevel.allCases {
+            for s in 1...4 {
+                let pz = CrosswordPuzzleState.make(variant: .american_crossword, stage: s, difficulty: diff)
+                for clue in pz.clues {
+                    #expect(!clue.prompt.hasPrefix("Classic "), "Fallback clue in \(diff) stage \(s): \(clue.answer)")
+                }
+            }
+        }
+        var diag = CrosswordPuzzleState.make(variant: .diagramless_grid, stage: 1, difficulty: .beginner)
+        for r in 0..<diag.rows {
+            for c in 0..<diag.cols where diag.solution[r][c] != "#" {
+                _ = diag.setLetter(diag.solution[r][c], at: r, c)
+            }
+        }
+        #expect(!diag.won, "Diagramless must NOT win until all black barrier blocks are placed!")
+        for r in 0..<diag.rows {
+            for c in 0..<diag.cols where diag.solution[r][c] == "#" {
+                _ = diag.toggleDiagramlessBlock(at: r, c)
+            }
+        }
+        #expect(diag.won)
+
+        // 2. Every Topic across Global Geography works & produces solvable TargetWheel, Anagram, StoryLoom, SyllableBloom, SoundTwin, Rebus
+        for topic in LexiconTopicPack.allCases {
+            let wheel = TargetWheelState.make(stage: 1, topic: topic)
+            let allowed = Set([wheel.centerLetter] + wheel.outerLetters)
+            let validWheelWords = CleanRoomLexicon.shared.dictionaryWords.filter {
+                $0.count >= 4 && $0.contains(wheel.centerLetter) && $0.allSatisfy { ch in allowed.contains(String(ch)) }
+            }
+            #expect(validWheelWords.count >= wheel.targetWordCount, "Unsolvable wheel for topic \(topic.rawValue)")
+
+            let anagram = AnagramTwistState.make(stage: 1, topic: topic)
+            var rackBag: [Character: Int] = [:]
+            for l in anagram.rackLetters { if let ch = l.first { rackBag[ch, default: 0] += 1 } }
+            let validAnagrams = CleanRoomLexicon.shared.dictionaryWords.filter { cand in
+                guard cand.count >= 3 else { return false }
+                var b = rackBag
+                for ch in cand {
+                    guard let rem = b[ch], rem > 0 else { return false }
+                    b[ch] = rem - 1
+                }
+                return true
+            }
+            #expect(validAnagrams.count >= anagram.targetCount, "Unsolvable anagram for topic \(topic.rawValue)")
+
+            let story = StoryLoomState.make(stage: 1, difficulty: .expert, topic: topic)
+            #expect(story.blanks.count == 5)
+            let bloom = SyllableBloomState.make(stage: 1, difficulty: .expert, topic: topic)
+            #expect(bloom.targetWords.count == 6)
+            let twin = SoundTwinState.make(stage: 1, difficulty: .expert, topic: topic)
+            #expect(twin.tiles.count == 16)
+            let rebus = PictureRebusState.make(stage: 1, difficulty: .expert, topic: topic)
+            #expect(rebus.items.count == 5)
+            #expect(!CleanRoomLexicon.shared.themedPassages(topic: topic, difficulty: .intermediate).isEmpty)
+        }
+
+        // 3. Verify all 5 WordLadder stages have a valid <= 6 step BFS path
+        let dictByLen4 = Array(CleanRoomLexicon.shared.dictionaryWords).filter { $0.count == 4 }
+        for s in 1...5 {
+            let l = WordLadderState.make(stage: s)
+            var queue: [[String]] = [[l.startWord]]
+            var visited: Set<String> = [l.startWord]
+            var foundPath: [String]?
+            while !queue.isEmpty {
+                let path = queue.removeFirst()
+                let cur = path.last!
+                if cur == l.targetWord { foundPath = path; break }
+                if path.count >= 8 { continue }
+                for cand in dictByLen4 where !visited.contains(cand) && zip(cur, cand).filter({ $0.0 != $0.1 }).count == 1 {
+                    visited.insert(cand)
+                    queue.append(path + [cand])
+                }
+            }
+            #expect(foundPath != nil, "No BFS ladder path found for stage \(s): \(l.startWord) -> \(l.targetWord)")
+        }
+
+        // 4. Verify all global themes & TestTierMode enum cases exist
+        #expect(LexiconBoardTheme.allCases.count == 8)
+        #expect(LexiconTestTierMode.allCases.count == 3)
     }
 }

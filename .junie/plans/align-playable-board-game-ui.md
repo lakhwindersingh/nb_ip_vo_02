@@ -131,7 +131,7 @@ Apply the audited surface, texture, and color improvements across Varga boards w
 - Ensure board and piece colors remain distinguishable in light/dark appearance and do not depend on color alone to convey state.
 - Preserve gameplay behavior, theme choices, board aspect ratios, and tappable regions.
 
-### * Step 12: Refine accessibility and device-adaptive presentation
+### ✓ Step 12: Refine accessibility and device-adaptive presentation
 Make the shared and game-specific chrome usable across supported device sizes and accessibility settings.
 
 - Provide usable hit targets, meaningful accessibility labels/values, and resilient layouts for larger text and compact screens.

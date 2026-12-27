@@ -135,12 +135,22 @@ public struct ThemePathWeaveState: Codable, Sendable {
                 return [("Americana Road", ["CABIN", "TRAIL", "MAPLE", "QUILT"], "AMERICA")]
             case .europe:
                 return [("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE")]
+            case .asiaPacific:
+                return [("Eastern Gardens", ["LOTUS", "KYOTO", "CORAL", "RIVER"], "PACIFIC")]
+            case .africa:
+                return [("Savanna Expedition", ["OASIS", "ZEBRA", "DELTA", "RHINO"], "SAFARI")]
+            case .latinAmerica:
+                return [("Andean Fiesta", ["ANDES", "LLAMA", "SALSA", "TANGO"], "FIESTA")]
+            case .silkRoad:
+                return [("Caravan Trail", ["SPICE", "AMBER", "CEDAR", "CAMEL"], "BAZAAR")]
             case .all:
                 return [
                     ("Nature Walk", ["STONE", "HEART", "LIGHT", "PLANT"], "NATURE"),
                     ("Optical Physics", ["PRISM", "ORBIT", "SENSE", "GLASS"], "SCIENCE"),
                     ("Americana Road", ["CABIN", "TRAIL", "MAPLE", "QUILT"], "AMERICA"),
-                    ("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE")
+                    ("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE"),
+                    ("Eastern Gardens", ["LOTUS", "KYOTO", "CORAL", "RIVER"], "PACIFIC"),
+                    ("Savanna Expedition", ["OASIS", "ZEBRA", "DELTA", "RHINO"], "SAFARI")
                 ]
             }
         }()
@@ -223,7 +233,7 @@ public struct AdjacentRushState: Codable, Sendable {
 
     @discardableResult
     public mutating func submitTrace(_ path: [CellCoord]) -> Int? {
-        guard path.count >= 3, Set(path).count == path.count else { return nil }
+        guard !won, path.count >= 3, Set(path).count == path.count else { return nil }
         for i in 1..<path.count {
             guard abs(path[i].r - path[i - 1].r) <= 1 && abs(path[i].c - path[i - 1].c) <= 1 else { return nil }
         }
@@ -280,9 +290,17 @@ public struct TargetWheelState: Codable, Sendable {
     public static func make(stage: Int, topic: LexiconTopicPack = .all) -> TargetWheelState {
         let wheels: [(String, [String])] = {
             switch topic {
+            case .nature: return [("E", ["G", "A", "R", "D", "N", "S"]), ("A", ["M", "E", "D", "O", "W", "L"])]
+            case .science: return [("I", ["S", "L", "V", "E", "R", "T"]), ("O", ["B", "R", "I", "D", "G", "E"])]
+            case .history: return [("O", ["B", "R", "I", "D", "G", "E"]), ("A", ["H", "R", "B", "O", "R", "S"])]
+            case .animals: return [("E", ["G", "A", "R", "D", "N", "S"]), ("O", ["H", "R", "B", "A", "S", "L"])]
             case .americana: return [("A", ["H", "R", "B", "O", "R", "S"]), ("E", ["M", "A", "P", "L", "S", "T"])]
             case .europe: return [("L", ["A", "P", "I", "N", "E", "S"]), ("O", ["V", "I", "L", "N", "S", "E"])]
-            default:
+            case .asiaPacific: return [("E", ["T", "M", "P", "L", "A", "S"]), ("O", ["C", "R", "A", "L", "S", "T"])]
+            case .africa: return [("A", ["S", "F", "R", "I", "L", "N"]), ("O", ["L", "I", "N", "S", "E", "T"])]
+            case .latinAmerica: return [("A", ["M", "I", "Z", "E", "S", "T"]), ("O", ["C", "N", "D", "R", "S", "E"])]
+            case .silkRoad: return [("E", ["D", "S", "R", "T", "A", "L"]), ("A", ["C", "M", "E", "L", "S", "T"])]
+            case .all:
                 return [
                     ("E", ["G", "A", "R", "D", "N", "S"]),
                     ("O", ["B", "R", "I", "D", "G", "E"]),
@@ -292,11 +310,18 @@ public struct TargetWheelState: Codable, Sendable {
             }
         }()
         let pick = wheels[abs(stage - 1) % wheels.count]
-        return TargetWheelState(stage: stage, centerLetter: pick.0, outerLetters: pick.1, targetWordCount: 4 + min(4, stage / 2))
+        let allowed = Set([pick.0] + pick.1)
+        let available = CleanRoomLexicon.shared.dictionaryWords.filter { w in
+            w.count >= 4 && w.contains(pick.0) && w.allSatisfy { allowed.contains(String($0)) }
+        }.count
+        let desired = 4 + min(4, stage / 2)
+        let target = max(1, min(desired, available))
+        return TargetWheelState(stage: stage, centerLetter: pick.0, outerLetters: pick.1, targetWordCount: target)
     }
 
     @discardableResult
     public mutating func submitWord(_ raw: String) -> (accepted: Bool, message: String) {
+        guard !won else { return (false, "Stage already solved!") }
         let word = raw.uppercased()
         guard word.count >= 4 else { return (false, "Use at least 4 letters.") }
         guard word.contains(centerLetter) else { return (false, "Must include center letter '\(centerLetter)'.") }
@@ -335,6 +360,7 @@ public struct WordLadderState: Codable, Sendable {
 
     @discardableResult
     public mutating func pushRung(_ raw: String) -> Bool {
+        guard !won else { return false }
         let next = raw.uppercased()
         guard let prev = rungs.last, next.count == prev.count else {
             lastNotice = "Length must stay \(startWord.count) letters."
@@ -382,16 +408,32 @@ public struct AnagramTwistState: Codable, Sendable {
     public static func make(stage: Int, topic: LexiconTopicPack = .all) -> AnagramTwistState {
         let racks: [String] = {
             switch topic {
-            case .americana: return ["CANYON", "HARBOR", "MAPLE" + "S"]
+            case .americana: return ["HARBOR", "MAPLES", "GARDEN"]
             case .europe: return ["ALPINE", "BISTRO", "VIOLIN", "SONATA"]
-            default: return ["GARDEN", "BRIDGE", "HARBOR", "ALPINE", "CANYON", "SILVER", "MEADOW"]
+            case .asiaPacific: return ["TEMPLE", "ORCHARD", "SILVER"]
+            case .africa: return ["SAFARI", "ACACIA", "MEADOW"]
+            case .latinAmerica: return ["CONDOR", "AMAZON", "GARDEN"]
+            case .silkRoad: return ["DESERT", "MOSAIC", "BRIDGE"]
+            default: return ["GARDEN", "BRIDGE", "HARBOR", "ALPINE", "SILVER", "MEADOW"]
             }
         }()
         let word = racks[abs(stage - 1) % racks.count]
         var letters = Array(word).map(String.init)
         var rng = LexiconSeedRNG(seed: UInt64(stage * 97 + 13))
         rng.shuffle(&letters)
-        return AnagramTwistState(stage: stage, rackLetters: letters, pangramWord: word)
+        var rackBag: [Character: Int] = [:]
+        for ch in word { rackBag[ch, default: 0] += 1 }
+        let availableSubs = CleanRoomLexicon.shared.dictionaryWords.filter { cand in
+            guard cand.count >= 3 else { return false }
+            var b = rackBag
+            for ch in cand {
+                guard let rem = b[ch], rem > 0 else { return false }
+                b[ch] = rem - 1
+            }
+            return true
+        }.count
+        let goal = max(1, min(4, availableSubs))
+        return AnagramTwistState(stage: stage, rackLetters: letters, pangramWord: word, targetCount: goal)
     }
 
     public mutating func twist() {
@@ -401,6 +443,7 @@ public struct AnagramTwistState: Codable, Sendable {
 
     @discardableResult
     public mutating func submit(_ raw: String) -> (ok: Bool, msg: String) {
+        guard !won else { return (false, "Stage already solved!") }
         let up = raw.uppercased()
         guard up.count >= 3 else { return (false, "Minimum 3 letters.") }
         var bag: [Character: Int] = [:]
@@ -435,6 +478,7 @@ public struct EndLinkChainState: Codable, Sendable {
 
     @discardableResult
     public mutating func submitNext(_ raw: String) -> Bool {
+        guard !won else { return false }
         let up = raw.uppercased()
         guard up.count >= 3 else { lastNotice = "Need >= 3 letters."; return false }
         guard up.hasPrefix(requiredFirstLetter) else { lastNotice = "Must start with '\(requiredFirstLetter)'."; return false }
@@ -466,6 +510,7 @@ public struct HiddenPassageState: Codable, Sendable {
 
     @discardableResult
     public mutating func claimSpan(_ rawSelected: String) -> String? {
+        guard !won else { return nil }
         let normalized = rawSelected.uppercased().filter { $0 >= "A" && $0 <= "Z" }
         if let match = targets.first(where: { !foundTargets.contains($0) && (normalized == $0 || normalized.contains($0)) }) {
             foundTargets.insert(match)

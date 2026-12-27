@@ -171,44 +171,50 @@ public struct FamilyWorkshopSuiteGameView: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 138), spacing: 8)], spacing: 8) {
                         ForEach(story.blanks) { blank in
                             let isSelected = selectedBlankIndex == blank.id
-                            Button {
-                                if selectedBlankIndex == blank.id && blank.placedWord != nil && !story.won {
-                                    story.clearBlank(blank.id)
-                                } else {
-                                    selectedBlankIndex = blank.id
-                                }
-                            } label: {
-                                HStack(spacing: 6) {
-                                    Text("#\(blank.id + 1)")
-                                        .font(.caption.weight(.black))
-                                        .padding(.horizontal, 6).padding(.vertical, 2)
-                                        .background(Capsule().fill(isSelected ? LexiconDesignTokens.accentGold : Color.secondary.opacity(0.25)))
-                                        .foregroundStyle(isSelected ? .white : .primary)
-                                    Text(blank.placedWord ?? "Tap Word")
-                                        .font(largePrint ? .body.bold() : .subheadline.bold())
-                                        .foregroundStyle(blank.placedWord != nil ? LexiconDesignTokens.accentEmerald : .secondary)
-                                    Spacer(minLength: 0)
-                                    if story.won, let placed = blank.placedWord {
-                                        Button {
-                                            lookupTerm = placed
-                                        } label: {
-                                            Image(systemName: "character.book.closed")
-                                                .font(.caption)
-                                        }
+                            HStack(spacing: 4) {
+                                Button {
+                                    if selectedBlankIndex == blank.id && blank.placedWord != nil && !story.won {
+                                        story.clearBlank(blank.id)
+                                    } else {
+                                        selectedBlankIndex = blank.id
                                     }
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        Text("#\(blank.id + 1)")
+                                            .font(.caption.weight(.black))
+                                            .padding(.horizontal, 6).padding(.vertical, 2)
+                                            .background(Capsule().fill(isSelected ? LexiconDesignTokens.accentGold : Color.secondary.opacity(0.25)))
+                                            .foregroundStyle(isSelected ? .white : .primary)
+                                        Text(blank.placedWord ?? "Tap Word")
+                                            .font(largePrint ? .body.bold() : .subheadline.bold())
+                                            .foregroundStyle(blank.placedWord != nil ? LexiconDesignTokens.accentEmerald : .secondary)
+                                        Spacer(minLength: 0)
+                                    }
+                                    .padding(.horizontal, 10)
+                                    .frame(minHeight: LexiconDesignTokens.minTapTarget)
                                 }
-                                .padding(.horizontal, 10)
-                                .frame(minHeight: LexiconDesignTokens.minTapTarget)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .fill(isSelected ? LexiconDesignTokens.accentGold.opacity(0.18) : Color.secondary.opacity(0.10))
-                                        .overlay(
-                                            RoundedRectangle(cornerRadius: 10)
-                                                .strokeBorder(isSelected ? LexiconDesignTokens.accentGold : Color.secondary.opacity(0.35), lineWidth: isSelected ? 2.4 : 1)
-                                        )
-                                )
+                                .buttonStyle(.plain)
+
+                                if story.won, let placed = blank.placedWord {
+                                    Button {
+                                        lookupTerm = placed
+                                    } label: {
+                                        Image(systemName: "character.book.closed")
+                                            .font(.caption.bold())
+                                            .frame(width: 36, height: LexiconDesignTokens.minTapTarget)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("Define \(placed)")
+                                }
                             }
-                            .buttonStyle(.plain)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(isSelected ? LexiconDesignTokens.accentGold.opacity(0.18) : Color.secondary.opacity(0.10))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .strokeBorder(isSelected ? LexiconDesignTokens.accentGold : Color.secondary.opacity(0.35), lineWidth: isSelected ? 2.4 : 1)
+                                    )
+                            )
                         }
                     }
                 }
@@ -732,12 +738,21 @@ public struct FamilyWorkshopSuiteGameView: View {
                 hintMessage = "Coach: Look for the rhyming twin of '\(openTile.word)' ending in \(openTile.familyTag)."
             }
         case "compass_word_maze":
-            if let nextCh = compass.nextExpectedLetter,
-               let target = compass.letterAt.first(where: { $0.value == nextCh && !compass.collectedCoords.contains($0.key) })?.key {
-                let ns = target.r < compass.currentPos.r ? "North" : (target.r > compass.currentPos.r ? "South" : "")
-                let ew = target.c < compass.currentPos.c ? "West" : (target.c > compass.currentPos.c ? "East" : "")
-                let dir = [ns, ew].filter { !$0.isEmpty }.joined(separator: "-")
-                hintMessage = "Coach: Letter '\(nextCh)' lies \(dir.isEmpty ? "right beside you" : dir) of your compass."
+            if let nextCh = compass.nextExpectedLetter {
+                let candidates = compass.letterAt
+                    .filter { $0.value == nextCh && !compass.collectedCoords.contains($0.key) }
+                    .map(\.key)
+                    .sorted { a, b in
+                        let da = abs(a.r - compass.currentPos.r) + abs(a.c - compass.currentPos.c)
+                        let db = abs(b.r - compass.currentPos.r) + abs(b.c - compass.currentPos.c)
+                        return da == db ? (a.r == b.r ? a.c < b.c : a.r < b.r) : da < db
+                    }
+                if let target = candidates.first {
+                    let ns = target.r < compass.currentPos.r ? "North" : (target.r > compass.currentPos.r ? "South" : "")
+                    let ew = target.c < compass.currentPos.c ? "West" : (target.c > compass.currentPos.c ? "East" : "")
+                    let dir = [ns, ew].filter { !$0.isEmpty }.joined(separator: "-")
+                    hintMessage = "Coach: Letter '\(nextCh)' lies \(dir.isEmpty ? "right beside you" : dir) of your compass."
+                }
             }
         default:
             if let cur = rebus.currentItem {

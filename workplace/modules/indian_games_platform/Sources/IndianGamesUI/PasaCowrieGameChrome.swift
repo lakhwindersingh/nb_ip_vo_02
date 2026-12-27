@@ -1,4 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 public struct PasaCowrieGameplayHeader: View {
     public let title: String
@@ -82,15 +85,61 @@ public struct PasaCowrieTopDownPeg: View {
     public let label: String
     public let tint: Color
     public let size: CGFloat
+    public let assetName: String?
 
-    public init(label: String, tint: Color, size: CGFloat) {
+    public init(label: String, tint: Color, size: CGFloat, assetName: String? = nil) {
         self.label = label
         self.tint = tint
         self.size = size
+        self.assetName = assetName
+    }
+
+    private var resolvedAssetName: String {
+        if let assetName { return assetName }
+        let isGold = (tint == PasaCowrieDesignTokens.accentGold)
+        let side = isGold ? "Gold" : "Sapphire"
+        switch label {
+        case "K": return "InGame_Chaturanga_Raja_\(side)"
+        case "M": return "InGame_Chaturanga_Mantri_\(side)"
+        case "E": return "InGame_Chaturanga_Gaja_\(side)"
+        case "H": return "InGame_Chaturanga_Ashva_\(side)"
+        case "R": return "InGame_Chaturanga_Ratha_\(side)"
+        case "P": return "InGame_Chaturanga_Padati_\(side)"
+        case "G": return "InGame_Goat"
+        case "T": return "InGame_Tiger"
+        case "C": return "InGame_Crow"
+        case "V": return "InGame_Vulture"
+        case "S": return "InGame_CarromStriker"
+        case "Y": return isGold ? "InGame_Raja" : "InGame_WarriorSapphire"
+        case "A": return "InGame_WarriorSapphire"
+        case "W": return isGold ? "InGame_WarriorGold" : "InGame_WarriorSapphire"
+        case "2": return "InGame_WarriorSapphire"
+        case "3": return "InGame_Tiger"
+        case "4": return "InGame_Vulture"
+        default: return isGold ? "InGame_WarriorGold" : "InGame_WarriorSapphire"
+        }
     }
 
     public var body: some View {
         let diameter = max(12, size)
+        Group {
+            #if canImport(UIKit)
+            if UIImage(named: resolvedAssetName) != nil {
+                Image(resolvedAssetName)
+                    .resizable()
+                    .scaledToFit()
+            } else {
+                fallbackCircle(diameter: diameter)
+            }
+            #else
+            fallbackCircle(diameter: diameter)
+            #endif
+        }
+        .frame(width: diameter, height: diameter)
+        .accessibilityHidden(true)
+    }
+
+    private func fallbackCircle(diameter: CGFloat) -> some View {
         ZStack {
             Circle()
                 .fill(tint)
@@ -103,8 +152,6 @@ public struct PasaCowrieTopDownPeg: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.55)
         }
-        .frame(width: diameter, height: diameter)
-        .accessibilityHidden(true)
     }
 }
 

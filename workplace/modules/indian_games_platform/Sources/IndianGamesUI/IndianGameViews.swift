@@ -19,6 +19,7 @@ public struct PasaCowrieGameHostView: View {
     }
 
     public var body: some View {
+        GeometryReader { proxy in
         VStack(spacing: 6) {
             HStack(spacing: 8) {
                 Picker("Difficulty", selection: $level) {
@@ -80,6 +81,8 @@ public struct PasaCowrieGameHostView: View {
                 }
             }
             Spacer(minLength: 0)
+        }
+        .environment(\.pasaCowrieAvailableBoardWidth, max(0, proxy.size.width - 24))
         }
         .navigationTitle(entry.name)
         #if os(iOS)
@@ -152,6 +155,7 @@ public struct GraphWarBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
@@ -201,7 +205,7 @@ public struct GraphWarBoardView: View {
                             let ringStyle = StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [2.5, 4.5])
                             let edgeStyle = StrokeStyle(lineWidth: 1.65, lineCap: .round, dash: [5.5, 4.0])
                             let grooveColor = isDark ? Color.black.opacity(0.45) : Color.white.opacity(0.42)
-                            let lineColor = activeTheme.inlayLineColor(isDark: isDark)
+                            let lineColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
                             if spec.isConcentricCircle {
                                 for r in 1...spec.ringCount {
                                     let rad = 0.11 * Double(r) * min(size.width, size.height)
@@ -233,8 +237,8 @@ public struct GraphWarBoardView: View {
                             } label: {
                                 ZStack {
                                     if owner == 0 {
-                                        let nodeColor = activeTheme.inlayLineColor(isDark: colorScheme == .dark)
-                                        let selColor = activeTheme.inlayAccentColor(isDark: colorScheme == .dark)
+                                        let nodeColor = activeTheme.inlayLineColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
+                                        let selColor = activeTheme.inlayAccentColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
                                         Circle()
                                             .fill(isHintTarget ? Color.green.opacity(0.45) : (isSel ? selColor.opacity(0.55) : nodeColor.opacity(0.50)))
                                             .frame(width: isHintTarget ? pegSize * 0.42 : pegSize * 0.22, height: isHintTarget ? pegSize * 0.42 : pegSize * 0.22)
@@ -272,6 +276,7 @@ public struct GraphWarBoardView: View {
                             .buttonStyle(.plain)
                             .disabled(solved || isLost)
                             .accessibilityLabel(owner == 0 ? "Empty point \(node.id + 1)" : "\(owner == 1 ? "Your" : "Opponent") piece at point \(node.id + 1)")
+                            .accessibilityValue(isHintTarget ? "Suggested move destination" : (isSel ? "Selected" : ""))
                             .position(x: node.x * w, y: node.y * h)
                         }
 
@@ -291,7 +296,7 @@ public struct GraphWarBoardView: View {
                 .contentShape(Rectangle())
                 .clipped()
                 .zIndex(0)
-                .vargaResponsiveBoard(maxWidth: 640)
+                .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 360)
                 .padding(8)
                 .varga3DBoard()
                 .padding(.horizontal, 6)
@@ -568,6 +573,7 @@ public struct ChaturangaBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
@@ -657,7 +663,8 @@ public struct ChaturangaBoardView: View {
                                     }
                                     .buttonStyle(.plain)
                                     .disabled(entry.id != "chaturanga" || solved || isLost)
-                                    .accessibilityLabel(piece.map { "\($0.isGold ? "Gold" : "Sapphire") \($0.kind.rawValue), square \(r + 1), \(c + 1)" } ?? "Empty square \(r + 1), \(c + 1)")
+                                    .accessibilityLabel(chaturangaSquareAccessibilityLabel(piece: piece, row: r, column: c))
+                                    .accessibilityValue(isHintTarget ? "Hint destination" : (isSel ? "Selected square" : ""))
                                 }
                             }
                         }
@@ -666,7 +673,7 @@ public struct ChaturangaBoardView: View {
                         let isDark = colorScheme == .dark
                         let dash = StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [3.5, 3.0])
                         let grooveColor = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.38)
-                        let gridColor = activeTheme.inlayLineColor(isDark: isDark)
+                        let gridColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
                         for i in 1..<8 {
                             let x = size.width * CGFloat(i) / 8.0
                             let y = size.height * CGFloat(i) / 8.0
@@ -683,7 +690,8 @@ public struct ChaturangaBoardView: View {
                     .drawingGroup(opaque: false)
                     .allowsHitTesting(false)
                 }
-                .vargaResponsiveBoard(maxWidth: 640)
+                .frame(maxWidth: .infinity)
+                .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)
                 .padding(4).varga3DBoard().padding(.horizontal, 6)
 
                 PasaCowrieGameplayActionRow {
@@ -914,6 +922,12 @@ public struct ChaturangaBoardView: View {
         return true
     }
 
+    private func chaturangaSquareAccessibilityLabel(piece: ChaturangaPiece?, row: Int, column: Int) -> String {
+        guard let piece else { return "Empty square \(row + 1), \(column + 1)" }
+        let side = piece.isGold ? "Gold" : "Sapphire"
+        return "\(side) \(piece.kind.rawValue), square \(row + 1), \(column + 1)"
+    }
+
     private func chaturangaPegLabel(for piece: ChaturangaPiece) -> String {
         switch piece.kind {
         case .raja: "K"
@@ -982,6 +996,7 @@ public struct CowrieRaceBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
@@ -1027,7 +1042,9 @@ public struct CowrieRaceBoardView: View {
                                     }
                                 }
                                 .font(.caption2.weight(.semibold))
+                                .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
                                 .accessibilityLabel("Select your race pawn")
+                                .accessibilityValue("Pawn \(selectedPlayerPiece + 1), square \(playerPositions[selectedPlayerPiece])")
                             }
                         }
                         Spacer()
@@ -1104,8 +1121,10 @@ public struct CowrieRaceBoardView: View {
                                                   : ((row + col).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.06))))
                                         )
                                     Text("\(sq)")
-                                        .font(.system(size: max(6, min(10, size.width * 0.024)), weight: .semibold, design: .monospaced))
-                                        .foregroundStyle(.secondary.opacity(0.75))
+                                        .font(.system(.caption2, design: .monospaced).weight(.semibold))
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.7)
                                         .padding(2)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1118,7 +1137,7 @@ public struct CowrieRaceBoardView: View {
                     let isDark = colorScheme == .dark
                     let groove = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.40)
                     let dash = StrokeStyle(lineWidth: 1.0, lineCap: .round, dash: [3, 3])
-                    let gridColor = activeTheme.inlayLineColor(isDark: isDark)
+                    let gridColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
                     for i in 1..<10 {
                         let x = canvasSize.width * CGFloat(i) / 10.0
                         let y = canvasSize.height * CGFloat(i) / 10.0
@@ -1158,9 +1177,11 @@ public struct CowrieRaceBoardView: View {
                                 .rotationEffect(.radians(angle))
                                 .opacity(0.90)
                             Text(label)
-                                .font(.system(size: max(6, cellSize * 0.19), weight: .heavy, design: .rounded))
+                                .font(.system(.caption2, design: .rounded).weight(.heavy))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                                 .padding(.horizontal, 4).padding(.vertical, 1)
-                                .background(PasaCowrieDesignTokens.accentGold.opacity(0.90))
+                                .background(Color(red: 0.62, green: 0.30, blue: 0.04))
                                 .foregroundStyle(.white)
                                 .clipShape(Capsule())
                         }
@@ -1184,9 +1205,11 @@ public struct CowrieRaceBoardView: View {
                                 .rotationEffect(.radians(angle))
                                 .opacity(0.90)
                             Text(label)
-                                .font(.system(size: max(6, cellSize * 0.19), weight: .heavy, design: .rounded))
+                                .font(.system(.caption2, design: .rounded).weight(.heavy))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                                 .padding(.horizontal, 4).padding(.vertical, 1)
-                                .background(Color.red.opacity(0.85))
+                                .background(Color(red: 0.48, green: 0.06, blue: 0.10))
                                 .foregroundStyle(.white)
                                 .clipShape(Capsule())
                         }
@@ -1215,8 +1238,12 @@ public struct CowrieRaceBoardView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity)
         .vargaResponsiveBoard(maxWidth: 620)
         .padding(4).varga3DBoard().padding(.horizontal, 6)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Gyan Chauper board")
+        .accessibilityValue("Your furthest pawn is at square \(playerPos) of \(spec.trackLength); opponent's furthest pawn is at square \(aiPos).")
     }
 
     private func virtueName(for square: Int) -> String {
@@ -1261,8 +1288,8 @@ public struct CowrieRaceBoardView: View {
                     let scale = min(canvasSize.width, canvasSize.height) / 390
                     let isDark = colorScheme == .dark
                     let groove = isDark ? Color.black.opacity(0.42) : Color.white.opacity(0.42)
-                    let lineColor = activeTheme.inlayLineColor(isDark: isDark)
-                    let accentColor = activeTheme.inlayAccentColor(isDark: isDark)
+                    let lineColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
+                    let accentColor = activeTheme.inlayAccentColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
                     let dash = StrokeStyle(lineWidth: 1.65 * scale, lineCap: .round, dash: [5 * scale, 4 * scale])
                     var track = Path()
                     for s in 1...spec.trackLength {
@@ -1328,6 +1355,9 @@ public struct CowrieRaceBoardView: View {
         }
         .vargaResponsiveBoard(maxWidth: 620)
         .padding(8).varga3DBoard().padding(.horizontal, 6)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(entry.name) race board")
+        .accessibilityValue("Your furthest pawn is at square \(playerPos) of \(spec.trackLength); opponent's furthest pawn is at square \(aiPos). Last throw: \(lastRoll).")
     }
 
     private func throwRaceDice() -> (step: Int, label: String, bonus: Bool) {
@@ -1515,6 +1545,7 @@ public struct MancalaCarromBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
@@ -1582,25 +1613,26 @@ public struct MancalaCarromBoardView: View {
                                 .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                         }
                     }
-                    .vargaResponsiveBoard(maxWidth: 620, aspectRatio: 1.55)
+                    .vargaResponsiveBoard(maxWidth: 620, aspectRatio: 1.55, minimumWidth: 370)
                     .padding(8).varga3DBoard().padding(.horizontal, 6)
                 } else {
                     GeometryReader { geo in
                         let side = min(geo.size.width, geo.size.height)
                         ZStack {
                             Canvas { ctx, size in
+                                let highContrast = accessibilityContrast == .increased
                                 let center = CGPoint(x: size.width * 0.5, y: size.height * 0.5)
                                 let r = min(size.width, size.height) * 0.21
                                 ctx.stroke(
                                     Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: r * 2, height: r * 2)),
-                                    with: .color(PasaCowrieDesignTokens.accentGold.opacity(0.45)),
-                                    style: StrokeStyle(lineWidth: max(1, side * 0.004), dash: [side * 0.014, side * 0.011])
+                                    with: .color(PasaCowrieDesignTokens.accentGold.opacity(highContrast ? 0.95 : 0.45)),
+                                    style: StrokeStyle(lineWidth: max(1, side * (highContrast ? 0.006 : 0.004)), dash: [side * 0.014, side * 0.011])
                                 )
                                 let inset = min(size.width, size.height) * 0.046
                                 ctx.stroke(
                                     Path(roundedRect: CGRect(x: inset, y: inset, width: size.width - inset * 2, height: size.height - inset * 2), cornerRadius: side * 0.03),
-                                    with: .color(PasaCowrieDesignTokens.accentBrandLight.opacity(0.32)),
-                                    style: StrokeStyle(lineWidth: max(1, side * 0.003), dash: [side * 0.011, side * 0.011])
+                                    with: .color(PasaCowrieDesignTokens.accentBrandLight.opacity(highContrast ? 0.82 : 0.32)),
+                                    style: StrokeStyle(lineWidth: max(1, side * (highContrast ? 0.005 : 0.003)), dash: [side * 0.011, side * 0.011])
                                 )
                             }
                             PasaCowrieTopDownPeg(label: "S", tint: PasaCowrieDesignTokens.accentGold, size: side * 0.34)
@@ -1611,6 +1643,9 @@ public struct MancalaCarromBoardView: View {
                     .zIndex(0)
                     .vargaResponsiveBoard(maxWidth: 620)
                     .padding(8).varga3DBoard().padding(.horizontal, 6)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Carrom board")
+                    .accessibilityValue("Your pocketed men: \(playerScore). Opponent's pocketed men: \(aiScore). Queen \(queenPotted ? "potted" : "on the board").")
                 }
 
                 PasaCowrieGameplayActionRow {
@@ -1685,12 +1720,13 @@ public struct MancalaCarromBoardView: View {
                     .font(.caption2.monospacedDigit().bold())
                     .foregroundStyle(count == 0 ? .secondary : .primary)
             }
-            .frame(maxWidth: .infinity, minHeight: pitDiameter + 20)
+            .frame(maxWidth: .infinity, minHeight: max(pitDiameter + 20, PasaCowrieDesignTokens.minTapTarget))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .contentShape(Rectangle())
         .accessibilityLabel(isPlayer ? "Your pit \(idx + 1), \(count) seeds" : "Opponent pit \(idx - 6), \(count) seeds")
+        .accessibilityHint(isPlayer && count > 0 && !isSowing && !solved && !isLost ? "Double-tap to sow seeds from this pit." : "")
         .disabled(!isPlayer || count == 0 || isSowing || solved || isLost)
     }
 
@@ -1875,6 +1911,7 @@ public struct AshtapadaSpiralBoardView: View {
     public let onNewGame: (() -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
@@ -1960,13 +1997,15 @@ public struct AshtapadaSpiralBoardView: View {
                             .shadow(color: .black.opacity(0.28), radius: 2.5, x: 0, y: 1.5)
 
                         VStack(alignment: .leading, spacing: 3) {
-                            HStack(spacing: 6) {
-                                ForEach(0..<playerCount, id: \.self) { p in
-                                    let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
-                                    HStack(spacing: 3) {
-                                        Circle().fill(playerColor(p)).frame(width: 7, height: 7)
-                                        Text("\(playerName(p)):\(homeCount)/2")
-                                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(0..<playerCount, id: \.self) { p in
+                                        let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
+                                        HStack(spacing: 4) {
+                                            Circle().fill(playerColor(p)).frame(width: 8, height: 8)
+                                            Text("\(playerName(p)): \(homeCount)/2")
+                                                .font(.caption.monospacedDigit().weight(.bold))
+                                        }
                                     }
                                 }
                             }
@@ -1977,14 +2016,24 @@ public struct AshtapadaSpiralBoardView: View {
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 5) {
                                         ForEach(Array(pendingThrows.enumerated()), id: \.offset) { idx, val in
-                                            Button("\(val)") {
+                                            Button {
                                                 selectedThrowIdx = idx
+                                            } label: {
+                                                HStack(spacing: 4) {
+                                                    Text("\(val)")
+                                                    if selectedThrowIdx == idx {
+                                                        Image(systemName: "checkmark")
+                                                            .accessibilityHidden(true)
+                                                    }
+                                                }
+                                                .frame(minWidth: PasaCowrieDesignTokens.minTapTarget, minHeight: PasaCowrieDesignTokens.minTapTarget)
                                             }
-                                            .font(.caption2.monospacedDigit().bold())
-                                            .padding(.horizontal, 8).padding(.vertical, 3)
+                                            .font(.caption.monospacedDigit().bold())
                                             .background(selectedThrowIdx == idx ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight.opacity(0.22))
                                             .foregroundStyle(selectedThrowIdx == idx ? .white : .primary)
                                             .clipShape(Capsule())
+                                            .accessibilityLabel("Cowrie throw \(val)")
+                                            .accessibilityValue(selectedThrowIdx == idx ? "Selected" : "Not selected")
                                             .disabled(isAITurn || solved || isLost)
                                         }
                                     }
@@ -2060,29 +2109,33 @@ public struct AshtapadaSpiralBoardView: View {
                             ForEach(0..<n, id: \.self) { c in
                                 let isSafe = spec.safeCoords.contains("\(r),\(c)")
                                 let isCenter = (r == n / 2 || r == (n - 1) / 2) && (c == n / 2 || c == (n - 1) / 2)
+                                let isLegalMove = canTapPlayerPiece(at: r, col: c)
+                                let cellLabel = spiralCellAccessibilityLabel(row: r, column: c, isSafe: isSafe)
+                                let cellFill = isCenter
+                                    ? PasaCowrieDesignTokens.accentGold.opacity(0.18)
+                                    : (isSafe
+                                       ? PasaCowrieDesignTokens.accentGold.opacity(0.08)
+                                       : ((r + c).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.05)))
                                 Button {
                                     tapCell(r: r, c: c)
                                 } label: {
                                     ZStack {
-                                        Rectangle()
-                                            .fill(
-                                                isCenter
-                                                ? PasaCowrieDesignTokens.accentGold.opacity(0.18)
-                                                : (isSafe
-                                                   ? PasaCowrieDesignTokens.accentGold.opacity(0.08)
-                                                   : ((r + c).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.05)))
-                                            )
+                                        Rectangle().fill(cellFill)
                                         if isSafe {
                                             Text("✕")
-                                                .font(.system(size: n >= 10 ? 13 : 16, weight: .heavy))
-                                                .foregroundStyle(activeTheme.inlayAccentColor(isDark: colorScheme == .dark).opacity(0.85))
+                                                .font(.system(.body, design: .rounded).weight(.heavy))
+                                                .foregroundStyle(activeTheme.inlayAccentColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased))
+                                                .accessibilityHidden(true)
                                         }
                                     }
                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
-                                .disabled(!canTapPlayerPiece(at: r, col: c))
+                                .disabled(!isLegalMove)
+                                .accessibilityLabel(cellLabel)
+                                .accessibilityValue(isLegalMove ? "Legal move" : "Not currently playable")
+                                .accessibilityHint(isLegalMove ? "Double-tap to move a piece to this square." : "")
                             }
                         }
                     }
@@ -2092,7 +2145,7 @@ public struct AshtapadaSpiralBoardView: View {
                 Canvas { ctx, canvasSize in
                     let isDark = colorScheme == .dark
                     let groove = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.38)
-                    let lineColor = activeTheme.inlayLineColor(isDark: isDark)
+                    let lineColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
                     let dash = StrokeStyle(lineWidth: 1.0, lineCap: .round, dash: [3, 3])
                     for i in 1..<n {
                         let x = canvasSize.width * CGFloat(i) / CGFloat(n)
@@ -2124,10 +2177,10 @@ public struct AshtapadaSpiralBoardView: View {
                         let pathWidth = max(2.6, min(4.2, cw * 0.065))
                         let grooveStyle = StrokeStyle(lineWidth: pathWidth + 1.6, lineCap: .round, lineJoin: .round)
                         let inlayStyle = StrokeStyle(lineWidth: pathWidth, lineCap: .round, lineJoin: .round)
-                        let inlayColor = activeTheme.inlayAccentColor(isDark: isDark)
+                        let inlayColor = activeTheme.inlayAccentColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
 
                         ctx.stroke(spiralGroove, with: .color(Color.black.opacity(isDark ? 0.55 : 0.25)), style: grooveStyle)
-                        ctx.stroke(spiral, with: .color(inlayColor.opacity(0.86)), style: inlayStyle)
+                        ctx.stroke(spiral, with: .color(inlayColor.opacity(accessibilityContrast == .increased ? 1 : 0.86)), style: inlayStyle)
                         ctx.stroke(
                             spiral,
                             with: .color(Color.white.opacity(isDark ? 0.28 : 0.42)),
@@ -2171,10 +2224,12 @@ public struct AshtapadaSpiralBoardView: View {
                                 )
                                 if stackCount > 1 {
                                     Text("×\(stackCount)")
-                                        .font(.system(size: max(6, min(9, min(cw, ch) * 0.16)), weight: .heavy, design: .monospaced))
+                                        .font(.caption2.monospacedDigit().weight(.heavy))
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.7)
                                         .padding(.horizontal, max(2, min(cw, ch) * 0.05)).padding(.vertical, 1)
                                         .background(playerColor(p))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(p == 0 ? Color.black : Color.white)
                                         .clipShape(Capsule())
                                 }
                             }
@@ -2192,7 +2247,8 @@ public struct AshtapadaSpiralBoardView: View {
         .contentShape(Rectangle())
         .clipped()
         .zIndex(0)
-        .vargaResponsiveBoard(maxWidth: 640)
+        .frame(maxWidth: .infinity)
+        .vargaResponsiveBoard(maxWidth: 640, minimumWidth: CGFloat(spec.gridSize) * 44)
         .padding(4)
         .varga3DBoard()
         .padding(.horizontal, 6)
@@ -2203,6 +2259,21 @@ public struct AshtapadaSpiralBoardView: View {
     }
 
     private var finishIndex: Int { spec.gridSize % 2 == 1 ? pathCount - 1 : pathCount }
+
+    private func spiralCellAccessibilityLabel(row: Int, column: Int, isSafe: Bool) -> String {
+        let occupants = positions.indices.compactMap { playerIndex -> String? in
+            guard spec.playerPaths.indices.contains(playerIndex) else { return nil }
+            let count = positions[playerIndex].filter { position in
+                position >= 0 && position < spec.playerPaths[playerIndex].count &&
+                    spec.playerPaths[playerIndex][position].0 == row &&
+                    spec.playerPaths[playerIndex][position].1 == column
+            }.count
+            guard count > 0 else { return nil }
+            return "\(playerName(playerIndex)), \(count) piece\(count == 1 ? "" : "s")"
+        }
+        let square = isSafe ? "Safe square" : "Square"
+        return "\(square), row \(row + 1), column \(column + 1), \(occupants.isEmpty ? "empty" : occupants.joined(separator: ", "))"
+    }
 
     static func initialPositions(for gameID: String, piecesPerPlayer: Int, playerCount: Int) -> [[Int]] {
         if gameID == "dayakattai" {

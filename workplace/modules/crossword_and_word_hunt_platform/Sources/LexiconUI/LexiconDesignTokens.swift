@@ -53,22 +53,26 @@ public struct LexiconBoardBackdrop: View {
 
     public var body: some View {
         let isDark = colorScheme == .dark
-        ZStack {
-            #if canImport(UIKit)
-            if UIImage(named: theme.textureAssetName) != nil {
-                Image(theme.textureAssetName)
-                    .resizable()
-                    .scaledToFill()
-                    .opacity(isDark ? 0.42 : 0.65)
-                Rectangle()
-                    .fill(theme.boardSurface(isDark: isDark).opacity(isDark ? 0.68 : 0.48))
-            } else {
-                theme.boardSurface(isDark: isDark)
+        Color.clear
+            .overlay {
+                ZStack {
+                    #if canImport(UIKit)
+                    if UIImage(named: theme.textureAssetName) != nil {
+                        Image(theme.textureAssetName)
+                            .resizable()
+                            .scaledToFill()
+                            .opacity(isDark ? 0.15 : 0.42)
+                        Rectangle()
+                            .fill(theme.boardSurface(isDark: isDark).opacity(isDark ? 0.88 : 0.56))
+                    } else {
+                        theme.boardSurface(isDark: isDark)
+                    }
+                    #else
+                    theme.boardSurface(isDark: isDark)
+                    #endif
+                }
             }
-            #else
-            theme.boardSurface(isDark: isDark)
-            #endif
-        }
+            .clipped()
     }
 }
 
@@ -261,7 +265,7 @@ public struct LexiconGameplayHUD: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(largePrint ? .title3.bold() : .headline.bold())
-                    Text("Stage \(stage) of \(maxStages)")
+                    Text("Level \(stage) of \(maxStages)")
                         .font(.caption.monospacedDigit().weight(.semibold))
                         .foregroundStyle(.secondary)
                 }

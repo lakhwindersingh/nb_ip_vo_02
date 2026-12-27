@@ -17,6 +17,8 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Every playable board game uses a consistent hierarchy for title/timer, score or turn context, board surface, actions, and status/outcome feedback.
 - Shared controls and panels reuse Varga’s existing visual language, including `VargaPrimaryButtonStyle`, `VargaSecondaryButtonStyle`, and themed board treatment.
 - Existing per-game actions, enabled/disabled states, dynamic stats, accessibility labels, and light/dark theme behavior remain intact.
+- Refine board materials, textures, and piece colors using the visual language of `crossword_and_word_hunt_platform`, without sacrificing legibility in light/dark appearance or increased contrast settings.
+- Keep interactive controls and board cells accessible with usable touch targets, clear VoiceOver descriptions, and layouts that adapt to compact and regular devices and larger text.
 - Peg-like pieces are rendered from a consistent top-down perspective rather than angled 3D imagery.
 - Boards and grids adapt their rendered dimensions to available compact and regular layouts while remaining legible and playable.
 - The Indian games host supports a persistent ten-stage campaign per game and difficulty, advancing after wins and increasing challenge without changing each game's core rules.
@@ -114,3 +116,24 @@ The ten-stage campaign and adaptive board sizing pass package-level regression c
 
 - Run `swift test --package-path workplace/modules/indian_games_platform` and the PasaCowrie iOS Simulator build.
 - Inspect representative games across all five families at compact and regular sizes; verify stage advancement and terminal cap behavior.
+
+### ✓ Step 10: Audit crossword visual language and Indian-game accessibility
+Identify the relevant reusable visual patterns and current accessibility/layout gaps before making presentation changes.
+
+- Inspect the crossword and word-hunt gameplay surfaces, palettes, textures, controls, and accessibility behavior.
+- Audit Indian-game board families, asset colors, hit targets, Dynamic Type behavior, and light/dark contrast.
+- Record the small set of changes that can be shared without changing game rules, logical board geometry, or actions.
+
+### ✓ Step 11: Improve Indian-game board surfaces and visual consistency
+Apply the audited surface, texture, and color improvements across Varga boards while preserving their identities.
+
+- Reuse existing assets and design tokens where appropriate; generate new artwork only if existing assets cannot meet the design need.
+- Ensure board and piece colors remain distinguishable in light/dark appearance and do not depend on color alone to convey state.
+- Preserve gameplay behavior, theme choices, board aspect ratios, and tappable regions.
+
+### * Step 12: Refine accessibility and device-adaptive presentation
+Make the shared and game-specific chrome usable across supported device sizes and accessibility settings.
+
+- Provide usable hit targets, meaningful accessibility labels/values, and resilient layouts for larger text and compact screens.
+- Keep boards legible and proportionate on phone and tablet without stretching assets or changing logical coordinates.
+- Run package tests and an iOS Simulator build; inspect representative games in light/dark and compact/regular configurations where tooling permits.

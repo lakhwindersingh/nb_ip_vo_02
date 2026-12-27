@@ -166,34 +166,81 @@ struct LexiconMainTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Picker("Difficulty", selection: $access.selectedDifficulty) {
-                        ForEach(LexiconDifficultyLevel.allCases) { lvl in
-                            Text(lvl.rawValue).tag(lvl)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal)
-
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                    HStack(spacing: 10) {
+                        Menu {
                             ForEach(LexiconTopicPack.allCases) { t in
-                                let active = access.selectedTopic == t
-                                Button(t.rawValue) { access.selectedTopic = t }
-                                    .buttonStyle(LexiconSecondaryButtonStyle(tint: active ? LexiconDesignTokens.accentEmerald : LexiconDesignTokens.accentBrandLight))
+                                Button {
+                                    access.selectedTopic = t
+                                } label: {
+                                    if access.selectedTopic == t {
+                                        Label(t.rawValue, systemImage: "checkmark")
+                                    } else {
+                                        Text(t.rawValue)
+                                    }
+                                }
                             }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "tag.fill")
+                                Text(access.selectedTopic.rawValue)
+                                Spacer(minLength: 4)
+                                Image(systemName: "chevron.down")
+                                    .font(.caption.weight(.bold))
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 12)
+                            .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(LexiconDesignTokens.accentEmerald.opacity(0.12))
+                                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentEmerald.opacity(0.55), lineWidth: 1.4))
+                            )
+                            .foregroundStyle(.primary)
                         }
-                        .padding(.horizontal)
-                    }
+                        .accessibilityLabel("Topic filter: \(access.selectedTopic.rawValue)")
 
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            filterButton(nil, label: "All 25")
-                            ForEach(LexiconPillar.allCases, id: \.self) { p in
-                                filterButton(p, label: p.rawValue)
+                        Menu {
+                            Button {
+                                access.selectedPillar = nil
+                            } label: {
+                                if access.selectedPillar == nil {
+                                    Label("All 25", systemImage: "checkmark")
+                                } else {
+                                    Text("All 25")
+                                }
                             }
+                            ForEach(LexiconPillar.allCases, id: \.self) { p in
+                                Button {
+                                    access.selectedPillar = p
+                                } label: {
+                                    if access.selectedPillar == p {
+                                        Label(p.rawValue, systemImage: "checkmark")
+                                    } else {
+                                        Text(p.rawValue)
+                                    }
+                                }
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "square.grid.2x2.fill")
+                                Text(access.selectedPillar?.rawValue ?? "All 25")
+                                Spacer(minLength: 4)
+                                Image(systemName: "chevron.down")
+                                    .font(.caption.weight(.bold))
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 12)
+                            .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(LexiconDesignTokens.accentGold.opacity(0.12))
+                                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentGold.opacity(0.55), lineWidth: 1.4))
+                            )
+                            .foregroundStyle(.primary)
                         }
-                        .padding(.horizontal)
+                        .accessibilityLabel("Category filter: \(access.selectedPillar?.rawValue ?? "All 25")")
                     }
+                    .padding(.horizontal)
 
                     let filtered = access.selectedPillar.map { WordGameCatalog.shared.games(in: $0) } ?? WordGameCatalog.shared.allGames
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: largePrint ? 240 : 180), spacing: 12)], spacing: 12) {
@@ -212,11 +259,6 @@ struct LexiconMainTabView: View {
                                             Label("Pro", systemImage: "lock.fill")
                                                 .font(.caption.bold())
                                                 .foregroundStyle(LexiconDesignTokens.accentGold)
-                                        } else {
-                                            Text("Lv \(access.stats.byGame[entry.id]?.highestStage ?? 1)")
-                                                .font(.caption.bold().monospacedDigit())
-                                                .padding(.horizontal, 8).padding(.vertical, 3)
-                                                .background(Capsule().fill(LexiconDesignTokens.accentGold.opacity(0.18)))
                                         }
                                     }
                                     Text(entry.name)
@@ -241,12 +283,6 @@ struct LexiconMainTabView: View {
             }
             .navigationTitle("LexiconForge")
         }
-    }
-
-    private func filterButton(_ pillar: LexiconPillar?, label: String) -> some View {
-        let selected = access.selectedPillar == pillar
-        return Button(label) { access.selectedPillar = pillar }
-            .buttonStyle(LexiconSecondaryButtonStyle(tint: selected ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentBrandLight))
     }
 
     private var dailyWidgetPreviewTab: some View {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 public enum PasaCowrieDesignTokens {
-    public static let minTapTarget: CGFloat = 44
+    public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0
     public static let surfacePrimaryDark = Color(red: 0.043, green: 0.055, blue: 0.078)  // #0B0E14
@@ -12,6 +12,7 @@ public enum PasaCowrieDesignTokens {
 }
 
 private struct PasaCowrieGlassSurface: ViewModifier {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let tint: Color
     let cornerRadius: CGFloat
     let isFilled: Bool
@@ -19,6 +20,7 @@ private struct PasaCowrieGlassSurface: ViewModifier {
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let highContrast = accessibilityContrast == .increased
         content
             .background {
                 ZStack {
@@ -27,7 +29,7 @@ private struct PasaCowrieGlassSurface: ViewModifier {
                         LinearGradient(
                             colors: isFilled
                                 ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)]
-                                : [tint.opacity(isPressed ? 0.22 : 0.14), tint.opacity(isPressed ? 0.14 : 0.06)],
+                                : [tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)), tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06))],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -43,8 +45,8 @@ private struct PasaCowrieGlassSurface: ViewModifier {
             }
             .overlay {
                 ZStack {
-                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom), lineWidth: 1.5)
-                    shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(0.48), lineWidth: 1)
+                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2 : 1.5)
+                    shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 1.5 : 1)
                 }
                 .allowsHitTesting(false)
             }
@@ -132,25 +134,27 @@ public enum PasaCowrieBoardTheme: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    public func inlayLineColor(isDark: Bool) -> Color {
+    public func inlayLineColor(isDark: Bool, highContrast: Bool = false) -> Color {
+        let opacity = highContrast ? 1.0 : 0.82
         switch self {
         case .marble:
-            return isDark ? Color(red: 0.62, green: 0.80, blue: 0.98).opacity(0.65) : Color(red: 0.12, green: 0.25, blue: 0.42).opacity(0.62)
+            return (isDark ? Color(red: 0.62, green: 0.80, blue: 0.98) : Color(red: 0.12, green: 0.25, blue: 0.42)).opacity(opacity)
         case .sandalwood:
-            return isDark ? Color(red: 0.98, green: 0.86, blue: 0.58).opacity(0.65) : Color(red: 0.32, green: 0.16, blue: 0.06).opacity(0.65)
+            return (isDark ? Color(red: 0.98, green: 0.86, blue: 0.58) : Color(red: 0.32, green: 0.16, blue: 0.06)).opacity(opacity)
         case .jade:
-            return isDark ? Color(red: 0.68, green: 0.96, blue: 0.84).opacity(0.68) : Color(red: 0.04, green: 0.32, blue: 0.24).opacity(0.68)
+            return (isDark ? Color(red: 0.68, green: 0.96, blue: 0.84) : Color(red: 0.04, green: 0.32, blue: 0.24)).opacity(opacity)
         }
     }
 
-    public func inlayAccentColor(isDark: Bool) -> Color {
+    public func inlayAccentColor(isDark: Bool, highContrast: Bool = false) -> Color {
+        let opacity = highContrast ? 1.0 : 0.92
         switch self {
         case .marble:
-            return isDark ? Color(red: 0.99, green: 0.78, blue: 0.24).opacity(0.85) : Color(red: 0.76, green: 0.42, blue: 0.02).opacity(0.82)
+            return (isDark ? Color(red: 0.99, green: 0.78, blue: 0.24) : Color(red: 0.76, green: 0.42, blue: 0.02)).opacity(opacity)
         case .sandalwood:
-            return isDark ? Color(red: 0.99, green: 0.80, blue: 0.34).opacity(0.85) : Color(red: 0.68, green: 0.38, blue: 0.04).opacity(0.85)
+            return (isDark ? Color(red: 0.99, green: 0.80, blue: 0.34) : Color(red: 0.68, green: 0.38, blue: 0.04)).opacity(opacity)
         case .jade:
-            return isDark ? Color(red: 0.98, green: 0.48, blue: 0.54).opacity(0.85) : Color(red: 0.72, green: 0.16, blue: 0.24).opacity(0.82)
+            return (isDark ? Color(red: 0.98, green: 0.48, blue: 0.54) : Color(red: 0.72, green: 0.16, blue: 0.24)).opacity(opacity)
         }
     }
 }
@@ -195,6 +199,7 @@ public struct PasaCowrieAssetThemeModifier: ViewModifier {
 
 public struct PasaCowrieMarbleBoardSurface: View {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     public init() {}
 
@@ -202,19 +207,20 @@ public struct PasaCowrieMarbleBoardSurface: View {
 
     public var body: some View {
         let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
         ZStack {
             Image(theme.textureName)
                 .resizable()
                 .scaledToFill()
-                .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.88)
+                .opacity(isDark ? (highContrast ? 0.20 : 0.42) : (highContrast ? 0.44 : 0.68))
             LinearGradient(
                 colors: baseGradient(isDark: isDark),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .opacity(isDark ? 0.72 : 0.22)
+            .opacity(isDark ? (highContrast ? 0.96 : 0.72) : (highContrast ? 0.52 : 0.22))
             RadialGradient(
-                colors: [Color.white.opacity(isDark ? 0.05 : 0.18), Color.clear],
+                colors: [Color.white.opacity(highContrast ? 0.04 : (isDark ? 0.05 : 0.18)), Color.clear],
                 center: .topLeading,
                 startRadius: 10,
                 endRadius: 360
@@ -241,10 +247,12 @@ public struct PasaCowrieMarbleBoardSurface: View {
 }
 
 public struct PasaCowrie3DBoardModifier: ViewModifier {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     public var tint: Color
     public var cornerRadius: CGFloat
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let highContrast = accessibilityContrast == .increased
         content
             .background {
                 ZStack {
@@ -254,8 +262,8 @@ public struct PasaCowrie3DBoardModifier: ViewModifier {
             }
             .overlay {
                 ZStack {
-                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: 1.2)
-                    shape.strokeBorder(tint.opacity(0.40), lineWidth: 1.2)
+                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2 : 1.2)
+                    shape.strokeBorder(tint.opacity(highContrast ? 0.90 : 0.40), lineWidth: highContrast ? 1.8 : 1.2)
                 }
                 .allowsHitTesting(false)
             }

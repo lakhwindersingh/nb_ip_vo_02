@@ -214,11 +214,9 @@ public struct FamilyWorkshopSuiteGameView: View {
                 }
             }
             .padding(16)
-            .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(colorScheme == .dark ? Color.black.opacity(0.30) : Color.white.opacity(0.86))
-                    .background(LexiconBoardBackdrop(theme: theme).clipShape(RoundedRectangle(cornerRadius: 16)))
-            )
+            .background(LexiconBoardBackdrop(theme: theme))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.24), lineWidth: 1))
 
             if selectedBlankIndex < story.blanks.count {
                 let activeBlank = story.blanks[selectedBlankIndex]
@@ -344,7 +342,9 @@ public struct FamilyWorkshopSuiteGameView: View {
                 }
             }
             .padding(14)
-            .background(LexiconBoardBackdrop(theme: theme).clipShape(RoundedRectangle(cornerRadius: 16)))
+            .background(LexiconBoardBackdrop(theme: theme))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.24), lineWidth: 1))
 
             // Botanical Syllable Petals Grid
             LazyVGrid(columns: [GridItem(.adaptive(minimum: largePrint ? 110 : 94), spacing: 10)], spacing: 10) {
@@ -437,7 +437,9 @@ public struct FamilyWorkshopSuiteGameView: View {
                 }
             }
             .padding(12)
-            .background(LexiconBoardBackdrop(theme: theme).clipShape(RoundedRectangle(cornerRadius: 16)))
+            .background(LexiconBoardBackdrop(theme: theme))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.24), lineWidth: 1))
         }
     }
 
@@ -535,7 +537,9 @@ public struct FamilyWorkshopSuiteGameView: View {
                     }
                 }
                 .padding(8)
-                .background(LexiconBoardBackdrop(theme: theme).clipShape(RoundedRectangle(cornerRadius: 16)))
+                .background(LexiconBoardBackdrop(theme: theme))
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.24), lineWidth: 1))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .frame(height: 360)
@@ -623,7 +627,9 @@ public struct FamilyWorkshopSuiteGameView: View {
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity)
-                .background(LexiconBoardBackdrop(theme: theme).clipShape(RoundedRectangle(cornerRadius: 16)))
+                .background(LexiconBoardBackdrop(theme: theme))
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.24), lineWidth: 1))
 
                 // Draft word display
                 Text(rebus.draftWord.isEmpty ? String(repeating: "_ ", count: current.answer.count) : rebus.draftWord)

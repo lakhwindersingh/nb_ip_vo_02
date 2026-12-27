@@ -122,9 +122,11 @@ import Testing
 
 @MainActor
 @Test func responsiveBoardSizingKeepsValidAspectRatiosAndFallsBackForInvalidValues() {
-    let pallanguzhiLayout = PasaCowrieResponsiveBoardModifier(maxWidth: 620, aspectRatio: 1.55)
+    let pallanguzhiLayout = PasaCowrieResponsiveBoardModifier(maxWidth: 620, aspectRatio: 1.55, minimumWidth: 370)
     #expect(pallanguzhiLayout.maxWidth == 620)
     #expect(pallanguzhiLayout.aspectRatio == 1.55)
+    #expect(pallanguzhiLayout.minimumWidth == 370)
+    #expect(PasaCowrieResponsiveBoardModifier(maxWidth: 300, minimumWidth: 400).minimumWidth == 300)
     #expect(PasaCowrieResponsiveBoardModifier(aspectRatio: 0).aspectRatio == 1)
     #expect(PasaCowrieResponsiveBoardModifier(aspectRatio: .infinity).aspectRatio == 1)
 }

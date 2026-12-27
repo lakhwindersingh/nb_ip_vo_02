@@ -3,6 +3,17 @@ import SwiftUI
 import UIKit
 #endif
 
+private struct PasaCowrieAvailableBoardWidthKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 0
+}
+
+extension EnvironmentValues {
+    var pasaCowrieAvailableBoardWidth: CGFloat {
+        get { self[PasaCowrieAvailableBoardWidthKey.self] }
+        set { self[PasaCowrieAvailableBoardWidthKey.self] = newValue }
+    }
+}
+
 public struct PasaCowrieGameplayHeader: View {
     public let title: String
     public let startDate: Date
@@ -161,25 +172,47 @@ public struct PasaCowrieTopDownPeg: View {
 }
 
 public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
+    @Environment(\.pasaCowrieAvailableBoardWidth) private var availableBoardWidth
     public let maxWidth: CGFloat
     public let aspectRatio: CGFloat
+    public let minimumWidth: CGFloat
 
-    public init(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1) {
+    public init(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1, minimumWidth: CGFloat = 0) {
         self.maxWidth = maxWidth
         self.aspectRatio = aspectRatio.isFinite && aspectRatio > 0 ? aspectRatio : 1
+        self.minimumWidth = min(maxWidth, max(0, minimumWidth))
     }
 
     public func body(content: Content) -> some View {
-        content
-            .frame(maxWidth: maxWidth)
-            .aspectRatio(aspectRatio, contentMode: .fit)
-            .frame(maxWidth: .infinity)
+        let proposedWidth = availableBoardWidth > 0 ? availableBoardWidth : minimumWidth
+        let boardWidth = min(maxWidth, max(minimumWidth, proposedWidth))
+        Group {
+            if minimumWidth > 0 {
+                if availableBoardWidth >= minimumWidth {
+                    content
+                        .frame(width: boardWidth)
+                        .aspectRatio(aspectRatio, contentMode: .fit)
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        content
+                            .frame(width: boardWidth)
+                            .aspectRatio(aspectRatio, contentMode: .fit)
+                    }
+                    .frame(height: boardWidth / aspectRatio)
+                }
+            } else {
+                content
+                    .frame(maxWidth: maxWidth)
+                    .aspectRatio(aspectRatio, contentMode: .fit)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
 public extension View {
-    func vargaResponsiveBoard(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1) -> some View {
-        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth, aspectRatio: aspectRatio))
+    func vargaResponsiveBoard(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1, minimumWidth: CGFloat = 0) -> some View {
+        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth, aspectRatio: aspectRatio, minimumWidth: minimumWidth))
     }
 
     func vargaBoardWidth(maxWidth: CGFloat = 640) -> some View {

@@ -78,6 +78,8 @@ public struct PasaCowrieGameplayActionRow<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 10)
+        .contentShape(Rectangle())
+        .zIndex(10)
     }
 }
 

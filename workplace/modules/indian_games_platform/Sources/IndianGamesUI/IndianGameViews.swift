@@ -163,8 +163,8 @@ public struct GraphWarBoardView: View {
                     let w = geo.size.width
                     let h = geo.size.height
                     let boardSide = min(w, h)
-                    let pegSize = min(42, max(23, boardSide * 0.11))
-                    let hitSize = min(58, max(PasaCowrieDesignTokens.minTapTarget, boardSide * 0.15))
+                    let pegSize = min(74, max(26, boardSide * 0.115))
+                    let hitSize = min(88, max(PasaCowrieDesignTokens.minTapTarget, boardSide * 0.145))
                     ZStack {
                         Canvas { ctx, size in
                             let isDark = colorScheme == .dark
@@ -258,7 +258,9 @@ public struct GraphWarBoardView: View {
                     }
                 }
                 .allowsHitTesting(!solved && !isLost)
+                .contentShape(Rectangle())
                 .clipped()
+                .zIndex(0)
                 .vargaResponsiveBoard(maxWidth: 640)
                 .padding(8)
                 .varga3DBoard()
@@ -591,7 +593,7 @@ public struct ChaturangaBoardView: View {
                                                     PasaCowrieTopDownPeg(
                                                         label: chaturangaPegLabel(for: p),
                                                         tint: p.isGold ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight,
-                                                        size: min(cell.size.width, cell.size.height) * 0.72
+                                                        size: min(cell.size.width, cell.size.height) * 0.84
                                                     )
                                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                                                 }
@@ -1112,13 +1114,13 @@ public struct CowrieRaceBoardView: View {
 
                 if aiPos > 0 {
                     let pt = gyanCenter(for: aiPos, in: size)
-                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: min(size.width, size.height) * 0.068)
+                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: min(size.width, size.height) * 0.088)
                         .position(x: pt.x + 4, y: pt.y + 4)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
                 }
                 if playerPos > 0 {
                     let pt = gyanCenter(for: playerPos, in: size)
-                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: min(size.width, size.height) * 0.076)
+                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: min(size.width, size.height) * 0.095)
                         .position(x: pt.x - 3, y: pt.y - 3)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
                 }
@@ -1204,27 +1206,27 @@ public struct CowrieRaceBoardView: View {
                     .foregroundStyle(PasaCowrieDesignTokens.accentGold.opacity(0.85))
 
                 if entry.id == "pachisi" && aiPos == 0 {
-                    let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
+                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
                     PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
                         .position(x: size.width * 0.5 + pegSize * 0.55, y: size.height * 0.5)
                         .allowsHitTesting(false)
                 }
                 if entry.id == "pachisi" && playerPos == 0 {
-                    let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
+                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
                     PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
                         .position(x: size.width * 0.5 - pegSize * 0.55, y: size.height * 0.5)
                         .allowsHitTesting(false)
                 }
                 if aiPos > 0 {
                     let pt = crossTrackPoint(step: aiPos, in: size)
-                    let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
+                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
                     PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
                         .position(x: pt.x + pegSize * 0.12, y: pt.y + pegSize * 0.12)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
                 }
                 if playerPos > 0 {
                     let pt = crossTrackPoint(step: playerPos, in: size)
-                    let pegSize = min(48, max(22, min(size.width, size.height) * 0.12))
+                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
                     PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
                         .position(x: pt.x - pegSize * 0.08, y: pt.y - pegSize * 0.08)
                         .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
@@ -1436,7 +1438,7 @@ public struct MancalaCarromBoardView: View {
                                     style: StrokeStyle(lineWidth: max(1, side * 0.003), dash: [side * 0.011, side * 0.011])
                                 )
                             }
-                            PasaCowrieTopDownPeg(label: "S", tint: PasaCowrieDesignTokens.accentGold, size: side * 0.25)
+                            PasaCowrieTopDownPeg(label: "S", tint: PasaCowrieDesignTokens.accentGold, size: side * 0.34)
                         }
                     }
                     .vargaResponsiveBoard(maxWidth: 620)
@@ -1880,7 +1882,7 @@ public struct AshtapadaSpiralBoardView: View {
                                 PasaCowrieTopDownPeg(
                                     label: p == 0 ? "Y" : "\(p + 1)",
                                     tint: playerColor(p),
-                                    size: min(cw, ch) * 0.68
+                                    size: min(cw, ch) * 0.80
                                 )
                                 if stackCount > 1 {
                                     Text("×\(stackCount)")

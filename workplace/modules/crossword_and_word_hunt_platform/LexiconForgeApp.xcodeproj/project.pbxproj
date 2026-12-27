@@ -221,6 +221,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lexikatha;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.word-games";
 				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.lexiconforge;
 				PRODUCT_NAME = LexiconForge;
@@ -238,6 +239,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Lexikatha;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.word-games";
 				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.lexiconforge;
 				PRODUCT_NAME = LexiconForge;

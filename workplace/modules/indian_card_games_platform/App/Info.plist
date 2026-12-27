@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_REGION)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Chakra</string>
+	<string>ChakraPatra</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleName</key>
-	<string>Chakra</string>
+	<string>ChakraPatra</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,7 +25,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Chakra uses local Wi-Fi and Bluetooth peer-to-peer networking to connect nearby players at a table without a server.</string>
+	<string>ChakraPatra uses local Wi-Fi and Bluetooth peer-to-peer networking to connect nearby players at a table without a server.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_chakra-cards._tcp</string>

@@ -51,22 +51,44 @@ struct LexiconTests {
 
     @Test("Crossword ragged/out-of-bounds guards, intersecting clues, and Undo work safely")
     func crosswordGuardsAndUndo() {
-        var game = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1)
+        var game = CrosswordPuzzleState.make(
+            variant: .american_crossword,
+            stage: 1,
+            difficulty: .beginner,
+            topic: .nature,
+            seed: 0xA11
+        )
         let oob = game.setLetter("A", at: 99, 99)
         #expect(!oob)
-        let blocked = game.setLetter("A", at: 0, 0) // # block
-        #expect(!blocked)
-        let placed = game.setLetter("C", at: 0, 1)
+        let block = game.solution.indices.lazy.flatMap { r in
+            game.solution[r].indices.lazy.map { CellCoord(r, $0) }
+        }.first { game.solution[$0.r][$0.c] == "#" }
+        #expect(block != nil)
+        if let block {
+            let blocked = game.setLetter("A", at: block.r, block.c)
+            #expect(!blocked)
+        }
+        let openCell = game.solution.indices.lazy.flatMap { r in
+            game.solution[r].indices.lazy.map { CellCoord(r, $0) }
+        }.first { game.solution[$0.r][$0.c] != "#" }
+        #expect(openCell != nil)
+        guard let openCell else { return }
+        let placed = game.setLetter("C", at: openCell.r, openCell.c)
         #expect(placed)
-        #expect(game.userEntries[0][1] == "C")
+        #expect(game.userEntries[openCell.r][openCell.c] == "C")
         let undone = game.undo()
         #expect(undone)
-        #expect(game.userEntries[0][1].isEmpty)
+        #expect(game.userEntries[openCell.r][openCell.c].isEmpty)
 
         // Verify Beginner (5x5), Intermediate (7x7), and Expert (9x9) grids have authored clues across all stages
         for diff in LexiconDifficultyLevel.allCases {
             for s in 1...4 {
-                let pz = CrosswordPuzzleState.make(variant: .american_crossword, stage: s, difficulty: diff)
+                let pz = CrosswordPuzzleState.make(
+                    variant: .american_crossword,
+                    stage: s,
+                    difficulty: diff,
+                    seed: UInt64(s * 10 + diff.rawValue.count)
+                )
                 let expectedDim = diff == .beginner ? 5 : (diff == .intermediate ? 7 : 9)
                 #expect(pz.rows == expectedDim && pz.cols == expectedDim)
                 for clue in pz.clues {
@@ -86,6 +108,75 @@ struct LexiconTests {
         #expect(usSearch.targets.count >= 5)
         let euPassages = CleanRoomLexicon.shared.themedPassages(topic: .europe, difficulty: .expert)
         #expect(euPassages.first?.targets.count == 5)
+    }
+
+    @Test("Crossword stages vary their topic-specific fills")
+    func crosswordTopicStageVariety() {
+        let solutions = (1...8).map { stage in
+            CrosswordPuzzleState.make(
+                variant: .american_crossword,
+                stage: stage,
+                difficulty: .beginner,
+                topic: .nature,
+                seed: 0xC0FFEE
+            )
+        }
+
+        let solutionStrings = solutions.map { $0.solution.map { $0.joined() }.joined(separator: "/") }
+        #expect(Set(solutionStrings).count > 1)
+        #expect(zip(solutionStrings, solutionStrings.dropFirst()).allSatisfy { $0 != $1 })
+        let repeatedShapeHasFreshFill = Dictionary(grouping: solutions) { puzzle in
+            puzzle.solution.map { row in row.map { $0 == "#" ? "#" : "." }.joined() }.joined(separator: "/")
+        }.values.contains { Set($0.map { $0.solution.map { $0.joined() }.joined(separator: "/") }).count > 1 }
+        #expect(repeatedShapeHasFreshFill)
+        let lexicon = CleanRoomLexicon.shared
+        let allClueWords = Set(lexicon.entries.map(\.answer))
+        let natureWords = Set(lexicon.clues(for: .nature).map(\.answer))
+        for puzzle in solutions {
+            let topicalCount = puzzle.clues.filter { natureWords.contains($0.answer) }.count
+            #expect(puzzle.clues.allSatisfy { allClueWords.contains($0.answer) })
+            #expect(topicalCount >= 1)
+        }
+
+        let repeated = CrosswordPuzzleState.make(
+            variant: .american_crossword,
+            stage: 3,
+            difficulty: .beginner,
+            topic: .nature,
+            seed: 0xC0FFEE
+        )
+        #expect(solutions[2].solution == repeated.solution)
+    }
+
+    @Test("Crossword topics and difficulty levels use multiple seeded fills")
+    func crosswordTopicAndDifficultyVariety() {
+        for topic in LexiconTopicPack.allCases where topic != .all {
+            let topicWords = Set(CleanRoomLexicon.shared.clues(for: topic).map(\.answer))
+            #expect(!topicWords.isEmpty)
+
+            for difficulty in LexiconDifficultyLevel.allCases {
+                let puzzles = [11, 29, 47, 83].map { seed in
+                    CrosswordPuzzleState.make(
+                        variant: .american_crossword,
+                        stage: 1,
+                        difficulty: difficulty,
+                        topic: topic,
+                        seed: UInt64(seed)
+                    )
+                }
+                let solutions = puzzles.map { $0.solution.map { $0.joined() }.joined(separator: "/") }
+                #expect(Set(solutions).count > 1, "No seeded variety for \(topic.rawValue) / \(difficulty.rawValue)")
+                #expect(puzzles.allSatisfy { [5, 7, 9].contains($0.rows) && $0.rows == $0.cols })
+                #expect(
+                    puzzles.allSatisfy { $0.clues.contains { topicWords.contains($0.answer) } },
+                    "Missing themed clue for \(topic.rawValue) / \(difficulty.rawValue)"
+                )
+                let dictionaryWords = Set(CleanRoomLexicon.shared.entries.map(\.answer))
+                #expect(puzzles.allSatisfy { puzzle in
+                    puzzle.clues.allSatisfy { dictionaryWords.contains($0.answer) }
+                }, "Generated unsupported clue for \(topic.rawValue) / \(difficulty.rawValue)")
+            }
+        }
     }
 
     @Test("Perimeter Side-Hop blocks consecutive same-side letter choices")
@@ -214,8 +305,8 @@ struct LexiconTests {
     @Test("Global geography topics, distinct Expert grids, Diagramless block invariant, and 100% WordHunt solvability")
     func globalAuditInvariants() {
         // 1. Distinct Expert 9x9 grids & Diagramless requires black blocks to win
-        let exp1 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .expert)
-        let exp2 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 2, difficulty: .expert)
+        let exp1 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .expert, seed: 0xE7)
+        let exp2 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 2, difficulty: .expert, seed: 0xE7)
         #expect(exp1.solution != exp2.solution)
         for diff in LexiconDifficultyLevel.allCases {
             for s in 1...4 {
@@ -225,7 +316,13 @@ struct LexiconTests {
                 }
             }
         }
-        var diag = CrosswordPuzzleState.make(variant: .diagramless_grid, stage: 1, difficulty: .beginner)
+        var diag = CrosswordPuzzleState.make(
+            variant: .diagramless_grid,
+            stage: 1,
+            difficulty: .beginner,
+            topic: .nature,
+            seed: 0xD1A
+        )
         for r in 0..<diag.rows {
             for c in 0..<diag.cols where diag.solution[r][c] != "#" {
                 _ = diag.setLetter(diag.solution[r][c], at: r, c)
@@ -398,29 +495,35 @@ struct LexiconTests {
         let content = CleanRoomLexicon.shared.content
         #expect(content.templatesByTopic.count >= 10)
 
-        // Stage 1 default Intermediate is Nature (ESTUARY), stage 2 is Science (BIOLOGY)
-        let stage1Default = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .all)
-        #expect(stage1Default.solution[3].joined() == "ESTUARY")
+        let allTopicStages = [1, 2].map { stage in
+            CrosswordPuzzleState.make(
+                variant: .american_crossword,
+                stage: stage,
+                difficulty: .intermediate,
+                topic: .all,
+                seed: 0xD1CE
+            )
+        }
+        #expect(allTopicStages[0].solution != allTopicStages[1].solution)
 
-        let stage2Default = CrosswordPuzzleState.make(variant: .american_crossword, stage: 2, difficulty: .intermediate, topic: .all)
-        #expect(stage2Default.solution[3].joined() == "BIOLOGY")
-
-        // Topic selection loads specific topic templates
-        let naturePuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .nature)
-        #expect(naturePuzzle.solution[3].joined() == "ESTUARY")
-
-        let africaPuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .africa)
-        #expect(africaPuzzle.solution[3].joined() == "CARAVAN")
-
-        let historyPuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .history)
-        #expect(historyPuzzle.solution[3].joined() == "EMPEROR")
-
-        let sciencePuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .science)
-        #expect(sciencePuzzle.solution[3].joined() == "BIOLOGY")
-
-        // Verify all 10 topics have valid clues for every entry
         for topic in LexiconTopicPack.allCases where topic != .all {
-            let pz = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: topic)
+            let pz = CrosswordPuzzleState.make(
+                variant: .american_crossword,
+                stage: 1,
+                difficulty: .intermediate,
+                topic: topic,
+                seed: 0xD1CE
+            )
+            let topicWords = Set(CleanRoomLexicon.shared.clues(for: topic).map(\.answer))
+            #expect(pz.clues.contains { topicWords.contains($0.answer) }, "Missing themed answer for \(topic.rawValue)")
+            let repeated = CrosswordPuzzleState.make(
+                variant: .american_crossword,
+                stage: 1,
+                difficulty: .intermediate,
+                topic: topic,
+                seed: 0xD1CE
+            )
+            #expect(pz.solution == repeated.solution)
             for clue in pz.clues {
                 #expect(!clue.prompt.hasPrefix("Classic "), "Fallback clue in \(topic.rawValue): \(clue.answer)")
             }

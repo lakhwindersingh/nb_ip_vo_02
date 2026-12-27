@@ -87,12 +87,23 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         variant: CrosswordVariant,
         stage: Int,
         difficulty: LexiconDifficultyLevel = .beginner,
-        topic: LexiconTopicPack = .all
+        topic: LexiconTopicPack = .all,
+        seed: UInt64 = UInt64.random(in: 0...UInt64.max)
     ) -> CrosswordPuzzleState {
         let bank = puzzleTemplates(for: difficulty, topic: topic)
-        let template = bank[abs(stage - 1) % bank.count]
-        let rows = template.grid.count
-        let cols = template.grid.first?.count ?? 0
+        let safeStage = max(1, stage)
+        var selectionRNG = LexiconSeedRNG(seed: generationSeed(seed: seed, stage: 0, difficulty: difficulty, topic: topic))
+        let stageOffset = (safeStage - 1) % bank.count
+        let templateIndex = (selectionRNG.nextInt(upperBound: bank.count) + stageOffset) % bank.count
+        let template = bank[templateIndex]
+        let puzzleSeed = generationSeed(seed: seed, stage: safeStage, difficulty: difficulty, topic: topic)
+        let generatedGrid = topic == .all
+            ? template.grid
+            : (themedGrid(topic: topic, difficulty: difficulty, seed: puzzleSeed)
+                ?? filledGrid(from: template.grid, topic: topic, seed: puzzleSeed)
+                ?? template.grid)
+        let rows = generatedGrid.count
+        let cols = generatedGrid.first?.count ?? 0
 
         var sol: [[String]] = []
         var entries: [[String]] = []
@@ -101,7 +112,7 @@ public struct CrosswordPuzzleState: Codable, Sendable {
             var sRow: [String] = []
             var eRow: [String] = []
             var bRow: [Bool] = []
-            let rowChars = Array(template.grid[r])
+            let rowChars = Array(generatedGrid[r])
             for c in 0..<cols {
                 let ch = String(rowChars[c])
                 sRow.append(ch)
@@ -475,14 +486,311 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         let grid: [String]
     }
 
+    private struct Slot {
+        let coords: [CellCoord]
+    }
+
+    private static func generationSeed(
+        seed: UInt64,
+        stage: Int,
+        difficulty: LexiconDifficultyLevel,
+        topic: LexiconTopicPack
+    ) -> UInt64 {
+        let stageSeed = UInt64(stage) &* 0x9E37_79B9_7F4A_7C15
+        let topicSeed = topic.rawValue.utf8.reduce(UInt64(0xCBF2_9CE4_8422_2325)) {
+            ($0 ^ UInt64($1)) &* 0x100_0000_01B3
+        }
+        let difficultySeed = difficulty.rawValue.utf8.reduce(UInt64(0x8422_2325_CBF2_9CE4)) {
+            ($0 ^ UInt64($1)) &* 0x100_0000_01B3
+        }
+        return seed ^ stageSeed ^ topicSeed ^ difficultySeed
+    }
+
+    private static func themedGrid(topic: LexiconTopicPack, difficulty: LexiconDifficultyLevel, seed: UInt64) -> [String]? {
+        let lexicon = CleanRoomLexicon.shared
+        let themedEntries = lexicon.clues(for: topic)
+        let targetLength: Int = switch difficulty {
+        case .beginner: 5
+        case .intermediate: 7
+        case .expert: 9
+        }
+        let themedAnswers = Set(themedEntries.map { $0.answer.uppercased() }.filter {
+            [5, 7, 9].contains($0.count) && $0.allSatisfy({ $0 >= "A" && $0 <= "Z" })
+        })
+        guard !themedAnswers.isEmpty else { return nil }
+        let exactLengthAnswers = themedAnswers.filter { $0.count == targetLength }
+        let nearestDistance = themedAnswers.map { abs($0.count - targetLength) }.min() ?? 0
+        var anchors = Array(exactLengthAnswers.isEmpty
+            ? themedAnswers.filter { abs($0.count - targetLength) == nearestDistance }
+            : exactLengthAnswers).sorted()
+
+        var rng = LexiconSeedRNG(seed: seed)
+        rng.shuffle(&anchors)
+
+        let topicSupportWords = Set(themedEntries.map { $0.answer.uppercased() })
+        var supportingByCenter: [Character: [String]] = [:]
+        for entry in lexicon.entries {
+            let word = entry.answer.uppercased()
+            let letters = Array(word)
+            guard letters.count == 5, letters.allSatisfy({ $0 >= "A" && $0 <= "Z" }) else { continue }
+            supportingByCenter[letters[2], default: []].append(word)
+        }
+        for letter in supportingByCenter.keys.sorted() {
+            guard let words = supportingByCenter[letter] else { continue }
+            let topical = words.filter { topicSupportWords.contains($0) }
+            let general = words.filter { !topicSupportWords.contains($0) }
+            var shuffledTopical = topical
+            var shuffledGeneral = general
+            rng.shuffle(&shuffledTopical)
+            rng.shuffle(&shuffledGeneral)
+            supportingByCenter[letter] = shuffledTopical + shuffledGeneral
+        }
+
+        func columnSets(size: Int, count: Int) -> [[Int]] {
+            func build(from nextColumn: Int, selected: [Int]) -> [[Int]] {
+                if selected.count == count { return [selected] }
+                guard nextColumn < size - 1 else { return [] }
+                var result: [[Int]] = []
+                for column in nextColumn..<(size - 1) {
+                    result.append(contentsOf: build(from: column + 2, selected: selected + [column]))
+                }
+                return result
+            }
+            return build(from: 1, selected: [])
+        }
+
+        for anchor in anchors {
+            let letters = Array(anchor)
+            let size = letters.count
+            let requestedSupports = switch difficulty {
+            case .beginner: 2
+            case .intermediate: 3
+            case .expert: 4
+            }
+            let supportCount = min(requestedSupports, (size - 1) / 2)
+            guard supportCount > 0 else { continue }
+            var possibilities = columnSets(size: size, count: supportCount)
+            rng.shuffle(&possibilities)
+
+            for columns in possibilities {
+                var selectedWords: [String] = []
+                var usedWords: Set<String> = [anchor]
+                func chooseSupport(at index: Int) -> Bool {
+                    guard index < columns.count else { return true }
+                    let letter = letters[columns[index]]
+                    for word in supportingByCenter[letter] ?? [] where usedWords.insert(word).inserted {
+                        selectedWords.append(word)
+                        if chooseSupport(at: index + 1) { return true }
+                        selectedWords.removeLast()
+                        usedWords.remove(word)
+                    }
+                    return false
+                }
+                guard chooseSupport(at: 0) else { continue }
+
+                var grid = Array(repeating: Array(repeating: Character("#"), count: size), count: size)
+                let centerRow = size / 2
+                grid[centerRow] = letters
+                for (column, word) in zip(columns, selectedWords) {
+                    for (offset, letter) in word.enumerated() {
+                        grid[centerRow - 2 + offset][column] = letter
+                    }
+                }
+                return grid.map { String($0) }
+            }
+        }
+        return nil
+    }
+
+    private static func filledGrid(from template: [String], topic: LexiconTopicPack, seed: UInt64) -> [String]? {
+        let pattern = template.map(Array.init)
+        guard let cols = pattern.first?.count, cols > 0,
+              pattern.allSatisfy({ $0.count == cols }) else { return nil }
+        let rows = pattern.count
+        var slots: [Slot] = []
+
+        for r in 0..<rows {
+            for c in 0..<cols where pattern[r][c] != "#" {
+                let startsAcross = c == 0 || pattern[r][c - 1] == "#"
+                if startsAcross {
+                    var coords: [CellCoord] = []
+                    var cc = c
+                    while cc < cols && pattern[r][cc] != "#" {
+                        coords.append(CellCoord(r, cc))
+                        cc += 1
+                    }
+                    if coords.count > 1 { slots.append(Slot(coords: coords)) }
+                }
+
+                let startsDown = r == 0 || pattern[r - 1][c] == "#"
+                if startsDown {
+                    var coords: [CellCoord] = []
+                    var rr = r
+                    while rr < rows && pattern[rr][c] != "#" {
+                        coords.append(CellCoord(rr, c))
+                        rr += 1
+                    }
+                    if coords.count > 1 { slots.append(Slot(coords: coords)) }
+                }
+            }
+        }
+        guard !slots.isEmpty else { return nil }
+        var originalWordsByLength: [Int: [String]] = [:]
+        for slot in slots {
+            let word = String(slot.coords.map { pattern[$0.r][$0.c] })
+            originalWordsByLength[word.count, default: []].append(word)
+        }
+
+        func wordBank(from entries: [LexiconClueEntry]) -> [Int: [String]] {
+            var seen = Set<String>()
+            var wordsByLength: [Int: [String]] = [:]
+            for entry in entries {
+                let word = entry.answer.uppercased()
+                guard word.count >= 2,
+                      word.allSatisfy({ $0 >= "A" && $0 <= "Z" }),
+                      seen.insert(word).inserted else { continue }
+                wordsByLength[word.count, default: []].append(word)
+            }
+            return wordsByLength
+        }
+
+        func fill(
+            using entries: [LexiconClueEntry],
+            preferredWords: Set<String>,
+            seed: UInt64
+        ) -> [String]? {
+            var wordsByLength = wordBank(from: entries)
+            var rng = LexiconSeedRNG(seed: seed)
+            for length in wordsByLength.keys.sorted() {
+                if let words = wordsByLength[length] {
+                    var preferred = words.filter { preferredWords.contains($0) }
+                    var supporting = words.filter { !preferredWords.contains($0) }
+                    rng.shuffle(&preferred)
+                    rng.shuffle(&supporting)
+                    let original = originalWordsByLength[length] ?? []
+                    let topical = Array(preferred.prefix(12))
+                    let supportingWords = Array(supporting.prefix(36)).filter { !original.contains($0) }
+                    wordsByLength[length] = topical + supportingWords + original.filter { !topical.contains($0) && !supportingWords.contains($0) }
+                }
+            }
+
+            var anchorOptions: [(slotIndex: Int, word: String)] = []
+            for slotIndex in slots.indices {
+                let length = slots[slotIndex].coords.count
+                for word in preferredWords.filter({ $0.count == length }).sorted() {
+                    anchorOptions.append((slotIndex, word))
+                }
+            }
+            rng.shuffle(&anchorOptions)
+            guard preferredWords.isEmpty || !anchorOptions.isEmpty else { return nil }
+            let anchor = anchorOptions.first
+            let anchorSlot = anchor?.slotIndex
+            var grid = pattern.map { row in row.map { $0 == "#" ? Character("#") : nil } }
+            if let anchor {
+                for (coord, letter) in zip(slots[anchor.slotIndex].coords, anchor.word) {
+                    grid[coord.r][coord.c] = letter
+                }
+            }
+            var exploredNodes = 0
+            var topicalWordsPlaced = anchor == nil ? 0 : 1
+            let minimumTopicalWords = preferredWords.isEmpty ? 0 : 1
+
+            func search(
+                remaining: Set<Int>,
+                grid: inout [[Character?]],
+                topicalWordsPlaced: inout Int,
+                exploredNodes: inout Int
+            ) -> Bool {
+                exploredNodes += 1
+                guard exploredNodes <= 2_000 else { return false }
+                guard !remaining.isEmpty else {
+                    guard topicalWordsPlaced >= minimumTopicalWords else { return false }
+                    let candidateGrid = grid.map { row in row.compactMap { $0.map(String.init) }.joined() }
+                    return candidateGrid != template
+                }
+
+                var selectedSlot: Int?
+                var selectedCandidates: [String] = []
+                for slotIndex in remaining.sorted() {
+                    let slot = slots[slotIndex]
+                    let candidates = (wordsByLength[slot.coords.count] ?? []).filter { word in
+                        zip(slot.coords, word).allSatisfy { coord, letter in
+                            grid[coord.r][coord.c] == nil || grid[coord.r][coord.c] == letter
+                        }
+                    }
+                    guard !candidates.isEmpty else { return false }
+                    if selectedSlot == nil || candidates.count < selectedCandidates.count {
+                        selectedSlot = slotIndex
+                        selectedCandidates = candidates
+                    }
+                }
+
+                guard let selectedSlot else { return false }
+                let slot = slots[selectedSlot]
+                var nextRemaining = remaining
+                nextRemaining.remove(selectedSlot)
+                for word in selectedCandidates {
+                    var newlyFilled: [CellCoord] = []
+                    for (coord, letter) in zip(slot.coords, word) where grid[coord.r][coord.c] == nil {
+                        grid[coord.r][coord.c] = letter
+                        newlyFilled.append(coord)
+                    }
+                    if preferredWords.contains(word) { topicalWordsPlaced += 1 }
+                    if search(
+                        remaining: nextRemaining,
+                        grid: &grid,
+                        topicalWordsPlaced: &topicalWordsPlaced,
+                        exploredNodes: &exploredNodes
+                    ) {
+                        return true
+                    }
+                    if preferredWords.contains(word) { topicalWordsPlaced -= 1 }
+                    for coord in newlyFilled {
+                        grid[coord.r][coord.c] = nil
+                    }
+                }
+                return false
+            }
+
+            var remainingSlots = Set(slots.indices)
+            if let anchorSlot { remainingSlots.remove(anchorSlot) }
+            guard search(
+                remaining: remainingSlots,
+                grid: &grid,
+                topicalWordsPlaced: &topicalWordsPlaced,
+                exploredNodes: &exploredNodes
+            ) else { return nil }
+
+            let filled = grid.map { row in row.compactMap { $0.map(String.init) }.joined() }
+            guard filled.allSatisfy({ $0.count == cols }) else { return nil }
+            return filled
+        }
+
+        let lexicon = CleanRoomLexicon.shared
+        let preferredWords = topic == .all
+            ? Set<String>()
+            : Set(lexicon.clues(for: topic).map(\.answer))
+        return fill(using: lexicon.entries, preferredWords: preferredWords, seed: seed)
+    }
+
     /// Symmetrical grids sourced externally from `games/crossword_templates.json`.
     private static func puzzleTemplates(for difficulty: LexiconDifficultyLevel, topic: LexiconTopicPack = .all) -> [Template] {
-        if topic != .all,
-           let topicBank = CleanRoomLexicon.shared.content.templatesByTopic[topic.rawValue]?[difficulty.rawValue],
-           !topicBank.isEmpty {
-            return topicBank.map { Template(grid: $0) }
+        let content = CleanRoomLexicon.shared.content
+        let external = content.templatesByDifficulty[difficulty.rawValue] ?? []
+        let topicTemplates = topic == .all
+            ? []
+            : (content.templatesByTopic[topic.rawValue]?[difficulty.rawValue] ?? [])
+        let allTopicTemplates = content.templatesByTopic.keys.sorted().flatMap {
+            content.templatesByTopic[$0]?[difficulty.rawValue] ?? []
         }
-        let external = CleanRoomLexicon.shared.content.templatesByDifficulty[difficulty.rawValue] ?? []
+        let candidates = topic == .all ? external + allTopicTemplates : topicTemplates + external
+        var seenPatterns = Set<String>()
+        let uniqueTemplates = candidates.filter { grid in
+            return seenPatterns.insert(grid.joined(separator: "/")).inserted
+        }
+        if !uniqueTemplates.isEmpty {
+            return uniqueTemplates.map { Template(grid: $0) }
+        }
         if !external.isEmpty {
             return external.map { Template(grid: $0) }
         }

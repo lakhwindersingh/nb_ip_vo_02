@@ -168,9 +168,9 @@ All four requested packages pass proportionate package and app-target validation
 - Verify responsive/accessibility decisions using available static checks and simulator inspection where tooling permits.
 - Regenerate only necessary artwork; if Comfy Cloud is unavailable, reuse or adjust existing assets and report the limitation rather than claiming generation.
 
-### * Step 17: Refresh Chaturanga appearance-aware piece assets
+### ✓ Step 17: Refresh Chaturanga appearance-aware piece assets
 The Chaturanga board uses a consistent six-piece visual set with matched player/opponent forms and readable light/dark appearance variants.
 
-- Replace the inconsistent unused Gold/Sapphire illustrations with six coherent piece silhouettes and two colorways whose shapes match exactly.
+- Replace the inconsistent Gold/Sapphire illustrations already used by the board with six coherent piece silhouettes and two colorways whose shapes match exactly.
 - Provide high-contrast color treatments for light and dark appearances and integrate the assets into the interactive Chaturanga board without changing rules or touch behavior.
 - Run Indian-games tests and rebuild the iOS Simulator app; validate asset catalog metadata and diff cleanliness.

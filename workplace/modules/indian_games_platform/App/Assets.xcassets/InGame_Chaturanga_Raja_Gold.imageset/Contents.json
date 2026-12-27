@@ -2,7 +2,13 @@
   "images": [
     {
       "filename": "InGame_Chaturanga_Raja_Gold.png",
-      "idiom": "universal"
+      "idiom": "universal",
+      "appearances": [{"appearance": "luminosity", "value": "light"}]
+    },
+    {
+      "filename": "InGame_Chaturanga_Raja_Gold_Dark.png",
+      "idiom": "universal",
+      "appearances": [{"appearance": "luminosity", "value": "dark"}]
     }
   ],
   "info": {

@@ -595,7 +595,7 @@ public struct ChaturangaBoardView: View {
                                                     PasaCowrieTopDownPeg(
                                                         label: chaturangaPegLabel(for: p),
                                                         tint: p.isGold ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight,
-                                                        size: min(cell.size.width, cell.size.height) * 0.84
+                                                        size: min(cell.size.width, cell.size.height) * chaturangaPegScale(for: p)
                                                     )
                                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                                                 }
@@ -882,6 +882,18 @@ public struct ChaturangaBoardView: View {
         case .ashva: "H"
         case .ratha: "R"
         case .padati: "P"
+        }
+    }
+
+    /// Proportional piece scales relative to cell size: Raja (King) largest, Padati (Pawn) 1/2 of 0.84.
+    private func chaturangaPegScale(for piece: ChaturangaPiece) -> CGFloat {
+        switch piece.kind {
+        case .raja: 0.90
+        case .mantri: 0.80
+        case .gaja: 0.70
+        case .ashva: 0.62
+        case .ratha: 0.55
+        case .padati: 0.42
         }
     }
 

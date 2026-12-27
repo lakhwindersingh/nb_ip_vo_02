@@ -32,6 +32,7 @@ plan_dag:
   - indian_circular_card_games_platform
   - indian_heritage_board_and_war_games_platform
   - logic_puzzle_deduction_platform
+  - progressive_maze_games_platform
   - tactile_knot_and_mechanical_puzzle_platform
   emits:
     capabilities:

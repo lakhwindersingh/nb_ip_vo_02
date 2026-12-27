@@ -116,8 +116,8 @@ public struct PasaCowrieTopDownPeg: View {
         case "A": return "InGame_WarriorSapphire"
         case "W": return isGold ? "InGame_WarriorGold" : "InGame_WarriorSapphire"
         case "2": return "InGame_WarriorSapphire"
-        case "3": return "InGame_Tiger"
-        case "4": return "InGame_Vulture"
+        case "3": return "InGame_WarriorEmerald"
+        case "4": return "InGame_WarriorRuby"
         default: return isGold ? "InGame_WarriorGold" : "InGame_WarriorSapphire"
         }
     }

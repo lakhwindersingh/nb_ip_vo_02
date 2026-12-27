@@ -1,0 +1,590 @@
+{
+  "themeWeaves": {
+    "Nature": [
+      {
+        "themeName": "Nature Biome",
+        "words": [
+          "STONE",
+          "PLANT",
+          "ELDER",
+          "ADORE"
+        ],
+        "anchorWord": "BIOME"
+      }
+    ],
+    "Science": [
+      {
+        "themeName": "Optical Physics",
+        "words": [
+          "PRISM",
+          "ORBIT",
+          "SENSE",
+          "GLASS"
+        ],
+        "anchorWord": "PHYSICS"
+      }
+    ],
+    "History": [
+      {
+        "themeName": "Royal Chronicle",
+        "words": [
+          "CROWN",
+          "RELIC",
+          "CATER",
+          "SERVE"
+        ],
+        "anchorWord": "HISTORY"
+      }
+    ],
+    "Animals": [
+      {
+        "themeName": "Wild Fauna",
+        "words": [
+          "OTTER",
+          "EAGLE",
+          "WHALE",
+          "HEART"
+        ],
+        "anchorWord": "ANIMALS"
+      }
+    ],
+    "Americana": [
+      {
+        "themeName": "Americana Road",
+        "words": [
+          "CABIN",
+          "TRAIL",
+          "MAPLE",
+          "QUILT"
+        ],
+        "anchorWord": "AMERICA"
+      }
+    ],
+    "Europe & Culture": [
+      {
+        "themeName": "European Tour",
+        "words": [
+          "WALTZ",
+          "PLAZA",
+          "CANAL",
+          "ABBEY"
+        ],
+        "anchorWord": "EUROPE"
+      }
+    ],
+    "Asia & Pacific": [
+      {
+        "themeName": "Eastern Gardens",
+        "words": [
+          "LOTUS",
+          "KYOTO",
+          "CORAL",
+          "RIVER"
+        ],
+        "anchorWord": "PACIFIC"
+      }
+    ],
+    "Africa & Safari": [
+      {
+        "themeName": "Savanna Expedition",
+        "words": [
+          "OASIS",
+          "ZEBRA",
+          "DELTA",
+          "RHINO"
+        ],
+        "anchorWord": "SAFARI"
+      }
+    ],
+    "Latin America": [
+      {
+        "themeName": "Andean Fiesta",
+        "words": [
+          "ANDES",
+          "LLAMA",
+          "SALSA",
+          "TANGO"
+        ],
+        "anchorWord": "FIESTA"
+      }
+    ],
+    "Silk Road & Oasis": [
+      {
+        "themeName": "Caravan Trail",
+        "words": [
+          "SPICE",
+          "AMBER",
+          "CEDAR",
+          "CAMEL"
+        ],
+        "anchorWord": "BAZAAR"
+      }
+    ],
+    "All Topics": [
+      {
+        "themeName": "Nature Walk",
+        "words": [
+          "STONE",
+          "HEART",
+          "LIGHT",
+          "PLANT"
+        ],
+        "anchorWord": "NATURE"
+      },
+      {
+        "themeName": "Optical Physics",
+        "words": [
+          "PRISM",
+          "ORBIT",
+          "SENSE",
+          "GLASS"
+        ],
+        "anchorWord": "SCIENCE"
+      },
+      {
+        "themeName": "Americana Road",
+        "words": [
+          "CABIN",
+          "TRAIL",
+          "MAPLE",
+          "QUILT"
+        ],
+        "anchorWord": "AMERICA"
+      },
+      {
+        "themeName": "European Tour",
+        "words": [
+          "WALTZ",
+          "PLAZA",
+          "CANAL",
+          "ABBEY"
+        ],
+        "anchorWord": "EUROPE"
+      },
+      {
+        "themeName": "Eastern Gardens",
+        "words": [
+          "LOTUS",
+          "KYOTO",
+          "CORAL",
+          "RIVER"
+        ],
+        "anchorWord": "PACIFIC"
+      },
+      {
+        "themeName": "Savanna Expedition",
+        "words": [
+          "OASIS",
+          "ZEBRA",
+          "DELTA",
+          "RHINO"
+        ],
+        "anchorWord": "SAFARI"
+      }
+    ]
+  },
+  "targetWheels": {
+    "Nature": [
+      {
+        "center": "E",
+        "outer": [
+          "G",
+          "A",
+          "R",
+          "D",
+          "N",
+          "S"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "M",
+          "E",
+          "D",
+          "O",
+          "W",
+          "L"
+        ]
+      }
+    ],
+    "Science": [
+      {
+        "center": "I",
+        "outer": [
+          "S",
+          "L",
+          "V",
+          "E",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "B",
+          "R",
+          "I",
+          "D",
+          "G",
+          "E"
+        ]
+      }
+    ],
+    "History": [
+      {
+        "center": "O",
+        "outer": [
+          "B",
+          "R",
+          "I",
+          "D",
+          "G",
+          "E"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "H",
+          "R",
+          "B",
+          "O",
+          "R",
+          "S"
+        ]
+      }
+    ],
+    "Animals": [
+      {
+        "center": "E",
+        "outer": [
+          "G",
+          "A",
+          "R",
+          "D",
+          "N",
+          "S"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "H",
+          "R",
+          "B",
+          "A",
+          "S",
+          "L"
+        ]
+      }
+    ],
+    "Americana": [
+      {
+        "center": "A",
+        "outer": [
+          "H",
+          "R",
+          "B",
+          "O",
+          "R",
+          "S"
+        ]
+      },
+      {
+        "center": "E",
+        "outer": [
+          "M",
+          "A",
+          "P",
+          "L",
+          "S",
+          "T"
+        ]
+      }
+    ],
+    "Europe & Culture": [
+      {
+        "center": "L",
+        "outer": [
+          "A",
+          "P",
+          "I",
+          "N",
+          "E",
+          "S"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "V",
+          "I",
+          "L",
+          "N",
+          "S",
+          "E"
+        ]
+      }
+    ],
+    "Asia & Pacific": [
+      {
+        "center": "E",
+        "outer": [
+          "T",
+          "M",
+          "P",
+          "L",
+          "A",
+          "S"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "C",
+          "R",
+          "A",
+          "L",
+          "S",
+          "T"
+        ]
+      }
+    ],
+    "Africa & Safari": [
+      {
+        "center": "A",
+        "outer": [
+          "S",
+          "F",
+          "R",
+          "I",
+          "L",
+          "N"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "L",
+          "I",
+          "N",
+          "S",
+          "E",
+          "T"
+        ]
+      }
+    ],
+    "Latin America": [
+      {
+        "center": "A",
+        "outer": [
+          "M",
+          "I",
+          "Z",
+          "E",
+          "S",
+          "T"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "C",
+          "N",
+          "D",
+          "R",
+          "S",
+          "E"
+        ]
+      }
+    ],
+    "Silk Road & Oasis": [
+      {
+        "center": "E",
+        "outer": [
+          "D",
+          "S",
+          "R",
+          "T",
+          "A",
+          "L"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "C",
+          "M",
+          "E",
+          "L",
+          "S",
+          "T"
+        ]
+      }
+    ],
+    "All Topics": [
+      {
+        "center": "E",
+        "outer": [
+          "G",
+          "A",
+          "R",
+          "D",
+          "N",
+          "S"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "B",
+          "R",
+          "I",
+          "D",
+          "G",
+          "E"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "H",
+          "R",
+          "B",
+          "O",
+          "R",
+          "S"
+        ]
+      },
+      {
+        "center": "I",
+        "outer": [
+          "S",
+          "L",
+          "V",
+          "E",
+          "R",
+          "T"
+        ]
+      }
+    ]
+  },
+  "anagramRacks": {
+    "Americana": [
+      "HARBOR",
+      "MAPLES",
+      "GARDEN"
+    ],
+    "Europe & Culture": [
+      "ALPINE",
+      "BISTRO",
+      "VIOLIN",
+      "SONATA"
+    ],
+    "Asia & Pacific": [
+      "TEMPLE",
+      "ORCHARD",
+      "SILVER"
+    ],
+    "Africa & Safari": [
+      "SAFARI",
+      "ACACIA",
+      "MEADOW"
+    ],
+    "Latin America": [
+      "CONDOR",
+      "AMAZON",
+      "GARDEN"
+    ],
+    "Silk Road & Oasis": [
+      "DESERT",
+      "MOSAIC",
+      "BRIDGE"
+    ],
+    "All Topics": [
+      "GARDEN",
+      "BRIDGE",
+      "HARBOR",
+      "ALPINE",
+      "SILVER",
+      "MEADOW"
+    ]
+  },
+  "wordLadders": [
+    {
+      "start": "COLD",
+      "target": "WARM"
+    },
+    {
+      "start": "WORD",
+      "target": "LOAD"
+    },
+    {
+      "start": "MIND",
+      "target": "SONG"
+    },
+    {
+      "start": "HAND",
+      "target": "BOAT"
+    },
+    {
+      "start": "PINE",
+      "target": "LAKE"
+    }
+  ],
+  "endLinkStarters": [
+    "STAR",
+    "LAMP",
+    "MOON",
+    "BOOK",
+    "WAVE"
+  ],
+  "perimeterBoxes": [
+    [
+      [
+        "S",
+        "M",
+        "L"
+      ],
+      [
+        "T",
+        "P",
+        "N"
+      ],
+      [
+        "A",
+        "E",
+        "O"
+      ],
+      [
+        "R",
+        "D",
+        "K"
+      ]
+    ],
+    [
+      [
+        "B",
+        "C",
+        "G"
+      ],
+      [
+        "R",
+        "L",
+        "W"
+      ],
+      [
+        "O",
+        "I",
+        "A"
+      ],
+      [
+        "D",
+        "N",
+        "T"
+      ]
+    ]
+  ]
+}

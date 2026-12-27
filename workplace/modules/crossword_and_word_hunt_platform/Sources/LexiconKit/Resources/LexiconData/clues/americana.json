@@ -1,0 +1,83 @@
+{
+  "topic": "Americana",
+  "entries": [
+    {
+      "answer": "JAZZ",
+      "straightClue": "Syncopated brass and piano music born in New Orleans",
+      "crypticClue": "Lively improvisation from Louisiana clubs (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BARN",
+      "straightClue": "Red timber homestead building storing hay bales",
+      "crypticClue": "Farm shelter painted classic crimson (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CORN",
+      "straightClue": "Golden summer maize harvested across the Midwest",
+      "crypticClue": "Prairie crop served warm with butter (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "RAIL",
+      "straightClue": "Steel transcontinental track linking frontier towns",
+      "crypticClue": "Iron track crossing the plains (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "QUILT",
+      "straightClue": "Hand-stitched patchwork heirloom blanket",
+      "crypticClue": "Until Q rewoven into warm patchwork (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "MAPLE",
+      "straightClue": "Sugar-sap deciduous tree glowing crimson in October",
+      "crypticClue": "Ample rearrangement yielding sweet syrup tree (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "DINER",
+      "straightClue": "Chrome-trimmed roadside eatery serving apple pie",
+      "crypticClue": "Classic booth cafe with bottomless coffee (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CABIN",
+      "straightClue": "Cozy cedar log retreat nestled beside a mountain lake",
+      "crypticClue": "Frontier log home among tall pines (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TRAIL",
+      "straightClue": "Marked scenic footpath winding across national parks",
+      "crypticClue": "Trial altered into mountain hiking path (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "RODEO",
+      "straightClue": "Western arena showcase of horsemanship and lassos",
+      "crypticClue": "Outlawed order spun for ranch contest (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CANYON",
+      "straightClue": "Deep red-rock gorge carved slowly by rivers",
+      "crypticClue": "Steep western gorge glowing at sunset (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HARBOR",
+      "straightClue": "Sheltered Atlantic port lined with lighthouses",
+      "crypticClue": "New England boat haven along rocky coast (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "PRAIRIE",
+      "straightClue": "Rolling tallgrass plain stretching under wide skies",
+      "crypticClue": "Vast flat grassland of buffalo and meadowlarks (7)",
+      "category": "Americana"
+    }
+  ]
+}

@@ -27,168 +27,29 @@ public struct StoryLoomState: Codable, Sendable {
     public var lastNotice: String?
     public var won: Bool = false
 
-    private struct StoryTemplate {
-        let topic: LexiconTopicPack
-        let title: String
-        let segments: [String]
-        let answers: [(word: String, hint: String)]
-        let decoys: [String]
-    }
-
-    private static let templates: [StoryTemplate] = [
-        StoryTemplate(
-            topic: .nature,
-            title: "Morning in the Cedar Valley",
-            segments: [
-                "At ",
-                ", warm silver mist drifted above the quiet ",
-                " while cool spring ",
-                " sparkled on tall ",
-                " needles beside the mountain ",
-                "."
-            ],
-            answers: [("DAWN", "First light of day"), ("LAKE", "Inland fresh water"), ("RAIN", "Droplets from sky"), ("PINE", "Evergreen tree"), ("PEAK", "High summit")],
-            decoys: ["SAND", "WAVE"]
-        ),
-        StoryTemplate(
-            topic: .animals,
-            title: "Guardians of the Riverbend",
-            segments: [
-                "A playful ",
-                " splashed near the reeds while an ",
-                " circled high over the canyon, watching a gray ",
-                " breach far out among oceanic ",
-                " before a thrush sang at ",
-                "."
-            ],
-            answers: [("OTTER", "River mammal"), ("EAGLE", "Soaring raptor"), ("WHALE", "Giant ocean swimmer"), ("WAVE", "Rolling sea swell"), ("DAWN", "Sunrise hour")],
-            decoys: ["FOX", "OWL"]
-        ),
-        StoryTemplate(
-            topic: .science,
-            title: "Inside the Sunlight Lab",
-            segments: [
-                "Light streamed through a crystal ",
-                " onto curved laboratory ",
-                ", showing how each ",
-                " orbits its distant ",
-                " across a spinning ",
-                "."
-            ],
-            answers: [("PRISM", "Light-splitting wedge"), ("GLASS", "Clear silica lens"), ("ATOM", "Tiny matter unit"), ("STAR", "Glowing sun"), ("GALAXY", "Billions of stars")],
-            decoys: ["MOON", "HEAT"]
-        ),
-        StoryTemplate(
-            topic: .history,
-            title: "Letters by Brass Lantern",
-            segments: [
-                "Beneath a curved Roman ",
-                ", a chronicler lit a warm brass ",
-                " to open an old bound ",
-                " describing how the bronze ",
-                " once rang to guard a royal ",
-                "."
-            ],
-            answers: [("ARCH", "Curved stone span"), ("LAMP", "Warm desk light"), ("BOOK", "Bound volume"), ("BELL", "Chime tower instrument"), ("CROWN", "Monarch emblem")],
-            decoys: ["RELIC", "ROAD"]
-        ),
-        StoryTemplate(
-            topic: .americana,
-            title: "Autumn Across the Plains",
-            segments: [
-                "Crimson ",
-                " trees framed a cedar ",
-                " where a cozy ",
-                " kept travelers warm before boarding the steel ",
-                " bound for the red-rock ",
-                "."
-            ],
-            answers: [("MAPLE", "Syrup leaf tree"), ("CABIN", "Cozy log home"), ("QUILT", "Stitched patchwork blanket"), ("RAIL", "Steel train track"), ("CANYON", "Deep western gorge")],
-            decoys: ["BARN", "DINER"]
-        ),
-        StoryTemplate(
-            topic: .europe,
-            title: "Evening on the Plaza",
-            segments: [
-                "A graceful ",
-                " echoed softly past a ",
-                " terrace while a gentle boat glided along the stone ",
-                " toward an ancient ",
-                " bathed in ",
-                " mountain light."
-            ],
-            answers: [("VIOLIN", "Four-string instrument"), ("CAFE", "Sidewalk coffee table"), ("CANAL", "Historic city waterway"), ("ABBEY", "Quiet stone cloister"), ("ALPINE", "High mountain air")],
-            decoys: ["OPERA", "PLAZA"]
-        ),
-        StoryTemplate(
-            topic: .asiaPacific,
-            title: "Lanterns by the Lotus Pond",
-            segments: [
-                "In old ",
-                ", warm scented ",
-                " steamed inside a quiet wooden ",
-                " while a floating pink ",
-                " glowed beneath emerald ",
-                " leaves."
-            ],
-            answers: [("KYOTO", "Historic temple city"), ("CHAI", "Spiced tea pour"), ("TEMPLE", "Shrine sanctuary"), ("LOTUS", "Floating pond bloom"), ("BAMBOO", "Tall hollow grass")],
-            decoys: ["JADE", "SILK"]
-        ),
-        StoryTemplate(
-            topic: .africa,
-            title: "Dawn Over the Savanna",
-            segments: [
-                "A herd of striped ",
-                " rested beside a cool palm ",
-                " near the broad ",
-                " river while a proud ",
-                " watched beneath flat-topped ",
-                " branches."
-            ],
-            answers: [("ZEBRA", "Striped savanna grazer"), ("OASIS", "Desert spring grove"), ("NILE", "Great African river"), ("LION", "Maned grassland cat"), ("ACACIA", "Umbrella savanna tree")],
-            decoys: ["DRUM", "DELTA"]
-        ),
-        StoryTemplate(
-            topic: .latinAmerica,
-            title: "High Above the Cloud Valley",
-            segments: [
-                "A woolly ",
-                " followed a steep trail along the rocky ",
-                " while a giant ",
-                " circled toward the green ",
-                " canopy before evening plaza ",
-                " began."
-            ],
-            answers: [("LLAMA", "Woolly Andean pack animal"), ("ANDES", "South American peak chain"), ("CONDOR", "High mountain glider"), ("AMAZON", "Vast tropical basin"), ("SAMBA", "Carnival street rhythm")],
-            decoys: ["SALSA", "CACAO"]
-        ),
-        StoryTemplate(
-            topic: .silkRoad,
-            title: "Starlight at the Vaulted Bazaar",
-            segments: [
-                "Patient ",
-                " trains stepped down golden ",
-                " carrying sweet dates and ",
-                " toward a lantern-lit ",
-                " paved in glazed courtyard ",
-                "."
-            ],
-            answers: [("CAMEL", "Resilient desert traveler"), ("DUNE", "Shifting sand ridge"), ("SAFFRON", "Crimson spice threads"), ("BAZAAR", "Vaulted merchant arcade"), ("MOSAIC", "Glazed tile pattern")],
-            decoys: ["CEDAR", "AMBER"]
-        )
-    ]
-
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
         seed: UInt64 = 7101
     ) -> StoryLoomState {
-        let filtered = topic == .all ? templates : templates.filter { $0.topic == topic }
-        let pool = filtered.isEmpty ? templates : filtered
+        let allTemplates = CleanRoomLexicon.shared.content.stories
+        let filtered = topic == .all ? allTemplates : allTemplates.filter { $0.topic.lowercased() == topic.rawValue.lowercased() }
+        let fallback = LexiconStoryTemplateData(
+            topic: "Nature",
+            title: "Morning in the Cedar Valley",
+            segments: ["At ", ", mist drifted above the ", " beside tall ", " needles."],
+            answers: [
+                LexiconStoryAnswerData(word: "DAWN", hint: "First light of day"),
+                LexiconStoryAnswerData(word: "LAKE", hint: "Inland fresh water"),
+                LexiconStoryAnswerData(word: "PINE", hint: "Evergreen tree")
+            ],
+            decoys: ["SAND", "WAVE"]
+        )
+        let pool = filtered.isEmpty ? (allTemplates.isEmpty ? [fallback] : allTemplates) : filtered
         let chosen = pool[abs(stage - 1) % pool.count]
 
-        let blankLimit = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)
+        let blankLimit = min(chosen.answers.count, difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5))
         var builtSegments: [String] = []
         var builtBlanks: [StoryLoomBlank] = []
         for idx in 0..<blankLimit {
@@ -196,7 +57,6 @@ public struct StoryLoomState: Codable, Sendable {
             let item = chosen.answers[idx]
             builtBlanks.append(StoryLoomBlank(id: idx, answer: item.word, hint: item.hint))
         }
-        // Append trailing text after the last active blank so prose reads cleanly.
         var tail = ""
         for idx in blankLimit..<chosen.answers.count {
             tail += chosen.answers[idx].word.lowercased() + chosen.segments[idx + 1]
@@ -215,7 +75,7 @@ public struct StoryLoomState: Codable, Sendable {
 
         return StoryLoomState(
             stage: stage,
-            topicLabel: chosen.topic.rawValue,
+            topicLabel: chosen.topic,
             title: chosen.title,
             segments: builtSegments,
             blanks: builtBlanks,
@@ -307,102 +167,21 @@ public struct SyllableBloomState: Codable, Sendable {
     public var lastNotice: String?
     public var won: Bool = false
 
-    private struct SyllablePreset {
-        let topic: LexiconTopicPack
-        let words: [(word: String, parts: [String])]
-    }
-
-    private static let presets: [SyllablePreset] = [
-        SyllablePreset(topic: .nature, words: [
-            ("MAPLE", ["MA", "PLE"]),
-            ("CANOPY", ["CA", "NO", "PY"]),
-            ("FOREST", ["FOR", "EST"]),
-            ("MEADOW", ["MEA", "DOW"]),
-            ("WATERFALL", ["WA", "TER", "FALL"]),
-            ("SUNFLOWER", ["SUN", "FLOW", "ER"])
-        ]),
-        SyllablePreset(topic: .animals, words: [
-            ("OTTER", ["OT", "TER"]),
-            ("EAGLE", ["EA", "GLE"]),
-            ("FALCON", ["FAL", "CON"]),
-            ("REPTILE", ["REP", "TILE"]),
-            ("BUTTERFLY", ["BUT", "TER", "FLY"]),
-            ("DRAGONFLY", ["DRA", "GON", "FLY"])
-        ]),
-        SyllablePreset(topic: .science, words: [
-            ("ORBIT", ["OR", "BIT"]),
-            ("FOSSIL", ["FOS", "SIL"]),
-            ("NEUTRON", ["NEU", "TRON"]),
-            ("GALAXY", ["GA", "LAX", "Y"]),
-            ("BIOLOGY", ["BI", "OLO", "GY"]),
-            ("GEOLOGY", ["GE", "OLO", "GY"])
-        ]),
-        SyllablePreset(topic: .history, words: [
-            ("CASTLE", ["CAS", "TLE"]),
-            ("RELIC", ["RE", "LIC"]),
-            ("EMPIRE", ["EM", "PIRE"]),
-            ("HISTORY", ["HIS", "TO", "RY"]),
-            ("MONARCH", ["MON", "ARCH"]),
-            ("LANTERN", ["LAN", "TERN"])
-        ]),
-        SyllablePreset(topic: .americana, words: [
-            ("DINER", ["DI", "NER"]),
-            ("CABIN", ["CA", "BIN"]),
-            ("HARBOR", ["HAR", "BOR"]),
-            ("CANYON", ["CAN", "YON"]),
-            ("PRAIRIE", ["PRAI", "RIE"]),
-            ("RAILROAD", ["RAIL", "ROAD"])
-        ]),
-        SyllablePreset(topic: .europe, words: [
-            ("ABBEY", ["AB", "BEY"]),
-            ("PLAZA", ["PLA", "ZA"]),
-            ("ALPINE", ["AL", "PINE"]),
-            ("BISTRO", ["BIS", "TRO"]),
-            ("VIOLIN", ["VI", "O", "LIN"]),
-            ("SONATA", ["SO", "NA", "TA"])
-        ]),
-        SyllablePreset(topic: .asiaPacific, words: [
-            ("LOTUS", ["LO", "TUS"]),
-            ("KYOTO", ["KYO", "TO"]),
-            ("TEMPLE", ["TEM", "PLE"]),
-            ("BAMBOO", ["BAM", "BOO"]),
-            ("PAGODA", ["PA", "GO", "DA"]),
-            ("KIMONO", ["KI", "MO", "NO"])
-        ]),
-        SyllablePreset(topic: .africa, words: [
-            ("ZEBRA", ["ZE", "BRA"]),
-            ("DELTA", ["DEL", "TA"]),
-            ("RHINO", ["RHI", "NO"]),
-            ("SAFARI", ["SA", "FA", "RI"]),
-            ("SAHARA", ["SA", "HA", "RA"]),
-            ("SAVANNA", ["SA", "VAN", "NA"])
-        ]),
-        SyllablePreset(topic: .latinAmerica, words: [
-            ("LLAMA", ["LLA", "MA"]),
-            ("CONDOR", ["CON", "DOR"]),
-            ("SALSA", ["SAL", "SA"]),
-            ("FIESTA", ["FI", "ES", "TA"]),
-            ("AMAZON", ["AM", "A", "ZON"]),
-            ("CACAO", ["CA", "CA", "O"])
-        ]),
-        SyllablePreset(topic: .silkRoad, words: [
-            ("CAMEL", ["CA", "MEL"]),
-            ("AMBER", ["AM", "BER"]),
-            ("CEDAR", ["CE", "DAR"]),
-            ("BAZAAR", ["BA", "ZAAR"]),
-            ("MOSAIC", ["MO", "SA", "IC"]),
-            ("CARAVAN", ["CAR", "A", "VAN"])
-        ])
-    ]
-
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
         seed: UInt64 = 7202
     ) -> SyllableBloomState {
-        let filtered = topic == .all ? presets : presets.filter { $0.topic == topic }
-        let pool = filtered.isEmpty ? presets : filtered
+        let allPresets = CleanRoomLexicon.shared.content.syllablePresets
+        let filtered = topic == .all ? allPresets : allPresets.filter { $0.topic.lowercased() == topic.rawValue.lowercased() }
+        let fallback = LexiconSyllablePresetData(topic: "Nature", words: [
+            LexiconSyllableWordData(word: "MAPLE", parts: ["MA", "PLE"]),
+            LexiconSyllableWordData(word: "FOREST", parts: ["FOR", "EST"]),
+            LexiconSyllableWordData(word: "MEADOW", parts: ["MEA", "DOW"]),
+            LexiconSyllableWordData(word: "CANOPY", parts: ["CA", "NO", "PY"])
+        ])
+        let pool = filtered.isEmpty ? (allPresets.isEmpty ? [fallback] : allPresets) : filtered
         let chosen = pool[abs(stage - 1) % pool.count]
 
         let wordCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 5 : 6)
@@ -417,7 +196,7 @@ public struct SyllableBloomState: Codable, Sendable {
         let petals = rawParts.enumerated().map { SyllablePetal(id: $0.offset, text: $0.element) }
         return SyllableBloomState(
             stage: stage,
-            topicLabel: chosen.topic.rawValue,
+            topicLabel: chosen.topic,
             targetWords: selected.map(\.word),
             petals: petals
         )
@@ -503,59 +282,6 @@ public struct SoundTwinState: Codable, Sendable {
 
     private static let symbols = ["★", "♦", "♣", "▲", "●", "■", "✦", "❖"]
 
-    private static let banks: [LexiconTopicPack: [(String, String, String)]] = [
-        .nature: [
-            ("STAR", "JAR", "-AR"), ("RAIN", "TRAIN", "-AIN"), ("LAKE", "CAKE", "-AKE"),
-            ("PINE", "VINE", "-INE"), ("PEAK", "CREEK", "-EEK"), ("SAND", "LAND", "-AND"),
-            ("WAVE", "CAVE", "-AVE"), ("SKY", "FLY", "-Y")
-        ],
-        .science: [
-            ("LIGHT", "BRIGHT", "-IGHT"), ("SPACE", "RACE", "-ACE"), ("GLASS", "MASS", "-ASS"),
-            ("GOLD", "COLD", "-OLD"), ("HEAT", "BEAT", "-EAT"), ("SPARK", "DARK", "-ARK"),
-            ("WIRE", "FIRE", "-IRE"), ("BEAM", "STEAM", "-EAM")
-        ],
-        .animals: [
-            ("OWL", "HOWL", "-OWL"), ("FOX", "BOX", "-OX"), ("WHALE", "SNAIL", "-ALE"),
-            ("BEAR", "PEAR", "-EAR"), ("DUCK", "TRUCK", "-UCK"), ("BEE", "TREE", "-EE"),
-            ("FROG", "LOG", "-OG"), ("SEAL", "WHEEL", "-EEL")
-        ],
-        .history: [
-            ("KING", "RING", "-ING"), ("CROWN", "TOWN", "-OWN"), ("FORT", "PORT", "-ORT"),
-            ("BELL", "SHELL", "-ELL"), ("ARCH", "MARCH", "-ARCH"), ("BOOK", "LOOK", "-OOK"),
-            ("SHIP", "TRIP", "-IP"), ("SCROLL", "ROLL", "-OLL")
-        ],
-        .americana: [
-            ("BARN", "YARN", "-ARN"), ("CORN", "HORN", "-ORN"), ("RAIL", "TRAIL", "-AIL"),
-            ("QUILT", "BUILT", "-ILT"), ("PIE", "SKY", "-Y / -IE"), ("RANCH", "BRANCH", "-ANCH"),
-            ("CAKE", "LAKE", "-AKE"), ("WEST", "BEST", "-EST")
-        ],
-        .europe: [
-            ("LUTE", "FLUTE", "-UTE"), ("ROME", "DOME", "-OME"), ("PIER", "CHEER", "-EER"),
-            ("SWISS", "BLISS", "-ISS"), ("STONE", "THRONE", "-ONE"), ("BREAD", "THREAD", "-EAD"),
-            ("SONG", "LONG", "-ONG"), ("PARK", "LARK", "-ARK")
-        ],
-        .asiaPacific: [
-            ("SILK", "MILK", "-ILK"), ("JADE", "SHADE", "-ADE"), ("RICE", "SPICE", "-ICE"),
-            ("CHAI", "SKY", "-I / -Y"), ("GONG", "SONG", "-ONG"), ("TEA", "SEA", "-EA"),
-            ("BAY", "RAY", "-AY"), ("COVE", "GROVE", "-OVE")
-        ],
-        .africa: [
-            ("NILE", "SMILE", "-ILE"), ("DRUM", "PLUM", "-UM"), ("SAND", "LAND", "-AND"),
-            ("ROAR", "SOAR", "-OAR"), ("PLAIN", "RAIN", "-AIN"), ("HERD", "BIRD", "-IRD"),
-            ("SUN", "RUN", "-UN"), ("DAWN", "LAWN", "-AWN")
-        ],
-        .latinAmerica: [
-            ("MAIZE", "GAZE", "-AZE"), ("COAST", "TOAST", "-OAST"), ("PEAK", "CREEK", "-EEK"),
-            ("GOLD", "OLD", "-OLD"), ("TRAIL", "SAIL", "-AIL"), ("HEAT", "BEAT", "-EAT"),
-            ("LINE", "VINE", "-INE"), ("GREEN", "QUEEN", "-EEN")
-        ],
-        .silkRoad: [
-            ("DUNE", "MOON", "-OON"), ("DATE", "GATE", "-ATE"), ("AMBER", "CAMBER", "-AMBER"),
-            ("TILE", "MILE", "-ILE"), ("SILK", "MILK", "-ILK"), ("GEM", "STEM", "-EM"),
-            ("LAMP", "CAMP", "-AMP"), ("STAR", "JAR", "-AR")
-        ]
-    ]
-
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
@@ -563,12 +289,15 @@ public struct SoundTwinState: Codable, Sendable {
         seed: UInt64 = 7303
     ) -> SoundTwinState {
         let pairCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
+        let banks = CleanRoomLexicon.shared.content.rhymeBanksByTopic
         let resolvedTopic: LexiconTopicPack = {
             if topic != .all { return topic }
             let ordered: [LexiconTopicPack] = [.nature, .animals, .science, .history, .americana, .europe, .asiaPacific, .africa, .latinAmerica, .silkRoad]
             return ordered[abs(stage - 1) % ordered.count]
         }()
-        let source = banks[resolvedTopic] ?? banks[.nature]!
+        let source = banks[resolvedTopic.rawValue]
+            ?? banks[LexiconTopicPack.nature.rawValue]
+            ?? [LexiconSoundTwinPairData(first: "STAR", second: "JAR", family: "-AR")]
         var list = source
         var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 313 &+ UInt64(pairCount * 23))
         rng.shuffle(&list)
@@ -578,9 +307,9 @@ public struct SoundTwinState: Codable, Sendable {
         var nextID = 0
         for (idx, pair) in chosenPairs.enumerated() {
             let sym = symbols[idx % symbols.count]
-            rawTiles.append(SoundTwinTile(id: nextID, word: pair.0, groupID: idx, familyTag: pair.2, symbol: sym))
+            rawTiles.append(SoundTwinTile(id: nextID, word: pair.first, groupID: idx, familyTag: pair.family, symbol: sym))
             nextID += 1
-            rawTiles.append(SoundTwinTile(id: nextID, word: pair.1, groupID: idx, familyTag: pair.2, symbol: sym))
+            rawTiles.append(SoundTwinTile(id: nextID, word: pair.second, groupID: idx, familyTag: pair.family, symbol: sym))
             nextID += 1
         }
         rng.shuffle(&rawTiles)
@@ -656,7 +385,6 @@ public struct CompassTrailState: Codable, Sendable {
         candidates = Array(Set(candidates)).sorted()
         rng.shuffle(&candidates)
 
-        // Ensure combined letter count fits comfortably inside a guaranteed simple walk on n*n grid.
         var picked: [String] = []
         var totalLetters = 0
         let budget = max(6, (n * n) - (n == 4 ? 3 : 6))
@@ -668,7 +396,6 @@ public struct CompassTrailState: Codable, Sendable {
         }
         if picked.isEmpty { picked = ["STAR", "OAK"] }
 
-        // Alternate row-snake and column-snake walks across stages so boulders and trail turns vary naturally.
         var snakePath: [CellCoord] = []
         if stage % 2 == 1 {
             for r in 0..<n {
@@ -689,16 +416,11 @@ public struct CompassTrailState: Codable, Sendable {
         }
         let flattened = picked.joined().map(String.init)
         var letters: [CellCoord: String] = [:]
-        // Start beacon at snakePath[0], place collected letters sequentially starting at index 1!
         var pathCursor = 1
-        var requiredCells: Set<CellCoord> = [snakePath[0]]
         for ch in flattened where pathCursor < snakePath.count {
-            let coord = snakePath[pathCursor]
-            letters[coord] = ch
-            requiredCells.insert(coord)
+            letters[snakePath[pathCursor]] = ch
             pathCursor += 1
         }
-        // Any remaining cells after pathCursor can safely become optional decorative walls (as long as they are beyond requiredCells)
         var wallSet: Set<CellCoord> = []
         for idx in (pathCursor + 1)..<snakePath.count {
             if rng.nextInt(upperBound: 100) < 42 {
@@ -828,32 +550,6 @@ public struct PictureRebusState: Codable, Sendable {
     public var lastNotice: String?
     public var won: Bool = false
 
-    private static let allRiddles: [(String, String, String, String, String, String, String)] = [
-        ("☀️", "SUN", "🌸", "FLOWER", "SUNFLOWER", "Nature", "Golden bloom that turns toward midday light"),
-        ("🌧️", "RAIN", "🎀", "BOW", "RAINBOW", "Nature", "Colorful sky arc shining after spring showers"),
-        ("⭐", "STAR", "🐟", "FISH", "STARFISH", "Animals", "Five-armed ocean creature on tidal rocks"),
-        ("🔥", "FIRE", "🪰", "FLY", "FIREFLY", "Animals", "Warm summer meadow beetle glowing at dusk"),
-        ("🍯", "HONEY", "🐝", "BEE", "HONEYBEE", "Animals", "Pollinating hive worker carrying nectar"),
-        ("💧", "WATER", "🍂", "FALL", "WATERFALL", "Nature", "Mountain stream plunging cleanly over stone cliffs"),
-        ("🌲", "PINE", "🍦", "CONE", "PINECONE", "Nature", "Woody evergreen seed vessel on forest floor"),
-        ("🌕", "MOON", "💡", "LIGHT", "MOONLIGHT", "Science", "Reflected solar glow illuminating night skies"),
-        ("📚", "BOOK", "🐛", "WORM", "BOOKWORM", "History", "Avid library reader who devours every volume"),
-        ("🌊", "SEA", "🐚", "SHELL", "SEASHELL", "Animals", "Calcium spiral home washed softly onto sand"),
-        ("🔵", "BLUE", "🐦", "BIRD", "BLUEBIRD", "Animals", "Bright sky-colored songbird of North American orchards"),
-        ("💡", "LIGHT", "🏠", "HOUSE", "LIGHTHOUSE", "Americana", "Coastal beacon guiding ships safely to harbor"),
-        ("🚂", "RAIL", "🛣️", "ROAD", "RAILROAD", "Americana", "Steel track network uniting historic frontier towns"),
-        ("🌽", "CORN", "🍞", "BREAD", "CORNBREAD", "Americana", "Warm golden skillet loaf baked at family suppers"),
-        ("⛺", "CAMP", "🔥", "FIRE", "CAMPFIRE", "Americana", "Crackling outdoor hearth beneath clear starry skies"),
-        ("🧈", "BUTTER", "🪰", "FLY", "BUTTERFLY", "Nature", "Four-winged garden pollinator dancing over clover"),
-        ("❄️", "SNOW", "⚽", "BALL", "SNOWBALL", "Nature", "Packed winter orb tossed playfully in fresh powder"),
-        ("🏖️", "SAND", "🏰", "CASTLE", "SANDCASTLE", "Europe & Culture", "Shoreline fortress sculpted along sunny beaches"),
-        ("🗝️", "KEY", "🪵", "BOARD", "KEYBOARD", "Science", "Tactile rows of letter keys for writing"),
-        ("⌛", "CLOCK", "⚙️", "WORK", "CLOCKWORK", "Europe & Culture", "Precision brass gears ticking steadily inside towers"),
-        ("🍵", "TEA", "🫖", "POT", "TEAPOT", "Asia & Pacific", "Porcelain kettle brewing warm jasmine or oolong"),
-        ("🌕", "MOON", "🍰", "CAKE", "MOONCAKE", "Asia & Pacific", "Golden lotus-paste pastry shared at autumn lantern festivals"),
-        ("🧣", "SILK", "🐛", "WORM", "SILKWORM", "Silk Road & Oasis", "Mulberry-feeding caterpillar spinning shining threads")
-    ]
-
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
@@ -861,16 +557,17 @@ public struct PictureRebusState: Codable, Sendable {
         seed: UInt64 = 7505
     ) -> PictureRebusState {
         let count = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)
-        let scoped = topic == .all ? allRiddles : allRiddles.filter { $0.5.lowercased() == topic.rawValue.lowercased() }
+        let fallback = LexiconRebusData(leftEmoji: "☀️", leftLabel: "SUN", rightEmoji: "🌸", rightLabel: "FLOWER", answer: "SUNFLOWER", category: "Nature", riddleHint: "Golden bloom")
+        let allRiddles = CleanRoomLexicon.shared.content.rebusRiddles.isEmpty ? [fallback] : CleanRoomLexicon.shared.content.rebusRiddles
+        let scoped = topic == .all ? allRiddles : allRiddles.filter { $0.category.lowercased() == topic.rawValue.lowercased() }
         var pool = scoped.count >= 2 ? scoped : allRiddles
         var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 521 &+ UInt64(count * 31))
         rng.shuffle(&pool)
 
-        // Pad up to `count` from allRiddles without duplicates if scoped topic had fewer than `count`
         var chosen = Array(pool.prefix(count))
         if chosen.count < count {
-            let existing = Set(chosen.map(\.4))
-            var extras = allRiddles.filter { !existing.contains($0.4) }
+            let existing = Set(chosen.map(\.answer))
+            var extras = allRiddles.filter { !existing.contains($0.answer) }
             rng.shuffle(&extras)
             chosen.append(contentsOf: extras.prefix(count - chosen.count))
         }
@@ -878,13 +575,13 @@ public struct PictureRebusState: Codable, Sendable {
         let items = chosen.enumerated().map { idx, row in
             PictureRebusItem(
                 id: idx,
-                leftEmoji: row.0,
-                leftLabel: row.1,
-                rightEmoji: row.2,
-                rightLabel: row.3,
-                answer: row.4,
-                category: row.5,
-                riddleHint: row.6
+                leftEmoji: row.leftEmoji,
+                leftLabel: row.leftLabel,
+                rightEmoji: row.rightEmoji,
+                rightLabel: row.rightLabel,
+                answer: row.answer,
+                category: row.category,
+                riddleHint: row.riddleHint
             )
         }
         var state = PictureRebusState(stage: stage, topicLabel: topic.rawValue, items: items)

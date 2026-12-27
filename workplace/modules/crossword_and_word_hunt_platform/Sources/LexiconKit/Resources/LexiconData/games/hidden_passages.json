@@ -1,0 +1,224 @@
+{
+  "passages": [
+    {
+      "topic": "Nature",
+      "text": "Beneath old cedar pines, warm rain feeds the quiet mountain meadow while clear streams wind past limestone peaks.",
+      "targets": [
+        "OLD",
+        "PINE",
+        "RAIN",
+        "WIND",
+        "PEAK"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Early morning frost melts across coastal dunes as gentle ocean tides carve calm pools beside mossy rocks.",
+      "targets": [
+        "FROST",
+        "DUNE",
+        "TIDE",
+        "CALM",
+        "MOSS"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Inside each crystal prism, white solar light refracts through dense glass while planets trace elliptic orbits around stars.",
+      "targets": [
+        "PRISM",
+        "SOLAR",
+        "GLASS",
+        "ORBIT",
+        "STAR"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Curious scholars measure atomic mass, heat waves, and magnetic fields beneath silver observatory domes at dawn.",
+      "targets": [
+        "ATOM",
+        "MASS",
+        "WAVE",
+        "DOME",
+        "DAWN"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Roman stone arches guarded ancient trade roads while bronze bells rang over busy harbor markets and library scrolls.",
+      "targets": [
+        "ARCH",
+        "ROAD",
+        "BELL",
+        "HARBOR",
+        "SCROLL"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Medieval chroniclers lit brass lamps inside quiet abbeys to record treaties, sailing voyages, and royal crowns.",
+      "targets": [
+        "LAMP",
+        "TREATY",
+        "CROWN",
+        "SAIL",
+        "BOOK"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Playful river otters glide past heron nests while gray whales dive deep beneath cold northern waves at dusk.",
+      "targets": [
+        "OTTER",
+        "NEST",
+        "WHALE",
+        "WAVE",
+        "DUSK"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Swift canyon falcons soar above grazing bison herds as timber wolves prowl quietly along pine ridges.",
+      "targets": [
+        "FALCON",
+        "BISON",
+        "WOLF",
+        "PINE",
+        "RIDGE"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Autumn maples glow beside a cedar cabin where stitched quilts warm tired hikers resting along the desert canyon trail.",
+      "targets": [
+        "MAPLE",
+        "CABIN",
+        "QUILT",
+        "CANYON",
+        "TRAIL"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Evening jazz drifted from the harbor diner while steel rails carried passengers across vast golden prairie towns.",
+      "targets": [
+        "JAZZ",
+        "HARBOR",
+        "DINER",
+        "RAIL",
+        "PRAIRIE"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "String violins echoed softly across the cobbled plaza while canal barges glided past an ancient stone abbey and bistro.",
+      "targets": [
+        "VIOLIN",
+        "PLAZA",
+        "CANAL",
+        "ABBEY",
+        "BISTRO"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Snowy alpine peaks towered over deep blue fjords as evening travelers gathered inside Vienna halls for waltzes and opera.",
+      "targets": [
+        "ALPINE",
+        "FJORD",
+        "WALTZ",
+        "OPERA",
+        "ARCH"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Quiet lotus ponds mirror wooden temple eaves while warm jade tea steeps beneath slender bamboo groves in Kyoto.",
+      "targets": [
+        "LOTUS",
+        "TEMPLE",
+        "JADE",
+        "BAMBOO",
+        "KYOTO"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Lush monsoon rains water hillside rice paddies before glowing coral lagoons frame every silk harbor.",
+      "targets": [
+        "MONSOON",
+        "RICE",
+        "CORAL",
+        "SILK",
+        "HARBOR"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Herds of striped zebra gather near a shady acacia oasis while steady village drums echo down the Nile delta.",
+      "targets": [
+        "ZEBRA",
+        "ACACIA",
+        "OASIS",
+        "DRUM",
+        "NILE"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Morning safari guides track proud savanna lions past ancient baobab trunks beneath wide Sahara skies.",
+      "targets": [
+        "SAFARI",
+        "SAVANNA",
+        "LION",
+        "BAOBAB",
+        "SAHARA"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Graceful condors soar over wooly llamas along high Andes ridges above forested Amazon valleys.",
+      "targets": [
+        "CONDOR",
+        "LLAMA",
+        "ANDES",
+        "AMAZON",
+        "MAIZE"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Bright street fiesta lanterns glow with lively samba drums as cacao beans roast across warm plaza stalls.",
+      "targets": [
+        "FIESTA",
+        "SAMBA",
+        "CACAO",
+        "PLAZA",
+        "SALSA"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Merchant camels cross crescent golden dunes carrying saffron, cedar chest spices, and warm amber into vaulted bazaars.",
+      "targets": [
+        "CAMEL",
+        "DUNE",
+        "SAFFRON",
+        "CEDAR",
+        "BAZAAR"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Starlit desert caravans unpack glazed mosaic lanterns and sweet palm dates beside quiet oasis springs.",
+      "targets": [
+        "DESERT",
+        "CARAVAN",
+        "MOSAIC",
+        "DATE",
+        "SPICE"
+      ]
+    }
+  ]
+}

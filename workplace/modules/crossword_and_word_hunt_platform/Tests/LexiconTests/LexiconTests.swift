@@ -3,7 +3,7 @@ import Testing
 @testable import LexiconKit
 @testable import LexiconUI
 
-@Suite("LexiconForge Core & ADA Invariants")
+@Suite("LexiconForge Core & ADA Invariants", .serialized)
 struct LexiconTests {
     @Test("Catalog includes 25 distinct copyright-safe games (17 Free + 8 Pro) without trademarked brands")
     func catalogIntegrity() {
@@ -296,5 +296,51 @@ struct LexiconTests {
         // 4. Verify all global themes & TestTierMode enum cases exist
         #expect(LexiconBoardTheme.allCases.count == 8)
         #expect(LexiconTestTierMode.allCases.count == 3)
+    }
+
+    @Test("Externalized JSON asset packs load from Bundle.module and support runtime drop-in enrichment")
+    func externalizedAssetsAndEnrichment() throws {
+        #expect(LexiconAssetLoader.bundledDataDirectory() != nil)
+        let content = CleanRoomLexicon.shared.content
+        #expect(content.clues.count >= 100)
+        #expect(content.stories.count >= 10)
+        #expect(content.rebusRiddles.count >= 20)
+        #expect(content.wordLadders.count == 5)
+        #expect(content.templatesByDifficulty.count == 3)
+
+        let tmpRoot = FileManager.default.temporaryDirectory.appendingPathComponent("LexiconEnrichTest-\(UUID().uuidString)", isDirectory: true)
+        let cluesDir = tmpRoot.appendingPathComponent("clues", isDirectory: true)
+        let vocabDir = tmpRoot.appendingPathComponent("vocabulary", isDirectory: true)
+        try FileManager.default.createDirectory(at: cluesDir, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: vocabDir, withIntermediateDirectories: true)
+        defer {
+            CleanRoomLexicon.shared.resetToBundledContent(includeDefaultExternal: false)
+            try? FileManager.default.removeItem(at: tmpRoot)
+        }
+
+        let customClueJSON = """
+        {
+          "topic": "Science",
+          "entries": [
+            {
+              "answer": "QUASAR",
+              "straightClue": "Luminous active galactic nucleus powered by a black hole",
+              "crypticClue": "Distant starlike beacon at deep cosmos (6)",
+              "category": "Science"
+            }
+          ]
+        }
+        """
+        let customVocabJSON = """
+        { "custom_expansion": ["NEBULA", "PHOTON"] }
+        """
+        try customClueJSON.write(to: cluesDir.appendingPathComponent("custom_space.json"), atomically: true, encoding: .utf8)
+        try customVocabJSON.write(to: vocabDir.appendingPathComponent("space_words.json"), atomically: true, encoding: .utf8)
+
+        #expect(!CleanRoomLexicon.shared.isValidWord("QUASAR"))
+        CleanRoomLexicon.shared.enrichFromExternalDirectory(tmpRoot)
+        #expect(CleanRoomLexicon.shared.isValidWord("QUASAR"))
+        #expect(CleanRoomLexicon.shared.isValidWord("NEBULA"))
+        #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "QUASAR" })
     }
 }

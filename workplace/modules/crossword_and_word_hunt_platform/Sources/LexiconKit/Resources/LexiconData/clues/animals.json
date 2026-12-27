@@ -1,0 +1,107 @@
+{
+  "topic": "Animals",
+  "entries": [
+    {
+      "answer": "SONG",
+      "straightClue": "Dawn chorus melody from a thrush",
+      "crypticClue": "Tune heard at morning chorus (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BIRD",
+      "straightClue": "Feathered vertebrate built for flight",
+      "crypticClue": "Winged visitor atop garden perch (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "REPTILE",
+      "straightClue": "Cold-blooded scaled creature like a tortoise",
+      "crypticClue": "Peril set inside tee for scaled animal (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LONE",
+      "straightClue": "Solitary wolf roaming an alpine ridge",
+      "crypticClue": "Noel turned around for solitary (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HAIR",
+      "straightClue": "Mammalian keratin filaments for warmth",
+      "crypticClue": "Coarse coat insulating tundra mammals (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ODOR",
+      "straightClue": "Scent trail tracked swiftly by bloodhounds",
+      "crypticClue": "Door reshaped for lingering forest scent (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "REAR",
+      "straightClue": "Nurture young cubs or hind quarters",
+      "crypticClue": "Raise wildlife offspring safely (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BASS",
+      "straightClue": "Freshwater fish inhabiting clear rocky lakes",
+      "crypticClue": "Deep-toned reef and lake swimmer (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ROAR",
+      "straightClue": "Low-frequency territorial call of African lions",
+      "crypticClue": "Savanna thunder heard miles away (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "RUN",
+      "straightClue": "Salmon migration upstream to mountain spawning beds",
+      "crypticClue": "Rapid sprint or spawning journey (3)",
+      "category": "Animals"
+    },
+    {
+      "answer": "GNAWER",
+      "straightClue": "Rodent like a beaver or porcupine with chiseling incisors",
+      "crypticClue": "Wood-chewing mammal felling river aspens (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "NEST",
+      "straightClue": "Woven twig cradle built high by ospreys",
+      "crypticClue": "Sent back cleanly for bird habitat (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WADE",
+      "straightClue": "Step carefully through shallow tidal flats",
+      "crypticClue": "Forage beside herons in marshland (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "OTTER",
+      "straightClue": "Playful aquatic mammal cracking shells with stones",
+      "crypticClue": "River swimmer resting among kelp (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "EAGLE",
+      "straightClue": "Soaring raptor scanning canyon thermals",
+      "crypticClue": "Keen-eyed sovereign bird of peaks (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WHALE",
+      "straightClue": "Deep-diving marine cetacean singing across oceans",
+      "crypticClue": "Ocean giant navigating magnetic poles (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "FALCON",
+      "straightClue": "Swift bird of prey capable of high-speed stoops",
+      "crypticClue": "Winged hunter perched on basalt cliffs (6)",
+      "category": "Animals"
+    }
+  ]
+}

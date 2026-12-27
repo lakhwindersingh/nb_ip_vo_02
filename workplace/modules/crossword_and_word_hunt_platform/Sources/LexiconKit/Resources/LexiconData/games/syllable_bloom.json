@@ -1,0 +1,114 @@
+{
+  "presets": [
+    {
+      "topic": "Nature",
+      "words": [
+        { "word": "MAPLE", "parts": ["MA", "PLE"] },
+        { "word": "CANOPY", "parts": ["CA", "NO", "PY"] },
+        { "word": "FOREST", "parts": ["FOR", "EST"] },
+        { "word": "MEADOW", "parts": ["MEA", "DOW"] },
+        { "word": "WATERFALL", "parts": ["WA", "TER", "FALL"] },
+        { "word": "SUNFLOWER", "parts": ["SUN", "FLOW", "ER"] }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        { "word": "OTTER", "parts": ["OT", "TER"] },
+        { "word": "EAGLE", "parts": ["EA", "GLE"] },
+        { "word": "FALCON", "parts": ["FAL", "CON"] },
+        { "word": "REPTILE", "parts": ["REP", "TILE"] },
+        { "word": "BUTTERFLY", "parts": ["BUT", "TER", "FLY"] },
+        { "word": "DRAGONFLY", "parts": ["DRA", "GON", "FLY"] }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        { "word": "ORBIT", "parts": ["OR", "BIT"] },
+        { "word": "FOSSIL", "parts": ["FOS", "SIL"] },
+        { "word": "NEUTRON", "parts": ["NEU", "TRON"] },
+        { "word": "GALAXY", "parts": ["GA", "LAX", "Y"] },
+        { "word": "BIOLOGY", "parts": ["BI", "OLO", "GY"] },
+        { "word": "GEOLOGY", "parts": ["GE", "OLO", "GY"] }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        { "word": "CASTLE", "parts": ["CAS", "TLE"] },
+        { "word": "RELIC", "parts": ["RE", "LIC"] },
+        { "word": "EMPIRE", "parts": ["EM", "PIRE"] },
+        { "word": "HISTORY", "parts": ["HIS", "TO", "RY"] },
+        { "word": "MONARCH", "parts": ["MON", "ARCH"] },
+        { "word": "LANTERN", "parts": ["LAN", "TERN"] }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        { "word": "DINER", "parts": ["DI", "NER"] },
+        { "word": "CABIN", "parts": ["CA", "BIN"] },
+        { "word": "HARBOR", "parts": ["HAR", "BOR"] },
+        { "word": "CANYON", "parts": ["CAN", "YON"] },
+        { "word": "PRAIRIE", "parts": ["PRAI", "RIE"] },
+        { "word": "RAILROAD", "parts": ["RAIL", "ROAD"] }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        { "word": "ABBEY", "parts": ["AB", "BEY"] },
+        { "word": "PLAZA", "parts": ["PLA", "ZA"] },
+        { "word": "ALPINE", "parts": ["AL", "PINE"] },
+        { "word": "BISTRO", "parts": ["BIS", "TRO"] },
+        { "word": "VIOLIN", "parts": ["VI", "O", "LIN"] },
+        { "word": "SONATA", "parts": ["SO", "NA", "TA"] }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        { "word": "LOTUS", "parts": ["LO", "TUS"] },
+        { "word": "KYOTO", "parts": ["KYO", "TO"] },
+        { "word": "TEMPLE", "parts": ["TEM", "PLE"] },
+        { "word": "BAMBOO", "parts": ["BAM", "BOO"] },
+        { "word": "PAGODA", "parts": ["PA", "GO", "DA"] },
+        { "word": "KIMONO", "parts": ["KI", "MO", "NO"] }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        { "word": "ZEBRA", "parts": ["ZE", "BRA"] },
+        { "word": "DELTA", "parts": ["DEL", "TA"] },
+        { "word": "RHINO", "parts": ["RHI", "NO"] },
+        { "word": "SAFARI", "parts": ["SA", "FA", "RI"] },
+        { "word": "SAHARA", "parts": ["SA", "HA", "RA"] },
+        { "word": "SAVANNA", "parts": ["SA", "VAN", "NA"] }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        { "word": "LLAMA", "parts": ["LLA", "MA"] },
+        { "word": "CONDOR", "parts": ["CON", "DOR"] },
+        { "word": "SALSA", "parts": ["SAL", "SA"] },
+        { "word": "FIESTA", "parts": ["FI", "ES", "TA"] },
+        { "word": "AMAZON", "parts": ["AM", "A", "ZON"] },
+        { "word": "CACAO", "parts": ["CA", "CA", "O"] }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        { "word": "CAMEL", "parts": ["CA", "MEL"] },
+        { "word": "AMBER", "parts": ["AM", "BER"] },
+        { "word": "CEDAR", "parts": ["CE", "DAR"] },
+        { "word": "BAZAAR", "parts": ["BA", "ZAAR"] },
+        { "word": "MOSAIC", "parts": ["MO", "SA", "IC"] },
+        { "word": "CARAVAN", "parts": ["CAR", "A", "VAN"] }
+      ]
+    }
+  ]
+}

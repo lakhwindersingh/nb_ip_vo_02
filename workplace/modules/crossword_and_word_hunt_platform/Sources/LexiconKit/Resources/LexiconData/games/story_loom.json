@@ -1,0 +1,384 @@
+{
+  "stories": [
+    {
+      "topic": "Nature",
+      "title": "Morning in the Cedar Valley",
+      "segments": [
+        "At ",
+        ", warm silver mist drifted above the quiet ",
+        " while cool spring ",
+        " sparkled on tall ",
+        " needles beside the mountain ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "DAWN",
+          "hint": "First light of day"
+        },
+        {
+          "word": "LAKE",
+          "hint": "Inland fresh water"
+        },
+        {
+          "word": "RAIN",
+          "hint": "Droplets from sky"
+        },
+        {
+          "word": "PINE",
+          "hint": "Evergreen tree"
+        },
+        {
+          "word": "PEAK",
+          "hint": "High summit"
+        }
+      ],
+      "decoys": [
+        "SAND",
+        "WAVE"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "Guardians of the Riverbend",
+      "segments": [
+        "A playful ",
+        " splashed near the reeds while an ",
+        " circled high over the canyon, watching a gray ",
+        " breach far out among oceanic ",
+        " before a thrush sang at ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "OTTER",
+          "hint": "River mammal"
+        },
+        {
+          "word": "EAGLE",
+          "hint": "Soaring raptor"
+        },
+        {
+          "word": "WHALE",
+          "hint": "Giant ocean swimmer"
+        },
+        {
+          "word": "WAVE",
+          "hint": "Rolling sea swell"
+        },
+        {
+          "word": "DAWN",
+          "hint": "Sunrise hour"
+        }
+      ],
+      "decoys": [
+        "FOX",
+        "OWL"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "Inside the Sunlight Lab",
+      "segments": [
+        "Light streamed through a crystal ",
+        " onto curved laboratory ",
+        ", showing how each ",
+        " orbits its distant ",
+        " across a spinning ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PRISM",
+          "hint": "Light-splitting wedge"
+        },
+        {
+          "word": "GLASS",
+          "hint": "Clear silica lens"
+        },
+        {
+          "word": "ATOM",
+          "hint": "Tiny matter unit"
+        },
+        {
+          "word": "STAR",
+          "hint": "Glowing sun"
+        },
+        {
+          "word": "GALAXY",
+          "hint": "Billions of stars"
+        }
+      ],
+      "decoys": [
+        "MOON",
+        "HEAT"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "Letters by Brass Lantern",
+      "segments": [
+        "Beneath a curved Roman ",
+        ", a chronicler lit a warm brass ",
+        " to open an old bound ",
+        " describing how the bronze ",
+        " once rang to guard a royal ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "ARCH",
+          "hint": "Curved stone span"
+        },
+        {
+          "word": "LAMP",
+          "hint": "Warm desk light"
+        },
+        {
+          "word": "BOOK",
+          "hint": "Bound volume"
+        },
+        {
+          "word": "BELL",
+          "hint": "Chime tower instrument"
+        },
+        {
+          "word": "CROWN",
+          "hint": "Monarch emblem"
+        }
+      ],
+      "decoys": [
+        "RELIC",
+        "ROAD"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "Autumn Across the Plains",
+      "segments": [
+        "Crimson ",
+        " trees framed a cedar ",
+        " where a cozy ",
+        " kept travelers warm before boarding the steel ",
+        " bound for the red-rock ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MAPLE",
+          "hint": "Syrup leaf tree"
+        },
+        {
+          "word": "CABIN",
+          "hint": "Cozy log home"
+        },
+        {
+          "word": "QUILT",
+          "hint": "Stitched patchwork blanket"
+        },
+        {
+          "word": "RAIL",
+          "hint": "Steel train track"
+        },
+        {
+          "word": "CANYON",
+          "hint": "Deep western gorge"
+        }
+      ],
+      "decoys": [
+        "BARN",
+        "DINER"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "Evening on the Plaza",
+      "segments": [
+        "A graceful ",
+        " echoed softly past a ",
+        " terrace while a gentle boat glided along the stone ",
+        " toward an ancient ",
+        " bathed in ",
+        " mountain light."
+      ],
+      "answers": [
+        {
+          "word": "VIOLIN",
+          "hint": "Four-string instrument"
+        },
+        {
+          "word": "CAFE",
+          "hint": "Sidewalk coffee table"
+        },
+        {
+          "word": "CANAL",
+          "hint": "Historic city waterway"
+        },
+        {
+          "word": "ABBEY",
+          "hint": "Quiet stone cloister"
+        },
+        {
+          "word": "ALPINE",
+          "hint": "High mountain air"
+        }
+      ],
+      "decoys": [
+        "OPERA",
+        "PLAZA"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "Lanterns by the Lotus Pond",
+      "segments": [
+        "In old ",
+        ", warm scented ",
+        " steamed inside a quiet wooden ",
+        " while a floating pink ",
+        " glowed beneath emerald ",
+        " leaves."
+      ],
+      "answers": [
+        {
+          "word": "KYOTO",
+          "hint": "Historic temple city"
+        },
+        {
+          "word": "CHAI",
+          "hint": "Spiced tea pour"
+        },
+        {
+          "word": "TEMPLE",
+          "hint": "Shrine sanctuary"
+        },
+        {
+          "word": "LOTUS",
+          "hint": "Floating pond bloom"
+        },
+        {
+          "word": "BAMBOO",
+          "hint": "Tall hollow grass"
+        }
+      ],
+      "decoys": [
+        "JADE",
+        "SILK"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Dawn Over the Savanna",
+      "segments": [
+        "A herd of striped ",
+        " rested beside a cool palm ",
+        " near the broad ",
+        " river while a proud ",
+        " watched beneath flat-topped ",
+        " branches."
+      ],
+      "answers": [
+        {
+          "word": "ZEBRA",
+          "hint": "Striped savanna grazer"
+        },
+        {
+          "word": "OASIS",
+          "hint": "Desert spring grove"
+        },
+        {
+          "word": "NILE",
+          "hint": "Great African river"
+        },
+        {
+          "word": "LION",
+          "hint": "Maned grassland cat"
+        },
+        {
+          "word": "ACACIA",
+          "hint": "Umbrella savanna tree"
+        }
+      ],
+      "decoys": [
+        "DRUM",
+        "DELTA"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "High Above the Cloud Valley",
+      "segments": [
+        "A woolly ",
+        " followed a steep trail along the rocky ",
+        " while a giant ",
+        " circled toward the green ",
+        " canopy before evening plaza ",
+        " began."
+      ],
+      "answers": [
+        {
+          "word": "LLAMA",
+          "hint": "Woolly Andean pack animal"
+        },
+        {
+          "word": "ANDES",
+          "hint": "South American peak chain"
+        },
+        {
+          "word": "CONDOR",
+          "hint": "High mountain glider"
+        },
+        {
+          "word": "AMAZON",
+          "hint": "Vast tropical basin"
+        },
+        {
+          "word": "SAMBA",
+          "hint": "Carnival street rhythm"
+        }
+      ],
+      "decoys": [
+        "SALSA",
+        "CACAO"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "Starlight at the Vaulted Bazaar",
+      "segments": [
+        "Patient ",
+        " trains stepped down golden ",
+        " carrying sweet dates and ",
+        " toward a lantern-lit ",
+        " paved in glazed courtyard ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CAMEL",
+          "hint": "Resilient desert traveler"
+        },
+        {
+          "word": "DUNE",
+          "hint": "Shifting sand ridge"
+        },
+        {
+          "word": "SAFFRON",
+          "hint": "Crimson spice threads"
+        },
+        {
+          "word": "BAZAAR",
+          "hint": "Vaulted merchant arcade"
+        },
+        {
+          "word": "MOSAIC",
+          "hint": "Glazed tile pattern"
+        }
+      ],
+      "decoys": [
+        "CEDAR",
+        "AMBER"
+      ]
+    }
+  ]
+}

@@ -120,55 +120,26 @@ public struct ThemePathWeaveState: Codable, Sendable {
     public var won: Bool = false
 
     public static func make(stage: Int, topic: LexiconTopicPack = .all) -> ThemePathWeaveState {
-        // 4x5 = 20 cells tiled completely by 4 thematic words of 5 letters across Nature, Science, History & Animals
-        let themes: [(String, [String], String)] = {
-            switch topic {
-            case .nature:
-                return [("Nature Biome", ["STONE", "PLANT", "ELDER", "ADORE"], "BIOME")]
-            case .science:
-                return [("Optical Physics", ["PRISM", "ORBIT", "SENSE", "GLASS"], "PHYSICS")]
-            case .history:
-                return [("Royal Chronicle", ["CROWN", "RELIC", "CATER", "SERVE"], "HISTORY")]
-            case .animals:
-                return [("Wild Fauna", ["OTTER", "EAGLE", "WHALE", "HEART"], "ANIMALS")]
-            case .americana:
-                return [("Americana Road", ["CABIN", "TRAIL", "MAPLE", "QUILT"], "AMERICA")]
-            case .europe:
-                return [("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE")]
-            case .asiaPacific:
-                return [("Eastern Gardens", ["LOTUS", "KYOTO", "CORAL", "RIVER"], "PACIFIC")]
-            case .africa:
-                return [("Savanna Expedition", ["OASIS", "ZEBRA", "DELTA", "RHINO"], "SAFARI")]
-            case .latinAmerica:
-                return [("Andean Fiesta", ["ANDES", "LLAMA", "SALSA", "TANGO"], "FIESTA")]
-            case .silkRoad:
-                return [("Caravan Trail", ["SPICE", "AMBER", "CEDAR", "CAMEL"], "BAZAAR")]
-            case .all:
-                return [
-                    ("Nature Walk", ["STONE", "HEART", "LIGHT", "PLANT"], "NATURE"),
-                    ("Optical Physics", ["PRISM", "ORBIT", "SENSE", "GLASS"], "SCIENCE"),
-                    ("Americana Road", ["CABIN", "TRAIL", "MAPLE", "QUILT"], "AMERICA"),
-                    ("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE"),
-                    ("Eastern Gardens", ["LOTUS", "KYOTO", "CORAL", "RIVER"], "PACIFIC"),
-                    ("Savanna Expedition", ["OASIS", "ZEBRA", "DELTA", "RHINO"], "SAFARI")
-                ]
-            }
-        }()
-        let pick = themes[abs(stage - 1) % themes.count]
+        // 4x5 = 20 cells tiled completely by 4 thematic 5-letter words sourced from `games/word_hunt_presets.json`.
+        let weaveMap = CleanRoomLexicon.shared.content.themeWeaves
+        let list = weaveMap[topic.rawValue] ?? weaveMap[LexiconTopicPack.all.rawValue] ?? []
+        let pick = list.isEmpty
+            ? LexiconThemeWeaveData(themeName: "Nature Walk", words: ["STONE", "HEART", "LIGHT", "PLANT"], anchorWord: "NATURE")
+            : list[abs(stage - 1) % list.count]
         var g = Array(repeating: Array(repeating: "", count: 5), count: 4)
-        for (r, word) in pick.1.enumerated() {
+        for (r, word) in pick.words.prefix(4).enumerated() {
             let chars = Array(word).map(String.init)
-            for c in 0..<5 {
+            for c in 0..<min(5, chars.count) {
                 let col = r.isMultiple(of: 2) ? c : (4 - c)
                 g[r][col] = chars[c]
             }
         }
         return ThemePathWeaveState(
             stage: stage,
-            themeName: pick.0,
+            themeName: pick.themeName,
             grid: g,
-            targetWords: pick.1,
-            anchorWord: pick.2
+            targetWords: Array(pick.words.prefix(4)),
+            anchorWord: pick.anchorWord
         )
     }
 
@@ -288,35 +259,18 @@ public struct TargetWheelState: Codable, Sendable {
     public var won: Bool = false
 
     public static func make(stage: Int, topic: LexiconTopicPack = .all) -> TargetWheelState {
-        let wheels: [(String, [String])] = {
-            switch topic {
-            case .nature: return [("E", ["G", "A", "R", "D", "N", "S"]), ("A", ["M", "E", "D", "O", "W", "L"])]
-            case .science: return [("I", ["S", "L", "V", "E", "R", "T"]), ("O", ["B", "R", "I", "D", "G", "E"])]
-            case .history: return [("O", ["B", "R", "I", "D", "G", "E"]), ("A", ["H", "R", "B", "O", "R", "S"])]
-            case .animals: return [("E", ["G", "A", "R", "D", "N", "S"]), ("O", ["H", "R", "B", "A", "S", "L"])]
-            case .americana: return [("A", ["H", "R", "B", "O", "R", "S"]), ("E", ["M", "A", "P", "L", "S", "T"])]
-            case .europe: return [("L", ["A", "P", "I", "N", "E", "S"]), ("O", ["V", "I", "L", "N", "S", "E"])]
-            case .asiaPacific: return [("E", ["T", "M", "P", "L", "A", "S"]), ("O", ["C", "R", "A", "L", "S", "T"])]
-            case .africa: return [("A", ["S", "F", "R", "I", "L", "N"]), ("O", ["L", "I", "N", "S", "E", "T"])]
-            case .latinAmerica: return [("A", ["M", "I", "Z", "E", "S", "T"]), ("O", ["C", "N", "D", "R", "S", "E"])]
-            case .silkRoad: return [("E", ["D", "S", "R", "T", "A", "L"]), ("A", ["C", "M", "E", "L", "S", "T"])]
-            case .all:
-                return [
-                    ("E", ["G", "A", "R", "D", "N", "S"]),
-                    ("O", ["B", "R", "I", "D", "G", "E"]),
-                    ("A", ["H", "R", "B", "O", "R", "S"]),
-                    ("I", ["S", "L", "V", "E", "R", "T"])
-                ]
-            }
-        }()
-        let pick = wheels[abs(stage - 1) % wheels.count]
-        let allowed = Set([pick.0] + pick.1)
+        let wheelMap = CleanRoomLexicon.shared.content.targetWheels
+        let wheels = wheelMap[topic.rawValue] ?? wheelMap[LexiconTopicPack.all.rawValue] ?? []
+        let pick = wheels.isEmpty
+            ? LexiconTargetWheelData(center: "E", outer: ["G", "A", "R", "D", "N", "S"])
+            : wheels[abs(stage - 1) % wheels.count]
+        let allowed = Set([pick.center] + pick.outer)
         let available = CleanRoomLexicon.shared.dictionaryWords.filter { w in
-            w.count >= 4 && w.contains(pick.0) && w.allSatisfy { allowed.contains(String($0)) }
+            w.count >= 4 && w.contains(pick.center) && w.allSatisfy { allowed.contains(String($0)) }
         }.count
         let desired = 4 + min(4, stage / 2)
         let target = max(1, min(desired, available))
-        return TargetWheelState(stage: stage, centerLetter: pick.0, outerLetters: pick.1, targetWordCount: target)
+        return TargetWheelState(stage: stage, centerLetter: pick.center, outerLetters: pick.outer, targetWordCount: target)
     }
 
     @discardableResult
@@ -347,15 +301,11 @@ public struct WordLadderState: Codable, Sendable {
     public var lastNotice: String?
 
     public static func make(stage: Int) -> WordLadderState {
-        let pairs: [(String, String)] = [
-            ("COLD", "WARM"),
-            ("WORD", "LOAD"),
-            ("MIND", "SONG"),
-            ("HAND", "BOAT"),
-            ("PINE", "LAKE")
-        ]
-        let pick = pairs[abs(stage - 1) % pairs.count]
-        return WordLadderState(stage: stage, startWord: pick.0, targetWord: pick.1, rungs: [pick.0])
+        let external = CleanRoomLexicon.shared.content.wordLadders
+        let pick = external.isEmpty
+            ? LexiconWordLadderPairData(start: "COLD", target: "WARM")
+            : external[abs(stage - 1) % external.count]
+        return WordLadderState(stage: stage, startWord: pick.start, targetWord: pick.target, rungs: [pick.start])
     }
 
     @discardableResult
@@ -406,18 +356,9 @@ public struct AnagramTwistState: Codable, Sendable {
     public var won: Bool = false
 
     public static func make(stage: Int, topic: LexiconTopicPack = .all) -> AnagramTwistState {
-        let racks: [String] = {
-            switch topic {
-            case .americana: return ["HARBOR", "MAPLES", "GARDEN"]
-            case .europe: return ["ALPINE", "BISTRO", "VIOLIN", "SONATA"]
-            case .asiaPacific: return ["TEMPLE", "ORCHARD", "SILVER"]
-            case .africa: return ["SAFARI", "ACACIA", "MEADOW"]
-            case .latinAmerica: return ["CONDOR", "AMAZON", "GARDEN"]
-            case .silkRoad: return ["DESERT", "MOSAIC", "BRIDGE"]
-            default: return ["GARDEN", "BRIDGE", "HARBOR", "ALPINE", "SILVER", "MEADOW"]
-            }
-        }()
-        let word = racks[abs(stage - 1) % racks.count]
+        let rackMap = CleanRoomLexicon.shared.content.anagramRacks
+        let racks = rackMap[topic.rawValue] ?? rackMap[LexiconTopicPack.all.rawValue] ?? ["GARDEN"]
+        let word = racks.isEmpty ? "GARDEN" : racks[abs(stage - 1) % racks.count]
         var letters = Array(word).map(String.init)
         var rng = LexiconSeedRNG(seed: UInt64(stage * 97 + 13))
         rng.shuffle(&letters)
@@ -468,8 +409,9 @@ public struct EndLinkChainState: Codable, Sendable {
     public var lastNotice: String?
 
     public static func make(stage: Int) -> EndLinkChainState {
-        let starters = ["STAR", "LAMP", "MOON", "BOOK", "WAVE"]
-        return EndLinkChainState(stage: stage, chain: [starters[abs(stage - 1) % starters.count]], targetLength: 5 + min(4, stage / 2))
+        let starters = CleanRoomLexicon.shared.content.endLinkStarters
+        let chosen = starters.isEmpty ? "STAR" : starters[abs(stage - 1) % starters.count]
+        return EndLinkChainState(stage: stage, chain: [chosen], targetLength: 5 + min(4, stage / 2))
     }
 
     public var requiredFirstLetter: String {
@@ -533,11 +475,11 @@ public struct PerimeterBoxState: Codable, Sendable {
     public var lastNotice: String?
 
     public static func make(stage: Int) -> PerimeterBoxState {
-        let presets: [[[String]]] = [
-            [["S", "M", "L"], ["T", "P", "N"], ["A", "E", "O"], ["R", "D", "K"]],
-            [["B", "C", "G"], ["R", "L", "W"], ["O", "I", "A"], ["D", "N", "T"]]
-        ]
-        return PerimeterBoxState(stage: stage, sides: presets[abs(stage - 1) % presets.count])
+        let presets = CleanRoomLexicon.shared.content.perimeterBoxes
+        let chosen = presets.isEmpty
+            ? [["S", "M", "L"], ["T", "P", "N"], ["A", "E", "O"], ["R", "D", "K"]]
+            : presets[abs(stage - 1) % presets.count]
+        return PerimeterBoxState(stage: stage, sides: chosen)
     }
 
     public func sideIndex(of letter: String) -> Int? {

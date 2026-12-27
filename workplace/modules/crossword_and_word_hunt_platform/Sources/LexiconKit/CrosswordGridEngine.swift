@@ -239,21 +239,8 @@ public struct CrosswordPuzzleState: Codable, Sendable {
             }
         }
 
-        let quote: String = {
-            switch topic {
-            case .nature: return "DEEP FORESTS NURTURE WILD RIVERS"
-            case .science: return "DISTANT STARS GUIDE CURIOUS MINDS"
-            case .history: return "ANCIENT SCROLLS PRESERVE HUMAN MEMORY"
-            case .animals: return "EAGLES SOAR ABOVE ROCKY CANYONS"
-            case .americana: return "MAPLE TRAILS LEAD ACROSS WIDE PRAIRIES"
-            case .europe: return "ALPINE VALLEYS ECHO WITH CLASSICAL MUSIC"
-            case .asiaPacific: return "QUIET TEMPLE GARDENS BLOSSOM BESIDE LOTUS PONDS"
-            case .africa: return "GOLDEN SAVANNAS ECHO WITH ANCIENT DRUMS"
-            case .latinAmerica: return "HIGH ANDEAN PEAKS WATCH OVER GREEN VALLEYS"
-            case .silkRoad: return "STARLIT CARAVANS CARRY SPICES ACROSS GOLDEN DUNES"
-            case .all: return "CURIOUS MINDS EXPLORE NATURE AND STARS"
-            }
-        }()
+        let quotes = CleanRoomLexicon.shared.content.quotesByTopic
+        let quote = quotes[topic.rawValue] ?? quotes[LexiconTopicPack.all.rawValue] ?? "CURIOUS MINDS EXPLORE NATURE AND STARS"
         return CrosswordPuzzleState(
             variant: variant,
             difficulty: difficulty,
@@ -488,86 +475,12 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         let grid: [String]
     }
 
-    /// Validated 180-degree symmetrical Beginner (5x5), Intermediate (7x7), and Expert (9x9) grids.
+    /// Symmetrical grids sourced externally from `games/crossword_templates.json`.
     private static func puzzleTemplates(for difficulty: LexiconDifficultyLevel) -> [Template] {
-        switch difficulty {
-        case .beginner:
-            return [
-                Template(grid: [
-                    "#CAST",
-                    "CATER",
-                    "ATONE",
-                    "SENSE",
-                    "TREE#"
-                ]),
-                Template(grid: [
-                    "#EAST",
-                    "ELDER",
-                    "ADORE",
-                    "SERVE",
-                    "TREE#"
-                ]),
-                Template(grid: [
-                    "GLASS",
-                    "LADEN",
-                    "ADORE",
-                    "SERVE",
-                    "SNEER"
-                ]),
-                Template(grid: [
-                    "#EAST",
-                    "ENTER",
-                    "ATONE",
-                    "SENSE",
-                    "TREE#"
-                ])
-            ]
-        case .intermediate:
-            return [
-                Template(grid: [
-                    "BRIG###",
-                    "LONE###",
-                    "OTTO###",
-                    "BIOLOGY",
-                    "###OGLE",
-                    "###GREW",
-                    "###YENS"
-                ]),
-                Template(grid: [
-                    "HUSH###",
-                    "ANTI###",
-                    "IDES###",
-                    "REPTILE",
-                    "###ODOR",
-                    "###REAR",
-                    "###YAMS"
-                ])
-            ]
-        case .expert:
-            return [
-                Template(grid: [
-                    "BASS#####",
-                    "ATOP#####",
-                    "ROAR#####",
-                    "EMPIRE###",
-                    "###NUT###",
-                    "###GNAWER",
-                    "#####LANE",
-                    "#####ODDS",
-                    "#####NEST"
-                ]),
-                Template(grid: [
-                    "BARE#####",
-                    "ATOM#####",
-                    "SOAP#####",
-                    "SPRING###",
-                    "###RUN###",
-                    "###ETALON",
-                    "#####WADE",
-                    "#####ENDS",
-                    "#####REST"
-                ])
-            ]
+        let external = CleanRoomLexicon.shared.content.templatesByDifficulty[difficulty.rawValue] ?? []
+        if !external.isEmpty {
+            return external.map { Template(grid: $0) }
         }
+        return [Template(grid: ["#CAST", "CATER", "ATONE", "SENSE", "TREE#"])]
     }
 }

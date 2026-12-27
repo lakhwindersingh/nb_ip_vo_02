@@ -1,0 +1,424 @@
+{
+  "banksByTopic": {
+    "Nature": [
+      {
+        "first": "STAR",
+        "second": "JAR",
+        "family": "-AR"
+      },
+      {
+        "first": "RAIN",
+        "second": "TRAIN",
+        "family": "-AIN"
+      },
+      {
+        "first": "LAKE",
+        "second": "CAKE",
+        "family": "-AKE"
+      },
+      {
+        "first": "PINE",
+        "second": "VINE",
+        "family": "-INE"
+      },
+      {
+        "first": "PEAK",
+        "second": "CREEK",
+        "family": "-EEK"
+      },
+      {
+        "first": "SAND",
+        "second": "LAND",
+        "family": "-AND"
+      },
+      {
+        "first": "WAVE",
+        "second": "CAVE",
+        "family": "-AVE"
+      },
+      {
+        "first": "SKY",
+        "second": "FLY",
+        "family": "-Y"
+      }
+    ],
+    "Science": [
+      {
+        "first": "LIGHT",
+        "second": "BRIGHT",
+        "family": "-IGHT"
+      },
+      {
+        "first": "SPACE",
+        "second": "RACE",
+        "family": "-ACE"
+      },
+      {
+        "first": "GLASS",
+        "second": "MASS",
+        "family": "-ASS"
+      },
+      {
+        "first": "GOLD",
+        "second": "COLD",
+        "family": "-OLD"
+      },
+      {
+        "first": "HEAT",
+        "second": "BEAT",
+        "family": "-EAT"
+      },
+      {
+        "first": "SPARK",
+        "second": "DARK",
+        "family": "-ARK"
+      },
+      {
+        "first": "WIRE",
+        "second": "FIRE",
+        "family": "-IRE"
+      },
+      {
+        "first": "BEAM",
+        "second": "STEAM",
+        "family": "-EAM"
+      }
+    ],
+    "Animals": [
+      {
+        "first": "OWL",
+        "second": "HOWL",
+        "family": "-OWL"
+      },
+      {
+        "first": "FOX",
+        "second": "BOX",
+        "family": "-OX"
+      },
+      {
+        "first": "WHALE",
+        "second": "SNAIL",
+        "family": "-ALE"
+      },
+      {
+        "first": "BEAR",
+        "second": "PEAR",
+        "family": "-EAR"
+      },
+      {
+        "first": "DUCK",
+        "second": "TRUCK",
+        "family": "-UCK"
+      },
+      {
+        "first": "BEE",
+        "second": "TREE",
+        "family": "-EE"
+      },
+      {
+        "first": "FROG",
+        "second": "LOG",
+        "family": "-OG"
+      },
+      {
+        "first": "SEAL",
+        "second": "WHEEL",
+        "family": "-EEL"
+      }
+    ],
+    "History": [
+      {
+        "first": "KING",
+        "second": "RING",
+        "family": "-ING"
+      },
+      {
+        "first": "CROWN",
+        "second": "TOWN",
+        "family": "-OWN"
+      },
+      {
+        "first": "FORT",
+        "second": "PORT",
+        "family": "-ORT"
+      },
+      {
+        "first": "BELL",
+        "second": "SHELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "ARCH",
+        "second": "MARCH",
+        "family": "-ARCH"
+      },
+      {
+        "first": "BOOK",
+        "second": "LOOK",
+        "family": "-OOK"
+      },
+      {
+        "first": "SHIP",
+        "second": "TRIP",
+        "family": "-IP"
+      },
+      {
+        "first": "SCROLL",
+        "second": "ROLL",
+        "family": "-OLL"
+      }
+    ],
+    "Americana": [
+      {
+        "first": "BARN",
+        "second": "YARN",
+        "family": "-ARN"
+      },
+      {
+        "first": "CORN",
+        "second": "HORN",
+        "family": "-ORN"
+      },
+      {
+        "first": "RAIL",
+        "second": "TRAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "QUILT",
+        "second": "BUILT",
+        "family": "-ILT"
+      },
+      {
+        "first": "PIE",
+        "second": "SKY",
+        "family": "-Y / -IE"
+      },
+      {
+        "first": "RANCH",
+        "second": "BRANCH",
+        "family": "-ANCH"
+      },
+      {
+        "first": "CAKE",
+        "second": "LAKE",
+        "family": "-AKE"
+      },
+      {
+        "first": "WEST",
+        "second": "BEST",
+        "family": "-EST"
+      }
+    ],
+    "Europe & Culture": [
+      {
+        "first": "LUTE",
+        "second": "FLUTE",
+        "family": "-UTE"
+      },
+      {
+        "first": "ROME",
+        "second": "DOME",
+        "family": "-OME"
+      },
+      {
+        "first": "PIER",
+        "second": "CHEER",
+        "family": "-EER"
+      },
+      {
+        "first": "SWISS",
+        "second": "BLISS",
+        "family": "-ISS"
+      },
+      {
+        "first": "STONE",
+        "second": "THRONE",
+        "family": "-ONE"
+      },
+      {
+        "first": "BREAD",
+        "second": "THREAD",
+        "family": "-EAD"
+      },
+      {
+        "first": "SONG",
+        "second": "LONG",
+        "family": "-ONG"
+      },
+      {
+        "first": "PARK",
+        "second": "LARK",
+        "family": "-ARK"
+      }
+    ],
+    "Asia & Pacific": [
+      {
+        "first": "SILK",
+        "second": "MILK",
+        "family": "-ILK"
+      },
+      {
+        "first": "JADE",
+        "second": "SHADE",
+        "family": "-ADE"
+      },
+      {
+        "first": "RICE",
+        "second": "SPICE",
+        "family": "-ICE"
+      },
+      {
+        "first": "CHAI",
+        "second": "SKY",
+        "family": "-I / -Y"
+      },
+      {
+        "first": "GONG",
+        "second": "SONG",
+        "family": "-ONG"
+      },
+      {
+        "first": "TEA",
+        "second": "SEA",
+        "family": "-EA"
+      },
+      {
+        "first": "BAY",
+        "second": "RAY",
+        "family": "-AY"
+      },
+      {
+        "first": "COVE",
+        "second": "GROVE",
+        "family": "-OVE"
+      }
+    ],
+    "Africa & Safari": [
+      {
+        "first": "NILE",
+        "second": "SMILE",
+        "family": "-ILE"
+      },
+      {
+        "first": "DRUM",
+        "second": "PLUM",
+        "family": "-UM"
+      },
+      {
+        "first": "SAND",
+        "second": "LAND",
+        "family": "-AND"
+      },
+      {
+        "first": "ROAR",
+        "second": "SOAR",
+        "family": "-OAR"
+      },
+      {
+        "first": "PLAIN",
+        "second": "RAIN",
+        "family": "-AIN"
+      },
+      {
+        "first": "HERD",
+        "second": "BIRD",
+        "family": "-IRD"
+      },
+      {
+        "first": "SUN",
+        "second": "RUN",
+        "family": "-UN"
+      },
+      {
+        "first": "DAWN",
+        "second": "LAWN",
+        "family": "-AWN"
+      }
+    ],
+    "Latin America": [
+      {
+        "first": "MAIZE",
+        "second": "GAZE",
+        "family": "-AZE"
+      },
+      {
+        "first": "COAST",
+        "second": "TOAST",
+        "family": "-OAST"
+      },
+      {
+        "first": "PEAK",
+        "second": "CREEK",
+        "family": "-EEK"
+      },
+      {
+        "first": "GOLD",
+        "second": "OLD",
+        "family": "-OLD"
+      },
+      {
+        "first": "TRAIL",
+        "second": "SAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "HEAT",
+        "second": "BEAT",
+        "family": "-EAT"
+      },
+      {
+        "first": "LINE",
+        "second": "VINE",
+        "family": "-INE"
+      },
+      {
+        "first": "GREEN",
+        "second": "QUEEN",
+        "family": "-EEN"
+      }
+    ],
+    "Silk Road & Oasis": [
+      {
+        "first": "DUNE",
+        "second": "MOON",
+        "family": "-OON"
+      },
+      {
+        "first": "DATE",
+        "second": "GATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "AMBER",
+        "second": "CAMBER",
+        "family": "-AMBER"
+      },
+      {
+        "first": "TILE",
+        "second": "MILE",
+        "family": "-ILE"
+      },
+      {
+        "first": "SILK",
+        "second": "MILK",
+        "family": "-ILK"
+      },
+      {
+        "first": "GEM",
+        "second": "STEM",
+        "family": "-EM"
+      },
+      {
+        "first": "LAMP",
+        "second": "CAMP",
+        "family": "-AMP"
+      },
+      {
+        "first": "STAR",
+        "second": "JAR",
+        "family": "-AR"
+      }
+    ]
+  }
+}

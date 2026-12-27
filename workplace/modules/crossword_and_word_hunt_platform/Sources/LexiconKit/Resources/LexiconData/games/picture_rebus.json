@@ -1,0 +1,211 @@
+{
+  "riddles": [
+    {
+      "leftEmoji": "☀️",
+      "leftLabel": "SUN",
+      "rightEmoji": "🌸",
+      "rightLabel": "FLOWER",
+      "answer": "SUNFLOWER",
+      "category": "Nature",
+      "riddleHint": "Golden bloom that turns toward midday light"
+    },
+    {
+      "leftEmoji": "🌧️",
+      "leftLabel": "RAIN",
+      "rightEmoji": "🎀",
+      "rightLabel": "BOW",
+      "answer": "RAINBOW",
+      "category": "Nature",
+      "riddleHint": "Colorful sky arc shining after spring showers"
+    },
+    {
+      "leftEmoji": "⭐",
+      "leftLabel": "STAR",
+      "rightEmoji": "🐟",
+      "rightLabel": "FISH",
+      "answer": "STARFISH",
+      "category": "Animals",
+      "riddleHint": "Five-armed ocean creature on tidal rocks"
+    },
+    {
+      "leftEmoji": "🔥",
+      "leftLabel": "FIRE",
+      "rightEmoji": "🪰",
+      "rightLabel": "FLY",
+      "answer": "FIREFLY",
+      "category": "Animals",
+      "riddleHint": "Warm summer meadow beetle glowing at dusk"
+    },
+    {
+      "leftEmoji": "🍯",
+      "leftLabel": "HONEY",
+      "rightEmoji": "🐝",
+      "rightLabel": "BEE",
+      "answer": "HONEYBEE",
+      "category": "Animals",
+      "riddleHint": "Pollinating hive worker carrying nectar"
+    },
+    {
+      "leftEmoji": "💧",
+      "leftLabel": "WATER",
+      "rightEmoji": "🍂",
+      "rightLabel": "FALL",
+      "answer": "WATERFALL",
+      "category": "Nature",
+      "riddleHint": "Mountain stream plunging cleanly over stone cliffs"
+    },
+    {
+      "leftEmoji": "🌲",
+      "leftLabel": "PINE",
+      "rightEmoji": "🍦",
+      "rightLabel": "CONE",
+      "answer": "PINECONE",
+      "category": "Nature",
+      "riddleHint": "Woody evergreen seed vessel on forest floor"
+    },
+    {
+      "leftEmoji": "🌕",
+      "leftLabel": "MOON",
+      "rightEmoji": "💡",
+      "rightLabel": "LIGHT",
+      "answer": "MOONLIGHT",
+      "category": "Science",
+      "riddleHint": "Reflected solar glow illuminating night skies"
+    },
+    {
+      "leftEmoji": "📚",
+      "leftLabel": "BOOK",
+      "rightEmoji": "🐛",
+      "rightLabel": "WORM",
+      "answer": "BOOKWORM",
+      "category": "History",
+      "riddleHint": "Avid library reader who devours every volume"
+    },
+    {
+      "leftEmoji": "🌊",
+      "leftLabel": "SEA",
+      "rightEmoji": "🐚",
+      "rightLabel": "SHELL",
+      "answer": "SEASHELL",
+      "category": "Animals",
+      "riddleHint": "Calcium spiral home washed softly onto sand"
+    },
+    {
+      "leftEmoji": "🔵",
+      "leftLabel": "BLUE",
+      "rightEmoji": "🐦",
+      "rightLabel": "BIRD",
+      "answer": "BLUEBIRD",
+      "category": "Animals",
+      "riddleHint": "Bright sky-colored songbird of North American orchards"
+    },
+    {
+      "leftEmoji": "💡",
+      "leftLabel": "LIGHT",
+      "rightEmoji": "🏠",
+      "rightLabel": "HOUSE",
+      "answer": "LIGHTHOUSE",
+      "category": "Americana",
+      "riddleHint": "Coastal beacon guiding ships safely to harbor"
+    },
+    {
+      "leftEmoji": "🚂",
+      "leftLabel": "RAIL",
+      "rightEmoji": "🛣️",
+      "rightLabel": "ROAD",
+      "answer": "RAILROAD",
+      "category": "Americana",
+      "riddleHint": "Steel track network uniting historic frontier towns"
+    },
+    {
+      "leftEmoji": "🌽",
+      "leftLabel": "CORN",
+      "rightEmoji": "🍞",
+      "rightLabel": "BREAD",
+      "answer": "CORNBREAD",
+      "category": "Americana",
+      "riddleHint": "Warm golden skillet loaf baked at family suppers"
+    },
+    {
+      "leftEmoji": "⛺",
+      "leftLabel": "CAMP",
+      "rightEmoji": "🔥",
+      "rightLabel": "FIRE",
+      "answer": "CAMPFIRE",
+      "category": "Americana",
+      "riddleHint": "Crackling outdoor hearth beneath clear starry skies"
+    },
+    {
+      "leftEmoji": "🧈",
+      "leftLabel": "BUTTER",
+      "rightEmoji": "🪰",
+      "rightLabel": "FLY",
+      "answer": "BUTTERFLY",
+      "category": "Nature",
+      "riddleHint": "Four-winged garden pollinator dancing over clover"
+    },
+    {
+      "leftEmoji": "❄️",
+      "leftLabel": "SNOW",
+      "rightEmoji": "⚽",
+      "rightLabel": "BALL",
+      "answer": "SNOWBALL",
+      "category": "Nature",
+      "riddleHint": "Packed winter orb tossed playfully in fresh powder"
+    },
+    {
+      "leftEmoji": "🏖️",
+      "leftLabel": "SAND",
+      "rightEmoji": "🏰",
+      "rightLabel": "CASTLE",
+      "answer": "SANDCASTLE",
+      "category": "Europe & Culture",
+      "riddleHint": "Shoreline fortress sculpted along sunny beaches"
+    },
+    {
+      "leftEmoji": "🗝️",
+      "leftLabel": "KEY",
+      "rightEmoji": "🪵",
+      "rightLabel": "BOARD",
+      "answer": "KEYBOARD",
+      "category": "Science",
+      "riddleHint": "Tactile rows of letter keys for writing"
+    },
+    {
+      "leftEmoji": "⌛",
+      "leftLabel": "CLOCK",
+      "rightEmoji": "⚙️",
+      "rightLabel": "WORK",
+      "answer": "CLOCKWORK",
+      "category": "Europe & Culture",
+      "riddleHint": "Precision brass gears ticking steadily inside towers"
+    },
+    {
+      "leftEmoji": "🍵",
+      "leftLabel": "TEA",
+      "rightEmoji": "🫖",
+      "rightLabel": "POT",
+      "answer": "TEAPOT",
+      "category": "Asia & Pacific",
+      "riddleHint": "Porcelain kettle brewing warm jasmine or oolong"
+    },
+    {
+      "leftEmoji": "🌕",
+      "leftLabel": "MOON",
+      "rightEmoji": "🍰",
+      "rightLabel": "CAKE",
+      "answer": "MOONCAKE",
+      "category": "Asia & Pacific",
+      "riddleHint": "Golden lotus-paste pastry shared at autumn lantern festivals"
+    },
+    {
+      "leftEmoji": "🧣",
+      "leftLabel": "SILK",
+      "rightEmoji": "🐛",
+      "rightLabel": "WORM",
+      "answer": "SILKWORM",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Mulberry-feeding caterpillar spinning shining threads"
+    }
+  ]
+}

@@ -574,9 +574,11 @@ public struct ChaturangaBoardView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
+    @Environment(\.pasaCowrieAvailableBoardWidth) private var availableBoardWidth
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var boardSide: CGFloat { min(640, max(352, availableBoardWidth > 0 ? availableBoardWidth : 352)) }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -611,6 +613,7 @@ public struct ChaturangaBoardView: View {
                         ForEach(0..<8, id: \.self) { r in
                             HStack(spacing: 0) {
                                 ForEach(0..<8, id: \.self) { c in
+                                    let cellSide = boardSide / 8
                                     let isCastle = spec.castleCoords.contains { $0 == (r, c) }
                                     let isSel = selected.map { $0 == (r, c) } ?? false
                                     let isHintTarget = hintTarget.map { $0 == (r, c) } ?? false
@@ -658,7 +661,7 @@ public struct ChaturangaBoardView: View {
                                                     .background(Circle().fill(.white).padding(2))
                                             }
                                         }
-                                        .frame(maxWidth: .infinity).aspectRatio(1, contentMode: .fit)
+                                        .frame(width: cellSide, height: cellSide)
                                         .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
@@ -690,7 +693,7 @@ public struct ChaturangaBoardView: View {
                     .drawingGroup(opaque: false)
                     .allowsHitTesting(false)
                 }
-                .frame(maxWidth: .infinity)
+                .frame(width: boardSide, height: boardSide)
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)
                 .padding(4).varga3DBoard().padding(.horizontal, 6)
 
@@ -1127,7 +1130,7 @@ public struct CowrieRaceBoardView: View {
                                         .minimumScaleFactor(0.7)
                                         .padding(2)
                                 }
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .frame(width: size.width / 10, height: size.height / 10)
                             }
                         }
                     }
@@ -2128,7 +2131,7 @@ public struct AshtapadaSpiralBoardView: View {
                                                 .accessibilityHidden(true)
                                         }
                                     }
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .frame(width: cw, height: ch)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)

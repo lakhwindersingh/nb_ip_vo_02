@@ -192,11 +192,13 @@ public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
                     content
                         .frame(width: boardWidth)
                         .aspectRatio(aspectRatio, contentMode: .fit)
+                        .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
                 } else {
                     ScrollView(.horizontal, showsIndicators: false) {
                         content
                             .frame(width: boardWidth)
                             .aspectRatio(aspectRatio, contentMode: .fit)
+                            .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
                     }
                     .frame(height: boardWidth / aspectRatio)
                 }

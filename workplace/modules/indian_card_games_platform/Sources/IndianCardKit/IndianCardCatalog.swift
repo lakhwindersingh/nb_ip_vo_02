@@ -118,7 +118,7 @@ public struct IndianCardCatalog: Sendable {
     public func guide(for entry: IndianCardGameEntry) -> IndianCardGuide {
         Self.richGuides[entry.id] ?? IndianCardGuide(
             id: entry.id,
-            historyAndOrigin: "A Chakra digital deck/rules variant associated with \(entry.region). Historical card formats and local rules varied; this entry's playable conventions are stated separately.",
+            historyAndOrigin: "A ChakraPatra digital deck/rules variant associated with \(entry.region). Historical card formats and local rules varied; this entry's playable conventions are stated separately.",
             howToPlaySteps: [
                 "Deal: Distribute cards evenly across \(entry.seatCount) seats.",
                 "Opening Lead: The designated Mir/Raja leads to open the round.",
@@ -215,11 +215,11 @@ public extension IndianCardCatalog {
         ),
         "teen_patti": IndianCardGuide(
             id: "teen_patti",
-            historyAndOrigin: "Teen Patti (literally, three cards), also called Flush or Flash, is a widely played Indian card game related to Three Card Brag. The cited rules describe a wagering game; Chakra is a simplified, no-money practice adaptation and its points have no cash value.",
+            historyAndOrigin: "Teen Patti (literally, three cards), also called Flush or Flash, is a widely played Indian card game related to Three Card Brag. The cited rules describe a wagering game; ChakraPatra is a simplified, no-money practice adaptation and its points have no cash value.",
             howToPlaySteps: [
                 "Deal: Each seat receives three cards from a standard 52-card deck.",
-                "Choose: Continue blind, look at your cards and continue as seen, or fold. Chakra uses fixed simulated contributions for up to three rounds rather than the full traditional staking procedure.",
-                "Show: When two seats remain, request a showdown; the higher Teen Patti hand wins. Chakra splits simulated points on a tie.",
+                "Choose: Continue blind, look at your cards and continue as seen, or fold. ChakraPatra uses fixed simulated contributions for up to three rounds rather than the full traditional staking procedure.",
+                "Show: When two seats remain, request a showdown; the higher Teen Patti hand wins. ChakraPatra splits simulated points on a tie.",
                 "Rank: Trail, pure sequence, sequence, colour, pair, then high card. A-2-3 is the highest sequence; 2-A-K is not a sequence."
             ],
             strategies: [
@@ -231,9 +231,9 @@ public extension IndianCardCatalog {
         ),
         "indian_rummy_paplu": IndianCardGuide(
             id: "indian_rummy_paplu",
-            historyAndOrigin: "Indian Rummy, also known as Paplu, is popular in India, especially Maharashtra. Regional and house rules vary; Chakra follows the cited 13-card convention with two standard packs plus two printed jokers and uses no wagering.",
+            historyAndOrigin: "Indian Rummy, also known as Paplu, is popular in India, especially Maharashtra. Regional and house rules vary; ChakraPatra follows the cited 13-card convention with two standard packs plus two printed jokers and uses no wagering.",
             howToPlaySteps: [
-                "Deal: Use two standard packs plus two printed jokers. Each seat receives 13 cards; all cards matching the turned-up indicator rank and printed jokers are wild. If the indicator is a joker, Chakra uses a published variation that makes Aces wild.",
+                "Deal: Use two standard packs plus two printed jokers. Each seat receives 13 cards; all cards matching the turned-up indicator rank and printed jokers are wild. If the indicator is a joker, ChakraPatra uses a published variation that makes Aces wild.",
                 "Turn: Draw one card from the stock or discard pile, then discard one card.",
                 "Declare: Group all 13 cards into runs and sets, with at least two runs and at least one pure run using no wild substitute.",
                 "End: If the stock is exhausted without a valid declaration, the hand is a draw."
@@ -247,7 +247,7 @@ public extension IndianCardCatalog {
         ),
         "court_piece_rang": IndianCardGuide(
             id: "court_piece_rang",
-            historyAndOrigin: "Court Piece (also Coat Piece, Rang, or Rung) is popular across India and Pakistan. Its precise origin is uncertain, so Chakra describes the regional tradition without claiming a single point of origin.",
+            historyAndOrigin: "Court Piece (also Coat Piece, Rang, or Rung) is popular across India and Pakistan. Its precise origin is uncertain, so ChakraPatra describes the regional tradition without claiming a single point of origin.",
             howToPlaySteps: [
                 "Teams: Four players form two partnerships, seated opposite one another.",
                 "Choose trump: The caller chooses a trump suit after seeing their first five cards; the remaining cards are then available to play.",
@@ -263,7 +263,7 @@ public extension IndianCardCatalog {
         ),
         "mendikot": IndianCardGuide(
             id: "mendikot",
-            historyAndOrigin: "Mendikot is a four-player partnership game played especially in Gujarat and Maharashtra. The cited description notes several trump-selection methods and that published rules may be incomplete; Chakra uses one documented method that shows a random card to set trump, returns it to the pack, and deals afterward.",
+            historyAndOrigin: "Mendikot is a four-player partnership game played especially in Gujarat and Maharashtra. The cited description notes several trump-selection methods and that published rules may be incomplete; ChakraPatra uses one documented method that shows a random card to set trump, returns it to the pack, and deals afterward.",
             howToPlaySteps: [
                 "Teams: Four players form two partnerships, seated opposite one another.",
                 "Trump and deal: Show a random card to set trump, return it to the pack, shuffle, then deal thirteen cards to each seat.",

@@ -15,7 +15,7 @@ public struct DailyPlayQuotaManager: @unchecked Sendable {
     private func key(for gameID: String, on date: Date) -> String {
         let cal = Calendar(identifier: .gregorian)
         let c = cal.dateComponents([.year, .month, .day], from: date)
-        return "chakra.quota.\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+        return "chakrapatra.quota.\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
     }
     public func playsUsedToday(for gameID: String, on date: Date = Date()) -> Int {
         CardQuotaLock.shared.lock.lock()
@@ -78,21 +78,21 @@ public struct PlayerStatsStore: Sendable, Codable {
         if history.count > 100 { history.removeLast(history.count - 100) }
     }
     public static func load(from defaults: UserDefaults = .standard) -> PlayerStatsStore {
-        guard let data = defaults.data(forKey: "chakra.player.stats.v1"),
+        guard let data = defaults.data(forKey: "chakrapatra.player.stats.v1"),
               let decoded = try? JSONDecoder().decode(PlayerStatsStore.self, from: data) else { return PlayerStatsStore() }
         return decoded
     }
     public func save(to defaults: UserDefaults = .standard) {
-        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: "chakra.player.stats.v1") }
+        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: "chakrapatra.player.stats.v1") }
     }
 }
 
 public enum EntitlementTier: String, Sendable, Codable { case free, pro }
 
 public enum StoreKit2ProductCatalog {
-    public static let proMonthlyID = "com.neutronbinary.chakra.pro.monthly"
-    public static let proAnnualID = "com.neutronbinary.chakra.pro.annual"
-    public static let proLifetimeID = "com.neutronbinary.chakra.pro.lifetime"
+    public static let proMonthlyID = "com.neutronbinary.chakrapatra.pro.monthly"
+    public static let proAnnualID = "com.neutronbinary.chakrapatra.pro.annual"
+    public static let proLifetimeID = "com.neutronbinary.chakrapatra.pro.lifetime"
 }
 
 public actor StoreKit2EntitlementService {
@@ -157,11 +157,11 @@ public actor StoreKit2EntitlementService {
                 }
                 guard Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil else {
                     await transaction.finish()
-                    return (await refreshEntitlements(), "Purchase is not an active Chakra Pro entitlement.")
+                    return (await refreshEntitlements(), "Purchase is not an active ChakraPatra Pro entitlement.")
                 }
                 tier = .pro
                 await transaction.finish()
-                return (.pro, "Payment verified — Chakra Pro is now active!")
+                return (.pro, "Payment verified — ChakraPatra Pro is now active!")
             case .pending:
                 return (tier, "Payment pending approval — Pro will activate automatically once approved.")
             case .userCancelled:
@@ -181,7 +181,7 @@ public actor StoreKit2EntitlementService {
         #if canImport(StoreKit)
         try? await AppStore.sync()
         let updated = await refreshEntitlements()
-        return (updated, updated == .pro ? "Chakra Pro purchases restored!" : "No active Chakra Pro purchases found.")
+        return (updated, updated == .pro ? "ChakraPatra Pro purchases restored!" : "No active ChakraPatra Pro purchases found.")
         #else
         return (tier, "StoreKit restore is unavailable on this platform.")
         #endif

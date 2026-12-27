@@ -1,7 +1,7 @@
 import SwiftUI
 import IndianCardKit
 
-public struct ChakraCatalogArtwork: View {
+public struct ChakraPatraCatalogArtwork: View {
     public let entry: IndianCardGameEntry
     public let size: CGFloat
 
@@ -29,12 +29,12 @@ public struct ChakraCatalogArtwork: View {
             } else {
                 ZStack {
                     Circle()
-                        .fill(RadialGradient(colors: [ChakraDesignTokens.accentGoldBright.opacity(0.65), Color(red: 0.08, green: 0.11, blue: 0.18)], center: .center, startRadius: 2, endRadius: size * 0.58))
-                    Circle().strokeBorder(ChakraDesignTokens.accentGold.opacity(0.95), lineWidth: max(1.5, size * 0.045)).padding(size * 0.08)
-                    Circle().strokeBorder(ChakraDesignTokens.accentGoldBright.opacity(0.75), lineWidth: max(1, size * 0.018)).padding(size * 0.17)
+                        .fill(RadialGradient(colors: [ChakraPatraDesignTokens.accentGoldBright.opacity(0.65), Color(red: 0.08, green: 0.11, blue: 0.18)], center: .center, startRadius: 2, endRadius: size * 0.58))
+                    Circle().strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.95), lineWidth: max(1.5, size * 0.045)).padding(size * 0.08)
+                    Circle().strokeBorder(ChakraPatraDesignTokens.accentGoldBright.opacity(0.75), lineWidth: max(1, size * 0.018)).padding(size * 0.17)
                     Image(systemName: symbolName)
                         .font(.system(size: size * 0.38, weight: .semibold))
-                        .foregroundStyle(ChakraDesignTokens.accentGoldBright)
+                        .foregroundStyle(ChakraPatraDesignTokens.accentGoldBright)
                         .shadow(color: .black.opacity(0.6), radius: 3, y: 2)
                 }
                 .background(Color(red: 0.04, green: 0.06, blue: 0.10))
@@ -42,21 +42,21 @@ public struct ChakraCatalogArtwork: View {
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: size * 0.18, style: .continuous).strokeBorder(ChakraDesignTokens.accentGold.opacity(0.48), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: size * 0.18, style: .continuous).strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.48), lineWidth: 1))
         .accessibilityHidden(true)
     }
 }
 
-public struct ChakraStandardCardFaceView: View {
-    public let card: ChakraStandardCard
+public struct ChakraPatraStandardCardFaceView: View {
+    public let card: ChakraPatraStandardCard
     public let size: CGFloat
     public let isFaceUp: Bool
     public let isSelected: Bool
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-    @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
+    @AppStorage("chakrapatra_board_theme") private var themeRaw: String = ChakraPatraBoardTheme.marble.rawValue
 
-    public init(card: ChakraStandardCard, size: CGFloat, isFaceUp: Bool = true, isSelected: Bool = false) {
+    public init(card: ChakraPatraStandardCard, size: CGFloat, isFaceUp: Bool = true, isSelected: Bool = false) {
         self.card = card
         self.size = size
         self.isFaceUp = isFaceUp
@@ -64,7 +64,7 @@ public struct ChakraStandardCardFaceView: View {
     }
 
     private var ink: Color { card.suit.isRed ? Color(red: 0.69, green: 0.12, blue: 0.16) : Color(red: 0.08, green: 0.10, blue: 0.15) }
-    private var activeTheme: ChakraBoardTheme { ChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var activeTheme: ChakraPatraBoardTheme { ChakraPatraBoardTheme(rawValue: themeRaw) ?? .marble }
     private var facePaperColor: Color {
         switch activeTheme {
         case .marble: Color(red: 0.97, green: 0.95, blue: 0.89)
@@ -77,7 +77,7 @@ public struct ChakraStandardCardFaceView: View {
     }
     private var cardShape: RoundedRectangle { RoundedRectangle(cornerRadius: size * 0.13, style: .continuous) }
     private var borderColor: Color {
-        if isSelected { return ChakraDesignTokens.accentGoldBright }
+        if isSelected { return ChakraPatraDesignTokens.accentGoldBright }
         if !isFaceUp { return inlayColor }
         return colorSchemeContrast == .increased ? ink : inlayColor
     }
@@ -159,12 +159,12 @@ private struct ModernTrickGameView: View {
     let onComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var hands: [[ChakraStandardCard]] = []
-    @State private var currentTrick: [ChakraTrickPlay] = []
+    @State private var hands: [[ChakraPatraStandardCard]] = []
+    @State private var currentTrick: [ChakraPatraTrickPlay] = []
     @State private var trickCounts = Array(repeating: 0, count: 4)
     @State private var tensByTeam = [0, 0]
-    @State private var trumpSuit: ChakraStandardSuit?
-    @State private var trumpIndicatorCard: ChakraStandardCard?
+    @State private var trumpSuit: ChakraPatraStandardSuit?
+    @State private var trumpIndicatorCard: ChakraPatraStandardCard?
     @State private var isChoosingTrump = false
     @State private var currentTurnSeat = 0
     @State private var isAITurn = false
@@ -179,13 +179,13 @@ private struct ModernTrickGameView: View {
 
     private var isMendikot: Bool { entry.mechanic == .mendikot }
     private var cardSize: CGFloat { horizontalSizeClass == .regular ? 78 : 62 }
-    private var activeHand: [ChakraStandardCard] { hands.first ?? [] }
-    private var visibleHand: [ChakraStandardCard] {
+    private var activeHand: [ChakraPatraStandardCard] { hands.first ?? [] }
+    private var visibleHand: [ChakraPatraStandardCard] {
         isChoosingTrump ? Array(activeHand.prefix(5)) : activeHand
     }
-    private var ledSuit: ChakraStandardSuit? { currentTrick.first?.card.suit }
-    private var legalHumanCards: [ChakraStandardCard] {
-        ChakraTrickEngine.legalCards(in: activeHand, ledSuit: ledSuit)
+    private var ledSuit: ChakraPatraStandardSuit? { currentTrick.first?.card.suit }
+    private var legalHumanCards: [ChakraPatraStandardCard] {
+        ChakraPatraTrickEngine.legalCards(in: activeHand, ledSuit: ledSuit)
     }
 
     var body: some View {
@@ -211,7 +211,7 @@ private struct ModernTrickGameView: View {
                     Text("Choose trump from your first five cards")
                         .font(.subheadline.weight(.semibold))
                     HStack(spacing: 8) {
-                        ForEach(ChakraStandardDeck.suits, id: \.self) { suit in
+                        ForEach(ChakraPatraStandardDeck.suits, id: \.self) { suit in
                             Button {
                                 chooseTrump(suit)
                             } label: {
@@ -220,7 +220,7 @@ private struct ModernTrickGameView: View {
                                     Text(suit.rawValue.capitalized).font(.caption.weight(.semibold))
                                 }
                             }
-                            .buttonStyle(ChakraSecondaryButtonStyle(isActive: trumpSuit == suit))
+                            .buttonStyle(ChakraPatraSecondaryButtonStyle(isActive: trumpSuit == suit))
                             .accessibilityLabel("Choose \(suit.rawValue) as trump")
                         }
                     }
@@ -253,7 +253,7 @@ private struct ModernTrickGameView: View {
             .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
             .frame(height: 228)
-            .chakra3DBoard()
+            .chakrapatra3DBoard()
             .padding(.horizontal, 8)
 
             VStack(alignment: .leading, spacing: 6) {
@@ -271,7 +271,7 @@ private struct ModernTrickGameView: View {
                         ForEach(visibleHand) { card in
                             let legal = isChoosingTrump || legalHumanCards.contains(where: { $0.id == card.id })
                             if isChoosingTrump {
-                                ChakraStandardCardFaceView(card: card, size: cardSize)
+                                ChakraPatraStandardCardFaceView(card: card, size: cardSize)
                                     .accessibilityElement(children: .ignore)
                                     .accessibilityLabel(card.displayName)
                                     .accessibilityHint("Choose a trump suit above using your first five cards")
@@ -279,7 +279,7 @@ private struct ModernTrickGameView: View {
                                 Button {
                                     playHumanCard(card)
                                 } label: {
-                                    ChakraStandardCardFaceView(card: card, size: cardSize, isSelected: hintedCardID == card.id)
+                                    ChakraPatraStandardCardFaceView(card: card, size: cardSize, isSelected: hintedCardID == card.id)
                                 }
                                 .buttonStyle(.plain)
                                 .disabled(!legal || currentTurnSeat != 0 || isAITurn || isFinished || isLost)
@@ -301,14 +301,14 @@ private struct ModernTrickGameView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 40)
                 .padding(.horizontal, 12)
-                .chakra3DBoard()
+                .chakrapatra3DBoard()
                 .padding(.horizontal, 10)
 
             HStack(spacing: 8) {
                 Button("New Deal") { resetGame() }
-                    .buttonStyle(ChakraSecondaryButtonStyle())
+                    .buttonStyle(ChakraPatraSecondaryButtonStyle())
                 Button("Hint (\(max(0, 5 - hintsUsed)))") { applyHint() }
-                    .buttonStyle(ChakraSecondaryButtonStyle())
+                    .buttonStyle(ChakraPatraSecondaryButtonStyle())
                     .disabled(isChoosingTrump || currentTurnSeat != 0 || isAITurn || isFinished || isLost || hintsUsed >= 5)
                 Spacer(minLength: 0)
             }
@@ -326,7 +326,7 @@ private struct ModernTrickGameView: View {
         HStack(spacing: 3) {
             ForEach(currentTrick, id: \.seat) { play in
                 VStack(spacing: 1) {
-                    ChakraStandardCardFaceView(card: play.card, size: min(cardSize * 0.82, 60))
+                    ChakraPatraStandardCardFaceView(card: play.card, size: min(cardSize * 0.82, 60))
                     Text(play.seat == 0 ? "You" : "S\(play.seat + 1)")
                         .font(.system(size: 9, weight: .semibold))
                         .lineLimit(1)
@@ -344,7 +344,7 @@ private struct ModernTrickGameView: View {
         }
         .frame(maxWidth: .infinity, minHeight: 39)
         .padding(.horizontal, 4)
-        .background(ChakraDesignTokens.accentGold.opacity(0.10), in: RoundedRectangle(cornerRadius: 9))
+        .background(ChakraPatraDesignTokens.accentGold.opacity(0.10), in: RoundedRectangle(cornerRadius: 9))
         .accessibilityElement(children: .combine)
     }
 
@@ -354,7 +354,7 @@ private struct ModernTrickGameView: View {
         return VStack(spacing: 2) {
             Image(systemName: seat == 0 ? "person.fill" : "person.crop.circle.fill")
                 .font(.caption)
-                .foregroundStyle(currentTurnSeat == seat && !isFinished ? ChakraDesignTokens.accentGold : .secondary)
+                .foregroundStyle(currentTurnSeat == seat && !isFinished ? ChakraPatraDesignTokens.accentGold : .secondary)
             Text(name).font(.system(size: 10, weight: .semibold))
             Text(seat == 0 ? "\(count) cards" : "\(count) cards • \(trickCounts.indices.contains(seat) ? trickCounts[seat] : 0) tricks")
                 .font(.system(size: 9)).foregroundStyle(.secondary).lineLimit(1)
@@ -367,7 +367,7 @@ private struct ModernTrickGameView: View {
     private func resetGame() {
         turnTask?.cancel()
         let seed = UInt64.random(in: 1...UInt64.max)
-        guard let deal = ChakraTrickEngine.partnershipDeal(seed: seed, revealedTrumpIndicator: isMendikot) else { return }
+        guard let deal = ChakraPatraTrickEngine.partnershipDeal(seed: seed, revealedTrumpIndicator: isMendikot) else { return }
         hands = deal.hands
         currentTrick = []
         trickCounts = Array(repeating: 0, count: 4)
@@ -386,22 +386,22 @@ private struct ModernTrickGameView: View {
         status = isChoosingTrump ? "Your first five cards are ready. Choose a trump suit." : "Trump is \(trumpSuit?.rawValue.capitalized ?? "set"). You lead the first trick."
     }
 
-    private func chooseTrump(_ suit: ChakraStandardSuit) {
+    private func chooseTrump(_ suit: ChakraPatraStandardSuit) {
         guard isChoosingTrump else { return }
         trumpSuit = suit
         isChoosingTrump = false
         status = "\(suit.rawValue.capitalized) is trump. You lead."
     }
 
-    private func playHumanCard(_ card: ChakraStandardCard) {
+    private func playHumanCard(_ card: ChakraPatraStandardCard) {
         guard !isChoosingTrump, !isAITurn, !isFinished, !isLost, currentTurnSeat == 0,
               legalHumanCards.contains(where: { $0.id == card.id }) else { return }
         play(card, from: 0)
     }
 
-    private func play(_ card: ChakraStandardCard, from seat: Int) {
+    private func play(_ card: ChakraPatraStandardCard, from seat: Int) {
         hands[seat].removeAll { $0.id == card.id }
-        currentTrick.append(ChakraTrickPlay(seat: seat, card: card))
+        currentTrick.append(ChakraPatraTrickPlay(seat: seat, card: card))
         hintedCardID = nil
         status = "\(seat == 0 ? "You" : "Seat \(seat + 1)") played \(card.displayName)."
         if currentTrick.count == 4 {
@@ -421,7 +421,7 @@ private struct ModernTrickGameView: View {
                 try? await Task.sleep(nanoseconds: 360_000_000)
                 guard !Task.isCancelled else { return }
                 let seat = currentTurnSeat
-                let legal = ChakraTrickEngine.legalCards(in: hands[seat], ledSuit: ledSuit)
+                let legal = ChakraPatraTrickEngine.legalCards(in: hands[seat], ledSuit: ledSuit)
                 guard let card = preferredPlay(from: legal) else { break }
                 play(card, from: seat)
             }
@@ -429,23 +429,23 @@ private struct ModernTrickGameView: View {
         }
     }
 
-    private func preferredPlay(from legal: [ChakraStandardCard]) -> ChakraStandardCard? {
+    private func preferredPlay(from legal: [ChakraPatraStandardCard]) -> ChakraPatraStandardCard? {
         guard !legal.isEmpty else { return nil }
         if currentTrick.isEmpty {
             return level == .beginner ? legal.min { $0.rank < $1.rank } : legal.max { $0.rank < $1.rank }
         }
-        guard let current = ChakraTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else {
+        guard let current = ChakraPatraTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else {
             return legal.min { $0.rank < $1.rank }
         }
         let winning = legal.filter { card in
-            return ChakraTrickEngine.winningPlay(in: currentTrick + [ChakraTrickPlay(seat: currentTurnSeat, card: card)], trumpSuit: trumpSuit)?.seat == currentTurnSeat
+            return ChakraPatraTrickEngine.winningPlay(in: currentTrick + [ChakraPatraTrickPlay(seat: currentTurnSeat, card: card)], trumpSuit: trumpSuit)?.seat == currentTurnSeat
                 && current.seat % 2 != currentTurnSeat % 2
         }
         return winning.min { $0.rank < $1.rank } ?? legal.min { $0.rank < $1.rank }
     }
 
     private func resolveTrick() {
-        guard let winner = ChakraTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else { return }
+        guard let winner = ChakraPatraTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else { return }
         trickCounts[winner.seat] += 1
         let team = winner.seat % 2
         if isMendikot {
@@ -464,12 +464,12 @@ private struct ModernTrickGameView: View {
     private func finishDeal() {
         let winner: Int?
         if isMendikot {
-            winner = ChakraTrickEngine.mendikotDealWinner(
+            winner = ChakraPatraTrickEngine.mendikotDealWinner(
                 tensByTeam: tensByTeam,
                 tricksByTeam: [trickCounts[0] + trickCounts[2], trickCounts[1] + trickCounts[3]]
             )
         } else {
-            winner = ChakraTrickEngine.courtPieceDealWinner(trickCounts: trickCounts)
+            winner = ChakraPatraTrickEngine.courtPieceDealWinner(trickCounts: trickCounts)
         }
         isFinished = true
         isAITurn = false
@@ -510,7 +510,7 @@ private struct TeenPattiGameView: View {
     let onComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var hands: [[ChakraStandardCard]] = []
+    @State private var hands: [[ChakraPatraStandardCard]] = []
     @State private var activeSeats = Array(repeating: true, count: 4)
     @State private var seenSeats = Array(repeating: false, count: 4)
     @State private var actedSeats: Set<Int> = []
@@ -561,7 +561,7 @@ private struct TeenPattiGameView: View {
             .frame(maxWidth: 620, minHeight: 225)
             .frame(maxWidth: .infinity)
             .padding(12)
-            .chakra3DBoard()
+            .chakrapatra3DBoard()
             .padding(.horizontal, 10)
 
             Text(status)
@@ -569,7 +569,7 @@ private struct TeenPattiGameView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .padding(.horizontal, 12)
-                .chakra3DBoard()
+                .chakrapatra3DBoard()
                 .padding(.horizontal, 10)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -577,27 +577,27 @@ private struct TeenPattiGameView: View {
                     if currentSeat == 0 && activeSeats[0] && !isFinished {
                         if !seenSeats[0] {
                             Button("Continue Blind") { continueHand(lookAtCards: false) }
-                                .buttonStyle(ChakraPrimaryButtonStyle())
+                                .buttonStyle(ChakraPatraPrimaryButtonStyle())
                                 .disabled(isAITurn)
                             Button("See & Continue") { continueHand(lookAtCards: true) }
-                                .buttonStyle(ChakraSecondaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                                .buttonStyle(ChakraPatraSecondaryButtonStyle(tint: ChakraPatraDesignTokens.accentGold))
                                 .disabled(isAITurn)
                         } else {
                             Button("Continue Seen") { continueHand(lookAtCards: false) }
-                                .buttonStyle(ChakraPrimaryButtonStyle())
+                                .buttonStyle(ChakraPatraPrimaryButtonStyle())
                                 .disabled(isAITurn)
                         }
                         Button("Fold", role: .destructive) { fold(seat: 0) }
-                            .buttonStyle(ChakraSecondaryButtonStyle())
+                            .buttonStyle(ChakraPatraSecondaryButtonStyle())
                             .disabled(isAITurn)
                         if activeCount == 2 {
                             Button("Showdown") { finishShowdown() }
-                                .buttonStyle(ChakraSecondaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                                .buttonStyle(ChakraPatraSecondaryButtonStyle(tint: ChakraPatraDesignTokens.accentGold))
                                 .disabled(isAITurn)
                         }
                     }
                     Button("New Hand") { resetGame() }
-                        .buttonStyle(ChakraSecondaryButtonStyle())
+                        .buttonStyle(ChakraPatraSecondaryButtonStyle())
                 }
                 .padding(.horizontal, 10)
             }
@@ -617,13 +617,13 @@ private struct TeenPattiGameView: View {
             Text(seat == 0 ? "You" : "Seat \(seat + 1)")
                 .font(.caption.weight(.bold))
             Text(folded ? "Folded" : (seenSeats[seat] ? "Seen" : "Blind"))
-                .font(.caption2).foregroundStyle(folded ? .secondary : ChakraDesignTokens.accentBrandLight)
+                .font(.caption2).foregroundStyle(folded ? .secondary : ChakraPatraDesignTokens.accentBrandLight)
             Text("\(contributions[seat]) \(contributions[seat] == 1 ? "point" : "points")")
                 .font(.system(size: 9, weight: .medium)).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 52)
         .padding(.horizontal, 4)
-        .background(currentSeat == seat && !folded ? ChakraDesignTokens.accentGold.opacity(0.13) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+        .background(currentSeat == seat && !folded ? ChakraPatraDesignTokens.accentGold.opacity(0.13) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Seat \(seat + 1), \(folded ? "folded" : (seenSeats[seat] ? "seen" : "blind")), \(contributions[seat]) practice points")
     }
@@ -644,10 +644,10 @@ private struct TeenPattiGameView: View {
         return VStack(spacing: 4) {
             Text(seat == 0 ? "You" : "Seat \(seat + 1)")
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(currentSeat == seat && !isFinished ? ChakraDesignTokens.accentGold : .secondary)
+                .foregroundStyle(currentSeat == seat && !isFinished ? ChakraPatraDesignTokens.accentGold : .secondary)
             HStack(spacing: 4) {
                 ForEach(hands.indices.contains(seat) ? hands[seat] : [], id: \.id) { card in
-                    ChakraStandardCardFaceView(
+                    ChakraPatraStandardCardFaceView(
                         card: card,
                         size: cardSize,
                         isFaceUp: isFinished || (seat == 0 && seenSeats[0])
@@ -662,9 +662,9 @@ private struct TeenPattiGameView: View {
     private func resetGame() {
         turnTask?.cancel()
         var rng = SeededRandomGenerator(seed: UInt64.random(in: 1...UInt64.max))
-        var deck = ChakraStandardDeck.make()
+        var deck = ChakraPatraStandardDeck.make()
         deck.shuffle(using: &rng)
-        var dealt = Array(repeating: [ChakraStandardCard](), count: 4)
+        var dealt = Array(repeating: [ChakraPatraStandardCard](), count: 4)
         for index in 0..<12 { dealt[index / 3].append(deck[index]) }
         hands = dealt
         activeSeats = Array(repeating: true, count: 4)
@@ -787,10 +787,10 @@ private struct IndianRummyGameView: View {
     let onComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var hands: [[ChakraStandardCard]] = []
-    @State private var stock: [ChakraStandardCard] = []
-    @State private var discardPile: [ChakraStandardCard] = []
-    @State private var indicatorCard: ChakraStandardCard?
+    @State private var hands: [[ChakraPatraStandardCard]] = []
+    @State private var stock: [ChakraPatraStandardCard] = []
+    @State private var discardPile: [ChakraPatraStandardCard] = []
+    @State private var indicatorCard: ChakraPatraStandardCard?
     @State private var wildRank = 14
     @State private var currentSeat = 0
     @State private var hasDrawn = false
@@ -809,7 +809,7 @@ private struct IndianRummyGameView: View {
     private var handColumns: [GridItem] {
         Array(repeating: GridItem(.fixed(cardSize), spacing: 5), count: horizontalSizeClass == .regular ? 8 : 5)
     }
-    private var humanHand: [ChakraStandardCard] { hands.first ?? [] }
+    private var humanHand: [ChakraPatraStandardCard] { hands.first ?? [] }
     private var canDiscardSelection: Bool {
         hasDrawn && humanHand.count == 14 && selectedCardID != nil && selectedCardID != forbiddenDiscardID && !isAITurn && !isFinished
     }
@@ -834,13 +834,13 @@ private struct IndianRummyGameView: View {
                     ForEach(1..<4, id: \.self) { seat in
                         VStack(spacing: 2) {
                             Image(systemName: "person.crop.circle.fill")
-                                .foregroundStyle(currentSeat == seat ? ChakraDesignTokens.accentGold : .secondary)
+                                .foregroundStyle(currentSeat == seat ? ChakraPatraDesignTokens.accentGold : .secondary)
                             Text("Seat \(seat + 1)").font(.caption2.weight(.semibold))
                             Text("\(hands.indices.contains(seat) ? hands[seat].count : 0) cards")
                                 .font(.system(size: 9)).foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(currentSeat == seat ? ChakraDesignTokens.accentGold.opacity(0.12) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
+                        .background(currentSeat == seat ? ChakraPatraDesignTokens.accentGold.opacity(0.12) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Seat \(seat + 1), \(hands.indices.contains(seat) ? hands[seat].count : 0) cards")
                     }
@@ -850,7 +850,7 @@ private struct IndianRummyGameView: View {
                 HStack(spacing: 12) {
                     VStack(spacing: 4) {
                         if let indicatorCard {
-                            ChakraStandardCardFaceView(card: indicatorCard, size: cardSize)
+                            ChakraPatraStandardCardFaceView(card: indicatorCard, size: cardSize)
                         }
                         Text("Wild indicator").font(.caption2.weight(.semibold))
                     }
@@ -862,12 +862,12 @@ private struct IndianRummyGameView: View {
                     } label: {
                         VStack(spacing: 4) {
                             if let card = stock.last {
-                                ChakraStandardCardFaceView(card: card, size: cardSize, isFaceUp: false)
+                                ChakraPatraStandardCardFaceView(card: card, size: cardSize, isFaceUp: false)
                             } else {
                                 Image(systemName: "rectangle.stack.fill")
                                     .font(.system(size: cardSize * 0.56))
                                     .frame(width: cardSize, height: cardSize * 1.32)
-                                    .background(ChakraDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                                    .background(ChakraPatraDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
                             }
                             Text("Stock \(stock.count)").font(.caption2.weight(.semibold))
                         }
@@ -882,12 +882,12 @@ private struct IndianRummyGameView: View {
                     } label: {
                         VStack(spacing: 4) {
                             if let card = discardPile.last {
-                                ChakraStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
+                                ChakraPatraStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
                             } else {
                                 Image(systemName: "rectangle.stack")
                                     .font(.system(size: cardSize * 0.56))
                                     .frame(width: cardSize, height: cardSize * 1.32)
-                                    .background(ChakraDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                                    .background(ChakraPatraDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
                             }
                             Text("Discard \(discardPile.count)").font(.caption2.weight(.semibold))
                         }
@@ -900,7 +900,7 @@ private struct IndianRummyGameView: View {
                 .padding(12)
                 .frame(maxWidth: 520)
                 .frame(maxWidth: .infinity)
-                .chakra3DBoard()
+                .chakrapatra3DBoard()
                 .padding(.horizontal, 10)
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -915,7 +915,7 @@ private struct IndianRummyGameView: View {
                             Button {
                                 selectedCardID = selectedCardID == card.id ? nil : card.id
                             } label: {
-                                ChakraStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
+                                ChakraPatraStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(card.displayName)
@@ -926,7 +926,7 @@ private struct IndianRummyGameView: View {
                     .padding(8)
                     .frame(maxWidth: 720)
                     .frame(maxWidth: .infinity)
-                    .chakra3DBoard()
+                    .chakrapatra3DBoard()
                 }
                 .padding(.horizontal, 8)
 
@@ -935,26 +935,26 @@ private struct IndianRummyGameView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .padding(.horizontal, 12)
-                    .chakra3DBoard()
+                    .chakrapatra3DBoard()
                     .padding(.horizontal, 10)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                     if hasDrawn {
                         Button("Discard Selected") { discardSelectedCard() }
-                            .buttonStyle(ChakraPrimaryButtonStyle())
+                            .buttonStyle(ChakraPatraPrimaryButtonStyle())
                             .disabled(!canDiscardSelection)
                             .opacity(canDiscardSelection ? 1 : 0.55)
                     }
                     if canDeclare {
                         Button("Declare Rummy") { declareRummy(seat: 0) }
-                            .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                            .buttonStyle(ChakraPatraPrimaryButtonStyle(tint: ChakraPatraDesignTokens.accentGold))
                     }
                     Button("Hint (\(max(0, 5 - hintsUsed)))") { applyHint() }
-                        .buttonStyle(ChakraSecondaryButtonStyle())
+                        .buttonStyle(ChakraPatraSecondaryButtonStyle())
                         .disabled(isFinished || isAITurn || canDeclare || hintsUsed >= 5)
                     Button("New Hand") { resetGame() }
-                        .buttonStyle(ChakraSecondaryButtonStyle())
+                        .buttonStyle(ChakraPatraSecondaryButtonStyle())
                     }
                     .padding(.horizontal, 8)
                 }
@@ -998,7 +998,7 @@ private struct IndianRummyGameView: View {
         status = canDeclare ? "Your opening hand qualifies for Hand Rummy; declare to win." : "Draw one card, then discard one. Build two runs, including one pure run."
     }
 
-    private func cardSort(_ lhs: ChakraStandardCard, _ rhs: ChakraStandardCard) -> Bool {
+    private func cardSort(_ lhs: ChakraPatraStandardCard, _ rhs: ChakraPatraStandardCard) -> Bool {
         if lhs.suit.rawValue != rhs.suit.rawValue { return lhs.suit.rawValue < rhs.suit.rawValue }
         return lhs.rank < rhs.rank
     }
@@ -1059,7 +1059,7 @@ private struct IndianRummyGameView: View {
                     finishWithoutDeclaration()
                     break
                 }
-                let draw: ChakraStandardCard
+                let draw: ChakraPatraStandardCard
                 let drewFromDiscard: Bool
                 if discardCanHelp, !discardPile.isEmpty {
                     draw = discardPile.removeLast()

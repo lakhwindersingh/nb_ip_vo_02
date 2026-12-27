@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum ChakraDesignTokens {
+public enum ChakraPatraDesignTokens {
     public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941)
@@ -11,7 +11,7 @@ public enum ChakraDesignTokens {
     public static let accentGoldBright = Color(red: 0.984, green: 0.749, blue: 0.141)
 }
 
-public enum ChakraBoardTheme: String, CaseIterable, Identifiable, Sendable {
+public enum ChakraPatraBoardTheme: String, CaseIterable, Identifiable, Sendable {
     case marble = "Marble"
     case sandalwood = "Sandalwood"
     case jade = "Jade"
@@ -45,18 +45,18 @@ public enum ChakraBoardTheme: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-public struct ChakraThemePicker: View {
-    @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
+public struct ChakraPatraThemePicker: View {
+    @AppStorage("chakrapatra_board_theme") private var themeRaw: String = ChakraPatraBoardTheme.marble.rawValue
     public init() {}
     public var body: some View {
         Picker("Theme", selection: $themeRaw) {
-            ForEach(ChakraBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+            ForEach(ChakraPatraBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
         }
         .pickerStyle(.segmented)
     }
 }
 
-private struct ChakraGlassSurface: ViewModifier {
+private struct ChakraPatraGlassSurface: ViewModifier {
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let tint: Color; let cornerRadius: CGFloat; let isFilled: Bool; let isPressed: Bool
     func body(content: Content) -> some View {
@@ -79,35 +79,35 @@ private struct ChakraGlassSurface: ViewModifier {
     }
 }
 
-public struct ChakraPrimaryButtonStyle: ButtonStyle {
+public struct ChakraPatraPrimaryButtonStyle: ButtonStyle {
     public var tint: Color
-    public init(tint: Color = ChakraDesignTokens.accentBrandLight) { self.tint = tint }
+    public init(tint: Color = ChakraPatraDesignTokens.accentBrandLight) { self.tint = tint }
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.footnote.weight(.semibold))
             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 12).padding(.vertical, 6).frame(minWidth: ChakraDesignTokens.minTapTarget, minHeight: ChakraDesignTokens.minTapTarget).foregroundStyle(.white)
-            .modifier(ChakraGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
+            .padding(.horizontal, 12).padding(.vertical, 6).frame(minWidth: ChakraPatraDesignTokens.minTapTarget, minHeight: ChakraPatraDesignTokens.minTapTarget).foregroundStyle(.white)
+            .modifier(ChakraPatraGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
-public struct ChakraSecondaryButtonStyle: ButtonStyle {
+public struct ChakraPatraSecondaryButtonStyle: ButtonStyle {
     @Environment(\.colorScheme) private var colorScheme
     public var tint: Color; public var isActive: Bool
-    public init(tint: Color = ChakraDesignTokens.accentBrandLight, isActive: Bool = false) { self.tint = tint; self.isActive = isActive }
+    public init(tint: Color = ChakraPatraDesignTokens.accentBrandLight, isActive: Bool = false) { self.tint = tint; self.isActive = isActive }
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.caption.weight(.semibold))
             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 9).padding(.vertical, 5).frame(minWidth: ChakraDesignTokens.minTapTarget, minHeight: ChakraDesignTokens.minTapTarget).foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
-            .modifier(ChakraGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
+            .padding(.horizontal, 9).padding(.vertical, 5).frame(minWidth: ChakraPatraDesignTokens.minTapTarget, minHeight: ChakraPatraDesignTokens.minTapTarget).foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
+            .modifier(ChakraPatraGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
-public struct ChakraTableBoardModifier: ViewModifier {
+public struct ChakraPatraTableBoardModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
-    @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
+    @AppStorage("chakrapatra_board_theme") private var themeRaw: String = ChakraPatraBoardTheme.marble.rawValue
     public var tint: Color; public var cornerRadius: CGFloat
-    private var theme: ChakraBoardTheme { ChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var theme: ChakraPatraBoardTheme { ChakraPatraBoardTheme(rawValue: themeRaw) ?? .marble }
 
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
@@ -132,12 +132,12 @@ public struct ChakraTableBoardModifier: ViewModifier {
 }
 
 public extension View {
-    func chakra3DBoard(tint: Color = ChakraDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
-        modifier(ChakraTableBoardModifier(tint: tint, cornerRadius: cornerRadius))
+    func chakrapatra3DBoard(tint: Color = ChakraPatraDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
+        modifier(ChakraPatraTableBoardModifier(tint: tint, cornerRadius: cornerRadius))
     }
 }
 
-public struct ChakraStripedCardChrome: ViewModifier {
+public struct ChakraPatraStripedCardChrome: ViewModifier {
     public let index: Int
     public init(index: Int) { self.index = index }
     private var stripeColor: Color { index.isMultiple(of: 2) ? Color.white : Color(white: 0.56) }
@@ -161,13 +161,13 @@ public struct ChakraStripedCardChrome: ViewModifier {
     }
 }
 
-public struct ChakraTabBanner: View {
+public struct ChakraPatraTabBanner: View {
     public let title: String; public let subtitle: String
     public init(title: String, subtitle: String) { self.title = title; self.subtitle = subtitle }
     public var body: some View {
         ZStack(alignment: .leading) {
-            Image("ChakraHeroBanner").resizable().scaledToFill().frame(height: 54).clipped()
-                .overlay(LinearGradient(colors: [ChakraDesignTokens.surfacePrimaryDark.opacity(0.86), ChakraDesignTokens.surfacePrimaryDark.opacity(0.45)], startPoint: .leading, endPoint: .trailing))
+            Image("ChakraPatraHeroBanner").resizable().scaledToFill().frame(height: 54).clipped()
+                .overlay(LinearGradient(colors: [ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.86), ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.45)], startPoint: .leading, endPoint: .trailing))
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.headline.bold()).foregroundStyle(.white)
@@ -206,9 +206,9 @@ public struct LiveSolveTimerCard: View {
                     Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
                 }
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? ChakraDesignTokens.accentGold : .secondary))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? ChakraPatraDesignTokens.accentGold : .secondary))
                 .padding(.horizontal, 7).padding(.vertical, 4)
-                .background((mistakes >= maxMistakes ? Color.red : ChakraDesignTokens.accentBrandLight).opacity(0.08))
+                .background((mistakes >= maxMistakes ? Color.red : ChakraPatraDesignTokens.accentBrandLight).opacity(0.08))
                 .clipShape(Capsule())
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
@@ -222,7 +222,7 @@ public struct LiveSolveTimerCard: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(ChakraDesignTokens.surfacePrimaryLight.opacity(0.15))
+        .background(ChakraPatraDesignTokens.surfacePrimaryLight.opacity(0.15))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
     private static func format(_ s: Int) -> String { String(format: "%02d:%02d", s / 60, s % 60) }
@@ -234,7 +234,7 @@ public struct MistakeCounterPill: View {
     public var body: some View {
         HStack(spacing: 6) {
             Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                .font(.caption).foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? ChakraDesignTokens.accentGold : .secondary))
+                .font(.caption).foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? ChakraPatraDesignTokens.accentGold : .secondary))
             Text("Mistakes: \(mistakes) / \(maxMistakes)")
                 .font(.caption.monospacedDigit().weight(.semibold)).foregroundStyle(mistakes >= maxMistakes ? .red : .primary)
             Spacer()
@@ -244,7 +244,7 @@ public struct MistakeCounterPill: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 6)
-        .background((mistakes >= maxMistakes ? Color.red : ChakraDesignTokens.accentBrandLight).opacity(0.08))
+        .background((mistakes >= maxMistakes ? Color.red : ChakraPatraDesignTokens.accentBrandLight).opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .padding(.horizontal)
     }

@@ -26,8 +26,8 @@ import Testing
         }
 
         for level in DifficultyLevel.allCases {
-            let spec = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42)
-            let repeated = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42)
+            let spec = ChakraPatraLibrary.matchSpec(for: entry, level: level, seed: 42)
+            let repeated = ChakraPatraLibrary.matchSpec(for: entry, level: level, seed: 42)
             #expect(spec.seed == 42)
             #expect(spec.hands.map { $0.map(\.id) } == repeated.hands.map { $0.map(\.id) })
             #expect(spec.hands.count == entry.seatCount)
@@ -38,7 +38,7 @@ import Testing
                 #expect(spec.hands[spec.openingSeat].contains(where: { $0.id == openID }))
             }
 
-            let fullSpec = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42, settings: ChakraGameSettings(customSeatCount: 4, roundLength: .standard24, dayNightMode: .nighttime))
+            let fullSpec = ChakraPatraLibrary.matchSpec(for: entry, level: level, seed: 42, settings: ChakraPatraGameSettings(customSeatCount: 4, roundLength: .standard24, dayNightMode: .nighttime))
             #expect(fullSpec.seatCount == 4)
             #expect(fullSpec.hands.count == 4)
 
@@ -51,43 +51,43 @@ import Testing
 }
 
 @Test func standardDeckAndIndianTrickGameRules() throws {
-    let deck = ChakraStandardDeck.make()
+    let deck = ChakraPatraStandardDeck.make()
     #expect(deck.count == 52)
     #expect(Set(deck.map(\.id)).count == 52)
-    #expect(ChakraStandardDeck.make(deckCount: 2, jokersPerDeck: 1).count == 106)
-    #expect(ChakraStandardDeck.deal(seed: 42).map { $0.map(\.id) } == ChakraStandardDeck.deal(seed: 42).map { $0.map(\.id) })
-    #expect(ChakraStandardDeck.deal(seed: 42, seats: Int.max, cardsPerSeat: 13).isEmpty)
-    let partnershipDeal = try #require(ChakraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))
-    let repeatedPartnershipDeal = try #require(ChakraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))
+    #expect(ChakraPatraStandardDeck.make(deckCount: 2, jokersPerDeck: 1).count == 106)
+    #expect(ChakraPatraStandardDeck.deal(seed: 42).map { $0.map(\.id) } == ChakraPatraStandardDeck.deal(seed: 42).map { $0.map(\.id) })
+    #expect(ChakraPatraStandardDeck.deal(seed: 42, seats: Int.max, cardsPerSeat: 13).isEmpty)
+    let partnershipDeal = try #require(ChakraPatraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))
+    let repeatedPartnershipDeal = try #require(ChakraPatraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))
     #expect(partnershipDeal.hands.allSatisfy { $0.count == 13 })
     #expect(partnershipDeal.hands.map { $0.map(\.id) } == repeatedPartnershipDeal.hands.map { $0.map(\.id) })
     #expect(Set(partnershipDeal.hands.flatMap { $0 }.map(\.id)).count == 52)
     let indicator = try #require(partnershipDeal.trumpIndicatorCard)
     #expect(partnershipDeal.hands.flatMap { $0 }.contains(indicator))
 
-    let lead = ChakraStandardCard(suit: .clubs, rank: 10)
-    let ace = ChakraStandardCard(suit: .clubs, rank: 14)
-    let trump = ChakraStandardCard(suit: .diamonds, rank: 2)
-    let king = ChakraStandardCard(suit: .clubs, rank: 13)
+    let lead = ChakraPatraStandardCard(suit: .clubs, rank: 10)
+    let ace = ChakraPatraStandardCard(suit: .clubs, rank: 14)
+    let trump = ChakraPatraStandardCard(suit: .diamonds, rank: 2)
+    let king = ChakraPatraStandardCard(suit: .clubs, rank: 13)
     let plays = [
-        ChakraTrickPlay(seat: 0, card: lead),
-        ChakraTrickPlay(seat: 1, card: ace),
-        ChakraTrickPlay(seat: 2, card: trump),
-        ChakraTrickPlay(seat: 3, card: king)
+        ChakraPatraTrickPlay(seat: 0, card: lead),
+        ChakraPatraTrickPlay(seat: 1, card: ace),
+        ChakraPatraTrickPlay(seat: 2, card: trump),
+        ChakraPatraTrickPlay(seat: 3, card: king)
     ]
-    #expect(ChakraTrickEngine.legalCards(in: [ace, trump], ledSuit: .clubs) == [ace])
-    #expect(ChakraTrickEngine.winningPlay(in: plays, trumpSuit: .diamonds)?.seat == 2)
-    #expect(ChakraTrickEngine.courtPieceDealWinner(trickCounts: [7, 6, 0, 0]) == 0)
-    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [1, 3], tricksByTeam: [9, 4]) == 1)
-    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [2, 2], tricksByTeam: [8, 5]) == 0)
-    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [2, 2], tricksByTeam: [6, 7]) == 1)
-    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [3, 1], tricksByTeam: [0, 0]) == nil)
-    #expect(ChakraTrickEngine.courtPieceDealWinner(trickCounts: [20, -7, 0, 0]) == nil)
+    #expect(ChakraPatraTrickEngine.legalCards(in: [ace, trump], ledSuit: .clubs) == [ace])
+    #expect(ChakraPatraTrickEngine.winningPlay(in: plays, trumpSuit: .diamonds)?.seat == 2)
+    #expect(ChakraPatraTrickEngine.courtPieceDealWinner(trickCounts: [7, 6, 0, 0]) == 0)
+    #expect(ChakraPatraTrickEngine.mendikotDealWinner(tensByTeam: [1, 3], tricksByTeam: [9, 4]) == 1)
+    #expect(ChakraPatraTrickEngine.mendikotDealWinner(tensByTeam: [2, 2], tricksByTeam: [8, 5]) == 0)
+    #expect(ChakraPatraTrickEngine.mendikotDealWinner(tensByTeam: [2, 2], tricksByTeam: [6, 7]) == 1)
+    #expect(ChakraPatraTrickEngine.mendikotDealWinner(tensByTeam: [3, 1], tricksByTeam: [0, 0]) == nil)
+    #expect(ChakraPatraTrickEngine.courtPieceDealWinner(trickCounts: [20, -7, 0, 0]) == nil)
 }
 
 @Test func teenPattiHandRankingUsesTraditionalCategoriesAndSequenceEdgeCases() throws {
-    func card(_ suit: ChakraStandardSuit, _ rank: Int) -> ChakraStandardCard {
-        ChakraStandardCard(suit: suit, rank: rank)
+    func card(_ suit: ChakraPatraStandardSuit, _ rank: Int) -> ChakraPatraStandardCard {
+        ChakraPatraStandardCard(suit: suit, rank: rank)
     }
 
     let trail = try #require(TeenPattiEngine.rank([card(.clubs, 5), card(.diamonds, 5), card(.hearts, 5)]))
@@ -126,8 +126,8 @@ import Testing
     #expect(completeDealCards.count == 106)
     #expect(Set(completeDealCards.map(\.id)).count == 106)
 
-    func card(_ suit: ChakraStandardSuit, _ rank: Int) -> ChakraStandardCard {
-        ChakraStandardCard(suit: suit, rank: rank)
+    func card(_ suit: ChakraPatraStandardSuit, _ rank: Int) -> ChakraPatraStandardCard {
+        ChakraPatraStandardCard(suit: suit, rank: rank)
     }
     let validHand = [
         card(.clubs, 2), card(.clubs, 3), card(.clubs, 4),
@@ -151,7 +151,7 @@ import Testing
 }
 
 @Test func freePlayQuotaPersistsAndConsumesAtomically() {
-    let suiteName = "chakra.quota.tests.\(UUID().uuidString)"
+    let suiteName = "chakrapatra.quota.tests.\(UUID().uuidString)"
     let defaults = UserDefaults(suiteName: suiteName)!
     defer { defaults.removePersistentDomain(forName: suiteName) }
     let entry = IndianCardCatalog.shared.entries.first { $0.tier == .free }!
@@ -168,9 +168,9 @@ import Testing
 
 @Test func nearbyMatchPayloadRoundTripsVersionedSettingsAndSnapshot() throws {
     let entry = IndianCardCatalog.shared.entries[0]
-    let settings = ChakraGameSettings(customSeatCount: 4, roundLength: .standard24, dayNightMode: .nighttime, playMode: .p2pNearby)
-    let spec = ChakraLibrary.matchSpec(for: entry, level: .intermediate, seed: 123, settings: settings)
-    let snapshot = ChakraMatchSnapshot(
+    let settings = ChakraPatraGameSettings(customSeatCount: 4, roundLength: .standard24, dayNightMode: .nighttime, playMode: .p2pNearby)
+    let spec = ChakraPatraLibrary.matchSpec(for: entry, level: .intermediate, seed: 123, settings: settings)
+    let snapshot = ChakraPatraMatchSnapshot(
         hands: spec.hands.map { $0.map(\.id) },
         trickWins: Array(repeating: 0, count: spec.seatCount),
         currentTrick: [],
@@ -183,7 +183,7 @@ import Testing
         solved: false,
         isLost: false
     )
-    let message = ChakraP2PMessage(
+    let message = ChakraPatraP2PMessage(
         kind: .matchStart,
         seat: 0,
         seed: spec.seed,
@@ -194,7 +194,7 @@ import Testing
         seatAssignments: ["host": 0, "client": 1]
     )
     let data = try JSONEncoder().encode(message)
-    let decoded = try JSONDecoder().decode(ChakraP2PMessage.self, from: data)
+    let decoded = try JSONDecoder().decode(ChakraPatraP2PMessage.self, from: data)
     #expect(decoded.protocolVersion == 2)
     #expect(decoded.settings == settings)
     #expect(decoded.snapshot?.hands == snapshot.hands)
@@ -208,7 +208,7 @@ import Testing
 }
 
 @Test func privacyAndDisclaimersInvariants() {
-    let registry = ChakraLegalRegistry.shared
+    let registry = ChakraPatraLegalRegistry.shared
     #expect(registry.sections.count >= 8)
 
     let privacySections = registry.sections(for: .privacy)

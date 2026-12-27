@@ -1,15 +1,15 @@
 import SwiftUI
 import IndianCardKit
 
-public struct ChakraGameHostView: View {
+public struct ChakraPatraGameHostView: View {
     public let entry: IndianCardGameEntry
     @State private var level: DifficultyLevel
-    @State private var settings = ChakraGameSettings()
+    @State private var settings = ChakraPatraGameSettings()
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
-    @State private var pendingSnapshot: ChakraMatchSnapshot?
+    @State private var pendingSnapshot: ChakraPatraMatchSnapshot?
     @State private var showSettings = false
     @State private var showP2PLobby = false
-    @StateObject private var p2p = ChakraP2PService()
+    @StateObject private var p2p = ChakraPatraP2PService()
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: IndianCardGameEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -32,10 +32,10 @@ public struct ChakraGameHostView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .sheet(isPresented: $showSettings) {
-            ChakraSettingsSheet(entry: entry, settings: $settings)
+            ChakraPatraSettingsSheet(entry: entry, settings: $settings)
         }
         .sheet(isPresented: $showP2PLobby) {
-            ChakraP2PLobbySheet(p2p: p2p) { newSeed in
+            ChakraPatraP2PLobbySheet(p2p: p2p) { newSeed in
                 puzzleSeed = newSeed
             }
         }
@@ -84,7 +84,7 @@ public struct ChakraGameHostView: View {
                     } label: {
                         Label("\(p2p.connectedPeers.count + 1)P", systemImage: "antenna.radiowaves.left.and.right")
                     }
-                    .buttonStyle(ChakraSecondaryButtonStyle(isActive: !p2p.connectedPeers.isEmpty))
+                    .buttonStyle(ChakraPatraSecondaryButtonStyle(isActive: !p2p.connectedPeers.isEmpty))
                 }
 
                 Button {
@@ -92,23 +92,23 @@ public struct ChakraGameHostView: View {
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
-                .buttonStyle(ChakraSecondaryButtonStyle())
+                .buttonStyle(ChakraPatraSecondaryButtonStyle())
                 .accessibilityLabel("Game settings")
                 .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
 
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                     if settings.playMode == .p2pNearby && p2p.isHosting {
-                        p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
+                        p2p.send(ChakraPatraP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
                     }
                 }
-                .buttonStyle(ChakraSecondaryButtonStyle())
+                .buttonStyle(ChakraPatraSecondaryButtonStyle())
                 .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
             }
             .padding(.horizontal, 10)
 
-            let spec = ChakraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
-            ChakraTableView(entry: entry, spec: spec, settings: settings, p2p: p2p, initialSnapshot: pendingSnapshot) { won, secs in
+            let spec = ChakraPatraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
+            ChakraPatraTableView(entry: entry, spec: spec, settings: settings, p2p: p2p, initialSnapshot: pendingSnapshot) { won, secs in
                 onMatchComplete?(level, won, secs)
             }
             .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)-\(settings.showHukmBadges)-\(settings.dimIllegalCards)-\(settings.strictRevokeGuard)-\(pendingSnapshot?.sequence ?? 0)")
@@ -116,18 +116,18 @@ public struct ChakraGameHostView: View {
     }
 }
 
-public struct ChakraTableView: View {
+public struct ChakraPatraTableView: View {
     public let entry: IndianCardGameEntry
-    public let spec: ChakraMatchSpec
-    public let settings: ChakraGameSettings
-    @ObservedObject public var p2p: ChakraP2PService
+    public let spec: ChakraPatraMatchSpec
+    public let settings: ChakraPatraGameSettings
+    @ObservedObject public var p2p: ChakraPatraP2PService
     public let onComplete: ((Bool, Int) -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
-    private var activeTheme: ChakraBoardTheme { ChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("chakrapatra_board_theme") private var themeRaw: String = ChakraPatraBoardTheme.marble.rawValue
+    private var activeTheme: ChakraPatraBoardTheme { ChakraPatraBoardTheme(rawValue: themeRaw) ?? .marble }
     private var isRegularWidth: Bool { horizontalSizeClass == .regular }
     private var tableHeight: CGFloat { isRegularWidth ? 252 : 190 }
     private var tableMaxWidth: CGFloat { isRegularWidth ? 760 : 640 }
@@ -156,9 +156,9 @@ public struct ChakraTableView: View {
 
     private let maxHints = 5
     private let maxMistakes = 5
-    public let initialSnapshot: ChakraMatchSnapshot?
+    public let initialSnapshot: ChakraPatraMatchSnapshot?
 
-    public init(entry: IndianCardGameEntry, spec: ChakraMatchSpec, settings: ChakraGameSettings = ChakraGameSettings(), p2p: ChakraP2PService, initialSnapshot: ChakraMatchSnapshot? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianCardGameEntry, spec: ChakraPatraMatchSpec, settings: ChakraPatraGameSettings = ChakraPatraGameSettings(), p2p: ChakraPatraP2PService, initialSnapshot: ChakraPatraMatchSnapshot? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
         self.settings = settings
@@ -185,8 +185,8 @@ public struct ChakraTableView: View {
 
     private func suitColor(_ s: GanjifaSuit) -> Color {
         let palette: [Color] = [
-            ChakraDesignTokens.accentGold,
-            ChakraDesignTokens.accentBrandDark,
+            ChakraPatraDesignTokens.accentGold,
+            ChakraPatraDesignTokens.accentBrandDark,
             Color(red: 0.78, green: 0.22, blue: 0.28),
             Color(red: 0.16, green: 0.68, blue: 0.46),
             Color(red: 0.62, green: 0.36, blue: 0.82),
@@ -222,13 +222,13 @@ public struct ChakraTableView: View {
                             VStack(spacing: 2) {
                                 Text("\(seatName) (S\(seat + 1))")
                                     .font(.caption2.weight(.bold))
-                                    .foregroundStyle(currentTurnSeat == seat ? ChakraDesignTokens.accentGold : .secondary)
+                                    .foregroundStyle(currentTurnSeat == seat ? ChakraPatraDesignTokens.accentGold : .secondary)
                                 Text("\(trickWins[seat])T • \(hands[seat].count)C")
                                     .font(.caption2.monospacedDigit())
                             }
                             .frame(minWidth: 72)
                             .padding(.vertical, 5)
-                            .background(currentTurnSeat == seat ? ChakraDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
+                            .background(currentTurnSeat == seat ? ChakraPatraDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel("\(seatName), seat \(seat + 1)")
@@ -249,7 +249,7 @@ public struct ChakraTableView: View {
                         ctx.stroke(Path(ellipseIn: rect), with: .color(lineColor), style: StrokeStyle(lineWidth: highContrast ? 2.5 : 1.5, dash: [5, 4]))
                         let innerR = r * 0.58
                         let innerRect = CGRect(x: size.width * 0.5 - innerR, y: size.height * 0.5 - innerR, width: innerR * 2, height: innerR * 2)
-                        ctx.stroke(Path(ellipseIn: innerRect), with: .color(ChakraDesignTokens.accentGold.opacity(0.45)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
+                        ctx.stroke(Path(ellipseIn: innerRect), with: .color(ChakraPatraDesignTokens.accentGold.opacity(0.45)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
                     }
                     .drawingGroup(opaque: false)
                     .allowsHitTesting(false)
@@ -289,7 +289,7 @@ public struct ChakraTableView: View {
                 }
                 .frame(height: tableHeight)
                 .padding(8)
-                .chakra3DBoard()
+                .chakrapatra3DBoard()
                 .padding(.horizontal, 6)
                 .frame(maxWidth: tableMaxWidth)
                 .frame(maxWidth: .infinity)
@@ -299,7 +299,7 @@ public struct ChakraTableView: View {
                     VStack(spacing: 12) {
                         Image(systemName: "hand.raised.fill")
                             .font(.title2)
-                            .foregroundStyle(ChakraDesignTokens.accentGold)
+                            .foregroundStyle(ChakraPatraDesignTokens.accentGold)
                         Text("Pass Device to Seat \(curtainSeat + 1)")
                             .font(.headline.bold())
                         Text("Other players look away before revealing Seat \(curtainSeat + 1)'s circular hand.")
@@ -307,11 +307,11 @@ public struct ChakraTableView: View {
                         Button("Reveal Seat \(curtainSeat + 1) Hand") {
                             passCurtainSeat = nil
                         }
-                        .buttonStyle(ChakraPrimaryButtonStyle())
+                        .buttonStyle(ChakraPatraPrimaryButtonStyle())
                     }
                     .frame(maxWidth: .infinity)
                     .padding(22)
-                    .chakra3DBoard()
+                    .chakrapatra3DBoard()
                     .padding(.horizontal, 10)
                 } else {
                     let seat = activeViewingSeat
@@ -325,7 +325,7 @@ public struct ChakraTableView: View {
                                 Button("Hukm Sweep!") {
                                     claimHukmSweep()
                                 }
-                                .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                                .buttonStyle(ChakraPatraPrimaryButtonStyle(tint: ChakraPatraDesignTokens.accentGold))
                                 .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
                             }
                         }
@@ -357,13 +357,13 @@ public struct ChakraTableView: View {
                         resetMatch()
                     }
                     .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
-                    .buttonStyle(ChakraSecondaryButtonStyle())
+                    .buttonStyle(ChakraPatraSecondaryButtonStyle())
 
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyHint()
                     }
                     .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
-                    .buttonStyle(ChakraSecondaryButtonStyle())
+                    .buttonStyle(ChakraPatraSecondaryButtonStyle())
                 }
 
                 Text(status)
@@ -421,10 +421,10 @@ public struct ChakraTableView: View {
             let hour = Calendar.current.component(.hour, from: Date())
             wireSettings.dayNightMode = (6..<18).contains(hour) ? .daytime : .nighttime
         }
-        let snapshot = ChakraMatchSnapshot(
+        let snapshot = ChakraPatraMatchSnapshot(
             hands: hands.map { $0.map(\.id) },
             trickWins: trickWins,
-            currentTrick: currentTrick.map { ChakraPlayedCardSnapshot(seat: $0.seat, cardID: $0.card.id) },
+            currentTrick: currentTrick.map { ChakraPatraPlayedCardSnapshot(seat: $0.seat, cardID: $0.card.id) },
             playedCardIDs: playedIDs.sorted(),
             currentTurnSeat: currentTurnSeat,
             sequence: turnSequence,
@@ -434,7 +434,7 @@ public struct ChakraTableView: View {
             solved: solved,
             isLost: isLost
         )
-        let message = ChakraP2PMessage(
+        let message = ChakraPatraP2PMessage(
             kind: .matchStart,
             seat: 0,
             seed: spec.seed,
@@ -452,7 +452,7 @@ public struct ChakraTableView: View {
         }
     }
 
-    private func restoreSnapshot(_ snapshot: ChakraMatchSnapshot) -> Bool {
+    private func restoreSnapshot(_ snapshot: ChakraPatraMatchSnapshot) -> Bool {
         let seatCount = spec.seatCount
         let cardsByID = Dictionary(uniqueKeysWithValues: spec.allCards.map { ($0.id, $0) })
         let allCardIDs = Set(cardsByID.keys)
@@ -526,7 +526,7 @@ public struct ChakraTableView: View {
             if spec.openingSeat >= connectedHumanSeats {
                 runAITurns(startingAt: spec.openingSeat, humanLimit: connectedHumanSeats)
             }
-            p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: spec.seed))
+            p2p.send(ChakraPatraP2PMessage(kind: .resetRound, seat: 0, seed: spec.seed))
         }
     }
 
@@ -537,7 +537,7 @@ public struct ChakraTableView: View {
             Circle()
                 .fill(
                     RadialGradient(
-                        colors: [ChakraDesignTokens.surfacePrimaryDark.opacity(0.92), color.opacity(0.55)],
+                        colors: [ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.92), color.opacity(0.55)],
                         center: .center,
                         startRadius: 4,
                         endRadius: size * 0.55
@@ -558,7 +558,7 @@ public struct ChakraTableView: View {
                     if isHukm {
                         Image(systemName: "crown.fill")
                             .font(.system(size: max(8, size * 0.13)))
-                            .foregroundStyle(ChakraDesignTokens.accentGoldBright)
+                            .foregroundStyle(ChakraPatraDesignTokens.accentGoldBright)
                     }
                 }
                 .padding(.horizontal, size * 0.13).padding(.top, size * 0.08)
@@ -570,11 +570,11 @@ public struct ChakraTableView: View {
                     .padding(.bottom, size * 0.065)
             }
             Circle()
-                .strokeBorder(isHinted ? ChakraDesignTokens.accentGoldBright : color.opacity(0.90), lineWidth: isHinted ? 2.8 : 1.6)
+                .strokeBorder(isHinted ? ChakraPatraDesignTokens.accentGoldBright : color.opacity(0.90), lineWidth: isHinted ? 2.8 : 1.6)
         }
         .frame(width: size, height: size)
         .opacity(isDimmed ? 0.42 : 1.0)
-        .shadow(color: isHinted ? ChakraDesignTokens.accentGold.opacity(0.55) : .black.opacity(0.28), radius: isHinted ? 5 : 2.5, x: 0, y: 1.5)
+        .shadow(color: isHinted ? ChakraPatraDesignTokens.accentGold.opacity(0.55) : .black.opacity(0.28), radius: isHinted ? 5 : 2.5, x: 0, y: 1.5)
     }
 
     private func playHumanCard(_ card: GanjifaCard, seat: Int) {
@@ -597,12 +597,12 @@ public struct ChakraTableView: View {
         playedIDs.insert(card.id)
         currentTrick.append((seat: seat, card: card))
         if settings.playMode == .p2pNearby {
-            p2p.send(ChakraP2PMessage(kind: .playCard, seat: seat, cardID: card.id, sequence: turnSequence))
+            p2p.send(ChakraPatraP2PMessage(kind: .playCard, seat: seat, cardID: card.id, sequence: turnSequence))
         }
         advanceAfterPlay()
     }
 
-    private func handleP2PMessage(_ msg: ChakraP2PMessage, senderPeerName: String, senderSeat: Int?) {
+    private func handleP2PMessage(_ msg: ChakraPatraP2PMessage, senderPeerName: String, senderSeat: Int?) {
         guard msg.protocolVersion == 2 else { return }
         if msg.kind == .snapshotRequest, p2p.isHosting {
             guard let senderSeat, senderSeat > 0, msg.seat == senderSeat else { return }
@@ -626,7 +626,7 @@ public struct ChakraTableView: View {
             if p2p.isHosting, let senderSeat, senderSeat > 0 {
                 sendMatchStart(to: senderPeerName)
             } else if !p2p.isHosting {
-                p2p.send(ChakraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
+                p2p.send(ChakraPatraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
             }
             return
         }
@@ -635,7 +635,7 @@ public struct ChakraTableView: View {
             if p2p.isHosting {
                 sendMatchStart(to: senderPeerName)
             } else {
-                p2p.send(ChakraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
+                p2p.send(ChakraPatraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
             }
             return
         }
@@ -645,7 +645,7 @@ public struct ChakraTableView: View {
         currentTrick.append((seat: msg.seat, card: card))
         status = "Seat \(msg.seat + 1) played \(card.suit.name) \(card.rank.shortLabel)."
         if p2p.isHosting {
-            p2p.send(ChakraP2PMessage(kind: .playCard, seat: msg.seat, cardID: cid, sequence: sequence))
+            p2p.send(ChakraPatraP2PMessage(kind: .playCard, seat: msg.seat, cardID: cid, sequence: sequence))
         }
         advanceAfterPlay()
     }
@@ -696,7 +696,7 @@ public struct ChakraTableView: View {
                     playedIDs.insert(pick.id)
                     currentTrick.append((seat: s, card: pick))
                     if settings.playMode == .p2pNearby {
-                        p2p.send(ChakraP2PMessage(kind: .playCard, seat: s, cardID: pick.id, sequence: turnSequence))
+                        p2p.send(ChakraPatraP2PMessage(kind: .playCard, seat: s, cardID: pick.id, sequence: turnSequence))
                     }
                     status = "Seat \(s + 1) played \(pick.suit.name) \(pick.rank.shortLabel)."
                 }
@@ -797,9 +797,9 @@ public struct ChakraTableView: View {
     }
 }
 
-public struct ChakraSettingsSheet: View {
+public struct ChakraPatraSettingsSheet: View {
     public let entry: IndianCardGameEntry
-    @Binding public var settings: ChakraGameSettings
+    @Binding public var settings: ChakraPatraGameSettings
     @Environment(\.dismiss) private var dismiss
 
     public var body: some View {
@@ -807,7 +807,7 @@ public struct ChakraSettingsSheet: View {
             Form {
                 Section("Multiplayer & Table Mode") {
                     Picker("Play Mode", selection: $settings.playMode) {
-                        ForEach(ChakraPlayMode.allCases) { m in Text(m.rawValue).tag(m) }
+                        ForEach(ChakraPatraPlayMode.allCases) { m in Text(m.rawValue).tag(m) }
                     }
                     .pickerStyle(.segmented)
 
@@ -824,10 +824,10 @@ public struct ChakraSettingsSheet: View {
 
                 Section("Deck & Opening Rules") {
                     Picker("Round Length", selection: $settings.roundLength) {
-                        ForEach(ChakraRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
+                        ForEach(ChakraPatraRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
                     }
                     Picker("Day / Night Lead", selection: $settings.dayNightMode) {
-                        ForEach(ChakraDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
+                        ForEach(ChakraPatraDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
                     }
                 }
 
@@ -847,8 +847,8 @@ public struct ChakraSettingsSheet: View {
     }
 }
 
-public struct ChakraP2PLobbySheet: View {
-    @ObservedObject public var p2p: ChakraP2PService
+public struct ChakraPatraP2PLobbySheet: View {
+    @ObservedObject public var p2p: ChakraPatraP2PService
     public let onSyncSeed: (UInt64) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -861,22 +861,22 @@ public struct ChakraP2PLobbySheet: View {
                         Button(p2p.isHosting ? "Hosting..." : "Host Table") {
                             p2p.startHosting()
                         }
-                        .buttonStyle(ChakraPrimaryButtonStyle())
+                        .buttonStyle(ChakraPatraPrimaryButtonStyle())
                         .disabled(p2p.isHosting || p2p.isBrowsing || !p2p.connectedPeers.isEmpty)
                         Button(p2p.isBrowsing ? "Browsing..." : "Join Nearby") {
                             p2p.startBrowsing()
                         }
-                        .buttonStyle(ChakraSecondaryButtonStyle())
+                        .buttonStyle(ChakraPatraSecondaryButtonStyle())
                         .disabled(p2p.isHosting || p2p.isBrowsing || !p2p.connectedPeers.isEmpty)
                     }
                     if p2p.isHosting || !p2p.connectedPeers.isEmpty {
                         Button("Deal Synced Round") {
                             let seed = UInt64.random(in: 2...UInt64.max)
-                            p2p.send(ChakraP2PMessage(kind: .resetRound, seat: 0, seed: seed))
+                            p2p.send(ChakraPatraP2PMessage(kind: .resetRound, seat: 0, seed: seed))
                             onSyncSeed(seed)
                             dismiss()
                         }
-                        .buttonStyle(ChakraPrimaryButtonStyle(tint: ChakraDesignTokens.accentGold))
+                        .buttonStyle(ChakraPatraPrimaryButtonStyle(tint: ChakraPatraDesignTokens.accentGold))
                         .disabled(!p2p.isHosting)
                     }
                 }

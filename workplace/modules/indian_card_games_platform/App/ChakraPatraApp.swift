@@ -3,7 +3,7 @@ import IndianCardKit
 import IndianCardUI
 
 @MainActor
-final class ChakraAccessState: ObservableObject {
+final class ChakraPatraAccessState: ObservableObject {
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
     @Published var activeGame: IndianCardGameEntry? = nil
@@ -36,7 +36,7 @@ final class ChakraAccessState: ObservableObject {
 
     func remainingText(for entry: IndianCardGameEntry) -> String {
         if isPro { return "Pro • Unlimited" }
-        if entry.tier == .paid { return "Chakra Pro" }
+        if entry.tier == .paid { return "ChakraPatra Pro" }
         let rem = quota.remainingPlays(for: entry, isProUnlocked: false)
         return "Free • \(rem)/3 today"
     }
@@ -74,25 +74,25 @@ final class ChakraAccessState: ObservableObject {
 }
 
 @main
-struct ChakraApp: App {
-    @StateObject private var access = ChakraAccessState()
+struct ChakraPatraApp: App {
+    @StateObject private var access = ChakraPatraAccessState()
     @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
             ZStack {
                 TabView {
-                    ChakraHomeView()
-                        .tabItem { Label("Chakra", systemImage: "circle.hexagongrid.fill") }
-                    ChakraPlayView()
+                    ChakraPatraHomeView()
+                        .tabItem { Label("ChakraPatra", systemImage: "circle.hexagongrid.fill") }
+                    ChakraPatraPlayView()
                         .tabItem { Label("Play", systemImage: "suit.club.fill") }
-                    ChakraRulesHistoryView()
+                    ChakraPatraRulesHistoryView()
                         .tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
                 }
                 .environmentObject(access)
 
                 if showSplash {
-                    ChakraSplashOverlay()
+                    ChakraPatraSplashOverlay()
                         .transition(.opacity)
                         .zIndex(1)
                 }
@@ -108,25 +108,25 @@ struct ChakraApp: App {
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
             }
             .sheet(item: $access.paywallGame) { entry in
-                ChakraPaywallSheet(entry: entry)
+                ChakraPatraPaywallSheet(entry: entry)
                     .environmentObject(access)
             }
         }
     }
 }
 
-struct ChakraSplashOverlay: View {
+struct ChakraPatraSplashOverlay: View {
     var body: some View {
         ZStack {
-            ChakraDesignTokens.surfacePrimaryDark.ignoresSafeArea()
+            ChakraPatraDesignTokens.surfacePrimaryDark.ignoresSafeArea()
             VStack(spacing: 16) {
-                Image("ChakraHeroBanner")
+                Image("ChakraPatraHeroBanner")
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: 320)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .shadow(color: ChakraDesignTokens.accentGold.opacity(0.30), radius: 14)
-                Text("Chakra")
+                    .shadow(color: ChakraPatraDesignTokens.accentGold.opacity(0.30), radius: 14)
+                Text("ChakraPatra")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
                 Text("Indian Circular Card Heritage • by Neutron Binary")
@@ -138,14 +138,14 @@ struct ChakraSplashOverlay: View {
     }
 }
 
-struct ChakraHomeView: View {
-    @EnvironmentObject private var access: ChakraAccessState
+struct ChakraPatraHomeView: View {
+    @EnvironmentObject private var access: ChakraPatraAccessState
     private let catalog = IndianCardCatalog.shared
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 10) {
-                ChakraTabBanner(title: "Chakra", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
+                ChakraPatraTabBanner(title: "ChakraPatra", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
                 ScrollView {
                     VStack(spacing: 12) {
                         HStack {
@@ -155,32 +155,32 @@ struct ChakraHomeView: View {
                             }
                             Spacer()
                             NavigationLink {
-                                ChakraMatchHistoryView()
+                                ChakraPatraMatchHistoryView()
                             } label: {
                                 Text(access.stats.summaryRatio)
                                     .font(.caption.monospacedDigit().bold())
                                     .padding(.horizontal, 10).padding(.vertical, 6)
-                                    .background(ChakraDesignTokens.accentBrandLight.opacity(0.14))
-                                    .foregroundStyle(ChakraDesignTokens.accentBrandLight)
+                                    .background(ChakraPatraDesignTokens.accentBrandLight.opacity(0.14))
+                                    .foregroundStyle(ChakraPatraDesignTokens.accentBrandLight)
                                     .clipShape(Capsule())
                             }
                         }
-                        .modifier(ChakraStripedCardChrome(index: 0))
+                        .modifier(ChakraPatraStripedCardChrome(index: 0))
 
                         ForEach(Array(catalog.entries.prefix(6).enumerated()), id: \.element.id) { idx, entry in
                             Button {
                                 access.launchGame(entry)
                             } label: {
                                 HStack(spacing: 10) {
-                                    ChakraCatalogArtwork(entry: entry, size: 40)
+                                    ChakraPatraCatalogArtwork(entry: entry, size: 40)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
                                         Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                                     }
                                     Spacer()
-                                    ChakraTierBadge(entry: entry)
+                                    ChakraPatraTierBadge(entry: entry)
                                 }
-                                .modifier(ChakraStripedCardChrome(index: idx + 1))
+                                .modifier(ChakraPatraStripedCardChrome(index: idx + 1))
                             }
                             .buttonStyle(.plain)
                         }
@@ -190,7 +190,7 @@ struct ChakraHomeView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
-                ChakraGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                ChakraPatraGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
                 }
             }
@@ -198,14 +198,14 @@ struct ChakraHomeView: View {
     }
 }
 
-struct ChakraPlayView: View {
-    @EnvironmentObject private var access: ChakraAccessState
+struct ChakraPatraPlayView: View {
+    @EnvironmentObject private var access: ChakraPatraAccessState
     private let catalog = IndianCardCatalog.shared
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                ChakraTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
+                ChakraPatraTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
 
                 HStack {
                     Text("Ganjifa • Trick-Taking • Hand Ranking • Rummy")
@@ -213,13 +213,13 @@ struct ChakraPlayView: View {
                         .foregroundStyle(.secondary)
                     Spacer()
                     NavigationLink {
-                        ChakraMatchHistoryView()
+                        ChakraPatraMatchHistoryView()
                     } label: {
                         Text(access.stats.summaryRatio)
                             .font(.caption.monospacedDigit().bold())
                             .padding(.horizontal, 8).padding(.vertical, 5)
-                            .background(ChakraDesignTokens.accentBrandLight.opacity(0.14))
-                            .foregroundStyle(ChakraDesignTokens.accentBrandLight)
+                            .background(ChakraPatraDesignTokens.accentBrandLight.opacity(0.14))
+                            .foregroundStyle(ChakraPatraDesignTokens.accentBrandLight)
                             .clipShape(Capsule())
                     }
                 }
@@ -234,23 +234,23 @@ struct ChakraPlayView: View {
                                     access.launchGame(entry)
                                 } label: {
                                     HStack(spacing: 10) {
-                                        ChakraCatalogArtwork(entry: entry, size: 36)
+                                        ChakraPatraCatalogArtwork(entry: entry, size: 36)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name)
                                                 .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            ChakraTierBadge(entry: entry)
+                                            ChakraPatraTierBadge(entry: entry)
                                         }
                                         Spacer()
                                         Text(entry.region).font(.caption2).foregroundStyle(.secondary)
                                     }
-                                    .modifier(ChakraStripedCardChrome(index: idx))
+                                    .modifier(ChakraPatraStripedCardChrome(index: idx))
                                 }
                                 .buttonStyle(.plain)
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: {
-                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(ChakraDesignTokens.accentBrandLight)
+                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(ChakraPatraDesignTokens.accentBrandLight)
                         }
                     }
                 }
@@ -258,7 +258,7 @@ struct ChakraPlayView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
-                ChakraGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                ChakraPatraGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
                 }
             }
@@ -266,27 +266,27 @@ struct ChakraPlayView: View {
     }
 }
 
-struct ChakraRulesHistoryView: View {
+struct ChakraPatraRulesHistoryView: View {
     private let catalog = IndianCardCatalog.shared
     @State private var selectedID = "mughal_ganjifa_day_night"
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                ChakraTabBanner(title: "Rules & History", subtitle: "Suits, Strategies & Legal • by Neutron Binary")
+                ChakraPatraTabBanner(title: "Rules & History", subtitle: "Suits, Strategies & Legal • by Neutron Binary")
                 List {
                     Section {
                         Picker("Game", selection: $selectedID) {
                             ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
                         }
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                        .modifier(ChakraStripedCardChrome(index: 0))
+                        .modifier(ChakraPatraStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
 
                     Section {
-                        ChakraThemePicker()
-                            .modifier(ChakraStripedCardChrome(index: 1))
+                        ChakraPatraThemePicker()
+                            .modifier(ChakraPatraStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Board Appearance") }
 
@@ -301,14 +301,14 @@ struct ChakraRulesHistoryView: View {
                                             .font(.caption2.monospacedDigit().bold())
                                             .foregroundStyle(.white)
                                             .frame(width: 18, height: 18)
-                                            .background(ChakraDesignTokens.accentBrandLight)
+                                            .background(ChakraPatraDesignTokens.accentBrandLight)
                                             .clipShape(Circle())
                                         Text(step).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(ChakraStripedCardChrome(index: 0))
+                            .modifier(ChakraPatraStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -316,7 +316,7 @@ struct ChakraRulesHistoryView: View {
                                 Text(guide.historyAndOrigin).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(ChakraStripedCardChrome(index: 1))
+                            .modifier(ChakraPatraStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -324,7 +324,7 @@ struct ChakraRulesHistoryView: View {
                                 Text(entry.playableRulesSummary).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(ChakraStripedCardChrome(index: 0))
+                            .modifier(ChakraPatraStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 6) {
@@ -333,14 +333,14 @@ struct ChakraRulesHistoryView: View {
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "lightbulb.fill")
                                             .font(.caption2)
-                                            .foregroundStyle(ChakraDesignTokens.accentGold)
+                                            .foregroundStyle(ChakraPatraDesignTokens.accentGold)
                                             .padding(.top, 2)
                                         Text(strat).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(ChakraStripedCardChrome(index: 1))
+                            .modifier(ChakraPatraStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             if !guide.references.isEmpty {
@@ -355,7 +355,7 @@ struct ChakraRulesHistoryView: View {
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .modifier(ChakraStripedCardChrome(index: 0))
+                                .modifier(ChakraPatraStripedCardChrome(index: 0))
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: { headerText("Rules, History & Strategy") }
@@ -363,12 +363,12 @@ struct ChakraRulesHistoryView: View {
 
                     Section {
                         NavigationLink {
-                            ChakraPrivacyAndDisclaimersView()
+                            ChakraPatraPrivacyAndDisclaimersView()
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: "lock.shield.fill")
                                     .font(.title3)
-                                    .foregroundStyle(ChakraDesignTokens.accentGold)
+                                    .foregroundStyle(ChakraPatraDesignTokens.accentGold)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Privacy & Legal Disclaimers")
                                         .font(.system(.subheadline, design: .rounded).weight(.bold))
@@ -378,7 +378,7 @@ struct ChakraRulesHistoryView: View {
                                 }
                             }
                         }
-                        .modifier(ChakraStripedCardChrome(index: 0))
+                        .modifier(ChakraPatraStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Privacy, Disclaimers & Standards") }
 
@@ -403,16 +403,16 @@ struct ChakraRulesHistoryView: View {
     }
 
     private func headerText(_ t: String) -> some View {
-        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(ChakraDesignTokens.accentBrandLight)
+        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(ChakraPatraDesignTokens.accentBrandLight)
     }
 }
 
-struct ChakraLegalDocView: View {
+struct ChakraPatraLegalDocView: View {
     let title: String
     let sections: [(String, String)]
     var body: some View {
         VStack(spacing: 8) {
-            ChakraTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
+            ChakraPatraTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
             List {
                 ForEach(Array(sections.enumerated()), id: \.element.0) { idx, sec in
                     VStack(alignment: .leading, spacing: 6) {
@@ -420,7 +420,7 @@ struct ChakraLegalDocView: View {
                         Text(sec.1).font(.caption).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .modifier(ChakraStripedCardChrome(index: idx))
+                    .modifier(ChakraPatraStripedCardChrome(index: idx))
                     .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                 }
             }
@@ -433,8 +433,8 @@ struct ChakraLegalDocView: View {
     }
 }
 
-struct ChakraMatchHistoryView: View {
-    @EnvironmentObject private var access: ChakraAccessState
+struct ChakraPatraMatchHistoryView: View {
+    @EnvironmentObject private var access: ChakraPatraAccessState
     var body: some View {
         List {
             Section("Overall Record") {
@@ -459,30 +459,30 @@ struct ChakraMatchHistoryView: View {
     }
 }
 
-struct ChakraTierBadge: View {
-    @EnvironmentObject private var access: ChakraAccessState
+struct ChakraPatraTierBadge: View {
+    @EnvironmentObject private var access: ChakraPatraAccessState
     let entry: IndianCardGameEntry
     var body: some View {
         let unlocked = access.isPro || entry.tier == .free
         Text(access.remainingText(for: entry))
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 6).padding(.vertical, 2)
-            .background((unlocked ? ChakraDesignTokens.accentBrandLight : ChakraDesignTokens.accentGold).opacity(0.14))
-            .foregroundStyle(unlocked ? ChakraDesignTokens.accentBrandLight : ChakraDesignTokens.accentGold)
+            .background((unlocked ? ChakraPatraDesignTokens.accentBrandLight : ChakraPatraDesignTokens.accentGold).opacity(0.14))
+            .foregroundStyle(unlocked ? ChakraPatraDesignTokens.accentBrandLight : ChakraPatraDesignTokens.accentGold)
             .clipShape(Capsule())
     }
 }
 
-struct ChakraPaywallSheet: View {
-    @EnvironmentObject private var access: ChakraAccessState
+struct ChakraPatraPaywallSheet: View {
+    @EnvironmentObject private var access: ChakraPatraAccessState
     @Environment(\.dismiss) private var dismiss
     let entry: IndianCardGameEntry
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
                 Image("Game_\(entry.id)").resizable().scaledToFit().frame(width: 96, height: 96).clipShape(RoundedRectangle(cornerRadius: 18))
-                Text("Unlock Chakra Pro").font(.title2.bold())
-                Text("Free Tier allows 3 plays/day on free decks. Activate Chakra Pro to unlock all 16 Mughal Ganjifa, Dashabatar & Odishan Ganjapa decks with unlimited daily play.")
+                Text("Unlock ChakraPatra Pro").font(.title2.bold())
+                Text("Free Tier allows 3 plays/day on free decks. Activate ChakraPatra Pro to unlock all 16 Mughal Ganjifa, Dashabatar & Odishan Ganjapa decks with unlimited daily play.")
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.horizontal)
                 if let status = access.purchaseStatus {
                     Text(status)
@@ -496,19 +496,19 @@ struct ChakraPaywallSheet: View {
                     if access.isProcessingPurchase {
                         ProgressView().tint(.white).frame(maxWidth: .infinity)
                     } else {
-                        Text("Upgrade to Chakra Pro (StoreKit 2)").frame(maxWidth: .infinity)
+                        Text("Upgrade to ChakraPatra Pro (StoreKit 2)").frame(maxWidth: .infinity)
                     }
                 }
                 .disabled(access.isProcessingPurchase)
-                .buttonStyle(ChakraPrimaryButtonStyle())
+                .buttonStyle(ChakraPatraPrimaryButtonStyle())
 
                 Button("Restore Purchases") {
                     Task { await access.restorePurchases() }
                 }
                 .disabled(access.isProcessingPurchase)
-                .buttonStyle(ChakraSecondaryButtonStyle())
+                .buttonStyle(ChakraPatraSecondaryButtonStyle())
 
-                Button("Not Now") { dismiss() }.buttonStyle(ChakraSecondaryButtonStyle())
+                Button("Not Now") { dismiss() }.buttonStyle(ChakraPatraSecondaryButtonStyle())
             }
             .padding()
         }

@@ -7,3 +7,4 @@
 .env.*
 *.env
 /workplace/modules/progressive_maze_games_platform/.build/
+/workplace/modules/crossword_and_word_hunt_platform/.build/

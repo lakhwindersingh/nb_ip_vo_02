@@ -1,0 +1,330 @@
+import SwiftUI
+import LexiconKit
+
+/// Renders all 10 Crossword Grid variants with device-adaptive split layout on 13-inch iPad,
+/// Large-Print high-contrast matte tiles, VoiceOver cell descriptors, and Apple NL Coach hints.
+public struct CrosswordSuiteGameView: View {
+    public let entry: LexiconGameEntry
+    public let initialStage: Int
+    public let onResult: (Int, Bool, Int) -> Void
+
+    @State private var puzzle: CrosswordPuzzleState
+    @State private var selectedCell: CellCoord = CellCoord(0, 0)
+    @State private var acrossDirection: Bool = true
+    @State private var blockStampMode: Bool = false // For Diagramless Mystery Grid
+    @State private var aiHintMessage: String?
+    @State private var startDate = Date()
+    @State private var showRules = false
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("lexicon_theme") private var themeRaw = LexiconBoardTheme.editorialIvory.rawValue
+    @AppStorage("lexicon_large_print") private var largePrint = false
+    private var theme: LexiconBoardTheme { LexiconBoardTheme(rawValue: themeRaw) ?? .editorialIvory }
+
+    public init(entry: LexiconGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
+        self.entry = entry
+        self.initialStage = initialStage
+        self.onResult = onResult
+        let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
+        _puzzle = State(initialValue: CrosswordPuzzleState.make(variant: variant, stage: initialStage))
+    }
+
+    private var activeClue: CrosswordClue? {
+        if let exact = puzzle.clues.first(where: { $0.isAcross == acrossDirection && $0.coords.contains(selectedCell) }) {
+            return exact
+        }
+        return puzzle.clues.first { $0.coords.contains(selectedCell) } ?? puzzle.clues.first
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                LexiconGameplayHUD(
+                    title: entry.name,
+                    stage: puzzle.stage,
+                    maxStages: entry.maxStages,
+                    status: puzzle.won ? "Solved! Every cell verified accurately." : (aiHintMessage ?? puzzle.lastNotice ?? activeClueBannerText),
+                    onPrevStage: { reload(stage: max(1, puzzle.stage - 1)) },
+                    onNextStage: { reload(stage: min(entry.maxStages, puzzle.stage + 1)) },
+                    onNew: { reload(stage: puzzle.stage) },
+                    onUndo: { _ = puzzle.undo() },
+                    onCheck: { _ = puzzle.checkIncorrectEntries() },
+                    onHint: {
+                        if let cur = activeClue {
+                            aiHintMessage = LexiconAppleAICoach.shared.semanticNudge(for: cur.answer)
+                        }
+                        _ = puzzle.revealOneLetter(near: selectedCell)
+                        if puzzle.won {
+                            onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate))))
+                        }
+                    },
+                    onGuide: { showRules = true }
+                )
+
+                if entry.id == "diagramless_grid" {
+                    Picker("Diagramless Tool", selection: $blockStampMode) {
+                        Text("Letter Mode").tag(false)
+                        Text("Place Block (■)").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal)
+                }
+
+                if entry.id == "acrostic_quote" {
+                    acrosticQuoteBanner
+                }
+
+                // Device-adaptive split: Side-by-side Grid + Clue Drawer on 13-inch iPad; stacked on iPhone
+                if sizeClass == .regular {
+                    HStack(alignment: .top, spacing: 20) {
+                        crosswordGridCard
+                            .frame(maxWidth: 460)
+                        clueOrWordBankPanel
+                            .frame(maxWidth: 420)
+                    }
+                    .padding(.horizontal)
+                } else {
+                    VStack(spacing: 12) {
+                        crosswordGridCard
+                        clueOrWordBankPanel
+                    }
+                    .padding(.horizontal)
+                }
+
+                if entry.id != "criss_cross_fill_in" {
+                    LexiconEditorialKeyboard(
+                        onLetter: { handleType($0) },
+                        onBackspace: { handleBackspace() },
+                        onSubmit: { _ = puzzle.checkIncorrectEntries() },
+                        submitLabel: "Check"
+                    )
+                }
+            }
+            .padding(.vertical)
+        }
+        .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
+    }
+
+    private var activeClueBannerText: String {
+        guard let cur = activeClue else { return "Select a white square to begin." }
+        let dir = cur.isAcross ? "Across" : "Down"
+        let prefix = puzzle.variant == .skeleton_crossword ? "Clue" : "\(cur.number) \(dir)"
+        if puzzle.variant == .cryptic_crossword {
+            return "\(prefix): \(cur.prompt) • \(cur.crypticBreakdown)"
+        }
+        return "\(prefix): \(cur.prompt)"
+    }
+
+    private var acrosticQuoteBanner: some View {
+        let filledCount = puzzle.userEntries.flatMap { $0 }.filter { !$0.isEmpty && $0 != "#" }.count
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("Emerging Quote Transfer (\(filledCount) letters placed)")
+                .font(.caption.bold())
+                .foregroundStyle(LexiconDesignTokens.accentGold)
+            Text(puzzle.acrosticQuote.enumerated().map { idx, ch in
+                if ch == " " { return "  " }
+                return idx < filledCount ? String(ch) : "_"
+            }.joined(separator: " "))
+            .font(largePrint ? .title3.monospaced().bold() : .subheadline.monospaced().bold())
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12).fill(LexiconDesignTokens.accentGold.opacity(0.12)))
+        .padding(.horizontal)
+    }
+
+    private var crosswordGridCard: some View {
+        let spiralOrder = Dictionary(uniqueKeysWithValues: puzzle.spiralOrderCoords.enumerated().map { ($0.element, $0.offset + 1) })
+        let activeCoords = Set(activeClue?.coords ?? [])
+
+        return GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            let cell = side / CGFloat(max(1, puzzle.cols))
+
+            VStack(spacing: 2) {
+                ForEach(0..<puzzle.rows, id: \.self) { r in
+                    HStack(spacing: 2) {
+                        ForEach(0..<puzzle.cols, id: \.self) { c in
+                            let coord = CellCoord(r, c)
+                            let isBlock = puzzle.variant == .diagramless_grid ? puzzle.userBlocks[r][c] : (puzzle.solution[r][c] == "#")
+                            let isSelected = coord == selectedCell
+                            let inActiveRun = activeCoords.contains(coord)
+                            let isUnchecked = puzzle.variant == .lattice_crossword && !puzzle.checkedCells.contains(coord)
+                            let val = puzzle.userEntries[r][c]
+
+                            Button {
+                                if blockStampMode && puzzle.variant == .diagramless_grid {
+                                    _ = puzzle.toggleDiagramlessBlock(at: r, c)
+                                    if puzzle.won { onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate)))) }
+                                } else if !isBlock {
+                                    if coord == selectedCell {
+                                        acrossDirection.toggle()
+                                    } else {
+                                        selectedCell = coord
+                                    }
+                                }
+                            } label: {
+                                ZStack {
+                                    if isBlock {
+                                        RoundedRectangle(cornerRadius: 6)
+                                            .fill(colorScheme == .dark ? Color.black : Color(red: 0.14, green: 0.16, blue: 0.20))
+                                        if let arrowClue = puzzle.clues.first(where: { $0.arrowSource == coord }) {
+                                            Text(arrowClue.isAcross ? "→" : "↓")
+                                                .font(.caption.bold())
+                                                .foregroundStyle(LexiconDesignTokens.accentGoldBright)
+                                        }
+                                    } else {
+                                        let cellFill: Color = {
+                                            if isSelected { return LexiconDesignTokens.accentGold.opacity(0.32) }
+                                            if inActiveRun { return LexiconDesignTokens.accentBrandLight.opacity(0.16) }
+                                            if isUnchecked { return Color.secondary.opacity(0.14) }
+                                            return colorScheme == .dark ? Color(red: 0.16, green: 0.18, blue: 0.22) : Color.white
+                                        }()
+                                        RoundedRectangle(cornerRadius: 6)
+                                            .fill(cellFill)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 6)
+                                                    .strokeBorder(
+                                                        isSelected ? LexiconDesignTokens.accentGold : (isUnchecked ? Color.secondary : Color.primary.opacity(0.28)),
+                                                        style: isUnchecked ? StrokeStyle(lineWidth: 1.4, dash: [3, 2]) : StrokeStyle(lineWidth: isSelected ? 2.6 : 1)
+                                                    )
+                                            )
+
+                                        // Top-left clue / cipher / spiral badge
+                                        if puzzle.variant == .cipher_codeword, puzzle.cipherNumbers[r][c] > 0 {
+                                            Text("\(puzzle.cipherNumbers[r][c])")
+                                                .font(.system(size: max(10, cell * 0.22), weight: .bold, design: .monospaced))
+                                                .foregroundStyle(.secondary)
+                                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                                                .padding(3)
+                                        } else if puzzle.variant == .spiral_crossword, let sNum = spiralOrder[coord] {
+                                            Text("\(sNum)")
+                                                .font(.system(size: max(10, cell * 0.20), weight: .bold, design: .monospaced))
+                                                .foregroundStyle(LexiconDesignTokens.accentGold)
+                                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                                                .padding(3)
+                                        } else if let num = puzzle.cellNumbers[coord] {
+                                            Text("\(num)")
+                                                .font(.system(size: max(10, cell * 0.22), weight: .bold, design: .monospaced))
+                                                .foregroundStyle(.secondary)
+                                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                                                .padding(3)
+                                        }
+
+                                        Text(val == "#" ? "" : val)
+                                            .font(.system(size: max(16, cell * (largePrint ? 0.54 : 0.46)), weight: .heavy, design: .rounded))
+                                            .foregroundStyle(.primary)
+                                            .scaleEffect(isSelected && !reduceMotion ? 1.06 : 1.0)
+                                    }
+                                }
+                                .frame(width: cell - 2, height: cell - 2)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(isBlock ? "Row \(r + 1), Column \(c + 1), blocked" : "Row \(r + 1), Column \(c + 1), \(val.isEmpty ? "blank" : val)")
+                        }
+                    }
+                }
+            }
+            .padding(6)
+            .background(LexiconBoardBackdrop(theme: theme))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(LexiconDesignTokens.accentGold.opacity(0.5), lineWidth: 2))
+        }
+        .aspectRatio(1, contentMode: .fit)
+    }
+
+    private var sortedWordBank: [String] {
+        Array(Set(puzzle.clues.map(\.answer))).sorted { a, b in
+            a.count == b.count ? (a < b) : (a.count < b.count)
+        }
+    }
+
+    @ViewBuilder
+    private var clueOrWordBankPanel: some View {
+        if entry.id == "criss_cross_fill_in" {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Word Bank (Tap active slot then tap matching word)")
+                    .font(.subheadline.bold())
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], spacing: 8) {
+                    ForEach(sortedWordBank, id: \.self) { w in
+                        Button("\(w) (\(w.count))") {
+                            if let cur = activeClue {
+                                _ = puzzle.fillWord(w, into: cur)
+                                if puzzle.won { onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate)))) }
+                            }
+                        }
+                        .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+                    }
+                }
+            }
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.secondary.opacity(0.08)))
+        } else {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(puzzle.variant == .cipher_codeword ? "Decode Cipher #1–26 using identical numbers" : "Clues")
+                    .font(.subheadline.bold())
+                ForEach(puzzle.clues) { clue in
+                    let isSelectedClue = clue.id == activeClue?.id
+                    Button {
+                        if let first = clue.coords.first {
+                            selectedCell = first
+                            acrossDirection = clue.isAcross
+                        }
+                    } label: {
+                        HStack(alignment: .top, spacing: 8) {
+                            Text(puzzle.variant == .skeleton_crossword ? "[\(clue.answer.count)]" : "\(clue.number)\(clue.isAcross ? "A" : "D")")
+                                .font(.caption.bold().monospacedDigit())
+                                .foregroundStyle(isSelectedClue ? .white : LexiconDesignTokens.accentGold)
+                                .padding(.horizontal, 6).padding(.vertical, 3)
+                                .background(Capsule().fill(isSelectedClue ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentGold.opacity(0.16)))
+                            Text(clue.prompt)
+                                .font(largePrint ? .body : .subheadline)
+                                .foregroundStyle(.primary)
+                                .multilineTextAlignment(.leading)
+                            Spacer()
+                        }
+                        .padding(8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(isSelectedClue ? LexiconDesignTokens.accentBrandLight.opacity(0.14) : Color.secondary.opacity(0.08)))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.secondary.opacity(0.06)))
+        }
+    }
+
+    private func handleType(_ letter: String) {
+        if puzzle.setLetter(letter, at: selectedCell.r, selectedCell.c) {
+            LexiconAppleAICoach.shared.playSoftFeedback(success: true)
+            if puzzle.won {
+                onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate))))
+                return
+            }
+            // Auto-advance cursor along active clue coords cleanly
+            if let cur = activeClue, let idx = cur.coords.firstIndex(of: selectedCell), idx + 1 < cur.coords.count {
+                selectedCell = cur.coords[idx + 1]
+            }
+        }
+    }
+
+    private func handleBackspace() {
+        if puzzle.userEntries[selectedCell.r][selectedCell.c].isEmpty {
+            if let cur = activeClue, let idx = cur.coords.firstIndex(of: selectedCell), idx > 0 {
+                selectedCell = cur.coords[idx - 1]
+            }
+        }
+        puzzle.clearCell(at: selectedCell.r, selectedCell.c)
+    }
+
+    private func reload(stage s: Int) {
+        let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
+        puzzle = CrosswordPuzzleState.make(variant: variant, stage: s)
+        selectedCell = CellCoord(0, 0)
+        aiHintMessage = nil
+        startDate = Date()
+    }
+}

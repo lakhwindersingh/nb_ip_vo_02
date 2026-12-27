@@ -71,6 +71,47 @@ struct MazeGamesTests {
         #expect(reloaded.currentStage(gameID: "camera_shift", difficulty: .intermediate) == 1)
     }
 
+    @Test("Winning a level advances and persists both campaign and gameplay stages")
+    func campaignGameplayStageAdvancement() throws {
+        let suiteName = "MazeCampaignGameplayStageTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        var progress = MazeCampaignProgress()
+        #expect(progress.currentGameplayStage(gameID: "hyperbolic_maze", difficulty: .expert, maximumStage: 20) == 4)
+
+        progress.recordWin(
+            gameID: "hyperbolic_maze",
+            difficulty: .expert,
+            completedStage: 1,
+            completedGameplayStage: 4,
+            maximumStage: 20
+        )
+        #expect(progress.currentStage(gameID: "hyperbolic_maze", difficulty: .expert) == 2)
+        #expect(progress.currentGameplayStage(gameID: "hyperbolic_maze", difficulty: .expert, maximumStage: 20) == 5)
+        progress.save(defaults: defaults)
+
+        let reloaded = MazeCampaignProgress.load(defaults: defaults)
+        #expect(reloaded.currentStage(gameID: "hyperbolic_maze", difficulty: .expert) == 2)
+        #expect(reloaded.currentGameplayStage(gameID: "hyperbolic_maze", difficulty: .expert, maximumStage: 20) == 5)
+
+        var cappedProgress = reloaded
+        cappedProgress.recordWin(
+            gameID: "hyperbolic_maze",
+            difficulty: .expert,
+            completedStage: 20,
+            completedGameplayStage: 20,
+            maximumStage: 20
+        )
+        #expect(cappedProgress.currentStage(gameID: "hyperbolic_maze", difficulty: .expert) == 20)
+        #expect(cappedProgress.currentGameplayStage(gameID: "hyperbolic_maze", difficulty: .expert, maximumStage: 20) == 20)
+
+        let legacyData = Data(#"{"stageByTrack":{"hyperbolic_maze:Intermediate":6}}"#.utf8)
+        let legacyProgress = try JSONDecoder().decode(MazeCampaignProgress.self, from: legacyData)
+        #expect(legacyProgress.currentStage(gameID: "hyperbolic_maze", difficulty: .intermediate) == 6)
+        #expect(legacyProgress.currentGameplayStage(gameID: "hyperbolic_maze", difficulty: .intermediate, maximumStage: 20) == 6)
+    }
+
     @Test("Hyperbolic Maze clamps Poincaré coordinates strictly below 0.98 after Möbius recenter")
     func hyperbolicClamping() {
         var game = HyperbolicMazeState.make(stage: 1)

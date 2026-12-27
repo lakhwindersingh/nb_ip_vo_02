@@ -1,0 +1,359 @@
+import SwiftUI
+import LexiconKit
+#if canImport(UIKit)
+import UIKit
+#endif
+
+public enum LexiconDesignTokens {
+    /// Exceeds WCAG 2.2 Target Size & Apple HIG (>= 48 pt for senior comfort).
+    public static let minTapTarget: CGFloat = 48
+    public static let cardCornerRadius: CGFloat = 14
+    public static let surfacePrimaryLight = Color(red: 0.976, green: 0.969, blue: 0.949)
+    public static let surfacePrimaryDark = Color(red: 0.055, green: 0.067, blue: 0.090)
+    public static let accentBrandLight = Color(red: 0.078, green: 0.282, blue: 0.510)
+    public static let accentBrandDark = Color(red: 0.220, green: 0.741, blue: 0.973)
+    public static let accentGold = Color(red: 0.722, green: 0.392, blue: 0.020)
+    public static let accentGoldBright = Color(red: 0.957, green: 0.690, blue: 0.118)
+    public static let accentEmerald = Color(red: 0.090, green: 0.490, blue: 0.298)
+    public static let accentHazard = Color(red: 0.780, green: 0.145, blue: 0.145)
+}
+
+public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
+    case editorialIvory = "Editorial Ivory"
+    case midnightInk = "Midnight Ink"
+    case espressoLinen = "Espresso Linen"
+    case sageLibrary = "Sage Library"
+
+    public var id: String { rawValue }
+
+    public var textureAssetName: String {
+        switch self {
+        case .editorialIvory: "BoardTex_EditorialIvory"
+        case .midnightInk: "BoardTex_MidnightInk"
+        case .espressoLinen: "BoardTex_EspressoLinen"
+        case .sageLibrary: "BoardTex_SageLibrary"
+        }
+    }
+
+    public func boardSurface(isDark: Bool) -> Color {
+        switch self {
+        case .editorialIvory: isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
+        case .midnightInk: isDark ? Color(red: 0.09, green: 0.11, blue: 0.15) : Color(red: 0.88, green: 0.90, blue: 0.93)
+        case .espressoLinen: isDark ? Color(red: 0.17, green: 0.14, blue: 0.11) : Color(red: 0.94, green: 0.89, blue: 0.81)
+        case .sageLibrary: isDark ? Color(red: 0.11, green: 0.15, blue: 0.13) : Color(red: 0.89, green: 0.93, blue: 0.88)
+        }
+    }
+}
+
+public struct LexiconBoardBackdrop: View {
+    public let theme: LexiconBoardTheme
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(theme: LexiconBoardTheme) { self.theme = theme }
+
+    public var body: some View {
+        let isDark = colorScheme == .dark
+        ZStack {
+            #if canImport(UIKit)
+            if UIImage(named: theme.textureAssetName) != nil {
+                Image(theme.textureAssetName)
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(isDark ? 0.42 : 0.65)
+                Rectangle()
+                    .fill(theme.boardSurface(isDark: isDark).opacity(isDark ? 0.68 : 0.48))
+            } else {
+                theme.boardSurface(isDark: isDark)
+            }
+            #else
+            theme.boardSurface(isDark: isDark)
+            #endif
+        }
+    }
+}
+
+public struct LexiconPrimaryButtonStyle: ButtonStyle {
+    public var tint: Color
+    public init(tint: Color = LexiconDesignTokens.accentBrandLight) { self.tint = tint }
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.bold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .frame(minHeight: LexiconDesignTokens.minTapTarget)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(tint.opacity(configuration.isPressed ? 0.80 : 0.96)))
+            .foregroundStyle(.white)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+    }
+}
+
+public struct LexiconSecondaryButtonStyle: ButtonStyle {
+    public var tint: Color
+    public init(tint: Color = LexiconDesignTokens.accentBrandLight) { self.tint = tint }
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(minHeight: LexiconDesignTokens.minTapTarget)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(tint.opacity(configuration.isPressed ? 0.22 : 0.12))
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(tint.opacity(0.60), lineWidth: 1.4))
+            )
+            .foregroundStyle(.primary)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+    }
+}
+
+/// Senior-friendly zero-autocorrect custom A-Z editorial keyboard with optional EchoMark status badges.
+public struct LexiconEditorialKeyboard: View {
+    public let badgeByLetter: [String: EchoMark]
+    public let disabledLetters: Set<String>
+    public let onLetter: (String) -> Void
+    public let onBackspace: () -> Void
+    public let onSubmit: (() -> Void)?
+    public let submitLabel: String
+
+    @AppStorage("lexicon_large_print") private var largePrint = false
+    private let rows = [
+        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+        ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+        ["Z", "X", "C", "V", "B", "N", "M"]
+    ]
+
+    public init(
+        badgeByLetter: [String: EchoMark] = [:],
+        disabledLetters: Set<String> = [],
+        onLetter: @escaping (String) -> Void,
+        onBackspace: @escaping () -> Void,
+        onSubmit: (() -> Void)? = nil,
+        submitLabel: String = "Enter"
+    ) {
+        self.badgeByLetter = badgeByLetter
+        self.disabledLetters = disabledLetters
+        self.onLetter = onLetter
+        self.onBackspace = onBackspace
+        self.onSubmit = onSubmit
+        self.submitLabel = submitLabel
+    }
+
+    public var body: some View {
+        VStack(spacing: 6) {
+            ForEach(rows, id: \.self) { row in
+                HStack(spacing: 5) {
+                    ForEach(row, id: \.self) { key in
+                        let mark = badgeByLetter[key]
+                        let isDisabled = disabledLetters.contains(key)
+                        let bgColor: Color = {
+                            switch mark {
+                            case .exactGold: return LexiconDesignTokens.accentGold
+                            case .presentBlue: return LexiconDesignTokens.accentBrandLight
+                            case .absentChar: return Color.secondary.opacity(0.32)
+                            case nil: return Color.secondary.opacity(0.16)
+                            }
+                        }()
+                        Button {
+                            onLetter(key)
+                        } label: {
+                            VStack(spacing: 0) {
+                                Text(key)
+                                    .font(.system(size: largePrint ? 20 : 17, weight: .bold, design: .rounded))
+                                if let mark {
+                                    Text(mark.adaSymbol)
+                                        .font(.system(size: 9, weight: .black))
+                                }
+                            }
+                            .frame(maxWidth: 46, minHeight: LexiconDesignTokens.minTapTarget)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(bgColor))
+                            .foregroundStyle(mark == .exactGold || mark == .presentBlue ? Color.white : Color.primary)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isDisabled)
+                        .opacity(isDisabled ? 0.45 : 1)
+                        .accessibilityLabel(mark.map { "\(key), \($0 == .exactGold ? "exact" : ($0 == .presentBlue ? "present" : "absent"))" } ?? key)
+                    }
+                }
+            }
+
+            HStack(spacing: 10) {
+                Button {
+                    onBackspace()
+                } label: {
+                    Label("Back", systemImage: "delete.left.fill")
+                        .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
+                }
+                .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentHazard))
+
+                if let onSubmit {
+                    Button {
+                        onSubmit()
+                    } label: {
+                        Label(submitLabel, systemImage: "checkmark.circle.fill")
+                            .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
+                    }
+                    .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+                }
+            }
+            .padding(.horizontal, 12)
+        }
+        .padding(.horizontal, 6)
+    }
+}
+
+/// Senior-accessible HUD bar featuring text-labeled action buttons & WCAG-friendly readable metrics.
+public struct LexiconGameplayHUD: View {
+    public let title: String
+    public let stage: Int
+    public let maxStages: Int
+    public let status: String
+    public let onPrevStage: () -> Void
+    public let onNextStage: () -> Void
+    public let onNew: () -> Void
+    public let onUndo: (() -> Void)?
+    public let onCheck: (() -> Void)?
+    public let onHint: () -> Void
+    public let onGuide: () -> Void
+    @AppStorage("lexicon_large_print") private var largePrint = false
+
+    public init(
+        title: String,
+        stage: Int,
+        maxStages: Int,
+        status: String,
+        onPrevStage: @escaping () -> Void,
+        onNextStage: @escaping () -> Void,
+        onNew: @escaping () -> Void,
+        onUndo: (() -> Void)? = nil,
+        onCheck: (() -> Void)? = nil,
+        onHint: @escaping () -> Void,
+        onGuide: @escaping () -> Void
+    ) {
+        self.title = title
+        self.stage = stage
+        self.maxStages = maxStages
+        self.status = status
+        self.onPrevStage = onPrevStage
+        self.onNextStage = onNextStage
+        self.onNew = onNew
+        self.onUndo = onUndo
+        self.onCheck = onCheck
+        self.onHint = onHint
+        self.onGuide = onGuide
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(largePrint ? .title3.bold() : .headline.bold())
+                    Text("Stage \(stage) of \(maxStages)")
+                        .font(.caption.monospacedDigit().weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button("Prev", action: onPrevStage)
+                    .buttonStyle(LexiconSecondaryButtonStyle())
+                    .disabled(stage <= 1)
+                Button("Next", action: onNextStage)
+                    .buttonStyle(LexiconSecondaryButtonStyle())
+                    .disabled(stage >= maxStages)
+                Button("Guide", action: onGuide)
+                    .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+            }
+
+            Text(status)
+                .font(largePrint ? .body.weight(.semibold) : .subheadline.weight(.medium))
+                .foregroundStyle(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    Button("New / Reset", action: onNew)
+                        .buttonStyle(LexiconSecondaryButtonStyle())
+                    if let onUndo {
+                        Button("Undo", action: onUndo)
+                            .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+                    }
+                    if let onCheck {
+                        Button("Check", action: onCheck)
+                            .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentBrandLight))
+                    }
+                    Button("AI Hint", action: onHint)
+                        .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+                    Toggle("Large Print", isOn: $largePrint)
+                        .toggleStyle(.button)
+                        .buttonStyle(LexiconSecondaryButtonStyle(tint: largePrint ? LexiconDesignTokens.accentGold : .secondary))
+                }
+            }
+        }
+        .padding(.horizontal)
+    }
+}
+
+public struct LexiconRulesGuideSheet: View {
+    public let entry: LexiconGameEntry
+    @Environment(\.dismiss) private var dismiss
+
+    public init(entry: LexiconGameEntry) { self.entry = entry }
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(entry.tagline).font(.headline).foregroundStyle(LexiconDesignTokens.accentGold)
+                    Text(entry.summary).font(.body)
+
+                    infoBox(title: "Touch & Comfort Controls", text: entry.touchMechanism, icon: "hand.tap.fill")
+                    infoBox(title: "Senior & ADA Accessibility", text: entry.adaNote, icon: "accessibility")
+                    infoBox(title: "Fair-Play Boundary Rule", text: entry.boundaryRule, icon: "checkmark.shield.fill")
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("How to Play", systemImage: "list.number").font(.headline)
+                        ForEach(Array(entry.howToPlay.enumerated()), id: \.offset) { idx, line in
+                            Text("\(idx + 1). \(line)").font(.body)
+                        }
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("Strategies & Tips", systemImage: "lightbulb.fill").font(.headline)
+                        ForEach(entry.strategies, id: \.self) { tip in
+                            Text("• \(tip)").font(.body)
+                        }
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(LexiconDesignTokens.accentGold.opacity(0.12)))
+                }
+                .padding()
+            }
+            .navigationTitle("\(entry.name) Guide")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func infoBox(title: String, text: String, icon: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label(title, systemImage: icon).font(.subheadline.bold())
+            Text(text).font(.subheadline).foregroundStyle(.secondary)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+    }
+}

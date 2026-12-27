@@ -1,0 +1,626 @@
+import SwiftUI
+import LexiconKit
+
+/// Renders all 10 Word-Hunt & Letter-Connection games with Tap-or-Drag ADA parity,
+/// Untimed Comfort Mode, high-contrast color+symbol feedback, and AI nudges.
+public struct WordHuntSuiteGameView: View {
+    public let entry: LexiconGameEntry
+    public let initialStage: Int
+    public let onResult: (Int, Bool, Int) -> Void
+
+    @State private var wordSearch: WordSearchState
+    @State private var searchStartTap: CellCoord?
+    @State private var themeWeave: ThemePathWeaveState
+    @State private var weavePath: [CellCoord] = []
+    @State private var rush: AdjacentRushState
+    @State private var rushPath: [CellCoord] = []
+    @State private var untimedComfort: Bool = true
+    @State private var rushSecondsLeft: Int = 90
+    @State private var wheel: TargetWheelState
+    @State private var wheelDraft: String = ""
+    @State private var ladder: WordLadderState
+    @State private var ladderDraft: String = ""
+    @State private var anagram: AnagramTwistState
+    @State private var anagramDraft: String = ""
+    @State private var chain: EndLinkChainState
+    @State private var chainDraft: String = ""
+    @State private var passage: HiddenPassageState
+    @State private var passageDraft: String = ""
+    @State private var perimeter: PerimeterBoxState
+    @State private var perimeterDraft: String = ""
+    @State private var echo: EchoWordState
+    @State private var echoDraft: String = ""
+
+    @State private var hintMessage: String?
+    @State private var startDate = Date()
+    @State private var showRules = false
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("lexicon_theme") private var themeRaw = LexiconBoardTheme.editorialIvory.rawValue
+    @AppStorage("lexicon_large_print") private var largePrint = false
+    private var theme: LexiconBoardTheme { LexiconBoardTheme(rawValue: themeRaw) ?? .editorialIvory }
+    private let secondTimer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    public init(entry: LexiconGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
+        self.entry = entry
+        self.initialStage = initialStage
+        self.onResult = onResult
+        _wordSearch = State(initialValue: WordSearchState.make(stage: initialStage))
+        _themeWeave = State(initialValue: ThemePathWeaveState.make(stage: initialStage))
+        _rush = State(initialValue: AdjacentRushState.make(stage: initialStage))
+        _wheel = State(initialValue: TargetWheelState.make(stage: initialStage))
+        _ladder = State(initialValue: WordLadderState.make(stage: initialStage))
+        _ladderDraft = State(initialValue: WordLadderState.make(stage: initialStage).startWord)
+        _anagram = State(initialValue: AnagramTwistState.make(stage: initialStage))
+        _chain = State(initialValue: EndLinkChainState.make(stage: initialStage))
+        _chainDraft = State(initialValue: EndLinkChainState.make(stage: initialStage).requiredFirstLetter)
+        _passage = State(initialValue: HiddenPassageState.make(stage: initialStage))
+        _perimeter = State(initialValue: PerimeterBoxState.make(stage: initialStage))
+        _echo = State(initialValue: EchoWordState.make(stage: initialStage))
+    }
+
+    private var currentStage: Int {
+        switch entry.id {
+        case "classic_word_search": wordSearch.stage
+        case "theme_path_weave": themeWeave.stage
+        case "boggle_adjacent_rush": rush.stage
+        case "target_letter_wheel": wheel.stage
+        case "word_ladder": ladder.stage
+        case "anagram_pangram_hunt": anagram.stage
+        case "shiritori_word_chain": chain.stage
+        case "hidden_passage_hunt": passage.stage
+        case "perimeter_chain_box": perimeter.stage
+        default: echo.stage
+        }
+    }
+
+    private var currentStatus: String {
+        if let hintMessage { return hintMessage }
+        switch entry.id {
+        case "classic_word_search":
+            return wordSearch.won ? "All target words found!" : "Found \(wordSearch.foundWords.count)/\(wordSearch.targets.count) • Tap Start letter then End letter (or swipe)"
+        case "theme_path_weave":
+            return themeWeave.won ? "Theme Solved!" : "Theme: \(themeWeave.themeName) • Found \(themeWeave.foundWords.count)/\(themeWeave.targetWords.count)"
+        case "boggle_adjacent_rush":
+            return rush.won ? "Goal Reached!" : "\(untimedComfort ? "Untimed Comfort" : "\(rushSecondsLeft)s") • Found \(rush.foundWords.count)/\(rush.targetScore)"
+        case "target_letter_wheel":
+            return wheel.won ? "Wheel Mastered!" : "Center Mandatory: '\(wheel.centerLetter)' • Words \(wheel.foundWords.count)/\(wheel.targetWordCount)"
+        case "word_ladder":
+            return ladder.won ? "Ladder Complete!" : (ladder.lastNotice ?? "Morph \(ladder.startWord) → \(ladder.targetWord) changing 1 letter per rung")
+        case "anagram_pangram_hunt":
+            return anagram.won ? "Anagram Cleared!" : "Words found: \(anagram.foundWords.count)/\(anagram.targetCount)"
+        case "shiritori_word_chain":
+            return chain.won ? "Chain Complete!" : (chain.lastNotice ?? "Next word must start with '\(chain.requiredFirstLetter)' (\(chain.chain.count)/\(chain.targetLength))")
+        case "hidden_passage_hunt":
+            return passage.won ? "All hidden words spotted!" : "Found \(passage.foundTargets.count)/\(passage.targets.count) hidden words in story"
+        case "perimeter_chain_box":
+            return perimeter.won ? "All 12 Perimeter Letters Used!" : (perimeter.lastNotice ?? "Used \(perimeter.usedLetters.count)/12 letters • No consecutive same-side hops")
+        default:
+            if echo.won { return "Solved Secret Word '\(echo.secretWord)'!" }
+            if echo.lost { return "Out of guesses — Secret was '\(echo.secretWord)'." }
+            return echo.lastNotice ?? "Deduce the 5-letter word (✓ Exact Gold, ≈ Present Sapphire)"
+        }
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                LexiconGameplayHUD(
+                    title: entry.name,
+                    stage: currentStage,
+                    maxStages: entry.maxStages,
+                    status: currentStatus,
+                    onPrevStage: { reload(stage: max(1, currentStage - 1)) },
+                    onNextStage: { reload(stage: min(entry.maxStages, currentStage + 1)) },
+                    onNew: { reload(stage: currentStage) },
+                    onUndo: entry.id == "word_ladder" ? { _ = ladder.popRung(); ladderDraft = ladder.rungs.last ?? "" } : nil,
+                    onHint: { triggerAINudge() },
+                    onGuide: { showRules = true }
+                )
+
+                activeGameBody
+                    .frame(maxWidth: 620)
+                    .padding(.horizontal)
+            }
+            .padding(.vertical)
+        }
+        .onReceive(secondTimer) { _ in
+            if entry.id == "boggle_adjacent_rush" && !untimedComfort && !rush.won && rushSecondsLeft > 0 {
+                rushSecondsLeft -= 1
+            }
+        }
+        .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
+    }
+
+    @ViewBuilder
+    private var activeGameBody: some View {
+        switch entry.id {
+        case "classic_word_search": wordSearchView
+        case "theme_path_weave": themeWeaveView
+        case "boggle_adjacent_rush": adjacentRushView
+        case "target_letter_wheel": targetWheelView
+        case "word_ladder": wordLadderView
+        case "anagram_pangram_hunt": anagramView
+        case "shiritori_word_chain": chainView
+        case "hidden_passage_hunt": passageView
+        case "perimeter_chain_box": perimeterView
+        default: echoWordView
+        }
+    }
+
+    // MARK: 11. Classic Word Search
+    private var wordSearchView: some View {
+        VStack(spacing: 12) {
+            GeometryReader { geo in
+                let n = wordSearch.gridSize
+                let cell = min(geo.size.width, geo.size.height) / CGFloat(n)
+                VStack(spacing: 2) {
+                    ForEach(0..<n, id: \.self) { r in
+                        HStack(spacing: 2) {
+                            ForEach(0..<n, id: \.self) { c in
+                                let coord = CellCoord(r, c)
+                                let isFound = wordSearch.foundCells.contains(coord)
+                                let isStart = searchStartTap == coord
+                                Button {
+                                    if let start = searchStartTap {
+                                        if start == coord {
+                                            searchStartTap = nil
+                                        } else {
+                                            if wordSearch.selectLine(from: start, to: coord) != nil {
+                                                LexiconAppleAICoach.shared.playSoftFeedback(success: true)
+                                                if wordSearch.won { finish(won: true) }
+                                            }
+                                            searchStartTap = nil
+                                        }
+                                    } else {
+                                        searchStartTap = coord
+                                    }
+                                } label: {
+                                    ZStack {
+                                        RoundedRectangle(cornerRadius: 6)
+                                            .fill(isStart ? LexiconDesignTokens.accentGold.opacity(0.45) : (isFound ? LexiconDesignTokens.accentEmerald.opacity(0.32) : Color.secondary.opacity(0.12)))
+                                        Text(wordSearch.grid[r][c])
+                                            .font(.system(size: max(14, cell * (largePrint ? 0.56 : 0.46)), weight: .bold, design: .rounded))
+                                    }
+                                    .frame(width: cell - 2, height: cell - 2)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+                .padding(6)
+                .background(LexiconBoardBackdrop(theme: theme))
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .aspectRatio(1, contentMode: .fit)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 110))], spacing: 8) {
+                ForEach(wordSearch.targets, id: \.self) { w in
+                    let done = wordSearch.foundWords.contains(w)
+                    Text(done ? "✓ \(w)" : w)
+                        .font(.subheadline.bold())
+                        .strikethrough(done)
+                        .foregroundStyle(done ? LexiconDesignTokens.accentEmerald : .primary)
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                }
+            }
+        }
+    }
+
+    // MARK: 12. Theme Path Weave
+    private var themeWeaveView: some View {
+        VStack(spacing: 12) {
+            Text("Draft: \(weavePath.map { themeWeave.grid[$0.r][$0.c] }.joined())")
+                .font(.title3.bold().monospaced())
+            VStack(spacing: 4) {
+                ForEach(0..<themeWeave.rows, id: \.self) { r in
+                    HStack(spacing: 4) {
+                        ForEach(0..<themeWeave.cols, id: \.self) { c in
+                            let coord = CellCoord(r, c)
+                            let locked = themeWeave.lockedCells.contains(coord)
+                            let picked = weavePath.contains(coord)
+                            Button {
+                                if weavePath.last == coord {
+                                    weavePath.removeLast()
+                                } else if !locked && !picked {
+                                    if let last = weavePath.last {
+                                        if abs(last.r - r) <= 1 && abs(last.c - c) <= 1 { weavePath.append(coord) }
+                                    } else {
+                                        weavePath.append(coord)
+                                    }
+                                }
+                            } label: {
+                                Text(themeWeave.grid[r][c])
+                                    .font(.title2.bold())
+                                    .frame(maxWidth: 64, minHeight: 54)
+                                    .background(RoundedRectangle(cornerRadius: 10).fill(locked ? LexiconDesignTokens.accentEmerald.opacity(0.35) : (picked ? LexiconDesignTokens.accentGold.opacity(0.4) : Color.secondary.opacity(0.14))))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+            HStack(spacing: 12) {
+                Button("Clear") { weavePath.removeAll() }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Submit Path") {
+                    if themeWeave.submitPath(weavePath) != nil && themeWeave.won { finish(won: true) }
+                    weavePath.removeAll()
+                }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+        }
+    }
+
+    // MARK: 13. Adjacent Letter Rush
+    private var adjacentRushView: some View {
+        VStack(spacing: 12) {
+            Toggle("Untimed Comfort Mode (No Timer Pressure)", isOn: $untimedComfort)
+                .font(.subheadline.bold())
+            Text("Word: \(rushPath.map { rush.grid[$0.r][$0.c] }.joined())")
+                .font(.title3.bold().monospaced())
+
+            VStack(spacing: 4) {
+                ForEach(0..<rush.gridSize, id: \.self) { r in
+                    HStack(spacing: 4) {
+                        ForEach(0..<rush.gridSize, id: \.self) { c in
+                            let coord = CellCoord(r, c)
+                            let picked = rushPath.contains(coord)
+                            Button {
+                                if rushPath.last == coord {
+                                    rushPath.removeLast()
+                                } else if !picked {
+                                    if let last = rushPath.last {
+                                        if abs(last.r - r) <= 1 && abs(last.c - c) <= 1 { rushPath.append(coord) }
+                                    } else {
+                                        rushPath.append(coord)
+                                    }
+                                }
+                            } label: {
+                                Text(rush.grid[r][c])
+                                    .font(.title2.bold())
+                                    .frame(maxWidth: 64, minHeight: 54)
+                                    .background(RoundedRectangle(cornerRadius: 10).fill(picked ? LexiconDesignTokens.accentGold.opacity(0.45) : Color.secondary.opacity(0.14)))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+
+            HStack(spacing: 12) {
+                Button("Clear") { rushPath.removeAll() }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Submit Word") {
+                    if rush.submitTrace(rushPath) != nil && rush.won { finish(won: true) }
+                    rushPath.removeAll()
+                }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+        }
+    }
+
+    // MARK: 14. Target Letter Wheel
+    private var targetWheelView: some View {
+        VStack(spacing: 14) {
+            Text(wheelDraft.isEmpty ? "Tap spoke letters + center '\(wheel.centerLetter)'" : wheelDraft)
+                .font(.title2.bold().monospaced())
+                .frame(minHeight: 36)
+
+            ZStack {
+                #if canImport(UIKit)
+                if UIImage(named: "LexBoard_WheelRing") != nil {
+                    Image("LexBoard_WheelRing").resizable().scaledToFit().frame(width: 260, height: 260)
+                }
+                #endif
+                Button {
+                    wheelDraft.append(wheel.centerLetter)
+                } label: {
+                    Text(wheel.centerLetter)
+                        .font(.title.bold())
+                        .frame(width: 66, height: 66)
+                        .background(Circle().fill(LexiconDesignTokens.accentGold))
+                        .foregroundStyle(.white)
+                }
+                .buttonStyle(.plain)
+
+                ForEach(Array(wheel.outerLetters.enumerated()), id: \.offset) { idx, letter in
+                    let angle = Double(idx) * (2.0 * .pi / Double(wheel.outerLetters.count)) - .pi / 2
+                    let r: CGFloat = 92
+                    Button {
+                        wheelDraft.append(letter)
+                    } label: {
+                        Text(letter)
+                            .font(.title2.bold())
+                            .frame(width: 54, height: 54)
+                            .background(Circle().fill(LexiconDesignTokens.accentBrandLight))
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.plain)
+                    .offset(x: cos(angle) * r, y: sin(angle) * r)
+                }
+            }
+            .frame(height: 260)
+
+            HStack(spacing: 10) {
+                Button("Back") { if !wheelDraft.isEmpty { wheelDraft.removeLast() } }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Clear") { wheelDraft = "" }.buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentHazard))
+                Button("Enter") {
+                    let res = wheel.submitWord(wheelDraft)
+                    hintMessage = res.message
+                    wheelDraft = ""
+                    if wheel.won { finish(won: true) }
+                }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+        }
+    }
+
+    // MARK: 15. Word Ladder
+    private var wordLadderView: some View {
+        VStack(spacing: 12) {
+            VStack(spacing: 6) {
+                ForEach(ladder.rungs, id: \.self) { rung in
+                    Text(rung)
+                        .font(.title3.monospaced().bold())
+                        .padding(.horizontal, 18).padding(.vertical, 6)
+                        .background(RoundedRectangle(cornerRadius: 8).fill(rung == ladder.targetWord ? LexiconDesignTokens.accentEmerald.opacity(0.25) : Color.secondary.opacity(0.12)))
+                }
+                Text("Goal: \(ladder.targetWord)")
+                    .font(.headline.monospaced())
+                    .foregroundStyle(LexiconDesignTokens.accentGold)
+            }
+
+            Text("Next Rung: \(ladderDraft)")
+                .font(.title2.monospaced().bold())
+            LexiconEditorialKeyboard(
+                onLetter: { ch in
+                    if ladderDraft.count >= ladder.startWord.count {
+                        ladderDraft = String(ladderDraft.dropLast()) + ch
+                    } else {
+                        ladderDraft.append(ch)
+                    }
+                },
+                onBackspace: { if !ladderDraft.isEmpty { ladderDraft.removeLast() } },
+                onSubmit: {
+                    if ladder.pushRung(ladderDraft) {
+                        hintMessage = nil
+                        if ladder.won { finish(won: true) }
+                    }
+                },
+                submitLabel: "Step Rung"
+            )
+        }
+    }
+
+    // MARK: 16. Anagram Twist Hunt
+    private var anagramView: some View {
+        VStack(spacing: 12) {
+            Text(anagramDraft.isEmpty ? "Tap tiles below" : anagramDraft)
+                .font(.title2.bold().monospaced())
+                .frame(minHeight: 36)
+            HStack(spacing: 8) {
+                ForEach(Array(anagram.rackLetters.enumerated()), id: \.offset) { _, ch in
+                    Button {
+                        anagramDraft.append(ch)
+                    } label: {
+                        Text(ch)
+                            .font(.title2.bold())
+                            .frame(width: 50, height: 54)
+                            .background(RoundedRectangle(cornerRadius: 10).fill(LexiconDesignTokens.accentGold.opacity(0.22)))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            HStack(spacing: 10) {
+                Button("Twist") { anagram.twist() }.buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+                Button("Clear") { anagramDraft = "" }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Submit") {
+                    let res = anagram.submit(anagramDraft)
+                    hintMessage = res.msg
+                    anagramDraft = ""
+                    if anagram.won { finish(won: true) }
+                }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+        }
+    }
+
+    // MARK: 17. End-Link Word Chain
+    private var chainView: some View {
+        VStack(spacing: 12) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(chain.chain, id: \.self) { word in
+                        Text(word)
+                            .font(.subheadline.bold())
+                            .padding(.horizontal, 10).padding(.vertical, 6)
+                            .background(Capsule().fill(LexiconDesignTokens.accentGold.opacity(0.22)))
+                    }
+                }
+            }
+            Text("Draft: \(chainDraft)")
+                .font(.title2.bold().monospaced())
+            LexiconEditorialKeyboard(
+                onLetter: { chainDraft.append($0) },
+                onBackspace: { if chainDraft.count > 1 { chainDraft.removeLast() } },
+                onSubmit: {
+                    if chain.submitNext(chainDraft) {
+                        chainDraft = chain.requiredFirstLetter
+                        if chain.won { finish(won: true) }
+                    }
+                },
+                submitLabel: "Link Word"
+            )
+        }
+    }
+
+    // MARK: 18. Hidden Passage Scan
+    private var passageView: some View {
+        VStack(spacing: 12) {
+            Text(passage.passage)
+                .font(largePrint ? .title3 : .body)
+                .padding()
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+
+            Text("Type word spotted in passage: \(passageDraft)")
+                .font(.subheadline.bold().monospaced())
+
+            LexiconEditorialKeyboard(
+                onLetter: { passageDraft.append($0) },
+                onBackspace: { if !passageDraft.isEmpty { passageDraft.removeLast() } },
+                onSubmit: {
+                    if passage.claimSpan(passageDraft) != nil && passage.won { finish(won: true) }
+                    passageDraft = ""
+                },
+                submitLabel: "Claim Word"
+            )
+        }
+    }
+
+    // MARK: 19. Perimeter Side-Hop
+    private var perimeterView: some View {
+        VStack(spacing: 12) {
+            Text("Draft: \(perimeterDraft.isEmpty ? "Tap any glowing edge letter" : perimeterDraft)")
+                .font(.title3.bold().monospaced())
+
+            VStack(spacing: 14) {
+                ForEach(0..<4, id: \.self) { sideIdx in
+                    HStack(spacing: 12) {
+                        Text("Side \(sideIdx + 1)").font(.caption.bold()).foregroundStyle(.secondary)
+                        ForEach(perimeter.sides[sideIdx], id: \.self) { letter in
+                            let allowed = perimeter.canAppend(letter, currentDraft: perimeterDraft)
+                            let used = perimeter.usedLetters.contains(letter)
+                            Button {
+                                if allowed { perimeterDraft.append(letter) }
+                            } label: {
+                                HStack(spacing: 3) {
+                                    Text(letter).font(.headline.bold())
+                                    if !allowed { Text("✕").font(.caption2.bold()) }
+                                }
+                                .frame(width: 56, height: 48)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(used ? LexiconDesignTokens.accentEmerald.opacity(0.32) : (allowed ? LexiconDesignTokens.accentGold.opacity(0.24) : Color.secondary.opacity(0.12))))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!allowed)
+                        }
+                    }
+                }
+            }
+            HStack(spacing: 10) {
+                Button("Clear") { perimeterDraft = "" }.buttonStyle(LexiconSecondaryButtonStyle())
+                Button("Submit") {
+                    if perimeter.submitWord(perimeterDraft) {
+                        perimeterDraft = perimeter.words.last.map { String($0.suffix(1)) } ?? ""
+                        if perimeter.won { finish(won: true) }
+                    }
+                }.buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
+        }
+    }
+
+    // MARK: 20. EchoWord Deduction Grid
+    private var echoWordView: some View {
+        var badges: [String: EchoMark] = [:]
+        for row in echo.rows {
+            for (ch, m) in zip(row.letters, row.marks) {
+                if badges[ch] == nil || m == .exactGold { badges[ch] = m }
+            }
+        }
+
+        return VStack(spacing: 12) {
+            VStack(spacing: 6) {
+                ForEach(0..<echo.maxAttempts, id: \.self) { rowIdx in
+                    HStack(spacing: 6) {
+                        ForEach(0..<5, id: \.self) { colIdx in
+                            let submittedRow = rowIdx < echo.rows.count ? echo.rows[rowIdx] : nil
+                            let ch: String = {
+                                if let submittedRow { return submittedRow.letters[colIdx] }
+                                if rowIdx == echo.rows.count && colIdx < echoDraft.count {
+                                    return String(Array(echoDraft)[colIdx])
+                                }
+                                return ""
+                            }()
+                            let mark = submittedRow?.marks[colIdx]
+                            let bg: Color = {
+                                switch mark {
+                                case .exactGold: return LexiconDesignTokens.accentGold
+                                case .presentBlue: return LexiconDesignTokens.accentBrandLight
+                                case .absentChar: return Color.secondary.opacity(0.35)
+                                case nil: return Color.secondary.opacity(0.10)
+                                }
+                            }()
+                            ZStack(alignment: .bottomTrailing) {
+                                RoundedRectangle(cornerRadius: 8)
+                                    .fill(bg)
+                                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.primary.opacity(0.22), lineWidth: 1.2))
+                                Text(ch)
+                                    .font(.title2.bold())
+                                    .foregroundStyle(mark == .exactGold || mark == .presentBlue ? Color.white : Color.primary)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                if let mark {
+                                    Text(mark.adaSymbol)
+                                        .font(.caption2.weight(.black))
+                                        .foregroundStyle(.white)
+                                        .padding(3)
+                                }
+                            }
+                            .frame(width: 52, height: 52)
+                            .animation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.78), value: echo.rows.count)
+                        }
+                    }
+                }
+            }
+
+            LexiconEditorialKeyboard(
+                badgeByLetter: badges,
+                onLetter: { if echoDraft.count < 5 { echoDraft.append($0) } },
+                onBackspace: { if !echoDraft.isEmpty { echoDraft.removeLast() } },
+                onSubmit: {
+                    if echo.submitGuess(echoDraft) {
+                        echoDraft = ""
+                        if echo.won || echo.lost { finish(won: echo.won) }
+                    }
+                },
+                submitLabel: "Guess"
+            )
+        }
+    }
+
+    private func triggerAINudge() {
+        switch entry.id {
+        case "classic_word_search":
+            if let rem = wordSearch.targets.first(where: { !wordSearch.foundWords.contains($0) }) {
+                hintMessage = LexiconAppleAICoach.shared.semanticNudge(for: rem)
+            }
+        case "theme_path_weave":
+            if let rem = themeWeave.targetWords.first(where: { !themeWeave.foundWords.contains($0) }) {
+                hintMessage = LexiconAppleAICoach.shared.semanticNudge(for: rem, category: themeWeave.themeName)
+            }
+        case "boggle_adjacent_rush":
+            if let w = rush.sampleHintWord() { hintMessage = LexiconAppleAICoach.shared.semanticNudge(for: w) }
+        case "logic_word_deduction":
+            hintMessage = LexiconAppleAICoach.shared.semanticNudge(for: echo.secretWord)
+        default:
+            hintMessage = "Tip: \(entry.strategies.first ?? "Try common vowels first.")"
+        }
+    }
+
+    private func finish(won: Bool) {
+        onResult(currentStage, won, max(1, Int(Date().timeIntervalSince(startDate))))
+    }
+
+    private func reload(stage s: Int) {
+        hintMessage = nil
+        startDate = Date()
+        switch entry.id {
+        case "classic_word_search": wordSearch = WordSearchState.make(stage: s); searchStartTap = nil
+        case "theme_path_weave": themeWeave = ThemePathWeaveState.make(stage: s); weavePath = []
+        case "boggle_adjacent_rush": rush = AdjacentRushState.make(stage: s); rushPath = []; rushSecondsLeft = 90
+        case "target_letter_wheel": wheel = TargetWheelState.make(stage: s); wheelDraft = ""
+        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord
+        case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s); anagramDraft = ""
+        case "shiritori_word_chain": chain = EndLinkChainState.make(stage: s); chainDraft = chain.requiredFirstLetter
+        case "hidden_passage_hunt": passage = HiddenPassageState.make(stage: s); passageDraft = ""
+        case "perimeter_chain_box": perimeter = PerimeterBoxState.make(stage: s); perimeterDraft = ""
+        default: echo = EchoWordState.make(stage: s); echoDraft = ""
+        }
+    }
+}

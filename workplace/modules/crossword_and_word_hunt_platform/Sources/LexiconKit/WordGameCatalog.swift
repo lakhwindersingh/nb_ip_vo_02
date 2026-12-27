@@ -1,0 +1,472 @@
+import Foundation
+
+public enum LexiconPillar: String, CaseIterable, Codable, Sendable {
+    case crosswordGrids = "Crossword Grids"
+    case wordHunts = "Word Hunts"
+
+    public var subtitle: String {
+        switch self {
+        case .crosswordGrids: "10 classic grid variants with original clean-room clues"
+        case .wordHunts: "10 letter-connection, search & deduction challenges"
+        }
+    }
+}
+
+public enum LexiconTier: String, Codable, Sendable {
+    case free
+    case paid
+}
+
+public struct LexiconGameEntry: Identifiable, Hashable, Codable, Sendable {
+    public let id: String
+    public let name: String
+    public let pillar: LexiconPillar
+    public let tagline: String
+    public let summary: String
+    public let tier: LexiconTier
+    public let touchMechanism: String
+    public let adaNote: String
+    public let boundaryRule: String
+    public let howToPlay: [String]
+    public let strategies: [String]
+    public let maxStages: Int
+    public var iconAssetName: String { "Tile_\(id)" }
+
+    public init(
+        id: String,
+        name: String,
+        pillar: LexiconPillar,
+        tagline: String,
+        summary: String,
+        tier: LexiconTier,
+        touchMechanism: String,
+        adaNote: String,
+        boundaryRule: String,
+        howToPlay: [String],
+        strategies: [String],
+        maxStages: Int = 10
+    ) {
+        self.id = id
+        self.name = name
+        self.pillar = pillar
+        self.tagline = tagline
+        self.summary = summary
+        self.tier = tier
+        self.touchMechanism = touchMechanism
+        self.adaNote = adaNote
+        self.boundaryRule = boundaryRule
+        self.howToPlay = howToPlay
+        self.strategies = strategies
+        self.maxStages = maxStages
+    }
+}
+
+public final class WordGameCatalog: Sendable {
+    public static let shared = WordGameCatalog()
+
+    public let allGames: [LexiconGameEntry]
+
+    public func entry(for id: String) -> LexiconGameEntry? {
+        allGames.first { $0.id == id }
+    }
+
+    public func games(in pillar: LexiconPillar) -> [LexiconGameEntry] {
+        allGames.filter { $0.pillar == pillar }
+    }
+
+    private init() {
+        self.allGames = [
+            // MARK: Pillar 1 — Crossword-Style Grid Games (10 Games: 6 Free + 4 Pro)
+            LexiconGameEntry(
+                id: "american_crossword",
+                name: "American Symmetrical Crossword",
+                pillar: .crosswordGrids,
+                tagline: "180° symmetrical grid with 100% checked Across & Down crossings",
+                summary: "Solve symmetrical black-and-white crossword grids where every white cell belongs to both an Across and Down entry.",
+                tier: .free,
+                touchMechanism: "Tap any white cell to select it; tap again to flip Across ↔ Down, or use the sticky Clue Banner arrows.",
+                adaNote: "Large-print zoom focus, high-contrast solid cell fill (≥ 7:1), ≥ 48 pt keyboard keys, and VoiceOver coordinate readouts.",
+                boundaryRule: "Check Letter / Check Word never locks completed squares; black barrier squares cannot receive input.",
+                howToPlay: [
+                    "Tap a white square or pick a clue from the Clue Drawer.",
+                    "Type letters on the large zero-autocorrect keyboard bar; cursor skips black blocks automatically.",
+                    "Fill every white square accurately to clear the stage."
+                ],
+                strategies: [
+                    "Solve short 3-letter and 4-letter fill entries first to unlock crossing consonants.",
+                    "Tap Check Current Word anytime if a long crossing feels uncertain."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "cryptic_crossword",
+                name: "Cryptic Wordplay Crossword",
+                pillar: .crosswordGrids,
+                tagline: "Definition + original wordplay indicator in every clue",
+                summary: "Each clue pairs a straight definition at one end with an anagram, hidden-word, or reversal wordplay clue.",
+                tier: .paid,
+                touchMechanism: "Tap cells + toggle AI Wordplay Breakdown Coach to highlight indicator vs. definition.",
+                adaNote: "Senior-friendly wordplay chips break complex clues into plain steps without squinting.",
+                boundaryRule: "Every cryptic clue uses clean-room original wording and verified length counts.",
+                howToPlay: [
+                    "Read the straight definition (often first or last words) plus wordplay indicator ('scrambled', 'backwards').",
+                    "Enter matching letters into the grid and cross-check intersections.",
+                    "Use Cryptic Coach whenever you want a non-spoiler clue split."
+                ],
+                strategies: [
+                    "Spot trigger words like 'altered', 'rearranged', or 'spun' pointing to anagrams.",
+                    "Look at the letter count in parentheses before testing candidates."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "lattice_crossword",
+                name: "British-Style Lattice Crossword",
+                pillar: .crosswordGrids,
+                tagline: "Classic lattice layout with ~50% checked intersections",
+                summary: "High-contrast lattice crosswords featuring distinct shaded unchecked letters alongside shared crossings.",
+                tier: .free,
+                touchMechanism: "Tap cells or select clues cleanly with Across/Down toggle.",
+                adaNote: "Dashed border cue distinguishes unchecked letters without relying on color alone.",
+                boundaryRule: "Unchecked letters are clearly shaded and included in final whole-grid verification.",
+                howToPlay: [
+                    "Fill Across and Down entries across the lattice.",
+                    "Notice subtly shaded unchecked squares that do not intersect a perpendicular word.",
+                    "Complete all entries cleanly."
+                ],
+                strategies: [
+                    "Establish the long perimeter spine words before guessing unchecked vowels.",
+                    "Verify verb tenses and plurals at unchecked ends carefully."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "acrostic_quote",
+                name: "Quote Acrostic Grid",
+                pillar: .crosswordGrids,
+                tagline: "Solved clues transfer by number into a historical quote",
+                summary: "Answer miniature clues and watch every letter automatically transfer by cell number to reveal a public-domain quotation.",
+                tier: .paid,
+                touchMechanism: "Bidirectional sync: tap any Quote cell to highlight its matching Clue slot or vice versa.",
+                adaNote: "Bi-directional auto-sync reduces working-memory strain for seniors.",
+                boundaryRule: "Guaranteed 1-to-1 bijection between clue letter slots and quote cells.",
+                howToPlay: [
+                    "Tap any clue row or quote slot and type your answer letters.",
+                    "Matching numbers mirror automatically between the Clue panel and Quote grid.",
+                    "Read the emerging public-domain quote for context clues back into unsolved clues!"
+                ],
+                strategies: [
+                    "Identify short words in the quote ('THE', 'AND', 'IN') and work backward into the clue letters.",
+                    "Check partial words with 1 missing letter first."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "arrowword_scandi",
+                name: "Scandinavian Arrowword",
+                pillar: .crosswordGrids,
+                tagline: "Short clues & directional arrows embedded right inside cells",
+                summary: "Compact Scandinavian-style grids where clues and arrows live directly inside divider tiles next to their answer slots.",
+                tier: .free,
+                touchMechanism: "Tap a Clue divider square directly to select and illuminate its entire directional answer track.",
+                adaNote: "Large high-contrast arrows (→ / ↓) paired with expandable full-clue bar on tap.",
+                boundaryRule: "Clue divider cells remain read-only; arrows always point along valid contiguous tracks.",
+                howToPlay: [
+                    "Tap any shaded Clue square to read its full crisp prompt and highlight the arrow direction.",
+                    "Type letters along the highlighted run.",
+                    "Fill all white cells accurately."
+                ],
+                strategies: [
+                    "Look for intersecting 3-letter runs branching directly beneath top clue cells.",
+                    "Tap any clue square to expand it into Large Print at the top of the screen."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "criss_cross_fill_in",
+                name: "Fill-In Criss-Cross",
+                pillar: .crosswordGrids,
+                tagline: "Categorized word bank slotted into a blank grid with zero clues",
+                summary: "Use logic and letter intersections to place every word from length-sorted categories into the blank grid.",
+                tier: .free,
+                touchMechanism: "Tap an open slot + tap a matching-length word chip from the dock (zero tedious typing required!).",
+                adaNote: "Tap-to-slot word chips eliminate keyboard fatigue for seniors and arthritis comfort.",
+                boundaryRule: "Strict crossing-letter conflict guard highlights clashes before overwriting locked intersections.",
+                howToPlay: [
+                    "Tap a white run on the board (highlights green/gold with its target letter count).",
+                    "Tap any unused word of that exact length from the Word Bank.",
+                    "Use intersections to place every word until the grid is filled."
+                ],
+                strategies: [
+                    "Start with any length group that has only 1 unique word left!",
+                    "Check common shared letters at crossings before committing."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "cipher_codeword",
+                name: "Cipher Codeword 1–26",
+                pillar: .crosswordGrids,
+                tagline: "Decode numbers 1–26 uniquely to letters A–Z without clues",
+                summary: "Every cell carries a cipher number (1–26). Assign a letter to a number once and watch all matching numbered cells update simultaneously.",
+                tier: .free,
+                touchMechanism: "Tap any numbered cell + pick a letter; duplicate letter assignments are blocked clearly.",
+                adaNote: "Auto-propagates across the whole board with clear numeral badges and Undo.",
+                boundaryRule: "Bijective 1–26 <-> A–Z mapping enforced strictly (cannot assign the same letter to two numbers).",
+                howToPlay: [
+                    "Start from the 2 revealed starter cipher numbers.",
+                    "Tap any numbered tile and choose its candidate letter from the keyboard.",
+                    "Decode all active cipher numbers across the board to win."
+                ],
+                strategies: [
+                    "Scan for common 3-letter words ('THE', 'AND') and double-letter endings.",
+                    "Look at how frequent cipher numbers behave as vowels (E, A, O)."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "diagramless_grid",
+                name: "Diagramless Mystery Grid",
+                pillar: .crosswordGrids,
+                tagline: "Place black blocks yourself as answers emerge",
+                summary: "Only the grid bounds and Across/Down clues are given—deduce where black barrier squares belong while filling the answers.",
+                tier: .paid,
+                touchMechanism: "Explicit Block / Letter segmented toggle prevents accidental black-square taps.",
+                adaNote: "Includes single-step Undo + orphan 1-letter warning banner.",
+                boundaryRule: "Orphan warning flags isolated 1-cell white pockets; Undo restores exact block & letter state.",
+                howToPlay: [
+                    "Toggle between Letter Mode and Block Mode above the keyboard.",
+                    "Use symmetry and word lengths to stamp black blocks and enter Across/Down answers.",
+                    "Match all hidden words accurately."
+                ],
+                strategies: [
+                    "Across Clue #1 normally begins at top-left (Row 1, Col 1) unless offset — check length vs grid width.",
+                    "Use 180° rotational symmetry to mirror black squares automatically in your head!"
+                ]
+            ),
+            LexiconGameEntry(
+                id: "skeleton_crossword",
+                name: "Skeleton Numberless Grid",
+                pillar: .crosswordGrids,
+                tagline: "Blank numbered-free grid + unnumbered clues to match",
+                summary: "Black squares are provided, but clue numbers are hidden—deduce which unnumbered clue fits each Across or Down slot.",
+                tier: .paid,
+                touchMechanism: "Tap a clue chip + tap the matching slot run to snap/assign cleanly.",
+                adaNote: "Shows exact character-count badges beside every clue chip.",
+                boundaryRule: "Prevents assigning a clue of wrong length to a grid slot.",
+                howToPlay: [
+                    "Inspect slot lengths on the black-and-white skeleton grid.",
+                    "Select an unnumbered clue matching the slot length and enter/fill its answer.",
+                    "Solve every slot to complete the grid."
+                ],
+                strategies: [
+                    "Look for unique long slots (6+ letters) first to anchor crossings.",
+                    "Verify Down crossings match candidate clue answers."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "spiral_crossword",
+                name: "Spiral & Cross Lattice",
+                pillar: .crosswordGrids,
+                tagline: "Inward-winding word spiral intersecting Across & Down words",
+                summary: "Words wind continuously inward toward the center star while simultaneously crossing vertical and horizontal grid entries.",
+                tier: .paid,
+                touchMechanism: "Toggle Spiral Path vs. Cross Entry stepping cleanly.",
+                adaNote: "Soft gold directional breadcrumb chevron marks the spiral winding sequence.",
+                boundaryRule: "Spiral boundary locks tightly to valid spiral coordinates; zero ambiguity on turns.",
+                howToPlay: [
+                    "Follow the numbered spiral path inward from cell 1 toward the center.",
+                    "Cross-check every letter against straight horizontal/vertical clues.",
+                    "Complete both spiral chain and cross words."
+                ],
+                strategies: [
+                    "Remember words in the spiral end right where the next spiral word begins — use crossings to spot word seams!"
+                ]
+            ),
+
+            // MARK: Pillar 2 — Word Hunt & Letter-Connection Games (10 Games: 8 Free + 2 Pro)
+            LexiconGameEntry(
+                id: "classic_word_search",
+                name: "Classic 8-Way Word Search",
+                pillar: .wordHunts,
+                tagline: "8-direction search with magnetic 45°/90° snap tracing & tap fallback",
+                summary: "Find hidden theme words running horizontally, vertically, and diagonally (forwards or backwards) across a crisp letter grid.",
+                tier: .free,
+                touchMechanism: "Either Swipe across letters (magnetic 45° snap) OR Tap Start Letter then Tap End Letter (zero drag tremor needed!).",
+                adaNote: "Tap-Start → Tap-End dual mode guarantees 100% accessibility for seniors with hand tremors.",
+                boundaryRule: "Diagonal paths validate exact straight 45° line geometry.",
+                howToPlay: [
+                    "Pick a target word from the checklist below or scan the grid.",
+                    "Drag smoothly across the word OR tap its first letter and then its last letter.",
+                    "Find every word on the list to clear the stage."
+                ],
+                strategies: [
+                    "Scan rows for rare initial letters like Q, X, Z, K, or double letters first.",
+                    "Use Tap-Start → Tap-End on iPad for effortless precision."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "theme_path_weave",
+                name: "Theme Path Weave",
+                pillar: .wordHunts,
+                tagline: "Twisting paths consume 100% of grid letters around one Anchor Theme",
+                summary: "Every single letter tile on the board belongs to twisting non-overlapping theme words plus one Golden Anchor Span word.",
+                tier: .paid,
+                touchMechanism: "Tap adjacent letters step-by-step (with Submit) OR drag-connect with automatic backtrack-pop.",
+                adaNote: "Semantic Apple NaturalLanguage nudge hints available cleanly without spoiling the answer.",
+                boundaryRule: "Non-overlapping path lock: letters of solved words stay emerald-locked so remaining tiles narrow quickly.",
+                howToPlay: [
+                    "Read the category theme banner above the grid.",
+                    "Connect adjacent tiles (including corners) to trace theme words until all tiles are illuminated.",
+                    "Uncover the Golden Anchor word tying every category entry together."
+                ],
+                strategies: [
+                    "Solve isolated corner pockets first — remaining unused letters almost spell themselves!"
+                ]
+            ),
+            LexiconGameEntry(
+                id: "boggle_adjacent_rush",
+                name: "Adjacent Letter Rush",
+                pillar: .wordHunts,
+                tagline: "4×4 / 5×5 adjacent-letter word hunt with Untimed Comfort toggle",
+                summary: "Trace valid 3+ letter words through adjacent neighbor dice in a fast timed rush — or toggle Untimed Comfort Mode anytime.",
+                tier: .free,
+                touchMechanism: "Tap adjacent letters step-by-step + Submit (or Swipe-trace cleanly) + Shuffle board view.",
+                adaNote: "Includes prominent Untimed Comfort Mode toggle for stress-free senior play.",
+                boundaryRule: "Each grid cell may only be visited once per word; trie validation verifies every word in O(L) time.",
+                howToPlay: [
+                    "Trace or tap adjacent letters (horizontally, vertically, diagonally) to form 3+ letter words.",
+                    "Tap Submit to score points; reach the target word count or score before the timer (if enabled) runs out."
+                ],
+                strategies: [
+                    "Look for common suffixes (-ING, -ER, -ED, -S) attached to 3-letter roots to double your score quickly."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "target_letter_wheel",
+                name: "Target Letter Wheel",
+                pillar: .wordHunts,
+                tagline: "Circular wheel with mandatory Golden Center Letter",
+                summary: "Build 4+ letter words from a circular wheel of letters—every word must include the central Gold letter at least once.",
+                tier: .free,
+                touchMechanism: "≥ 48 pt circular spokes supporting tap-letter buttons OR continuous radial swipe.",
+                adaNote: "Clear ring spacing + tap-to-append buttons + Shuffle button.",
+                boundaryRule: "Valid words must have length >= 4, appear in CleanRoomLexicon, and contain the mandatory center letter.",
+                howToPlay: [
+                    "Tap wheel letters (in any order, repeats allowed) ensuring the Center Gold letter is included.",
+                    "Tap Enter to bank valid words; reach the stage target (or spot the full Pangram) to win."
+                ],
+                strategies: [
+                    "Build outward from prefixes/suffixes around the center letter ('S', 'E', 'R', 'T')."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "word_ladder",
+                name: "One-Step Word Ladder",
+                pillar: .wordHunts,
+                tagline: "Morph Start word to Goal word 1 letter per valid rung",
+                summary: "Transform the top word into the target word below by changing strictly one letter per rung through valid English words.",
+                tier: .free,
+                touchMechanism: "Tap the letter slot you want to swap, pick the new letter on the large keyboard bar, and press Next Rung.",
+                adaNote: "Highlights the changed letter index automatically with Undo support.",
+                boundaryRule: "Every rung must differ by Hamming distance == 1 from prior rung and be a valid lexicon word.",
+                howToPlay: [
+                    "Inspect the Start word (top) and Goal word (bottom).",
+                    "Tap one letter in your active rung and change it to form a valid dictionary word.",
+                    "Reach the Goal word in as few rungs as possible."
+                ],
+                strategies: [
+                    "Match vowel positions early — changing consonants around matching vowels usually bridges in 3–4 steps."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "anagram_pangram_hunt",
+                name: "Anagram Twist Hunt",
+                pillar: .wordHunts,
+                tagline: "Unscramble 6–7 tiles into sub-words and the full Pangram",
+                summary: "Rearrange a rack of scrambled letter tiles to discover sub-words of 3+ letters and the full-rack anchor word.",
+                tier: .free,
+                touchMechanism: "Tap tiles to move them into the answer tray + Twist/Shuffle button + Undo/Clear.",
+                adaNote: "Zero-timer comfort with ≥ 48 pt sculpted ivory letter tiles.",
+                boundaryRule: "Each rack tile can be used at most once per sub-word (exact multiset subset check).",
+                howToPlay: [
+                    "Tap letter tiles to spell words of 3 or more letters.",
+                    "Press Submit to lock found words into the sorted Length Slots.",
+                    "Find the target count or full-length word to advance."
+                ],
+                strategies: [
+                    "Tap Twist frequently — seeing fresh letter pairs unlocks hidden prefixes immediately."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "shiritori_word_chain",
+                name: "End-Link Word Chain",
+                pillar: .wordHunts,
+                tagline: "Link each word to the final letter of the previous word",
+                summary: "Build an unbroken chain of valid words where every new entry starts with the last letter of the previous word.",
+                tier: .free,
+                touchMechanism: "Tap candidate letter chips or type on custom keyboard; starting letter is auto-locked Gold in the tray.",
+                adaNote: "Pre-fills the mandatory starting letter automatically so seniors never mistype it.",
+                boundaryRule: "Disallows duplicate words within a round and verifies starting-letter chaining strictly.",
+                howToPlay: [
+                    "Observe the starting Gold anchor letter (carried from the end of the previous word).",
+                    "Build a valid 3+ letter word and tap Link Word.",
+                    "Complete the required chain length (6–10 links) to clear the stage."
+                ],
+                strategies: [
+                    "Steer endings onto generous letters like E, S, T, R, N instead of Q, X, or Z."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "hidden_passage_hunt",
+                name: "Hidden Passage Scan",
+                pillar: .wordHunts,
+                tagline: "Target words hidden across adjacent word boundaries in prose",
+                summary: "Read a short charming literary passage and spot target words concealed continuously across consecutive word boundaries.",
+                tier: .free,
+                touchMechanism: "Tap the first and last letters inside the Large-Print passage block (no tricky text-cursor handles!).",
+                adaNote: "Tap-Start → Tap-End character spans replace tiny OS text-selection loupes cleanly.",
+                boundaryRule: "Matches case-insensitively across whitespace/punctuation boundaries strictly in reading order.",
+                howToPlay: [
+                    "Check the hidden target words listed below the story passage.",
+                    "Find where the letters spell a hidden word across two neighboring words (e.g., '...stARE At...').",
+                    "Tap the starting word-span or letter pair to claim every hidden word."
+                ],
+                strategies: [
+                    "Read syllable seams aloud ('car+pet', 'pea+cock', 'ear+th') to spot hidden joins quickly."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "perimeter_chain_box",
+                name: "Perimeter Side-Hop",
+                pillar: .wordHunts,
+                tagline: "Connect 4 box sides using all 12 perimeter letters",
+                summary: "Spell valid words chaining letters around a 4-sided square—you cannot pick two consecutive letters from the same side!",
+                tier: .free,
+                touchMechanism: "Tap any glowing valid perimeter letter; same-side letters automatically dim & lock (with ✕ icon) for clear guidance.",
+                adaNote: "Same-side locks pair color with ✕ indicator + dashed border (WCAG 1.4.1).",
+                boundaryRule: "Consecutive letters must belong to different box sides; next word starts with previous word's final letter.",
+                howToPlay: [
+                    "Tap any perimeter letter to begin, then hop to letters on the *other three* sides.",
+                    "Submit a valid 3+ letter word; its last letter automatically starts your next word.",
+                    "Light up all 12 perimeter letters within the Par word budget."
+                ],
+                strategies: [
+                    "Knock out awkward letters on crowded sides early by ending your first word cleanly onto a bridge letter."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "logic_word_deduction",
+                name: "EchoWord Deduction Grid",
+                pillar: .wordHunts,
+                tagline: "Classic 5-letter logic deduction with Gold ✓ & Sapphire ≈ feedback",
+                summary: "Deduce the secret 5-letter lexicon word in 6 attempts using strict Gold (exact position) and Sapphire (wrong position) feedback.",
+                tier: .free,
+                touchMechanism: "Custom ≥ 48 pt A–Z keyboard bar dynamically badge-marked Gold (✓), Sapphire (≈), or Grey (✕).",
+                adaNote: "Every evaluated tile renders ✓ / ≈ / ✕ symbols alongside high-contrast color + ReduceMotion crossfade.",
+                boundaryRule: "Strict multiset frequency bag scoring: duplicate guess letters never over-award Gold/Sapphire.",
+                howToPlay: [
+                    "Type a valid 5-letter word on the custom keyboard and tap Enter.",
+                    "Gold (✓) = right letter in exact spot; Sapphire (≈) = in the word elsewhere; Grey (✕) = not in word.",
+                    "Solve the secret word within 6 rows."
+                ],
+                strategies: [
+                    "Open with vowel-rich, non-repeating words like STONE or HEART + CALM to eliminate 10 distinct letters immediately."
+                ]
+            )
+        ]
+    }
+}

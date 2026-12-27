@@ -133,10 +133,12 @@ public struct MazeStatsStore: Sendable, Codable {
 
 public struct MazeCampaignProgress: Sendable, Codable {
     private var stageByTrack: [String: Int] = [:]
+    private var gameplayStageByTrack: [String: Int]?
 
     private static let storageKey = "com.neutronbinary.mazeshift.campaignProgress.v1"
 
     public init(legacyIntermediateStages: [String: Int] = [:]) {
+        gameplayStageByTrack = [:]
         for (gameID, stage) in legacyIntermediateStages where stage > 1 {
             stageByTrack[Self.trackKey(gameID: gameID, difficulty: .intermediate)] = stage
         }
@@ -149,15 +151,31 @@ public struct MazeCampaignProgress: Sendable, Codable {
         max(1, stageByTrack[Self.trackKey(gameID: gameID, difficulty: difficulty), default: 1])
     }
 
+    public func currentGameplayStage(
+        gameID: String,
+        difficulty: MazeDifficulty,
+        maximumStage: Int
+    ) -> Int {
+        let key = Self.trackKey(gameID: gameID, difficulty: difficulty)
+        let fallbackStage = difficulty.gameplayStage(forCampaignStage: currentStage(gameID: gameID, difficulty: difficulty))
+        return min(max(1, maximumStage), max(1, gameplayStageByTrack?[key] ?? fallbackStage))
+    }
+
     public mutating func recordWin(
         gameID: String,
         difficulty: MazeDifficulty,
         completedStage: Int,
+        completedGameplayStage: Int? = nil,
         maximumStage: Int
     ) {
         let key = Self.trackKey(gameID: gameID, difficulty: difficulty)
         let nextStage = min(max(1, maximumStage), max(1, completedStage + 1))
         stageByTrack[key] = max(stageByTrack[key, default: 1], nextStage)
+        var gameplayStages = gameplayStageByTrack ?? [:]
+        let completedGameplayStage = completedGameplayStage ?? difficulty.gameplayStage(forCampaignStage: completedStage)
+        let nextGameplayStage = min(max(1, maximumStage), max(1, completedGameplayStage + 1))
+        gameplayStages[key] = max(gameplayStages[key, default: 1], nextGameplayStage)
+        gameplayStageByTrack = gameplayStages
     }
 
     public static func load(

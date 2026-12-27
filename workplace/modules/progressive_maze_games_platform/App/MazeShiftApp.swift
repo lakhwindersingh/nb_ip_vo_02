@@ -41,14 +41,22 @@ final class MazeShiftAccessState: ObservableObject {
         }
     }
 
-    func recordOutcome(entry: MazeGameEntry, difficulty: MazeDifficulty, stage: Int, won: Bool, elapsedSeconds: Int) {
-        stats.recordMatch(gameID: entry.id, gameName: entry.name, stage: stage, won: won, elapsedSeconds: elapsedSeconds)
+    func recordOutcome(
+        entry: MazeGameEntry,
+        difficulty: MazeDifficulty,
+        campaignStage: Int,
+        gameplayStage: Int,
+        won: Bool,
+        elapsedSeconds: Int
+    ) {
+        stats.recordMatch(gameID: entry.id, gameName: entry.name, stage: gameplayStage, won: won, elapsedSeconds: elapsedSeconds)
         stats.save()
         if won {
             campaignProgress.recordWin(
                 gameID: entry.id,
                 difficulty: difficulty,
-                completedStage: stage,
+                completedStage: campaignStage,
+                completedGameplayStage: gameplayStage,
                 maximumStage: entry.maxCampaignLevels
             )
             campaignProgress.save()
@@ -160,21 +168,27 @@ struct MazeShiftMainTabView: View {
         }
         .fullScreenCover(item: $access.activeGame) { entry in
             NavigationStack {
-                let campaignStage = min(
-                    entry.maxCampaignLevels,
-                    access.campaignProgress.currentStage(
-                        gameID: entry.id,
-                        difficulty: selectedDifficulty
-                    )
+                let initialStage = access.campaignProgress.currentGameplayStage(
+                    gameID: entry.id,
+                    difficulty: selectedDifficulty,
+                    maximumStage: entry.maxCampaignLevels
                 )
                 MazeGameRouterView(
                     entry: entry,
-                    initialStage: selectedDifficulty.gameplayStage(forCampaignStage: campaignStage)
-                ) { _, won, secs in
+                    initialStage: initialStage
+                ) { gameplayStage, won, secs in
+                    let campaignStage = min(
+                        entry.maxCampaignLevels,
+                        access.campaignProgress.currentStage(
+                            gameID: entry.id,
+                            difficulty: selectedDifficulty
+                        )
+                    )
                     access.recordOutcome(
                         entry: entry,
                         difficulty: selectedDifficulty,
-                        stage: campaignStage,
+                        campaignStage: campaignStage,
+                        gameplayStage: gameplayStage,
                         won: won,
                         elapsedSeconds: secs
                     )

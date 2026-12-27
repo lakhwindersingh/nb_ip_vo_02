@@ -109,6 +109,11 @@ struct MazeGamesTests {
         #expect(torch.isVisible(GridCoord(2, 1)))
         #expect(!torch.isVisible(GridCoord(2, 2)))
         #expect(torch.isVisible(GridCoord(1, 0)))
+
+        torch.walls = [[false, false, false], [false], [false, false, false]]
+        torch.gridSize = 3
+        torch.player = GridCoord(0, 0)
+        #expect(!torch.isVisible(GridCoord(2, 2)))
     }
 
     @Test("Guard light shafts stop at walls and share their gameplay coverage")

@@ -830,10 +830,10 @@ public struct SensoryStealthGameView: View {
 
                 if entry.id == "guard_cones" {
                     Canvas { context, _ in
-                        for (guard, ray) in zip(guardState.guards, guardRays) where !ray.isEmpty {
+                        for (patrol, ray) in zip(guardState.guards, guardRays) where !ray.isEmpty {
                             let start = CGPoint(
-                                x: (CGFloat(guard.coord.c) + 0.5) * cell,
-                                y: (CGFloat(guard.coord.r) + 0.5) * cell
+                                x: (CGFloat(patrol.coord.c) + 0.5) * cell,
+                                y: (CGFloat(patrol.coord.r) + 0.5) * cell
                             )
                             guard let lastTile = ray.last else { continue }
                             let end = CGPoint(
@@ -855,7 +855,7 @@ public struct SensoryStealthGameView: View {
                             context.fill(
                                 shaft,
                                 with: .linearGradient(
-                                    Gradient(colors: [MazeDesignTokens.accentGoldBright.opacity(0.12), MazeDesignTokens.accentGoldBright.opacity(0.34)]),
+                                    Gradient(colors: [MazeDesignTokens.accentGoldBright.opacity(0.34), MazeDesignTokens.accentGoldBright.opacity(0.04)]),
                                     startPoint: start,
                                     endPoint: end
                                 )

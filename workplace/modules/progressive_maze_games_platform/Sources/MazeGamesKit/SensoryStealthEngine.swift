@@ -270,8 +270,9 @@ public struct TorchRadiusState: Codable, Sendable {
     public func isVisible(_ coord: GridCoord) -> Bool {
         guard coord.r >= 0, coord.r < gridSize, coord.c >= 0, coord.c < gridSize,
               coord.r < walls.count, coord.c < walls[coord.r].count,
-              player.r >= 0, player.r < walls.count,
-              player.c >= 0, player.c < walls[player.r].count,
+              player.r >= 0, player.r < gridSize, player.r < walls.count,
+              player.c >= 0, player.c < gridSize,
+              player.c < walls[player.r].count,
               coord.manhattan(to: player) <= radius else { return false }
 
         var x = player.c
@@ -294,6 +295,7 @@ public struct TorchRadiusState: Codable, Sendable {
                 error += dx
                 y += sy
             }
+            guard y >= 0, y < walls.count, x >= 0, x < walls[y].count else { return false }
             if walls[y][x] {
                 return x == endX && y == endY
             }

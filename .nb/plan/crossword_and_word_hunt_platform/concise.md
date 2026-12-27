@@ -33,7 +33,7 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_3d_editorial_boards_and_tiles, glitch_free_touch_path_tracing_wheel_and_grid_input, haptics_accessibility_and_voice_intents, progressive_seed_generator_and_boundary_invariants, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
+    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
     specs: []
 ---
 
@@ -70,6 +70,9 @@ Deliver **LexiconForge** (by **Neutron Binary**), a 20-game crossword and word-h
 
 ## Core Platform Pillars
 - **Copyright-Safe IP & Original Content**: Public-domain grids/rules only; curated offline word list + original Neutron Binary clue authoring + historical public-domain quotes.
-- **Editorial Comfy Cloud 3D Visuals**: Crisp ivory/parchment & obsidian-slate tactile letter tiles, wood/stone/editorial board textures, clear Gold (exact/active) vs. Sapphire (present/crossed) vs. Emerald (solved) color coding, and ≥ 4.5:1 light/dark readability.
-- **Glitch-Free Touch Ergonomics**: Smart auto-advance cursor & Across/Down toggle on crosswords, magnetic 8-way angle-snapping on Word Search/Rush/Path Weave, non-overlapping circular wheel hit zones (`Target Letter Wheel`), custom zero-autocorrect keyboard bar, and 13-inch iPad responsive split layout (`Grid` + `Active Clue Drawer`).
-- **Boundaries & Fair Play**: Live letter/word validation, Check Letter / Check Word / Reveal / Undo without softlocks, diagramless block-undo, and deterministic stage seeds.
+- **Minimalist Comfy Cloud Boards**: Uncluttered paper/stone/linen surfaces (`BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary`) paired with tactile letter plaques, circular wheel/spiral discs, and `≥ 4.5:1` light/dark readability.
+- **Animated Interactions (`ReduceMotion`-Aware)**: Spring tile pops, row-by-row 3D card-flip reveals (`EchoWord`), smooth `Canvas` trace ribbons, shuffle rearrangements, and gentle invalid-word shakes.
+- **Free & Pro Tiering (StoreKit 2)**: **14 core games free** (up to 3 daily plays/game + Beginner/Intermediate grids); **Pro** unlocks unlimited plays, **6 specialist games** (*Cryptic, Quote Acrostic, Diagramless, Skeleton, Spiral & Cross, Theme Path Weave*), Master tiers, unlimited hints, and AI coaching.
+- **Device-Adaptive Boards & Widgets**: iPhone vertical grid + sticky clue ribbon + custom zero-autocorrect keyboard; 13-inch iPad balanced 2-column `Grid + Clue Drawer`; `WidgetKit` (`LexiconDailyWidget`) in Small/Medium/Large families.
+- **Memory, Performance & Boundary Invariants**: Memory-mapped `.mappedIfSafe` lexicon (`< 4 MB` trie, `< 55 MB` RSS), O(1) prefix-pruned DFS, duplicate-letter multiset bag validation in `EchoWord`, 1–26 cipher bijection enforcement, and diagramless Undo/island guards.
+- **Implicit On-Device Apple AI**: `NaturalLanguage` (`NLLagger` / `NLEmbedding`) semantic theme grouping & non-spoiler synonym nudges, `#if canImport(FoundationModels)` on-device cryptic hint phrasing (with deterministic offline fallback), and `AppIntents` + `CoreSpotlight` deep-linking.

@@ -60,9 +60,12 @@ key_capabilities:
 - clean_room_public_domain_lexicon_and_clue_engine
 - ten_crossword_grid_variants_engine
 - ten_word_hunt_and_letter_path_engine
-- comfy_cloud_3d_editorial_boards_and_tiles
-- glitch_free_touch_path_tracing_wheel_and_grid_input
-- progressive_seed_generator_and_boundary_invariants
+- comfy_cloud_minimalist_editorial_boards_and_tiles
+- spring_and_canvas_animated_interactions
+- free_and_pro_storekit_tier_entitlements
+- device_adaptive_ipad_iphone_layouts_and_widgets
+- memory_mapped_trie_performance_and_boundary_invariants
+- on_device_apple_ai_nl_and_foundation_models_coaching
 - haptics_accessibility_and_voice_intents
 dependencies:
   requires:
@@ -81,10 +84,13 @@ plan_dag:
   emits:
     capabilities:
     - clean_room_public_domain_lexicon_and_clue_engine
-    - comfy_cloud_3d_editorial_boards_and_tiles
-    - glitch_free_touch_path_tracing_wheel_and_grid_input
+    - comfy_cloud_minimalist_editorial_boards_and_tiles
+    - device_adaptive_ipad_iphone_layouts_and_widgets
+    - free_and_pro_storekit_tier_entitlements
     - haptics_accessibility_and_voice_intents
-    - progressive_seed_generator_and_boundary_invariants
+    - memory_mapped_trie_performance_and_boundary_invariants
+    - on_device_apple_ai_nl_and_foundation_models_coaching
+    - spring_and_canvas_animated_interactions
     - ten_crossword_grid_variants_engine
     - ten_word_hunt_and_letter_path_engine
     specs: []

@@ -33,7 +33,7 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_3d_editorial_boards_and_tiles, glitch_free_touch_path_tracing_wheel_and_grid_input, haptics_accessibility_and_voice_intents, progressive_seed_generator_and_boundary_invariants, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
+    capabilities: [clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
     specs: []
 ---
 
@@ -83,17 +83,45 @@ plan_dag:
 | 19 | `perimeter_chain_box` (**Perimeter Side-Hop**) | 12 letters across 4 box sides; disallows same-side consecutive hops (locked visually in red); next word begins with previous word's final letter; clear all 12 letters in ≤ Par words. |
 | 20 | `logic_word_deduction` (**EchoWord Deduction Grid**) | 6-row × 5-letter logic grid with custom on-screen keyboard dynamically tinted Gold (exact), Sapphire (present), or Charcoal (absent). |
 
-## 4. Comfy Cloud 3D Editorial Assets, Colors & Proportions
-- **Assets**: `AppIcon`, `LexiconForgeHeroBanner`, 20 `Tile_<id>` miniature 3D editorial icons (transparent RGBA via `white_bg_to_clean_rgba`), 4 seamless board textures (`BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary`), plus tactile letter-tile & status badges (`LexTile_Ivory`, `LexTile_GoldExact`, `LexTile_SapphirePresent`, `LexTile_EmeraldSolved`, `LexTile_BlockObsidian`).
-- **Color & Contrast Invariants**:
-  - Active Selection / Exact Match: **Warm Antique Gold** (`#D97706` / `#FBBF24`)
-  - Present / Crossing Clue / Secondary Highlight: **Royal Lapis Sapphire** (`#1A4B8C` / `#38BDF8`)
-  - Solved / Verified Word / Valid Chain: **Emerald Jade** (`#1E8C5A`)
-  - Conflict / Duplicate / Impossible Hop: **Hazard Crimson** (`#E03C31`)
-  - Text on Tiles: High-contrast crisp serif/rounded typography maintaining `≥ 4.5:1` contrast in both Light and Dark modes.
-- **Proportions**: Grid cells keep `1:1` aspect ratio up to `54 pt` on iPad (`40 pt` minimum tap target on compact grids via pinch/pan or clean sizing); circular letter wheel buttons `≥ 48 pt` with clear spoke gap.
+## 4. Minimalist Comfy Cloud Boards, Color Coding & Animated Interactions
+### 4.1 Minimalist Comfy Cloud Assets (`flux1-dev-fp8.safetensors`)
+- **Uncluttered Board Textures**: `BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary` keep ultra-low visual frequency in center cells so black/white typography maintains `≥ 4.5:1` contrast in Light & Dark modes.
+- **Sculpted Specialty Boards**: Transparent-exterior circular/frame boards for `Target Letter Wheel` (`LexBoard_WheelRing`), `Spiral & Cross` (`LexBoard_SpiralDisc`), and `Perimeter Side-Hop` (`LexBoard_PerimeterFrame`).
+- **Tile Plaques & Status Colors**: Active/Exact Match (**Antique Gold** `#D97706`/`#FBBF24`), Present/Crossing (**Royal Sapphire** `#1A4B8C`/`#38BDF8`), Solved/Verified (**Emerald Jade** `#1E8C5A`), Conflict (**Hazard Crimson** `#E03C31`).
 
-## 5. Glitch-Free Touch Input & Verification Plan
-- **Custom Editorial Keyboard Bar**: Zero system autocorrect flicker; large key caps with `Back`, `Shuffle`, `Clear`, `Enter`, and `Across/Down` toggle right beneath the active puzzle.
-- **Magnetic Angle-Snap & Backtrack Drag**: `Classic Word Search` locks drag angles to `0°/45°/90°` increments; `Adjacent Rush`, `Theme Path Weave`, and `Target Letter Wheel` pop back one cell when dragging onto the penultimate selected letter (`path[count - 2]`) so slip-overs undo effortlessly without restarting the drag.
-- **Unit Tests & UI Verification**: `swift test` verifying dictionary validity, grid symmetry, 1–26 cipher bijection, A*/BFS Word Ladder solvability, 8-way magnetic ray matching, Perimeter Side-Hop distinct-side invariant, and EchoWord Gold/Sapphire scoring accuracy, plus iPhone & 13-inch iPad simulator verification.
+### 4.2 Animated Interactions (`@Environment(\.accessibilityReduceMotion)`)
+- **Tile & Key Micro-Physics**: `.spring(response: 0.22, dampingFraction: 0.75)` scale bounce on entry, plus `rotation3DEffect` staggered row-flip reveal on `EchoWord Deduction Grid` submissions.
+- **Smooth Trace Ribbons & Shuffle**: High-FPS `Canvas` bezier/capsule path trails on `Word Search`, `Theme Path Weave`, `Adjacent Rush`, and `Target Wheel`; radial spring rearrangement on `Shuffle`; gentle horizontal damped oscillation on rejected words.
+- **Focus Continuity**: `matchedGeometryEffect` ring glides smoothly when stepping clues (`Across` ↔ `Down`) or auto-advancing across cells.
+
+## 5. Free vs. Pro Tier Model (Feature-Deduced)
+| Tier | Included Games & Limits | Features & Tools |
+|---|---|---|
+| **Free Tier** | **14 Core Games** (*American Crossword, British Lattice, Arrowword, Fill-In Criss-Cross, Cipher Codeword, Classic Word Search, Adjacent Rush, Target Wheel, Word Ladder, Anagram Twist, End-Link Chain, Hidden Passage, Perimeter Side-Hop, EchoWord*), **3 daily plays/game** | Beginner & Intermediate stages, basic `Check Letter` & `Reset`, `LexiconDailyWidget` preview, basic stats. |
+| **Pro Tier (`LexiconForge Pro`)** | **All 20 Games** (unlocks **6 Specialist Games**: *Cryptic Wordplay, Quote Acrostic, Diagramless Grid, Skeleton Grid, Spiral & Cross, Theme Path Weave*) + **unlimited plays** | Master/Expert grid tiers, unlimited `Check Word`, `Reveal`, & `Cryptic Breakdown`, Apple Intelligence clue nudges, streak archives, and full `WidgetKit` suites. |
+
+## 6. Device-Adaptive Layouts & WidgetKit (`iPhone`, `iPad Mini`, `13-inch iPad`)
+- **Responsive Split Engine**:
+  - **iPhone (Compact)**: Vertical stack (`Board` capped cleanly + **Sticky Active Clue Bar** + custom zero-autocorrect A–Z keyboard bar); grids `>= 11×11` auto-wrap in pinch/pan scroll frame keeping `cell >= 36 pt`.
+  - **13-inch iPad (Regular)**: Balanced **2-column split canvas** — sculpted board centered left (`maxWidth: 620`), synchronized **Across/Down Clue Drawer + Word Bank + Hint Strip** pinned cleanly right without scrolling the board off-screen.
+- **Glitch-Free Touch Mechanics**: Magnetic `0°/45°/90°` angle-snap on Word Search, backtrack-pop drag (`path[count - 2]`) on `Theme Path Weave` / `Adjacent Rush` / `Target Wheel`, and `≥ 48 pt` wheel buttons.
+- **Widgets (`LexiconDailyWidget`)**: Adapts cleanly across `systemSmall` (Daily Riddle / Mini Progress), `systemMedium` (Daily Clue + 5-tile Preview), and `systemLarge` (Daily Target Wheel / EchoWord Status) with `AppIntent` tap-to-open deep links.
+
+## 7. Memory, Performance & Boundary Conditions
+- **Memory Budget (`< 55 MB` RSS)**: Clean-room dictionary compiled to a compact prefix trie (`< 4 MB`), loaded lazily with `Data(contentsOf:url, options: .mappedIfSafe)`. Weak caches evict on `UIApplication.didReceiveMemoryWarningNotification`.
+- **Execution Speed**: Trie prefix pruning bounds `Adjacent Rush` and `Theme Path Weave` DFS to `< 2 ms`; `Word Ladder` runs bidirectional BFS capped at depth 8; `Canvas` renders drag trails without SwiftUI view hierarchy thrashing.
+- **Boundary Invariants**:
+  - `EchoWord`: Strict multiset remaining-frequency scoring (duplicate letters never double-count Gold/Sapphire).
+  - `Cipher Codeword`: Enforces bijective `1–26 <-> A–Z` mapping with duplicate-assignment rejection.
+  - `Diagramless` & `Fill-In`: Undo stack + orphan 1-cell check (`Diagramless`) and non-conflicting crossing validation (`Fill-In`).
+  - Ragged-grid guards, empty-selection no-ops, and safe text truncation (`lineLimit` / `minimumScaleFactor`).
+
+## 8. Implicit On-Device Apple AI Capabilities
+- **`NaturalLanguage` (`NLLagger` + `NLEmbedding`)**: Automatic part-of-speech validation for clues and semantic cosine-similarity clustering for `Theme Path Weave` categories and non-spoiler **Semantic Nudge Hints** ("Consider a warm-climate 5-letter verb").
+- **On-Device Generative Clue Coach (`#if canImport(FoundationModels)` + Deterministic Fallback)**: Generates plain-language cryptic wordplay explanations and beginner-friendly rewrites completely offline on Apple Intelligence devices, falling back cleanly on older hardware.
+- **Implicit Difficulty & Typo Assist**: Tracks local latency and backspace cadence to tune stage progression and surface gentle near-miss typo warnings without network telemetry.
+- **System Integration (`AppIntents` + `CoreSpotlight`)**: Indexes daily puzzles and game types for Spotlight search & Siri voice launch.
+
+## 9. Verification & Gatekeeping Plan
+- **Unit, Memory & Invariant Tests**: `swift test` verifying 20-game catalog completeness, multiset duplicate-letter `EchoWord` accuracy, `1–26` cipher bijection, bidirectional BFS `Word Ladder` bounds, `Perimeter Side-Hop` distinct-side constraint, trie prefix latency, and boundary/ragged-grid rejection.
+- **UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify Free/Pro tier gating, animations, responsive 2-column iPad split vs. iPhone compact layout, dark/light contrast, and widget timeline rendering.

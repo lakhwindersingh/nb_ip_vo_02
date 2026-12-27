@@ -25,6 +25,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - The four extended game packages preserve their distinct rules while addressing verified accessibility, responsiveness, interaction, and contrast gaps; artwork is regenerated only when existing assets cannot satisfy those needs.
 - Chaturanga uses matched piece silhouettes for both sides, with color as the only player/opponent difference and legible light/dark appearance variants.
 - Chaturanga's pieces use polished, top-down coin-style artwork generated with Comfy Cloud, with exactly matched forms across player colors and light/dark variants.
+- Extend the polished coin-style artwork standard to other suitable PasaCowrie game pieces while preserving each game's distinct piece identity and non-piece artwork.
 
 # Technical Design
 
@@ -182,3 +183,11 @@ Chaturanga uses polished, top-down coin-style piece artwork generated with Comfy
 - Generate six distinct piece motifs as high-resolution coin-style artwork with transparent backgrounds, preserving a consistent top-down perspective.
 - Derive Gold/Sapphire and light/dark variants from each generated master so the player/opponent silhouettes remain exactly matched.
 - Keep existing asset names and game behavior; validate image/asset metadata, package tests, simulator build, and diff cleanliness.
+
+### * Step 19: Extend coin-style artwork across remaining PasaCowrie pieces
+Suitable non-Chaturanga game pieces follow the polished coin-art standard without erasing game-specific identity or converting functional board objects into tokens.
+
+- Audit in-game piece usage and existing art; retain coin-style pieces that already satisfy the standard and identify only verified gaps.
+- Preserve animal identity, player color distinctions, light/dark legibility, and game behavior; keep cowries, seeds, ladders, snakes, boards, and catalog art semantically intact.
+- Reuse existing source artwork or generate only necessary pieces; require explicit authorization before any new paid Comfy Cloud jobs.
+- Validate asset catalog appearance metadata, package tests, simulator build, and diff cleanliness.

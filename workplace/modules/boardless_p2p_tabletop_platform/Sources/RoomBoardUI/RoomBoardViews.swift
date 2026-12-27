@@ -636,57 +636,49 @@ public struct RoomBoardRulesView: View {
 
 // MARK: - Privacy & Disclaimers View
 public struct RoomBoardPrivacyView: View {
+    @State private var selectedCategory: RoomBoardLegalCategory = .privacy
+    @State private var expandedSectionIDs: Set<String> = []
     @Environment(\.colorScheme) private var colorScheme
+
+    private let registry = RoomBoardLegalRegistry.shared
+
+    public init() {}
 
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    policyCard(
-                        icon: "wifi.router.fill",
-                        title: "Zero-Server Local P2P Privacy",
-                        body: "RoomBoard requires no account, login, or internet server. Local Network and Bluetooth permissions are used exclusively to discover nearby players in the same room and synchronize board state. All match state lives in volatile memory and is discarded when the room closes."
-                    )
-                    policyCard(
-                        icon: "checkmark.seal.fill",
-                        title: "Public Domain & Non-Affiliation",
-                        body: "All 12 games in RoomBoard implement traditional public-domain rulesets with original Neutron Binary names and 3D artwork. RoomBoard is not affiliated with, endorsed by, or associated with any commercial board game publisher or trademark holder."
-                    )
-                    policyCard(
-                        icon: "die.face.5.fill",
-                        title: "Fair-Play & RNG Transparency",
-                        body: "Dice rolls in Ludo, Snakes & Ladders, and Backgammon use the host device's cryptographically seeded system random generator and are broadcast with turn sequence numbers to every connected device."
-                    )
-                    policyCard(
-                        icon: "shield.lefthalf.filled",
-                        title: "Liability & Device Safety",
-                        body: "RoomBoard is provided 'as is' without warranties of any kind. Neutron Binary is not liable for interrupted local Wi-Fi/Bluetooth connections, battery usage, or physical handling of devices during Pass & Play."
-                    )
-
-                    HStack {
-                        Spacer()
-                        Image("NeutronBinaryLogoHorizontal")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(height: 34)
-                            .opacity(0.9)
-                        Spacer()
-                    }
-                    .padding(.top, 8)
+                VStack(alignment: .leading, spacing: 18) {
+                    headerBanner
+                    quickAssuranceBadges
+                    categorySegmentedPicker
+                    sectionsList
+                    platformFooter
                 }
                 .padding(16)
             }
             .background(RoomBoardAdaptiveColors.page(for: colorScheme))
             .navigationTitle("Privacy & Disclaimers")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
         }
     }
 
-    private func policyCard(icon: String, title: String, body: String) -> some View {
+    private var headerBanner: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(title, systemImage: icon)
-                .font(.system(.headline, design: .rounded).weight(.bold))
-                .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
-            Text(body)
+            HStack(spacing: 10) {
+                Image(systemName: "wifi.router.fill")
+                    .font(.title2)
+                    .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("RoomBoard Privacy & Legal Notice")
+                        .font(.system(.headline, design: .rounded).weight(.bold))
+                    Text("Version \(registry.appVersion) • Effective \(registry.effectiveDate)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Text("RoomBoard is an independent clean-room local P2P tabletop game platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, local connectivity safety, and accessibility.")
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -696,7 +688,149 @@ public struct RoomBoardPrivacyView: View {
         .background(RoomBoardAdaptiveColors.card(for: colorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1))
-        .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 2)
+    }
+
+    private var quickAssuranceBadges: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Key Assurances")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.secondary)
+                .textCase(.uppercase)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    assurancePill(title: "Zero Cloud Servers", icon: "icloud.slash.fill")
+                    assurancePill(title: "Direct P2P Mesh", icon: "wifi.router.fill")
+                    assurancePill(title: "Zero Camera Recording", icon: "camera.badge.ellipsis")
+                    assurancePill(title: "COPPA Safe", icon: "figure.2.and.child.holdinghands")
+                    assurancePill(title: "Public Domain Rules", icon: "building.columns.fill")
+                    assurancePill(title: "Host RNG Sync", icon: "die.face.5.fill")
+                }
+            }
+        }
+    }
+
+    private func assurancePill(title: String, icon: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.caption2.weight(.bold))
+            Text(title)
+                .font(.caption2.weight(.semibold))
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(RoomBoardAdaptiveColors.accent(for: colorScheme).opacity(0.12))
+        .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
+        .clipShape(Capsule())
+    }
+
+    private var categorySegmentedPicker: some View {
+        Picker("Category", selection: $selectedCategory) {
+            ForEach(RoomBoardLegalCategory.allCases) { category in
+                Text(category.rawValue).tag(category)
+            }
+        }
+        .pickerStyle(.segmented)
+        .padding(.vertical, 4)
+    }
+
+    private var sectionsList: some View {
+        VStack(spacing: 12) {
+            let activeSections = registry.sections(for: selectedCategory)
+            ForEach(activeSections) { section in
+                sectionCard(section)
+            }
+        }
+    }
+
+    private func sectionCard(_ section: RoomBoardLegalSection) -> some View {
+        let isExpanded = expandedSectionIDs.contains(section.id)
+
+        return VStack(alignment: .leading, spacing: 10) {
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    if isExpanded {
+                        expandedSectionIDs.remove(section.id)
+                    } else {
+                        expandedSectionIDs.insert(section.id)
+                    }
+                }
+            } label: {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: section.iconName)
+                        .font(.title3)
+                        .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
+                        .frame(width: 28, height: 28)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(section.title)
+                            .font(.system(.headline, design: .rounded).weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .multilineTextAlignment(.leading)
+
+                        Text(section.summary)
+                            .font(.system(.subheadline, design: .rounded))
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: isExpanded ? "chevron.up.circle.fill" : "chevron.down.circle")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .buttonStyle(.plain)
+
+            if isExpanded {
+                Divider()
+                    .padding(.vertical, 2)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(section.details, id: \.self) { bullet in
+                        HStack(alignment: .top, spacing: 8) {
+                            Circle()
+                                .fill(RoomBoardAdaptiveColors.accent(for: colorScheme))
+                                .frame(width: 5, height: 5)
+                                .padding(.top, 6)
+                            Text(bullet)
+                                .font(.system(.footnote, design: .rounded))
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoomBoardAdaptiveColors.card(for: colorScheme))
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1))
+        .shadow(color: .black.opacity(0.04), radius: 3, x: 0, y: 2)
+    }
+
+    private var platformFooter: some View {
+        VStack(spacing: 8) {
+            Image("NeutronBinaryLogoHorizontal")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 32)
+                .opacity(0.85)
+
+            Text("© 2026 Neutron Binary. All rights reserved.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+
+            Text("Clean-room local tabletop software adhering to the highest possible standards.")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 16)
+        .padding(.bottom, 24)
     }
 }
 

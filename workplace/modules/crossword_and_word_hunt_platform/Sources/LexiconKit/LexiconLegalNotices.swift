@@ -39,7 +39,7 @@ public struct LexiconLegalRegistry: Sendable {
     public let appVersion: String = "2.1.0"
     public let effectiveDate: String = "December 2026"
     public let organizationName: String = "Neutron Binary"
-    public let platformPolicy: String = "Clean-Room Quad-Space Context Engineering Policy"
+    public let platformPolicy: String = "Clean-Room Quality & Standards Policy"
 
     public let sections: [LexiconLegalSection] = [
         // MARK: - Privacy Policy
@@ -73,7 +73,7 @@ public struct LexiconLegalRegistry: Sendable {
             title: "Children & Senior Family Safety (COPPA & GDPR-K)",
             category: .privacy,
             iconName: "figure.2.and.child.holdinghands",
-            summary: "LexiconForge is certified family-friendly and strictly compliant with COPPA and GDPR-K, ensuring safety for kids, parents, and seniors alike.",
+            summary: "LexiconForge adheres to the highest possible family safety standards, upholding full COPPA and GDPR-K compliance to ensure safety for kids, parents, and seniors alike.",
             details: [
                 "No Personal Data Collection: We do not request, collect, or store names, email addresses, birth dates, physical locations, or contacts from any user.",
                 "Zero Targeted Ads: LexiconForge contains no behavioral advertising, banner networks, or ad-tracking SDKs.",
@@ -113,7 +113,7 @@ public struct LexiconLegalRegistry: Sendable {
             iconName: "checkmark.seal.fill",
             summary: "LexiconForge is an independent clean-room software creation with no affiliation with legacy trademarked puzzle or board game brands.",
             details: [
-                "Independent Engineering: All 25 games, crossword grids, word searches, letter wheels, and family puzzles were independently engineered from first principles by Neutron Binary.",
+                "Independent Original Creation: All 25 games, crossword grids, word searches, letter wheels, and family puzzles were independently designed and created from first principles by Neutron Binary.",
                 "Trademark Disclaimers: LexiconForge is NOT affiliated with, sponsored by, or endorsed by The New York Times, Hasbro, Mattel, Scrabble, Wordle, Boggle, Strands, Bananagrams, or any trademarked puzzle platforms.",
                 "Copyright Compliance: Original grid templates, cryptic clue databases, story loom passages, and phonetic rhyme banks were authored cleanly without infringing proprietary databases."
             ]
@@ -163,22 +163,22 @@ public struct LexiconLegalRegistry: Sendable {
             iconName: "accessibility",
             summary: "Built for senior comfort and accessible play, conforming to ADA, Section 508, and WCAG 2.1 AAA touch guidelines.",
             details: [
-                "High-Contrast Color Palettes: Certified board themes (Editorial Ivory, Midnight Ink, Sage Library, Espresso Linen) provide high contrast ratios exceeding 7:1 for text readability.",
+                "High-Contrast Color Palettes: Curated board themes (Editorial Ivory, Midnight Ink, Sage Library, Espresso Linen) adhere to high contrast ratios exceeding 7:1 for text readability.",
                 "Large-Print Comfort Mode: An instant toggle enlarges grid tiles, clue fonts, and keyboard labels for seniors or visually impaired players.",
                 "VoiceOver & Dynamic Type: Full semantic VoiceOver labels on interactive tiles, with responsive text scaling matching system accessibility settings.",
                 "Ergonomic Touch Targets: Interactive grid cells and buttons meet or exceed the 44x44 pt minimum tap target standard to ensure effortless motor accessibility."
             ]
         ),
         LexiconLegalSection(
-            id: "compliance_clean_room_quad_space",
-            title: "Platform Quad-Space Policy & Invariants",
+            id: "compliance_clean_room_standards",
+            title: "Highest Quality Standards & Invariants",
             category: .compliance,
-            iconName: "cpu.fill",
-            summary: "Governed by the Neutron Binary Percipience Context Engineering Platform with verifiable cryptographic integrity.",
+            iconName: "checkmark.seal.fill",
+            summary: "We adhere to the highest possible standards of software quality, data privacy, and continuous verification.",
             details: [
-                "Verified Test Pyramid: Fully covered by automated hermetic Swift test suites validating grid solvability, quota enforcement, and dictionary correctness.",
-                "Deterministic Builds: Clean architecture separating platform core assets, application packages, and living user preferences.",
-                "Open Standards & Integrity: Maintained in accordance with Neutron Binary open standards for autonomous agent safety and zero-drift policy."
+                "Thorough Verification: Backed by comprehensive automated test suites validating grid solvability, gameplay fairness, and dictionary correctness.",
+                "Reliable Architecture: Thoughtful, transparent design separating game assets, application logic, and user preferences.",
+                "Commitment to Excellence: Developed with dedication to safety, privacy, and long-term quality across every game mode."
             ]
         )
     ]

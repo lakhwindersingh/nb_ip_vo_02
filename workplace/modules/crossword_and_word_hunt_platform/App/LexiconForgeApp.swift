@@ -389,8 +389,8 @@ struct LexiconMainTabView: View {
                 Section("About LexiconForge") {
                     LabeledContent("Version", value: "2.1.0")
                     LabeledContent("Game Catalog", value: "25 Original Word Games")
-                    LabeledContent("Engine", value: "Neutron Binary Percipience")
-                    LabeledContent("Accessibility", value: "ADA WCAG 2.1 AAA • High Contrast")
+                    LabeledContent("Developer", value: "Neutron Binary")
+                    LabeledContent("Standards", value: "ADA WCAG 2.1 AAA • COPPA Safe")
                 }
             }
             .navigationTitle("Settings & ADA")

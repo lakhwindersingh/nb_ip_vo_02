@@ -384,5 +384,12 @@ struct LexiconTests {
         let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
         #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
         #expect(allComplianceText.contains("44x44") || allComplianceText.contains("wcag"))
+        #expect(allComplianceText.contains("highest possible standards"))
+
+        // 5. Verify no context engineering or certified jargon in user-facing legal registry
+        let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
+        #expect(!allLegalText.contains("context engineering"))
+        #expect(!allLegalText.contains("quad-space"))
+        #expect(!allLegalText.contains("certified"))
     }
 }

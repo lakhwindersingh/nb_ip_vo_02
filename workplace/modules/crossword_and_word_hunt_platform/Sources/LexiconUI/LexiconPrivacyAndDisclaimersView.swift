@@ -45,7 +45,7 @@ public struct LexiconPrivacyAndDisclaimersView: View {
                 Spacer()
             }
 
-            Text("LexiconForge operates on an offline-first, clean-room context engineering foundation. Your puzzles, gameplay history, and device privacy are safeguarded by design.")
+            Text("LexiconForge operates on an offline-first, independent foundation adhering to the highest possible standards. Your puzzles, gameplay history, and device privacy are safeguarded by design.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -237,7 +237,7 @@ public struct LexiconPrivacyAndDisclaimersView: View {
             Divider()
                 .padding(.vertical, 8)
 
-            Text("LexiconForge Context Engineering Platform")
+            Text("LexiconForge Platform")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
 
@@ -245,7 +245,7 @@ public struct LexiconPrivacyAndDisclaimersView: View {
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
 
-            Text("All 25 game rules, puzzle algorithms, dictionary graphs, and grid layouts are proprietary clean-room property of \(registry.organizationName).")
+            Text("All 25 game rules, puzzle algorithms, and grid layouts are original clean-room creations of \(registry.organizationName).")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)

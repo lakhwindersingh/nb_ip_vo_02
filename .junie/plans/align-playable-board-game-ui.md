@@ -24,6 +24,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - The Indian games host supports a persistent ten-stage campaign per game and difficulty, advancing after wins and increasing challenge without changing each game's core rules.
 - The four extended game packages preserve their distinct rules while addressing verified accessibility, responsiveness, interaction, and contrast gaps; artwork is regenerated only when existing assets cannot satisfy those needs.
 - Chaturanga uses matched piece silhouettes for both sides, with color as the only player/opponent difference and legible light/dark appearance variants.
+- Chaturanga's pieces use polished, top-down coin-style artwork generated with Comfy Cloud, with exactly matched forms across player colors and light/dark variants.
 
 # Technical Design
 
@@ -174,3 +175,10 @@ The Chaturanga board uses a consistent six-piece visual set with matched player/
 - Replace the inconsistent Gold/Sapphire illustrations already used by the board with six coherent piece silhouettes and two colorways whose shapes match exactly.
 - Provide high-contrast color treatments for light and dark appearances and integrate the assets into the interactive Chaturanga board without changing rules or touch behavior.
 - Run Indian-games tests and rebuild the iOS Simulator app; validate asset catalog metadata and diff cleanliness.
+
+### * Step 18: Regenerate Chaturanga coin-style assets with Comfy Cloud
+Chaturanga uses polished, top-down coin-style piece artwork generated with Comfy Cloud, with identical piece forms across player colors and readable light/dark variants.
+
+- Generate six distinct piece motifs as high-resolution coin-style artwork with transparent backgrounds, preserving a consistent top-down perspective.
+- Derive Gold/Sapphire and light/dark variants from each generated master so the player/opponent silhouettes remain exactly matched.
+- Keep existing asset names and game behavior; validate image/asset metadata, package tests, simulator build, and diff cleanliness.

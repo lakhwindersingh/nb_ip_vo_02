@@ -1529,6 +1529,7 @@ public struct MancalaCarromBoardView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .contentShape(Rectangle())
         .accessibilityLabel(isPlayer ? "Your pit \(idx + 1), \(count) seeds" : "Opponent pit \(idx - 6), \(count) seeds")
         .disabled(!isPlayer || count == 0 || isSowing || solved || isLost)
     }
@@ -1551,17 +1552,31 @@ public struct MancalaCarromBoardView: View {
         pits[cur] = 0
         activePit = cur
         status = isPlayerTurn ? "Sowing from your pit \(startPit + 1)..." : "AI sowing from pit \(startPit - 6)..."
-        while seeds > 0 {
-            try? await Task.sleep(nanoseconds: 120_000_000)
-            if Task.isCancelled { return }
-            cur = (cur + 1) % 14
-            pits[cur] += 1
-            seeds -= 1
-            activePit = cur
-            if pits[cur] == 4 {
-                if cur < 7 { playerScore += 4 } else { aiScore += 4 }
-                pits[cur] = 0
-                status = "Pasu! 4 seeds captured!"
+
+        var laps = 0
+        while seeds > 0 && laps < 3 {
+            laps += 1
+            while seeds > 0 {
+                try? await Task.sleep(nanoseconds: 35_000_000)
+                if Task.isCancelled { return }
+                cur = (cur + 1) % 14
+                pits[cur] += 1
+                seeds -= 1
+                activePit = cur
+                if pits[cur] == 4 {
+                    if cur < 7 { playerScore += 4 } else { aiScore += 4 }
+                    pits[cur] = 0
+                    status = "Pasu! 4 seeds captured!"
+                }
+            }
+            // Multi-lap Pallanguzhi continuation: if next pit has seeds, pick them up and continue sowing
+            let next = (cur + 1) % 14
+            if pits[next] > 0 && pits.reduce(0, +) > 4 {
+                seeds = pits[next]
+                pits[next] = 0
+                cur = next
+                activePit = cur
+                status = isPlayerTurn ? "Continuing sow from pit \(next + 1)..." : "AI continuing sow..."
             }
         }
         let next = (cur + 1) % 14
@@ -1586,7 +1601,7 @@ public struct MancalaCarromBoardView: View {
 
         if isPlayerTurn {
             if let aiPit = (7..<14).first(where: { pits[$0] > 0 }) {
-                try? await Task.sleep(nanoseconds: 250_000_000)
+                try? await Task.sleep(nanoseconds: 120_000_000)
                 if Task.isCancelled { return }
                 await runSowing(from: aiPit, isPlayerTurn: false)
             } else {

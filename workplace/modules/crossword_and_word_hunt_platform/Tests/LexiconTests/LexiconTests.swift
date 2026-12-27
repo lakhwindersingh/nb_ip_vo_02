@@ -239,43 +239,47 @@ struct LexiconTests {
         }
         #expect(diag.won)
 
-        // 2. Every Topic across Global Geography works & produces solvable TargetWheel, Anagram, StoryLoom, SyllableBloom, SoundTwin, Rebus
+        // 2. Every Topic across Global Geography works across stages 1..2 & produces solvable TargetWheel, Anagram, StoryLoom, SyllableBloom, SoundTwin, Rebus, ThemeWeave
         for topic in LexiconTopicPack.allCases {
-            let wheel = TargetWheelState.make(stage: 1, topic: topic)
-            let allowed = Set([wheel.centerLetter] + wheel.outerLetters)
-            let validWheelWords = CleanRoomLexicon.shared.dictionaryWords.filter {
-                $0.count >= 4 && $0.contains(wheel.centerLetter) && $0.allSatisfy { ch in allowed.contains(String(ch)) }
-            }
-            #expect(validWheelWords.count >= wheel.targetWordCount, "Unsolvable wheel for topic \(topic.rawValue)")
-
-            let anagram = AnagramTwistState.make(stage: 1, topic: topic)
-            var rackBag: [Character: Int] = [:]
-            for l in anagram.rackLetters { if let ch = l.first { rackBag[ch, default: 0] += 1 } }
-            let validAnagrams = CleanRoomLexicon.shared.dictionaryWords.filter { cand in
-                guard cand.count >= 3 else { return false }
-                var b = rackBag
-                for ch in cand {
-                    guard let rem = b[ch], rem > 0 else { return false }
-                    b[ch] = rem - 1
+            for stageNum in 1...2 {
+                let wheel = TargetWheelState.make(stage: stageNum, topic: topic)
+                let allowed = Set([wheel.centerLetter] + wheel.outerLetters)
+                let validWheelWords = CleanRoomLexicon.shared.dictionaryWords.filter {
+                    $0.count >= 4 && $0.contains(wheel.centerLetter) && $0.allSatisfy { ch in allowed.contains(String(ch)) }
                 }
-                return true
-            }
-            #expect(validAnagrams.count >= anagram.targetCount, "Unsolvable anagram for topic \(topic.rawValue)")
+                #expect(validWheelWords.count >= wheel.targetWordCount, "Unsolvable wheel for topic \(topic.rawValue) stage \(stageNum)")
 
-            let story = StoryLoomState.make(stage: 1, difficulty: .expert, topic: topic)
-            #expect(story.blanks.count == 5)
-            let bloom = SyllableBloomState.make(stage: 1, difficulty: .expert, topic: topic)
-            #expect(bloom.targetWords.count == 6)
-            let twin = SoundTwinState.make(stage: 1, difficulty: .expert, topic: topic)
-            #expect(twin.tiles.count == 16)
-            let rebus = PictureRebusState.make(stage: 1, difficulty: .expert, topic: topic)
-            #expect(rebus.items.count == 5)
+                let anagram = AnagramTwistState.make(stage: stageNum, topic: topic)
+                var rackBag: [Character: Int] = [:]
+                for l in anagram.rackLetters { if let ch = l.first { rackBag[ch, default: 0] += 1 } }
+                let validAnagrams = CleanRoomLexicon.shared.dictionaryWords.filter { cand in
+                    guard cand.count >= 3 else { return false }
+                    var b = rackBag
+                    for ch in cand {
+                        guard let rem = b[ch], rem > 0 else { return false }
+                        b[ch] = rem - 1
+                    }
+                    return true
+                }
+                #expect(validAnagrams.count >= anagram.targetCount, "Unsolvable anagram for topic \(topic.rawValue) stage \(stageNum)")
+
+                let story = StoryLoomState.make(stage: stageNum, difficulty: .expert, topic: topic)
+                #expect(story.blanks.count == 5)
+                let bloom = SyllableBloomState.make(stage: stageNum, difficulty: .expert, topic: topic)
+                #expect(bloom.targetWords.count == 6)
+                let twin = SoundTwinState.make(stage: stageNum, difficulty: .expert, topic: topic)
+                #expect(twin.tiles.count == 16)
+                let rebus = PictureRebusState.make(stage: stageNum, difficulty: .expert, topic: topic)
+                #expect(rebus.items.count == 5)
+                let weave = ThemePathWeaveState.make(stage: stageNum, topic: topic)
+                #expect(weave.targetWords.allSatisfy { $0.count == 5 && CleanRoomLexicon.shared.isValidWord($0) })
+            }
             #expect(!CleanRoomLexicon.shared.themedPassages(topic: topic, difficulty: .intermediate).isEmpty)
         }
 
-        // 3. Verify all 5 WordLadder stages have a valid <= 6 step BFS path
+        // 3. Verify all 10 WordLadder stages have a valid <= 8 step BFS path
         let dictByLen4 = Array(CleanRoomLexicon.shared.dictionaryWords).filter { $0.count == 4 }
-        for s in 1...5 {
+        for s in 1...10 {
             let l = WordLadderState.make(stage: s)
             var queue: [[String]] = [[l.startWord]]
             var visited: Set<String> = [l.startWord]
@@ -302,10 +306,13 @@ struct LexiconTests {
     func externalizedAssetsAndEnrichment() throws {
         #expect(LexiconAssetLoader.bundledDataDirectory() != nil)
         let content = CleanRoomLexicon.shared.content
-        #expect(content.clues.count >= 100)
-        #expect(content.stories.count >= 10)
-        #expect(content.rebusRiddles.count >= 20)
-        #expect(content.wordLadders.count == 5)
+        #expect(content.clues.count >= 160)
+        #expect(content.stories.count >= 20)
+        #expect(content.passages.count >= 30)
+        #expect(content.syllablePresets.count >= 20)
+        #expect(content.rebusRiddles.count >= 35)
+        #expect(content.wordLadders.count == 10)
+        #expect(content.perimeterBoxes.count == 6)
         #expect(content.templatesByDifficulty.count == 3)
 
         let tmpRoot = FileManager.default.temporaryDirectory.appendingPathComponent("LexiconEnrichTest-\(UUID().uuidString)", isDirectory: true)
@@ -323,24 +330,24 @@ struct LexiconTests {
           "topic": "Science",
           "entries": [
             {
-              "answer": "QUASAR",
-              "straightClue": "Luminous active galactic nucleus powered by a black hole",
-              "crypticClue": "Distant starlike beacon at deep cosmos (6)",
+              "answer": "ASTEROID",
+              "straightClue": "Rocky minor planet orbiting within the solar belt",
+              "crypticClue": "Deep-space boulder gliding between Mars and Jupiter (8)",
               "category": "Science"
             }
           ]
         }
         """
         let customVocabJSON = """
-        { "custom_expansion": ["NEBULA", "PHOTON"] }
+        { "custom_expansion": ["SUPERNOVA", "PARSEC"] }
         """
         try customClueJSON.write(to: cluesDir.appendingPathComponent("custom_space.json"), atomically: true, encoding: .utf8)
         try customVocabJSON.write(to: vocabDir.appendingPathComponent("space_words.json"), atomically: true, encoding: .utf8)
 
-        #expect(!CleanRoomLexicon.shared.isValidWord("QUASAR"))
+        #expect(!CleanRoomLexicon.shared.isValidWord("ASTEROID"))
         CleanRoomLexicon.shared.enrichFromExternalDirectory(tmpRoot)
-        #expect(CleanRoomLexicon.shared.isValidWord("QUASAR"))
-        #expect(CleanRoomLexicon.shared.isValidWord("NEBULA"))
-        #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "QUASAR" })
+        #expect(CleanRoomLexicon.shared.isValidWord("ASTEROID"))
+        #expect(CleanRoomLexicon.shared.isValidWord("SUPERNOVA"))
+        #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "ASTEROID" })
     }
 }

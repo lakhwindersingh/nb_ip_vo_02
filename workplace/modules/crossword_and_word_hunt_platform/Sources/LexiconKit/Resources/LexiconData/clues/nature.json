@@ -204,6 +204,66 @@
       "straightClue": "Sunlit uppermost leafy layer of a rainforest",
       "crypticClue": "High tree roof sheltering macaws (6)",
       "category": "Nature"
+    },
+    {
+      "answer": "FERN",
+      "straightClue": "Feathery shade-loving woodland spore plant",
+      "crypticClue": "Woodland frond unfurling in damp shade (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MIST",
+      "straightClue": "Soft silver droplets suspended over morning lakes",
+      "crypticClue": "Fine valley haze lingering before noon (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DUNE",
+      "straightClue": "Golden ridge shaped steadily by ocean breezes",
+      "crypticClue": "Wind-swept shoreline sand hill (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FROST",
+      "straightClue": "Delicate ice crystals lacing dawn meadow grass",
+      "crypticClue": "Winter silver coating crisp autumn leaves (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "RIDGE",
+      "straightClue": "Long narrow crest linking high mountain summits",
+      "crypticClue": "Highstone trail spanning alpine peaks (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CREEK",
+      "straightClue": "Clear winding stream bubbling over smooth pebbles",
+      "crypticClue": "Shallow woodland brook feeding rivers (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GLADE",
+      "straightClue": "Sunlit open clearing ringed by tall forest trees",
+      "crypticClue": "Peaceful meadow bathed inside quiet woods (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CEDAR",
+      "straightClue": "Fragrant reddish evergreen prized by cabinetmakers",
+      "crypticClue": "Aromatic forest conifer with durable wood (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CLOVER",
+      "straightClue": "Three-lobed meadow herb sought eagerly by honeybees",
+      "crypticClue": "Lucky pasture bloom rich in sweet nectar (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "REDWOOD",
+      "straightClue": "Towering coastal giant reaching above morning fog",
+      "crypticClue": "Ancient California conifer skyscraper (7)",
+      "category": "Nature"
     }
   ]
 }

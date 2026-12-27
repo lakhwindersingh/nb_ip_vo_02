@@ -219,6 +219,116 @@
         "DATE",
         "SPICE"
       ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Golden fern fronds bend inside the misty glade while redwoods shelter the pebble creek along every mossy ridge.",
+      "targets": [
+        "FERN",
+        "MIST",
+        "GLADE",
+        "CREEK",
+        "RIDGE"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "A bright photon struck the glass lens as glowing nebula gas spun around a distant proton magnet core.",
+      "targets": [
+        "PHOTON",
+        "LENS",
+        "NEBULA",
+        "PROTON",
+        "MAGNET"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "An armored knight and town herald guarded the stone archive while blacksmiths worked the forge beside royal chariot banners.",
+      "targets": [
+        "HERALD",
+        "ARCHIVE",
+        "FORGE",
+        "CHARIOT",
+        "KNIGHT"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "A shy spotted fawn watched the grey heron wade as a striped badger trotted past noisy puffin cliffs.",
+      "targets": [
+        "FAWN",
+        "HERON",
+        "WADE",
+        "BADGER",
+        "PUFFIN"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Warm banjo chords drifted across the cedar porch beside a quiet bayou lined with towering sequoia shade.",
+      "targets": [
+        "BANJO",
+        "PORCH",
+        "CEDAR",
+        "BAYOU",
+        "SEQUOIA"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Beneath a painted ceiling fresco, travelers recited a sonnet before stepping down a marble portico toward a gondola and timber chalet.",
+      "targets": [
+        "FRESCO",
+        "SONNET",
+        "PORTICO",
+        "GONDOLA",
+        "CHALET"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "A ring-shaped coral atoll framed the fragrant jasmine garden where silk origami cranes floated beside mango and banyan trees.",
+      "targets": [
+        "ATOLL",
+        "JASMINE",
+        "ORIGAMI",
+        "MANGO",
+        "BANYAN"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Soft kalimba and mbira notes carried across Zambezi mist as a leaping impala darted past a tall-eared serval.",
+      "targets": [
+        "KALIMBA",
+        "ZAMBEZI",
+        "IMPALA",
+        "SERVAL",
+        "MBIRA"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Woven wool poncho cloaks warmed guests near a clear turquoise cenote where lively quena and marimba music echoed below the sierra.",
+      "targets": [
+        "PONCHO",
+        "CENOTE",
+        "MARIMBA",
+        "SIERRA",
+        "QUENA"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Inside the hilltop citadel, travelers wearing a linen turban stepped over kilim rugs beside a brass samovar and roasted almond bowls.",
+      "targets": [
+        "CITADEL",
+        "KILIM",
+        "SAMOVAR",
+        "ALMOND",
+        "TURBAN"
+      ]
     }
   ]
 }

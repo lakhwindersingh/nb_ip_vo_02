@@ -206,6 +206,132 @@
       "answer": "SILKWORM",
       "category": "Silk Road & Oasis",
       "riddleHint": "Mulberry-feeding caterpillar spinning shining threads"
+    },
+    {
+      "leftEmoji": "🌬️",
+      "leftLabel": "WIND",
+      "rightEmoji": "⚙️",
+      "rightLabel": "MILL",
+      "answer": "WINDMILL",
+      "category": "Europe & Culture",
+      "riddleHint": "Spinning countryside blades catching Dutch breezes"
+    },
+    {
+      "leftEmoji": "⭐",
+      "leftLabel": "STAR",
+      "rightEmoji": "💡",
+      "rightLabel": "LIGHT",
+      "answer": "STARLIGHT",
+      "category": "Science",
+      "riddleHint": "Shimmering beam arriving from distant suns"
+    },
+    {
+      "leftEmoji": "☀️",
+      "leftLabel": "SUN",
+      "rightEmoji": "🌅",
+      "rightLabel": "RISE",
+      "answer": "SUNRISE",
+      "category": "Africa & Safari",
+      "riddleHint": "Golden dawn breaking smoothly over the Serengeti"
+    },
+    {
+      "leftEmoji": "🌴",
+      "leftLabel": "PALM",
+      "rightEmoji": "🌳",
+      "rightLabel": "TREE",
+      "answer": "PALMTREE",
+      "category": "Africa & Safari",
+      "riddleHint": "Tall feathered frond tree shading desert springs"
+    },
+    {
+      "leftEmoji": "💧",
+      "leftLabel": "RAIN",
+      "rightEmoji": "🧥",
+      "rightLabel": "COAT",
+      "answer": "RAINCOAT",
+      "category": "Nature",
+      "riddleHint": "Waterproof jacket worn during spring showers"
+    },
+    {
+      "leftEmoji": "🍯",
+      "leftLabel": "HONEY",
+      "rightEmoji": "💈",
+      "rightLabel": "COMB",
+      "answer": "HONEYCOMB",
+      "category": "Animals",
+      "riddleHint": "Hexagonal golden wax cells built inside hives"
+    },
+    {
+      "leftEmoji": "🏔️",
+      "leftLabel": "EVER",
+      "rightEmoji": "🌿",
+      "rightLabel": "GREEN",
+      "answer": "EVERGREEN",
+      "category": "Latin America",
+      "riddleHint": "Leafy rainforest or pine holding color year-round"
+    },
+    {
+      "leftEmoji": "🌊",
+      "leftLabel": "DRIFT",
+      "rightEmoji": "🪵",
+      "rightLabel": "WOOD",
+      "answer": "DRIFTWOOD",
+      "category": "Asia & Pacific",
+      "riddleHint": "Sun-bleached timber washed ashore by Pacific tides"
+    },
+    {
+      "leftEmoji": "👣",
+      "leftLabel": "FOOT",
+      "rightEmoji": "🖨️",
+      "rightLabel": "PRINT",
+      "answer": "FOOTPRINT",
+      "category": "History",
+      "riddleHint": "Pressed trail mark studied by trackers and fossil hunters"
+    },
+    {
+      "leftEmoji": "🔵",
+      "leftLabel": "BLUE",
+      "rightEmoji": "🔔",
+      "rightLabel": "BELL",
+      "answer": "BLUEBELL",
+      "category": "Europe & Culture",
+      "riddleHint": "Nodding violet-blue spring woodland wildflower"
+    },
+    {
+      "leftEmoji": "🏜️",
+      "leftLabel": "SAND",
+      "rightEmoji": "⛈️",
+      "rightLabel": "STORM",
+      "answer": "SANDSTORM",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Swirling wall of desert dust sweeping across dunes"
+    },
+    {
+      "leftEmoji": "🪙",
+      "leftLabel": "GOLD",
+      "rightEmoji": "🐠",
+      "rightLabel": "FISH",
+      "answer": "GOLDFISH",
+      "category": "Asia & Pacific",
+      "riddleHint": "Bright orange pond swimmer treasured in garden basins"
+    },
+    {
+      "leftEmoji": "🌧️",
+      "leftLabel": "RAIN",
+      "rightEmoji": "🌲",
+      "rightLabel": "FOREST",
+      "answer": "RAINFOREST",
+      "category": "Latin America",
+      "riddleHint": "Lush misty canopy thriving along the Amazon"
+    },
+    {
+      "leftEmoji": "🪙",
+      "leftLabel": "GOLD",
+      "rightEmoji": "⛏️",
+      "rightLabel": "MINE",
+      "answer": "GOLDMINE",
+      "category": "History",
+      "riddleHint": "Rich historic vein gleaming inside granite tunnels"
     }
   ]
 }

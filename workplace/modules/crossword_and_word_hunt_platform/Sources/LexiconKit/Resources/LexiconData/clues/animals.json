@@ -102,6 +102,54 @@
       "straightClue": "Swift bird of prey capable of high-speed stoops",
       "crypticClue": "Winged hunter perched on basalt cliffs (6)",
       "category": "Animals"
+    },
+    {
+      "answer": "FAWN",
+      "straightClue": "Spotted young deer resting quietly among tall ferns",
+      "crypticClue": "Young woodland deer camouflaged in dappled sun (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HERON",
+      "straightClue": "Long-legged wading bird poised still over marsh flats",
+      "crypticClue": "Patient stilt-legged fisher along reeds (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BISON",
+      "straightClue": "Shaggy broad-shouldered grazer of North American plains",
+      "crypticClue": "Thundering plains grazer with curved horns (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BADGER",
+      "straightClue": "Striped nocturnal burrower digging beneath hedgerows",
+      "crypticClue": "Persistent nocturnal digger with striped mask (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MARMOT",
+      "straightClue": "Whistling alpine burrower sunning on granite boulders",
+      "crypticClue": "Mountain squirrel kin basking above treeline (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PUFFIN",
+      "straightClue": "Colorful-beaked seabird nesting atop North Atlantic cliffs",
+      "crypticClue": "Tuxedoed sea diver with painted summer bill (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "GAZELLE",
+      "straightClue": "Swift graceful antelope bounding over open savanna",
+      "crypticClue": "fleet-footed jumper across sunlit grasslands (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PELICAN",
+      "straightClue": "Pouch-billed coastal fisher gliding just above waves",
+      "crypticClue": "Long-winged angler carrying catch in throat sac (7)",
+      "category": "Animals"
     }
   ]
 }

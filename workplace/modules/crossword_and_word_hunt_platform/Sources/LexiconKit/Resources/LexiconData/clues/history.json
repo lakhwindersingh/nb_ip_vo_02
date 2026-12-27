@@ -156,6 +156,54 @@
       "straightClue": "Fortified stone keep guarding an ancient pass",
       "crypticClue": "Medieval fortress with stone ramparts (6)",
       "category": "History"
+    },
+    {
+      "answer": "FORGE",
+      "straightClue": "Brick hearth where blacksmiths shape glowing iron",
+      "crypticClue": "Town smithy workshop shaping tempered steel (5)",
+      "category": "History"
+    },
+    {
+      "answer": "SCROLL",
+      "straightClue": "Rolled parchment manuscript tied inside wooden dowels",
+      "crypticClue": "Ancient library roll holding royal edicts (6)",
+      "category": "History"
+    },
+    {
+      "answer": "TREATY",
+      "straightClue": "Signed diplomatic accord settling borders peacefully",
+      "crypticClue": "Formal peace compact inscribed cleanly in ink (6)",
+      "category": "History"
+    },
+    {
+      "answer": "KNIGHT",
+      "straightClue": "Armored medieval rider sworn to civic chivalry",
+      "crypticClue": "Homophone of dark evening riding in mail (6)",
+      "category": "History"
+    },
+    {
+      "answer": "HERALD",
+      "straightClue": "Town crier announcing proclamations beneath banners",
+      "crypticClue": "Messenger proclaiming royal news at gates (6)",
+      "category": "History"
+    },
+    {
+      "answer": "CHARIOT",
+      "straightClue": "Two-wheeled horse-drawn carriage of ancient arenas",
+      "crypticClue": "Racing cart carved for Roman circuses (7)",
+      "category": "History"
+    },
+    {
+      "answer": "ARMADA",
+      "straightClue": "Great historic fleet sailing across open channels",
+      "crypticClue": "Sailing squadron spanning ocean horizons (6)",
+      "category": "History"
+    },
+    {
+      "answer": "ARCHIVE",
+      "straightClue": "Vaulted hall preserving letters, maps, and chronicles",
+      "crypticClue": "Document library guarding century-old ink (7)",
+      "category": "History"
     }
   ]
 }

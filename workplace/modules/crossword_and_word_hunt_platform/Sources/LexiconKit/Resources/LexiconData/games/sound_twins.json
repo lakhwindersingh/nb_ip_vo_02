@@ -40,6 +40,16 @@
         "first": "SKY",
         "second": "FLY",
         "family": "-Y"
+      },
+      {
+        "first": "BROOK",
+        "second": "LOOK",
+        "family": "-OOK"
+      },
+      {
+        "first": "MIST",
+        "second": "FIST",
+        "family": "-IST"
       }
     ],
     "Science": [
@@ -82,6 +92,16 @@
         "first": "BEAM",
         "second": "STEAM",
         "family": "-EAM"
+      },
+      {
+        "first": "CORE",
+        "second": "MORE",
+        "family": "-ORE"
+      },
+      {
+        "first": "LENS",
+        "second": "TENS",
+        "family": "-ENS"
       }
     ],
     "Animals": [
@@ -124,6 +144,16 @@
         "first": "SEAL",
         "second": "WHEEL",
         "family": "-EEL"
+      },
+      {
+        "first": "FAWN",
+        "second": "DAWN",
+        "family": "-AWN"
+      },
+      {
+        "first": "DEER",
+        "second": "CHEER",
+        "family": "-EER"
       }
     ],
     "History": [
@@ -166,6 +196,16 @@
         "first": "SCROLL",
         "second": "ROLL",
         "family": "-OLL"
+      },
+      {
+        "first": "FORGE",
+        "second": "GORGE",
+        "family": "-ORGE"
+      },
+      {
+        "first": "INK",
+        "second": "LINK",
+        "family": "-INK"
       }
     ],
     "Americana": [
@@ -208,6 +248,16 @@
         "first": "WEST",
         "second": "BEST",
         "family": "-EST"
+      },
+      {
+        "first": "BAND",
+        "second": "LAND",
+        "family": "-AND"
+      },
+      {
+        "first": "CREAM",
+        "second": "STEAM",
+        "family": "-EAM"
       }
     ],
     "Europe & Culture": [
@@ -250,6 +300,16 @@
         "first": "PARK",
         "second": "LARK",
         "family": "-ARK"
+      },
+      {
+        "first": "HALL",
+        "second": "TALL",
+        "family": "-ALL"
+      },
+      {
+        "first": "SEA",
+        "second": "TEA",
+        "family": "-EA"
       }
     ],
     "Asia & Pacific": [
@@ -292,6 +352,16 @@
         "first": "COVE",
         "second": "GROVE",
         "family": "-OVE"
+      },
+      {
+        "first": "KOI",
+        "second": "JOY",
+        "family": "-OY"
+      },
+      {
+        "first": "CRANE",
+        "second": "RAIN",
+        "family": "-AIN"
       }
     ],
     "Africa & Safari": [
@@ -334,6 +404,16 @@
         "first": "DAWN",
         "second": "LAWN",
         "family": "-AWN"
+      },
+      {
+        "first": "GALE",
+        "second": "SAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "TREE",
+        "second": "BEE",
+        "family": "-EE"
       }
     ],
     "Latin America": [
@@ -376,6 +456,16 @@
         "first": "GREEN",
         "second": "QUEEN",
         "family": "-EEN"
+      },
+      {
+        "first": "COVE",
+        "second": "GROVE",
+        "family": "-OVE"
+      },
+      {
+        "first": "SKY",
+        "second": "FLY",
+        "family": "-Y"
       }
     ],
     "Silk Road & Oasis": [
@@ -418,6 +508,16 @@
         "first": "STAR",
         "second": "JAR",
         "family": "-AR"
+      },
+      {
+        "first": "GOLD",
+        "second": "OLD",
+        "family": "-OLD"
+      },
+      {
+        "first": "RING",
+        "second": "SING",
+        "family": "-ING"
       }
     ]
   }

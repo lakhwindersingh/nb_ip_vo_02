@@ -150,6 +150,66 @@
       "straightClue": "Hexagonal crystalline silicon dioxide mineral",
       "crypticClue": "Resonant watch mineral in granite (6)",
       "category": "Science"
+    },
+    {
+      "answer": "ION",
+      "straightClue": "Electrically charged atom or molecular particle",
+      "crypticClue": "Charged physics particle losing electron (3)",
+      "category": "Science"
+    },
+    {
+      "answer": "LENS",
+      "straightClue": "Curved polished glass focusing light into sharp rays",
+      "crypticClue": "Telescope optics disc bending starlight (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "MAGNET",
+      "straightClue": "Iron-attracting core aligned along dipolar fields",
+      "crypticClue": "Compass needle mover with north-south poles (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "SOLAR",
+      "straightClue": "Powered by radiant heat and fusion inside our Sun",
+      "crypticClue": "Orals rearranged for sun-driven energy (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "LASER",
+      "straightClue": "Coherent focused beam of single-wavelength light",
+      "crypticClue": "Tight optical beam born from stimulated light (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "RADAR",
+      "straightClue": "Echo-timing radio detector tracking storm fronts",
+      "crypticClue": "Palindromic wave detector scanning skies (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "PROTON",
+      "straightClue": "Positively charged baryon anchored in atomic nuclei",
+      "crypticClue": "Heavy core particle carrying positive charge (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "PHOTON",
+      "straightClue": "Massless quantum packet carrying visible light",
+      "crypticClue": "Swift massless parcel of pure starlight (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "NEBULA",
+      "straightClue": "Luminous interstellar cloud where new stars ignite",
+      "crypticClue": "Cosmic dust nursery glowing across space (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "QUASAR",
+      "straightClue": "Brilliantly shining core of an active distant galaxy",
+      "crypticClue": "Deep-space beacon fueled by giant gravity (6)",
+      "category": "Science"
     }
   ]
 }

@@ -78,6 +78,42 @@
       "straightClue": "Sunlit golden grassland dotted with umbrella trees",
       "crypticClue": "Open tropical plain with seasonal rains (7)",
       "category": "Africa & Safari"
+    },
+    {
+      "answer": "IMPALA",
+      "straightClue": "Agile reddish-brown antelope leaping easily over acacia scrub",
+      "crypticClue": "Graceful savanna leaper in golden herds (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SERVAL",
+      "straightClue": "Long-eared spotted wildcat stalking tall grassland reeds",
+      "crypticClue": "Slender savanna cat with radar-like ears (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "KALIMBA",
+      "straightClue": "Hand-held thumb piano plucking warm steel tines",
+      "crypticClue": "Pocket melody box sounding like raindrops (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "TIMBUKTU",
+      "straightClue": "Historic Saharan crossroads famed for mudbrick manuscript halls",
+      "crypticClue": "Storied desert archive center on the Niger (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "ZAMBEZI",
+      "straightClue": "Thundering southern river plunging over Victoria Falls",
+      "crypticClue": "Great canyon river roaring into mist (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MBIRA",
+      "straightClue": "Resonant gourd-backed African lamellaphone keyboard",
+      "crypticClue": "Plucked steel-key folk instrument (5)",
+      "category": "Africa & Safari"
     }
   ]
 }

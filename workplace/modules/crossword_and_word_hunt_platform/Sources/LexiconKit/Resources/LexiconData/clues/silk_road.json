@@ -72,6 +72,36 @@
       "straightClue": "Crimson crocus threads dyeing rice golden",
       "crypticClue": "Precious red threads seasoning pilaf (7)",
       "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SAMOVAR",
+      "straightClue": "Polished brass urn simmering strong tea beside caravan hearths",
+      "crypticClue": "Heated metal tea vessel for travelers (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "KILIM",
+      "straightClue": "Flat-woven geometric wool tapestry draped over tent floors",
+      "crypticClue": "Loom-woven patterned nomad rug (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TURBAN",
+      "straightClue": "Neatly wound linen headdress shading caravan riders from glare",
+      "crypticClue": "Spun desert wrap protecting brow from sun (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "ALMOND",
+      "straightClue": "Sweet pale orchard nut harvested across Mediterranean hillsides",
+      "crypticClue": "Crisp oval kernel blooming pink in spring (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CITADEL",
+      "straightClue": "Walled hilltop fortress overlooking ancient trade valleys",
+      "crypticClue": "Elevated stone stronghold above markets (7)",
+      "category": "Silk Road & Oasis"
     }
   ]
 }

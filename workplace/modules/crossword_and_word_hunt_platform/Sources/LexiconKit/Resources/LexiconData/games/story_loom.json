@@ -379,6 +379,386 @@
         "CEDAR",
         "AMBER"
       ]
+    },
+    {
+      "topic": "Nature",
+      "title": "After the Summer Shower",
+      "segments": [
+        "Cool silver ",
+        " curled above delicate green ",
+        " leaves as sunbeams warmed the open ",
+        " beside a clear pebble ",
+        " winding past a towering coastal ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MIST",
+          "hint": "Fine valley haze"
+        },
+        {
+          "word": "FERN",
+          "hint": "Woodland frond"
+        },
+        {
+          "word": "GLADE",
+          "hint": "Sunlit forest clearing"
+        },
+        {
+          "word": "CREEK",
+          "hint": "Pebble brook"
+        },
+        {
+          "word": "REDWOOD",
+          "hint": "Giant conifer"
+        }
+      ],
+      "decoys": [
+        "RIDGE",
+        "DUNE"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "Night Watch at the Observatory",
+      "segments": [
+        "Through a curved glass ",
+        ", students tracked a glowing ",
+        " swirling around a bright ",
+        " while instruments recorded ",
+        " heat and pulsed ",
+        " beams."
+      ],
+      "answers": [
+        {
+          "word": "LENS",
+          "hint": "Curved telescope glass"
+        },
+        {
+          "word": "NEBULA",
+          "hint": "Star-forming dust cloud"
+        },
+        {
+          "word": "QUASAR",
+          "hint": "Distant galactic beacon"
+        },
+        {
+          "word": "SOLAR",
+          "hint": "Relating to the sun"
+        },
+        {
+          "word": "LASER",
+          "hint": "Focused light beam"
+        }
+      ],
+      "decoys": [
+        "PHOTON",
+        "PROTON"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Town Chronicle",
+      "segments": [
+        "An armored ",
+        " delivered a royal ",
+        " past the glowing town ",
+        " straight into the vaulted ",
+        " library recording a lasting peace ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "KNIGHT",
+          "hint": "Armored rider"
+        },
+        {
+          "word": "SCROLL",
+          "hint": "Rolled parchment"
+        },
+        {
+          "word": "FORGE",
+          "hint": "Blacksmith hearth"
+        },
+        {
+          "word": "ARCHIVE",
+          "hint": "Document hall"
+        },
+        {
+          "word": "TREATY",
+          "hint": "Peace accord"
+        }
+      ],
+      "decoys": [
+        "HERALD",
+        "ARMADA"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "Beside the Northern Marsh",
+      "segments": [
+        "A quiet ",
+        " stepped near a tall wading ",
+        " while striped ",
+        " burrows sat close to the ",
+        " herd below windy ",
+        " sea cliffs."
+      ],
+      "answers": [
+        {
+          "word": "FAWN",
+          "hint": "Spotted young deer"
+        },
+        {
+          "word": "HERON",
+          "hint": "Stilt-legged fisher"
+        },
+        {
+          "word": "BADGER",
+          "hint": "Nocturnal digger"
+        },
+        {
+          "word": "BISON",
+          "hint": "Shaggy plains grazer"
+        },
+        {
+          "word": "PUFFIN",
+          "hint": "Colorful sea diver"
+        }
+      ],
+      "decoys": [
+        "MARMOT",
+        "OTTER"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "Front Porch Twilight",
+      "segments": [
+        "A cheerful ",
+        " echoed across the shaded wooden ",
+        " while fireflies blinked beside the ",
+        " beneath giant ",
+        " trees in sturdy blue ",
+        " jackets."
+      ],
+      "answers": [
+        {
+          "word": "BANJO",
+          "hint": "Mountain folk strings"
+        },
+        {
+          "word": "PORCH",
+          "hint": "Shaded front deck"
+        },
+        {
+          "word": "BAYOU",
+          "hint": "Quiet southern channel"
+        },
+        {
+          "word": "SEQUOIA",
+          "hint": "Sierra forest giant"
+        },
+        {
+          "word": "DENIM",
+          "hint": "Sturdy cotton twill"
+        }
+      ],
+      "decoys": [
+        "DINER",
+        "RODEO"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "From Venice to Stratford",
+      "segments": [
+        "Under a colorful ceiling ",
+        ", poets shared a warm ",
+        " before walking down a stone ",
+        " to board a black ",
+        " bound past a cozy ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FRESCO",
+          "hint": "Damp plaster mural"
+        },
+        {
+          "word": "SONNET",
+          "hint": "Fourteen-line poem"
+        },
+        {
+          "word": "PORTICO",
+          "hint": "Columned walkway"
+        },
+        {
+          "word": "GONDOLA",
+          "hint": "Venetian canal boat"
+        },
+        {
+          "word": "CHALET",
+          "hint": "Wooden alpine cottage"
+        }
+      ],
+      "decoys": [
+        "TARTAN",
+        "LOUVRE"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "Morning Tea by the Lagoon",
+      "segments": [
+        "On a turquoise coral ",
+        ", sweet white ",
+        " scented warm cups under a ",
+        " shade tree while paper ",
+        " cranes hung beside ripe ",
+        " branches."
+      ],
+      "answers": [
+        {
+          "word": "ATOLL",
+          "hint": "Ring-shaped coral island"
+        },
+        {
+          "word": "JASMINE",
+          "hint": "Fragrant white tea flower"
+        },
+        {
+          "word": "BANYAN",
+          "hint": "Multi-trunk fig tree"
+        },
+        {
+          "word": "ORIGAMI",
+          "hint": "Folded paper art"
+        },
+        {
+          "word": "MANGO",
+          "hint": "Sweet golden orchard fruit"
+        }
+      ],
+      "decoys": [
+        "GONG",
+        "PAGODA"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Song of the Riverbank",
+      "segments": [
+        "Gentle ",
+        " chimes drifted across mist over the ",
+        " valley as an agile ",
+        " bounded past a spotted ",
+        " cat in the tall ",
+        " grass."
+      ],
+      "answers": [
+        {
+          "word": "KALIMBA",
+          "hint": "Thumb piano chimes"
+        },
+        {
+          "word": "ZAMBEZI",
+          "hint": "Great southern river"
+        },
+        {
+          "word": "IMPALA",
+          "hint": "Agile leaping antelope"
+        },
+        {
+          "word": "SERVAL",
+          "hint": "Tall-eared wildcat"
+        },
+        {
+          "word": "SAVANNA",
+          "hint": "Sunlit grassland plain"
+        }
+      ],
+      "decoys": [
+        "RHINO",
+        "DELTA"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "Lanterns Below the Peaks",
+      "segments": [
+        "Wrapped in a woven ",
+        ", neighbors gathered near a turquoise ",
+        " listening to a mellow ",
+        " xylophone and highland ",
+        " flute beneath the ",
+        " skyline."
+      ],
+      "answers": [
+        {
+          "word": "PONCHO",
+          "hint": "Woven highland cape"
+        },
+        {
+          "word": "CENOTE",
+          "hint": "Limestone swimming cavern"
+        },
+        {
+          "word": "MARIMBA",
+          "hint": "Wooden-bar percussion"
+        },
+        {
+          "word": "QUENA",
+          "hint": "Notched bamboo flute"
+        },
+        {
+          "word": "SIERRA",
+          "hint": "Saw-toothed range"
+        }
+      ],
+      "decoys": [
+        "AREPA",
+        "GUAVA"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "Warmth Inside the Citadel",
+      "segments": [
+        "At the hilltop stone ",
+        ", guests stepped onto bright ",
+        " rugs beside a steaming brass ",
+        " tray of sweet ",
+        " kernels before adjusting a linen ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CITADEL",
+          "hint": "Walled hilltop stronghold"
+        },
+        {
+          "word": "KILIM",
+          "hint": "Patterned woven rug"
+        },
+        {
+          "word": "SAMOVAR",
+          "hint": "Heated brass tea urn"
+        },
+        {
+          "word": "ALMOND",
+          "hint": "Crisp orchard kernel"
+        },
+        {
+          "word": "TURBAN",
+          "hint": "Wound desert headdress"
+        }
+      ],
+      "decoys": [
+        "MYRRH",
+        "DESERT"
+      ]
     }
   ]
 }

@@ -10,6 +10,26 @@
           "ADORE"
         ],
         "anchorWord": "BIOME"
+      },
+      {
+        "themeName": "Woodland Crest",
+        "words": [
+          "FROST",
+          "RIDGE",
+          "CREEK",
+          "GLADE"
+        ],
+        "anchorWord": "FOREST"
+      },
+      {
+        "themeName": "Coastal Horizon",
+        "words": [
+          "CEDAR",
+          "SHORE",
+          "TIDAL",
+          "BLOOM"
+        ],
+        "anchorWord": "COAST"
       }
     ],
     "Science": [
@@ -22,6 +42,16 @@
           "GLASS"
         ],
         "anchorWord": "PHYSICS"
+      },
+      {
+        "themeName": "Radiant Energy",
+        "words": [
+          "SOLAR",
+          "LASER",
+          "RADAR",
+          "SPARK"
+        ],
+        "anchorWord": "ENERGY"
       }
     ],
     "History": [
@@ -34,6 +64,16 @@
           "SERVE"
         ],
         "anchorWord": "HISTORY"
+      },
+      {
+        "themeName": "Town Foundry",
+        "words": [
+          "FORGE",
+          "SENSE",
+          "CROWN",
+          "RELIC"
+        ],
+        "anchorWord": "ARCHIVE"
       }
     ],
     "Animals": [
@@ -46,6 +86,16 @@
           "HEART"
         ],
         "anchorWord": "ANIMALS"
+      },
+      {
+        "themeName": "Plains & Wetlands",
+        "words": [
+          "HERON",
+          "BISON",
+          "OTTER",
+          "EAGLE"
+        ],
+        "anchorWord": "HABITAT"
       }
     ],
     "Americana": [
@@ -58,6 +108,16 @@
           "QUILT"
         ],
         "anchorWord": "AMERICA"
+      },
+      {
+        "themeName": "Porch & Bayous",
+        "words": [
+          "BANJO",
+          "PORCH",
+          "BAYOU",
+          "DENIM"
+        ],
+        "anchorWord": "HOMESTEAD"
       }
     ],
     "Europe & Culture": [
@@ -70,6 +130,16 @@
           "ABBEY"
         ],
         "anchorWord": "EUROPE"
+      },
+      {
+        "themeName": "Grand Theater",
+        "words": [
+          "OPERA",
+          "FJORD",
+          "FLUTE",
+          "WALTZ"
+        ],
+        "anchorWord": "CLASSIC"
       }
     ],
     "Asia & Pacific": [
@@ -82,6 +152,16 @@
           "RIVER"
         ],
         "anchorWord": "PACIFIC"
+      },
+      {
+        "themeName": "Lagoon Harvest",
+        "words": [
+          "ATOLL",
+          "MANGO",
+          "LOTUS",
+          "KYOTO"
+        ],
+        "anchorWord": "MONSOON"
       }
     ],
     "Africa & Safari": [
@@ -94,6 +174,16 @@
           "RHINO"
         ],
         "anchorWord": "SAFARI"
+      },
+      {
+        "themeName": "Highland Rhythms",
+        "words": [
+          "IVORY",
+          "MBIRA",
+          "ZEBRA",
+          "OASIS"
+        ],
+        "anchorWord": "SAVANNA"
       }
     ],
     "Latin America": [
@@ -106,6 +196,16 @@
           "TANGO"
         ],
         "anchorWord": "FIESTA"
+      },
+      {
+        "themeName": "Highland Orchards",
+        "words": [
+          "CACAO",
+          "GUAVA",
+          "MAIZE",
+          "QUENA"
+        ],
+        "anchorWord": "ANDES"
       }
     ],
     "Silk Road & Oasis": [
@@ -118,18 +218,28 @@
           "CAMEL"
         ],
         "anchorWord": "BAZAAR"
+      },
+      {
+        "themeName": "Desert Looms",
+        "words": [
+          "KILIM",
+          "MYRRH",
+          "AMBER",
+          "SPICE"
+        ],
+        "anchorWord": "CARAVAN"
       }
     ],
     "All Topics": [
       {
-        "themeName": "Nature Walk",
+        "themeName": "Nature Biome",
         "words": [
           "STONE",
-          "HEART",
-          "LIGHT",
-          "PLANT"
+          "PLANT",
+          "ELDER",
+          "ADORE"
         ],
-        "anchorWord": "NATURE"
+        "anchorWord": "BIOME"
       },
       {
         "themeName": "Optical Physics",
@@ -139,7 +249,7 @@
           "SENSE",
           "GLASS"
         ],
-        "anchorWord": "SCIENCE"
+        "anchorWord": "PHYSICS"
       },
       {
         "themeName": "Americana Road",
@@ -180,6 +290,26 @@
           "RHINO"
         ],
         "anchorWord": "SAFARI"
+      },
+      {
+        "themeName": "Andean Fiesta",
+        "words": [
+          "ANDES",
+          "LLAMA",
+          "SALSA",
+          "TANGO"
+        ],
+        "anchorWord": "FIESTA"
+      },
+      {
+        "themeName": "Caravan Trail",
+        "words": [
+          "SPICE",
+          "AMBER",
+          "CEDAR",
+          "CAMEL"
+        ],
+        "anchorWord": "BAZAAR"
       }
     ]
   },
@@ -206,6 +336,17 @@
           "W",
           "L"
         ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "P",
+          "L",
+          "A",
+          "N",
+          "S",
+          "E"
+        ]
       }
     ],
     "Science": [
@@ -228,6 +369,17 @@
           "I",
           "D",
           "G",
+          "E"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "O",
+          "L",
+          "A",
+          "R",
+          "T",
           "E"
         ]
       }
@@ -254,6 +406,17 @@
           "R",
           "S"
         ]
+      },
+      {
+        "center": "E",
+        "outer": [
+          "C",
+          "R",
+          "A",
+          "T",
+          "S",
+          "M"
+        ]
       }
     ],
     "Animals": [
@@ -277,6 +440,17 @@
           "A",
           "S",
           "L"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "W",
+          "H",
+          "L",
+          "E",
+          "S",
+          "T"
         ]
       }
     ],
@@ -302,6 +476,17 @@
           "S",
           "T"
         ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "R",
+          "A",
+          "I",
+          "L",
+          "S",
+          "E"
+        ]
       }
     ],
     "Europe & Culture": [
@@ -323,6 +508,17 @@
           "I",
           "L",
           "N",
+          "S",
+          "E"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "W",
+          "L",
+          "T",
+          "Z",
           "S",
           "E"
         ]
@@ -350,6 +546,17 @@
           "S",
           "T"
         ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "O",
+          "T",
+          "U",
+          "S",
+          "A",
+          "E"
+        ]
       }
     ],
     "Africa & Safari": [
@@ -373,6 +580,17 @@
           "S",
           "E",
           "T"
+        ]
+      },
+      {
+        "center": "D",
+        "outer": [
+          "E",
+          "L",
+          "T",
+          "A",
+          "S",
+          "R"
         ]
       }
     ],
@@ -398,6 +616,17 @@
           "S",
           "E"
         ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "S",
+          "A",
+          "M",
+          "B",
+          "E",
+          "T"
+        ]
       }
     ],
     "Silk Road & Oasis": [
@@ -420,6 +649,17 @@
           "E",
           "L",
           "S",
+          "T"
+        ]
+      },
+      {
+        "center": "I",
+        "outer": [
+          "S",
+          "P",
+          "C",
+          "E",
+          "R",
           "T"
         ]
       }
@@ -468,14 +708,61 @@
           "R",
           "T"
         ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "A",
+          "P",
+          "I",
+          "N",
+          "E",
+          "S"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "M",
+          "A",
+          "P",
+          "L",
+          "E",
+          "S"
+        ]
       }
     ]
   },
   "anagramRacks": {
+    "Nature": [
+      "GARDEN",
+      "MEADOW",
+      "FOREST",
+      "CANOPY"
+    ],
+    "Science": [
+      "ORCHARD",
+      "SILVER",
+      "PLANETS",
+      "CRYSTAL"
+    ],
+    "History": [
+      "CASTLE",
+      "BRIDGE",
+      "EMPIRE",
+      "HERALD"
+    ],
+    "Animals": [
+      "FALCON",
+      "BADGER",
+      "GARDEN",
+      "MEADOW"
+    ],
     "Americana": [
       "HARBOR",
       "MAPLES",
-      "GARDEN"
+      "GARDEN",
+      "LANTERN"
     ],
     "Europe & Culture": [
       "ALPINE",
@@ -486,22 +773,26 @@
     "Asia & Pacific": [
       "TEMPLE",
       "ORCHARD",
-      "SILVER"
+      "SILVER",
+      "TEAPOT"
     ],
     "Africa & Safari": [
       "SAFARI",
-      "ACACIA",
-      "MEADOW"
+      "SERVAL",
+      "MEADOW",
+      "IMPALA"
     ],
     "Latin America": [
+      "CENOTE",
       "CONDOR",
-      "AMAZON",
-      "GARDEN"
+      "SIERRA",
+      "FIESTA"
     ],
     "Silk Road & Oasis": [
       "DESERT",
-      "MOSAIC",
-      "BRIDGE"
+      "CITADEL",
+      "TURBAN",
+      "ALMOND"
     ],
     "All Topics": [
       "GARDEN",
@@ -509,7 +800,9 @@
       "HARBOR",
       "ALPINE",
       "SILVER",
-      "MEADOW"
+      "MEADOW",
+      "TEMPLE",
+      "DESERT"
     ]
   },
   "wordLadders": [
@@ -532,6 +825,26 @@
     {
       "start": "PINE",
       "target": "LAKE"
+    },
+    {
+      "start": "WEST",
+      "target": "EAST"
+    },
+    {
+      "start": "SAND",
+      "target": "WAVE"
+    },
+    {
+      "start": "RAIN",
+      "target": "MIST"
+    },
+    {
+      "start": "GOLD",
+      "target": "WOLF"
+    },
+    {
+      "start": "SEAL",
+      "target": "DEER"
     }
   ],
   "endLinkStarters": [
@@ -539,7 +852,12 @@
     "LAMP",
     "MOON",
     "BOOK",
-    "WAVE"
+    "WAVE",
+    "SILK",
+    "JADE",
+    "NILE",
+    "INCA",
+    "DUNE"
   ],
   "perimeterBoxes": [
     [
@@ -583,6 +901,94 @@
       [
         "D",
         "N",
+        "T"
+      ]
+    ],
+    [
+      [
+        "F",
+        "H",
+        "C"
+      ],
+      [
+        "L",
+        "S",
+        "M"
+      ],
+      [
+        "A",
+        "E",
+        "I"
+      ],
+      [
+        "R",
+        "T",
+        "N"
+      ]
+    ],
+    [
+      [
+        "B",
+        "D",
+        "P"
+      ],
+      [
+        "G",
+        "K",
+        "W"
+      ],
+      [
+        "A",
+        "O",
+        "E"
+      ],
+      [
+        "L",
+        "R",
+        "S"
+      ]
+    ],
+    [
+      [
+        "C",
+        "M",
+        "V"
+      ],
+      [
+        "H",
+        "P",
+        "T"
+      ],
+      [
+        "A",
+        "E",
+        "O"
+      ],
+      [
+        "N",
+        "R",
+        "L"
+      ]
+    ],
+    [
+      [
+        "F",
+        "G",
+        "B"
+      ],
+      [
+        "D",
+        "N",
+        "P"
+      ],
+      [
+        "A",
+        "I",
+        "O"
+      ],
+      [
+        "R",
+        "S",
         "T"
       ]
     ]

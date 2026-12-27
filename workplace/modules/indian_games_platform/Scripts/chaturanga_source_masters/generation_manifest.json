@@ -1,0 +1,41 @@
+{
+  "provider": "Comfy Cloud",
+  "model": "FLUX.2 Klein 4B",
+  "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+  "prompt_style": "Top-down antique bronze Chaturanga coin with a vivid magenta isolation background",
+  "prompts": {
+    "Ashva": "Single premium Indian heritage tabletop-game coin token, perfectly top-down orthographic view, one centered circular medallion filling most of the square frame. Central raised bas-relief is a noble horse-head emblem with a flowing mane, bold iconic silhouette, readable engraved contours, detailed but restrained minting, concentric ridged rim, antique bronze with fine metallic relief, crisp edge, collectible-quality crafted coin. Isolated on a perfectly flat uniform vivid magenta background, no cast shadow, centered, straight overhead, no perspective, no tilt.",
+    "Gaja": "Single premium Indian heritage tabletop-game coin token, perfectly top-down orthographic view, one centered circular medallion filling most of the square frame. Central raised bas-relief is a dignified elephant-head emblem with a curled trunk, bold iconic silhouette, readable engraved contours, detailed but restrained minting, concentric ridged rim, antique bronze with fine metallic relief, crisp edge, collectible-quality crafted coin. Isolated on a perfectly flat uniform vivid magenta background, no cast shadow, centered, straight overhead, no perspective, no tilt.",
+    "Mantri": "Single premium Indian heritage tabletop-game coin token, perfectly top-down orthographic view, one centered circular medallion filling most of the square frame. Central raised bas-relief is a royal lotus-and-diamond minister emblem, bold iconic silhouette, readable engraved contours, detailed but restrained minting, concentric ridged rim, antique bronze with fine metallic relief, crisp edge, collectible-quality crafted coin. Isolated on a perfectly flat uniform vivid magenta background, no cast shadow, centered, straight overhead, no perspective, no tilt.",
+    "Padati": "Single premium Indian heritage tabletop-game coin token, perfectly top-down orthographic view, one centered circular medallion filling most of the square frame. Central raised bas-relief is an ancient Indian infantry helmet above a small shield emblem, bold iconic silhouette, readable engraved contours, detailed but restrained minting, concentric ridged rim, antique bronze with fine metallic relief, crisp edge, collectible-quality crafted coin. Isolated on a perfectly flat uniform vivid magenta background, no cast shadow, centered, straight overhead, no perspective, no tilt.",
+    "Raja": "Single premium Indian heritage tabletop-game coin token, perfectly top-down orthographic view, one centered circular medallion filling most of the square frame. Central raised bas-relief is a bold royal crown emblem with a single central jewel, bold iconic silhouette, readable engraved contours, detailed but restrained minting, concentric ridged rim, antique bronze with fine metallic relief, crisp edge, collectible-quality crafted coin. Isolated on a perfectly flat uniform vivid magenta background, no cast shadow, centered, straight overhead, no perspective, no tilt.",
+    "Ratha": "Single premium Indian heritage tabletop-game coin token, perfectly top-down orthographic view, one centered circular medallion filling most of the square frame. Central raised bas-relief is a ceremonial two-wheeled chariot emblem with a clear axle and canopy, bold iconic silhouette, readable engraved contours, detailed but restrained minting, concentric ridged rim, antique bronze with fine metallic relief, crisp edge, collectible-quality crafted coin. Isolated on a perfectly flat uniform vivid magenta background, no cast shadow, centered, straight overhead, no perspective, no tilt."
+  },
+  "negative_prompt": "letters, text, words, numbers, watermark, extra objects, multiple coins, stacked coins, angled view, perspective, side view, oval, cropped coin, cast shadow, textured background, gradients, blurry details, cluttered engraving, green metal",
+  "pieces": {
+    "Ashva": {
+      "seed": 260122705,
+      "master_sha256": "1da1d4d5b8924a9c63d02377720e1a58f2ce50fdb53488017936fd03b42c30cb"
+    },
+    "Gaja": {
+      "seed": 260122704,
+      "master_sha256": "993525e4e78a524b88d574c4f090c70f5b7eab076bdc779f41b856c2e136cdfd"
+    },
+    "Mantri": {
+      "seed": 260122703,
+      "master_sha256": "9278a60448c83b0cab3536fc09d23c7e3db6d292e0d43facf0c673d752d57391"
+    },
+    "Padati": {
+      "seed": 260122701,
+      "master_sha256": "fc26a526f3af14eb5e084fe645e91ee8ca6109ab9526c9df6398f75a735c9b73"
+    },
+    "Raja": {
+      "seed": 260122702,
+      "master_sha256": "225026fa6d2d954802fd5cc2b2ac5e080b7dee07ee4a51c676eaf6d1538a1103"
+    },
+    "Ratha": {
+      "seed": 260122706,
+      "master_sha256": "37844370d013423e672cdc7509b4eb4eb9ea878075fee0d4a691390c154992b3"
+    }
+  }
+}

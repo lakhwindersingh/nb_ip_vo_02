@@ -176,7 +176,7 @@ The Chaturanga board uses a consistent six-piece visual set with matched player/
 - Provide high-contrast color treatments for light and dark appearances and integrate the assets into the interactive Chaturanga board without changing rules or touch behavior.
 - Run Indian-games tests and rebuild the iOS Simulator app; validate asset catalog metadata and diff cleanliness.
 
-### * Step 18: Regenerate Chaturanga coin-style assets with Comfy Cloud
+### ✓ Step 18: Regenerate Chaturanga coin-style assets with Comfy Cloud
 Chaturanga uses polished, top-down coin-style piece artwork generated with Comfy Cloud, with identical piece forms across player colors and readable light/dark variants.
 
 - Generate six distinct piece motifs as high-resolution coin-style artwork with transparent backgrounds, preserving a consistent top-down perspective.

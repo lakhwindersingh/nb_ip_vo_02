@@ -33,7 +33,7 @@ public final class MazeDailyPlayQuotaManager: @unchecked Sendable {
         if entry.tier == .paid { return 0 }
         MazeQuotaLock.shared.lock.lock()
         defer { MazeQuotaLock.shared.lock.unlock() }
-        let used = loadCounts()[key(puzzleID: entry.id, date: date), default: 0]
+        let used = loadCounts(on: date)[key(puzzleID: entry.id, date: date), default: 0]
         return max(0, Self.freeDailyLimitPerGame - used)
     }
 
@@ -44,7 +44,7 @@ public final class MazeDailyPlayQuotaManager: @unchecked Sendable {
         MazeQuotaLock.shared.lock.lock()
         defer { MazeQuotaLock.shared.lock.unlock() }
         let k = key(puzzleID: entry.id, date: date)
-        var counts = loadCounts()
+        var counts = loadCounts(on: date)
         let used = counts[k, default: 0]
         guard used < Self.freeDailyLimitPerGame else { return false }
         counts[k] = used + 1
@@ -54,10 +54,20 @@ public final class MazeDailyPlayQuotaManager: @unchecked Sendable {
         return true
     }
 
-    private func loadCounts() -> [String: Int] {
+    private func loadCounts(on date: Date) -> [String: Int] {
         guard let data = defaults.data(forKey: storageKey),
               let counts = try? JSONDecoder().decode([String: Int].self, from: data) else { return [:] }
-        return counts
+        let earliestDay = Int(Calendar(identifier: .gregorian).startOfDay(for: date).timeIntervalSince1970)
+        let currentCounts = counts.filter { item in
+            guard let separator = item.key.firstIndex(of: ":"),
+                  let storedDay = Int(item.key[..<separator]) else { return false }
+            return storedDay >= earliestDay
+        }
+        if currentCounts.count != counts.count,
+           let prunedData = try? JSONEncoder().encode(currentCounts) {
+            defaults.set(prunedData, forKey: storageKey)
+        }
+        return currentCounts
     }
 }
 
@@ -183,47 +193,60 @@ public actor MazeStoreKitEntitlementService {
 /// Safe, non-blocking sensory cue synthesizer wrapping CoreHaptics + spatial echo descriptors.
 public final class MazeSensoryFeedback: @unchecked Sendable {
     public static let shared = MazeSensoryFeedback()
-    private init() {}
+    #if canImport(CoreHaptics) && !os(macOS)
+    private let engine: CHHapticEngine?
+    private let engineLock = NSLock()
+    private var engineStarted = false
+    #endif
 
-    public func playWallBumpEcho(intensity: Float = 0.75) {
+    private init() {
         #if canImport(CoreHaptics) && !os(macOS)
-        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
-        if let engine = try? CHHapticEngine() {
-            try? engine.start()
-            let event = CHHapticEvent(
-                eventType: .hapticTransient,
-                parameters: [
-                    CHHapticEventParameter(parameterID: .hapticIntensity, value: max(0.1, min(1.0, intensity))),
-                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.35),
-                ],
-                relativeTime: 0
-            )
-            if let pattern = try? CHHapticPattern(events: [event], parameters: []),
-               let player = try? engine.makePlayer(with: pattern) {
-                try? player.start(atTime: 0)
-            }
-        }
+        engine = CHHapticEngine.capabilitiesForHardware().supportsHaptics ? try? CHHapticEngine() : nil
+        engine?.stoppedHandler = { [weak self] _ in self?.markEngineStopped() }
+        engine?.resetHandler = { [weak self] in self?.markEngineStopped() }
         #endif
     }
 
+    #if canImport(CoreHaptics) && !os(macOS)
+    private func markEngineStopped() {
+        engineLock.lock()
+        engineStarted = false
+        engineLock.unlock()
+    }
+    #endif
+
+    public func playWallBumpEcho(intensity: Float = 0.75) {
+        playTransient(intensity: intensity, sharpness: 0.35)
+    }
+
     public func playSoftStepEcho(distanceToExit: Int) {
-        #if canImport(CoreHaptics) && !os(macOS)
-        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
         let intensity = Float(max(0.15, min(0.95, 1.0 - Double(distanceToExit) * 0.08)))
-        if let engine = try? CHHapticEngine() {
-            try? engine.start()
-            let event = CHHapticEvent(
-                eventType: .hapticTransient,
-                parameters: [
-                    CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
-                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.75),
-                ],
-                relativeTime: 0
-            )
-            if let pattern = try? CHHapticPattern(events: [event], parameters: []),
-               let player = try? engine.makePlayer(with: pattern) {
-                try? player.start(atTime: 0)
+        playTransient(intensity: intensity, sharpness: 0.75)
+    }
+
+    private func playTransient(intensity: Float, sharpness: Float) {
+        #if canImport(CoreHaptics) && !os(macOS)
+        guard let engine else { return }
+        let event = CHHapticEvent(
+            eventType: .hapticTransient,
+            parameters: [
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: max(0.1, min(1.0, intensity))),
+                CHHapticEventParameter(parameterID: .hapticSharpness, value: max(0.0, min(1.0, sharpness))),
+            ],
+            relativeTime: 0
+        )
+        guard let pattern = try? CHHapticPattern(events: [event], parameters: []) else { return }
+        engineLock.lock()
+        defer { engineLock.unlock() }
+        do {
+            if !engineStarted {
+                try engine.start()
+                engineStarted = true
             }
+            let player = try engine.makePlayer(with: pattern)
+            try player.start(atTime: CHHapticTimeImmediate)
+        } catch {
+            return
         }
         #endif
     }

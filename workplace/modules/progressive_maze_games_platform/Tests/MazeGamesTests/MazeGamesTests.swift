@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import MazeGamesKit
 @testable import MazeGamesUI
@@ -48,6 +49,10 @@ struct MazeGamesTests {
         let slidExit = game.slideRoom(at: GridCoord(n - 1, n - 1))
         #expect(!slidExit)
         #expect(game.lastNotice != nil)
+        let rotatedExit = game.rotateRoom(at: GridCoord(n - 1, n - 1))
+        let rotatedInvalidCoordinate = game.rotateRoom(at: GridCoord(-1, 0))
+        #expect(!rotatedExit)
+        #expect(!rotatedInvalidCoordinate)
     }
 
     @Test("Multi-Floor Citadel & Morphing Labyrinth enforce valid stepping and beat progression")
@@ -97,6 +102,14 @@ struct MazeGamesTests {
         var swarm = SwarmTideState.make(stage: 1)
         let initialTotal = swarm.particles.count
         #expect(initialTotal > 0)
+        let startingBeacon = swarm.playerBeacon
+        swarm.setBeacon(GridCoord(-1, 0))
+        #expect(swarm.playerBeacon == startingBeacon)
+        var terminalSwarm = SwarmTideState.make(stage: 1)
+        terminalSwarm.won = true
+        let terminalBeacon = terminalSwarm.playerBeacon
+        terminalSwarm.setBeacon(GridCoord(0, 0))
+        #expect(terminalSwarm.playerBeacon == terminalBeacon)
         for _ in 0..<10 {
             swarm.stepTick()
             #expect(swarm.particles.count == initialTotal)
@@ -133,6 +146,10 @@ struct MazeGamesTests {
     @Test("Maze Forge TD rejects path-blocking walls via A*/BFS guard")
     func mazeForgeAntiBlockade() {
         var td = MazeForgeTDState.make(stage: 1)
+        let rejectsNegativeCoordinate = td.tapCell(GridCoord(-1, 0))
+        let rejectsOutOfBoundsCoordinate = td.tapCell(GridCoord(td.gridSize, 0))
+        #expect(!rejectsNegativeCoordinate)
+        #expect(!rejectsOutOfBoundsCoordinate)
         td.mode = .drawWall
         // Build vertical barrier at col 1 rows 0..6, leaving only (7,1) open
         for r in 0..<(td.gridSize - 1) {
@@ -146,17 +163,76 @@ struct MazeGamesTests {
         #expect(!td.currentPath.isEmpty)
     }
 
+    @Test("Pathfinder rejects ragged grids and generated mazes remain connected")
+    func pathfinderGridShapeAndConnectivity() {
+        #expect(MazePathfinder.shortestPath(
+            walls: [[false, true], [false]],
+            from: GridCoord(0, 0),
+            to: GridCoord(1, 0)
+        ) == nil)
+        for size in 5...10 {
+            let walls = MazePathfinder.generateMaze(rows: size, cols: size, seed: UInt64(size))
+            #expect(MazePathfinder.isReachable(
+                walls: walls,
+                from: GridCoord(0, 0),
+                to: GridCoord(size - 1, size - 1)
+            ))
+        }
+    }
+
+    @Test("Arena chest respawn chooses an available tile without random softlock")
+    func arenaChestRespawnAlwaysUsesAvailableTile() {
+        let seed = (1...10_000).first { candidateSeed in
+            var rng = MazeSeedRNG(seed: UInt64(candidateSeed + 1))
+            for _ in 0..<24 {
+                let row = rng.nextInt(upperBound: 8)
+                let col = rng.nextInt(upperBound: 8)
+                if row == 1 && col == 1 { return false }
+            }
+            return true
+        }!
+        var arena = ArenaSpellBrawlState.make(stage: 1, playerCount: 2, passAndPlay: true, seed: UInt64(seed))
+        arena.walls = Array(repeating: Array(repeating: true, count: arena.gridSize), count: arena.gridSize)
+        arena.actors[0].coord = GridCoord(0, 0)
+        arena.actors[1].coord = GridCoord(0, arena.gridSize - 1)
+        arena.walls[0][1] = false
+        arena.walls[1][1] = false
+        arena.chests = [GridCoord(0, 1)]
+
+        let collectedChest = arena.stepCurrent(.right)
+        #expect(collectedChest)
+        #expect(arena.chests == [GridCoord(1, 1)])
+    }
+
+    @Test("Daily quota storage drops expired day buckets")
+    func dailyQuotaStorageRemainsBounded() {
+        let suiteName = "mazeshift.quota.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let entry = MazeCatalog.shared.allGames.first { $0.tier == .free }!
+        let quota = MazeDailyPlayQuotaManager(defaults: defaults)
+        let previousDay = Date(timeIntervalSince1970: 1_735_689_600)
+        let nextDay = previousDay.addingTimeInterval(86_400)
+
+        #expect(quota.recordPlay(for: entry, entitlement: .free, on: previousDay))
+        #expect(quota.recordPlay(for: entry, entitlement: .free, on: nextDay))
+        let storedCounts = try! JSONDecoder().decode([String: Int].self, from: defaults.data(forKey: "com.neutronbinary.mazeshift.dailyPlayQuota.v1")!)
+        #expect(storedCounts.count == 1)
+        #expect(storedCounts.values.first == 1)
+    }
+
     @Test("Tile Painter supports Undo and Node Intrusion clamps trace to [0, 100]")
     func tilePainterAndNodeIntrusion() {
         var tp = TilePainterState.make(stage: 1)
         let start = tp.player
-        if tp.step(.right) {
-            #expect(tp.painted.count == 2)
-            let undone = tp.undo()
-            #expect(undone)
-            #expect(tp.player == start)
-            #expect(tp.painted.count == 1)
-        }
+        let moved = tp.step(.right)
+        #expect(moved)
+        #expect(tp.painted.count == 2)
+        let undone = tp.undo()
+        #expect(undone)
+        #expect(tp.player == start)
+        #expect(tp.painted.count == 1)
+        #expect(tp.moves == 0)
 
         var net = NodeIntrusionState.make(stage: 1)
         _ = net.hop(to: 1) // firewall +20 + step

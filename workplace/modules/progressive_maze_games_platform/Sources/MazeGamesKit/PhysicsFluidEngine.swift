@@ -52,7 +52,9 @@ public struct SwarmTideState: Codable, Sendable {
     }
 
     public mutating func setBeacon(_ coord: GridCoord) {
-        guard coord.r >= 0, coord.r < gridSize, coord.c >= 0, coord.c < gridSize, !walls[coord.r][coord.c] else { return }
+        guard !won, !lost,
+              coord.r >= 0, coord.r < gridSize, coord.c >= 0, coord.c < gridSize,
+              !walls[coord.r][coord.c] else { return }
         playerBeacon = coord
     }
 

@@ -310,7 +310,9 @@ public struct SlidingRoomsState: Codable, Sendable {
 
     @discardableResult
     public mutating func slideRoom(at coord: GridCoord) -> Bool {
-        guard !won, coord.manhattan(to: emptyCoord) == 1,
+        guard !won,
+              rooms.indices.contains(coord.r), rooms[coord.r].indices.contains(coord.c),
+              coord.manhattan(to: emptyCoord) == 1,
               let moving = rooms[coord.r][coord.c] else { return false }
         if moving.isExit {
             lastNotice = "Anchor rule: Exit Sanctum stays locked in place."
@@ -329,7 +331,8 @@ public struct SlidingRoomsState: Codable, Sendable {
 
     @discardableResult
     public mutating func rotateRoom(at coord: GridCoord) -> Bool {
-        guard !won, var room = rooms[coord.r][coord.c] else { return false }
+        guard !won, rooms.indices.contains(coord.r), rooms[coord.r].indices.contains(coord.c),
+              var room = rooms[coord.r][coord.c], !room.isExit else { return false }
         room.rotateCW()
         rooms[coord.r][coord.c] = room
         moves += 1

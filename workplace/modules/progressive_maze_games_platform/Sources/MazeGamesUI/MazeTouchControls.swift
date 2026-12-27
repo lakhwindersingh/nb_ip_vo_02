@@ -124,13 +124,27 @@ public final class MazeTiltController: ObservableObject {
         #endif
     }
 
+    public func resumeSensorIfEnabled() {
+        if useSensor { startSensor() }
+    }
+
     private func startSensor() {
         #if canImport(CoreMotion) && !os(macOS)
-        guard motionManager.isDeviceMotionAvailable else { return }
+        guard motionManager.isDeviceMotionAvailable else {
+            useSensor = false
+            return
+        }
+        guard !motionManager.isDeviceMotionActive else { return }
         motionManager.deviceMotionUpdateInterval = 1.0 / 60.0
-        motionManager.startDeviceMotionUpdates(to: .main) { [weak self] data, _ in
-            guard let self, let att = data?.attitude else { return }
-            Task { @MainActor in
+        motionManager.startDeviceMotionUpdates(to: .main) { [weak self] data, error in
+            guard let self else { return }
+            guard let att = data?.attitude else {
+                if error != nil {
+                    Task { @MainActor [weak self] in self?.useSensor = false }
+                }
+                return
+            }
+            MainActor.assumeIsolated {
                 self.lastRawRoll = att.roll
                 self.lastRawPitch = att.pitch
                 self.tiltX = max(-1.0, min(1.0, (att.roll - self.neutralRoll) * 2.2))

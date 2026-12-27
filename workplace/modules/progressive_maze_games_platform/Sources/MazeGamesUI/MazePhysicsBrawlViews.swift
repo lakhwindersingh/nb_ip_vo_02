@@ -60,14 +60,24 @@ public struct SwarmTideView: View {
                                 HStack(spacing: 0) {
                                     ForEach(0..<n, id: \.self) { c in
                                         let coord = GridCoord(r, c)
-                                        Rectangle()
-                                            .fill(state.walls[r][c] ? theme.wallColor(isDark: colorScheme == .dark) : theme.boardSurface(isDark: colorScheme == .dark))
-                                            .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.45))
+                                        Button {
+                                            state.setBeacon(coord)
+                                        } label: {
+                                            ZStack {
+                                                if state.walls[r][c] {
+                                                    MazeWallBlockView(theme: theme)
+                                                } else {
+                                                    Rectangle()
+                                                        .fill(Color.clear)
+                                                        .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.45))
+                                                }
+                                            }
                                             .frame(width: cell, height: cell)
                                             .contentShape(Rectangle())
-                                            .onTapGesture {
-                                                state.setBeacon(coord)
-                                            }
+                                        }
+                                        .buttonStyle(.plain)
+                                        .disabled(state.won || state.lost || state.walls[r][c])
+                                        .accessibilityLabel(state.walls[r][c] ? "Blocked cell, row \(r + 1), column \(c + 1)" : "Set beacon to row \(r + 1), column \(c + 1)")
                                     }
                                 }
                             }
@@ -91,8 +101,8 @@ public struct SwarmTideView: View {
                             .position(x: (CGFloat(state.playerBeacon.c) + 0.5) * cell, y: (CGFloat(state.playerBeacon.r) + 0.5) * cell)
                             .allowsHitTesting(false)
                     }
-                    .gesture(
-                        DragGesture(minimumDistance: 0)
+                    .simultaneousGesture(
+                        DragGesture(minimumDistance: 12)
                             .onChanged { val in
                                 let c = Int(val.location.x / cell)
                                 let r = Int(val.location.y / cell)
@@ -101,6 +111,7 @@ public struct SwarmTideView: View {
                     )
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .padding(.horizontal)
             }
@@ -177,9 +188,13 @@ public struct CardLabyrinthView: View {
                                         }
                                     } label: {
                                         ZStack {
-                                            Rectangle()
-                                                .fill(isTarget ? MazeDesignTokens.accentEmerald.opacity(0.32) : (state.walls[r][c] ? theme.wallColor(isDark: colorScheme == .dark) : theme.boardSurface(isDark: colorScheme == .dark)))
-                                                .overlay(Rectangle().strokeBorder(isTarget ? Color.green : theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: isTarget ? 1.8 : 0.5))
+                                            if state.walls[r][c] {
+                                                MazeWallBlockView(theme: theme)
+                                            } else {
+                                                Rectangle()
+                                                    .fill(isTarget ? MazeDesignTokens.accentEmerald.opacity(0.32) : Color.clear)
+                                                    .overlay(Rectangle().strokeBorder(isTarget ? Color.green : theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: isTarget ? 1.8 : 0.5))
+                                            }
                                             if coord == state.exit { MazeTokenView(role: .portalExit, cellSize: cell) }
                                             if state.sentinels.contains(coord) { MazeTokenView(role: .hunterSapphire, cellSize: cell) }
                                             if coord == state.player { MazeTokenView(role: .actorGold, cellSize: cell) }
@@ -193,6 +208,7 @@ public struct CardLabyrinthView: View {
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .padding(.horizontal)
 
@@ -266,9 +282,13 @@ public struct TimingSteps3DView: View {
                                         }
                                     } label: {
                                         ZStack {
-                                            Rectangle()
-                                                .fill(state.walls[r][c] ? theme.wallColor(isDark: colorScheme == .dark) : theme.boardSurface(isDark: colorScheme == .dark))
-                                                .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.6))
+                                            if state.walls[r][c] {
+                                                MazeWallBlockView(theme: theme)
+                                            } else {
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.6))
+                                            }
                                             if state.traps.contains(coord) {
                                                 MazeTokenView(role: .trapHazard, cellSize: cell * (state.trapsArmed ? 1.15 : 0.72))
                                                     .opacity(state.trapsArmed ? 1.0 : 0.4)
@@ -287,6 +307,7 @@ public struct TimingSteps3DView: View {
                     .rotation3DEffect(.degrees(16), axis: (x: 1, y: 0, z: 0))
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .mazeDeadZonedSwipe { dir in
                     if state.step(dir) && (state.won || state.lost) {
@@ -366,9 +387,13 @@ public struct TiltBallMazeView: View {
                                     ForEach(0..<n, id: \.self) { c in
                                         let coord = GridCoord(r, c)
                                         ZStack {
-                                            Rectangle()
-                                                .fill(state.walls[r][c] ? theme.wallColor(isDark: colorScheme == .dark) : theme.boardSurface(isDark: colorScheme == .dark))
-                                                .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.5))
+                                            if state.walls[r][c] {
+                                                MazeWallBlockView(theme: theme)
+                                            } else {
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.5))
+                                            }
                                             if state.pitfalls.contains(coord) {
                                                 Circle().fill(Color.black.opacity(0.85)).frame(width: cell * 0.65, height: cell * 0.65)
                                             }
@@ -388,6 +413,7 @@ public struct TiltBallMazeView: View {
                     .frame(width: side, height: side)
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .padding(.horizontal)
 
@@ -402,6 +428,7 @@ public struct TiltBallMazeView: View {
                 onResult(state.stage, state.won, max(1, Int(Date().timeIntervalSince(startDate))))
             }
         }
+        .onAppear { tiltController.resumeSensorIfEnabled() }
         .onDisappear { tiltController.stopSensor() }
         .sheet(isPresented: $showRules) { MazeRulesCoachSheet(entry: entry) }
     }
@@ -459,9 +486,13 @@ public struct IceBlockPushView: View {
                                         }
                                     } label: {
                                         ZStack {
-                                            Rectangle()
-                                                .fill(state.walls[r][c] ? MazeBoardTheme.frostedIce.wallColor(isDark: colorScheme == .dark) : MazeBoardTheme.frostedIce.boardSurface(isDark: colorScheme == .dark))
-                                                .overlay(Rectangle().strokeBorder(Color.white.opacity(0.22), lineWidth: 0.6))
+                                            if state.walls[r][c] {
+                                                MazeWallBlockView(theme: .frostedIce)
+                                            } else {
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .overlay(Rectangle().strokeBorder(Color.white.opacity(0.22), lineWidth: 0.6))
+                                            }
                                             if coord == state.exit {
                                                 MazeTokenView(role: .portalExit, cellSize: cell * (state.enemies.isEmpty ? 1.0 : 0.6))
                                             }
@@ -478,6 +509,7 @@ public struct IceBlockPushView: View {
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: .frostedIce)
                 .mazeResponsiveBoard()
                 .mazeDeadZonedSwipe { dir in
                     if state.glide(dir) && state.won {
@@ -565,13 +597,13 @@ public struct MazeForgeTDView: View {
                                             _ = state.tapCell(coord)
                                         } label: {
                                             ZStack {
-                                                Rectangle()
-                                                    .fill(
-                                                        state.walls[r][c]
-                                                        ? theme.wallColor(isDark: colorScheme == .dark)
-                                                        : (pathSet.contains(coord) ? MazeDesignTokens.accentEmerald.opacity(0.18) : theme.boardSurface(isDark: colorScheme == .dark))
-                                                    )
-                                                    .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.5))
+                                                if state.walls[r][c] {
+                                                    MazeWallBlockView(theme: theme)
+                                                } else {
+                                                    Rectangle()
+                                                        .fill(pathSet.contains(coord) ? MazeDesignTokens.accentEmerald.opacity(0.22) : Color.clear)
+                                                        .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.5))
+                                                }
                                                 if coord == state.core { MazeTokenView(role: .portalExit, cellSize: cell) }
                                                 if state.towers.contains(coord) { MazeTokenView(role: .towerTurret, cellSize: cell) }
                                             }
@@ -594,6 +626,7 @@ public struct MazeForgeTDView: View {
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .padding(.horizontal)
 
@@ -677,9 +710,13 @@ public struct TilePainterView: View {
                                         }
                                     } label: {
                                         ZStack {
-                                            Rectangle()
-                                                .fill(state.walls[r][c] ? theme.wallColor(isDark: colorScheme == .dark) : (isPainted ? MazeDesignTokens.accentGold.opacity(0.68) : theme.boardSurface(isDark: colorScheme == .dark)))
-                                                .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.6))
+                                            if state.walls[r][c] {
+                                                MazeWallBlockView(theme: theme)
+                                            } else {
+                                                Rectangle()
+                                                    .fill(isPainted ? MazeDesignTokens.accentGold.opacity(0.65) : Color.clear)
+                                                    .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.6))
+                                            }
                                             if coord == state.player { MazeTokenView(role: .actorGold, cellSize: cell) }
                                         }
                                         .frame(width: cell, height: cell)
@@ -691,6 +728,7 @@ public struct TilePainterView: View {
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .mazeDeadZonedSwipe { dir in
                     if state.step(dir) && state.won {
@@ -813,6 +851,7 @@ public struct NodeIntrusionView: View {
                     .frame(width: side, height: side)
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: .cyberGrid)
                 .mazeResponsiveBoard()
                 .padding(.horizontal)
             }
@@ -890,9 +929,13 @@ public struct ArenaSpellBrawlView: View {
                                         }
                                     } label: {
                                         ZStack {
-                                            Rectangle()
-                                                .fill(state.isBlocked(coord) ? theme.wallColor(isDark: colorScheme == .dark) : theme.boardSurface(isDark: colorScheme == .dark))
-                                                .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.5))
+                                            if state.isBlocked(coord) {
+                                                MazeWallBlockView(theme: theme, isGoldShift: state.tempWalls.contains { $0.coord == coord })
+                                            } else {
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .overlay(Rectangle().strokeBorder(theme.gridLineColor(isDark: colorScheme == .dark), lineWidth: 0.5))
+                                            }
                                             if state.chests.contains(coord) { MazeTokenView(role: .relicGold, cellSize: cell * 1.15) }
                                             ForEach(state.actors.filter { $0.coord == coord }, id: \.seat) { actor in
                                                 let role: MazeTokenRole = actor.seat == 0 ? .actorGold : (actor.seat == 1 ? .hunterSapphire : .rivalEmerald)
@@ -908,6 +951,7 @@ public struct ArenaSpellBrawlView: View {
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
+                .maze3DBoard(theme: theme)
                 .mazeResponsiveBoard()
                 .mazeDeadZonedSwipe { dir in
                     if state.stepCurrent(dir), let w = state.winnerSeat {

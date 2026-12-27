@@ -73,8 +73,11 @@ public struct PasaCowrieGameplayActionRow<Content: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: 8) {
-            content
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                content
+            }
+            .fixedSize(horizontal: true, vertical: false)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 10)

@@ -54,6 +54,140 @@ public enum MazeBoardTheme: String, CaseIterable, Identifiable {
     public func gridLineColor(isDark: Bool) -> Color {
         isDark ? Color.white.opacity(0.14) : Color.black.opacity(0.14)
     }
+
+    public var textureAssetName: String {
+        switch self {
+        case .obsidianSlate: "BoardTex_ObsidianSlate"
+        case .warmParchment: "BoardTex_WarmParchment"
+        case .cyberGrid: "BoardTex_CyberGrid"
+        case .frostedIce: "BoardTex_FrostedIce"
+        }
+    }
+
+    public var wallAssetName: String {
+        switch self {
+        case .cyberGrid: "MazeWall_Cyber"
+        case .obsidianSlate, .warmParchment, .frostedIce: "MazeWall_Stone"
+        }
+    }
+}
+
+/// Renders adaptive Comfy Cloud 3D tabletop floor texture behind open maze cells.
+public struct MazeBoardBackdropView: View {
+    public let theme: MazeBoardTheme
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(theme: MazeBoardTheme) {
+        self.theme = theme
+    }
+
+    public var body: some View {
+        let isDark = colorScheme == .dark
+        ZStack {
+            #if canImport(UIKit)
+            if UIImage(named: theme.textureAssetName) != nil {
+                Image(theme.textureAssetName)
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(isDark ? 0.85 : 0.72)
+                Rectangle()
+                    .fill(theme.boardSurface(isDark: isDark).opacity(isDark ? 0.32 : 0.45))
+            } else {
+                theme.boardSurface(isDark: isDark)
+            }
+            #else
+            theme.boardSurface(isDark: isDark)
+            #endif
+        }
+    }
+}
+
+/// Renders a raised 3D carved wall block using Comfy Cloud wall textures with crisp bevel highlights.
+public struct MazeWallBlockView: View {
+    public let theme: MazeBoardTheme
+    public let isGoldShift: Bool
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(theme: MazeBoardTheme, isGoldShift: Bool = false) {
+        self.theme = theme
+        self.isGoldShift = isGoldShift
+    }
+
+    public var body: some View {
+        let asset = isGoldShift ? "MazeWall_GoldShift" : theme.wallAssetName
+        let isDark = colorScheme == .dark
+        ZStack {
+            #if canImport(UIKit)
+            if UIImage(named: asset) != nil {
+                Image(asset)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Rectangle().fill(isGoldShift ? MazeDesignTokens.accentGold.opacity(0.72) : theme.wallColor(isDark: isDark))
+            }
+            #else
+            Rectangle().fill(isGoldShift ? MazeDesignTokens.accentGold.opacity(0.72) : theme.wallColor(isDark: isDark))
+            #endif
+        }
+        .clipped()
+        .overlay(
+            Rectangle()
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(isGoldShift ? 0.55 : 0.25), Color.black.opacity(0.45)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .shadow(color: Color.black.opacity(0.32), radius: 1.5, x: 0, y: 1.5)
+    }
+}
+
+public struct Maze3DBoardFrameModifier: ViewModifier {
+    public let theme: MazeBoardTheme
+    public let cornerRadius: CGFloat
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(theme: MazeBoardTheme, cornerRadius: CGFloat = 16) {
+        self.theme = theme
+        self.cornerRadius = cornerRadius
+    }
+
+    public func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let isDark = colorScheme == .dark
+        content
+            .background { MazeBoardBackdropView(theme: theme) }
+            .clipShape(shape)
+            .overlay(
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [MazeDesignTokens.accentGoldBright.opacity(0.65), MazeDesignTokens.accentGold.opacity(0.30)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 2.2
+                )
+            )
+            .padding(5)
+            .background(
+                RoundedRectangle(cornerRadius: cornerRadius + 4, style: .continuous)
+                    .fill(isDark ? Color(red: 0.08, green: 0.09, blue: 0.12) : Color(red: 0.78, green: 0.74, blue: 0.68))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: cornerRadius + 4, style: .continuous)
+                            .strokeBorder(Color.white.opacity(isDark ? 0.14 : 0.55), lineWidth: 1)
+                    )
+            )
+            .shadow(color: Color.black.opacity(isDark ? 0.45 : 0.22), radius: 10, x: 0, y: 6)
+    }
+}
+
+public extension View {
+    func maze3DBoard(theme: MazeBoardTheme, cornerRadius: CGFloat = 16) -> some View {
+        modifier(Maze3DBoardFrameModifier(theme: theme, cornerRadius: cornerRadius))
+    }
 }
 
 public struct MazePrimaryButtonStyle: ButtonStyle {
@@ -72,6 +206,7 @@ public struct MazePrimaryButtonStyle: ButtonStyle {
                     .fill(tint.opacity(configuration.isPressed ? 0.78 : 0.95))
             )
             .foregroundStyle(.white)
+            .contentShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
@@ -97,6 +232,7 @@ public struct MazeSecondaryButtonStyle: ButtonStyle {
                     )
             )
             .foregroundStyle(.primary)
+            .contentShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }

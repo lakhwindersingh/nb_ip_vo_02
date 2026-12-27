@@ -42,7 +42,9 @@ public struct MazeForgeTDState: Codable, Sendable {
 
     @discardableResult
     public mutating func tapCell(_ coord: GridCoord) -> Bool {
-        guard !won, !lost, coord != spawn, coord != core else { return false }
+        guard !won, !lost,
+              (0..<gridSize).contains(coord.r), (0..<gridSize).contains(coord.c),
+              coord != spawn, coord != core else { return false }
         lastNotice = nil
         switch mode {
         case .drawWall:
@@ -191,6 +193,7 @@ public struct TilePainterState: Codable, Sendable {
         guard let prev = history.popLast() else { return false }
         painted.remove(player)
         player = prev
+        moves = max(0, moves - 1)
         won = false
         return true
     }
@@ -380,15 +383,19 @@ public struct ArenaSpellBrawlState: Codable, Sendable {
     }
 
     private mutating func spawnChest() {
-        for _ in 0..<24 {
-            let r = rng.nextInt(upperBound: gridSize)
-            let c = rng.nextInt(upperBound: gridSize)
-            let g = GridCoord(r, c)
-            if !isBlocked(g) && !chests.contains(g) && !actors.contains(where: { $0.coord == g }) {
-                chests.insert(g)
-                return
+        var candidateCount = 0
+        var selectedCandidate: GridCoord?
+        for r in 0..<gridSize {
+            for c in 0..<gridSize {
+                let coord = GridCoord(r, c)
+                guard !isBlocked(coord), !chests.contains(coord), !actors.contains(where: { $0.coord == coord }) else { continue }
+                candidateCount += 1
+                if rng.nextInt(upperBound: candidateCount) == 0 {
+                    selectedCandidate = coord
+                }
             }
         }
+        if let selectedCandidate { chests.insert(selectedCandidate) }
     }
 
     private mutating func advanceTurn() {

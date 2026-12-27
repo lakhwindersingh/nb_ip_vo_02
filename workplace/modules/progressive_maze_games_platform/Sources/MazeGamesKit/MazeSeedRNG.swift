@@ -123,7 +123,7 @@ public enum MazePathfinder {
     public static func shortestPath(walls: [[Bool]], from start: GridCoord, to goal: GridCoord) -> [GridCoord]? {
         let rows = walls.count
         let cols = walls.first?.count ?? 0
-        guard rows > 0, cols > 0,
+        guard rows > 0, cols > 0, walls.allSatisfy({ $0.count == cols }),
               start.r >= 0, start.r < rows, start.c >= 0, start.c < cols,
               goal.r >= 0, goal.r < rows, goal.c >= 0, goal.c < cols,
               !walls[start.r][start.c], !walls[goal.r][goal.c] else {

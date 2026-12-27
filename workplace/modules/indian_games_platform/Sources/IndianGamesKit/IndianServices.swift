@@ -30,7 +30,7 @@ public final class DailyPlayQuotaManager: @unchecked Sendable {
         if entry.tier == .paid { return 0 }
         DailyQuotaLock.shared.lock.lock()
         defer { DailyQuotaLock.shared.lock.unlock() }
-        let used = loadCounts()[key(puzzleID: entry.id, date: date), default: 0]
+        let used = loadCounts(on: date)[key(puzzleID: entry.id, date: date), default: 0]
         return max(0, Self.freeDailyLimitPerGame - used)
     }
 
@@ -41,7 +41,7 @@ public final class DailyPlayQuotaManager: @unchecked Sendable {
         DailyQuotaLock.shared.lock.lock()
         defer { DailyQuotaLock.shared.lock.unlock() }
         let k = key(puzzleID: entry.id, date: date)
-        var counts = loadCounts()
+        var counts = loadCounts(on: date)
         let used = counts[k, default: 0]
         guard used < Self.freeDailyLimitPerGame else { return false }
         counts[k] = used + 1
@@ -56,10 +56,20 @@ public final class DailyPlayQuotaManager: @unchecked Sendable {
         consumePlay(for: entry, entitlement: entitlement, on: date)
     }
 
-    private func loadCounts() -> [String: Int] {
+    private func loadCounts(on date: Date) -> [String: Int] {
         guard let data = defaults.data(forKey: storageKey),
               let counts = try? JSONDecoder().decode([String: Int].self, from: data) else { return [:] }
-        return counts
+        let earliestDay = Int(Calendar(identifier: .gregorian).startOfDay(for: date).timeIntervalSince1970)
+        let currentCounts = counts.filter { item in
+            guard let separator = item.key.firstIndex(of: ":"),
+                  let storedDay = Int(item.key[..<separator]) else { return false }
+            return storedDay >= earliestDay
+        }
+        if currentCounts.count != counts.count,
+           let prunedData = try? JSONEncoder().encode(currentCounts) {
+            defaults.set(prunedData, forKey: storageKey)
+        }
+        return currentCounts
     }
 }
 

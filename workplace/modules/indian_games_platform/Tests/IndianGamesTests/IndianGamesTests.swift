@@ -57,7 +57,12 @@ import Testing
     #expect(!quota.consumePlay(for: freeEntry, entitlement: .free, on: date))
     #expect(DailyPlayQuotaManager(defaults: defaults).remainingPlays(for: freeEntry, entitlement: .free, on: date) == 0)
     #expect(quota.remainingPlays(for: otherFreeEntry, entitlement: .free, on: date) == 3)
-    #expect(quota.remainingPlays(for: freeEntry, entitlement: .free, on: date.addingTimeInterval(86_400)) == 3)
+    let nextDate = date.addingTimeInterval(86_400)
+    #expect(quota.remainingPlays(for: freeEntry, entitlement: .free, on: nextDate) == 3)
+    #expect(quota.consumePlay(for: freeEntry, entitlement: .free, on: nextDate))
+    let storedCounts = try! JSONDecoder().decode([String: Int].self, from: defaults.data(forKey: "com.neutronbinary.varga.dailyPlayQuota.v1")!)
+    #expect(storedCounts.count == 1)
+    #expect(storedCounts.values.first == 1)
     #expect(quota.consumePlay(for: freeEntry, entitlement: .pro, on: date))
 }
 

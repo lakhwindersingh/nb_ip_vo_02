@@ -350,6 +350,48 @@ struct LexiconMainTabView: View {
                     Button("Upgrade to Pro") { access.upgradeToPro() }
                     Button("Restore Purchases") { access.restorePurchases() }
                 }
+                Section("Privacy & Disclaimers") {
+                    NavigationLink {
+                        LexiconPrivacyAndDisclaimersView()
+                    } label: {
+                        Label("Privacy Policy & Legal Disclaimers", systemImage: "lock.shield.fill")
+                            .font(.body.weight(.medium))
+                    }
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            Text("100% On-Device & Zero Telemetry")
+                                .font(.footnote.weight(.medium))
+                        }
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            Text("COPPA & Family-Safe: No Ads or Tracking")
+                                .font(.footnote.weight(.medium))
+                        }
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            Text("Clean-Room Independent: No NYT or Hasbro Affiliation")
+                                .font(.footnote.weight(.medium))
+                        }
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
+                            Text("Recreational Play: Non-Medical Entertainment")
+                                .font(.footnote.weight(.medium))
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                Section("About LexiconForge") {
+                    LabeledContent("Version", value: "2.1.0")
+                    LabeledContent("Game Catalog", value: "25 Original Word Games")
+                    LabeledContent("Engine", value: "Neutron Binary Percipience")
+                    LabeledContent("Accessibility", value: "ADA WCAG 2.1 AAA • High Contrast")
+                }
             }
             .navigationTitle("Settings & ADA")
         }

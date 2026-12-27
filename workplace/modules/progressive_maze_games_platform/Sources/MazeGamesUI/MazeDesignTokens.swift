@@ -338,22 +338,30 @@ public struct MazeTokenView: View {
 
 public struct MazeResponsiveBoardModifier: ViewModifier {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     public var maxWidth: CGFloat
 
-    public init(maxWidth: CGFloat = 560) {
+    public init(maxWidth: CGFloat = 680) {
         self.maxWidth = maxWidth
     }
 
     public func body(content: Content) -> some View {
-        let cap: CGFloat = horizontalSizeClass == .regular ? min(maxWidth, 600) : 520
+        let cap: CGFloat = if verticalSizeClass == .compact {
+            min(maxWidth, 440)
+        } else if horizontalSizeClass == .regular {
+            min(maxWidth, 680)
+        } else {
+            min(maxWidth, 520)
+        }
         content
+            .aspectRatio(1, contentMode: .fit)
             .frame(maxWidth: cap)
             .frame(maxWidth: .infinity)
     }
 }
 
 public extension View {
-    func mazeResponsiveBoard(maxWidth: CGFloat = 560) -> some View {
+    func mazeResponsiveBoard(maxWidth: CGFloat = 680) -> some View {
         modifier(MazeResponsiveBoardModifier(maxWidth: maxWidth))
     }
 }

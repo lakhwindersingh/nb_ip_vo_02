@@ -241,4 +241,36 @@ struct MazeGamesTests {
         _ = net.hop(to: 2) // purge -25
         #expect(net.tracePercent >= 0 && net.tracePercent <= 100)
     }
+
+    @Test("Campaigns add ten advanced stages with stronger stage scaling")
+    func advancedCampaignProgression() {
+        for entry in MazeCatalog.shared.allGames {
+            #expect(entry.maxCampaignLevels >= 20)
+        }
+
+        #expect(CameraShiftState.make(stage: 20).rows > CameraShiftState.make(stage: 10).rows)
+        #expect(SlidingRoomsState.make(stage: 11).gridSize > SlidingRoomsState.make(stage: 10).gridSize)
+        #expect(MultiFloorCitadelState.make(stage: 20).gridSize > MultiFloorCitadelState.make(stage: 10).gridSize)
+        #expect(BlindEchoState.make(stage: 20).gridSize > BlindEchoState.make(stage: 10).gridSize)
+        #expect(CardLabyrinthState.make(stage: 20).sentinels.count > CardLabyrinthState.make(stage: 10).sentinels.count)
+        #expect(TimingSteps3DState.make(stage: 20).stage == 20)
+        #expect(TilePainterState.make(stage: 20).stage == 20)
+        #expect(TilePainterState.make(stage: 20).gridSize > TilePainterState.make(stage: 10).gridSize)
+        #expect(NodeIntrusionState.make(stage: 20).tracePercent > NodeIntrusionState.make(stage: 10).tracePercent)
+
+        var earlyWave = MazeForgeTDState.make(stage: 10)
+        var advancedWave = MazeForgeTDState.make(stage: 20)
+        earlyWave.startWave()
+        advancedWave.startWave()
+        #expect(advancedWave.enemies.count > earlyWave.enemies.count)
+        #expect((advancedWave.enemies.first?.hp ?? 0) > (earlyWave.enemies.first?.hp ?? 0))
+        #expect(ArenaSpellBrawlState.make(stage: 20).targetScore > ArenaSpellBrawlState.make(stage: 10).targetScore)
+
+        let earlySwarm = SwarmTideState.make(stage: 10)
+        let advancedSwarm = SwarmTideState.make(stage: 20)
+        let particleCoords = advancedSwarm.particles.map { GridCoord($0.r, $0.c) }
+        #expect(advancedSwarm.enemyCount > earlySwarm.enemyCount)
+        #expect(Set(particleCoords).count == particleCoords.count)
+        #expect(!advancedSwarm.walls[advancedSwarm.playerBeacon.r][advancedSwarm.playerBeacon.c])
+    }
 }

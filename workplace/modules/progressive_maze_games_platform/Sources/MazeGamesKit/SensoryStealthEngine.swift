@@ -51,7 +51,7 @@ public struct AcousticStalkerState: Codable, Sendable {
         guard advanced else { return false }
         moves += 1
 
-        let radius = isSprinting ? 4 : 1
+        let radius = isSprinting ? 4 + min(2, max(0, stage - 10) / 5) : 1
         lastNoiseOrigin = player
         lastNoiseRadius = radius
         if player.manhattan(to: stalker) <= radius {
@@ -92,8 +92,8 @@ public struct BlindEchoState: Codable, Sendable {
     public var won: Bool = false
 
     public static func make(stage: Int, seed: UInt64 = 707) -> BlindEchoState {
-        let n = min(8, 5 + stage / 3)
-        let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 7121, extraOpenings: 2)
+        let n = min(10, 5 + stage / 3)
+        let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 7121, extraOpenings: max(1, 2 - stage / 12))
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 131)
         var start = GridCoord(0, 0)
         // Random open start away from exit after stage 1
@@ -145,7 +145,7 @@ public struct FlashMemoryState: Codable, Sendable {
     public var lost: Bool = false
 
     public static func make(stage: Int, seed: UInt64 = 808) -> FlashMemoryState {
-        let n = min(9, 6 + stage / 3)
+        let n = min(10, 6 + stage / 3)
         let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 8219, extraOpenings: 4)
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 337)
         let safePath = Set(MazePathfinder.shortestPath(walls: walls, from: GridCoord(0, 0), to: GridCoord(n - 1, n - 1)) ?? [])
@@ -153,7 +153,8 @@ public struct FlashMemoryState: Codable, Sendable {
         for r in 0..<n {
             for c in 0..<n where !walls[r][c] {
                 let g = GridCoord(r, c)
-                if !safePath.contains(g) && g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: 4) == 0 {
+                let trapOdds = max(3, 4 - max(0, stage - 10) / 8)
+                if !safePath.contains(g) && g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: trapOdds) == 0 {
                     traps.insert(g)
                 }
             }
@@ -192,9 +193,15 @@ public struct WhiteOutHiddenState: Codable, Sendable {
     public var won: Bool = false
 
     public static func make(stage: Int, seed: UInt64 = 909) -> WhiteOutHiddenState {
-        let n = min(9, 6 + stage / 3)
-        let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 9311, extraOpenings: 3)
-        return WhiteOutHiddenState(stage: stage, gridSize: n, walls: walls, exit: GridCoord(n - 1, n - 1))
+        let n = min(10, 6 + stage / 3)
+        let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 9311, extraOpenings: max(1, 3 - stage / 10))
+        return WhiteOutHiddenState(
+            stage: stage,
+            gridSize: n,
+            walls: walls,
+            sonarPingsLeft: stage >= 18 ? 2 : 3,
+            exit: GridCoord(n - 1, n - 1)
+        )
     }
 
     @discardableResult
@@ -251,7 +258,8 @@ public struct TorchRadiusState: Codable, Sendable {
         for r in 0..<n {
             for c in 0..<n where !walls[r][c] {
                 let g = GridCoord(r, c)
-                if g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: 6) == 0 {
+                let emberOdds = 6 + max(0, stage - 10) / 4
+                if g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: emberOdds) == 0 {
                     embers.insert(g)
                 }
             }
@@ -309,7 +317,7 @@ public struct GuardConesState: Codable, Sendable {
         let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 5237, extraOpenings: 5)
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 677)
         var guards: [GuardPatrol] = []
-        let targetCount = min(4, 2 + stage / 4)
+        let targetCount = min(5, 2 + stage / 4)
         for _ in 0..<30 where guards.count < targetCount {
             let r = 2 + rng.nextInt(upperBound: max(1, n - 2))
             let c = 2 + rng.nextInt(upperBound: max(1, n - 2))
@@ -322,11 +330,12 @@ public struct GuardConesState: Codable, Sendable {
         return GuardConesState(stage: stage, gridSize: n, walls: walls, guards: guards, exit: GridCoord(n - 1, n - 1))
     }
 
-    /// Computes wall-occluded vision tiles up to 3 tiles ahead of every guard.
+    /// Computes wall-occluded vision tiles up to five tiles ahead of advanced-stage guards.
     public func visionTiles() -> Set<GridCoord> {
         var visible = Set<GridCoord>()
+        let visionRange = min(5, 3 + max(0, stage - 10) / 6)
         for g in guards {
-            for dist in 1...3 {
+            for dist in 1...visionRange {
                 let probe = GridCoord(g.coord.r + g.facing.dr * dist, g.coord.c + g.facing.dc * dist)
                 guard probe.r >= 0, probe.r < gridSize, probe.c >= 0, probe.c < gridSize, !walls[probe.r][probe.c] else {
                     break // occluded by solid wall

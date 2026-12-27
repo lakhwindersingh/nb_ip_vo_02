@@ -80,7 +80,8 @@ public struct MazeForgeTDState: Codable, Sendable {
     public mutating func startWave() {
         guard !won, !lost, enemies.isEmpty else { return }
         let count = 3 + wave + stage / 2
-        enemies = (0..<count).map { ForgeEnemy(id: $0 + wave * 100, pathIndex: -$0, hp: 2 + wave / 2) }
+        let stageArmor = max(0, stage - 10) / 10
+        enemies = (0..<count).map { ForgeEnemy(id: $0 + wave * 100, pathIndex: -$0, hp: 2 + wave / 2 + stageArmor) }
     }
 
     public mutating func stepWaveTick() {
@@ -123,7 +124,7 @@ public struct MazeForgeTDState: Codable, Sendable {
     }
 }
 
-// MARK: - 18. Tile Painter (15-Level Full-Board Hamiltonian Flip + Undo)
+// MARK: - 18. Tile Painter (25-Stage Full-Board Hamiltonian Flip + Undo)
 
 public struct TilePainterState: Codable, Sendable {
     public var stage: Int
@@ -138,8 +139,8 @@ public struct TilePainterState: Codable, Sendable {
 
     public static func make(stage: Int) -> TilePainterState {
         // Guaranteed Hamiltonian-solvable progressive room layouts (serpentine carve from (0,0))
-        let clampedStage = min(15, max(1, stage))
-        let n = clampedStage <= 5 ? 4 : (clampedStage <= 10 ? 5 : 6)
+        let clampedStage = max(1, stage)
+        let n = clampedStage <= 5 ? 4 : (clampedStage <= 10 ? 5 : (clampedStage <= 15 ? 6 : (clampedStage <= 20 ? 7 : 8)))
         var walls = Array(repeating: Array(repeating: true, count: n), count: n)
         // Carve a guaranteed connected single-stroke path spanning >= 65% of the grid
         var cursor = GridCoord(0, 0)
@@ -248,7 +249,7 @@ public struct NodeIntrusionState: Codable, Sendable {
             stage: stage,
             nodes: nodes,
             adjacency: adj,
-            tracePercent: min(30, (stage - 1) * 5),
+            tracePercent: min(30, max(0, (stage - 1) * 5)) + min(10, max(0, stage - 10)),
             vaultsRemaining: 2
         )
     }
@@ -258,7 +259,7 @@ public struct NodeIntrusionState: Codable, Sendable {
         guard !won, !lost, adjacency[playerNode].contains(target) else { return false }
         playerNode = target
         moves += 1
-        let baseStepTrace = 8 + min(8, stage)
+        let baseStepTrace = 8 + min(8, max(1, stage)) + min(4, max(0, stage - 10))
         var nextTrace = tracePercent + baseStepTrace
 
         if !nodes[target].breached {
@@ -325,6 +326,7 @@ public struct ArenaSpellBrawlState: Codable, Sendable {
             walls: walls,
             actors: actors,
             chests: chests,
+            targetScore: 5 + max(0, stage - 10) / 5,
             passAndPlay: passAndPlay,
             rng: MazeSeedRNG(seed: seed &+ UInt64(stage))
         )

@@ -68,7 +68,7 @@ public struct MazeGameEntry: Identifiable, Hashable, Codable, Sendable {
         summary: String,
         tier: MazeTier,
         viewpoint: MazeViewpointMode = .topDownOrthographic,
-        maxCampaignLevels: Int = 10,
+        maxCampaignLevels: Int = 20,
         touchMechanism: String,
         boundaryRule: String,
         howToPlay: [String],
@@ -115,7 +115,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Curved Poincaré-disk corridors & treasure lands",
                 summary: "Traverse a non-Euclidean hyperbolic tiling where straight paths branch exponentially. Collect golden relics while evading sapphire hunters as deeper lands unlock.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap any adjacent heptagon/triangle vertex or swipe in its direction (18 pt dead-zone).",
                 boundaryRule: "Poincaré disk coordinates clamp to |z| < 0.98 after each Möbius recenter so rounding drift never warps tiles.",
                 howToPlay: [
@@ -136,7 +136,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Shifting the viewport physically rearranges walls",
                 summary: "Moving the camera lens shifts linked stone monoliths across the floor. Align corridors with the camera pad before stepping through.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Separated Hero Tap/Swipe vs. dedicated Camera Shift Pad (plus optional 2-finger pan) so hero moves never trigger accidental camera shifts.",
                 boundaryRule: "1-tile safe corridor invariant: shifts that would superimpose a solid wall onto your Explorer are safely blocked with haptic feedback.",
                 howToPlay: [
@@ -155,9 +155,9 @@ public final class MazeCatalog: Sendable {
                 pillar: .shiftingGeometry,
                 inspiration: "Maze of the Mini-taur-inspired sliding chamber labyrinth",
                 tagline: "Slide and rotate modular rooms around you",
-                summary: "Rearrange 3×3 or 4×4 labyrinth room tiles by sliding them into the empty slot and rotating chambers 90° while navigating inside.",
+                summary: "Rearrange 3×3, 4×4, and 5×5 labyrinth room tiles by sliding them into the empty slot and rotating chambers 90° while navigating inside.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap or drag a room adjacent to the empty slot to slide magnetically; tap the room's dedicated Rotate 90° badge to turn without mis-slides.",
                 boundaryRule: "You cannot slide the Exit room away if it seals the final door unreachable, and the room containing your Explorer moves with you safely inside.",
                 howToPlay: [
@@ -179,7 +179,7 @@ public final class MazeCatalog: Sendable {
                 summary: "Ascend a stacked 3-floor isometric citadel where toggling rune switches on Floor 1 flips wall polarity and stairs on Floors 2 and 3.",
                 tier: .paid,
                 viewpoint: .isometricThreeQuarter,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Tap adjacent isometric cells to step; tap Floor Tabs (F1/F2/F3) to inspect or climb linked stairwells.",
                 boundaryRule: "Polarity toggles are blocked or teleport-guarded if you are standing on an active bridge; stairs always retain bidirectional return.",
                 howToPlay: [
@@ -200,7 +200,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Walls phase open & seal on rhythmic step cycles",
                 summary: "Phase walls cycle open and closed every 2–3 steps. Plan rhythmic routes through living stone before corridors seal behind you.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap adjacent tile or Hold/Wait button (≥ 44 pt) to advance the phase beat cleanly without accidental slides.",
                 boundaryRule: "Phase walls warning-pulse 1 turn before closing and never close onto an occupied cell.",
                 howToPlay: [
@@ -223,7 +223,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Silent tiptoe vs. loud sprint against a blind hunter",
                 summary: "A fast sapphire stalker hunts strictly by sound rings. Toggle between Silent Tiptoe (1 tile) and Sprint (2 tiles, loud noise ring) to survive.",
                 tier: .free,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Prominent Sprint / Tiptoe stance toggle + Tap-Adjacent or Dead-Zoned Swipe movement.",
                 boundaryRule: "Stalker only hears footprints whose noise Manhattan distance reaches its ear radius; staying silent in an alcove decays its alert level.",
                 howToPlay: [
@@ -244,7 +244,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Navigate unseen corridors using stereo echo & haptics",
                 summary: "Your avatar's exact tile is hidden on the blank grid. Tap directions, count steps, and read stereo audio + CoreHaptics wall echoes to deduce where you are.",
                 tier: .free,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Large D-Pad Compass + Echo Ping button + optional Reveal Peek (costs 1 hint) for touch accessibility.",
                 boundaryRule: "Bumping a wall emits a low thud and haptic tap without moving you; open steps emit clean chimes and increment the confirmed step log.",
                 howToPlay: [
@@ -265,7 +265,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Memorize the brief flash before pitch darkness falls",
                 summary: "The entire maze, exit, and spike traps illuminate briefly at the start, then plunge into total darkness while you race the countdown.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Responsive tap-adjacent or swipe movement after flash timer completes; dedicated Peek Flash (Hint) re-lights for 1s.",
                 boundaryRule: "Stepping on a hidden spike trap deducts 1 shield (max 3) and flashes your local 3×3 neighborhood briefly so you aren't softlocked.",
                 howToPlay: [
@@ -286,7 +286,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Walls reveal only when probed or bumped",
                 summary: "Enter an apparently empty white/obsidian chamber where invisible walls only materialize as you touch them or fire limited Sonar Probes.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap adjacent tile to probe & step, plus a Sonar Ping toggle that reveals a 3×3 patch safely.",
                 boundaryRule: "Discovered walls remain permanently etched on the canvas; bumping an invisible wall never forfeits a turn unless Sonar charges are exhausted.",
                 howToPlay: [
@@ -307,7 +307,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Shrinking lantern radius fueled by scattered embers",
                 summary: "Explore near-total darkness with a tiny 1–2 tile visibility halo. Gather glowing golden embers to keep your lantern radius alive.",
                 tier: .paid,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap any illuminated adjacent cell or swipe smoothly; visited breadcrumbs stay faintly sketched.",
                 boundaryRule: "Lantern radius never drops below 1 adjacent tile so you are never completely blinded or softlocked.",
                 howToPlay: [
@@ -328,7 +328,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Slip past wall-occluded sapphire guard vision cones",
                 summary: "Patrolling guards sweep 3-tile raycast vision cones blocked by maze walls. Hide behind corners and time your dashes.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap adjacent cell or Wait 1 Turn button (≥ 44 pt) to let a guard pivot away.",
                 boundaryRule: "Vision cones use strict Bresenham wall-occlusion: solid walls always block guard sightlines cleanly.",
                 howToPlay: [
@@ -351,7 +351,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Steer 120 fluid particles to engulf rival swarms",
                 summary: "Instead of steering a single hero, place a persistent Golden Beacon so your liquid swarm flows around maze walls to surround and convert rival Sapphire/Emerald armies.",
                 tier: .free,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Tap or drag anywhere on the maze to relocate your Persistent Gold Beacon — lifting your finger keeps the beacon locked.",
                 boundaryRule: "Total particle conservation invariant holds across every simulation tick; converted particles swap team ownership smoothly without disappearing.",
                 howToPlay: [
@@ -372,7 +372,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Navigate & phase walls using a tactical 4-card hand",
                 summary: "Each turn draw from a tactical deck (`Step`, `Dash 2`, `Phase Wall`, `Ward Shield`, `Swap`). Choose cards and target directions to outwit roaming sentinels.",
                 tier: .free,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Tap a Card in the bottom dock to highlight legal target tiles on the board, then tap a highlighted tile to play.",
                 boundaryRule: "If no drawn card has a legal move, an Emergency Step 1 card auto-refills so you can never softlock.",
                 howToPlay: [
@@ -391,10 +391,10 @@ public final class MazeCatalog: Sendable {
                 pillar: .physicsFluid,
                 inspiration: "Maze 3D-inspired timing-bar 10-level turn campaign",
                 tagline: "Nail the timing bar to earn steps past always-on traps",
-                summary: "A 10-level isometric campaign where a precision timing meter replaces dice rolls. Nail the gold sweet spot for 3 steps—miss into red and traps advance!",
+                summary: "A 20-stage isometric campaign where a precision timing meter replaces dice rolls. Nail the gold sweet spot for 3 steps—miss into red and traps advance!",
                 tier: .paid,
                 viewpoint: .isometricThreeQuarter,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Full-width ≥ 56 pt bottom STOP button synchronized with CADisplayLink, plus tap-adjacent step execution.",
                 boundaryRule: "Earned steps clamp strictly to [1, 3]; rhythmic floor spikes toggle deterministically at turn end.",
                 howToPlay: [
@@ -415,7 +415,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Tilt the board via calibrated sensor or virtual gimbal",
                 summary: "Roll a gleaming Gold Sphere through wooden/marble bumpers and open pitfalls by tilting the maze board cleanly.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Dual-input: Drag-to-Tilt Virtual Gimbal Pad (glitch-free default) OR optional CoreMotion Accelerometer with 1-tap Calibrate Neutral Angle.",
                 boundaryRule: "4× physics sub-stepping prevents high-speed wall tunneling; pitfalls trigger only when ball center passes within 0.65 × radius (forgiving rim grazing).",
                 howToPlay: [
@@ -436,7 +436,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Slide on ice and shove crystal blocks to crush foes",
                 summary: "Your explorer glides until hitting a solid wall or ice block. Shove heavy ice cubes down corridors to pin and crush patrolling frost beasts.",
                 tier: .free,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap directional arrow or swipe to glide cleanly; pushing directly against an adjacent ice block launches it across the lane.",
                 boundaryRule: "Crushing occurs only when a sliding ice block pins an enemy against a solid wall/boundary; Exit unlocks only once all patrol enemies are crushed.",
                 howToPlay: [
@@ -459,7 +459,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Draw winding walls to route waves past your towers",
                 summary: "Invert traditional maze running: sculpt maze walls and place defensive towers so sapphire waves walk the longest winding gauntlet before reaching your Core.",
                 tier: .free,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Explicit segmented Mode Toggle (Wall / Erase / Tower) prevents mis-taps when tapping grid cells.",
                 boundaryRule: "Anti-blockade A* invariant: wall placements that would sever every path from Spawn to Core are rejected immediately with a toast.",
                 howToPlay: [
@@ -478,9 +478,9 @@ public final class MazeCatalog: Sendable {
                 pillar: .builderBrawl,
                 inspiration: "Tilez-inspired full-board tile conversion puzzle",
                 tagline: "Paint every corridor tile gold without trapping yourself",
-                summary: "A 15-level precision puzzle where every step flips floor tiles gold. Paint 100% of walkable tiles without sealing off unvisited pockets.",
+                summary: "A 25-stage precision puzzle where every step flips floor tiles gold. Paint 100% of walkable tiles without sealing off unvisited pockets.",
                 tier: .free,
-                maxCampaignLevels: 15,
+                maxCampaignLevels: 25,
                 touchMechanism: "Tap adjacent tile or swipe + unlimited single-step Undo & dead-end warning indicator.",
                 boundaryRule: "Already-painted tiles become impassable (strict Hamiltonian cover) or cost an Undo step; Undo restores exact prior board.",
                 howToPlay: [
@@ -501,7 +501,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Breach data servers before security trace hits 100%",
                 summary: "Navigate a cyber-network graph of nodes, ICE firewalls, and scrubbers. Breach all Data Vaults and reach Exfil before the Trace Meter reaches 100%.",
                 tier: .paid,
-                maxCampaignLevels: 12,
+                maxCampaignLevels: 22,
                 touchMechanism: "Tap any linked network node directly; tap Purge Trace nodes to drop detection by 25%.",
                 boundaryRule: "Trace meter clamps strictly to [0, 100]; reaching all vaults unlocks the Exfil node automatically.",
                 howToPlay: [
@@ -522,7 +522,7 @@ public final class MazeCatalog: Sendable {
                 tagline: "Race 2–3 rivals for gold while dropping sabotage spells",
                 summary: "A fast 2–3 player competitive maze arena (AI bots or Pass & Play) where rivals sprint for popping Gold Chests and cast Wall Drop, Swap, or Slow spells.",
                 tier: .free,
-                maxCampaignLevels: 10,
+                maxCampaignLevels: 20,
                 touchMechanism: "Tap adjacent tile to move + compact 3-spell bottom bar (Drop Wall / Slow Rival / Magnet) with big ≥ 44 pt buttons.",
                 boundaryRule: "Temporary Wall Drop spells expire after 3 turns and cannot spawn directly on top of any actor or seal the last chest.",
                 howToPlay: [

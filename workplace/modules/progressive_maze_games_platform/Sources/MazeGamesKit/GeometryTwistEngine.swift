@@ -85,11 +85,12 @@ public struct HyperbolicMazeState: Codable, Sendable {
 
         var relicCandidates = Array(8..<22)
         rng.shuffle(&relicCandidates)
-        let target = min(5, 2 + stage / 2)
+        let target = min(6, 2 + stage / 2)
         let relics = Set(relicCandidates.prefix(target + 1))
         let portal = relicCandidates.last ?? 21
-        let hunterCount = min(3, 1 + (stage - 1) / 3)
-        let hunters = Array(relicCandidates.dropFirst(target).prefix(hunterCount))
+        let hunterCount = min(4, 1 + (stage - 1) / 3)
+        let occupiedGoals = relics.union([portal])
+        let hunters = Array(relicCandidates.filter { !occupiedGoals.contains($0) }.prefix(hunterCount))
 
         return HyperbolicMazeState(
             stage: stage,
@@ -175,20 +176,22 @@ public struct CameraShiftState: Codable, Sendable {
     public var lastRejectedReason: String?
 
     public static func make(stage: Int, seed: UInt64 = 202) -> CameraShiftState {
-        let size = min(9, 6 + stage / 3)
+        let size = min(10, 6 + stage / 3)
         let walls = MazePathfinder.generateMaze(rows: size, cols: size, seed: seed &+ UInt64(stage) &* 3571, extraOpenings: 3)
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 991)
         let start = GridCoord(0, 0)
         let goal = GridCoord(size - 1, size - 1)
+        let protectedRoute = Set(MazePathfinder.shortestPath(walls: walls, from: start, to: goal) ?? [])
+        let linkedBlockOdds = max(3, 6 - stage / 5)
         var linked = Set<GridCoord>()
         for r in 1..<(size - 1) {
             for c in 1..<(size - 1) {
-                if !walls[r][c] && GridCoord(r, c) != start && GridCoord(r, c) != goal && rng.nextInt(upperBound: 6) == 0 {
-                    linked.insert(GridCoord(r, c))
+                let coord = GridCoord(r, c)
+                if !walls[r][c] && !protectedRoute.contains(coord) && rng.nextInt(upperBound: linkedBlockOdds) == 0 {
+                    linked.insert(coord)
                 }
             }
         }
-        if linked.isEmpty { linked.insert(GridCoord(size / 2, size / 2)) }
         return CameraShiftState(
             stage: stage,
             rows: size,
@@ -272,7 +275,7 @@ public struct SlidingRoomsState: Codable, Sendable {
     public var lastNotice: String?
 
     public static func make(stage: Int, seed: UInt64 = 303) -> SlidingRoomsState {
-        let n = stage >= 6 ? 4 : 3
+        let n = stage <= 5 ? 3 : (stage <= 10 ? 4 : 5)
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 4211)
         var grid: [[RoomTile?]] = Array(repeating: Array(repeating: nil, count: n), count: n)
         var nextID = 1
@@ -382,7 +385,7 @@ public struct MultiFloorCitadelState: Codable, Sendable {
     public var won: Bool = false
 
     public static func make(stage: Int, seed: UInt64 = 404) -> MultiFloorCitadelState {
-        let n = 6
+        let n = min(9, 6 + max(0, stage - 10) / 4)
         var floors: [[[Bool]]] = []
         for f in 0..<3 {
             floors.append(MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage * 10 + f), extraOpenings: 3))
@@ -476,10 +479,11 @@ public struct MorphingLabyrinthState: Codable, Sendable {
         let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 5119, extraOpenings: 4)
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 8191)
         var gates: [GridCoord: Int] = [:]
+        let gateOdds = max(3, 5 - stage / 8)
         for r in 0..<n {
             for c in 0..<n where !walls[r][c] {
                 let g = GridCoord(r, c)
-                if g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: 5) == 0 {
+                if g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: gateOdds) == 0 {
                     gates[g] = rng.nextInt(upperBound: 2) == 0 ? 2 : 3
                 }
             }

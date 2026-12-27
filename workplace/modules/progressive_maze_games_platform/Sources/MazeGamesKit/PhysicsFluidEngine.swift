@@ -37,7 +37,9 @@ public struct SwarmTideState: Codable, Sendable {
             parts.append(SwarmParticle(r: coord.r, c: coord.c, team: 0, hp: 3))
         }
         let enemyTeam = stage >= 4 ? 2 : 1
-        for (idx, coord) in openCells.suffix(32).enumerated() {
+        let advancedOpponents = min(10, max(0, stage - 10))
+        let enemyCount = min(32 + advancedOpponents * 2, max(0, openCells.count - 36))
+        for (idx, coord) in openCells.dropFirst(36).suffix(enemyCount).enumerated() {
             let team = (stage >= 4 && idx % 2 == 0) ? 2 : enemyTeam
             parts.append(SwarmParticle(r: coord.r, c: coord.c, team: team, hp: 3))
         }
@@ -45,8 +47,8 @@ public struct SwarmTideState: Codable, Sendable {
             stage: stage,
             gridSize: n,
             walls: walls,
-            playerBeacon: GridCoord(n / 2, n / 2),
-            enemyBeacon: GridCoord(1, n - 2),
+            playerBeacon: openCells.first ?? GridCoord(0, 0),
+            enemyBeacon: openCells.last ?? GridCoord(n - 1, n - 1),
             particles: parts
         )
     }
@@ -146,10 +148,17 @@ public struct CardLabyrinthState: Codable, Sendable {
     private var rng: MazeSeedRNG
 
     public static func make(stage: Int, seed: UInt64 = 1313) -> CardLabyrinthState {
-        let n = min(9, 6 + stage / 3)
-        let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 4129, extraOpenings: 4)
-        let rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 97)
-        let sentinel = GridCoord(n / 2, n / 2)
+        let n = min(10, 6 + stage / 3)
+        let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 4129, extraOpenings: max(2, 4 - stage / 12))
+        var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 97)
+        var sentinelCandidates = (1..<(n - 1)).flatMap { r in
+            (1..<(n - 1)).compactMap { c -> GridCoord? in
+                !walls[r][c] ? GridCoord(r, c) : nil
+            }
+        }
+        rng.shuffle(&sentinelCandidates)
+        let sentinelCount = min(3, 1 + max(0, stage - 10) / 5)
+        let sentinels = Array(sentinelCandidates.prefix(sentinelCount))
         return CardLabyrinthState(
             stage: stage,
             gridSize: n,
@@ -157,7 +166,7 @@ public struct CardLabyrinthState: Codable, Sendable {
             hand: [.step, .dash, .phaseWall, .wardShield],
             selectedCardIndex: 0,
             exit: GridCoord(n - 1, n - 1),
-            sentinels: [sentinel],
+            sentinels: sentinels,
             rng: rng
         )
     }
@@ -218,7 +227,7 @@ public struct CardLabyrinthState: Codable, Sendable {
             return true
         }
         // Sentinels advance 1 step toward player every 2 turns
-        if moves.isMultiple(of: 2) {
+        if moves.isMultiple(of: stage >= 15 ? 1 : 2) {
             for sIdx in sentinels.indices {
                 if let path = MazePathfinder.shortestPath(walls: walls, from: sentinels[sIdx], to: player), path.count > 1 {
                     sentinels[sIdx] = path[1]
@@ -254,19 +263,20 @@ public struct TimingSteps3DState: Codable, Sendable {
     public var lost: Bool = false
 
     public static func make(stage: Int, seed: UInt64 = 1414) -> TimingSteps3DState {
-        let n = 7
+        let n = min(10, 7 + max(0, stage - 10) / 5)
         let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 6311, extraOpenings: 3)
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 199)
         var traps = Set<GridCoord>()
         for r in 0..<n {
             for c in 0..<n where !walls[r][c] {
                 let g = GridCoord(r, c)
-                if g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: 5) == 0 {
+                let trapOdds = max(3, 5 - max(0, stage - 10) / 4)
+                if g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: trapOdds) == 0 {
                     traps.insert(g)
                 }
             }
         }
-        return TimingSteps3DState(stage: min(10, max(1, stage)), gridSize: n, walls: walls, traps: traps, exit: GridCoord(n - 1, n - 1))
+        return TimingSteps3DState(stage: max(1, stage), gridSize: n, walls: walls, traps: traps, exit: GridCoord(n - 1, n - 1))
     }
 
     /// Evaluates normalized bar cursor [0, 1] into clamped movement steps [1, 3].
@@ -274,10 +284,13 @@ public struct TimingSteps3DState: Codable, Sendable {
     public mutating func stopTimingBar(at normalizedPosition: Double) -> Int {
         guard !won, !lost, stepsRemaining == 0 else { return stepsRemaining }
         let distFromCenter = abs(normalizedPosition - 0.5)
+        let advancedStages = max(0, stage - 10)
+        let sweetSpot = max(0.06, 0.12 - Double(advancedStages) * 0.006)
+        let outerBand = max(sweetSpot + 0.1, 0.28 - Double(advancedStages) * 0.01)
         let granted: Int
-        if distFromCenter <= 0.12 {
+        if distFromCenter <= sweetSpot {
             granted = 3
-        } else if distFromCenter <= 0.28 {
+        } else if distFromCenter <= outerBand {
             granted = 2
         } else {
             granted = 1
@@ -331,7 +344,7 @@ public struct TiltBallMazeState: Codable, Sendable {
     public var lost: Bool = false
 
     public static func make(stage: Int, seed: UInt64 = 1515) -> TiltBallMazeState {
-        let n = 7
+        let n = min(9, 7 + max(0, stage - 10) / 5)
         let walls = MazePathfinder.generateMaze(rows: n, cols: n, seed: seed &+ UInt64(stage) &* 7411, extraOpenings: 3)
         let safe = Set(MazePathfinder.shortestPath(walls: walls, from: GridCoord(0, 0), to: GridCoord(n - 1, n - 1)) ?? [])
         var rng = MazeSeedRNG(seed: seed &+ UInt64(stage) &* 443)
@@ -339,7 +352,8 @@ public struct TiltBallMazeState: Codable, Sendable {
         for r in 0..<n {
             for c in 0..<n where !walls[r][c] {
                 let g = GridCoord(r, c)
-                if !safe.contains(g) && g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: 5) == 0 {
+                let pitOdds = max(3, 5 - max(0, stage - 10) / 5)
+                if !safe.contains(g) && g != GridCoord(0, 0) && g != GridCoord(n - 1, n - 1) && rng.nextInt(upperBound: pitOdds) == 0 {
                     pits.insert(g)
                 }
             }
@@ -455,13 +469,18 @@ public struct IceBlockPushState: Codable, Sendable {
         let enemy2 = GridCoord(n - 1, 3)
         walls[enemy.r][enemy.c] = false
         walls[enemy2.r][enemy2.c] = false
+        let block3 = GridCoord(n - 2, 1)
+        let enemy3 = GridCoord(n - 2, n - 1)
+        if stage >= 11 {
+            for c in 1..<n { walls[n - 2][c] = false }
+        }
 
         return IceBlockPushState(
             stage: stage,
             gridSize: n,
             walls: walls,
-            blocks: [block, block2],
-            enemies: stage >= 3 ? [enemy, enemy2] : [enemy],
+            blocks: stage >= 11 ? [block, block2, block3] : [block, block2],
+            enemies: stage >= 11 ? [enemy, enemy2, enemy3] : (stage >= 3 ? [enemy, enemy2] : [enemy]),
             exit: GridCoord(n - 1, n - 1)
         )
     }

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "Tile_compass_word_maze.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

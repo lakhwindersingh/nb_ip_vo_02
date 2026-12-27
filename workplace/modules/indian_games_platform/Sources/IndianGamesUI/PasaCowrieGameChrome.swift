@@ -162,22 +162,24 @@ public struct PasaCowrieTopDownPeg: View {
 
 public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
     public let maxWidth: CGFloat
+    public let aspectRatio: CGFloat
 
-    public init(maxWidth: CGFloat = 640) {
+    public init(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1) {
         self.maxWidth = maxWidth
+        self.aspectRatio = aspectRatio.isFinite && aspectRatio > 0 ? aspectRatio : 1
     }
 
     public func body(content: Content) -> some View {
         content
             .frame(maxWidth: maxWidth)
-            .aspectRatio(1, contentMode: .fit)
+            .aspectRatio(aspectRatio, contentMode: .fit)
             .frame(maxWidth: .infinity)
     }
 }
 
 public extension View {
-    func vargaResponsiveBoard(maxWidth: CGFloat = 640) -> some View {
-        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth))
+    func vargaResponsiveBoard(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1) -> some View {
+        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth, aspectRatio: aspectRatio))
     }
 
     func vargaBoardWidth(maxWidth: CGFloat = 640) -> some View {

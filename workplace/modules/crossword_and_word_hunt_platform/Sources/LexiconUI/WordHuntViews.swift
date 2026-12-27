@@ -8,6 +8,8 @@ public struct WordHuntSuiteGameView: View {
     public let initialStage: Int
     public let onResult: (Int, Bool, Int) -> Void
 
+    @State private var difficulty: LexiconDifficultyLevel
+    @State private var topic: LexiconTopicPack
     @State private var wordSearch: WordSearchState
     @State private var searchStartTap: CellCoord?
     @State private var themeWeave: ThemePathWeaveState
@@ -42,22 +44,32 @@ public struct WordHuntSuiteGameView: View {
     private var theme: LexiconBoardTheme { LexiconBoardTheme(rawValue: themeRaw) ?? .editorialIvory }
     private let secondTimer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    public init(entry: LexiconGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
+    public init(
+        entry: LexiconGameEntry,
+        initialStage: Int = 1,
+        difficulty: LexiconDifficultyLevel = .intermediate,
+        topic: LexiconTopicPack = .all,
+        onResult: @escaping (Int, Bool, Int) -> Void
+    ) {
         self.entry = entry
         self.initialStage = initialStage
         self.onResult = onResult
-        _wordSearch = State(initialValue: WordSearchState.make(stage: initialStage))
-        _themeWeave = State(initialValue: ThemePathWeaveState.make(stage: initialStage))
-        _rush = State(initialValue: AdjacentRushState.make(stage: initialStage))
-        _wheel = State(initialValue: TargetWheelState.make(stage: initialStage))
-        _ladder = State(initialValue: WordLadderState.make(stage: initialStage))
-        _ladderDraft = State(initialValue: WordLadderState.make(stage: initialStage).startWord)
-        _anagram = State(initialValue: AnagramTwistState.make(stage: initialStage))
-        _chain = State(initialValue: EndLinkChainState.make(stage: initialStage))
-        _chainDraft = State(initialValue: EndLinkChainState.make(stage: initialStage).requiredFirstLetter)
-        _passage = State(initialValue: HiddenPassageState.make(stage: initialStage))
+        _difficulty = State(initialValue: difficulty)
+        _topic = State(initialValue: topic)
+        _wordSearch = State(initialValue: WordSearchState.make(stage: initialStage, difficulty: difficulty, topic: topic))
+        _themeWeave = State(initialValue: ThemePathWeaveState.make(stage: initialStage, topic: topic))
+        _rush = State(initialValue: AdjacentRushState.make(stage: initialStage, difficulty: difficulty))
+        _wheel = State(initialValue: TargetWheelState.make(stage: initialStage, topic: topic))
+        let initLadder = WordLadderState.make(stage: initialStage)
+        _ladder = State(initialValue: initLadder)
+        _ladderDraft = State(initialValue: initLadder.startWord)
+        _anagram = State(initialValue: AnagramTwistState.make(stage: initialStage, topic: topic))
+        let initChain = EndLinkChainState.make(stage: initialStage)
+        _chain = State(initialValue: initChain)
+        _chainDraft = State(initialValue: initChain.requiredFirstLetter)
+        _passage = State(initialValue: HiddenPassageState.make(stage: initialStage, difficulty: difficulty, topic: topic))
         _perimeter = State(initialValue: PerimeterBoxState.make(stage: initialStage))
-        _echo = State(initialValue: EchoWordState.make(stage: initialStage))
+        _echo = State(initialValue: EchoWordState.make(stage: initialStage, difficulty: difficulty, topic: topic))
     }
 
     private var currentStage: Int {
@@ -99,7 +111,7 @@ public struct WordHuntSuiteGameView: View {
         default:
             if echo.won { return "Solved Secret Word '\(echo.secretWord)'!" }
             if echo.lost { return "Out of guesses — Secret was '\(echo.secretWord)'." }
-            return echo.lastNotice ?? "Deduce the 5-letter word (✓ Exact Gold, ≈ Present Sapphire)"
+            return echo.lastNotice ?? "Deduce the \(echo.wordLength)-letter word (✓ Exact Gold, ≈ Present Sapphire)"
         }
     }
 
@@ -111,6 +123,8 @@ public struct WordHuntSuiteGameView: View {
                     stage: currentStage,
                     maxStages: entry.maxStages,
                     status: currentStatus,
+                    difficulty: $difficulty,
+                    topic: $topic,
                     onPrevStage: { reload(stage: max(1, currentStage - 1)) },
                     onNextStage: { reload(stage: min(entry.maxStages, currentStage + 1)) },
                     onNew: { reload(stage: currentStage) },
@@ -118,6 +132,8 @@ public struct WordHuntSuiteGameView: View {
                     onHint: { triggerAINudge() },
                     onGuide: { showRules = true }
                 )
+                .onChange(of: difficulty) { _, _ in reload(stage: currentStage) }
+                .onChange(of: topic) { _, _ in reload(stage: currentStage) }
 
                 activeGameBody
                     .frame(maxWidth: 620)
@@ -529,16 +545,16 @@ public struct WordHuntSuiteGameView: View {
             VStack(spacing: 6) {
                 ForEach(0..<echo.maxAttempts, id: \.self) { rowIdx in
                     HStack(spacing: 6) {
-                        ForEach(0..<5, id: \.self) { colIdx in
+                        ForEach(0..<echo.wordLength, id: \.self) { colIdx in
                             let submittedRow = rowIdx < echo.rows.count ? echo.rows[rowIdx] : nil
                             let ch: String = {
-                                if let submittedRow { return submittedRow.letters[colIdx] }
+                                if let submittedRow, colIdx < submittedRow.letters.count { return submittedRow.letters[colIdx] }
                                 if rowIdx == echo.rows.count && colIdx < echoDraft.count {
                                     return String(Array(echoDraft)[colIdx])
                                 }
                                 return ""
                             }()
-                            let mark = submittedRow?.marks[colIdx]
+                            let mark = (submittedRow != nil && colIdx < (submittedRow?.marks.count ?? 0)) ? submittedRow?.marks[colIdx] : nil
                             let bg: Color = {
                                 switch mark {
                                 case .exactGold: return LexiconDesignTokens.accentGold
@@ -571,7 +587,7 @@ public struct WordHuntSuiteGameView: View {
 
             LexiconEditorialKeyboard(
                 badgeByLetter: badges,
-                onLetter: { if echoDraft.count < 5 { echoDraft.append($0) } },
+                onLetter: { if echoDraft.count < echo.wordLength { echoDraft.append($0) } },
                 onBackspace: { if !echoDraft.isEmpty { echoDraft.removeLast() } },
                 onSubmit: {
                     if echo.submitGuess(echoDraft) {
@@ -611,16 +627,16 @@ public struct WordHuntSuiteGameView: View {
         hintMessage = nil
         startDate = Date()
         switch entry.id {
-        case "classic_word_search": wordSearch = WordSearchState.make(stage: s); searchStartTap = nil
-        case "theme_path_weave": themeWeave = ThemePathWeaveState.make(stage: s); weavePath = []
-        case "boggle_adjacent_rush": rush = AdjacentRushState.make(stage: s); rushPath = []; rushSecondsLeft = 90
-        case "target_letter_wheel": wheel = TargetWheelState.make(stage: s); wheelDraft = ""
+        case "classic_word_search": wordSearch = WordSearchState.make(stage: s, difficulty: difficulty, topic: topic); searchStartTap = nil
+        case "theme_path_weave": themeWeave = ThemePathWeaveState.make(stage: s, topic: topic); weavePath = []
+        case "boggle_adjacent_rush": rush = AdjacentRushState.make(stage: s, difficulty: difficulty); rushPath = []; rushSecondsLeft = 90
+        case "target_letter_wheel": wheel = TargetWheelState.make(stage: s, topic: topic); wheelDraft = ""
         case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord
-        case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s); anagramDraft = ""
+        case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s, topic: topic); anagramDraft = ""
         case "shiritori_word_chain": chain = EndLinkChainState.make(stage: s); chainDraft = chain.requiredFirstLetter
-        case "hidden_passage_hunt": passage = HiddenPassageState.make(stage: s); passageDraft = ""
+        case "hidden_passage_hunt": passage = HiddenPassageState.make(stage: s, difficulty: difficulty, topic: topic); passageDraft = ""
         case "perimeter_chain_box": perimeter = PerimeterBoxState.make(stage: s); perimeterDraft = ""
-        default: echo = EchoWordState.make(stage: s); echoDraft = ""
+        default: echo = EchoWordState.make(stage: s, difficulty: difficulty, topic: topic); echoDraft = ""
         }
     }
 }

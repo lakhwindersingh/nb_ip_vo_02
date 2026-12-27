@@ -14,6 +14,48 @@ public enum DifficultyLevel: String, Sendable, Codable, CaseIterable, Identifiab
     public var displayName: String { rawValue.capitalized }
 }
 
+public struct IndianGameStageProfile: Sendable, Equatable {
+    public static let maximumStage = IndianGameCampaignProgress.maximumStage
+
+    public let stage: Int
+
+    public init(stage: Int) {
+        self.stage = min(Self.maximumStage, max(1, stage))
+    }
+
+    public var strategyTier: Int { stage - 1 }
+
+    public func effectiveDifficulty(for selected: DifficultyLevel) -> DifficultyLevel {
+        selected
+    }
+
+    public func strategyTier(for selected: DifficultyLevel) -> Int {
+        max(strategyTier, rank(selected))
+    }
+
+    public func opponentPieceCount(maximum: Int) -> Int {
+        min(max(1, maximum), 1 + (stage - 1) / 3)
+    }
+
+    public var maximumRaceBonusRolls: Int { 3 + stage }
+
+    public var carromCounterShotChance: Double {
+        0.5 + Double(stage - 1) * (0.45 / Double(Self.maximumStage - 1))
+    }
+
+    public func carromCounterShotChance(for selected: DifficultyLevel) -> Double {
+        min(0.98, carromCounterShotChance + Double(strategyTier(for: selected)) * 0.05)
+    }
+
+    private func rank(_ difficulty: DifficultyLevel) -> Int {
+        switch difficulty {
+        case .beginner: 0
+        case .intermediate: 1
+        case .expert: 2
+        }
+    }
+}
+
 public enum IndianGameCategory: String, Sendable, Codable, CaseIterable {
     case indianWarGames = "indian_war_games"
     case asymmetricHunt = "asymmetric_hunt"

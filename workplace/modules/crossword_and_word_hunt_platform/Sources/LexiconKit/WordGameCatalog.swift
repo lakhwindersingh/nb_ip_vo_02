@@ -3,11 +3,13 @@ import Foundation
 public enum LexiconPillar: String, CaseIterable, Codable, Sendable {
     case crosswordGrids = "Crossword Grids"
     case wordHunts = "Word Hunts"
+    case familyWorkshop = "Family & Innovative"
 
     public var subtitle: String {
         switch self {
         case .crosswordGrids: "10 classic grid variants with original clean-room clues"
         case .wordHunts: "10 letter-connection, search & deduction challenges"
+        case .familyWorkshop: "5 interactive story, syllable, rhyme, maze & picture games for kids and seniors"
         }
     }
 }
@@ -465,6 +467,105 @@ public final class WordGameCatalog: Sendable {
                 ],
                 strategies: [
                     "Open with vowel-rich, non-repeating words like STONE or HEART + CALM to eliminate 10 distinct letters immediately."
+                ]
+            ),
+
+            // MARK: Pillar 3 — Family & Intergenerational Games (5 Games: 3 Free + 2 Pro)
+            LexiconGameEntry(
+                id: "story_loom_blanks",
+                name: "Story Loom",
+                pillar: .familyWorkshop,
+                tagline: "Weave missing theme words into cozy read-aloud storybooks",
+                summary: "Complete charming Nature, Science, History, Americana, and European stories by slotting sculpted word chips into glowing blanks—then listen to your finished story read aloud.",
+                tier: .free,
+                touchMechanism: "Tap any numbered blank slot, then tap a Word Loom chip (zero keyboard typing needed) + one-tap Read Story Aloud.",
+                adaNote: "High-contrast serif story typography, zero time pressure, single-step Undo, and AVSpeechSynthesizer full-story narration.",
+                boundaryRule: "Difficulty tiers scale decoy words cleanly (0 decoys on Beginner, 1 on Intermediate, 2 on Expert) while keeping story context clear.",
+                howToPlay: [
+                    "Read the story passage and inspect the active numbered blank slot clue.",
+                    "Tap a word chip from the Word Bank below to weave it into the blank.",
+                    "Complete every blank accurately and tap Read Story to enjoy the narration together."
+                ],
+                strategies: [
+                    "Check each blank's letter-count and meaning clue before picking between close theme words.",
+                    "Read the full sentence aloud mentally to test grammar and flow."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "syllable_bloom_builder",
+                name: "Syllable Bloom",
+                pillar: .familyWorkshop,
+                tagline: "Snap botanical root & suffix syllable petals into whole words",
+                summary: "Combine chunky 2- and 3-syllable petal chips to assemble themed multi-syllable words while kids build phonics mastery and seniors enjoy effortless tap-to-spell play.",
+                tier: .free,
+                touchMechanism: "Tap petal chips in order to assemble a word in the Bloom Tray, then press Bloom Word.",
+                adaNote: "Chunky >= 56 pt pill petals replace 26 small keys; every bloomed word reads aloud and supports offline Dictionary lookup.",
+                boundaryRule: "All available petals partition the exact stage target words cleanly so solved words never strand remaining petals.",
+                howToPlay: [
+                    "Check the target word clues above the petal tray.",
+                    "Tap 2 or 3 syllable petals in reading order (e.g., WA + TER + FALL).",
+                    "Press Bloom Word to lock the completed flower word and hear it spoken."
+                ],
+                strategies: [
+                    "Use Shuffle Petals to group familiar prefixes like AL-, CAN-, or SUN- next to their endings.",
+                    "Match short 2-syllable words first to narrow the remaining 3-syllable petals."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "sound_twin_echo",
+                name: "Rhyme & Sound Twins",
+                pillar: .familyWorkshop,
+                tagline: "Pair sculptural word tiles that share matching ending rhymes",
+                summary: "Match pairs of words belonging to crisp phonetic rhyme families (such as RAIN & TRAIN or KING & RING) with optional Speak-on-Tap audio support for early readers and low vision.",
+                tier: .free,
+                touchMechanism: "Tap any first tile, then tap its rhyming twin tile—paired cards lock Emerald with matching geometric shape badges.",
+                adaNote: "Zero-timer associative calm with Speak-on-Tap phonics narration and WCAG color+symbol badges (★, ♦, ♣, ▲).",
+                boundaryRule: "Every pair is curated for unambiguous standard pronunciation with zero silent homograph traps.",
+                howToPlay: [
+                    "Tap any open word tile to select it (and optionally hear it spoken).",
+                    "Tap a second tile sharing the same ending sound to lock the Rhyme Twin pair.",
+                    "Match all pairs across the mosaic to complete the stage."
+                ],
+                strategies: [
+                    "Pay close attention to ending consonant sounds—words with different spellings like WHALE & SNAIL can still be crisp twins!"
+                ]
+            ),
+            LexiconGameEntry(
+                id: "compass_word_maze",
+                name: "Compass Word Trail",
+                pillar: .familyWorkshop,
+                tagline: "Steer a scenic labyrinth collecting letter gems in spelling order",
+                summary: "Navigate across stone-walled scenic tiles using big Compass buttons or direct neighbor taps to collect glowing letter gems in order for 2–3 expedition words.",
+                tier: .paid,
+                touchMechanism: "Tap any adjacent open square directly on the map OR use the ergonomic N / S / E / W Compass D-Pad below.",
+                adaNote: "Large directional D-Pad eliminates drag gestures; next needed letter gem pulses with a high-contrast Gold border plus AI Compass Hint.",
+                boundaryRule: "Maze builder guarantees an unobstructed valid sequential path for all target letters with single-step Undo.",
+                howToPlay: [
+                    "Follow the highlighted Next Letter badge at the top of the expedition map.",
+                    "Step orthogonally around stone boulders onto the matching letter gem.",
+                    "Collect all letters for every word in sequence to finish the trail."
+                ],
+                strategies: [
+                    "Watch which letter glows Gold on the map and use Undo anytime if you overshoot a turn."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "picture_rebus_forge",
+                name: "Picture Clue Rebus",
+                pillar: .familyWorkshop,
+                tagline: "Combine two illustrated pictographs to crack compound word riddles",
+                summary: "Solve joyful visual riddles where two crisp Picture Plaques combine phonetically or semantically into classic compound words (such as Sun + Flower = SUNFLOWER).",
+                tier: .paid,
+                touchMechanism: "Tap big sculpted letter tiles from the riddle rack to spell the compound answer; Beginner shows full picture labels while Intermediate/Expert challenge your deduction.",
+                adaNote: "Huge pictographs paired with semantic riddle text, Speak Riddle button, and color-blind safe Clue status pills.",
+                boundaryRule: "Strict letter-pool construction ensures every riddle can be solved directly from the visible sculpted rack.",
+                howToPlay: [
+                    "Study the two side-by-side picture plaques and read the riddle hint.",
+                    "Tap sculpted letter tiles in order to form the combined compound word.",
+                    "Press Solve Riddle to lock the answer and advance through all picture clues."
+                ],
+                strategies: [
+                    "Say both picture names aloud right next to each other (e.g., 'Rain' + 'Bow') to hear the compound word snap into focus!"
                 ]
             )
         ]

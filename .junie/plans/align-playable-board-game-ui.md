@@ -10,7 +10,8 @@ Unify the visual presentation of Varga’s playable board games so players see c
 ### Scope
 - **In scope:** The five game families routed by `VargaGameHostView`: `GraphWarBoardView`, `ChaturangaBoardView`, `CowrieRaceBoardView`, `MancalaCarromBoardView`, and `AshtapadaSpiralBoardView`; standardize their surrounding gameplay chrome using the established Varga look.
 - **Preserve:** Game-specific board geometry, piece identity and move affordances, theme selection (`Marble`, `Sandalwood`, `Jade`), rules, and state transitions; scale boards and grids to their available space without changing their logical layouts.
-- **Out of scope:** Changes to other app packages, game mechanics, catalog, persistence, or networking.
+- **Out of scope:** Changes to other app packages, game rules, catalog, or networking.
+- **Additional scope:** A per-game, per-difficulty ten-stage Indian-games campaign and responsive sizing refinement, implemented without changing the historical board rules or coordinate systems.
 
 ### Acceptance Criteria
 - Every playable board game uses a consistent hierarchy for title/timer, score or turn context, board surface, actions, and status/outcome feedback.
@@ -18,6 +19,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Existing per-game actions, enabled/disabled states, dynamic stats, accessibility labels, and light/dark theme behavior remain intact.
 - Peg-like pieces are rendered from a consistent top-down perspective rather than angled 3D imagery.
 - Boards and grids adapt their rendered dimensions to available compact and regular layouts while remaining legible and playable.
+- The Indian games host supports a persistent ten-stage campaign per game and difficulty, advancing after wins and increasing challenge without changing each game's core rules.
 
 # Technical Design
 
@@ -85,3 +87,30 @@ The `New` action appears at the lower-right of every Varga game’s board, on th
 - Remove the host-level top placement and compose `New` with each game’s existing board actions without changing reset behavior.
 - Keep action ordering, spacing, and enabled states consistent across all five game families.
 - Build and test the Indian games package and verify all game families expose the relocated action.
+
+### ✓ Step 6: Add persistent Indian game campaign stages
+Each Indian game tracks its current stage independently for Beginner, Intermediate, and Expert; a win advances that track up to stage 10.
+
+- Add a backwards-compatible persistence model for per-game/per-difficulty campaign stages.
+- Route the active stage and match result through `PasaCowrieGameHostView`, preserving the chosen difficulty and existing callbacks.
+- Add tests for stage advancement, independent tracks, stage cap, and legacy/default progress.
+
+### ✓ Step 7: Scale game challenge across ten stages
+The active stage progressively increases strategic challenge across all five Indian game families while preserving their established rules and logical board layouts.
+
+- Extend game/spec APIs with a validated stage parameter and stage-aware opponent or challenge behavior.
+- Keep stage 1 equivalent to the current baseline and cap difficulty safely at stage 10.
+- Add deterministic tests that verify increasing challenge inputs and valid starting states for every catalog entry.
+
+### ✓ Step 8: Refine device-adaptive board sizing
+All Indian game boards fit compact and regular device containers without stretching assets or changing logical coordinates.
+
+- Derive rendered board, cell, node, and piece dimensions from available geometry with sensible minimums and maximums.
+- Preserve square/aspect-locked boards and asset `scaledToFit` behavior; keep interactive targets usable.
+- Validate phone/tablet layout calculations and package compilation.
+
+### ! Step 9: Validate campaign and responsive layouts
+The ten-stage campaign and adaptive board sizing pass package-level regression checks.
+
+- Run `swift test --package-path workplace/modules/indian_games_platform` and the PasaCowrie iOS Simulator build.
+- Inspect representative games across all five families at compact and regular sizes; verify stage advancement and terminal cap behavior.

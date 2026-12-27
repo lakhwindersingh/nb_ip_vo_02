@@ -8,11 +8,14 @@ public struct CrosswordSuiteGameView: View {
     public let initialStage: Int
     public let onResult: (Int, Bool, Int) -> Void
 
+    @State private var difficulty: LexiconDifficultyLevel
+    @State private var topic: LexiconTopicPack
     @State private var puzzle: CrosswordPuzzleState
     @State private var selectedCell: CellCoord = CellCoord(0, 0)
     @State private var acrossDirection: Bool = true
     @State private var blockStampMode: Bool = false // For Diagramless Mystery Grid
     @State private var aiHintMessage: String?
+    @State private var lookupTerm: String?
     @State private var startDate = Date()
     @State private var showRules = false
 
@@ -23,12 +26,24 @@ public struct CrosswordSuiteGameView: View {
     @AppStorage("lexicon_large_print") private var largePrint = false
     private var theme: LexiconBoardTheme { LexiconBoardTheme(rawValue: themeRaw) ?? .editorialIvory }
 
-    public init(entry: LexiconGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
+    public init(
+        entry: LexiconGameEntry,
+        initialStage: Int = 1,
+        difficulty: LexiconDifficultyLevel = .intermediate,
+        topic: LexiconTopicPack = .all,
+        onResult: @escaping (Int, Bool, Int) -> Void
+    ) {
         self.entry = entry
         self.initialStage = initialStage
         self.onResult = onResult
+        _difficulty = State(initialValue: difficulty)
+        _topic = State(initialValue: topic)
         let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
-        _puzzle = State(initialValue: CrosswordPuzzleState.make(variant: variant, stage: initialStage))
+        let initial = CrosswordPuzzleState.make(variant: variant, stage: initialStage, difficulty: difficulty, topic: topic)
+        _puzzle = State(initialValue: initial)
+        if let first = initial.clues.first?.coords.first {
+            _selectedCell = State(initialValue: first)
+        }
     }
 
     private var activeClue: CrosswordClue? {
@@ -46,6 +61,8 @@ public struct CrosswordSuiteGameView: View {
                     stage: puzzle.stage,
                     maxStages: entry.maxStages,
                     status: puzzle.won ? "Solved! Every cell verified accurately." : (aiHintMessage ?? puzzle.lastNotice ?? activeClueBannerText),
+                    difficulty: $difficulty,
+                    topic: entry.id == "acrostic_quote" ? $topic : nil,
                     onPrevStage: { reload(stage: max(1, puzzle.stage - 1)) },
                     onNextStage: { reload(stage: min(entry.maxStages, puzzle.stage + 1)) },
                     onNew: { reload(stage: puzzle.stage) },
@@ -62,6 +79,8 @@ public struct CrosswordSuiteGameView: View {
                     },
                     onGuide: { showRules = true }
                 )
+                .onChange(of: difficulty) { _, _ in reload(stage: puzzle.stage) }
+                .onChange(of: topic) { _, _ in reload(stage: puzzle.stage) }
 
                 if entry.id == "diagramless_grid" {
                     Picker("Diagramless Tool", selection: $blockStampMode) {
@@ -105,6 +124,13 @@ public struct CrosswordSuiteGameView: View {
             .padding(.vertical)
         }
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
+        #if canImport(UIKit)
+        .sheet(isPresented: Binding(get: { lookupTerm != nil }, set: { if !$0 { lookupTerm = nil } })) {
+            if let term = lookupTerm {
+                LexiconAppleDictionarySheet(term: term)
+            }
+        }
+        #endif
     }
 
     private var activeClueBannerText: String {
@@ -263,8 +289,19 @@ public struct CrosswordSuiteGameView: View {
             .background(RoundedRectangle(cornerRadius: 14).fill(Color.secondary.opacity(0.08)))
         } else {
             VStack(alignment: .leading, spacing: 8) {
-                Text(puzzle.variant == .cipher_codeword ? "Decode Cipher #1–26 using identical numbers" : "Clues")
-                    .font(.subheadline.bold())
+                HStack {
+                    Text(puzzle.variant == .cipher_codeword ? "Decode Cipher #1–26 using identical numbers" : "Clues")
+                        .font(.subheadline.bold())
+                    Spacer()
+                    #if canImport(UIKit)
+                    if let cur = activeClue {
+                        Button("Define Answer") {
+                            lookupTerm = cur.answer
+                        }
+                        .font(.caption.bold())
+                    }
+                    #endif
+                }
                 ForEach(puzzle.clues) { clue in
                     let isSelectedClue = clue.id == activeClue?.id
                     Button {
@@ -322,8 +359,9 @@ public struct CrosswordSuiteGameView: View {
 
     private func reload(stage s: Int) {
         let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
-        puzzle = CrosswordPuzzleState.make(variant: variant, stage: s)
-        selectedCell = CellCoord(0, 0)
+        let nextPuzzle = CrosswordPuzzleState.make(variant: variant, stage: s, difficulty: difficulty, topic: topic)
+        puzzle = nextPuzzle
+        selectedCell = nextPuzzle.clues.first?.coords.first ?? CellCoord(0, 0)
         aiHintMessage = nil
         startDate = Date()
     }

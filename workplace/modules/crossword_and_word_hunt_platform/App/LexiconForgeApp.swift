@@ -11,6 +11,8 @@ final class LexiconAccessState: ObservableObject {
     @Published var quota = LexiconDailyQuotaManager()
     @Published var activeGame: LexiconGameEntry? = nil
     @Published var selectedPillar: LexiconPillar? = nil
+    @Published var selectedDifficulty: LexiconDifficultyLevel = .intermediate
+    @Published var selectedTopic: LexiconTopicPack = .all
     @Published var paywallReason: String? = nil
     @Published var stats: LexiconStatsStore = LexiconStatsStore.load()
     @Published var isProcessingPurchase = false
@@ -30,7 +32,7 @@ final class LexiconAccessState: ObservableObject {
         if quota.recordPlay(for: entry, entitlement: entitlement) {
             activeGame = entry
         } else if entry.tier == .paid {
-            paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all 20 games and unlimited daily plays."
+            paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all 25 games and unlimited daily plays."
         } else {
             paywallReason = "All 3 free daily plays used for \(entry.name) today. Upgrade to LexiconForge Pro for unlimited sessions."
         }
@@ -112,7 +114,7 @@ struct LexiconSplashView: View {
                 Text("LexiconForge")
                     .font(.largeTitle.bold())
                     .foregroundStyle(.white)
-                Text("20 Copyright-Safe Crosswords & Word Hunts")
+                Text("25 Copyright-Safe Crosswords, Word Hunts & Family Games")
                     .font(.subheadline)
                     .foregroundStyle(LexiconDesignTokens.accentGoldBright)
                 Image("NeutronBinaryLogoHorizontal")
@@ -143,7 +145,12 @@ struct LexiconMainTabView: View {
         .fullScreenCover(item: $access.activeGame) { entry in
             NavigationStack {
                 let startStage = access.stats.byGame[entry.id]?.highestStage ?? 1
-                LexiconGameRouterView(entry: entry, initialStage: min(entry.maxStages, max(1, startStage))) { stage, won, secs in
+                LexiconGameRouterView(
+                    entry: entry,
+                    initialStage: min(entry.maxStages, max(1, startStage)),
+                    difficulty: access.selectedDifficulty,
+                    topic: access.selectedTopic
+                ) { stage, won, secs in
                     access.recordOutcome(entry: entry, stage: stage, won: won, elapsedSeconds: secs)
                 }
                 .toolbar {
@@ -159,9 +166,28 @@ struct LexiconMainTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    Picker("Difficulty", selection: $access.selectedDifficulty) {
+                        ForEach(LexiconDifficultyLevel.allCases) { lvl in
+                            Text(lvl.rawValue).tag(lvl)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal)
+
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            filterButton(nil, label: "All 20")
+                            ForEach(LexiconTopicPack.allCases) { t in
+                                let active = access.selectedTopic == t
+                                Button(t.rawValue) { access.selectedTopic = t }
+                                    .buttonStyle(LexiconSecondaryButtonStyle(tint: active ? LexiconDesignTokens.accentEmerald : LexiconDesignTokens.accentBrandLight))
+                            }
+                        }
+                        .padding(.horizontal)
+                    }
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            filterButton(nil, label: "All 25")
                             ForEach(LexiconPillar.allCases, id: \.self) { p in
                                 filterButton(p, label: p.rawValue)
                             }
@@ -293,7 +319,7 @@ struct LexiconPaywallSheet: View {
                     .multilineTextAlignment(.center)
                     .font(.body)
                     .foregroundStyle(.secondary)
-                Button("Unlock All 20 Games") { access.upgradeToPro() }
+                Button("Unlock All 25 Games") { access.upgradeToPro() }
                     .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentGold))
                 Button("Restore Purchases") { access.restorePurchases() }
                     .buttonStyle(LexiconSecondaryButtonStyle())

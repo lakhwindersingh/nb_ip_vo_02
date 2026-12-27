@@ -11,6 +11,9 @@ import CoreSpotlight
 #if canImport(CoreHaptics)
 import CoreHaptics
 #endif
+#if canImport(AVFoundation)
+import AVFoundation
+#endif
 
 public enum LexiconEntitlementTier: String, Sendable, Codable {
     case free
@@ -185,15 +188,20 @@ public actor LexiconStoreKitEntitlementService {
     }
 }
 
-/// On-device Apple Intelligence / NaturalLanguage semantic & cryptic clue assistant + CoreSpotlight indexer.
+/// On-device Apple Intelligence / NaturalLanguage semantic engine, NLEmbedding topic expansion,
+/// CoreSpotlight indexing & ADA AVSpeechSynthesizer read-aloud narrator.
 public final class LexiconAppleAICoach: @unchecked Sendable {
     public static let shared = LexiconAppleAICoach()
+    #if canImport(AVFoundation)
+    private let synthesizer = AVSpeechSynthesizer()
+    #endif
     private init() {}
 
-    /// Produces a non-spoiler contextual nudge using Apple `NLTagger` part-of-speech analysis.
+    /// Uses Apple's on-device NLTagger + NLEmbedding semantic neighbors to craft non-spoiler topic hints.
     public func semanticNudge(for targetWord: String, category: String? = nil) -> String {
         let lower = targetWord.lowercased()
         var posLabel = "word"
+        var relatedCue = ""
         #if canImport(NaturalLanguage)
         let tagger = NLTagger(tagSchemes: [.lexicalClass])
         tagger.string = lower
@@ -201,23 +209,63 @@ public final class LexiconAppleAICoach: @unchecked Sendable {
         if let rawTag = tag?.rawValue {
             posLabel = rawTag.lowercased()
         }
+        if let emb = NLEmbedding.wordEmbedding(for: .english) {
+            let neighbors = emb.neighbors(for: lower, maximumCount: 3).map(\.0).filter { $0 != lower && $0.allSatisfy(\.isLetter) }
+            if let firstNeighbor = neighbors.first {
+                relatedCue = " Related to '\(firstNeighbor)'."
+            }
+        }
         #endif
         let len = lower.count
         let first = targetWord.prefix(1).uppercased()
         if let cat = category, !cat.isEmpty {
-            return "Coach Nudge (\(cat)): Think of a \(len)-letter \(posLabel) beginning near '\(first)'."
+            return "Coach (\(cat)): \(len)-letter \(posLabel) starting near '\(first)'.\(relatedCue)"
         }
-        return "Coach Nudge: Consider a \(len)-letter \(posLabel) starting with '\(first)'."
+        return "Coach: \(len)-letter \(posLabel) starting with '\(first)'.\(relatedCue)"
     }
 
-    /// Indexes all 20 games in CoreSpotlight for quick Spotlight search launch on iOS/iPadOS.
+    /// Expands a topic query ('nature', 'science', 'history', 'animals') via on-device NLEmbedding + clean-room catalog.
+    public func relatedTopicWords(topic: LexiconTopicPack, maxCount: Int = 12) -> [String] {
+        var words = CleanRoomLexicon.shared.clues(for: topic).map(\.answer)
+        #if canImport(NaturalLanguage)
+        if topic != .all, let emb = NLEmbedding.wordEmbedding(for: .english) {
+            let seedKey = topic.rawValue.lowercased()
+            let vectors = emb.neighbors(for: seedKey, maximumCount: 16).map { $0.0.uppercased() }
+            for cand in vectors where cand.count >= 4 && cand.count <= 8 && cand.allSatisfy(\.isLetter) {
+                if !words.contains(cand) { words.append(cand) }
+            }
+        }
+        #endif
+        return Array(words.prefix(maxCount))
+    }
+
+    /// Reads aloud clues, passages, or hints cleanly for ADA senior & low-vision comfort.
+    public func speak(_ text: String) {
+        #if canImport(AVFoundation) && !os(macOS)
+        if synthesizer.isSpeaking {
+            synthesizer.stopSpeaking(at: .immediate)
+        }
+        let utt = AVSpeechUtterance(string: text)
+        utt.rate = 0.47
+        utt.voice = AVSpeechSynthesisVoice(language: "en-US")
+        synthesizer.speak(utt)
+        #endif
+    }
+
+    public func stopSpeaking() {
+        #if canImport(AVFoundation) && !os(macOS)
+        synthesizer.stopSpeaking(at: .immediate)
+        #endif
+    }
+
+    /// Indexes all 25 games in CoreSpotlight for quick Spotlight search launch on iOS/iPadOS.
     public func indexGamesInSpotlight() {
         #if canImport(CoreSpotlight) && !os(macOS)
         let items = WordGameCatalog.shared.allGames.map { entry -> CSSearchableItem in
             let attr = CSSearchableItemAttributeSet(contentType: .text)
             attr.title = entry.name
             attr.contentDescription = entry.tagline
-            attr.keywords = [entry.pillar.rawValue, "crossword", "word game", entry.name]
+            attr.keywords = [entry.pillar.rawValue, "crossword", "word game", entry.name, "nature", "science", "history", "animals"]
             return CSSearchableItem(uniqueIdentifier: entry.id, domainIdentifier: "com.neutronbinary.lexiconforge", attributeSet: attr)
         }
         CSSearchableIndex.default().indexSearchableItems(items)
@@ -263,7 +311,7 @@ public struct LexiconDailyWidgetSnapshot: Codable, Sendable {
             dateISO: ISO8601DateFormatter().string(from: date),
             dailyClueGameID: "american_crossword",
             dailyCluePrompt: "\(picked.straightClue) (\(picked.answer.count))",
-            dailyEchoPreview: "ST_NE",
+            dailyEchoPreview: "ORBIT",
             dailyWheelLetters: ["G", "A", "R", "D", "E", "N"],
             centerLetter: "E"
         )

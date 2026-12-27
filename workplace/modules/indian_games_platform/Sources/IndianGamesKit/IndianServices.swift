@@ -127,6 +127,55 @@ public struct PlayerStatsStore: Sendable, Codable {
     }
 }
 
+public struct IndianGameCampaignProgress: Sendable, Codable {
+    public static let maximumStage = 10
+
+    private var stageByTrack: [String: Int] = [:]
+    private var completedTracks: Set<String> = []
+
+    private static let storageKey = "com.neutronbinary.varga.gameCampaign.v1"
+
+    public init() {}
+
+    public func currentStage(gameID: String, difficulty: DifficultyLevel) -> Int {
+        let stage = stageByTrack[Self.trackKey(gameID: gameID, difficulty: difficulty), default: 1]
+        return min(Self.maximumStage, max(1, stage))
+    }
+
+    public func isCampaignComplete(gameID: String, difficulty: DifficultyLevel) -> Bool {
+        completedTracks.contains(Self.trackKey(gameID: gameID, difficulty: difficulty))
+    }
+
+    @discardableResult
+    public mutating func recordWin(gameID: String, difficulty: DifficultyLevel) -> Bool {
+        let key = Self.trackKey(gameID: gameID, difficulty: difficulty)
+        let stage = currentStage(gameID: gameID, difficulty: difficulty)
+        guard stage == Self.maximumStage else {
+            stageByTrack[key] = stage + 1
+            return false
+        }
+        completedTracks.insert(key)
+        return true
+    }
+
+    public static func load(defaults: UserDefaults = .standard) -> IndianGameCampaignProgress {
+        guard let data = defaults.data(forKey: storageKey),
+              let progress = try? JSONDecoder().decode(IndianGameCampaignProgress.self, from: data) else {
+            return IndianGameCampaignProgress()
+        }
+        return progress
+    }
+
+    public func save(defaults: UserDefaults = .standard) {
+        guard let data = try? JSONEncoder().encode(self) else { return }
+        defaults.set(data, forKey: Self.storageKey)
+    }
+
+    private static func trackKey(gameID: String, difficulty: DifficultyLevel) -> String {
+        "\(gameID):\(difficulty.rawValue)"
+    }
+}
+
 public actor StoreKit2EntitlementService {
     public static let proProductIDs: [String] = [
         "com.neutronbinary.varga.pro.monthly",

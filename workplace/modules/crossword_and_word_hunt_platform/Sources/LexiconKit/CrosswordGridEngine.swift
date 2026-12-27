@@ -57,6 +57,8 @@ public struct CrosswordClue: Identifiable, Hashable, Codable, Sendable {
 /// Unified, clean-room Crossword engine serving all 10 grid puzzle variants with strict boundary invariants.
 public struct CrosswordPuzzleState: Codable, Sendable {
     public let variant: CrosswordVariant
+    public let difficulty: LexiconDifficultyLevel
+    public let topic: LexiconTopicPack
     public let stage: Int
     public let rows: Int
     public let cols: Int
@@ -81,8 +83,13 @@ public struct CrosswordPuzzleState: Codable, Sendable {
     public var won: Bool = false
     public var lastNotice: String?
 
-    public static func make(variant: CrosswordVariant, stage: Int) -> CrosswordPuzzleState {
-        let bank = puzzleTemplates()
+    public static func make(
+        variant: CrosswordVariant,
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        topic: LexiconTopicPack = .all
+    ) -> CrosswordPuzzleState {
+        let bank = puzzleTemplates(for: difficulty)
         let template = bank[abs(stage - 1) % bank.count]
         let rows = template.grid.count
         let cols = template.grid.first?.count ?? 0
@@ -204,8 +211,8 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         }
         var starterAssignments: [Int: String] = [:]
         if variant == .cipher_codeword {
-            // Reveal first two cipher numbers cleanly as anchor hints
-            for (ch, code) in letterToCode where code <= 2 {
+            let starterLimit = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 2 : 1)
+            for (ch, code) in letterToCode where code <= starterLimit {
                 starterAssignments[code] = ch
             }
             for r in 0..<rows {
@@ -232,9 +239,21 @@ public struct CrosswordPuzzleState: Codable, Sendable {
             }
         }
 
-        let quote = "TIME CALMS WARM HEARTS"
+        let quote: String = {
+            switch topic {
+            case .nature: return "DEEP FORESTS NURTURE WILD RIVERS"
+            case .science: return "DISTANT STARS GUIDE CURIOUS MINDS"
+            case .history: return "ANCIENT SCROLLS PRESERVE HUMAN MEMORY"
+            case .animals: return "EAGLES SOAR ABOVE ROCKY CANYONS"
+            case .americana: return "MAPLE TRAILS LEAD ACROSS WIDE PRAIRIES"
+            case .europe: return "ALPINE VALLEYS ECHO WITH CLASSICAL MUSIC"
+            case .all: return "CURIOUS MINDS EXPLORE NATURE AND STARS"
+            }
+        }()
         return CrosswordPuzzleState(
             variant: variant,
+            difficulty: difficulty,
+            topic: topic,
             stage: stage,
             rows: rows,
             cols: cols,
@@ -442,37 +461,86 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         let grid: [String]
     }
 
-    /// Validated 180-degree symmetrical 5x5 interlocking templates whose Across/Down entries are 100% real English words.
-    private static func puzzleTemplates() -> [Template] {
-        [
-            Template(grid: [
-                "#CAST",
-                "CATER",
-                "ATONE",
-                "SENSE",
-                "TREE#"
-            ]),
-            Template(grid: [
-                "#EAST",
-                "ELDER",
-                "ADORE",
-                "SERVE",
-                "TREE#"
-            ]),
-            Template(grid: [
-                "GLASS",
-                "LADEN",
-                "ADORE",
-                "SERVE",
-                "SNEER"
-            ]),
-            Template(grid: [
-                "#EAST",
-                "ENTER",
-                "ATONE",
-                "SENSE",
-                "TREE#"
-            ])
-        ]
+    /// Validated 180-degree symmetrical Beginner (5x5), Intermediate (7x7), and Expert (9x9) grids.
+    private static func puzzleTemplates(for difficulty: LexiconDifficultyLevel) -> [Template] {
+        switch difficulty {
+        case .beginner:
+            return [
+                Template(grid: [
+                    "#CAST",
+                    "CATER",
+                    "ATONE",
+                    "SENSE",
+                    "TREE#"
+                ]),
+                Template(grid: [
+                    "#EAST",
+                    "ELDER",
+                    "ADORE",
+                    "SERVE",
+                    "TREE#"
+                ]),
+                Template(grid: [
+                    "GLASS",
+                    "LADEN",
+                    "ADORE",
+                    "SERVE",
+                    "SNEER"
+                ]),
+                Template(grid: [
+                    "#EAST",
+                    "ENTER",
+                    "ATONE",
+                    "SENSE",
+                    "TREE#"
+                ])
+            ]
+        case .intermediate:
+            return [
+                Template(grid: [
+                    "BRIG###",
+                    "LONE###",
+                    "OTTO###",
+                    "BIOLOGY",
+                    "###OGLE",
+                    "###GREW",
+                    "###YENS"
+                ]),
+                Template(grid: [
+                    "HUSH###",
+                    "ANTI###",
+                    "IDES###",
+                    "REPTILE",
+                    "###ODOR",
+                    "###REAR",
+                    "###YAMS"
+                ])
+            ]
+        case .expert:
+            return [
+                Template(grid: [
+                    "BASS#####",
+                    "ATOP#####",
+                    "ROAR#####",
+                    "EMPIRE###",
+                    "###NUT###",
+                    "###GNAWER",
+                    "#####LANE",
+                    "#####ODDS",
+                    "#####NEST"
+                ]),
+                Template(grid: [
+                    "BASS#####",
+                    "ATOP#####",
+                    "ROAR#####",
+                    "EMPIRE###",
+                    "###NUT###",
+                    "###GNAWER",
+                    "#####LANE",
+                    "#####ODDS",
+                    "#####NEST"
+                ])
+            ]
+        }
     }
 }

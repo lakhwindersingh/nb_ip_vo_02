@@ -5,11 +5,16 @@ public struct PasaCowrieGameHostView: View {
     public let entry: IndianGameEntry
     @State private var level: DifficultyLevel
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
+    @State private var campaignProgress: IndianGameCampaignProgress
+    @State private var campaignStage: Int
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: IndianGameEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
         self.entry = entry
         _level = State(initialValue: level)
+        let progress = IndianGameCampaignProgress.load()
+        _campaignProgress = State(initialValue: progress)
+        _campaignStage = State(initialValue: progress.currentStage(gameID: entry.id, difficulty: level))
         self.onMatchComplete = onMatchComplete
     }
 
@@ -27,39 +32,49 @@ public struct PasaCowrieGameHostView: View {
                     .buttonStyle(PasaCowrieSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
-            .onChange(of: level) { _, _ in
+            .onChange(of: level) { _, newLevel in
+                campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
                 startNewGame()
             }
+
+            Text(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+                 ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
+                 : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
+                .font(.caption.weight(.semibold).monospacedDigit())
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+                                    ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+                                    : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
 
             Group {
                 switch entry.id {
                 case "chaturanga":
-                    ChaturangaBoardView(entry: entry, spec: IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: puzzleSeed), onNewGame: startNewGame) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    ChaturangaBoardView(entry: entry, spec: IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                        handleMatchCompletion(won: won, elapsedSeconds: secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
                 case "ashtapada", "dasapada", "chomal_ishto", "dayakattai":
-                    AshtapadaSpiralBoardView(entry: entry, spec: IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: puzzleSeed), onNewGame: startNewGame) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    AshtapadaSpiralBoardView(entry: entry, spec: IndianGamesLibrary.spiralRaceSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                        handleMatchCompletion(won: won, elapsedSeconds: secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
                 case "pachisi", "chaupar", "gyan_chauper":
-                    CowrieRaceBoardView(entry: entry, spec: IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: puzzleSeed), onNewGame: startNewGame) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    CowrieRaceBoardView(entry: entry, spec: IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                        handleMatchCompletion(won: won, elapsedSeconds: secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
                 case "pallanguzhi", "carrom_strike":
-                    MancalaCarromBoardView(entry: entry, spec: IndianGamesLibrary.mancalaCarromSpec(for: entry.id, level: level, seed: puzzleSeed), onNewGame: startNewGame) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    MancalaCarromBoardView(entry: entry, spec: IndianGamesLibrary.mancalaCarromSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                        handleMatchCompletion(won: won, elapsedSeconds: secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
                 default:
-                    GraphWarBoardView(entry: entry, spec: IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, onNewGame: startNewGame) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                    GraphWarBoardView(entry: entry, spec: IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
+                        handleMatchCompletion(won: won, elapsedSeconds: secs)
                     }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
                 }
@@ -75,6 +90,18 @@ public struct PasaCowrieGameHostView: View {
     private func startNewGame() {
         puzzleSeed = UInt64.random(in: 2...UInt64.max)
     }
+
+    private func handleMatchCompletion(won: Bool, elapsedSeconds: Int) {
+        onMatchComplete?(level, won, elapsedSeconds)
+        guard won else { return }
+
+        let campaignComplete = campaignProgress.recordWin(gameID: entry.id, difficulty: level)
+        campaignProgress.save()
+        campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: level)
+        if !campaignComplete {
+            startNewGame()
+        }
+    }
 }
 
 // MARK: - 1. Graph War, Concentric Circle, Hunt & Alignment Board (10 Games)
@@ -82,6 +109,7 @@ public struct GraphWarBoardView: View {
     public let entry: IndianGameEntry
     public let spec: GraphWarSpec
     public let level: DifficultyLevel
+    public let stage: Int
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: (() -> Void)?
 
@@ -109,10 +137,11 @@ public struct GraphWarBoardView: View {
         ["lau_kata_kati", "terhuchu"].contains(entry.id)
     }
 
-    public init(entry: IndianGameEntry, spec: GraphWarSpec, level: DifficultyLevel = .beginner, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, spec: GraphWarSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
         self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
         self.onNewGame = onNewGame
         self.onComplete = onComplete
         _owners = State(initialValue: spec.initialOwners)
@@ -336,7 +365,7 @@ public struct GraphWarBoardView: View {
             status = "Captured AI piece!"
             if checkWinOrLossAfterPlayer() { return }
             if allowsCaptureChains,
-               GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, forcedFrom: id) != nil {
+               GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, forcedFrom: id, stage: stage) != nil {
                 forcedCaptureNode = id
                 selectedNode = id
                 status = "Capture chain — jump again from point \(id + 1)."
@@ -387,7 +416,7 @@ public struct GraphWarBoardView: View {
 
     private func performAITurn() {
         guard !solved && !isLost else { return }
-        guard var move = GraphWarAI.chooseMove(spec: spec, owners: owners, level: level) else {
+        guard var move = GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, stage: stage) else {
             markOutcome(won: true, msg: spec.isHuntGame ? "AI immobilized! Win recorded." : "AI has no legal moves! Win recorded.")
             return
         }
@@ -395,7 +424,7 @@ public struct GraphWarBoardView: View {
             let mayContinueCapture = allowsCaptureChains && move.capturedNode != nil
             if applyAIMove(move) { return }
             guard mayContinueCapture,
-                  let nextMove = GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, forcedFrom: move.to) else { break }
+                  let nextMove = GraphWarAI.chooseMove(spec: spec, owners: owners, level: level, forcedFrom: move.to, stage: stage) else { break }
             move = nextMove
         }
         status = dropReserve > 0 ? "AI moved. Tap an empty point to drop (\(dropReserve) left)." : "AI moved. Your turn."
@@ -506,6 +535,8 @@ public struct GraphWarBoardView: View {
 public struct ChaturangaBoardView: View {
     public let entry: IndianGameEntry
     public let spec: Board8x8Spec
+    public let level: DifficultyLevel
+    public let stage: Int
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: (() -> Void)?
 
@@ -526,9 +557,11 @@ public struct ChaturangaBoardView: View {
     private let maxHints = 5
     private let maxMistakes = 5
 
-    public init(entry: IndianGameEntry, spec: Board8x8Spec, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, spec: Board8x8Spec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
+        self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
         self.onNewGame = onNewGame
         self.onComplete = onComplete
         _board = State(initialValue: spec.initialBoard)
@@ -782,9 +815,16 @@ public struct ChaturangaBoardView: View {
                 for tr in 0..<8 {
                     for tc in 0..<8 {
                         guard isLegalMove(piece: ap, from: (ar, ac), to: (tr, tc)) else { continue }
-                        let capScore = board[tr][tc].map { pieceValue($0.kind) * 10 } ?? 0
+                        let stageProfile = IndianGameStageProfile(stage: stage)
+                        let effectiveDifficulty = stageProfile.effectiveDifficulty(for: level)
+                        let difficultyBoost = switch effectiveDifficulty {
+                        case .beginner: 0
+                        case .intermediate: 2
+                        case .expert: 4
+                        }
+                        let capScore = board[tr][tc].map { pieceValue($0.kind) * (9 + stageProfile.stage + difficultyBoost) } ?? 0
                         let advanceScore = (tr - ar)
-                        let score = capScore + advanceScore
+                        let score = capScore + advanceScore * (1 + stageProfile.strategyTier)
                         if bestMove == nil || score > bestMove!.score {
                             bestMove = ((ar, ac), (tr, tc), score)
                         }
@@ -913,11 +953,14 @@ public struct ChaturangaBoardView: View {
 public struct CowrieRaceBoardView: View {
     public let entry: IndianGameEntry
     public let spec: RaceBoardSpec
+    public let level: DifficultyLevel
+    public let stage: Int
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: (() -> Void)?
 
-    @State private var playerPos: Int
-    @State private var aiPos: Int
+    @State private var playerPositions: [Int]
+    @State private var aiPositions: [Int]
+    @State private var selectedPlayerPiece = 0
     @State private var lastRoll = "-"
     @State private var solved = false
     @State private var isLost = false
@@ -926,11 +969,13 @@ public struct CowrieRaceBoardView: View {
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
 
-    public init(entry: IndianGameEntry, spec: RaceBoardSpec, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, spec: RaceBoardSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry; self.spec = spec; self.onNewGame = onNewGame; self.onComplete = onComplete
-        let startingPosition = Self.startingPosition(for: entry.id)
-        _playerPos = State(initialValue: startingPosition)
-        _aiPos = State(initialValue: startingPosition)
+        self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
+        let startingPositions = Self.initialPositions(for: entry.id, maximumPieces: spec.pawnCount, stage: stage)
+        _playerPositions = State(initialValue: startingPositions)
+        _aiPositions = State(initialValue: startingPositions)
         _status = State(initialValue: entry.id == "pachisi"
             ? "Throw 6, 10, or 25 to leave Charkoni."
             : "Throw cowries/dice to advance toward Moksha/Charkoni.")
@@ -941,9 +986,18 @@ public struct CowrieRaceBoardView: View {
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
     private var startingPosition: Int { Self.startingPosition(for: entry.id) }
+    private var stageProfile: IndianGameStageProfile { IndianGameStageProfile(stage: stage) }
+    private var aiStrategyTier: Int { stageProfile.strategyTier(for: level) }
+    private var playerPos: Int { playerPositions.max() ?? startingPosition }
+    private var aiPos: Int { aiPositions.max() ?? startingPosition }
 
     static func startingPosition(for gameID: String) -> Int {
         gameID == "pachisi" ? 0 : 1
+    }
+
+    static func initialPositions(for gameID: String, maximumPieces: Int, stage: Int) -> [Int] {
+        let count = IndianGameStageProfile(stage: stage).opponentPieceCount(maximum: maximumPieces)
+        return Array(repeating: startingPosition(for: gameID), count: count)
     }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
@@ -964,6 +1018,17 @@ public struct CowrieRaceBoardView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("You: \(playerPos)/\(spec.trackLength) • AI: \(aiPos)/\(spec.trackLength)").font(.caption.bold())
                             Text("Last Throw: \(lastRoll)").font(.caption2).foregroundStyle(.secondary)
+                            if playerPositions.count > 1 {
+                                Menu("Pawn \(selectedPlayerPiece + 1) · \(playerPositions[selectedPlayerPiece])") {
+                                    ForEach(playerPositions.indices, id: \.self) { pieceIndex in
+                                        Button("Pawn \(pieceIndex + 1) · \(playerPositions[pieceIndex])") {
+                                            selectedPlayerPiece = pieceIndex
+                                        }
+                                    }
+                                }
+                                .font(.caption2.weight(.semibold))
+                                .accessibilityLabel("Select your race pawn")
+                            }
                         }
                         Spacer()
                     }
@@ -977,7 +1042,10 @@ public struct CowrieRaceBoardView: View {
 
                 PasaCowrieGameplayActionRow {
                     Button("Reset") {
-                        playerPos = startingPosition; aiPos = startingPosition; lastRoll = "-"
+                        playerPositions = Self.initialPositions(for: entry.id, maximumPieces: spec.pawnCount, stage: stage)
+                        aiPositions = playerPositions
+                        selectedPlayerPiece = 0
+                        lastRoll = "-"
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
                         status = entry.id == "pachisi"
@@ -1127,17 +1195,23 @@ public struct CowrieRaceBoardView: View {
                     }
                 }
 
-                if aiPos > 0 {
-                    let pt = gyanCenter(for: aiPos, in: size)
-                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: min(size.width, size.height) * 0.088)
-                        .position(x: pt.x + 4, y: pt.y + 4)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
+                ForEach(aiPositions.indices, id: \.self) { pieceIndex in
+                    let position = aiPositions[pieceIndex]
+                    if position > 0 {
+                        let pt = gyanCenter(for: position, in: size)
+                        PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: min(size.width, size.height) * 0.088)
+                            .position(x: pt.x + 4 + CGFloat(pieceIndex) * 2, y: pt.y + 4 + CGFloat(pieceIndex) * 2)
+                            .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPositions)
+                    }
                 }
-                if playerPos > 0 {
-                    let pt = gyanCenter(for: playerPos, in: size)
-                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: min(size.width, size.height) * 0.095)
-                        .position(x: pt.x - 3, y: pt.y - 3)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
+                ForEach(playerPositions.indices, id: \.self) { pieceIndex in
+                    let position = playerPositions[pieceIndex]
+                    if position > 0 {
+                        let pt = gyanCenter(for: position, in: size)
+                        PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: min(size.width, size.height) * 0.095)
+                            .position(x: pt.x - 3 - CGFloat(pieceIndex) * 2, y: pt.y - 3 - CGFloat(pieceIndex) * 2)
+                            .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPositions)
+                    }
                 }
             }
         }
@@ -1220,31 +1294,35 @@ public struct CowrieRaceBoardView: View {
                     .font(.system(size: max(8, min(size.width, size.height) * 0.026), weight: .semibold))
                     .foregroundStyle(PasaCowrieDesignTokens.accentGold.opacity(0.85))
 
-                if entry.id == "pachisi" && aiPos == 0 {
+                ForEach(aiPositions.indices, id: \.self) { pieceIndex in
+                    let position = aiPositions[pieceIndex]
                     let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
-                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
-                        .position(x: size.width * 0.5 + pegSize * 0.55, y: size.height * 0.5)
-                        .allowsHitTesting(false)
+                    let pieceOffset = (CGFloat(pieceIndex) - CGFloat(aiPositions.count - 1) / 2) * pegSize * 0.32
+                    if entry.id == "pachisi" && position == 0 {
+                        PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
+                            .position(x: size.width * 0.5 + pegSize * 0.55 + pieceOffset, y: size.height * 0.5 + pieceOffset)
+                            .allowsHitTesting(false)
+                    } else if position > 0 {
+                        let pt = crossTrackPoint(step: position, in: size)
+                        PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
+                            .position(x: pt.x + pegSize * 0.12 + pieceOffset, y: pt.y + pegSize * 0.12 + pieceOffset)
+                            .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPositions)
+                    }
                 }
-                if entry.id == "pachisi" && playerPos == 0 {
+                ForEach(playerPositions.indices, id: \.self) { pieceIndex in
+                    let position = playerPositions[pieceIndex]
                     let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
-                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
-                        .position(x: size.width * 0.5 - pegSize * 0.55, y: size.height * 0.5)
-                        .allowsHitTesting(false)
-                }
-                if aiPos > 0 {
-                    let pt = crossTrackPoint(step: aiPos, in: size)
-                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
-                    PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
-                        .position(x: pt.x + pegSize * 0.12, y: pt.y + pegSize * 0.12)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPos)
-                }
-                if playerPos > 0 {
-                    let pt = crossTrackPoint(step: playerPos, in: size)
-                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
-                    PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
-                        .position(x: pt.x - pegSize * 0.08, y: pt.y - pegSize * 0.08)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPos)
+                    let pieceOffset = (CGFloat(pieceIndex) - CGFloat(playerPositions.count - 1) / 2) * pegSize * 0.32
+                    if entry.id == "pachisi" && position == 0 {
+                        PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
+                            .position(x: size.width * 0.5 - pegSize * 0.55 + pieceOffset, y: size.height * 0.5 + pieceOffset)
+                            .allowsHitTesting(false)
+                    } else if position > 0 {
+                        let pt = crossTrackPoint(step: position, in: size)
+                        PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
+                            .position(x: pt.x - pegSize * 0.08 + pieceOffset, y: pt.y - pegSize * 0.08 + pieceOffset)
+                            .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPositions)
+                    }
                 }
             }
         }
@@ -1284,34 +1362,42 @@ public struct CowrieRaceBoardView: View {
         lastRoll = roll.label
         let step = roll.step
         var earnedBonus = roll.bonus
+        guard playerPositions.indices.contains(selectedPlayerPiece) else { return }
 
-        if entry.id == "pachisi" && playerPos == 0 {
-            if step == 6 || step == 10 || step == 25 {
-                playerPos = 1
-                status = "Grace throw \(roll.label)! Entered from Charkoni — roll again!"
-                return
-            } else {
-                status = "Rolled \(roll.label) — need 6, 10, or 25 to exit Charkoni."
-            }
-        } else if playerPos + step <= spec.trackLength {
-            playerPos += step
-            if let up = spec.ladders[playerPos] { playerPos = up; status = "Virtue Ladder! Climbed to \(up)." }
-            else if let dn = spec.snakes[playerPos] { playerPos = dn; status = "Karma Snake! Slid to \(dn)." }
-            else if (entry.id == "pachisi" || entry.id == "chaupar") && playerPos == aiPos && aiPos > 0 && !spec.safeSquares.contains(playerPos) {
-                aiPos = 0
-                earnedBonus = true
-                status = "Captured Sapphire at \(playerPos)! Bonus roll!"
-            } else {
-                status = "Advanced \(step) to square \(playerPos)."
-            }
-        } else {
-            status = "Rolled \(step) — need exact \(spec.trackLength - playerPos) to reach \(spec.trackLength)."
+        if entry.id == "pachisi" && playerPositions[selectedPlayerPiece] == 0 && [6, 10, 25].contains(step) {
+            playerPositions[selectedPlayerPiece] = 1
+            status = "Grace throw \(roll.label)! Pawn \(selectedPlayerPiece + 1) entered from Charkoni — roll again!"
+            return
         }
 
-        if playerPos == spec.trackLength {
+        let currentPosition = playerPositions[selectedPlayerPiece]
+        if let destination = raceDestination(from: currentPosition, roll: step) {
+            playerPositions[selectedPlayerPiece] = destination
+            let rawDestination = currentPosition + step
+            if let up = spec.ladders[rawDestination] {
+                status = "Virtue Ladder! Climbed to \(up)."
+            } else if let down = spec.snakes[rawDestination] {
+                status = "Karma Snake! Slid to \(down)."
+            } else if (entry.id == "pachisi" || entry.id == "chaupar"),
+                      let capturedIndex = aiPositions.firstIndex(of: destination),
+                      destination > 0,
+                      !spec.safeSquares.contains(destination) {
+                aiPositions[capturedIndex] = 0
+                earnedBonus = true
+                status = "Captured Sapphire pawn \(capturedIndex + 1) at \(destination)! Bonus roll!"
+            } else {
+                status = "Pawn \(selectedPlayerPiece + 1) advanced \(step) to square \(destination)."
+            }
+        } else {
+            status = entry.id == "pachisi" && currentPosition == 0
+                ? "Rolled \(roll.label) — need 6, 10, or 25 to leave Charkoni."
+                : "Rolled \(step) — need exact \(spec.trackLength - currentPosition) to reach \(spec.trackLength)."
+        }
+
+        if playerPositions.allSatisfy({ $0 >= spec.trackLength }) {
             solved = true
             if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
-            status = "Reached \(spec.trackLength) (Charkoni)! Victory recorded."
+            status = "All your pawns reached \(spec.trackLength) (Charkoni)! Victory recorded."
             return
         }
 
@@ -1320,30 +1406,80 @@ public struct CowrieRaceBoardView: View {
         // AI turn (loops on bonus throws)
         var aiContinue = true
         var guardRolls = 0
-        while aiContinue && guardRolls < 4 && !solved && !isLost {
+        while aiContinue && guardRolls < stageProfile.maximumRaceBonusRolls && !solved && !isLost {
             guardRolls += 1
             let aiRoll = throwRaceDice()
             let aiStep = aiRoll.step
             aiContinue = aiRoll.bonus
-            if entry.id == "pachisi" && aiPos == 0 {
-                if aiStep == 6 || aiStep == 10 || aiStep == 25 { aiPos = 1 }
-            } else if aiPos + aiStep <= spec.trackLength {
-                aiPos += aiStep
-                if let up = spec.ladders[aiPos] { aiPos = up }
-                else if let dn = spec.snakes[aiPos] { aiPos = dn }
-                else if (entry.id == "pachisi" || entry.id == "chaupar") && aiPos == playerPos && playerPos > 0 && !spec.safeSquares.contains(aiPos) {
-                    playerPos = 0
+
+            if entry.id == "pachisi",
+               let reserveIndex = aiPositions.firstIndex(of: 0),
+               [6, 10, 25].contains(aiStep) {
+                aiPositions[reserveIndex] = 1
+                status = "Sapphire pawn \(reserveIndex + 1) entered from Charkoni."
+            } else if let aiPieceIndex = chooseAIPieceIndex(roll: aiStep),
+                      let destination = raceDestination(from: aiPositions[aiPieceIndex], roll: aiStep) {
+                let rawDestination = aiPositions[aiPieceIndex] + aiStep
+                aiPositions[aiPieceIndex] = destination
+                if (entry.id == "pachisi" || entry.id == "chaupar"),
+                   let capturedIndex = playerPositions.firstIndex(of: destination),
+                   destination > 0,
+                   !spec.safeSquares.contains(destination) {
+                    playerPositions[capturedIndex] = 0
                     aiContinue = true
-                    status = "Sapphire captured you back to Charkoni!"
+                    status = "Sapphire captured your pawn \(capturedIndex + 1) back to Charkoni!"
+                } else if let up = spec.ladders[rawDestination] {
+                    status = "Sapphire climbed a virtue ladder to \(up)."
+                } else if let down = spec.snakes[rawDestination] {
+                    status = "Sapphire slid down a karma snake to \(down)."
                 }
             }
-            if aiPos == spec.trackLength {
+
+            if aiPositions.allSatisfy({ $0 >= spec.trackLength }) {
                 isLost = true
                 if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(false, s) }
-                status = "AI finished first. Loss recorded."
+                status = "AI finished all pawns first. Loss recorded."
                 return
             }
         }
+    }
+
+    private func raceDestination(from position: Int, roll: Int) -> Int? {
+        if entry.id == "pachisi" && position == 0 {
+            return [6, 10, 25].contains(roll) ? 1 : nil
+        }
+        guard position + roll <= spec.trackLength else { return nil }
+        let destination = position + roll
+        return spec.ladders[destination] ?? spec.snakes[destination] ?? destination
+    }
+
+    private func chooseAIPieceIndex(roll: Int) -> Int? {
+        let candidates = aiPositions.indices.filter { raceDestination(from: aiPositions[$0], roll: roll) != nil }
+        guard !candidates.isEmpty else { return nil }
+        guard aiStrategyTier > 0 else { return candidates.first }
+        return candidates.max { lhs, rhs in
+            raceMoveScore(pieceIndex: lhs, roll: roll) < raceMoveScore(pieceIndex: rhs, roll: roll)
+        }
+    }
+
+    private func raceMoveScore(pieceIndex: Int, roll: Int) -> Int {
+        let position = aiPositions[pieceIndex]
+        guard let destination = raceDestination(from: position, roll: roll) else { return Int.min }
+        let rawDestination = position + roll
+        var score = destination
+        if aiStrategyTier >= 2,
+           (entry.id == "pachisi" || entry.id == "chaupar"),
+           playerPositions.contains(destination),
+           destination > 0,
+           !spec.safeSquares.contains(destination) {
+            score += spec.trackLength
+        }
+        if aiStrategyTier >= 3, spec.safeSquares.contains(destination) {
+            score += spec.trackLength / 4
+        }
+        if let ladder = spec.ladders[rawDestination] { score += ladder - rawDestination }
+        if let snake = spec.snakes[rawDestination] { score -= rawDestination - snake }
+        return score
     }
 }
 
@@ -1351,6 +1487,8 @@ public struct CowrieRaceBoardView: View {
 public struct MancalaCarromBoardView: View {
     public let entry: IndianGameEntry
     public let spec: MancalaCarromSpec
+    public let level: DifficultyLevel
+    public let stage: Int
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: (() -> Void)?
 
@@ -1369,8 +1507,10 @@ public struct MancalaCarromBoardView: View {
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
 
-    public init(entry: IndianGameEntry, spec: MancalaCarromSpec, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, spec: MancalaCarromSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry; self.spec = spec; self.onNewGame = onNewGame; self.onComplete = onComplete
+        self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
         _pits = State(initialValue: spec.initialPits)
     }
 
@@ -1378,6 +1518,8 @@ public struct MancalaCarromBoardView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var stageProfile: IndianGameStageProfile { IndianGameStageProfile(stage: stage) }
+    private var aiStrategyTier: Int { stageProfile.strategyTier(for: level) }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
 
@@ -1404,37 +1546,44 @@ public struct MancalaCarromBoardView: View {
                 }
 
                 if entry.id == "pallanguzhi" {
-                    VStack(spacing: 16) {
-                        Text("AI Pits (Sapphire)")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                        HStack(spacing: 6) {
-                            ForEach((7..<14).reversed(), id: \.self) { idx in
-                                pitView(idx: idx, isPlayer: false)
-                            }
-                        }
-                        HStack(spacing: 8) {
-                            Rectangle()
-                                .stroke(PasaCowrieDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                                .frame(height: 1)
-                            Text("Pasu = 4")
-                                .font(.caption2.monospacedDigit())
+                    GeometryReader { geo in
+                        let spacing = min(6, max(3, geo.size.width * 0.015))
+                        let horizontalPitSize = (geo.size.width - 16 - spacing * 6) / 7
+                        let verticalPitSize = (geo.size.height - 84) / 2
+                        let deviceCap: CGFloat = horizontalSizeClass == .regular ? 68 : 48
+                        let pitDiameter = max(26, min(deviceCap, min(horizontalPitSize, verticalPitSize)))
+                        VStack(spacing: min(9, pitDiameter * 0.2)) {
+                            Text("AI Pits (Sapphire)")
+                                .font(.caption2.weight(.semibold))
                                 .foregroundStyle(.secondary)
-                            Rectangle()
-                                .stroke(PasaCowrieDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                                .frame(height: 1)
-                        }
-                        HStack(spacing: 6) {
-                            ForEach(0..<7, id: \.self) { idx in
-                                pitView(idx: idx, isPlayer: true)
+                            HStack(spacing: spacing) {
+                                ForEach((7..<14).reversed(), id: \.self) { idx in
+                                    pitView(idx: idx, isPlayer: false, diameter: pitDiameter)
+                                }
                             }
+                            HStack(spacing: spacing) {
+                                Rectangle()
+                                    .stroke(PasaCowrieDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                                    .frame(height: 1)
+                                Text("Pasu = 4")
+                                    .font(.caption2.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                                Rectangle()
+                                    .stroke(PasaCowrieDesignTokens.accentGold.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                                    .frame(height: 1)
+                            }
+                            HStack(spacing: spacing) {
+                                ForEach(0..<7, id: \.self) { idx in
+                                    pitView(idx: idx, isPlayer: true, diameter: pitDiameter)
+                                }
+                            }
+                            Text("Your Pits (Gold)")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                         }
-                        Text("Your Pits (Gold)")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                     }
-                    .vargaBoardWidth(maxWidth: 620)
-                    .padding(10).varga3DBoard().padding(.horizontal, 6)
+                    .vargaResponsiveBoard(maxWidth: 620, aspectRatio: 1.55)
+                    .padding(8).varga3DBoard().padding(.horizontal, 6)
                 } else {
                     GeometryReader { geo in
                         let side = min(geo.size.width, geo.size.height)
@@ -1496,14 +1645,13 @@ public struct MancalaCarromBoardView: View {
         .onDisappear { turnTask?.cancel(); turnTask = nil }
     }
 
-    private func pitView(idx: Int, isPlayer: Bool) -> some View {
+    private func pitView(idx: Int, isPlayer: Bool, diameter: CGFloat) -> some View {
         let count = pits[idx]
         let isActive = activePit == idx
         let visibleSeeds = min(count, 5)
-        let isPad = horizontalSizeClass == .regular
-        let pitDiameter: CGFloat = isPad ? 68 : 44
-        let seedSize: CGFloat = isPad ? 20 : 13
-        let ringRadius: CGFloat = isPad ? 13 : 8
+        let pitDiameter = diameter
+        let seedSize = min(20, max(7, pitDiameter * 0.3))
+        let ringRadius = pitDiameter * 0.29
         return Button {
             if isPlayer { startSowing(from: idx, isPlayerTurn: true) }
         } label: {
@@ -1537,7 +1685,7 @@ public struct MancalaCarromBoardView: View {
                     .font(.caption2.monospacedDigit().bold())
                     .foregroundStyle(count == 0 ? .secondary : .primary)
             }
-            .frame(maxWidth: .infinity, minHeight: isPad ? 88 : 64)
+            .frame(maxWidth: .infinity, minHeight: pitDiameter + 20)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1612,7 +1760,7 @@ public struct MancalaCarromBoardView: View {
         }
 
         if isPlayerTurn {
-            if let aiPit = (7..<14).first(where: { pits[$0] > 0 }) {
+            if let aiPit = choosePallanguzhiAIPit() {
                 try? await Task.sleep(nanoseconds: 120_000_000)
                 if Task.isCancelled { return }
                 await runSowing(from: aiPit, isPlayerTurn: false)
@@ -1634,6 +1782,53 @@ public struct MancalaCarromBoardView: View {
                 status = "Your turn — tap a Gold pit to sow."
             }
         }
+    }
+
+    private func choosePallanguzhiAIPit() -> Int? {
+        let candidates = (7..<14).filter { pits.indices.contains($0) && pits[$0] > 0 }
+        guard !candidates.isEmpty else { return nil }
+        guard aiStrategyTier > 0 else { return candidates.first }
+        return candidates.max { estimatedPallanguzhiGain(from: $0) < estimatedPallanguzhiGain(from: $1) }
+    }
+
+    private func estimatedPallanguzhiGain(from startPit: Int) -> Int {
+        var simulatedPits = pits
+        var currentPit = startPit
+        var seeds = simulatedPits[currentPit]
+        simulatedPits[currentPit] = 0
+        var capturedBalance = 0
+        var laps = 0
+
+        while seeds > 0 && laps < 3 {
+            laps += 1
+            while seeds > 0 {
+                currentPit = (currentPit + 1) % 14
+                simulatedPits[currentPit] += 1
+                seeds -= 1
+                if simulatedPits[currentPit] == 4 {
+                    capturedBalance += currentPit >= 7 ? 4 : -4
+                    simulatedPits[currentPit] = 0
+                }
+            }
+            let nextPit = (currentPit + 1) % 14
+            if simulatedPits[nextPit] > 0 && simulatedPits.reduce(0, +) > 4 {
+                seeds = simulatedPits[nextPit]
+                simulatedPits[nextPit] = 0
+                currentPit = nextPit
+            }
+        }
+
+        let nextPit = (currentPit + 1) % 14
+        if simulatedPits[nextPit] == 0 {
+            let capturedPit = (nextPit + 1) % 14
+            if simulatedPits[capturedPit] > 0 {
+                capturedBalance += capturedPit >= 7 ? simulatedPits[capturedPit] : -simulatedPits[capturedPit]
+            }
+        }
+
+        let aiSeeds = simulatedPits[7..<14].reduce(0, +)
+        let playerSeeds = simulatedPits[0..<7].reduce(0, +)
+        return capturedBalance * (1 + aiStrategyTier) + aiSeeds - playerSeeds
     }
 
     private func shootCarrom(potQueen: Bool) {
@@ -1659,7 +1854,7 @@ public struct MancalaCarromBoardView: View {
             return
         }
         // AI counter-shot
-        if Bool.random() {
+        if Double.random(in: 0..<1) < stageProfile.carromCounterShotChance(for: level) {
             aiScore += 1
             if aiScore >= spec.carromDiscCount {
                 isLost = true
@@ -1674,6 +1869,8 @@ public struct MancalaCarromBoardView: View {
 public struct AshtapadaSpiralBoardView: View {
     public let entry: IndianGameEntry
     public let spec: SpiralRaceSpec
+    public let level: DifficultyLevel
+    public let stage: Int
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: (() -> Void)?
 
@@ -1699,9 +1896,11 @@ public struct AshtapadaSpiralBoardView: View {
     @State private var startDate = Date()
     @State private var frozenSecs: Int? = nil
 
-    public init(entry: IndianGameEntry, spec: SpiralRaceSpec, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, spec: SpiralRaceSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
+        self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
         self.onNewGame = onNewGame
         self.onComplete = onComplete
         _positions = State(initialValue: Self.initialPositions(
@@ -1713,6 +1912,8 @@ public struct AshtapadaSpiralBoardView: View {
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
     private var pathCount: Int { spec.playerPaths[0].count }
+    private var stageProfile: IndianGameStageProfile { IndianGameStageProfile(stage: stage) }
+    private var aiStrategyTier: Int { stageProfile.strategyTier(for: level) }
 
     private func playerColor(_ p: Int) -> Color {
         switch p {
@@ -2188,19 +2389,24 @@ public struct AshtapadaSpiralBoardView: View {
                 try? await Task.sleep(nanoseconds: 350_000_000)
                 if Task.isCancelled { return }
                 var aiRolls: [Int] = []
-                while aiRolls.count < 4 {
+                while aiRolls.count < stageProfile.maximumRaceBonusRolls {
                     let r = rollCowrieValue()
                     aiRolls.append(r)
                     if !isBonusRoll(r) { break }
                 }
                 for r in aiRolls {
                     guard !solved && !isLost else { break }
-                    if r == 1, let res = positions[ai].firstIndex(of: -1) {
-                        positions[ai][res] = 0
+                    let reserveIndex = positions[ai].firstIndex(of: -1)
+                    let moveIndex = chooseSpiralAIPiece(player: ai, roll: r)
+                    if r == 1, let reserveIndex, aiStrategyTier < 2 || moveIndex == nil {
+                        positions[ai][reserveIndex] = 0
                         resolveCaptures(player: ai, target: 0)
-                    } else if let idx = positions[ai].firstIndex(where: { $0 >= 0 && $0 + r <= finishIndex }) {
+                    } else if let idx = moveIndex {
                         positions[ai][idx] += r
                         resolveCaptures(player: ai, target: positions[ai][idx])
+                    } else if r == 1, let reserveIndex {
+                        positions[ai][reserveIndex] = 0
+                        resolveCaptures(player: ai, target: 0)
                     }
                     if positions[ai].allSatisfy({ $0 >= finishIndex }) {
                         isLost = true
@@ -2215,5 +2421,42 @@ public struct AshtapadaSpiralBoardView: View {
             isAITurn = false
             canRoll = true
         }
+    }
+
+    private func chooseSpiralAIPiece(player: Int, roll: Int) -> Int? {
+        guard positions.indices.contains(player) else { return nil }
+        let candidates = positions[player].indices.filter { positionIndex in
+            let position = positions[player][positionIndex]
+            return position >= 0 && position + roll <= finishIndex
+        }
+        guard !candidates.isEmpty else { return nil }
+        guard aiStrategyTier > 0 else { return candidates.first }
+        return candidates.max { lhs, rhs in
+            spiralAIMoveScore(player: player, pieceIndex: lhs, roll: roll)
+                < spiralAIMoveScore(player: player, pieceIndex: rhs, roll: roll)
+        }
+    }
+
+    private func spiralAIMoveScore(player: Int, pieceIndex: Int, roll: Int) -> Int {
+        let target = positions[player][pieceIndex] + roll
+        guard target < pathCount else { return target }
+        let coordinate = spec.playerPaths[player][target]
+        let key = "\(coordinate.0),\(coordinate.1)"
+        var score = target
+        if !spec.safeCoords.contains(key) {
+            let opponentsAtTarget = (0..<playerCount).filter { opponent in
+                opponent != player && positions[opponent].contains { position in
+                    position >= 0 && position < pathCount && spec.playerPaths[opponent][position] == coordinate
+                }
+            }
+            if opponentsAtTarget.count == 1 {
+                score += pathCount * (1 + aiStrategyTier)
+            } else if aiStrategyTier >= 2 && opponentsAtTarget.count > 1 {
+                score -= pathCount
+            }
+        } else if aiStrategyTier >= 3 {
+            score += pathCount / 4
+        }
+        return score
     }
 }

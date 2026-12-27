@@ -66,6 +66,69 @@ import Testing
     #expect(quota.consumePlay(for: freeEntry, entitlement: .pro, on: date))
 }
 
+@Test func campaignProgressAdvancesAndPersistsIndependentlyPerGameAndDifficulty() {
+    let suiteName = "varga.campaign.tests.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+
+    var progress = IndianGameCampaignProgress()
+    #expect(progress.currentStage(gameID: "pachisi", difficulty: .beginner) == 1)
+    #expect(!progress.isCampaignComplete(gameID: "pachisi", difficulty: .beginner))
+    let completedFirstWin = progress.recordWin(gameID: "pachisi", difficulty: .beginner)
+    #expect(!completedFirstWin)
+    #expect(progress.currentStage(gameID: "pachisi", difficulty: .beginner) == 2)
+    #expect(progress.currentStage(gameID: "pachisi", difficulty: .expert) == 1)
+    #expect(progress.currentStage(gameID: "chaupar", difficulty: .beginner) == 1)
+
+    for _ in 2..<IndianGameCampaignProgress.maximumStage {
+        let campaignComplete = progress.recordWin(gameID: "pachisi", difficulty: .beginner)
+        #expect(!campaignComplete)
+    }
+    #expect(progress.currentStage(gameID: "pachisi", difficulty: .beginner) == IndianGameCampaignProgress.maximumStage)
+    let completedFinalWin = progress.recordWin(gameID: "pachisi", difficulty: .beginner)
+    #expect(completedFinalWin)
+    #expect(progress.isCampaignComplete(gameID: "pachisi", difficulty: .beginner))
+    #expect(progress.currentStage(gameID: "pachisi", difficulty: .beginner) == IndianGameCampaignProgress.maximumStage)
+
+    progress.save(defaults: defaults)
+    let reloaded = IndianGameCampaignProgress.load(defaults: defaults)
+    #expect(reloaded.currentStage(gameID: "pachisi", difficulty: .beginner) == IndianGameCampaignProgress.maximumStage)
+    #expect(reloaded.isCampaignComplete(gameID: "pachisi", difficulty: .beginner))
+    #expect(reloaded.currentStage(gameID: "pachisi", difficulty: .expert) == 1)
+    #expect(reloaded.currentStage(gameID: "chaupar", difficulty: .beginner) == 1)
+}
+
+@Test func stageProfileRaisesChallengeWithinSafeBounds() {
+    let first = IndianGameStageProfile(stage: 1)
+    let fourth = IndianGameStageProfile(stage: 4)
+    let seventh = IndianGameStageProfile(stage: 7)
+    let final = IndianGameStageProfile(stage: 10)
+
+    #expect(IndianGameStageProfile(stage: 0).stage == 1)
+    #expect(IndianGameStageProfile(stage: 99).stage == IndianGameStageProfile.maximumStage)
+    #expect(first.effectiveDifficulty(for: .beginner) == .beginner)
+    #expect(fourth.effectiveDifficulty(for: .beginner) == .beginner)
+    #expect(seventh.effectiveDifficulty(for: .beginner) == .beginner)
+    #expect(fourth.strategyTier(for: .beginner) > first.strategyTier(for: .beginner))
+    #expect(seventh.strategyTier(for: .beginner) > fourth.strategyTier(for: .beginner))
+    #expect(first.strategyTier(for: .expert) > first.strategyTier(for: .beginner))
+    #expect(first.opponentPieceCount(maximum: 4) == 1)
+    #expect(fourth.opponentPieceCount(maximum: 4) == 2)
+    #expect(seventh.opponentPieceCount(maximum: 4) == 3)
+    #expect(final.opponentPieceCount(maximum: 4) == 4)
+    #expect(final.maximumRaceBonusRolls > first.maximumRaceBonusRolls)
+    #expect(final.carromCounterShotChance(for: .beginner) > first.carromCounterShotChance(for: .beginner))
+}
+
+@MainActor
+@Test func responsiveBoardSizingKeepsValidAspectRatiosAndFallsBackForInvalidValues() {
+    let pallanguzhiLayout = PasaCowrieResponsiveBoardModifier(maxWidth: 620, aspectRatio: 1.55)
+    #expect(pallanguzhiLayout.maxWidth == 620)
+    #expect(pallanguzhiLayout.aspectRatio == 1.55)
+    #expect(PasaCowrieResponsiveBoardModifier(aspectRatio: 0).aspectRatio == 1)
+    #expect(PasaCowrieResponsiveBoardModifier(aspectRatio: .infinity).aspectRatio == 1)
+}
+
 @Test func entitlementServiceStartsFreeWithoutTestUnlock() async {
     let service = StoreKit2EntitlementService()
     #expect(await service.currentTier() == .free)
@@ -80,16 +143,18 @@ import Testing
     for entry in IndianCatalog.shared.entries where !nonGraphIDs.contains(entry.id) {
         for level in DifficultyLevel.allCases {
             let spec = IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: 42)
-            guard let move = GraphWarAI.chooseMove(spec: spec, owners: spec.initialOwners, level: level, seed: 42) else {
-                Issue.record("AI produced no opening move for \(entry.id) at \(level).")
-                continue
-            }
-            #expect(spec.initialOwners[move.from] == 2)
-            #expect(spec.initialOwners[move.to] == 0)
-            if let captured = move.capturedNode {
-                #expect(spec.initialOwners[captured] == 1)
-            } else {
-                #expect(spec.edges.contains { ($0.0 == move.from && $0.1 == move.to) || ($0.1 == move.from && $0.0 == move.to) })
+            for stage in [1, 4, 7, 10] {
+                guard let move = GraphWarAI.chooseMove(spec: spec, owners: spec.initialOwners, level: level, seed: 42, stage: stage) else {
+                    Issue.record("AI produced no opening move for \(entry.id) at \(level), stage \(stage).")
+                    continue
+                }
+                #expect(spec.initialOwners[move.from] == 2)
+                #expect(spec.initialOwners[move.to] == 0)
+                if let captured = move.capturedNode {
+                    #expect(spec.initialOwners[captured] == 1)
+                } else {
+                    #expect(spec.edges.contains { ($0.0 == move.from && $0.1 == move.to) || ($0.1 == move.from && $0.0 == move.to) })
+                }
             }
         }
     }
@@ -133,6 +198,9 @@ import Testing
 @Test func raceGamesInitializeInTheSameStateUsedByReset() {
     #expect(CowrieRaceBoardView.startingPosition(for: "pachisi") == 0)
     #expect(CowrieRaceBoardView.startingPosition(for: "chaupar") == 1)
+    #expect(CowrieRaceBoardView.initialPositions(for: "pachisi", maximumPieces: 4, stage: 1) == [0])
+    #expect(CowrieRaceBoardView.initialPositions(for: "pachisi", maximumPieces: 4, stage: 4) == [0, 0])
+    #expect(CowrieRaceBoardView.initialPositions(for: "pachisi", maximumPieces: 4, stage: 10) == [0, 0, 0, 0])
 
     let dayakattai = IndianGamesLibrary.spiralRaceSpec(for: "dayakattai", level: .beginner, seed: 42)
     let dayakattaiPositions = AshtapadaSpiralBoardView.initialPositions(

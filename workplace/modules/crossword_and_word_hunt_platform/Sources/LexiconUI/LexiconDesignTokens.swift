@@ -205,18 +205,21 @@ public struct LexiconEditorialKeyboard: View {
     }
 }
 
-/// Senior-accessible HUD bar featuring text-labeled action buttons & WCAG-friendly readable metrics.
+/// Senior-accessible HUD bar featuring Beginner/Intermediate/Expert selector, Topic selector, Speak Aloud, & WCAG-friendly actions.
 public struct LexiconGameplayHUD: View {
     public let title: String
     public let stage: Int
     public let maxStages: Int
     public let status: String
+    public let difficulty: Binding<LexiconDifficultyLevel>?
+    public let topic: Binding<LexiconTopicPack>?
     public let onPrevStage: () -> Void
     public let onNextStage: () -> Void
     public let onNew: () -> Void
     public let onUndo: (() -> Void)?
     public let onCheck: (() -> Void)?
     public let onHint: () -> Void
+    public let onSpeak: (() -> Void)?
     public let onGuide: () -> Void
     @AppStorage("lexicon_large_print") private var largePrint = false
 
@@ -225,24 +228,30 @@ public struct LexiconGameplayHUD: View {
         stage: Int,
         maxStages: Int,
         status: String,
+        difficulty: Binding<LexiconDifficultyLevel>? = nil,
+        topic: Binding<LexiconTopicPack>? = nil,
         onPrevStage: @escaping () -> Void,
         onNextStage: @escaping () -> Void,
         onNew: @escaping () -> Void,
         onUndo: (() -> Void)? = nil,
         onCheck: (() -> Void)? = nil,
         onHint: @escaping () -> Void,
+        onSpeak: (() -> Void)? = nil,
         onGuide: @escaping () -> Void
     ) {
         self.title = title
         self.stage = stage
         self.maxStages = maxStages
         self.status = status
+        self.difficulty = difficulty
+        self.topic = topic
         self.onPrevStage = onPrevStage
         self.onNextStage = onNextStage
         self.onNew = onNew
         self.onUndo = onUndo
         self.onCheck = onCheck
         self.onHint = onHint
+        self.onSpeak = onSpeak
         self.onGuide = onGuide
     }
 
@@ -267,6 +276,29 @@ public struct LexiconGameplayHUD: View {
                     .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
             }
 
+            if let difficulty {
+                Picker("Difficulty", selection: difficulty) {
+                    ForEach(LexiconDifficultyLevel.allCases) { lvl in
+                        Text(lvl.rawValue).tag(lvl)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+
+            if let topic {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(LexiconTopicPack.allCases) { pack in
+                            let selected = topic.wrappedValue == pack
+                            Button(pack.rawValue) {
+                                topic.wrappedValue = pack
+                            }
+                            .buttonStyle(LexiconSecondaryButtonStyle(tint: selected ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentBrandLight))
+                        }
+                    }
+                }
+            }
+
             Text(status)
                 .font(largePrint ? .body.weight(.semibold) : .subheadline.weight(.medium))
                 .foregroundStyle(.primary)
@@ -289,6 +321,12 @@ public struct LexiconGameplayHUD: View {
                     }
                     Button("AI Hint", action: onHint)
                         .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+                    Button {
+                        if let onSpeak { onSpeak() } else { LexiconAppleAICoach.shared.speak(status) }
+                    } label: {
+                        Label("Speak", systemImage: "speaker.wave.2.fill")
+                    }
+                    .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentBrandLight))
                     Toggle("Large Print", isOn: $largePrint)
                         .toggleStyle(.button)
                         .buttonStyle(LexiconSecondaryButtonStyle(tint: largePrint ? LexiconDesignTokens.accentGold : .secondary))
@@ -298,6 +336,18 @@ public struct LexiconGameplayHUD: View {
         .padding(.horizontal)
     }
 }
+
+#if canImport(UIKit)
+/// Presents Apple's native offline system dictionary definition sheet for any solved word.
+public struct LexiconAppleDictionarySheet: UIViewControllerRepresentable {
+    public let term: String
+    public init(term: String) { self.term = term }
+    public func makeUIViewController(context: Context) -> UIReferenceLibraryViewController {
+        UIReferenceLibraryViewController(term: term.lowercased())
+    }
+    public func updateUIViewController(_ uiViewController: UIReferenceLibraryViewController, context: Context) {}
+}
+#endif
 
 public struct LexiconRulesGuideSheet: View {
     public let entry: LexiconGameEntry

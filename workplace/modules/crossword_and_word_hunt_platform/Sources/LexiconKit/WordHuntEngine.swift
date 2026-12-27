@@ -12,12 +12,29 @@ public struct WordSearchState: Codable, Sendable {
     public var moves: Int = 0
     public var won: Bool = false
 
-    public static func make(stage: Int, seed: UInt64 = 3101) -> WordSearchState {
-        let n = min(10, 7 + stage / 3)
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 4219)
-        var pool = CleanRoomLexicon.shared.entries.map(\.answer).filter { $0.count >= 4 && $0.count <= n - 1 }
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        topic: LexiconTopicPack = .all,
+        seed: UInt64 = 3101
+    ) -> WordSearchState {
+        let n: Int = {
+            switch difficulty {
+            case .beginner: return 7
+            case .intermediate: return 9
+            case .expert: return 11
+            }
+        }()
+        let targetGoal = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 4219 &+ UInt64(n * 13))
+        var pool = LexiconAppleAICoach.shared.relatedTopicWords(topic: topic, maxCount: 28)
+            .filter { $0.count >= 4 && $0.count <= n - 1 }
+        if pool.count < targetGoal {
+            pool += CleanRoomLexicon.shared.entries.map(\.answer).filter { $0.count >= 4 && $0.count <= n - 1 }
+        }
+        pool = Array(Set(pool))
         rng.shuffle(&pool)
-        let chosen = Array(pool.prefix(4 + min(3, stage / 3)))
+        let chosen = Array(pool.prefix(targetGoal))
         var g = Array(repeating: Array(repeating: "", count: n), count: n)
         let dirs = [(0, 1), (1, 0), (1, 1), (-1, 1), (0, -1), (-1, 0), (-1, -1), (1, -1)]
         var placed: [String] = []
@@ -102,13 +119,31 @@ public struct ThemePathWeaveState: Codable, Sendable {
     public var moves: Int = 0
     public var won: Bool = false
 
-    public static func make(stage: Int) -> ThemePathWeaveState {
-        // 4x5 = 20 cells tiled completely by 4 thematic words of 5 letters (all non-overlapping serpentine paths)
-        let themes: [(String, [String], String)] = [
-            ("Nature Walk", ["STONE", "HEART", "LIGHT", "PLANT"], "NATURE"),
-            ("Coastal Morning", ["CLOUD", "OCEAN", "BRUSH", "PEACE"], "COAST"),
-            ("Orchard Harvest", ["APPLE", "GRAPE", "PEACH", "FRESH"], "FRUIT")
-        ]
+    public static func make(stage: Int, topic: LexiconTopicPack = .all) -> ThemePathWeaveState {
+        // 4x5 = 20 cells tiled completely by 4 thematic words of 5 letters across Nature, Science, History & Animals
+        let themes: [(String, [String], String)] = {
+            switch topic {
+            case .nature:
+                return [("Nature Biome", ["STONE", "PLANT", "ELDER", "ADORE"], "BIOME")]
+            case .science:
+                return [("Optical Physics", ["PRISM", "ORBIT", "SENSE", "GLASS"], "PHYSICS")]
+            case .history:
+                return [("Royal Chronicle", ["CROWN", "RELIC", "CATER", "SERVE"], "HISTORY")]
+            case .animals:
+                return [("Wild Fauna", ["OTTER", "EAGLE", "WHALE", "HEART"], "ANIMALS")]
+            case .americana:
+                return [("Americana Road", ["CABIN", "TRAIL", "MAPLE", "QUILT"], "AMERICA")]
+            case .europe:
+                return [("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE")]
+            case .all:
+                return [
+                    ("Nature Walk", ["STONE", "HEART", "LIGHT", "PLANT"], "NATURE"),
+                    ("Optical Physics", ["PRISM", "ORBIT", "SENSE", "GLASS"], "SCIENCE"),
+                    ("Americana Road", ["CABIN", "TRAIL", "MAPLE", "QUILT"], "AMERICA"),
+                    ("European Tour", ["WALTZ", "PLAZA", "CANAL", "ABBEY"], "EUROPE")
+                ]
+            }
+        }()
         let pick = themes[abs(stage - 1) % themes.count]
         var g = Array(repeating: Array(repeating: "", count: 5), count: 4)
         for (r, word) in pick.1.enumerated() {
@@ -156,11 +191,22 @@ public struct AdjacentRushState: Codable, Sendable {
     public let targetScore: Int
     public var won: Bool = false
 
-    public static func make(stage: Int, seed: UInt64 = 4102) -> AdjacentRushState {
-        let n = stage >= 6 ? 5 : 4
-        let curatedRows = ["STAR", "TONE", "LATE", "MIND", "GOLD"]
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        seed: UInt64 = 4102
+    ) -> AdjacentRushState {
+        let n: Int = {
+            switch difficulty {
+            case .beginner: return 4
+            case .intermediate: return 5
+            case .expert: return 6
+            }
+        }()
+        let goal = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 5 : 7)
+        let curatedRows = ["STAR", "TONE", "LATE", "MIND", "GOLD", "BEAR"]
         var g = Array(repeating: Array(repeating: "E", count: n), count: n)
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 1319)
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 1319 &+ UInt64(n * 7))
         let weighted = Array("EEEEAAAARRRRSSSSTTTTLLLLNNNNIIIIOOOODDDDCCCCMMMMPPPPBBGGHHFFWW")
         for r in 0..<n {
             let base = Array(curatedRows[r % curatedRows.count])
@@ -172,7 +218,7 @@ public struct AdjacentRushState: Codable, Sendable {
                 }
             }
         }
-        return AdjacentRushState(stage: stage, gridSize: n, grid: g, targetScore: 3 + min(5, stage))
+        return AdjacentRushState(stage: stage, gridSize: n, grid: g, targetScore: goal + min(3, stage - 1))
     }
 
     @discardableResult
@@ -231,13 +277,20 @@ public struct TargetWheelState: Codable, Sendable {
     public let targetWordCount: Int
     public var won: Bool = false
 
-    public static func make(stage: Int) -> TargetWheelState {
-        let wheels: [(String, [String])] = [
-            ("E", ["G", "A", "R", "D", "N", "S"]),
-            ("O", ["B", "R", "I", "D", "G", "E"]),
-            ("A", ["H", "R", "B", "O", "R", "S"]),
-            ("I", ["S", "L", "V", "E", "R", "T"])
-        ]
+    public static func make(stage: Int, topic: LexiconTopicPack = .all) -> TargetWheelState {
+        let wheels: [(String, [String])] = {
+            switch topic {
+            case .americana: return [("A", ["H", "R", "B", "O", "R", "S"]), ("E", ["M", "A", "P", "L", "S", "T"])]
+            case .europe: return [("L", ["A", "P", "I", "N", "E", "S"]), ("O", ["V", "I", "L", "N", "S", "E"])]
+            default:
+                return [
+                    ("E", ["G", "A", "R", "D", "N", "S"]),
+                    ("O", ["B", "R", "I", "D", "G", "E"]),
+                    ("A", ["H", "R", "B", "O", "R", "S"]),
+                    ("I", ["S", "L", "V", "E", "R", "T"])
+                ]
+            }
+        }()
         let pick = wheels[abs(stage - 1) % wheels.count]
         return TargetWheelState(stage: stage, centerLetter: pick.0, outerLetters: pick.1, targetWordCount: 4 + min(4, stage / 2))
     }
@@ -326,8 +379,14 @@ public struct AnagramTwistState: Codable, Sendable {
     public var targetCount: Int = 4
     public var won: Bool = false
 
-    public static func make(stage: Int) -> AnagramTwistState {
-        let racks = ["GARDEN", "BRIDGE", "HARBOR", "SILVER", "MEADOW"]
+    public static func make(stage: Int, topic: LexiconTopicPack = .all) -> AnagramTwistState {
+        let racks: [String] = {
+            switch topic {
+            case .americana: return ["CANYON", "HARBOR", "MAPLE" + "S"]
+            case .europe: return ["ALPINE", "BISTRO", "VIOLIN", "SONATA"]
+            default: return ["GARDEN", "BRIDGE", "HARBOR", "ALPINE", "CANYON", "SILVER", "MEADOW"]
+            }
+        }()
         let word = racks[abs(stage - 1) % racks.count]
         var letters = Array(word).map(String.init)
         var rng = LexiconSeedRNG(seed: UInt64(stage * 97 + 13))
@@ -395,14 +454,14 @@ public struct HiddenPassageState: Codable, Sendable {
     public var foundTargets: Set<String> = []
     public var won: Bool = false
 
-    public static func make(stage: Int) -> HiddenPassageState {
-        let stories: [(String, [String])] = [
-            ("At the old inn, each lamp lit dark roads and calm waters while starlight warmed evening walks.", ["OLD", "LAMP", "DARK", "WARM"]),
-            ("Morning dew fell across gentle garden paths as silver birds sang near calm harbor waves.", ["DEW", "GARDEN", "BIRD", "WAVE"]),
-            ("Quiet readers gather round oak tables to explore bright stories bathed in golden autumn hues.", ["OAK", "READ", "GOLD", "STAR"])
-        ]
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        topic: LexiconTopicPack = .all
+    ) -> HiddenPassageState {
+        let stories = CleanRoomLexicon.shared.themedPassages(topic: topic, difficulty: difficulty)
         let pick = stories[abs(stage - 1) % stories.count]
-        return HiddenPassageState(stage: stage, passage: pick.0, targets: pick.1)
+        return HiddenPassageState(stage: stage, passage: "[\(pick.topic)] \(pick.text)", targets: pick.targets)
     }
 
     @discardableResult
@@ -503,30 +562,38 @@ public struct EchoGuessRow: Codable, Hashable, Sendable {
 public struct EchoWordState: Codable, Sendable {
     public let stage: Int
     public let secretWord: String
+    public let wordLength: Int
     public var rows: [EchoGuessRow] = []
     public var maxAttempts: Int = 6
     public var won: Bool = false
     public var lost: Bool = false
     public var lastNotice: String?
 
-    public static func make(stage: Int) -> EchoWordState {
-        let targets = ["STONE", "HEART", "LIGHT", "QUIET", "BREAD", "CLOUD", "PLANT", "OCEAN", "MUSIC", "GRACE"]
-        let pick = targets[abs(stage - 1) % targets.count]
-        return EchoWordState(stage: stage, secretWord: pick)
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .intermediate,
+        topic: LexiconTopicPack = .all
+    ) -> EchoWordState {
+        let targets = CleanRoomLexicon.shared.echoTargets(difficulty: difficulty, topic: topic)
+        let fallback = difficulty == .beginner ? ["STAR", "PINE", "LION", "BOOK"] : (difficulty == .expert ? ["GALAXY", "FOSSIL", "FALCON", "CASTLE"] : ["ORBIT", "PRISM", "OTTER", "HEART"])
+        let pool = targets.isEmpty ? fallback : targets
+        let pick = pool[abs(stage - 1) % pool.count]
+        return EchoWordState(stage: stage, secretWord: pick, wordLength: pick.count)
     }
 
-    /// Evaluates a 5-letter guess using exact 2-pass multiset remaining-frequency scoring.
+    /// Evaluates a guess of arbitrary length (4, 5, or 6) using exact 2-pass multiset remaining-frequency scoring.
     public static func evaluateGuess(_ raw: String, against secret: String) -> [EchoMark] {
         let guessChars = Array(raw.uppercased())
         let secChars = Array(secret.uppercased())
-        guard guessChars.count == 5, secChars.count == 5 else {
-            return Array(repeating: .absentChar, count: 5)
+        let len = secChars.count
+        guard guessChars.count == len, len > 0 else {
+            return Array(repeating: .absentChar, count: max(1, len))
         }
-        var marks = Array(repeating: EchoMark.absentChar, count: 5)
+        var marks = Array(repeating: EchoMark.absentChar, count: len)
         var remaining: [Character: Int] = [:]
 
         // Pass 1: exact matches consume target quota first
-        for i in 0..<5 {
+        for i in 0..<len {
             if guessChars[i] == secChars[i] {
                 marks[i] = .exactGold
             } else {
@@ -534,7 +601,7 @@ public struct EchoWordState: Codable, Sendable {
             }
         }
         // Pass 2: present-elsewhere consumes remaining frequency strictly
-        for i in 0..<5 where marks[i] == .absentChar {
+        for i in 0..<len where marks[i] == .absentChar {
             let ch = guessChars[i]
             if let left = remaining[ch], left > 0 {
                 marks[i] = .presentBlue
@@ -548,7 +615,7 @@ public struct EchoWordState: Codable, Sendable {
     public mutating func submitGuess(_ raw: String) -> Bool {
         guard !won, !lost else { return false }
         let up = raw.uppercased()
-        guard up.count == 5 else { lastNotice = "Enter 5 letters."; return false }
+        guard up.count == wordLength else { lastNotice = "Enter \(wordLength) letters."; return false }
         guard CleanRoomLexicon.shared.isValidWord(up) || up == secretWord else {
             lastNotice = "'\(up)' is not in lexicon."
             return false

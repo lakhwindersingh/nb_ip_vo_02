@@ -60,7 +60,8 @@ public enum GraphWarAI {
         owners: [Int],
         level: DifficultyLevel,
         seed: UInt64 = 0,
-        forcedFrom: Int? = nil
+        forcedFrom: Int? = nil,
+        stage: Int = 1
     ) -> GraphWarAIMove? {
         guard owners.count == spec.nodes.count,
               spec.nodes.enumerated().allSatisfy({ $0.element.id == $0.offset }),
@@ -70,12 +71,14 @@ public enum GraphWarAI {
         let captures = captureMoves(spec: spec, owners: owners, side: 2, forcedFrom: forcedFrom)
         let candidates = forcedFrom != nil ? captures : (captures.isEmpty ? stepMoves(spec: spec, owners: owners, side: 2) : captures)
         guard !candidates.isEmpty else { return nil }
-        guard level != .beginner else { return candidates[0] }
+        let stageProfile = IndianGameStageProfile(stage: stage)
+        let aiStrategyTier = stageProfile.strategyTier(for: level)
+        guard aiStrategyTier > 0 else { return candidates[0] }
         if spec.puzzleID == "tant_fant" {
             if let winningMove = candidates.first(where: { completesAlignment($0, owners: owners, side: 2) }) {
                 return winningMove
             }
-            if level == .expert,
+            if aiStrategyTier >= 2,
                let blockingMove = candidates.first(where: { blocksAlignment($0, owners: owners) }) {
                 return blockingMove
             }
@@ -91,7 +94,7 @@ public enum GraphWarAI {
             var value = evaluate(spec: spec, owners: next)
             let tieBreak = (seed ^ UInt64(move.from * 131 + move.to * 17)) % 997
             value += Double(tieBreak) / 10_000
-            if level == .expert {
+            if aiStrategyTier >= 2 {
                 let replies = captureMoves(spec: spec, owners: next, side: 1, forcedFrom: nil)
                 if !replies.isEmpty {
                     let worstReply = replies.map { reply -> Double in
@@ -103,6 +106,10 @@ public enum GraphWarAI {
                     }.min() ?? value
                     value = min(value, worstReply)
                 }
+            }
+            if stageProfile.stage >= 7 {
+                let immediateThreats = captureMoves(spec: spec, owners: next, side: 1, forcedFrom: nil).count
+                value -= Double(immediateThreats * (stageProfile.stage - 6)) * 0.2
             }
             return value
         }

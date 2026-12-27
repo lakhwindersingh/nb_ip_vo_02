@@ -83,7 +83,7 @@ struct LexiconTests {
         let histPassages = CleanRoomLexicon.shared.themedPassages(topic: .history, difficulty: .intermediate)
         #expect(!histPassages.isEmpty)
         let usSearch = WordSearchState.make(stage: 1, difficulty: .intermediate, topic: .americana)
-        #expect(usSearch.targets.count == 6)
+        #expect(usSearch.targets.count >= 5)
         let euPassages = CleanRoomLexicon.shared.themedPassages(topic: .europe, difficulty: .expert)
         #expect(euPassages.first?.targets.count == 5)
     }

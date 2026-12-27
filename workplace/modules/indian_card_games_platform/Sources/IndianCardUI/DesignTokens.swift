@@ -23,6 +23,16 @@ public enum ChakraBoardTheme: String, CaseIterable, Identifiable, Sendable {
         case .jade: "BoardTex_Jade"
         }
     }
+    public func surfaceColor(isDark: Bool) -> Color {
+        switch self {
+        case .marble:
+            return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
+        case .sandalwood:
+            return isDark ? Color(red: 0.17, green: 0.14, blue: 0.11) : Color(red: 0.94, green: 0.89, blue: 0.81)
+        case .jade:
+            return isDark ? Color(red: 0.11, green: 0.15, blue: 0.13) : Color(red: 0.89, green: 0.93, blue: 0.88)
+        }
+    }
     public func inlayLineColor(isDark: Bool, highContrast: Bool = false) -> Color {
         switch self {
         case .marble:
@@ -106,16 +116,18 @@ public struct ChakraTableBoardModifier: ViewModifier {
         content
             .background {
                 ZStack {
-                    Image(theme.textureName).resizable().scaledToFill()
-                        .opacity(highContrast ? 0.18 : (isDark ? (theme == .jade ? 0.48 : 0.24) : 0.88))
-                    shape.fill(tint.opacity(0.04))
+                    shape.fill(theme.surfaceColor(isDark: isDark))
+                    Image(theme.textureName)
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(highContrast ? 0.12 : (isDark ? 0.15 : 0.42))
+                    shape.fill(tint.opacity(highContrast ? 0.04 : 0.025))
                 }
+                .clipShape(shape)
             }
-            .overlay(shape.strokeBorder(tint.opacity(highContrast ? 0.96 : 0.42), lineWidth: highContrast ? 2.4 : 1.2))
+            .overlay(shape.strokeBorder(theme.inlayLineColor(isDark: isDark, highContrast: highContrast), lineWidth: highContrast ? 2.4 : 1.2))
             .clipShape(shape)
-            .background(shape.fill(tint.opacity(0.22)).offset(y: 4))
-            .padding(.bottom, 4)
-            .shadow(color: Color.black.opacity(0.16), radius: 10, x: 0, y: 5)
+            .shadow(color: Color.black.opacity(isDark ? 0.22 : 0.10), radius: 12, x: 0, y: 5)
     }
 }
 

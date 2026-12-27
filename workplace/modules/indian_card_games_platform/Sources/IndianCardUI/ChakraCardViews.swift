@@ -115,8 +115,14 @@ public struct ChakraTableView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
     private var activeTheme: ChakraBoardTheme { ChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var isRegularWidth: Bool { horizontalSizeClass == .regular }
+    private var tableHeight: CGFloat { isRegularWidth ? 252 : 190 }
+    private var tableMaxWidth: CGFloat { isRegularWidth ? 760 : 640 }
+    private var trickCardSize: CGFloat { isRegularWidth ? 72 : 58 }
+    private var handCardSize: CGFloat { isRegularWidth ? 84 : 62 }
 
     @State private var hands: [[GanjifaCard]]
     @State private var trickWins: [Int]
@@ -259,7 +265,7 @@ public struct ChakraTableView: View {
                             HStack(spacing: 10) {
                                 ForEach(currentTrick, id: \.card.id) { play in
                                     VStack(spacing: 3) {
-                                        circularCardView(card: play.card, size: 58, isDimmed: false, isHinted: false)
+                                        circularCardView(card: play.card, size: trickCardSize, isDimmed: false, isHinted: false)
                                         Text(play.seat == activeViewingSeat ? "You" : "S\(play.seat + 1)")
                                             .font(.system(size: 9, weight: .bold))
                                             .foregroundStyle(.secondary)
@@ -271,11 +277,11 @@ public struct ChakraTableView: View {
                         }
                     }
                 }
-                .frame(height: 190)
+                .frame(height: tableHeight)
                 .padding(8)
                 .chakra3DBoard()
                 .padding(.horizontal, 6)
-                .frame(maxWidth: 640)
+                .frame(maxWidth: tableMaxWidth)
                 .frame(maxWidth: .infinity)
 
                 // Player Hand OR Pass-and-Play Privacy Curtain
@@ -316,14 +322,14 @@ public struct ChakraTableView: View {
                         .padding(.horizontal, 10)
 
                         let legalIDs = Set(HukmCommandEngine.legalCards(in: hands[seat], ledSuit: ledSuit).map(\.id))
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 62), spacing: 8)], spacing: 8) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: handCardSize), spacing: 8)], spacing: 8) {
                             ForEach(hands[seat]) { card in
                                 let isLegal = legalIDs.contains(card.id)
                                 let isHinted = hintedCardID == card.id
                                 Button {
                                     playHumanCard(card, seat: seat)
                                 } label: {
-                                    circularCardView(card: card, size: 62, isDimmed: settings.dimIllegalCards && !isLegal, isHinted: isHinted)
+                                    circularCardView(card: card, size: handCardSize, isDimmed: settings.dimIllegalCards && !isLegal, isHinted: isHinted)
                                 }
                                 .buttonStyle(.plain)
                                 .disabled(!isLegal || isAITurn || currentTurnSeat != seat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
@@ -536,22 +542,22 @@ public struct ChakraTableView: View {
             VStack {
                 HStack {
                     Text(card.suit.polarity.rawValue)
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.system(size: max(8, size * 0.13), weight: .bold))
                         .foregroundStyle(.white.opacity(0.75))
                     Spacer()
                     if isHukm {
                         Image(systemName: "crown.fill")
-                            .font(.system(size: 8))
+                            .font(.system(size: max(8, size * 0.13)))
                             .foregroundStyle(ChakraDesignTokens.accentGoldBright)
                     }
                 }
-                .padding(.horizontal, 8).padding(.top, 5)
+                .padding(.horizontal, size * 0.13).padding(.top, size * 0.08)
                 Spacer()
                 Text(card.rank.shortLabel)
                     .font(.system(size: size * 0.24, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .shadow(color: .black, radius: 1.5)
-                    .padding(.bottom, 4)
+                    .padding(.bottom, size * 0.065)
             }
             Circle()
                 .strokeBorder(isHinted ? ChakraDesignTokens.accentGoldBright : color.opacity(0.90), lineWidth: isHinted ? 2.8 : 1.6)

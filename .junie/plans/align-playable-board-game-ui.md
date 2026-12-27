@@ -23,6 +23,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Boards and grids adapt their rendered dimensions to available compact and regular layouts while remaining legible and playable.
 - The Indian games host supports a persistent ten-stage campaign per game and difficulty, advancing after wins and increasing challenge without changing each game's core rules.
 - The four extended game packages preserve their distinct rules while addressing verified accessibility, responsiveness, interaction, and contrast gaps; artwork is regenerated only when existing assets cannot satisfy those needs.
+- Chaturanga uses matched piece silhouettes for both sides, with color as the only player/opponent difference and legible light/dark appearance variants.
 
 # Technical Design
 
@@ -166,3 +167,10 @@ All four requested packages pass proportionate package and app-target validation
 - Run package tests and applicable iOS Simulator builds for the four packages; resolve regressions caused by the changes.
 - Verify responsive/accessibility decisions using available static checks and simulator inspection where tooling permits.
 - Regenerate only necessary artwork; if Comfy Cloud is unavailable, reuse or adjust existing assets and report the limitation rather than claiming generation.
+
+### * Step 17: Refresh Chaturanga appearance-aware piece assets
+The Chaturanga board uses a consistent six-piece visual set with matched player/opponent forms and readable light/dark appearance variants.
+
+- Replace the inconsistent unused Gold/Sapphire illustrations with six coherent piece silhouettes and two colorways whose shapes match exactly.
+- Provide high-contrast color treatments for light and dark appearances and integrate the assets into the interactive Chaturanga board without changing rules or touch behavior.
+- Run Indian-games tests and rebuild the iOS Simulator app; validate asset catalog metadata and diff cleanliness.

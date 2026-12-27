@@ -30,7 +30,6 @@ plan_dag:
   successors:
   - boardless_p2p_tabletop_platform
   - crossword_and_word_hunt_platform
-  - indian_circular_card_games_platform
   - indian_heritage_board_and_war_games_platform
   - logic_puzzle_deduction_platform
   - progressive_maze_games_platform

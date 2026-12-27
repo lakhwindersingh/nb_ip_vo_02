@@ -1,8 +1,8 @@
 schema_version: '3.0'
 plan_id: indian_circular_card_games_platform
-plan_name: Indian Circular Card Games Platform (Chakra)
-name: Indian Circular Card Games Platform (Chakra)
-version: 1.1.0
+plan_name: Indian Card Games Platform (Chakra)
+name: Indian Card Games Platform (Chakra)
+version: 1.2.0
 layer: 1
 status: IMPLEMENTATION_READY
 plan_type: layered_domain_plan
@@ -13,21 +13,13 @@ external_foundation_references:
   source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
 - plan_id: master_siri_ai_app_intents_foundation
   source: .nb/plan/master/siri-ai-app-intents-foundation
-- plan_id: master_android_assistant_app_actions_foundation
-  source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
-description: 'Percipience-compatible domain plan for Chakra (by Neutron Binary), a
-  cross-platform iOS + Android platform preserving 16+ traditional Indian circular
-  card games and regional variants derived from Dashabatar Cards (Bishnupur), Odishan
-  Ganjapa (Raghurajpur Pattachitra), and Mughal/Imperial Ganjifa (96-card 8-suit,
-  120-card 10-suit, and 144/192-card 12–16-suit trick-taking decks), featuring authentic
-  Day/Night opening leads, ascending vs. descending pip hierarchies (Ekka-bandibaji
-  vs. Daheli-bandibaji), Hukm commanding-card tracking, AI trick-taking opponents,
-  Comfy Cloud transparent circular card assets, and Neutron Binary''s standardized
-  look & feel.
-
-  '
+description: 'Percipience-compatible plan for Chakra, a SwiftUI iOS card-game app
+  with 20 playable catalog entries: 16 existing Ganjifa-themed configurations and
+  four source-linked Indian card games (Teen Patti, Indian Rummy/Paplu, Court Piece/Rang,
+  and Mendikot). It preserves Ganjifa modes, adds standard-deck game engines and shared
+  card visuals, and distinguishes documented rules from Chakra-specific practice adaptations.'
 maturity:
   stage: IMPLEMENTATION_READY
   implementation_status: production_runtime
@@ -44,15 +36,15 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.1.0
-  detailed: 1.1.0
-  readme: 1.0.0
+  concise: 1.2.0
+  detailed: 1.2.0
+  readme: 1.2.0
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
   tier_1: System Invariants & Schemas (.nb/context/)
-  tier_2: Domain Contracts, Historical Suit/Rank Tables & Design Tokens (workplace/config/)
+  tier_2: Card catalog, rules engines, game UI, and app assets (workplace/modules/indian_card_games_platform/)
   tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
-  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/indian_card_games_platform/)
+  tier_4: Swift Package, iOS app target, documentation, and tests (workplace/modules/indian_card_games_platform/)
 key_capabilities:
 - indian_circular_card_catalog_and_variants
 - mughal_8_suit_ganjifa_trick_engine
@@ -61,31 +53,37 @@ key_capabilities:
 - day_night_and_time_of_day_lead_resolver
 - dual_pip_ranking_ekka_daheli_validator
 - hukm_commanding_card_ai_opponent
-- comfy_cloud_circular_card_and_suit_assets
+- modern_indian_card_game_variants
+- standard_deck_shared_card_visuals
+- teen_patti_hand_rank_engine
+- paplu_rummy_meld_validator
+- court_piece_mendikot_trick_engines
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
-  - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
 plan_dag:
   layer: 1
   predecessors:
-  - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
     capabilities:
-    - comfy_cloud_circular_card_and_suit_assets
+    - court_piece_mendikot_trick_engines
     - dashabatar_10_suit_avatar_tas_engine
     - day_night_and_time_of_day_lead_resolver
     - dual_pip_ranking_ekka_daheli_validator
     - hukm_commanding_card_ai_opponent
     - indian_circular_card_catalog_and_variants
+    - modern_indian_card_game_variants
     - mughal_8_suit_ganjifa_trick_engine
     - odishan_ganjapa_12_to_24_suit_engine
+    - paplu_rummy_meld_validator
+    - standard_deck_shared_card_visuals
+    - teen_patti_hand_rank_engine
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

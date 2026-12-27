@@ -392,4 +392,38 @@ struct LexiconTests {
         #expect(!allLegalText.contains("quad-space"))
         #expect(!allLegalText.contains("certified"))
     }
+
+    @Test("Crossword templates provide global topic diversity and prevent Biology defaulting")
+    func crosswordTopicDiversityInvariants() {
+        let content = CleanRoomLexicon.shared.content
+        #expect(content.templatesByTopic.count >= 10)
+
+        // Stage 1 default Intermediate is Nature (ESTUARY), stage 2 is Science (BIOLOGY)
+        let stage1Default = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .all)
+        #expect(stage1Default.solution[3].joined() == "ESTUARY")
+
+        let stage2Default = CrosswordPuzzleState.make(variant: .american_crossword, stage: 2, difficulty: .intermediate, topic: .all)
+        #expect(stage2Default.solution[3].joined() == "BIOLOGY")
+
+        // Topic selection loads specific topic templates
+        let naturePuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .nature)
+        #expect(naturePuzzle.solution[3].joined() == "ESTUARY")
+
+        let africaPuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .africa)
+        #expect(africaPuzzle.solution[3].joined() == "CARAVAN")
+
+        let historyPuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .history)
+        #expect(historyPuzzle.solution[3].joined() == "EMPEROR")
+
+        let sciencePuzzle = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: .science)
+        #expect(sciencePuzzle.solution[3].joined() == "BIOLOGY")
+
+        // Verify all 10 topics have valid clues for every entry
+        for topic in LexiconTopicPack.allCases where topic != .all {
+            let pz = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .intermediate, topic: topic)
+            for clue in pz.clues {
+                #expect(!clue.prompt.hasPrefix("Classic "), "Fallback clue in \(topic.rawValue): \(clue.answer)")
+            }
+        }
+    }
 }

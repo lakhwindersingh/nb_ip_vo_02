@@ -19,6 +19,63 @@ public struct ChakraGameHostView: View {
     }
 
     public var body: some View {
+        Group {
+            if entry.mechanic == .ganjifaTrickTaking {
+                ganjifaContent
+            } else {
+                ModernIndianCardGameView(entry: entry, level: level, onComplete: onMatchComplete)
+                    .id(entry.id)
+            }
+        }
+        .navigationTitle(entry.name)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+        .sheet(isPresented: $showSettings) {
+            ChakraSettingsSheet(entry: entry, settings: $settings)
+        }
+        .sheet(isPresented: $showP2PLobby) {
+            ChakraP2PLobbySheet(p2p: p2p) { newSeed in
+                puzzleSeed = newSeed
+            }
+        }
+        .onAppear {
+            guard entry.mechanic == .ganjifaTrickTaking else { return }
+            p2p.onMessageReceived = { msg, _, senderSeat in
+                guard senderSeat == 0 else { return }
+                switch msg.kind {
+                case .resetRound:
+                    guard msg.seat == 0, let seed = msg.seed else { return }
+                    pendingSnapshot = nil
+                    puzzleSeed = seed
+                case .matchStart:
+                    guard msg.protocolVersion == 2,
+                          msg.seat == 0,
+                          msg.gameID == entry.id,
+                          let seed = msg.seed,
+                          let rawLevel = msg.level,
+                          let newLevel = DifficultyLevel(rawValue: rawLevel),
+                          let newSettings = msg.settings,
+                          let snapshot = msg.snapshot,
+                          let seatAssignments = msg.seatAssignments,
+                          seatAssignments[p2p.localPeerName] == p2p.localSeatIndex,
+                          Set(seatAssignments.values).count == seatAssignments.count,
+                          seatAssignments.values.allSatisfy({ (0..<snapshot.hands.count).contains($0) }),
+                          newSettings.customSeatCount.map({ (2...5).contains($0) }) ?? true else { return }
+                    var synchronizedSettings = newSettings
+                    synchronizedSettings.playMode = .p2pNearby
+                    level = newLevel
+                    settings = synchronizedSettings
+                    puzzleSeed = seed
+                    pendingSnapshot = snapshot
+                case .seatAssignment, .playCard, .snapshotRequest:
+                    break
+                }
+            }
+        }
+    }
+
+    private var ganjifaContent: some View {
         VStack(spacing: 6) {
             HStack(spacing: 6) {
                 if settings.playMode == .p2pNearby {
@@ -55,53 +112,6 @@ public struct ChakraGameHostView: View {
                 onMatchComplete?(level, won, secs)
             }
             .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)-\(settings.showHukmBadges)-\(settings.dimIllegalCards)-\(settings.strictRevokeGuard)-\(pendingSnapshot?.sequence ?? 0)")
-
-            Spacer(minLength: 0)
-        }
-        .navigationTitle(entry.name)
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        #endif
-        .sheet(isPresented: $showSettings) {
-            ChakraSettingsSheet(entry: entry, settings: $settings)
-        }
-        .sheet(isPresented: $showP2PLobby) {
-            ChakraP2PLobbySheet(p2p: p2p) { newSeed in
-                puzzleSeed = newSeed
-            }
-        }
-        .onAppear {
-            p2p.onMessageReceived = { msg, _, senderSeat in
-                guard senderSeat == 0 else { return }
-                switch msg.kind {
-                case .resetRound:
-                    guard msg.seat == 0, let seed = msg.seed else { return }
-                    pendingSnapshot = nil
-                    puzzleSeed = seed
-                case .matchStart:
-                    guard msg.protocolVersion == 2,
-                          msg.seat == 0,
-                          msg.gameID == entry.id,
-                          let seed = msg.seed,
-                          let rawLevel = msg.level,
-                          let newLevel = DifficultyLevel(rawValue: rawLevel),
-                          let newSettings = msg.settings,
-                          let snapshot = msg.snapshot,
-                          let seatAssignments = msg.seatAssignments,
-                          seatAssignments[p2p.localPeerName] == p2p.localSeatIndex,
-                          Set(seatAssignments.values).count == seatAssignments.count,
-                          seatAssignments.values.allSatisfy({ (0..<snapshot.hands.count).contains($0) }),
-                          newSettings.customSeatCount.map({ (2...5).contains($0) }) ?? true else { return }
-                    var synchronizedSettings = newSettings
-                    synchronizedSettings.playMode = .p2pNearby
-                    level = newLevel
-                    settings = synchronizedSettings
-                    puzzleSeed = seed
-                    pendingSnapshot = snapshot
-                case .seatAssignment, .playCard, .snapshotRequest:
-                    break
-                }
-            }
         }
     }
 }

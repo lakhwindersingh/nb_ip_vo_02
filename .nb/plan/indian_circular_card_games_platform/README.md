@@ -1,6 +1,6 @@
-# Indian Circular Card Games Platform (Chakra)
+# Indian Card Games Platform (Chakra)
 
-Percipience-compatible plan for the Chakra Indian circular-card game platform, including its catalog, rules, AI opponents, accessibility, responsive layouts, and visual standards.
+Percipience-compatible plan for Chakra's 20-entry Indian card-game catalog, including Ganjifa-themed modes, four documented standard-deck games, rules engines, accessibility, responsive layouts, and visual standards.
 
 ## Files
 - [`MANIFEST.yaml`](MANIFEST.yaml) — Plan metadata, capabilities, dependencies, and DAG emissions.

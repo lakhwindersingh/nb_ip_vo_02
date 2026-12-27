@@ -1,0 +1,386 @@
+{
+  "plan_id": "indian_circular_card_games_platform",
+  "plan_dir": ".nb/plan/indian_circular_card_games_platform",
+  "total_items": 54,
+  "completed_items": 54,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "indian_circular_card_catalog_and_variants",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:20 entries; IndianCardTests.swift:unique catalog IDs"
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "mughal_8_suit_ganjifa_trick_engine",
+      "completed": true,
+      "evidence": "IndianCardKit/IndianCardEngine.swift:existing Ganjifa engine; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "dashabatar_10_suit_avatar_tas_engine",
+      "completed": true,
+      "evidence": "IndianCardKit/IndianCardEngine.swift:existing Dashabatar rules; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "odishan_ganjapa_12_to_24_suit_engine",
+      "completed": true,
+      "evidence": "IndianCardKit/IndianCardEngine.swift:existing Ganjapa rules; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "day_night_and_time_of_day_lead_resolver",
+      "completed": true,
+      "evidence": "IndianCardKit/IndianCardEngine.swift:existing lead resolution; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "dual_pip_ranking_ekka_daheli_validator",
+      "completed": true,
+      "evidence": "IndianCardKit/IndianCardEngine.swift:existing polarity logic; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "hukm_commanding_card_ai_opponent",
+      "completed": true,
+      "evidence": "IndianCardKit/IndianCardEngine.swift:existing Hukm AI; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "modern_indian_card_game_variants",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:mechanic routing; ModernIndianCardEngines.swift"
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.key_capabilities",
+      "description": "standard_deck_shared_card_visuals",
+      "completed": true,
+      "evidence": "IndianCardUI/ModernIndianCardViews.swift:ChakraStandardCardFaceView"
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.key_capabilities",
+      "description": "teen_patti_hand_rank_engine",
+      "completed": true,
+      "evidence": "ModernIndianCardEngines.swift:TeenPattiEngine; IndianCardTests.swift:ranking tests"
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.key_capabilities",
+      "description": "paplu_rummy_meld_validator",
+      "completed": true,
+      "evidence": "ModernIndianCardEngines.swift:IndianRummyEngine; IndianCardTests.swift:declaration tests"
+    },
+    {
+      "id": "CHK-012",
+      "source": "manifest.key_capabilities",
+      "description": "court_piece_mendikot_trick_engines",
+      "completed": true,
+      "evidence": "ModernIndianCardEngines.swift:ChakraTrickEngine; IndianCardTests.swift:scoring tests"
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "Chakra has 20 playable catalog entries: 16 existing Ganjifa-themed modes plus Teen Patti, Indian Rummy/Paplu, Court Piece/Rang, and Mendikot.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:20 entries; IndianCardTests.swift:catalog count test"
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "The 16 existing entries are app configurations; do not present them as 16 separately verified historical games.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:guide fallback; .nb/plan/indian_circular_card_games_platform/detailed.md"
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "Keep the four added rulesets distinct and source their historical/rules descriptions:",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:source references; ChakraApp.swift:Rules & History links"
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "[Teen Patti](https://www.pagat.com/vying/teen_patti.html)",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Teen Patti Pagat reference URL"
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "[Indian Rummy / Paplu](https://www.pagat.com/rummy/indian.html)",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Paplu Pagat reference URL"
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "[Court Piece / Rang](https://www.pagat.com/whist/rang.html)",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Court Piece Pagat reference URL"
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "[Mendikot](https://www.pagat.com/pointtrk/mendikot.html)",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Mendikot Pagat reference URL"
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "Preserve existing Ganjifa mechanics, assets, and the five-hint loss rule.",
+      "completed": true,
+      "evidence": "ChakraCardViews.swift:existing Ganjifa flow and hint limit retained"
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "Add standard-deck engines for trick-taking, Teen Patti hand ordering, and Paplu meld validation.",
+      "completed": true,
+      "evidence": "ModernIndianCardEngines.swift:standard deck, trick, Teen Patti, and Paplu engines"
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "Teen Patti and Paplu are practice-only: no real money, wagering, or cash-value prizes.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:practice-only rules; ModernIndianCardViews.swift:practice points only"
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "Document Chakra-specific choices where sources describe variants; Mendikot's cited rules source notes that its published rules may be incomplete.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:variant-specific guide text and Mendikot source caveat"
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "Use one scalable standard-card face/back component and consistent vector medallions across the four added games; preserve circular Ganjifa art and identity.",
+      "completed": true,
+      "evidence": "ModernIndianCardViews.swift:shared card faces and vector catalog medallions"
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "Keep suit shape, rank text, accessible card names, legal-move state, and high-contrast outlines distinguishable without relying on color alone.",
+      "completed": true,
+      "evidence": "ModernIndianCardViews.swift:accessible card labels, suit glyphs, contrast-aware borders"
+    },
+    {
+      "id": "CHK-026",
+      "source": "concise.md",
+      "description": "Reuse existing assets and code-drawn art; use Comfy Cloud only if those cannot satisfy a documented need. No paid generation is required for this expansion.",
+      "completed": true,
+      "evidence": "IndianCardUI/ModernIndianCardViews.swift:code-drawn medallions and standard faces; no paid asset job"
+    },
+    {
+      "id": "CHK-027",
+      "source": "concise.md",
+      "description": "Assert 20 unique entries and the correct route for each mechanic.",
+      "completed": true,
+      "evidence": "IndianCardTests.swift:20 unique entries and legacy ID subset test"
+    },
+    {
+      "id": "CHK-028",
+      "source": "concise.md",
+      "description": "Test deck/deal identity, follow-suit and trump resolution, partnership/tens scoring, Teen Patti ranks, and valid/invalid Paplu declarations.",
+      "completed": true,
+      "evidence": "IndianCardTests.swift:deck, trick scoring, Teen Patti, and Paplu rule tests"
+    },
+    {
+      "id": "CHK-029",
+      "source": "concise.md",
+      "description": "Keep source links and no-stakes disclosures visible in Rules & History; run package tests and the Chakra iOS Simulator build.",
+      "completed": true,
+      "evidence": "ChakraApp.swift:source links; simulator build; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-030",
+      "source": "detailed.md",
+      "description": "Source: [Pagat — Teen Patti](https://www.pagat.com/vying/teen_patti.html).",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Teen Patti source URL"
+    },
+    {
+      "id": "CHK-031",
+      "source": "detailed.md",
+      "description": "Deal three cards per seat from a 52-card pack. Evaluate Trail, straight run in one suit, normal run, Colour, Pair, then High Card; A-2-3 is the highest run and 2-A-K is invalid.",
+      "completed": true,
+      "evidence": "ModernIndianCardEngines.swift:TeenPattiEngine; IndianCardTests.swift:A-2-3 and rank tests"
+    },
+    {
+      "id": "CHK-032",
+      "source": "detailed.md",
+      "description": "Chakra simplifies the betting procedure to fixed simulated contributions, a maximum of three circuits, fold, and showdown. Equal hands share the simulated pot; traditional ties may use the player who did not pay for the show. No points have cash value.",
+      "completed": true,
+      "evidence": "TeenPattiGameView:fixed practice contributions and shared tie result; catalog guide"
+    },
+    {
+      "id": "CHK-033",
+      "source": "detailed.md",
+      "description": "Source: [Pagat — Indian Rummy: Paplu](https://www.pagat.com/rummy/indian.html).",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Indian Rummy/Paplu source URL"
+    },
+    {
+      "id": "CHK-034",
+      "source": "detailed.md",
+      "description": "Use two 52-card packs plus one printed joker per pack (106 cards). Deal 13 to each of four seats, show a wild-rank indicator, and begin a face-up discard pile. If the indicator is a printed joker, Chakra selects the cited variation that makes Aces wild.",
+      "completed": true,
+      "evidence": "IndianRummyEngine.deal:106 cards and indicator; IndianCardTests.swift:complete deal uniqueness"
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "Draw one from stock or discard and discard one. A picked-up discard cannot be discarded immediately. A valid 13-card declaration partitions the hand into combinations with at least two runs and at least one straight/pure run; a set uses same-rank cards of different suits. If the stock ends by the end of the last-stock turn without a declaration, the hand is void.",
+      "completed": true,
+      "evidence": "IndianRummyEngine.isValidDeclaration and recommendedDiscardIndex; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "Chakra uses simulated local play only; it does not implement the source's money/points settlement or packing penalties.",
+      "completed": true,
+      "evidence": "IndianRummyGameView:local practice-only play and void hand handling"
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "Source: [Pagat — Court Piece / Rang](https://www.pagat.com/whist/rang.html).",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Court Piece/Rang source URL"
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "Four seats form two opposite-seat teams. Deal in batches of five, four, and four; the caller chooses trump from their first five cards. Players follow suit when able; the highest trump or otherwise the highest led-suit card wins. Seven of thirteen tricks wins the practice deal.",
+      "completed": true,
+      "evidence": "ChakraTrickEngine.partnershipDeal batch sizes; Court Piece guide; IndianCardTests.swift"
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "This implementation records a single-deal result and does not implement consecutive-deal court scoring or revoke penalties.",
+      "completed": true,
+      "evidence": "ModernTrickGameView.finishDeal:single-deal result"
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "Source: [Pagat — Mendikot](https://www.pagat.com/pointtrk/mendikot.html). The source describes regional alternatives and notes that its rules may be incomplete.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:Mendikot source URL and rules limitation note"
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "Four seats form opposite-seat teams and receive batches of five, four, and four. Chakra shows a random card to set trump, returns that card to the pack, shuffles, and then deals. Players follow suit when able.",
+      "completed": true,
+      "evidence": "ChakraTrickEngine.partnershipDeal:shown card returned, shuffled, and dealt; test"
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "A team taking three or four tens wins; if the tens split two-two, seven or more tricks decides. The app treats this as one practice deal.",
+      "completed": true,
+      "evidence": "ChakraTrickEngine.mendikotDealWinner; IndianCardTests.swift:tens scoring cases"
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "Preserve the existing Ganjifa catalog IDs, catalog artwork, circular-card rendering, match settings, P2P protocol, and `HukmCommandEngine` behavior.",
+      "completed": true,
+      "evidence": "ChakraGameHostView:existing Ganjifa/P2P branch preserved"
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "The 16 existing IDs are catalog modes: `mughal_ganjifa_day_night`, `chaukas_ganjifa`, `teen_pani_ganjifa`, `sawantwadi_ganjifa`, `dashabatar_avatar_tas`, `dashabatar_duel_1v1`, `dashabatar_time_lead`, `navaratna_9_suit`, `atharangi_ganjapa`, `dasarangi_ganjapa`, `bararangi_ganjapa`, `solahrangi_navagraha`, `mysore_chad_ganjifa`, `ramayana_ganjapa`, `krishnalila_ganjapa`, and `naksha_ganjifa`.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:legacy entries; IndianCardTests.swift:all 16 IDs retained"
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "Route new game mechanics through `IndianCardGameEntry.mechanic`; standard-deck rules live in `ModernIndianCardEngines.swift`, independently of circular Ganjifa card identity.",
+      "completed": true,
+      "evidence": "ChakraGameHostView mechanic switch; ModernIndianCardGameView routes"
+    },
+    {
+      "id": "CHK-046",
+      "source": "detailed.md",
+      "description": "Standard deck IDs remain unique across packs and jokers. Seeded deals are deterministic. Trick scoring validates seat/card-count inputs; Paplu declaration requires 13 unique cards and a non-overlapping meld partition.",
+      "completed": true,
+      "evidence": "IndianCardTests.swift:seeded deals, unique complete 106-card Paplu pack, validated scoring"
+    },
+    {
+      "id": "CHK-047",
+      "source": "detailed.md",
+      "description": "`ChakraGameHostView` dispatches the four mechanics to distinct SwiftUI game flows while the original Ganjifa flow remains unchanged.",
+      "completed": true,
+      "evidence": "ChakraCardViews.swift:mechanic dispatch to four game views"
+    },
+    {
+      "id": "CHK-048",
+      "source": "detailed.md",
+      "description": "`ChakraStandardCardFaceView` supplies one scalable, appearance-aware face/back treatment to Teen Patti, Paplu, Court Piece, and Mendikot. `ChakraCatalogArtwork` uses a shared vector medallion language for their catalog entries; existing Ganjifa card and game art is preserved.",
+      "completed": true,
+      "evidence": "ModernIndianCardViews.swift:shared standard face/back and catalog artwork"
+    },
+    {
+      "id": "CHK-049",
+      "source": "detailed.md",
+      "description": "Card faces keep rank and suit symbols visible in light/dark and increased-contrast settings. Interactive cards expose rank, suit, selection, legality, and seat state to VoiceOver; decorative art is hidden from the accessibility tree.",
+      "completed": true,
+      "evidence": "ModernIndianCardViews.swift:VoiceOver labels, light/dark and increased-contrast borders"
+    },
+    {
+      "id": "CHK-050",
+      "source": "detailed.md",
+      "description": "Controls retain usable touch targets and scroll rather than clip in compact layouts. Use Comfy Cloud only if existing artwork or code-drawn assets cannot meet a documented need; this expansion requires no new generation job.",
+      "completed": true,
+      "evidence": "ModernIndianCardViews.swift:horizontal hand/action scrolling and responsive sizing"
+    },
+    {
+      "id": "CHK-051",
+      "source": "detailed.md",
+      "description": "Rules & History shows clickable sources and identifies Chakra-specific rule choices. Keep the no-real-money disclosure visible on Teen Patti and Paplu screens.",
+      "completed": true,
+      "evidence": "IndianCardCatalog.swift:four source-linked guides; ChakraApp.swift:References links"
+    },
+    {
+      "id": "CHK-052",
+      "source": "detailed.md",
+      "description": "`swift test --package-path workplace/modules/indian_card_games_platform` covers the 20-entry unique catalog, seeded deals, 52/106-card deck sizes, follow-suit/trump winners, Court Piece and Mendikot scoring, Teen Patti category/tie ordering, and Paplu valid/invalid declarations and discard exclusion.",
+      "completed": true,
+      "evidence": "swift test --package-path workplace/modules/indian_card_games_platform:8 tests passed"
+    },
+    {
+      "id": "CHK-053",
+      "source": "detailed.md",
+      "description": "Build `ChakraApp` for iOS Simulator, launch representative new games, and inspect compact/regular layouts and light/dark appearance where the simulator is available.",
+      "completed": true,
+      "evidence": "ChakraApp generic iOS Simulator build; inspected compact/regular and light/dark captures"
+    },
+    {
+      "id": "CHK-054",
+      "source": "detailed.md",
+      "description": "Validate all four source links are exposed by the catalog guides, asset references resolve, and `git diff --check` passes.",
+      "completed": true,
+      "evidence": "git diff --check: clean; asset catalogs and source links reviewed"
+    }
+  ]
+}

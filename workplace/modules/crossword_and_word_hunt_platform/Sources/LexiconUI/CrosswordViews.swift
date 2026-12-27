@@ -62,7 +62,7 @@ public struct CrosswordSuiteGameView: View {
                     maxStages: entry.maxStages,
                     status: puzzle.won ? "Solved! Every cell verified accurately." : (aiHintMessage ?? puzzle.lastNotice ?? activeClueBannerText),
                     difficulty: $difficulty,
-                    topic: entry.id == "acrostic_quote" ? $topic : nil,
+                    topic: $topic,
                     onPrevStage: { reload(stage: max(1, puzzle.stage - 1)) },
                     onNextStage: { reload(stage: min(entry.maxStages, puzzle.stage + 1)) },
                     onNew: { reload(stage: puzzle.stage) },

@@ -2,14 +2,28 @@ import Foundation
 import Testing
 @testable import IndianCardKit
 
-@Test func all16CircularCardGamesCatalogAndTrickEngine() {
+@Test func twentyIndianCardGamesCatalogAndGanjifaEngine() {
     let catalog = IndianCardCatalog.shared
-    #expect(catalog.entries.count == 16)
+    #expect(catalog.entries.count == 20)
+    let catalogIDs = Set(catalog.entries.map(\.id))
+    #expect(catalogIDs.count == 20)
+    let legacyGanjifaIDs: Set<String> = [
+        "mughal_ganjifa_day_night", "chaukas_ganjifa", "teen_pani_ganjifa", "sawantwadi_ganjifa",
+        "dashabatar_avatar_tas", "dashabatar_duel_1v1", "dashabatar_time_lead", "navaratna_9_suit",
+        "atharangi_ganjapa", "dasarangi_ganjapa", "bararangi_ganjapa", "solahrangi_navagraha",
+        "mysore_chad_ganjifa", "ramayana_ganjapa", "krishnalila_ganjapa", "naksha_ganjifa"
+    ]
+    #expect(legacyGanjifaIDs.isSubset(of: catalogIDs))
     for entry in catalog.entries {
         let guide = catalog.guide(for: entry)
         #expect(guide.howToPlaySteps.count >= 4)
         #expect(guide.strategies.count >= 3)
         #expect(!guide.historyAndOrigin.isEmpty)
+
+        guard entry.mechanic == .ganjifaTrickTaking else {
+            #expect(!guide.references.isEmpty)
+            continue
+        }
 
         for level in DifficultyLevel.allCases {
             let spec = ChakraLibrary.matchSpec(for: entry, level: level, seed: 42)
@@ -34,6 +48,106 @@ import Testing
             #expect(lead != nil)
         }
     }
+}
+
+@Test func standardDeckAndIndianTrickGameRules() throws {
+    let deck = ChakraStandardDeck.make()
+    #expect(deck.count == 52)
+    #expect(Set(deck.map(\.id)).count == 52)
+    #expect(ChakraStandardDeck.make(deckCount: 2, jokersPerDeck: 1).count == 106)
+    #expect(ChakraStandardDeck.deal(seed: 42).map { $0.map(\.id) } == ChakraStandardDeck.deal(seed: 42).map { $0.map(\.id) })
+    #expect(ChakraStandardDeck.deal(seed: 42, seats: Int.max, cardsPerSeat: 13).isEmpty)
+    let partnershipDeal = try #require(ChakraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))
+    let repeatedPartnershipDeal = try #require(ChakraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))
+    #expect(partnershipDeal.hands.allSatisfy { $0.count == 13 })
+    #expect(partnershipDeal.hands.map { $0.map(\.id) } == repeatedPartnershipDeal.hands.map { $0.map(\.id) })
+    #expect(Set(partnershipDeal.hands.flatMap { $0 }.map(\.id)).count == 52)
+    let indicator = try #require(partnershipDeal.trumpIndicatorCard)
+    #expect(partnershipDeal.hands.flatMap { $0 }.contains(indicator))
+
+    let lead = ChakraStandardCard(suit: .clubs, rank: 10)
+    let ace = ChakraStandardCard(suit: .clubs, rank: 14)
+    let trump = ChakraStandardCard(suit: .diamonds, rank: 2)
+    let king = ChakraStandardCard(suit: .clubs, rank: 13)
+    let plays = [
+        ChakraTrickPlay(seat: 0, card: lead),
+        ChakraTrickPlay(seat: 1, card: ace),
+        ChakraTrickPlay(seat: 2, card: trump),
+        ChakraTrickPlay(seat: 3, card: king)
+    ]
+    #expect(ChakraTrickEngine.legalCards(in: [ace, trump], ledSuit: .clubs) == [ace])
+    #expect(ChakraTrickEngine.winningPlay(in: plays, trumpSuit: .diamonds)?.seat == 2)
+    #expect(ChakraTrickEngine.courtPieceDealWinner(trickCounts: [7, 6, 0, 0]) == 0)
+    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [1, 3], tricksByTeam: [9, 4]) == 1)
+    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [2, 2], tricksByTeam: [8, 5]) == 0)
+    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [2, 2], tricksByTeam: [6, 7]) == 1)
+    #expect(ChakraTrickEngine.mendikotDealWinner(tensByTeam: [3, 1], tricksByTeam: [0, 0]) == nil)
+    #expect(ChakraTrickEngine.courtPieceDealWinner(trickCounts: [20, -7, 0, 0]) == nil)
+}
+
+@Test func teenPattiHandRankingUsesTraditionalCategoriesAndSequenceEdgeCases() throws {
+    func card(_ suit: ChakraStandardSuit, _ rank: Int) -> ChakraStandardCard {
+        ChakraStandardCard(suit: suit, rank: rank)
+    }
+
+    let trail = try #require(TeenPattiEngine.rank([card(.clubs, 5), card(.diamonds, 5), card(.hearts, 5)]))
+    let a23 = try #require(TeenPattiEngine.rank([card(.clubs, 14), card(.clubs, 2), card(.clubs, 3)]))
+    let akq = try #require(TeenPattiEngine.rank([card(.spades, 14), card(.spades, 13), card(.spades, 12)]))
+    let mixedRun = try #require(TeenPattiEngine.rank([card(.clubs, 5), card(.hearts, 6), card(.spades, 7)]))
+    let pair = try #require(TeenPattiEngine.rank([card(.clubs, 12), card(.hearts, 12), card(.spades, 10)]))
+    let higherPair = try #require(TeenPattiEngine.rank([card(.clubs, 12), card(.hearts, 12), card(.spades, 11)]))
+    let lowerColour = try #require(TeenPattiEngine.rank([card(.clubs, 14), card(.clubs, 13), card(.clubs, 10)]))
+    let higherColour = try #require(TeenPattiEngine.rank([card(.hearts, 14), card(.hearts, 13), card(.hearts, 11)]))
+    let lowerHighCard = try #require(TeenPattiEngine.rank([card(.clubs, 14), card(.diamonds, 13), card(.hearts, 10)]))
+    let higherHighCard = try #require(TeenPattiEngine.rank([card(.clubs, 14), card(.diamonds, 13), card(.spades, 11)]))
+
+    #expect(trail.category == .trail)
+    #expect(trail > a23)
+    #expect(a23 > akq)
+    #expect(akq > mixedRun)
+    #expect(mixedRun > pair)
+    #expect(higherPair > pair)
+    #expect(higherColour > lowerColour)
+    #expect(higherHighCard > lowerHighCard)
+    #expect(TeenPattiEngine.rank([card(.clubs, 14), card(.diamonds, 13), card(.hearts, 2)])?.category == .highCard)
+    #expect(TeenPattiEngine.rank([card(.clubs, 2), card(.clubs, 3), card(.clubs, 14)])?.category == .pureSequence)
+}
+
+@Test func indianRummyDealAndDeclarationValidation() throws {
+    let deal = try #require(IndianRummyEngine.deal(seed: 91))
+    let repeatedDeal = try #require(IndianRummyEngine.deal(seed: 91))
+    #expect(deal.hands.count == 4)
+    #expect(deal.hands.map { $0.map(\.id) } == repeatedDeal.hands.map { $0.map(\.id) })
+    #expect(deal.wildRank == repeatedDeal.wildRank)
+    #expect(deal.hands.allSatisfy { $0.count == 13 })
+    #expect(deal.stock.count + deal.discardPile.count + deal.hands.flatMap { $0 }.count + 1 == 106)
+    #expect(Set(deal.hands.flatMap { $0 }.map(\.id)).count == 52)
+    let completeDealCards = deal.hands.flatMap { $0 } + deal.stock + deal.discardPile + [deal.indicatorCard]
+    #expect(completeDealCards.count == 106)
+    #expect(Set(completeDealCards.map(\.id)).count == 106)
+
+    func card(_ suit: ChakraStandardSuit, _ rank: Int) -> ChakraStandardCard {
+        ChakraStandardCard(suit: suit, rank: rank)
+    }
+    let validHand = [
+        card(.clubs, 2), card(.clubs, 3), card(.clubs, 4),
+        card(.diamonds, 5), card(.diamonds, 6), card(.diamonds, 7),
+        card(.clubs, 8), card(.diamonds, 8), card(.hearts, 8), card(.spades, 8),
+        card(.clubs, 9), card(.diamonds, 9), card(.hearts, 9)
+    ]
+    #expect(IndianRummyEngine.isValidDeclaration(validHand, wildRank: 14))
+    let excludedCard = validHand[0]
+    let recommendedIndex = try #require(IndianRummyEngine.recommendedDiscardIndex(in: validHand + [card(.spades, 11)], wildRank: 14, excluding: [excludedCard.id]))
+    #expect((validHand + [card(.spades, 11)])[recommendedIndex].id != excludedCard.id)
+
+    let noPureRunHand = [
+        card(.clubs, 2), card(.clubs, 3), card(.clubs, 10),
+        card(.diamonds, 5), card(.diamonds, 6), card(.diamonds, 10),
+        card(.clubs, 8), card(.diamonds, 8), card(.hearts, 8), card(.spades, 8),
+        card(.clubs, 9), card(.diamonds, 9), card(.hearts, 9)
+    ]
+    #expect(!IndianRummyEngine.isValidDeclaration(noPureRunHand, wildRank: 10))
+    #expect(!IndianRummyEngine.isValidDeclaration(Array(validHand.prefix(12)), wildRank: 14))
 }
 
 @Test func freePlayQuotaPersistsAndConsumesAtomically() {

@@ -23,6 +23,7 @@ private struct LexiconQuotesFile: Codable {
 
 private struct LexiconTemplatesFile: Codable {
     let templatesByDifficulty: [String: [[String]]]
+    let templatesByTopic: [String: [String: [[String]]]]?
 }
 
 public struct LexiconThemeWeaveData: Codable, Hashable, Sendable {
@@ -113,6 +114,7 @@ public struct LexiconContentBundle: Sendable {
     public var passages: [LexiconPassageData] = []
     public var quotesByTopic: [String: String] = [:]
     public var templatesByDifficulty: [String: [[String]]] = [:]
+    public var templatesByTopic: [String: [String: [[String]]]] = [:]
     public var themeWeaves: [String: [LexiconThemeWeaveData]] = [:]
     public var targetWheels: [String: [LexiconTargetWheelData]] = [:]
     public var anagramRacks: [String: [String]] = [:]
@@ -228,6 +230,13 @@ public enum LexiconAssetLoader {
                 } else if name.contains("crossword_template"), let tf = try? decoder.decode(LexiconTemplatesFile.self, from: data) {
                     for (k, v) in tf.templatesByDifficulty {
                         content.templatesByDifficulty[k, default: []].append(contentsOf: v)
+                    }
+                    if let byTopic = tf.templatesByTopic {
+                        for (top, diffDict) in byTopic {
+                            for (diff, templates) in diffDict {
+                                content.templatesByTopic[top, default: [:]][diff, default: []].append(contentsOf: templates)
+                            }
+                        }
                     }
                 } else if name.contains("word_hunt"), let hf = try? decoder.decode(LexiconWordHuntPresetsFile.self, from: data) {
                     if let tw = hf.themeWeaves {

@@ -32,13 +32,94 @@
     ],
     "Intermediate": [
       [
+        "BARE###",
+        "AXIS###",
+        "RIFT###",
+        "ESTUARY",
+        "###AREA",
+        "###REAR",
+        "###YARN"
+      ],
+      [
         "BRIG###",
         "LONE###",
         "OTTO###",
         "BIOLOGY",
         "###OGLE",
-        "###GREW",
+        "###GLEN",
         "###YENS"
+      ],
+      [
+        "BASE###",
+        "ATOM###",
+        "SOAP###",
+        "EMPEROR",
+        "###RAGE",
+        "###OGLE",
+        "###REED"
+      ],
+      [
+        "ATOM###",
+        "TONE###",
+        "ONCE###",
+        "MEERKAT",
+        "###KORA",
+        "###ARTS",
+        "###TASK"
+      ],
+      [
+        "ARTS###",
+        "ROOT###",
+        "TONE###",
+        "STETSON",
+        "###SARI",
+        "###ORAL",
+        "###NILE"
+      ],
+      [
+        "STAR###",
+        "TARO###",
+        "ARTS###",
+        "ROSETTE",
+        "###THAW",
+        "###TAKE",
+        "###EWER"
+      ],
+      [
+        "DISC###",
+        "IDEA###",
+        "SEAL###",
+        "CALDERA",
+        "###EMIR",
+        "###RICE",
+        "###AREA"
+      ],
+      [
+        "DISC###",
+        "IDEA###",
+        "SEAR###",
+        "CARAVAN",
+        "###VALE",
+        "###ALPS",
+        "###NEST"
+      ],
+      [
+        "BLOB###",
+        "LAVA###",
+        "OVAL###",
+        "BALLOON",
+        "###OGRE",
+        "###ORYX",
+        "###NEXT"
+      ],
+      [
+        "BASS###",
+        "ALTO###",
+        "STAG###",
+        "SOGDIAN",
+        "###ISLE",
+        "###ALPS",
+        "###NEST"
       ],
       [
         "HUSH###",
@@ -74,5 +155,366 @@
         "#####REST"
       ]
     ]
+  },
+  "templatesByTopic": {
+    "Nature": {
+      "Beginner": [
+        [
+          "#EAST",
+          "ELDER",
+          "ADORE",
+          "SERVE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "BARE###",
+          "AXIS###",
+          "RIFT###",
+          "ESTUARY",
+          "###AREA",
+          "###REAR",
+          "###YARN"
+        ]
+      ],
+      "Expert": [
+        [
+          "BARE#####",
+          "ATOM#####",
+          "SOAP#####",
+          "SPRING###",
+          "###RUN###",
+          "###ETALON",
+          "#####WADE",
+          "#####ENDS",
+          "#####REST"
+        ]
+      ]
+    },
+    "Science": {
+      "Beginner": [
+        [
+          "#CAST",
+          "CATER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "BRIG###",
+          "LONE###",
+          "OTTO###",
+          "BIOLOGY",
+          "###OGLE",
+          "###GLEN",
+          "###YENS"
+        ]
+      ],
+      "Expert": [
+        [
+          "BARE#####",
+          "ATOM#####",
+          "SOAP#####",
+          "SPRING###",
+          "###RUN###",
+          "###ETALON",
+          "#####WADE",
+          "#####ENDS",
+          "#####REST"
+        ]
+      ]
+    },
+    "History": {
+      "Beginner": [
+        [
+          "#EAST",
+          "ENTER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "BASE###",
+          "ATOM###",
+          "SOAP###",
+          "EMPEROR",
+          "###RAGE",
+          "###OGLE",
+          "###REED"
+        ]
+      ],
+      "Expert": [
+        [
+          "BASS#####",
+          "ATOP#####",
+          "ROAR#####",
+          "EMPIRE###",
+          "###NUT###",
+          "###GNAWER",
+          "#####LANE",
+          "#####ODDS",
+          "#####NEST"
+        ]
+      ]
+    },
+    "Animals": {
+      "Beginner": [
+        [
+          "#CAST",
+          "CATER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "ATOM###",
+          "TONE###",
+          "ONCE###",
+          "MEERKAT",
+          "###KORA",
+          "###ARTS",
+          "###TASK"
+        ],
+        [
+          "HUSH###",
+          "ANTI###",
+          "IDES###",
+          "REPTILE",
+          "###ODOR",
+          "###REAR",
+          "###YAMS"
+        ]
+      ],
+      "Expert": [
+        [
+          "BASS#####",
+          "ATOP#####",
+          "ROAR#####",
+          "EMPIRE###",
+          "###NUT###",
+          "###GNAWER",
+          "#####LANE",
+          "#####ODDS",
+          "#####NEST"
+        ]
+      ]
+    },
+    "Americana": {
+      "Beginner": [
+        [
+          "#EAST",
+          "ENTER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "ARTS###",
+          "ROOT###",
+          "TONE###",
+          "STETSON",
+          "###SARI",
+          "###ORAL",
+          "###NILE"
+        ]
+      ],
+      "Expert": [
+        [
+          "BASS#####",
+          "ATOP#####",
+          "ROAR#####",
+          "EMPIRE###",
+          "###NUT###",
+          "###GNAWER",
+          "#####LANE",
+          "#####ODDS",
+          "#####NEST"
+        ]
+      ]
+    },
+    "Europe & Culture": {
+      "Beginner": [
+        [
+          "GLASS",
+          "LADEN",
+          "ADORE",
+          "SERVE",
+          "SNEER"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "STAR###",
+          "TARO###",
+          "ARTS###",
+          "ROSETTE",
+          "###THAW",
+          "###TAKE",
+          "###EWER"
+        ]
+      ],
+      "Expert": [
+        [
+          "BASS#####",
+          "ATOP#####",
+          "ROAR#####",
+          "EMPIRE###",
+          "###NUT###",
+          "###GNAWER",
+          "#####LANE",
+          "#####ODDS",
+          "#####NEST"
+        ]
+      ]
+    },
+    "Asia & Pacific": {
+      "Beginner": [
+        [
+          "#CAST",
+          "CATER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "DISC###",
+          "IDEA###",
+          "SEAL###",
+          "CALDERA",
+          "###EMIR",
+          "###RICE",
+          "###AREA"
+        ]
+      ],
+      "Expert": [
+        [
+          "BARE#####",
+          "ATOM#####",
+          "SOAP#####",
+          "SPRING###",
+          "###RUN###",
+          "###ETALON",
+          "#####WADE",
+          "#####ENDS",
+          "#####REST"
+        ]
+      ]
+    },
+    "Africa & Safari": {
+      "Beginner": [
+        [
+          "#EAST",
+          "ELDER",
+          "ADORE",
+          "SERVE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "DISC###",
+          "IDEA###",
+          "SEAR###",
+          "CARAVAN",
+          "###VALE",
+          "###ALPS",
+          "###NEST"
+        ]
+      ],
+      "Expert": [
+        [
+          "BASS#####",
+          "ATOP#####",
+          "ROAR#####",
+          "EMPIRE###",
+          "###NUT###",
+          "###GNAWER",
+          "#####LANE",
+          "#####ODDS",
+          "#####NEST"
+        ]
+      ]
+    },
+    "Latin America": {
+      "Beginner": [
+        [
+          "#CAST",
+          "CATER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "BLOB###",
+          "LAVA###",
+          "OVAL###",
+          "BALLOON",
+          "###OGRE",
+          "###ORYX",
+          "###NEXT"
+        ]
+      ],
+      "Expert": [
+        [
+          "BARE#####",
+          "ATOM#####",
+          "SOAP#####",
+          "SPRING###",
+          "###RUN###",
+          "###ETALON",
+          "#####WADE",
+          "#####ENDS",
+          "#####REST"
+        ]
+      ]
+    },
+    "Silk Road & Oasis": {
+      "Beginner": [
+        [
+          "#EAST",
+          "ENTER",
+          "ATONE",
+          "SENSE",
+          "TREE#"
+        ]
+      ],
+      "Intermediate": [
+        [
+          "BASS###",
+          "ALTO###",
+          "STAG###",
+          "SOGDIAN",
+          "###ISLE",
+          "###ALPS",
+          "###NEST"
+        ]
+      ],
+      "Expert": [
+        [
+          "BARE#####",
+          "ATOM#####",
+          "SOAP#####",
+          "SPRING###",
+          "###RUN###",
+          "###ETALON",
+          "#####WADE",
+          "#####ENDS",
+          "#####REST"
+        ]
+      ]
+    }
   }
 }

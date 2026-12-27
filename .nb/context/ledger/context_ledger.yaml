@@ -3,6 +3,13 @@ project:
   name: "nb_fairyfly"
   tier: "Enterprise"
   mode: "multi_module"
+recovery_points:
+  - id: "RP_GENESIS_000"
+    module_scope: "global_system"
+    git_commit: "HEAD"
+    timestamp: "2026-12-24T22:03:23.569464Z"
+    status: "VERIFIED"
+    description: "Genesis bootstrap of Free Community Plan workspace"
 ledger_chain:
   - block_id: 0
     block_type: "GENESIS"
@@ -15,19 +22,34 @@ ledger_chain:
     block_id: 1
     block_type: STATE_UPDATE
     prev_block_hash: e6686b74ec2a7784838e51a133c9b96b0ab2ba44956d27d993d86b2641f404bc
-    timestamp: '2026-12-26T05:39:05.895509+00:00'
+    timestamp: "2026-12-26T05:39:05.895509+00:00"
     git_sha: HEAD
     merkle_root: 5de706ba3747c9892c3fbf0a2a82ad1db2147041f8d8f6363184541fea69f6ac
     current_block_hash: 174104ae047958d646d34ee537dfa31d68746106f2edbe6de746f6029a699b24
     recovery_point_id: null
     action: PR_GATE_VERIFICATION_PASSED
     block_hash: 174104ae047958d646d34ee537dfa31d68746106f2edbe6de746f6029a699b24
-recovery_points:
-  - id: "RP_GENESIS_000"
-    module_scope: "global_system"
-    git_commit: "HEAD"
-    timestamp: "2026-12-24T22:03:23.569464Z"
-    status: "VERIFIED"
-    description: "Genesis bootstrap of Free Community Plan workspace"
+  - hash_version: 2
+    block_id: 2
+    block_type: STATE_UPDATE
+    prev_block_hash: 174104ae047958d646d34ee537dfa31d68746106f2edbe6de746f6029a699b24
+    timestamp: "2026-12-27T18:43:48.782575+00:00"
+    git_sha: HEAD
+    merkle_root: 5de706ba3747c9892c3fbf0a2a82ad1db2147041f8d8f6363184541fea69f6ac
+    current_block_hash: d1952e149964561eacab893b5fad98661d083438567d7509cf7b66919f29b2e0
+    recovery_point_id: null
+    action: PR_GATE_VERIFICATION_PASSED
+    block_hash: d1952e149964561eacab893b5fad98661d083438567d7509cf7b66919f29b2e0
+  - hash_version: 2
+    block_id: 3
+    block_type: STATE_UPDATE
+    prev_block_hash: d1952e149964561eacab893b5fad98661d083438567d7509cf7b66919f29b2e0
+    timestamp: "2026-12-27T18:45:01.332440+00:00"
+    git_sha: HEAD
+    merkle_root: 5de706ba3747c9892c3fbf0a2a82ad1db2147041f8d8f6363184541fea69f6ac
+    current_block_hash: 4bd386cedc47ecf81a305dc0eb04a9b20ddf00a0f95ec4850f2d64210d7b0235
+    recovery_point_id: null
+    action: PR_GATE_VERIFICATION_PASSED
+    block_hash: 4bd386cedc47ecf81a305dc0eb04a9b20ddf00a0f95ec4850f2d64210d7b0235
 quarantined_tests: []
 poisoning_incidents: []

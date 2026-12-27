@@ -145,13 +145,13 @@ struct ChakraHomeView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 10) {
-                ChakraTabBanner(title: "Chakra", subtitle: "Dashabatar, Ganjapa & Ganjifa • by Neutron Binary")
+                ChakraTabBanner(title: "Chakra", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
                 ScrollView {
                     VStack(spacing: 12) {
                         HStack {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("Circular Trick-Taking Heritage").font(.headline.bold())
-                                Text("16 decks across Mughal Ganjifa, Bishnupur Dashabatar & Odishan Ganjapa").font(.caption).foregroundStyle(.secondary)
+                                Text("Indian Card Traditions & Games").font(.headline.bold())
+                                Text("20 games: Ganjifa heritage, Court Piece, Mendikot, Teen Patti & Paplu").font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
                             NavigationLink {
@@ -172,9 +172,7 @@ struct ChakraHomeView: View {
                                 access.launchGame(entry)
                             } label: {
                                 HStack(spacing: 10) {
-                                    Image("Game_\(entry.id)")
-                                        .resizable().scaledToFill().frame(width: 40, height: 40)
-                                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                    ChakraCatalogArtwork(entry: entry, size: 40)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
                                         Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
@@ -207,10 +205,10 @@ struct ChakraPlayView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                ChakraTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Circular Card Games • by Neutron Binary")
+                ChakraTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
 
                 HStack {
-                    Text("Traditional Trick-Taking Rules")
+                    Text("Ganjifa • Trick-Taking • Hand Ranking • Rummy")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                     Spacer()
@@ -236,10 +234,7 @@ struct ChakraPlayView: View {
                                     access.launchGame(entry)
                                 } label: {
                                     HStack(spacing: 10) {
-                                        Image("Game_\(entry.id)")
-                                            .resizable().scaledToFill().frame(width: 36, height: 36)
-                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                                        ChakraCatalogArtwork(entry: entry, size: 36)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name)
                                                 .font(.system(.subheadline, design: .rounded).weight(.bold))
@@ -347,6 +342,22 @@ struct ChakraRulesHistoryView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .modifier(ChakraStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            if !guide.references.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text("References").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                    ForEach(guide.references) { source in
+                                        Link(destination: source.url) {
+                                            Label(source.title, systemImage: "arrow.up.right.square")
+                                                .font(.caption)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .modifier(ChakraStripedCardChrome(index: 0))
+                                .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
                         } header: { headerText("Rules, History & Strategy") }
                     }
 

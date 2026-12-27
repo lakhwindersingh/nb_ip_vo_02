@@ -1,7 +1,7 @@
 ---
 plan_id: indian_circular_card_games_platform
-name: Indian Circular Card Games Platform (Chakra)
-version: 1.1.0
+name: Indian Card Games Platform (Chakra)
+version: 1.2.0
 maturity:
   stage: IMPLEMENTATION_READY
   implementation_status: production_runtime
@@ -27,42 +27,38 @@ autonomous_execution:
 plan_dag:
   layer: 1
   predecessors:
-  - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [comfy_cloud_circular_card_and_suit_assets, dashabatar_10_suit_avatar_tas_engine, day_night_and_time_of_day_lead_resolver, dual_pip_ranking_ekka_daheli_validator, hukm_commanding_card_ai_opponent, indian_circular_card_catalog_and_variants, mughal_8_suit_ganjifa_trick_engine, odishan_ganjapa_12_to_24_suit_engine]
+    capabilities: [court_piece_mendikot_trick_engines, dashabatar_10_suit_avatar_tas_engine, day_night_and_time_of_day_lead_resolver, dual_pip_ranking_ekka_daheli_validator, hukm_commanding_card_ai_opponent, indian_circular_card_catalog_and_variants, modern_indian_card_game_variants, mughal_8_suit_ganjifa_trick_engine, odishan_ganjapa_12_to_24_suit_engine, paplu_rummy_meld_validator, standard_deck_shared_card_visuals, teen_patti_hand_rank_engine]
     specs: []
 ---
 
-# Chakra — Indian Circular Card Games Platform (Concise Plan)
+# Chakra — Indian Card Games Platform (Concise Plan)
 
-## 1. Scope & Historical Sources
-**Chakra** (by Neutron Binary) implements **16 traditional Indian circular card games and regional variants** derived from:
-- [Dashabatar Cards](https://en.wikipedia.org/wiki/Dashabatar_Cards) (Bishnupur, West Bengal — 120-card 10-avatar *Dashabatar Taash* / *Avatar Tas*)
-- [Ganjapa](https://en.wikipedia.org/wiki/Ganjapa) (Odisha / Raghurajpur Pattachitra — 8, 10, 12, 16, and 24-suit variants)
-- [Ganjifa](https://en.wikipedia.org/wiki/Ganjifa) (Mughal 96-card 8-suit court decks, Sawantwadi, Mysore *Chad*, and regional variants)
+## Scope and catalog
+- Chakra has 20 playable catalog entries: 16 existing Ganjifa-themed modes plus Teen Patti, Indian Rummy/Paplu, Court Piece/Rang, and Mendikot.
+- The 16 existing entries are app configurations; do not present them as 16 separately verified historical games.
+- Keep the four added rulesets distinct and source their historical/rules descriptions:
+  - [Teen Patti](https://www.pagat.com/vying/teen_patti.html)
+  - [Indian Rummy / Paplu](https://www.pagat.com/rummy/indian.html)
+  - [Court Piece / Rang](https://www.pagat.com/whist/rang.html)
+  - [Mendikot](https://www.pagat.com/pointtrk/mendikot.html)
 
-## 2. Derived Card Anatomy, Rules & Win/Loss
-- **12 Cards per Suit**: **Mir / Raja** (King, 12), **Wazir / Pradhan** (Minister, 11), and **10 numeral pips (`1–10`)**.
-- **Dual Pip Polarity (`▲` vs `▼`)**: Strong / *Daheli* suits rank `10 > ... > 1` while Weak / *Ekka* suits rank `1 > ... > 10`, with explicit `▲`/`▼` polarity markers on every card.
-- **Opening Leads**: Mughal Day (*Surkh Mir*) vs Night (*Safed Mir*); Dashabatar time/weather leads (*Rama*, *Narasimha*, *Matsya*, *Kurma*).
-- **Win Scenarios**: Trick majority (`> 50%` tricks), partnership trick majority (`chaukas_ganjifa`), or **Hukm Sweep** (holding all remaining commanding cards).
-- **Loss Scenarios**: Opponent trick majority or **5-Mistake Rule Guard (`5/5`)** from illegal revokes.
+## Rules and safety
+- Preserve existing Ganjifa mechanics, assets, and the five-hint loss rule.
+- Add standard-deck engines for trick-taking, Teen Patti hand ordering, and Paplu meld validation.
+- Teen Patti and Paplu are practice-only: no real money, wagering, or cash-value prizes.
+- Document Chakra-specific choices where sources describe variants; Mendikot's cited rules source notes that its published rules may be incomplete.
 
-## 3. AI Opponents & Compute Assistance
-- **AI (`HukmCommandEngine`)**: Tracks all played cards via bitmask, infers opponent suit voids, leads *Hukms*, wins tricks economically, and sloughs from Weak suits.
-- **Compute Assistance**: Legal-play dimming, *Hukm* crown badges, `▲`/`▼` polarity reminders, and a **10-Hint Coach**.
+## Shared appearance and accessibility
+- Use one scalable standard-card face/back component and consistent vector medallions across the four added games; preserve circular Ganjifa art and identity.
+- Keep suit shape, rank text, accessible card names, legal-move state, and high-contrast outlines distinguishable without relying on color alone.
+- Reuse existing assets and code-drawn art; use Comfy Cloud only if those cannot satisfy a documented need. No paid generation is required for this expansion.
 
-## 4. Strict Comfy Cloud Prompting & Standardized Look & Feel
-- Locked Flux prompt grammar (`CARD_THUMB_ENV`, `SUIT_EMBLEM_ENV`, `CIRCULAR_CARD_FRAME_ENV`) + strict negative prompt + `#FFFFFF` flood-fill `RGBA` transparent PNG post-processing.
-- Aligns with `master/neutron-binary-app-look-and-feel-standard` (white/grey striped list cards, Marble/Sandalwood/Jade themes, structured Rules & History, liability-hardened Privacy & Disclaimers, Neutron Binary icon & horizontal logo).
-
-## Accessibility, Responsive Layout & Appearance Gate
-- Keep controls at least `44pt` on iOS and `48dp` on Android; preserve a usable card selection target in compact hand layouts.
-- Give cards, turns, seats, and actions meaningful VoiceOver/TalkBack names and values, including suit, rank, polarity, legality, and selected state; do not rely on suit color alone.
-- Support larger text, compact/regular devices, and high-contrast appearances; wrap or scroll seats and actions instead of shrinking labels or clipping controls.
-- Fit circular table and hand layouts to available space without distorting card artwork; verify representative games in light, dark, and increased-contrast modes.
-- Reuse existing card and board artwork when it remains legible; generate replacements only for a documented contrast or clarity deficiency.
+## Verification
+- Assert 20 unique entries and the correct route for each mechanic.
+- Test deck/deal identity, follow-suit and trump resolution, partnership/tens scoring, Teen Patti ranks, and valid/invalid Paplu declarations.
+- Keep source links and no-stakes disclosures visible in Rules & History; run package tests and the Chakra iOS Simulator build.

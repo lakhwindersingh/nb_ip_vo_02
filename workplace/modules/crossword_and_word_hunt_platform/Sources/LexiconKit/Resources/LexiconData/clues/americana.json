@@ -726,6 +726,18 @@
       "straightClue": "Series of railway cars coupled together and pulled by locomotive",
       "crypticClue": "Cross-country locomotive rattling down iron rails (5)",
       "category": "Americana"
+    },
+    {
+      "answer": "ROOT",
+      "straightClue": "Underground anchor of a prairie plant or tree",
+      "crypticClue": "Subterranean part uncovered in prairie soil (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "ORAL",
+      "straightClue": "Spoken tradition passed down through frontier lore",
+      "crypticClue": "Spoken tale heard around campfires (4)",
+      "category": "Americana"
     }
   ]
 }

@@ -89,7 +89,7 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         difficulty: LexiconDifficultyLevel = .beginner,
         topic: LexiconTopicPack = .all
     ) -> CrosswordPuzzleState {
-        let bank = puzzleTemplates(for: difficulty)
+        let bank = puzzleTemplates(for: difficulty, topic: topic)
         let template = bank[abs(stage - 1) % bank.count]
         let rows = template.grid.count
         let cols = template.grid.first?.count ?? 0
@@ -476,7 +476,12 @@ public struct CrosswordPuzzleState: Codable, Sendable {
     }
 
     /// Symmetrical grids sourced externally from `games/crossword_templates.json`.
-    private static func puzzleTemplates(for difficulty: LexiconDifficultyLevel) -> [Template] {
+    private static func puzzleTemplates(for difficulty: LexiconDifficultyLevel, topic: LexiconTopicPack = .all) -> [Template] {
+        if topic != .all,
+           let topicBank = CleanRoomLexicon.shared.content.templatesByTopic[topic.rawValue]?[difficulty.rawValue],
+           !topicBank.isEmpty {
+            return topicBank.map { Template(grid: $0) }
+        }
         let external = CleanRoomLexicon.shared.content.templatesByDifficulty[difficulty.rawValue] ?? []
         if !external.isEmpty {
             return external.map { Template(grid: $0) }

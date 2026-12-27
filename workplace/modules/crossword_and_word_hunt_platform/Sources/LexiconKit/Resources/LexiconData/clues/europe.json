@@ -756,6 +756,18 @@
       "straightClue": "Capital city of Italy historic center of ancient empire",
       "crypticClue": "Eternal city cradling seven legendary hills (4)",
       "category": "Europe"
+    },
+    {
+      "answer": "THAW",
+      "straightClue": "Warm spell melting mountain snow as spring arrives",
+      "crypticClue": "Warm spell melts alpine frost (4)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "TAKE",
+      "straightClue": "Lay hold of or accept into custody",
+      "crypticClue": "Seize hold across quiet valley (4)",
+      "category": "Europe & Culture"
     }
   ]
 }

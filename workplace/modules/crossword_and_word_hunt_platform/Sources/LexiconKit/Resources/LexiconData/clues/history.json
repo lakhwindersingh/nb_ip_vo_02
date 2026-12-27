@@ -204,6 +204,642 @@
       "straightClue": "Vaulted hall preserving letters, maps, and chronicles",
       "crypticClue": "Document library guarding century-old ink (7)",
       "category": "History"
+    },
+    {
+      "answer": "ABBEY",
+      "straightClue": "Building occupied by a community of monks or nuns",
+      "crypticClue": "Cloistered monastic sanctuary from old times (5)",
+      "category": "History"
+    },
+    {
+      "answer": "ALLIANCE",
+      "straightClue": "Union or association formed for mutual benefit between nations",
+      "crypticClue": "Treaty pact uniting sovereign kingdoms (8)",
+      "category": "History"
+    },
+    {
+      "answer": "ALTAR",
+      "straightClue": "Table or flat-topped block used as the focus for religious ritual",
+      "crypticClue": "Sacred stone table before high cathedrals (5)",
+      "category": "History"
+    },
+    {
+      "answer": "AMULET",
+      "straightClue": "Ornament or small piece of jewelry thought to give protection against evil",
+      "crypticClue": "Ancient charm carved to ward off danger (6)",
+      "category": "History"
+    },
+    {
+      "answer": "ANARCHY",
+      "straightClue": "State of disorder due to absence or nonrecognition of authority",
+      "crypticClue": "Kingdom collapse with no reigning sovereign (7)",
+      "category": "History"
+    },
+    {
+      "answer": "ARMOR",
+      "straightClue": "Metal coverings worn by knights to protect the body in battle",
+      "crypticClue": "Iron plate suit shielding chivalric knights (5)",
+      "category": "History"
+    },
+    {
+      "answer": "ARROW",
+      "straightClue": "Shaft sharpened at the front and with feathers at the back shot from a bow",
+      "crypticClue": "Feathered projectile loosed from a longbow (5)",
+      "category": "History"
+    },
+    {
+      "answer": "BANNER",
+      "straightClue": "Long strip of cloth bearing a slogan or design carried in demonstration",
+      "crypticClue": "Emblazoned royal flag fluttering over siege (6)",
+      "category": "History"
+    },
+    {
+      "answer": "BARON",
+      "straightClue": "Member of the lowest order of the British or European nobility",
+      "crypticClue": "Feudal nobleman presiding over manor lands (5)",
+      "category": "History"
+    },
+    {
+      "answer": "BASTION",
+      "straightClue": "Projecting part of a fortification built at an angle to the line of a wall",
+      "crypticClue": "Angular stone fortress angle resisting cannon (7)",
+      "category": "History"
+    },
+    {
+      "answer": "BATTLE",
+      "straightClue": "Sustained fight between large organized armed forces",
+      "crypticClue": "Fierce armed clash upon medieval field (6)",
+      "category": "History"
+    },
+    {
+      "answer": "BEACON",
+      "straightClue": "Fire or light set up in a high or prominent position as a warning or signal",
+      "crypticClue": "Hilltop bonfire signaling approaching foes (6)",
+      "category": "History"
+    },
+    {
+      "answer": "BOWMAN",
+      "straightClue": "Archer who shoots with a bow in medieval warfare",
+      "crypticClue": "Skilled warrior loosing volleys at Agincourt (6)",
+      "category": "History"
+    },
+    {
+      "answer": "BRONZE",
+      "straightClue": "Brown metal alloy consisting primarily of copper and tin",
+      "crypticClue": "Ancient copper alloy inaugurating an early age (6)",
+      "category": "History"
+    },
+    {
+      "answer": "CANNON",
+      "straightClue": "Heavy piece of artillery mounted on wheels formerly used in warfare",
+      "crypticClue": "Roaring iron artillery shattering fortress walls (6)",
+      "category": "History"
+    },
+    {
+      "answer": "CAVALRY",
+      "straightClue": "Soldiers who fought on horseback in historic military campaigns",
+      "crypticClue": "Mounted regiments charging across open plains (7)",
+      "category": "History"
+    },
+    {
+      "answer": "CENTURY",
+      "straightClue": "Period of one hundred years in historical chronology",
+      "crypticClue": "Hundred year epoch marking dynastic reigns (7)",
+      "category": "History"
+    },
+    {
+      "answer": "CHARTER",
+      "straightClue": "Written grant by a sovereign by which rights and privileges are defined",
+      "crypticClue": "Sealed royal parchment granting civic liberties (7)",
+      "category": "History"
+    },
+    {
+      "answer": "CHIEFTAIN",
+      "straightClue": "Leader of a people, clan, or historic tribal confederation",
+      "crypticClue": "Clan ruler bearing ceremonial staff of honor (9)",
+      "category": "History"
+    },
+    {
+      "answer": "CITADEL",
+      "straightClue": "Fortress protecting or dominating a city from high ground",
+      "crypticClue": "High stone stronghold towering over old port (7)",
+      "category": "History"
+    },
+    {
+      "answer": "COLONY",
+      "straightClue": "Country or area under the full or partial political control of another country",
+      "crypticClue": "Overseas settlement founded by seafaring pioneers (6)",
+      "category": "History"
+    },
+    {
+      "answer": "CONQUEST",
+      "straightClue": "Subjugation and assumption of control of a place or people by military force",
+      "crypticClue": "Imperial expansion through victorious campaigns (8)",
+      "category": "History"
+    },
+    {
+      "answer": "CORONET",
+      "straightClue": "Small or relatively simple crown worn by lesser royalty and nobility",
+      "crypticClue": "Gold circlet adorning noble count or duke (7)",
+      "category": "History"
+    },
+    {
+      "answer": "CRUSADE",
+      "straightClue": "Medieval military expedition made by Europeans to recover the Holy Land",
+      "crypticClue": "Historic pilgrim campaign bearing cross banners (7)",
+      "category": "History"
+    },
+    {
+      "answer": "DAGGER",
+      "straightClue": "Short knife with a pointed and edged blade used as a weapon",
+      "crypticClue": "Concealed thrusting blade worn in scabbard (6)",
+      "category": "History"
+    },
+    {
+      "answer": "DECREE",
+      "straightClue": "Official order issued by a legal authority or monarch",
+      "crypticClue": "Imperial edict proclaimed by royal heralds (6)",
+      "category": "History"
+    },
+    {
+      "answer": "DYNASTY",
+      "straightClue": "Line of hereditary rulers of a country across generations",
+      "crypticClue": "Succession of sovereigns from one bloodline (7)",
+      "category": "History"
+    },
+    {
+      "answer": "EPOCH",
+      "straightClue": "Period of time in history or a person's life marked by notable events",
+      "crypticClue": "Historic era defined by sweeping change (5)",
+      "category": "History"
+    },
+    {
+      "answer": "FEUDAL",
+      "straightClue": "Resembling or conditioned by the medieval system of lords and vassals",
+      "crypticClue": "Medieval agrarian system of lords and serfs (6)",
+      "category": "History"
+    },
+    {
+      "answer": "FLAGSHIP",
+      "straightClue": "Ship in a fleet which carries the commanding admiral",
+      "crypticClue": "Lead vessel flying the admiral's colors (8)",
+      "category": "History"
+    },
+    {
+      "answer": "FORTRESS",
+      "straightClue": "Military stronghold, especially a strongly fortified town fit for siege",
+      "crypticClue": "Massive stone stronghold built for defense (8)",
+      "category": "History"
+    },
+    {
+      "answer": "FRESCO",
+      "straightClue": "Painting done rapidly in watercolor on wet plaster on a wall or ceiling",
+      "crypticClue": "Wall painting cured in wet renaissance plaster (6)",
+      "category": "History"
+    },
+    {
+      "answer": "GALLEON",
+      "straightClue": "Sailing ship in use from the 15th to the 17th centuries",
+      "crypticClue": "Multi-decked Spanish treasure ship under sail (7)",
+      "category": "History"
+    },
+    {
+      "answer": "GLADIATOR",
+      "straightClue": "Man trained to fight with weapons against other men or wild animals in Rome",
+      "crypticClue": "Roman arena fighter battling for freedom (9)",
+      "category": "History"
+    },
+    {
+      "answer": "GUILD",
+      "straightClue": "Medieval association of craftsmen or merchants having considerable power",
+      "crypticClue": "Brotherhood of medieval masons and weavers (5)",
+      "category": "History"
+    },
+    {
+      "answer": "HALBERD",
+      "straightClue": "Combined spear and battleaxe weapon used in the 15th and 16th centuries",
+      "crypticClue": "Polearm weapon combining spear and axe blade (7)",
+      "category": "History"
+    },
+    {
+      "answer": "HELMET",
+      "straightClue": "Hard or padded protective hat worn by soldiers in battle",
+      "crypticClue": "Plumed iron headgear worn by chivalric knights (6)",
+      "category": "History"
+    },
+    {
+      "answer": "HOMAGE",
+      "straightClue": "Special honor or respect shown publicly or feudal oath of allegiance",
+      "crypticClue": "Vassal's sworn fealty before enthroned lord (6)",
+      "category": "History"
+    },
+    {
+      "answer": "KINGDOM",
+      "straightClue": "Country, state, or territory ruled by a king or queen",
+      "crypticClue": "Sovereign realm ruled from royal throne (7)",
+      "category": "History"
+    },
+    {
+      "answer": "LEGION",
+      "straightClue": "Vast military unit of three to six thousand men in the ancient Roman army",
+      "crypticClue": "Roman battle division marching with eagles (6)",
+      "category": "History"
+    },
+    {
+      "answer": "LINEAGE",
+      "straightClue": "Linear descent from an ancestor or ancestral pedigree",
+      "crypticClue": "Ancestral family tree traced through centuries (7)",
+      "category": "History"
+    },
+    {
+      "answer": "MACE",
+      "straightClue": "Heavy medieval weapon with a spiked metal head used against armor",
+      "crypticClue": "Crushing spiked club designed to crack iron (4)",
+      "category": "History"
+    },
+    {
+      "answer": "MANOR",
+      "straightClue": "Unit of land consisting of a lord's estate and lands rented to tenants",
+      "crypticClue": "Country estate held by medieval feudal lord (5)",
+      "category": "History"
+    },
+    {
+      "answer": "MEDAL",
+      "straightClue": "Metal disc with an inscription or design awarded to commemorate an event",
+      "crypticClue": "Stamped copper or silver token of valor (5)",
+      "category": "History"
+    },
+    {
+      "answer": "MONARCH",
+      "straightClue": "Sovereign head of state, especially a king, queen, or emperor",
+      "crypticClue": "Crowned ruler wearing imperial ermine robes (7)",
+      "category": "History"
+    },
+    {
+      "answer": "MONUMENT",
+      "straightClue": "Statue, building, or other structure erected to commemorate a person or event",
+      "crypticClue": "Pillar or stone obelisk honoring past heroes (8)",
+      "category": "History"
+    },
+    {
+      "answer": "MOSAIC",
+      "straightClue": "Picture or pattern produced by arranging together small colored pieces of stone",
+      "crypticClue": "Tiled artwork fashioned from colored tesserae (6)",
+      "category": "History"
+    },
+    {
+      "answer": "MUSEUM",
+      "straightClue": "Building in which objects of historical or scientific interest are exhibited",
+      "crypticClue": "Gallery preserving antiquities for posterity (6)",
+      "category": "History"
+    },
+    {
+      "answer": "MUTINY",
+      "straightClue": "Open rebellion against the proper authorities, especially by soldiers or sailors",
+      "crypticClue": "Shipboard uprising of crew against captain (6)",
+      "category": "History"
+    },
+    {
+      "answer": "OBELISK",
+      "straightClue": "Stone pillar with four sides and a pyramidal top, erected as a monument",
+      "crypticClue": "Monolithic Egyptian pillar pointing to sky (7)",
+      "category": "History"
+    },
+    {
+      "answer": "PALACE",
+      "straightClue": "Large and impressive building forming the official residence of a ruler",
+      "crypticClue": "Gilded court residence of sovereign rulers (6)",
+      "category": "History"
+    },
+    {
+      "answer": "PAPYRUS",
+      "straightClue": "Material prepared in ancient Egypt from water reed pith, used for writing",
+      "crypticClue": "Ancient river reed pressed into writing paper (7)",
+      "category": "History"
+    },
+    {
+      "answer": "PARCHMENT",
+      "straightClue": "Stiff, flat, thin material made from the prepared skin of an animal",
+      "crypticClue": "Vellum manuscript page penned by cloistered monks (9)",
+      "category": "History"
+    },
+    {
+      "answer": "PATRICIAN",
+      "straightClue": "Aristocrat or nobleman in the ancient Roman Republic",
+      "crypticClue": "Highborn senator of ancient aristocratic Rome (9)",
+      "category": "History"
+    },
+    {
+      "answer": "PEASANT",
+      "straightClue": "Poor farmer of low social status who owns or rents a small piece of land",
+      "crypticClue": "Rustic agricultural laborer of feudal manors (7)",
+      "category": "History"
+    },
+    {
+      "answer": "PHARAOH",
+      "straightClue": "Ruler in ancient Egypt regarded as a god on earth",
+      "crypticClue": "Divine monarch enthroned along the Nile valley (7)",
+      "category": "History"
+    },
+    {
+      "answer": "PIONEER",
+      "straightClue": "Person who is among the first to explore or settle a new country or area",
+      "crypticClue": "Frontier voyager opening unmapped wilderness (7)",
+      "category": "History"
+    },
+    {
+      "answer": "PLAGUE",
+      "straightClue": "Contagious bacterial disease characterized by fever and delirium",
+      "crypticClue": "Great pestilence sweeping through medieval towns (6)",
+      "category": "History"
+    },
+    {
+      "answer": "PORTAL",
+      "straightClue": "Doorway, gate, or other entrance, especially a large and elaborate one",
+      "crypticClue": "Carved stone entryway leading into cathedral (6)",
+      "category": "History"
+    },
+    {
+      "answer": "POTTERY",
+      "straightClue": "Pots, dishes, and other articles made of earthenware or baked clay",
+      "crypticClue": "Kiln-fired earthenware vessels from antiquity (7)",
+      "category": "History"
+    },
+    {
+      "answer": "PROW",
+      "straightClue": "Portion of a ship's bow above water cutting through the waves",
+      "crypticClue": "Carved wooden dragon head on Viking warship (4)",
+      "category": "History"
+    },
+    {
+      "answer": "PYRAMID",
+      "straightClue": "Monumental structure with a square or triangular base and sloping sides",
+      "crypticClue": "Colossal limestone tomb rising above Giza sand (7)",
+      "category": "History"
+    },
+    {
+      "answer": "REBELLION",
+      "straightClue": "Act of violent or open resistance to an established government or ruler",
+      "crypticClue": "Insurrection rising against tyrannical crown (9)",
+      "category": "History"
+    },
+    {
+      "answer": "REVOLT",
+      "straightClue": "Rise in rebellion against authority or established social order",
+      "crypticClue": "Uprising of citizens marching for freedom (6)",
+      "category": "History"
+    },
+    {
+      "answer": "ROSETTA",
+      "straightClue": "Ancient granodiorite stele that provided the key to deciphering hieroglyphs",
+      "crypticClue": "Carved basalt stone key to Egyptian script (7)",
+      "category": "History"
+    },
+    {
+      "answer": "RUINS",
+      "straightClue": "Physical remains of a building, city, etc., that has suffered destruction",
+      "crypticClue": "Weathered stone columns of fallen antiquity (5)",
+      "category": "History"
+    },
+    {
+      "answer": "SABER",
+      "straightClue": "Heavy cavalry sword with a curved blade and a single cutting edge",
+      "crypticClue": "Curved cavalry sword drawn in mounted charges (5)",
+      "category": "History"
+    },
+    {
+      "answer": "SCEPTER",
+      "straightClue": "Ornamental staff carried by rulers on ceremonial occasions as a symbol of power",
+      "crypticClue": "Jeweled golden rod symbolizing royal power (7)",
+      "category": "History"
+    },
+    {
+      "answer": "SCRIBE",
+      "straightClue": "Person who copies out documents, especially one employed to do this in antiquity",
+      "crypticClue": "Ancient scholar recording decrees with quill (6)",
+      "category": "History"
+    },
+    {
+      "answer": "SERF",
+      "straightClue": "Agricultural laborer bound under the feudal system to work on his lord's estate",
+      "crypticClue": "Unfree peasant tilling ancestral estate lands (4)",
+      "category": "History"
+    },
+    {
+      "answer": "SHIELD",
+      "straightClue": "Broad piece of metal or wood held by a strap or handle for protection",
+      "crypticClue": "Curved wooden defense bearing heraldic crest (6)",
+      "category": "History"
+    },
+    {
+      "answer": "SIEGE",
+      "straightClue": "Military operation in which enemy forces surround a town or building",
+      "crypticClue": "Prolonged encirclement starving out a fortress (5)",
+      "category": "History"
+    },
+    {
+      "answer": "SPEAR",
+      "straightClue": "Weapon with a pointed tip, typically of steel, and a long shaft",
+      "crypticClue": "Long wooden shaft tipped with sharp iron point (5)",
+      "category": "History"
+    },
+    {
+      "answer": "STATUE",
+      "straightClue": "Carved or cast figure of a person or animal, especially one that is life-size",
+      "crypticClue": "Chiseled marble monument of ancient emperor (6)",
+      "category": "History"
+    },
+    {
+      "answer": "SWORD",
+      "straightClue": "Weapon with a long metal blade and a hilt with a hand guard",
+      "crypticClue": "Double-edged steel blade carried by crusaders (5)",
+      "category": "History"
+    },
+    {
+      "answer": "TEMPLE",
+      "straightClue": "Building devoted to the worship of a god or gods in antiquity",
+      "crypticClue": "Sanctuary with marble portico and colonnades (6)",
+      "category": "History"
+    },
+    {
+      "answer": "THRONE",
+      "straightClue": "Ceremonial chair for a sovereign, bishop, or similar figure",
+      "crypticClue": "Gilded seat of high imperial majesty (6)",
+      "category": "History"
+    },
+    {
+      "answer": "TOMBS",
+      "straightClue": "Large vaults, typically underground, for burying the dead",
+      "crypticClue": "Subterranean burial vaults of forgotten kings (5)",
+      "category": "History"
+    },
+    {
+      "answer": "TRIBUTE",
+      "straightClue": "Payment made periodically by one state or ruler to another",
+      "crypticClue": "Required gold tribute paid to conquering ruler (7)",
+      "category": "History"
+    },
+    {
+      "answer": "TRIREME",
+      "straightClue": "Ancient Greek or Roman war galley with three banks of oars",
+      "crypticClue": "Sleek Mediterranean galley with three oar banks (7)",
+      "category": "History"
+    },
+    {
+      "answer": "TROPHY",
+      "straightClue": "Cup or other decorative object awarded as a prize for a victory",
+      "crypticClue": "Spoils of battle displayed after triumphal march (6)",
+      "category": "History"
+    },
+    {
+      "answer": "TUNIC",
+      "straightClue": "Loose garment, typically sleeveless and reaching to the knees, worn in antiquity",
+      "crypticClue": "Simple belted woolen robe worn in ancient Rome (5)",
+      "category": "History"
+    },
+    {
+      "answer": "TURRET",
+      "straightClue": "Small tower on top of a larger tower or at the corner of a building or wall",
+      "crypticClue": "Corner lookout tower perched on fortress wall (6)",
+      "category": "History"
+    },
+    {
+      "answer": "TYRANT",
+      "straightClue": "Cruel and oppressive ruler exercising absolute power arbitrarily",
+      "crypticClue": "Autocratic despot ruling without constitutional law (6)",
+      "category": "History"
+    },
+    {
+      "answer": "VALOR",
+      "straightClue": "Great courage in the face of danger, especially in battle",
+      "crypticClue": "Unyielding bravery shown under enemy volley (5)",
+      "category": "History"
+    },
+    {
+      "answer": "VASSAL",
+      "straightClue": "Holder of land by feudal tenure on conditions of homage and allegiance",
+      "crypticClue": "Feudal subordinate pledging military service (6)",
+      "category": "History"
+    },
+    {
+      "answer": "VAULT",
+      "straightClue": "Arched structure of stone, brick, or reinforced concrete forming a ceiling",
+      "crypticClue": "Underground stone chamber storing treasure (5)",
+      "category": "History"
+    },
+    {
+      "answer": "VESSEL",
+      "straightClue": "Ship or large boat traveling historical trade routes",
+      "crypticClue": "Timber merchant ship navigating ocean routes (6)",
+      "category": "History"
+    },
+    {
+      "answer": "VIKING",
+      "straightClue": "Scandinavian seafaring pirates and traders who raided and settled in NW Europe",
+      "crypticClue": "Norse seafaring warrior raiding coastal shores (6)",
+      "category": "History"
+    },
+    {
+      "answer": "VISOR",
+      "straightClue": "Movable part of a helmet that can be pulled down to cover the face",
+      "crypticClue": "Slotted steel plate protecting knight's eyes (5)",
+      "category": "History"
+    },
+    {
+      "answer": "WARFARE",
+      "straightClue": "Engagement in or the activities involved in war or armed conflict",
+      "crypticClue": "Strategic art of armies clashing in combat (7)",
+      "category": "History"
+    },
+    {
+      "answer": "WARRIOR",
+      "straightClue": "Brave or experienced soldier or fighter in ancient and medieval times",
+      "crypticClue": "Battle-hardened fighter defending homeland (7)",
+      "category": "History"
+    },
+    {
+      "answer": "WEAPON",
+      "straightClue": "Thing designed or used for inflicting bodily harm or physical damage",
+      "crypticClue": "Implement of combat such as pike or broadsword (6)",
+      "category": "History"
+    },
+    {
+      "answer": "YOKE",
+      "straightClue": "Wooden crosspiece that is fastened over the necks of two animals or symbol of bond",
+      "crypticClue": "Heavy wooden harness or emblem of subjection (4)",
+      "category": "History"
+    },
+    {
+      "answer": "BALLISTA",
+      "straightClue": "Ancient missile weapon that launched a large projectile",
+      "crypticClue": "Roman torsion catapult hurling heavy bolts (8)",
+      "category": "History"
+    },
+    {
+      "answer": "CENTURION",
+      "straightClue": "Commander of a century in the ancient Roman army",
+      "crypticClue": "Roman battle officer leading a hundred legionaries (9)",
+      "category": "History"
+    },
+    {
+      "answer": "CHIVALRY",
+      "straightClue": "Medieval knightly system with religious, moral, and social code",
+      "crypticClue": "Noble code of honor and martial virtue (8)",
+      "category": "History"
+    },
+    {
+      "answer": "DRAKE",
+      "straightClue": "Famous Elizabethan seafaring explorer and privateer",
+      "crypticClue": "English navigator who circumnavigated the globe (5)",
+      "category": "History"
+    },
+    {
+      "answer": "FIEFDOM",
+      "straightClue": "Estate of land, especially one held on condition of feudal service",
+      "crypticClue": "Feudal estate granted in exchange for fealty (7)",
+      "category": "History"
+    },
+    {
+      "answer": "GALLEY",
+      "straightClue": "Low, flat ship with one or more sails and oars",
+      "crypticClue": "Oared warship ramming enemy ships in sea combat (6)",
+      "category": "History"
+    },
+    {
+      "answer": "HEIR",
+      "straightClue": "Person legally entitled to property or rank on predecessor death",
+      "crypticClue": "Royal successor born to inherit crown (4)",
+      "category": "History"
+    },
+    {
+      "answer": "MINT",
+      "straightClue": "Place where money is coined by authority of the government",
+      "crypticClue": "Royal workshop stamping official coinage (4)",
+      "category": "History"
+    },
+    {
+      "answer": "RAMPART",
+      "straightClue": "Defensive wall of a castle or walled city",
+      "crypticClue": "Broad defensive wall manned by archers (7)",
+      "category": "History"
+    },
+    {
+      "answer": "WARLORD",
+      "straightClue": "Military commander, especially an aggressive regional leader",
+      "crypticClue": "Militant regional commander ruling by force (7)",
+      "category": "History"
+    },
+    {
+      "answer": "EMPEROR",
+      "straightClue": "Sovereign ruler of great power over an empire",
+      "crypticClue": "Imperial majesty commanding legions from grand throne (7)",
+      "category": "History"
+    },
+    {
+      "answer": "SENATE",
+      "straightClue": "Governing assembly in ancient Rome or modern legislature",
+      "crypticClue": "Toga-clad council deliberating public decrees (6)",
+      "category": "History"
     }
   ]
 }

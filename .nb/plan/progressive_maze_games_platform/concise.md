@@ -1,7 +1,7 @@
 ---
 plan_id: progressive_maze_games_platform
 name: Progressive Twist Maze Games Platform (MazeShift)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -78,3 +78,10 @@ Deliver **MazeShift** (by **Neutron Binary**), a copyright-safe, progressive-lev
 - **Rules, Boundary Conditions & Anti-Softlock**: Explicit per-game rules/coach, A*/BFS path-connectivity guards (`Sliding Rooms`, `Maze Forge TD`), physics sub-stepping (`Tilt Ball Maze`), coordinate clamping (`Hyperbolic Maze`), and `Undo`/`Hint`/`Reset`/`New` recovery.
 - **Glitch-Free Touch & Tilt Ergonomics (iPhone & 13-inch iPad)**: ≥ 44 pt tap targets + dead-zoned swipes, persistent swarm beacon, separated Draw/Erase/Tower modes, calibrated `CoreMotion` + virtual gimbal fallback (`Tilt Ball Maze`), and `CADisplayLink`-synced timing bar (`Timing Steps 3D`).
 - **Sensory & Voice Integration**: `CoreHaptics` + spatial audio cues for blind/acoustic modes, plus Siri App Intents & Android App Actions.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; where dense maze cells cannot meet that size, provide equivalent accessible move controls.
+- Give interactive cells, actions, and game-state changes meaningful VoiceOver/TalkBack names, values, and hints; do not communicate hazards, goals, selection, or teams by color alone.
+- Support larger text, compact/regular devices, and high-contrast appearances; wrap or scroll action groups instead of shrinking labels or clipping controls.
+- Fit boards to available dimensions while preserving square/aspect-locked geometry and asset proportions; verify representative games in light, dark, and increased-contrast modes.
+- Reuse existing theme assets when they meet the contrast and clarity needs; generate replacements only for a documented deficiency.

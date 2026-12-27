@@ -10,7 +10,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 ### Scope
 - **In scope:** The five game families routed by `VargaGameHostView`: `GraphWarBoardView`, `ChaturangaBoardView`, `CowrieRaceBoardView`, `MancalaCarromBoardView`, and `AshtapadaSpiralBoardView`; standardize their surrounding gameplay chrome using the established Varga look.
 - **Preserve:** Game-specific board geometry, piece identity and move affordances, theme selection (`Marble`, `Sandalwood`, `Jade`), rules, and state transitions; scale boards and grids to their available space without changing their logical layouts.
-- **Out of scope:** Changes to other app packages, game rules, catalog, or networking.
+- **Out of scope:** Changes to game rules, catalogs, or networking. The user-requested extension also audits and improves the Progressive Maze, Tactile Puzzle, Indian Card Games, and Boardless Tabletop packages for accessible controls, device-adaptive presentation, consistent interaction availability, and light/dark board surfaces.
 - **Additional scope:** A per-game, per-difficulty ten-stage Indian-games campaign and responsive sizing refinement, implemented without changing the historical board rules or coordinate systems.
 
 ### Acceptance Criteria
@@ -22,6 +22,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Peg-like pieces are rendered from a consistent top-down perspective rather than angled 3D imagery.
 - Boards and grids adapt their rendered dimensions to available compact and regular layouts while remaining legible and playable.
 - The Indian games host supports a persistent ten-stage campaign per game and difficulty, advancing after wins and increasing challenge without changing each game's core rules.
+- The four extended game packages preserve their distinct rules while addressing verified accessibility, responsiveness, interaction, and contrast gaps; artwork is regenerated only when existing assets cannot satisfy those needs.
 
 # Technical Design
 
@@ -137,3 +138,31 @@ Make the shared and game-specific chrome usable across supported device sizes an
 - Provide usable hit targets, meaningful accessibility labels/values, and resilient layouts for larger text and compact screens.
 - Keep boards legible and proportionate on phone and tablet without stretching assets or changing logical coordinates.
 - Run package tests and an iOS Simulator build; inspect representative games in light/dark and compact/regular configurations where tooling permits.
+
+### ✓ Step 13: Audit related game plans and modules
+The related game plans and four requested packages have a documented, evidence-based gap assessment before implementation.
+
+- Inspect the canonical `.nb/plan` documents for Progressive Maze, Tactile Puzzle, Indian Card Games, and Boardless Tabletop; update applicable plan requirements and validation steps to reflect the requested checks.
+- Audit controls, input hit areas, accessibility descriptions, Dynamic Type behavior, board sizing, appearance-aware surfaces, and existing asset suitability in each package.
+- Record the verified baseline gaps: Maze arrow/cell labels, Tactile touch targets and puzzle-piece descriptions, Chakra button sizing/card semantics, and Boardless pit/cell semantics. Preserve game rules and avoid generating artwork when existing assets and code styling can meet the need.
+
+### ✓ Step 14: Improve Progressive Maze and Tactile Puzzle presentation
+Verified accessibility, input, and adaptive-layout gaps in these two packages are corrected without changing their game rules.
+
+- Make affected board cells and game controls reachable with usable touch targets and meaningful accessibility information.
+- Adapt board and grid dimensions to available compact/regular space without distorting assets or logical coordinates.
+- Retain legible surface and piece contrast in light/dark and increased-contrast appearances.
+
+### ✓ Step 15: Improve Indian Card Games and Boardless presentation
+Verified accessibility, input, and adaptive-layout gaps in the card and tabletop packages are corrected without changing their game rules or networking contracts.
+
+- Make affected controls and interactive card/tabletop elements reachable with usable touch targets and meaningful accessibility information.
+- Adapt layouts to available compact/regular space and larger text; preserve card/board aspect ratios.
+- Retain legible surface and piece contrast in light/dark and increased-contrast appearances.
+
+### ✓ Step 16: Validate cross-package enhancements and asset needs
+All four requested packages pass proportionate package and app-target validation, and artwork needs are explicitly resolved.
+
+- Run package tests and applicable iOS Simulator builds for the four packages; resolve regressions caused by the changes.
+- Verify responsive/accessibility decisions using available static checks and simulator inspection where tooling permits.
+- Regenerate only necessary artwork; if Comfy Cloud is unavailable, reuse or adjust existing assets and report the limitation rather than claiming generation.

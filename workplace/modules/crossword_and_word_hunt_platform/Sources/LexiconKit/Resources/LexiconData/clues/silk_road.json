@@ -102,6 +102,630 @@
       "straightClue": "Walled hilltop fortress overlooking ancient trade valleys",
       "crypticClue": "Elevated stone stronghold above markets (7)",
       "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "ALFALFA",
+      "straightClue": "Deep-rooted leguminous plant grown as fodder for Silk Road horses",
+      "crypticClue": "Nutritious green forage crop fed to cavalry horses (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "AMULET",
+      "straightClue": "Small piece of jewelry carved from lapis or jade to give protection",
+      "crypticClue": "Carved turquoise talisman carried along caravan routes (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "BROCADE",
+      "straightClue": "Rich fabric woven with a raised pattern, often with gold or silver threads",
+      "crypticClue": "Gilded silk fabric woven with intricate dragons (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CANTEEN",
+      "straightClue": "Water flask carried by desert travelers on long journeys",
+      "crypticClue": "Metal or leather water vessel slung on saddle (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CARPET",
+      "straightClue": "Floor covering made from thick woven fabric, famed in Persia and Bukhara",
+      "crypticClue": "Knotted woolen floor textile with intricate medallions (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CASPIAN",
+      "straightClue": "World's largest inland body of water, historic Silk Road sea",
+      "crypticClue": "Vast landlocked sea bordered by steppe and desert (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CERAMIC",
+      "straightClue": "Glazed earthenware vessels exchanged along ancient trade paths",
+      "crypticClue": "Cobalt blue glazed pottery traded across continents (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CHAI",
+      "straightClue": "Spiced tea beverage brewed with milk and sugar across Central Asia",
+      "crypticClue": "Fragrant cardamom-infused tea sipped in teahouses (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CLOAK",
+      "straightClue": "Outdoor overgarment protecting desert travelers from sandstorms",
+      "crypticClue": "Heavy wool mantle shielding against cold night winds (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "COINS",
+      "straightClue": "Pieces of stamped metal used as money along trading hubs",
+      "crypticClue": "Silver dirhams stamped with ruler's seal for trade (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "COPPER",
+      "straightClue": "Malleable metal hammered into vessels and traded along route",
+      "crypticClue": "Burnished reddish metal crafted into tea kettles (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "COURIER",
+      "straightClue": "Swift messenger riding relay horses along imperial Silk Road stations",
+      "crypticClue": "Mounted imperial messenger changing mounts at post (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "DAMASK",
+      "straightClue": "Rich, heavy silk or linen fabric with pattern woven into it",
+      "crypticClue": "Patterned reversible silk cloth named for Damascus (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "DIRHAM",
+      "straightClue": "Silver coin of the medieval Islamic world used widely in trade",
+      "crypticClue": "Historic silver currency accepted across caravan towns (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "DRYING",
+      "straightClue": "Process of preserving apricots, raisins, and figs for travelers",
+      "crypticClue": "Preserving fruit under hot sun for long journeys (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "DUNES",
+      "straightClue": "Mounds of loose sand formed by wind across Central Asian deserts",
+      "crypticClue": "Towering singing sand ridges shaped by gales (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "DYESTUFF",
+      "straightClue": "Natural plant matter such as madder or indigo used to color textiles",
+      "crypticClue": "Herbal pigments coloring rich woven carpets (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "EMBROIDERY",
+      "straightClue": "Art of decorating fabric using needle and colored thread",
+      "crypticClue": "Silk needlework adorning traditional wall hangings (10)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "EMIR",
+      "straightClue": "Title of various Muslim rulers or military commanders",
+      "crypticClue": "Sovereign governor presiding over historic oasis city (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "FALCON",
+      "straightClue": "Hunting bird trained by nomadic horsemen of the steppes",
+      "crypticClue": "Trained raptor perched on glove of steppe huntsman (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "FRESCO",
+      "straightClue": "Wall painting in Buddhist cave temples such as Dunhuang",
+      "crypticClue": "Cave wall painting depicting celestial pilgrim tales (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "GARRISON",
+      "straightClue": "Troops stationed in a fortress town to defend the trade route",
+      "crypticClue": "Fortified outpost troops safeguarding frontier passes (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "GATEWAY",
+      "straightClue": "Monumental portal into walled trading cities like Samarkand",
+      "crypticClue": "Arched tiled entrance welcoming weary caravans (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "GINGER",
+      "straightClue": "Pungent aromatic root carried westward as precious cargo",
+      "crypticClue": "Fragrant dried spice root valued as gold in markets (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "HORSE",
+      "straightClue": "Swift heavenly horse of Fergana prized by Chinese emperors",
+      "crypticClue": "Spirited Fergana steed galloping across steppes (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "INCENSE",
+      "straightClue": "Aromatic biotic material releasing fragrant smoke, traded on route",
+      "crypticClue": "Frankincense resin burning sweet perfume in shrines (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "INDIGO",
+      "straightClue": "Deep blue dye extracted from plants, traded for fine robes",
+      "crypticClue": "Vibrant plant dye staining royal caravan silks (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "ISLAM",
+      "straightClue": "Faith spreading along trade corridors and inspiring tiled mosques",
+      "crypticClue": "Historic faith building magnificent azure domes (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "JADE",
+      "straightClue": "Precious green stone sourced from Khotan riverbeds",
+      "crypticClue": "Smooth green gemstone fished from mountain gravels (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "KHAN",
+      "straightClue": "Title given to rulers and officials in Central Asia, like Genghis",
+      "crypticClue": "Supreme sovereign commander of steppe nomadic hordes (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "LANTERN",
+      "straightClue": "Light carried by camel trains traversing dark desert nights",
+      "crypticClue": "Brass oil lamp illuminating tented campsites (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "LAPIS",
+      "straightClue": "Deep blue semi-precious stone mined in Badakhshan",
+      "crypticClue": "Ultramarine blue mineral prized since antiquity (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MADRASA",
+      "straightClue": "College for Islamic instruction, famous for azure tiled facades",
+      "crypticClue": "Tiled theological academy framing public plazas (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MINARET",
+      "straightClue": "Tall, slender tower with balcony from which call to prayer sounds",
+      "crypticClue": "Turquoise-tiled minaret rising into desert sky (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MIRAGE",
+      "straightClue": "Optical illusion of water appearing in hot desert expanses",
+      "crypticClue": "Shimmering heat illusion deceiving desert travelers (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MOSQUE",
+      "straightClue": "Muslim place of worship with arched portals and courtyard fountain",
+      "crypticClue": "Sanctuary crowned with soaring turquoise dome (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MUSEUM",
+      "straightClue": "Institution preserving Silk Road relics and manuscripts",
+      "crypticClue": "Treasure house exhibiting ancient desert scrolls (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "NOMAD",
+      "straightClue": "Member of a people having no permanent abode, moving with herds",
+      "crypticClue": "Tent-dwelling wanderer following seasonal grazing (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "OASIS",
+      "straightClue": "Fertile spot in desert where water enables cities to thrive",
+      "crypticClue": "Lush emerald garden fed by underground springs (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PAGODA",
+      "straightClue": "Tiered tower marking eastern terminus of the Silk Road",
+      "crypticClue": "Wooden Buddhist tower greeting eastern travelers (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PARCHMENT",
+      "straightClue": "Writing material made of animal skin used for treaties",
+      "crypticClue": "Prepared animal vellum recording diplomatic treaties (9)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PASSAGE",
+      "straightClue": "Mountain gap such as Khyber Pass enabling travel through ranges",
+      "crypticClue": "Perilous high mountain defile cutting through crags (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PEPPER",
+      "straightClue": "Pungent dried spice berries traded along southern maritime and overland legs",
+      "crypticClue": "Black dried berries adding bite to feast dishes (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PILGRIM",
+      "straightClue": "Traveler journeying to holy shrines across desert wastes",
+      "crypticClue": "Devout wayfarer walking thousands of desert miles (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PISTACHIO",
+      "straightClue": "Nut with green edible kernel, native to Central Asia",
+      "crypticClue": "Split-shelled green nut cultivated in ancient groves (9)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "POMEGRANATE",
+      "straightClue": "Round fruit with tough reddish rind and ruby jewel seeds",
+      "crypticClue": "Ruby-seeded fruit symbolizing fertility and wealth (11)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "POTTERY",
+      "straightClue": "Earthenware glazed vessels carrying wine, oil, and grain",
+      "crypticClue": "Kiln-fired earthenware jug sealed with wax stamp (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "REED",
+      "straightClue": "Tall marsh grass used to make pens for scribes writing in calligraphy",
+      "crypticClue": "Chiseled grass stem dipped in carbon ink for script (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "RELIC",
+      "straightClue": "Sacred object carried by Buddhist and Christian travelers",
+      "crypticClue": "Venerated holy artifact enclosed in ivory casket (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SADDLE",
+      "straightClue": "Seat for rider on horse or camel, with pouches for food",
+      "crypticClue": "Embossed leather horse seat with brass stirrups (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SCRIBE",
+      "straightClue": "Scholar copying manuscripts in multi-lingual trading cities",
+      "crypticClue": "Polyglot clerk translating trade contracts into parchment (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SCROLL",
+      "straightClue": "Roll of paper or silk inscribed with sacred texts or paintings",
+      "crypticClue": "Rolled silk manuscript preserving ancient sutras (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SILK",
+      "straightClue": "Lustrous fiber whose secret production drove transcontinental trade",
+      "crypticClue": "Luxurious shimmering cloth that named the ancient route (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SILVER",
+      "straightClue": "Precious metal cast into ingots for large commercial payments",
+      "crypticClue": "Lustrous white bullion melted into commercial bars (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "STEPPE",
+      "straightClue": "Large area of flat unforested grassland in SE Europe or Siberia",
+      "crypticClue": "Vast ocean of windblown grass crossed by horse herds (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SULTAN",
+      "straightClue": "Monarch of an Islamic kingdom along trade route",
+      "crypticClue": "Enthroned sovereign patronizing poets and artists (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SUTRA",
+      "straightClue": "Buddhist scriptural narrative written on scrolls in Dunhuang caves",
+      "crypticClue": "Sacred spiritual discourse inscribed on mulberry paper (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TALISMAN",
+      "straightClue": "Inscribed stone or ring carried to ward off mountain perils",
+      "crypticClue": "Engraved silver amulet safeguarding desert journey (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TAPESTRY",
+      "straightClue": "Thick woven textile hanging depicting desert journeys and hunts",
+      "crypticClue": "Heavy woven wall drape depicting horsemen and bows (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TEA",
+      "straightClue": "Dried leaves brewed into beverage that traveled along tea-horse road",
+      "crypticClue": "Pressed brick of dried leaves carried on pack mules (3)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TEAPOT",
+      "straightClue": "Vessel for brewing tea, made of cast iron or clay",
+      "crypticClue": "Ceramic pot pouring steaming brew into handleless cups (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TEMPLE",
+      "straightClue": "House of worship carved into desert cliffs, like Mogao",
+      "crypticClue": "Rock-cut cave sanctuary illuminated by oil lamps (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TEXTILE",
+      "straightClue": "Woven cloth of wool, linen, or silk traded across regions",
+      "crypticClue": "Elaborately loomed fabric patterned with floral motifs (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TURQUOISE",
+      "straightClue": "Opaque greenish-blue mineral prized for ornamental beads and rings",
+      "crypticClue": "Sky-blue gemstone set into silver rings and swords (9)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "VALLEY",
+      "straightClue": "Fertile river basin like Fergana where grapes and horses flourished",
+      "crypticClue": "Lush mountain basin watered by glacial streams (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "VAULT",
+      "straightClue": "Secure underground chamber in caravanserais for valuable cargo",
+      "crypticClue": "Fortified stone cellar guarding chests of gold and jade (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "VELVET",
+      "straightClue": "Closely woven fabric of silk with thick short pile",
+      "crypticClue": "Plush woven silk fabric with dense luxurious pile (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "VESSEL",
+      "straightClue": "Merchant ship plying maritime Silk Road sea routes",
+      "crypticClue": "Teak-hulled trading dhow braving monsoon winds (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "WAGON",
+      "straightClue": "Sturdy cart with wooden wheels carrying heavy trade crates",
+      "crypticClue": "Iron-axled wooden freight cart drawn by oxen (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "WALNUT",
+      "straightClue": "Nut with wrinkled edible kernel inside hard shell, native to region",
+      "crypticClue": "Hard-shelled brain-like nut grown in mountain orchards (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "WAYFARER",
+      "straightClue": "Traveler, especially one traveling on foot or horseback",
+      "crypticClue": "Tired wanderer seeking shelter at roadside inn (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "YARN",
+      "straightClue": "Spun thread of wool or silk used for weaving rugs and garments",
+      "crypticClue": "Spun woolen thread dyed with pomegranate rinds (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "YURT",
+      "straightClue": "Circular tent of felt or skins on collapsible framework used by nomads",
+      "crypticClue": "Felt-covered round tent warmed by central fire (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CARAVANSERAI",
+      "straightClue": "Roadside inn where travelers could rest and recover in desert",
+      "crypticClue": "Fortified desert waystation sheltering camel trains (12)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "EWER",
+      "straightClue": "Pitcher with wide spout, typically used for washing or wine",
+      "crypticClue": "Elegantly curved bronze jug with dragon handle (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "FRIEZE",
+      "straightClue": "Broad horizontal band of sculpted or painted decoration",
+      "crypticClue": "Carved stone relief framing ancient temple arch (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "GRAIN",
+      "straightClue": "Wheat and barley cultivated in river oases along the route",
+      "crypticClue": "Milled cereal crop baking flatbread in clay ovens (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "KHOTAN",
+      "straightClue": "Ancient oasis kingdom famous for jade and silk production",
+      "crypticClue": "Fabled desert kingdom mining riverbed jade (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "LOOM",
+      "straightClue": "Apparatus for making fabric by weaving yarn or thread",
+      "crypticClue": "Wooden frame holding warp threads for silk weavers (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MUSK",
+      "straightClue": "Aromatic substance secreted by deer, prized for perfumery",
+      "crypticClue": "Exotic fragrant secretion carried in sealed brass pots (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PLAZA",
+      "straightClue": "Public open space in Silk Road cities, like the Registan",
+      "crypticClue": "Grand city square framed by towering tiled academies (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "PORTAL",
+      "straightClue": "Grand monumental entrance to mosques and palaces",
+      "crypticClue": "Soaring arched entrance adorned with geometric tiles (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SAMARKAND",
+      "straightClue": "Ancient city in Uzbekistan, crossroads of the Silk Road",
+      "crypticClue": "Crossroads city celebrated for turquoise domes (9)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TENT",
+      "straightClue": "Portable shelter of canvas or felt used across the steppes",
+      "crypticClue": "Collapsible skin shelter pitched beneath starry night (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SULTANA",
+      "straightClue": "Small, pale yellow seedless raisin from dried grapes",
+      "crypticClue": "Sweet golden sun-dried grape packed for caravans (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "FIGS",
+      "straightClue": "Soft pear-shaped fruit with sweet dark flesh and many seeds",
+      "crypticClue": "Dried chewy fruit traded in stringed garlands (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "DATES",
+      "straightClue": "Sweet dark brown oval fruit of the date palm",
+      "crypticClue": "Sugar-rich palm fruit sustaining long desert treks (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MINT",
+      "straightClue": "Aromatic plant with fragrant leaves used in green tea",
+      "crypticClue": "Refreshing herb crushed into morning oasis tea (4)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "BASIN",
+      "straightClue": "Low-lying area from which water does not drain to sea, like Tarim",
+      "crypticClue": "Endorheic desert depression hemmed by snowy peaks (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CUPOLA",
+      "straightClue": "Small dome crowning a pavilion or mosque",
+      "crypticClue": "Miniature vaulted dome perched on palace roof (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "KHANATE",
+      "straightClue": "Realm or territory ruled by a khan in Central Asia",
+      "crypticClue": "Sovereign steppe territory united under royal khan (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "FERGANA",
+      "straightClue": "Fertile valley famous for legendary heavenly horses",
+      "crypticClue": "Lush mountain basin famed for swift war mounts (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "ASTRAKHAN",
+      "straightClue": "Dark curly fleece of young karakul lambs from Russia",
+      "crypticClue": "Tight curly black lamb wool prized for hats (9)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "BACTRIA",
+      "straightClue": "Ancient historical region of Central Asia and camels",
+      "crypticClue": "Historic realm breeding sturdy two-humped camels (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CALLIGRAPHY",
+      "straightClue": "Visual art of decorative writing with reed pens",
+      "crypticClue": "Elegant flowing Arabic script inked in gold (11)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "FALCONER",
+      "straightClue": "Hunter who uses trained birds of prey on steppes",
+      "crypticClue": "Steppe huntsman riding with raptor on leather glove (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "HORSEMAN",
+      "straightClue": "Skilled rider traversing the vast grasslands",
+      "crypticClue": "Nomadic mounted archer galloping over steppe (8)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "KABOB",
+      "straightClue": "Pieces of meat, fish, or vegetables roasted on skewer",
+      "crypticClue": "Skewered spiced lamb sizzling over coals (5)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "MINIATURE",
+      "straightClue": "Small detailed painting illustrating epic manuscripts",
+      "crypticClue": "Exquisite tiny gouache painting in Persian manuscript (9)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "SOGDIAN",
+      "straightClue": "Ancient Iranian people who dominated Silk Road commerce",
+      "crypticClue": "Polyglot merchants steering ancient caravan trade (7)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "TENGRI",
+      "straightClue": "Ancient sky deity worshipped by Central Asian nomads",
+      "crypticClue": "Eternal blue sky god revered by steppe horsemen (6)",
+      "category": "Silk Road & Oasis"
+    },
+    {
+      "answer": "CLOVE",
+      "straightClue": "Aromatic dried flower bud used as a spice",
+      "crypticClue": "Fragrant dried island blossom prized in ancient kitchens (5)",
+      "category": "Silk Road"
+    },
+    {
+      "answer": "GUTTER",
+      "straightClue": "Channel at edge of road or roof for carrying off rainwater",
+      "crypticClue": "Street stone drain flanking bustling bazaar alleys (6)",
+      "category": "Silk Road"
+    },
+    {
+      "answer": "TALLOW",
+      "straightClue": "Hard fatty substance made from rendered animal fat",
+      "crypticClue": "Rendered wax illuminating oil lamps of trading posts (6)",
+      "category": "Silk Road"
     }
   ]
 }

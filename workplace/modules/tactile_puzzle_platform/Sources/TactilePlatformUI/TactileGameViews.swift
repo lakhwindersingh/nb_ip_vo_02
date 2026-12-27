@@ -51,12 +51,17 @@ public struct TactileGameHostView: View {
                         if stage > 1 { advanceTask?.cancel(); stage -= 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
                     } label: { Image(systemName: "chevron.left").font(.caption2.bold()) }
                     .disabled(stage <= 1)
+                    .buttonStyle(KnotasSecondaryButtonStyle())
+                    .accessibilityLabel("Previous stage")
                     Text("Stage \(stage)/20")
                         .font(.caption2.monospacedDigit().bold())
+                        .accessibilityLabel("Stage \(stage) of 20")
                     Button {
                         if stage < 20 { advanceTask?.cancel(); stage += 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
                     } label: { Image(systemName: "chevron.right").font(.caption2.bold()) }
                     .disabled(stage >= 20)
+                    .buttonStyle(KnotasSecondaryButtonStyle())
+                    .accessibilityLabel("Next stage")
                 }
                 .padding(.horizontal, 8).padding(.vertical, 5)
                 .background(KnotasDesignTokens.accentBrandLight.opacity(0.12))
@@ -105,6 +110,8 @@ public struct TactileGameHostView: View {
             Spacer(minLength: 0)
         }
         .onDisappear { advanceTask?.cancel(); advanceTask = nil }
+        .frame(maxWidth: 840)
+        .frame(maxWidth: .infinity)
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -138,6 +145,29 @@ public struct UntangleBoardView: View {
     }
 
     private func elapsedNow() -> Int { frozenSecs ?? max(0, Int(Date().timeIntervalSince(startDate))) }
+
+    private func adjustVertex(_ index: Int, dx: Double, dy: Double) {
+        guard !solved && !isLost, positions.indices.contains(index) else { return }
+        let point = positions[index]
+        positions[index] = Point2D(
+            x: min(0.94, max(0.06, point.x + dx)),
+            y: min(0.94, max(0.06, point.y + dy))
+        )
+        finishUntangleIfSolved()
+    }
+
+    private func finishUntangleIfSolved() {
+        guard !solved && !isLost,
+              TactileLibrary.countCrossings(positions: positions, edges: spec.edges) == 0 else { return }
+        solved = true
+        if !hasRecorded {
+            hasRecorded = true
+            let secs = elapsedNow()
+            frozenSecs = secs
+            onComplete?(true, secs)
+        }
+        status = "Untangled! 0 crossings — Win recorded."
+    }
 
     public var body: some View {
         let crossings = TactileLibrary.countCrossings(positions: positions, edges: spec.edges)
@@ -173,6 +203,9 @@ public struct UntangleBoardView: View {
 
                         ForEach(0..<spec.nodeCount, id: \.self) { idx in
                             let pt = positions[idx]
+                            let horizontalPosition = Int((pt.x * 100).rounded())
+                            let verticalPosition = Int((pt.y * 100).rounded())
+                            let positionDescription = "Position \(horizontalPosition) percent across and \(verticalPosition) percent down"
                             Image("InGame_KnotNode")
                                 .resizable()
                                 .scaledToFill()
@@ -191,18 +224,17 @@ public struct UntangleBoardView: View {
                                             )
                                         }
                                         .onEnded { _ in
-                                            if TactileLibrary.countCrossings(positions: positions, edges: spec.edges) == 0 {
-                                                solved = true
-                                                if !hasRecorded {
-                                                    hasRecorded = true
-                                                    let secs = elapsedNow()
-                                                    frozenSecs = secs
-                                                    onComplete?(true, secs)
-                                                }
-                                                status = "Untangled! 0 crossings — Win recorded."
-                                            }
+                                            finishUntangleIfSolved()
                                         }
                                 )
+                                .accessibilityElement()
+                                .accessibilityLabel("Knot point \(idx + 1)")
+                                .accessibilityValue(positionDescription)
+                                .accessibilityHint("Use the named directional actions to move this point and untangle the lines.")
+                                .accessibilityAction(named: Text("Move up")) { adjustVertex(idx, dx: 0, dy: -0.05) }
+                                .accessibilityAction(named: Text("Move down")) { adjustVertex(idx, dx: 0, dy: 0.05) }
+                                .accessibilityAction(named: Text("Move left")) { adjustVertex(idx, dx: -0.05, dy: 0) }
+                                .accessibilityAction(named: Text("Move right")) { adjustVertex(idx, dx: 0.05, dy: 0) }
                         }
                     }
                 }
@@ -210,6 +242,8 @@ public struct UntangleBoardView: View {
                 .contentShape(Rectangle())
                 .clipped()
                 .zIndex(0)
+                .frame(maxWidth: 620)
+                .frame(maxWidth: .infinity)
                 .padding(8)
                 .knotas3DBoard()
                 .padding(.horizontal)
@@ -345,6 +379,9 @@ public struct TowerAndRingsBoardView: View {
                                 .knotas3DTile(cornerRadius: 10, borderColor: rings[idx] == 1 ? KnotasDesignTokens.accentGold : .gray.opacity(0.35), borderWidth: 1.5)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Chinese ring \(idx + 1)")
+                            .accessibilityValue(rings[idx] == 1 ? "On" : "Off")
+                            .accessibilityHint("Toggle this ring when its release rule is available.")
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -352,6 +389,8 @@ public struct TowerAndRingsBoardView: View {
                     .knotas3DBoard()
                     .padding(.horizontal)
                     .disabled(solved || isLost)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
                 } else {
                     HStack(alignment: .bottom, spacing: 10) {
                         ForEach(0..<spec.pegCount, id: \.self) { pIdx in
@@ -390,12 +429,17 @@ public struct TowerAndRingsBoardView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(isSel ? KnotasDesignTokens.accentBrandLight : .clear, lineWidth: 2))
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(pIdx == spec.pegCount - 1 ? "Goal peg" : "Peg \(pIdx + 1)")
+                            .accessibilityValue("\(pegs[pIdx].count) disks\(isSel ? ", selected" : "")")
+                            .accessibilityHint("Select a source peg, then select a destination peg to move a disk.")
                         }
                     }
                     .padding(10)
                     .knotas3DBoard()
                     .padding(.horizontal)
                     .disabled(solved || isLost)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
                 }
 
                 HStack(spacing: 8) {
@@ -595,6 +639,10 @@ public struct TactileGridBoardView: View {
                                         }
                                         .buttonStyle(.plain)
                                         .disabled(solved || isLost || occupant == nil)
+                                        .accessibilityHidden(occupant.map { $0.row != r || $0.col != c } ?? true)
+                                        .accessibilityLabel(occupant.map { "\($0.isHero ? "Target vehicle" : "Block \($0.id)") at row \($0.row + 1), column \($0.col + 1)" } ?? "Empty cell, row \(r + 1), column \(c + 1)")
+                                        .accessibilityValue(occupant.map { $0.id == selectedBlockID } == true ? "Selected" : "Not selected")
+                                        .accessibilityHint("Select this block, then use the directional move buttons.")
                                     }
                                 }
                             }
@@ -603,19 +651,25 @@ public struct TactileGridBoardView: View {
                         .padding(10)
                         .knotas3DBoard()
                         .padding(.horizontal)
+                        .frame(maxWidth: 620)
+                        .frame(maxWidth: .infinity)
 
                         HStack(spacing: 8) {
                             Button("◀") { moveSelectedBlock(dr: 0, dc: -1) }
                                 .buttonStyle(KnotasSecondaryButtonStyle())
+                                .accessibilityLabel("Move selected block left")
                                 .disabled(!canMoveSelectedBlock(dr: 0, dc: -1))
                             Button("▲") { moveSelectedBlock(dr: -1, dc: 0) }
                                 .buttonStyle(KnotasSecondaryButtonStyle())
+                                .accessibilityLabel("Move selected block up")
                                 .disabled(!canMoveSelectedBlock(dr: -1, dc: 0))
                             Button("▼") { moveSelectedBlock(dr: 1, dc: 0) }
                                 .buttonStyle(KnotasSecondaryButtonStyle())
+                                .accessibilityLabel("Move selected block down")
                                 .disabled(!canMoveSelectedBlock(dr: 1, dc: 0))
                             Button("▶") { moveSelectedBlock(dr: 0, dc: 1) }
                                 .buttonStyle(KnotasSecondaryButtonStyle())
+                                .accessibilityLabel("Move selected block right")
                                 .disabled(!canMoveSelectedBlock(dr: 0, dc: 1))
                         }
                     }
@@ -673,6 +727,9 @@ public struct TactileGridBoardView: View {
                                         }
                                         .buttonStyle(.plain)
                                         .disabled(solved || isLost || (val == -1 && spec.puzzleID != "laser_mirror_grid") || (spec.puzzleID == "laser_mirror_grid" && (val == -1 || val == 9 || (r == 0 && c == 0))))
+                                        .accessibilityLabel(gridCellAccessibilityLabel(r: r, c: c, val: val))
+                                        .accessibilityValue(isSel ? "Selected" : "Not selected")
+                                        .accessibilityHint("Activate to interact with this puzzle cell.")
                                     }
                                 }
                             }
@@ -700,6 +757,8 @@ public struct TactileGridBoardView: View {
                     .padding(10)
                     .knotas3DBoard()
                     .padding(.horizontal)
+                    .frame(maxWidth: 620)
+                    .frame(maxWidth: .infinity)
                 }
 
                 HStack(spacing: 8) {
@@ -741,6 +800,25 @@ public struct TactileGridBoardView: View {
         case "knights_tour_board": return (r == knightPos.0 && c == knightPos.1) ? "♞" : (val > 0 ? "\(val)" : "")
         case "laser_mirror_grid": return val == 1 ? "/" : (val == 2 ? "\\" : (val == 9 ? "◎" : ""))
         default: return val == 1 ? "■" : ""
+        }
+    }
+
+    private func gridCellAccessibilityLabel(r: Int, c: Int, val: Int) -> String {
+        let location = "Row \(r + 1), column \(c + 1)"
+        switch spec.puzzleID {
+        case "fifteen_puzzle": return val == 0 ? "\(location), blank space" : "\(location), tile \(val)"
+        case "lights_out_matrix": return "\(location), light \(val == 1 ? "on" : "off")"
+        case "peg_solitaire": return "\(location), \(val == 1 ? "peg" : "empty hole")"
+        case "knights_tour_board":
+            if r == knightPos.0 && c == knightPos.1 { return "\(location), knight position" }
+            return val > 0 ? "\(location), visited move \(val)" : "\(location), unvisited square"
+        case "laser_mirror_grid":
+            if r == 0 && c == 0 { return "\(location), laser emitter" }
+            if val == 9 { return "\(location), laser sensor" }
+            if val == 1 { return "\(location), diagonal mirror rising right" }
+            if val == 2 { return "\(location), diagonal mirror falling right" }
+            return val == -1 ? "\(location), blocked cell" : "\(location), empty cell"
+        default: return "\(location), \(val == 1 ? "filled" : "empty") cell"
         }
     }
 
@@ -1000,12 +1078,17 @@ public struct TransferBoardView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(solved || isLost || (selectedTube == nil && tubes[idx].isEmpty))
+                            .accessibilityLabel(tubeAccessibilityLabel(idx))
+                            .accessibilityValue(isSel ? "Selected" : "Not selected")
+                            .accessibilityHint("Select a source tube, then select an empty or matching destination tube.")
                         }
                     }
                     .frame(maxWidth: .infinity)
                     .padding(12)
                     .knotas3DBoard()
                     .padding(.horizontal)
+                    .frame(maxWidth: 620)
+                    .frame(maxWidth: .infinity)
                 } else if spec.puzzleID == "river_crossing_logic" {
                     HStack(spacing: 12) {
                         VStack {
@@ -1026,6 +1109,8 @@ public struct TransferBoardView: View {
                                     }
                                     .buttonStyle(KnotasSecondaryButtonStyle())
                                     .disabled(solved || isLost || !boatOnLeft)
+                                    .accessibilityLabel("\(spec.passengerNames[idx]), left bank")
+                                    .accessibilityHint("Move this passenger to the right bank with the boat.")
                                 }
                             }
                         }.frame(maxWidth: .infinity)
@@ -1036,10 +1121,12 @@ public struct TransferBoardView: View {
                                 .frame(width: 44, height: 44)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                                .accessibilityHidden(true)
                             Text(boatOnLeft ? "→" : "←").font(.caption.bold())
                             Button("Row Empty") { rowEmpty() }
                                 .buttonStyle(KnotasSecondaryButtonStyle())
                                 .disabled(solved || isLost)
+                                .accessibilityLabel("Move the boat alone to the other bank")
                         }.frame(maxWidth: .infinity)
                         VStack {
                             Text("Right Bank").font(.caption.bold())
@@ -1059,6 +1146,8 @@ public struct TransferBoardView: View {
                                     }
                                     .buttonStyle(KnotasSecondaryButtonStyle())
                                     .disabled(solved || isLost || boatOnLeft)
+                                    .accessibilityLabel("\(spec.passengerNames[idx]), right bank")
+                                    .accessibilityHint("Move this passenger to the left bank with the boat.")
                                 }
                             }
                         }.frame(maxWidth: .infinity)
@@ -1067,6 +1156,8 @@ public struct TransferBoardView: View {
                     .padding(12)
                     .knotas3DBoard()
                     .padding(.horizontal)
+                    .frame(maxWidth: 620)
+                    .frame(maxWidth: .infinity)
                 } else {
                     HStack(spacing: 6) {
                         ForEach(0..<frogs.count, id: \.self) { idx in
@@ -1093,12 +1184,16 @@ public struct TransferBoardView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(solved || isLost || frogs[idx] == 0)
+                            .accessibilityLabel(frogAccessibilityLabel(idx))
+                            .accessibilityHint("Move this frog forward or jump over the next frog.")
                         }
                     }
                     .frame(maxWidth: .infinity)
                     .padding(10)
                     .knotas3DBoard()
                     .padding(.horizontal)
+                    .frame(maxWidth: 620)
+                    .frame(maxWidth: .infinity)
                 }
 
                 HStack(spacing: 8) {
@@ -1118,6 +1213,29 @@ public struct TransferBoardView: View {
         case "wolf": "InGame_WolfToken"
         case "goat": "InGame_GoatToken"
         default: "InGame_CabbageToken"
+        }
+    }
+
+    private func tubeAccessibilityLabel(_ index: Int) -> String {
+        let contents = tubes[index].reversed().map { colorIndex in
+            switch colorIndex {
+            case 1: "red"
+            case 2: "orange"
+            case 3: "gold"
+            case 4: "green"
+            case 5: "blue"
+            default: "unknown color"
+            }
+        }.joined(separator: ", ")
+        return "Tube \(index + 1), \(tubes[index].count) of \(spec.tubeCapacity) layers, \(contents.isEmpty ? "empty" : contents)"
+    }
+
+    private func frogAccessibilityLabel(_ index: Int) -> String {
+        let position = "Position \(index + 1)"
+        switch frogs[index] {
+        case 1: return "\(position), gold team frog, moves right"
+        case 2: return "\(position), sapphire team frog, moves left"
+        default: return "\(position), empty space"
         }
     }
 
@@ -1257,7 +1375,11 @@ public struct DialLockBoardView: View {
                             }
                             .frame(maxWidth: .infinity, minHeight: 96)
                             .knotas3DTile(cornerRadius: 12, borderColor: dials[idx] == 0 ? .green : KnotasDesignTokens.accentBrandLight, borderWidth: 1.5)
-                        }.buttonStyle(.plain)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Gear dial \(idx + 1)")
+                        .accessibilityValue("\(dials[idx]) of \(spec.modulus - 1)")
+                        .accessibilityHint("Turn this dial clockwise; connected dials may also move.")
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -1265,6 +1387,8 @@ public struct DialLockBoardView: View {
                 .knotas3DBoard()
                 .padding(.horizontal)
                 .disabled(solved || isLost)
+                .frame(maxWidth: 620)
+                .frame(maxWidth: .infinity)
 
                 HStack(spacing: 8) {
                     Button("Reset") {

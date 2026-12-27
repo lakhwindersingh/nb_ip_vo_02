@@ -10,7 +10,7 @@
     {
       "answer": "MAYA",
       "straightClue": "Ancient astronomers of forested limestone pyramids",
-      "crypticClue": "Star-charting Yucatán builders (4)",
+      "crypticClue": "Star-charting Yucat\u00e1n builders (4)",
       "category": "Latin America"
     },
     {
@@ -81,7 +81,7 @@
     },
     {
       "answer": "CENOTE",
-      "straightClue": "Clear subterranean limestone sinkhole gleaming blue in Yucatán",
+      "straightClue": "Clear subterranean limestone sinkhole gleaming blue in Yucat\u00e1n",
       "crypticClue": "Natural jungle freshwater swimming cavern (6)",
       "category": "Latin America"
     },
@@ -113,6 +113,594 @@
       "answer": "AREPA",
       "straightClue": "Golden grilled white-corn cake enjoyed across northern Andes",
       "crypticClue": "Griddled maize patty served warm (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "AGAVE",
+      "straightClue": "Succulent plant with rosettes of fleshy spiny leaves, source of mezcal",
+      "crypticClue": "Spiny desert succulent harvested for tequila (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "ALPACA",
+      "straightClue": "Domesticated South American camelid valued for its long, soft fleece",
+      "crypticClue": "Gentle Andean camelid with silky warm fleece (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "AVOCADO",
+      "straightClue": "Pear-shaped fruit with rough skin and rich oily green flesh",
+      "crypticClue": "Creamy green fruit mashed into fresh guacamole (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "AZTEC",
+      "straightClue": "Member of the indigenous people dominant in central Mexico before Spanish",
+      "crypticClue": "Ancient Mexican empire that built Tenochtitlan (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "BALLOON",
+      "straightClue": "Vibrant festive sphere or hot air festival over Teotihuacan",
+      "crypticClue": "Colorful floating orb drifting over ancient ruins (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "BAMBOO",
+      "straightClue": "Tall tropical grass growing along cloud forests",
+      "crypticClue": "Fast-growing woody stalk in Andean river valleys (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "BANANA",
+      "straightClue": "Long curved fruit with soft pulpy flesh and yellow skin when ripe",
+      "crypticClue": "Tropical yellow fruit hanging in heavy bunches (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "BARRIO",
+      "straightClue": "District or neighborhood of a city in Spanish-speaking countries",
+      "crypticClue": "Lively urban district filled with colorful murals (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "BOMBA",
+      "straightClue": "Traditional Puerto Rican musical and dance style",
+      "crypticClue": "Percussive island rhythm driven by barrel drums (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CALDERA",
+      "straightClue": "Volcanic feature formed by collapse of a volcano, like Quilotoa",
+      "crypticClue": "Turquoise crater lake cupped by volcanic rim (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CANOPY",
+      "straightClue": "High, leafy ceiling formed by crowns of trees in Amazon jungle",
+      "crypticClue": "Emerald treetop layer alive with toucan calls (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CANYON",
+      "straightClue": "Deep gorge, such as Copper Canyon in northern Mexico",
+      "crypticClue": "Towering ravine deeper than the North American Grand (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CARNAVAL",
+      "straightClue": "Annual festival with dancing, music, and masquerade, as in Rio",
+      "crypticClue": "Glittering sambadrome spectacle of Rio dancers (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CASCADA",
+      "straightClue": "Waterfall cascading down tropical mountain slopes",
+      "crypticClue": "Rushing jungle cascade tumbling into jungle pool (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CAYMAN",
+      "straightClue": "Semiaquatic crocodilian of Central and South America",
+      "crypticClue": "Armor-scaled Amazonian reptile basking on logs (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CEVICHE",
+      "straightClue": "South American dish of marinated raw fish or seafood seasoned with lime",
+      "crypticClue": "Fresh ocean fish cured in tangy citrus juices (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CHACO",
+      "straightClue": "Semi-arid lowland region shared by Bolivia, Paraguay, and Argentina",
+      "crypticClue": "Vast thorny dry forest basin of South America (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CHILLI",
+      "straightClue": "Small spicy fruit used in salsa and Mexican cuisine",
+      "crypticClue": "Fiery pod bringing heat to simmered moles (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CHURRO",
+      "straightClue": "Fried-dough pastry dusted with cinnamon sugar, popular in street stalls",
+      "crypticClue": "Crispy fluted fried pastry dipped in hot chocolate (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "COFFEE",
+      "straightClue": "Brewed drink prepared from roasted coffee beans of Colombia and Brazil",
+      "crypticClue": "Fragrant dark brew grown on Andean highland slopes (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CORAL",
+      "straightClue": "Marine rock formed by polyps along the Mesoamerican Barrier Reef",
+      "crypticClue": "Vibrant underwater reef fringing Caribbean isles (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CORONA",
+      "straightClue": "Crown or halo or famous Mexican beverage",
+      "crypticClue": "Luminescent ring of light or festive golden crown (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CUMBIA",
+      "straightClue": "Dance-oriented musical genre originating in Colombia's coastal region",
+      "crypticClue": "Syncopated Latin rhythm driven by accordion and drum (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "DELTA",
+      "straightClue": "Mouth of river where it divides into branches, like Orinoco",
+      "crypticClue": "Vast swampy river estuary rich in birdlife (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "DORM",
+      "straightClue": "Lodging for travelers hiking the Inca Trail",
+      "crypticClue": "Mountain hut accommodation along rocky trail (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "DUNES",
+      "straightClue": "Sand hills sculpted by wind in Peru's Huacachina desert",
+      "crypticClue": "Massive golden sand ridges circling desert oasis (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "EMPANADA",
+      "straightClue": "Baked or fried turnover pastry filled with spiced meat or cheese",
+      "crypticClue": "Flaky savory turnover crimped along golden crust (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "FLUTE",
+      "straightClue": "Wind instrument, especially panpipes or quena played in Andes",
+      "crypticClue": "Cane wind pipe trilling melancholy mountain melodies (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "GALAPAGOS",
+      "straightClue": "Pacific archipelago famous for endemic species studied by Darwin",
+      "crypticClue": "Pristine volcanic islands home to giant tortoises (9)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "GAUCHO",
+      "straightClue": "Cowboy of the South American pampas, skilled horseman",
+      "crypticClue": "Nomadic plains horseman wearing wool poncho (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "GUACAMOLE",
+      "straightClue": "Dish of mashed avocado mixed with chopped onion, tomatoes, and chili",
+      "crypticClue": "Creamy lime-seasoned avocado dip with cilantro (9)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "GUANACO",
+      "straightClue": "Wild South American camelid related to the llama",
+      "crypticClue": "Graceful wild camelid roaming Patagonian steppes (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "HABANERO",
+      "straightClue": "Very hot chili pepper of Mexican and Caribbean origin",
+      "crypticClue": "Lantern-shaped orange chili packing intense heat (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "HACIENDA",
+      "straightClue": "Large estate or plantation with a dwelling house in Spanish America",
+      "crypticClue": "Sprawling colonial ranch with central tiled courtyard (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "HAMMOCK",
+      "straightClue": "Bed made of canvas or rope mesh suspended by cords at the ends",
+      "crypticClue": "Woven cotton net bed slung between shade trees (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "IGUANA",
+      "straightClue": "Large tropical American lizard with spiny crest along back",
+      "crypticClue": "Spiny-backed tropical reptile sunning on river rocks (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "JAGUAR",
+      "straightClue": "Large spotted cat of the Americas with powerful jaws and stealth",
+      "crypticClue": "Spotted apex predator ruling the Amazon basin (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "JUNGLE",
+      "straightClue": "Dense tropical forest overgrown with lianas and palms",
+      "crypticClue": "Dense emerald rain forest teeming with wildlife (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "LAGOON",
+      "straightClue": "Stretch of salt water separated from the sea, like Mar Chiquita",
+      "crypticClue": "Shallow coastal water pool fringed with mangroves (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MACHU",
+      "straightClue": "Mountain peak in Peru, part of Machu Picchu citadel name",
+      "crypticClue": "Ancient peak sheltering sacred Incan stone city (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MANATEE",
+      "straightClue": "Large aquatic herbivorous mammal native to Amazon and Caribbean waters",
+      "crypticClue": "Gentle river cow grazing on lush freshwater plants (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MANGO",
+      "straightClue": "Sweet tropical fruit with golden flesh and smooth peel",
+      "crypticClue": "Juicy sun-ripened tropical fruit with smooth seed (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MAMBO",
+      "straightClue": "Latin American ballroom dance of Cuban origin resembling cha-cha",
+      "crypticClue": "Energetic Cuban dance with lively brass sections (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MARIJA",
+      "straightClue": "Musical tradition or traditional Mexican folk dance",
+      "crypticClue": "Festive folk melody played with acoustic guitars (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MATE",
+      "straightClue": "Traditional South American caffeine-rich infused drink in a gourd",
+      "crypticClue": "Herbal tea sipped through metal straw from gourd (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MEZCAL",
+      "straightClue": "Distilled alcoholic beverage made from any type of agave plant",
+      "crypticClue": "Smoky roasted agave spirit distilled in earthen pits (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MONKEY",
+      "straightClue": "Primate with prehensile tail swinging through Amazon canopy",
+      "crypticClue": "Playful howler swinging through jungle branches (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MURAL",
+      "straightClue": "Artwork painted or applied directly on a wall, as by Rivera",
+      "crypticClue": "Monumental public wall painting depicting history (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "NACHO",
+      "straightClue": "Tortilla chip topped with melted cheese and typically chili peppers",
+      "crypticClue": "Crispy corn chip layered with melted cheese (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "NAZCA",
+      "straightClue": "Coastal desert region of southern Peru famous for geoglyphs",
+      "crypticClue": "Arid coastal plain marked by ancient giant lines (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "NOPAL",
+      "straightClue": "Prickly pear cactus pad used as a vegetable in Mexican cooking",
+      "crypticClue": "Paddle-shaped cactus cooked in savory salads (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "OCELOT",
+      "straightClue": "Small wild cat with spotted and striped coat of the tropical Americas",
+      "crypticClue": "Dappled nocturnal hunter prowling forest undergrowth (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "ORCHID",
+      "straightClue": "Plant with complex flowers that often grow epiphytically in cloud forests",
+      "crypticClue": "Exotic delicate jungle flower clinging to tree bark (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PAMPAS",
+      "straightClue": "Large, treeless plains in South America, especially Argentina",
+      "crypticClue": "Vast fertile grasslands roamed by cattle herds (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PANAMA",
+      "straightClue": "Central American isthmus linking two continents and two oceans",
+      "crypticClue": "Strategic continental isthmus bridged by famous canal (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PAPAYA",
+      "straightClue": "Tropical fruit with sweet orange flesh and black seeds",
+      "crypticClue": "Melon-like tropical fruit sweetening breakfast plates (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PASO",
+      "straightClue": "Smooth, natural four-beat gait of South American horses",
+      "crypticClue": "Elegant rhythmic stepping gait of Peruvian steeds (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PATAGONIA",
+      "straightClue": "Sparsely populated region at southern end of South America",
+      "crypticClue": "Wind-swept southern wilderness of jagged granite peaks (9)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PIRANHA",
+      "straightClue": "Deep-bodied South American freshwater fish with razor-sharp teeth",
+      "crypticClue": "Razor-toothed Amazon fish hunting in schools (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PUMA",
+      "straightClue": "Large American wild cat, also known as cougar or mountain lion",
+      "crypticClue": "Graceful tawny predator stalking Patagonian crags (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PYRAMID",
+      "straightClue": "Stepped stone temple built by Maya and Aztecs, as at Chichen Itza",
+      "crypticClue": "Stepped limestone temple honoring the feathered serpent (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "QUETZAL",
+      "straightClue": "Large tropical American bird with iridescent green plumage and long tail",
+      "crypticClue": "Vibrant emerald bird with streaming iridescent tail (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "QUINOA",
+      "straightClue": "Goosefoot plant native to the Andes cultivated for its edible seeds",
+      "crypticClue": "High-protein ancient Andean grain with nutty flavor (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "RAINFOREST",
+      "straightClue": "Luxuriant, dense forest rich in biodiversity, as in the Amazon",
+      "crypticClue": "Immense biodiversity haven watered by equatorial rains (10)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "RANCH",
+      "straightClue": "Large estate for cattle farming, common across Argentina and Brazil",
+      "crypticClue": "Sprawling cattle estancia spanning grassy horizons (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "REEF",
+      "straightClue": "Underwater ecosystem formed by corals along Caribbean coast",
+      "crypticClue": "Submerged coral barrier sheltering sea turtles (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SAPOTE",
+      "straightClue": "Tropical American fruit with soft sweet pulp",
+      "crypticClue": "Sweet brown tropical fruit with creamy custardy flesh (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SAVANNAH",
+      "straightClue": "Tropical grassland biome, such as the Brazilian Cerrado",
+      "crypticClue": "Grassy tropical plains dotted with twisted trees (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SENOR",
+      "straightClue": "Spanish title of respect for a man, equivalent to Mr or sir",
+      "crypticClue": "Courteous Spanish form of address for a gentleman (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SERAPE",
+      "straightClue": "Shawl or blanket worn as a cloak in Latin America",
+      "crypticClue": "Brightly striped woolen blanket shawl worn by horsemen (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SLOTH",
+      "straightClue": "Slow-moving tropical American mammal that hangs upside down",
+      "crypticClue": "Tree-dwelling vegetarian moving with gentle slowness (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SOMBRERO",
+      "straightClue": "Broad-brimmed felt or straw hat, typically worn in Mexico",
+      "crypticClue": "Wide-brimmed felt hat shielding against desert sun (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TACO",
+      "straightClue": "Mexican dish consisting of a folded or rolled tortilla filled with meat",
+      "crypticClue": "Folded corn tortilla packed with spiced grilled meat (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TAPIR",
+      "straightClue": "Nocturnal herbivorous mammal with short flexible snout in rain forests",
+      "crypticClue": "Shy rainforest herbivore with flexible browsing snout (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TEQUILA",
+      "straightClue": "Mexican liquor distilled from fermented blue agave sap",
+      "crypticClue": "Agave spirit born in the highlands of Jalisco (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TIERRA",
+      "straightClue": "Earth, land, or soil in Spanish, as in Tierra del Fuego",
+      "crypticClue": "Land or earth in Spanish geographic names (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TORTILLA",
+      "straightClue": "Thin, flat unleavened bread made from cornmeal or wheat flour",
+      "crypticClue": "Flat round griddled bread made of maize masa (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TOUCAN",
+      "straightClue": "Tropical American bird with vibrant, disproportionately large bill",
+      "crypticClue": "Brightly colored bird with massive curved fruit beak (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "VALLEY",
+      "straightClue": "Low land between mountains, such as Sacred Valley in Peru",
+      "crypticClue": "Fertile river basin cradled between Andean peaks (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "VOLCANO",
+      "straightClue": "Conical mountain with crater erupting lava, like Cotopaxi",
+      "crypticClue": "Snow-capped active peak venting sulfur plumes (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "YACARE",
+      "straightClue": "Species of caiman native to central and eastern South America",
+      "crypticClue": "Subtropical caiman resting on river mudbanks (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "YERBA",
+      "straightClue": "Plant whose dried leaves are used to brew mate tea",
+      "crypticClue": "Green herbal leaf brewed into beloved stimulant tea (5)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "YUCATAN",
+      "straightClue": "Peninsula in southeastern Mexico known for Mayan ruins and cenotes",
+      "crypticClue": "Limestone peninsula famed for ancient Mayan cities (7)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "ZAPATO",
+      "straightClue": "Shoe in Spanish or leatherwork craft",
+      "crypticClue": "Handcrafted leather footwear made by village artisans (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TAMALE",
+      "straightClue": "Mexican dish of seasoned meat packed in cornmeal dough and steamed",
+      "crypticClue": "Steamed corn husk packet filled with spiced pork (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MOLE",
+      "straightClue": "Rich Mexican sauce containing chili peppers and chocolate",
+      "crypticClue": "Complex savory sauce blending peppers and cocoa (4)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "ARMADILLO",
+      "straightClue": "Burrowing mammal covered with armor plates",
+      "crypticClue": "Bony-plated night digger foraging for ants (9)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CAPIROTE",
+      "straightClue": "Pointed cone hat worn in traditional processions",
+      "crypticClue": "Pointed ceremonial hood worn in Holy Week rites (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "CHICHA",
+      "straightClue": "Fermented beverage derived from maize or fruit",
+      "crypticClue": "Ancestral corn beer brewed for Andean festivals (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "GUAYABERA",
+      "straightClue": "Lightweight summer shirt with pleats and pockets",
+      "crypticClue": "Embroidered linen shirt popular in the tropics (9)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MARIPOSA",
+      "straightClue": "Butterfly in Spanish or tropical forest insect",
+      "crypticClue": "Fluttering winged insect gracing jungle glades (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "PASTEL",
+      "straightClue": "Savory fried pastry turnover or sweet cake",
+      "crypticClue": "Crisp golden turnover filled with seasoned beef (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "QUEBRADA",
+      "straightClue": "Deep narrow stream or ravine in South America",
+      "crypticClue": "Steep mountain ravine crossed by rope bridges (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "SERRANIA",
+      "straightClue": "Mountainous region or chain of ridges",
+      "crypticClue": "Rolling ridge system framing fertile valleys (8)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "TROMPO",
+      "straightClue": "Traditional spinning top toy spun with string",
+      "crypticClue": "Carved wooden top humming on dusty plazas (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "VICUNA",
+      "straightClue": "Wild Andean camelid with the finest wool in the world",
+      "crypticClue": "Protected golden camelid yielding royal fleece (6)",
+      "category": "Latin America"
+    },
+    {
+      "answer": "MACAW",
+      "straightClue": "Large long-tailed parrot with brightly colored plumage",
+      "crypticClue": "Brilliant scarlet parrot screeching over jungle tree (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "COCOA",
+      "straightClue": "Powder made from roasted and ground cacao seeds",
+      "crypticClue": "Rich roasted bean powder celebrated since antiquity (5)",
       "category": "Latin America"
     }
   ]

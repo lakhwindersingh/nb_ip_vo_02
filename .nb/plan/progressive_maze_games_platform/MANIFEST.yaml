@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: progressive_maze_games_platform
 plan_name: Progressive Twist Maze Games Platform (MazeShift)
 name: Progressive Twist Maze Games Platform (MazeShift)
-version: 1.0.0
+version: 1.1.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
+  concise: 1.1.0
+  detailed: 1.1.0
   readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:

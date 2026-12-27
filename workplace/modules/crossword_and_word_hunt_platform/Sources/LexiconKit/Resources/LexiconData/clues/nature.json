@@ -264,6 +264,636 @@
       "straightClue": "Towering coastal giant reaching above morning fog",
       "crypticClue": "Ancient California conifer skyscraper (7)",
       "category": "Nature"
+    },
+    {
+      "answer": "ACORN",
+      "straightClue": "Nut of the oak tree with a woody cupule",
+      "crypticClue": "Nut inside corn recipe with initial acorn (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "AGATE",
+      "straightClue": "Banded chalcedony mineral with colored rings",
+      "crypticClue": "Gate opening reveals banded gemstone (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ALDER",
+      "straightClue": "Deciduous tree of the birch family growing near streams",
+      "crypticClue": "Leader confused around river tree (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "AMBER",
+      "straightClue": "Fossilized tree resin often containing ancient inclusions",
+      "crypticClue": "Glow of resin in golden campfire (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ARROYO",
+      "straightClue": "Dry creek bed that fills after sudden desert rains",
+      "crypticClue": "Gully carved by seasonal flash flood (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ATOLL",
+      "straightClue": "Ring-shaped coral reef surrounding a lagoon",
+      "crypticClue": "Toll paid for circular reef paradise (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "AURORA",
+      "straightClue": "Luminous polar atmospheric light display",
+      "crypticClue": "Northern dawn glowing across Arctic skies (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BASALT",
+      "straightClue": "Dark volcanic rock forming oceanic crust",
+      "crypticClue": "Salt mixed with base volcanic lava (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BAYOU",
+      "straightClue": "Marshy marshland inlet of a river or lake",
+      "crypticClue": "Slow southern waterway winding through moss (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BIRCH",
+      "straightClue": "Tree with smooth white papery peeling bark",
+      "crypticClue": "Northern tree with silver bark (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BOG",
+      "straightClue": "Wet spongy wetland accumulating acidic peat",
+      "crypticClue": "Gob turned around in muddy peat moss (3)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BOULDER",
+      "straightClue": "Large smooth rock worn down by glacial ice",
+      "crypticClue": "Heavier stone resting on mountain slope (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BREEZE",
+      "straightClue": "Gentle cooling wind on a summer day",
+      "crypticClue": "Soft wind rustling through garden branches (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BROOK",
+      "straightClue": "Small natural freshwater stream",
+      "crypticClue": "Rushing stream where trout gather (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BUTTE",
+      "straightClue": "Isolated hill with steep sides and a small flat top",
+      "crypticClue": "Lone flat-topped desert mesa (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CACTUS",
+      "straightClue": "Succulent desert plant with protective spines",
+      "crypticClue": "Desert spiny flora storing rainwater (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CANAL",
+      "straightClue": "Artificial waterway built for navigation or irrigation",
+      "crypticClue": "Water channel cutting across lowlands (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CANYON",
+      "straightClue": "Deep gorge carved through rock by running water",
+      "crypticClue": "Vast chasms cut by roaring rivers (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CHASM",
+      "straightClue": "Deep fissure or cleft in the earth's surface",
+      "crypticClue": "Rocky gulf yawning open in limestone (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CINDER",
+      "straightClue": "Fragment of volcanic lava or charred coal",
+      "crypticClue": "Burnt volcanic ember cooling in the crater (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CLIFF",
+      "straightClue": "Steep high rock face rising from land or sea",
+      "crypticClue": "Vertical crag overlooking ocean surf (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CONE",
+      "straightClue": "Woody seed-bearing structure of conifer trees",
+      "crypticClue": "Pine fruit dropping upon woodland trails (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "COVE",
+      "straightClue": "Small sheltered coastal bay",
+      "crypticClue": "Curved inlet sheltering fishing boats (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CRAG",
+      "straightClue": "Steep rugged cliff or rocky precipice",
+      "crypticClue": "Sharp rock outcrop on an alpine summit (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CREST",
+      "straightClue": "Top ridge of a mountain or highest point of a wave",
+      "crypticClue": "Summit ridge crowning the high peaks (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CYPRESS",
+      "straightClue": "Evergreen conifer with fragrant scale-like leaves",
+      "crypticClue": "Southern swamp tree with mossy knees (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DALE",
+      "straightClue": "Open river valley between rolling hills",
+      "crypticClue": "Peaceful grassy glen surrounded by ridges (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DELTA",
+      "straightClue": "Triangular alluvial mouth where a river enters the sea",
+      "crypticClue": "River silt fan opening to coastal tides (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DENSE",
+      "straightClue": "Thickly crowded foliage or forest growth",
+      "crypticClue": "Thick woods blocking out midday sun (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DRIFT",
+      "straightClue": "Accumulation of snow or sand driven by wind",
+      "crypticClue": "Floating seaward on gentle ocean tides (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DROUGHT",
+      "straightClue": "Prolonged period of abnormally low rainfall",
+      "crypticClue": "Arid dry spell withering garden crops (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "DUSK",
+      "straightClue": "Darker stage of twilight before full night",
+      "crypticClue": "Fading evening light after golden sunset (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "EDDY",
+      "straightClue": "Circular swirling current of water or air",
+      "crypticClue": "Whirlpool spinning behind a river rock (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ELM",
+      "straightClue": "Tall deciduous shade tree with serrated leaves",
+      "crypticClue": "Majestic shade tree lining town avenues (3)",
+      "category": "Nature"
+    },
+    {
+      "answer": "EMBER",
+      "straightClue": "Glowing fragment of wood in a dying fire",
+      "crypticClue": "Coals shining in the midnight hearth (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "EVERGREEN",
+      "straightClue": "Tree that retains green foliage throughout the year",
+      "crypticClue": "Conifer standing green in winter snow (9)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FAULT",
+      "straightClue": "Fracture in crustal rock along which displacement occurs",
+      "crypticClue": "Seismic fracture line in tectonic plates (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FIR",
+      "straightClue": "Evergreen conifer with needle-like leaves and erect cones",
+      "crypticClue": "Scented alpine tree grown for winter holidays (3)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FJORD",
+      "straightClue": "Long narrow deep inlet of the sea between high cliffs",
+      "crypticClue": "Norwegian sea valley carved by glaciers (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FLORA",
+      "straightClue": "Plant life characteristic of a particular region",
+      "crypticClue": "Botanical plant species of a mountain biome (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FOG",
+      "straightClue": "Thick cloud of water vapor condensed near the ground",
+      "crypticClue": "Dense coastal mist obscuring the harbor (3)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FOSSIL",
+      "straightClue": "Petrified remains or imprint of a prehistoric organism",
+      "crypticClue": "Ancient stone shell preserved in rock layers (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GALE",
+      "straightClue": "Strong wind between a breeze and a storm",
+      "crypticClue": "Fierce coastal blast driving ocean waves (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GEYSER",
+      "straightClue": "Hot spring that periodically ejects water and steam",
+      "crypticClue": "Boiling geothermal fountain erupting on cue (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GLACIER",
+      "straightClue": "Slowly moving mass of compacted alpine ice",
+      "crypticClue": "Frozen river carving through mountain bedrock (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GORGE",
+      "straightClue": "Deep narrow valley with rocky walls and running water",
+      "crypticClue": "Sheer canyon carved by rushing meltwater (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GRANITE",
+      "straightClue": "Coarse-grained igneous rock composed of quartz and feldspar",
+      "crypticClue": "Durable mountain stone used for monuments (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GROVE",
+      "straightClue": "Small wood or stand of fruit or shade trees",
+      "crypticClue": "Cluster of orange or olive trees in sunshine (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "GULLY",
+      "straightClue": "Water-worn ravine carved by sudden rain runoff",
+      "crypticClue": "Eroded channel cutting across clay slopes (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HAIL",
+      "straightClue": "Pellets of frozen rain falling from thunderheads",
+      "crypticClue": "Ice balls rattling down in summer storms (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HAVEN",
+      "straightClue": "Harbor or sheltered anchorage for sailing craft",
+      "crypticClue": "Protected coastal sanctuary from storms (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HEATH",
+      "straightClue": "Area of open uncultivated land covered in heather",
+      "crypticClue": "Moorland expanse fragrant with wild shrub (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HEAVY",
+      "straightClue": "Dense atmosphere laden with impending storm clouds",
+      "crypticClue": "Oppressive humid weight before rain falls (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HILL",
+      "straightClue": "Naturally raised area of land smaller than a mountain",
+      "crypticClue": "Gentle grassy slope rising above town (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HORIZON",
+      "straightClue": "Line where the sky appears to meet the earth",
+      "crypticClue": "Distant boundary of sight on open plains (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ICE",
+      "straightClue": "Frozen solid crystalline state of water",
+      "crypticClue": "Solid winter frost coating mountain lakes (3)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ISLAND",
+      "straightClue": "Piece of land completely surrounded by water",
+      "crypticClue": "Tropical haven bordered by turquoise sea (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ISLE",
+      "straightClue": "Small island in a sea, lake, or river",
+      "crypticClue": "Sea rock sheltered by circling gulls (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "KNOLL",
+      "straightClue": "Small natural rounded hill or mound",
+      "crypticClue": "Grassy hillock overlooking the valley below (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "LAGOON",
+      "straightClue": "Shallow body of water separated from sea by reefs",
+      "crypticClue": "Calm turquoise basin enclosed by coral atolls (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "LAVA",
+      "straightClue": "Molten rock erupted by a volcano onto the surface",
+      "crypticClue": "Glowing fiery stream cooling into basalt (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "LEDGE",
+      "straightClue": "Narrow horizontal shelf of rock projecting from a cliff",
+      "crypticClue": "Rocky shelf where mountain goats perch (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MARSH",
+      "straightClue": "Tract of low wet wetland dominated by grassy plants",
+      "crypticClue": "Reedy wetland alive with croaking frogs (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MEADOW",
+      "straightClue": "Tract of low grassland used for pasture or hay",
+      "crypticClue": "Open field of wildflowers and golden grass (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MESA",
+      "straightClue": "Isolated flat-topped elevation with steep sides",
+      "crypticClue": "Table mountain rising from southwestern deserts (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MINERAL",
+      "straightClue": "Naturally occurring inorganic crystalline substance",
+      "crypticClue": "Pure earth element mined from quartz veins (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MOSS",
+      "straightClue": "Small green non-vascular plant forming dense mats",
+      "crypticClue": "Velvety cushion carpeting shaded forest logs (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "OASIS",
+      "straightClue": "Fertile spot in a desert watered by a natural spring",
+      "crypticClue": "Green sanctuary of date palms in desert dunes (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "OCEAN",
+      "straightClue": "Vast expanse of salt water covering most of the Earth",
+      "crypticClue": "Expansive deep sea holding tidal currents (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ORCHARD",
+      "straightClue": "Piece of enclosed land planted with fruit trees",
+      "crypticClue": "Grove of blooming apples, pears, and plums (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "PASTURE",
+      "straightClue": "Land covered with grass suitable for grazing",
+      "crypticClue": "Fenced grassland where dairy cows roam (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "PEBBLE",
+      "straightClue": "Small rounded stone worn smooth by water",
+      "crypticClue": "River rock smoothed by rushing currents (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "PLAIN",
+      "straightClue": "Large area of flat land with few trees",
+      "crypticClue": "Expansive grassy prairie stretching for leagues (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "PLATEAU",
+      "straightClue": "Area of relatively level high ground",
+      "crypticClue": "Elevated tableland bordered by steep scarps (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "POND",
+      "straightClue": "Small body of still freshwater",
+      "crypticClue": "Quiet garden pool where water lilies float (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "POOL",
+      "straightClue": "Small area of still water formed naturally",
+      "crypticClue": "Rock basin holding clear tidal seawater (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "PRAIRIE",
+      "straightClue": "Large open area of grassland in central North America",
+      "crypticClue": "Heartland savanna of waving golden grasses (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "QUARRY",
+      "straightClue": "Large deep pit from which stone is extracted",
+      "crypticClue": "Open rock excavation for marble and granite (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "RAPIDS",
+      "straightClue": "Fast-flowing turbulent section of a river",
+      "crypticClue": "White water rushing over submerged rocks (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "RAVINE",
+      "straightClue": "Deep narrow gorge carved by running water",
+      "crypticClue": "Steep wooded gully between hillside ridges (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "REEF",
+      "straightClue": "Ridge of jagged rock, coral, or sand beneath the sea",
+      "crypticClue": "Living coral barrier sheltering marine life (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "RIVER",
+      "straightClue": "Large natural stream of water flowing to the sea",
+      "crypticClue": "Mighty waterway carving fertile valleys (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "SAVANNA",
+      "straightClue": "Grassy plain with scattered trees in tropical regions",
+      "crypticClue": "African grassland habitat for grazing herds (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "SHORE",
+      "straightClue": "Land along the edge of a sea, lake, or large river",
+      "crypticClue": "Sandy coast where ocean swells break (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "STORM",
+      "straightClue": "Violent disturbance of the atmosphere with rain and wind",
+      "crypticClue": "Gale with thunder, lightning, and heavy rain (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "STREAM",
+      "straightClue": "Continuous flow of water in a narrow channel",
+      "crypticClue": "Freshwater runnel murmuring over pebbles (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "SUMMIT",
+      "straightClue": "Highest point of a hill or mountain",
+      "crypticClue": "Alpine apex offering panoramic valley views (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "SWAMP",
+      "straightClue": "Wet spongy wetland dominated by water-tolerant trees",
+      "crypticClue": "Forested wetland draped in Spanish moss (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "THICKET",
+      "straightClue": "Dense group of bushes or small trees",
+      "crypticClue": "Tangled bramble providing shelter for birds (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "TIDAL",
+      "straightClue": "Relating to or affected by the tides of the sea",
+      "crypticClue": "Marine waters rising and falling with the moon (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "TIMBER",
+      "straightClue": "Wood prepared for use in building and carpentry",
+      "crypticClue": "Tall forest trees harvested for lumber (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "TUNDRA",
+      "straightClue": "Vast flat treeless Arctic region with permafrost",
+      "crypticClue": "Frozen northern plain where dwarf shrubs grow (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "VALLEY",
+      "straightClue": "Low area of land between hills or mountains",
+      "crypticClue": "Sheltered basin where agricultural farms thrive (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "VOLCANO",
+      "straightClue": "Mountain having a crater through which lava erupts",
+      "crypticClue": "Thermal peak venting ash, steam, and lava (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "WAVE",
+      "straightClue": "Ridge of water moving across the surface of the sea",
+      "crypticClue": "Ocean swell breaking in foam on the shore (4)",
+      "category": "Nature"
+    },
+    {
+      "answer": "WOODS",
+      "straightClue": "Area of land covered with growing trees",
+      "crypticClue": "Dense forested sanctuary filled with birdsong (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "BLUFF",
+      "straightClue": "Steep cliff, bank, or promontory",
+      "crypticClue": "High river promontory overlooking plains (5)",
+      "category": "Nature"
+    },
+    {
+      "answer": "CAVERN",
+      "straightClue": "Large cave or chamber in a cave",
+      "crypticClue": "Subterranean limestone chamber with stalactites (6)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FERTILE",
+      "straightClue": "Soil or land producing abundant vegetation or crops",
+      "crypticClue": "Rich loamy soil nourishing healthy crops (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "FISSURE",
+      "straightClue": "Long, narrow opening or line of breakage made by cracking",
+      "crypticClue": "Deep geological crack in cooling volcanic crust (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "HIGHLAND",
+      "straightClue": "Area of high or mountainous land",
+      "crypticClue": "Elevated plateau windswept by mountain air (8)",
+      "category": "Nature"
+    },
+    {
+      "answer": "MUSHROOM",
+      "straightClue": "Fleshy spore-bearing fruiting body of a fungus",
+      "crypticClue": "Woodland cap sprouting after autumn rains (8)",
+      "category": "Nature"
+    },
+    {
+      "answer": "WETLAND",
+      "straightClue": "Land consisting of marshes or bogs saturated with water",
+      "crypticClue": "Soggy sanctuary sustaining aquatic biodiversity (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ESTUARY",
+      "straightClue": "Tidal mouth of a large river where tide meets stream",
+      "crypticClue": "Brackish coastal nursery where saltwater blends (7)",
+      "category": "Nature"
+    },
+    {
+      "answer": "ICEBERG",
+      "straightClue": "Large floating mass of freshwater ice detached from glacier",
+      "crypticClue": "Submerged frozen menace drifting through polar sea (7)",
+      "category": "Nature"
     }
   ]
 }

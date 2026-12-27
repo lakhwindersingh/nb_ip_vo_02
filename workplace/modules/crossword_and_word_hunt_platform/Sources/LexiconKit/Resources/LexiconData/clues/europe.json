@@ -120,6 +120,642 @@
       "straightClue": "Historic Paris riverfront palace housing famed paintings",
       "crypticClue": "Glass-pyramid museum beside the Seine (6)",
       "category": "Europe & Culture"
+    },
+    {
+      "answer": "ACCORDION",
+      "straightClue": "Portable musical instrument with bellows and reeds popular in French folk",
+      "crypticClue": "Squeezebox serenading Parisian cafe patrons (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ACROPOLIS",
+      "straightClue": "Citadel or fortified part of an ancient Greek city, typically built on a hill",
+      "crypticClue": "Ancient limestone hill crowned by the Parthenon (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ALCOVE",
+      "straightClue": "Recess in the wall of a room or garden in classical villas",
+      "crypticClue": "Arched reading nook in grand country manor (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "AMPHORA",
+      "straightClue": "Tall ancient Greek or Roman jar with two handles and narrow neck",
+      "crypticClue": "Two-handled terracotta jar holding vintage olive oil (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "APRON",
+      "straightClue": "Protective garment worn over the front of clothes by continental bakers",
+      "crypticClue": "Pintuck linen garment worn by village artisan (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "AQUEDUCT",
+      "straightClue": "Artificial channel for conveying water, typically in the form of a bridge",
+      "crypticClue": "Tiered Roman stone bridge carrying mountain water (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ARCADE",
+      "straightClue": "Covered passageway with arches along one or both sides",
+      "crypticClue": "Vaulted shopping colonnade in historic capitals (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ARMOR",
+      "straightClue": "Historical metal protective covering worn by knights in medieval chivalry",
+      "crypticClue": "Polished steel plate suit displayed in castles (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ATRIUM",
+      "straightClue": "Open central court or entrance hall in an ancient Roman house",
+      "crypticClue": "Central skylit Roman courtyard with fountain pool (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BAGPIPE",
+      "straightClue": "Wind instrument with reeds and an airbag played in Scotland and Ireland",
+      "crypticClue": "Droning tartan instrument playing highland airs (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BALLET",
+      "straightClue": "Artistic dance form performed to music using formalized steps",
+      "crypticClue": "Classical theatrical dance born in royal courts (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BAROQUE",
+      "straightClue": "Highly ornate and extravagant style of European art and architecture",
+      "crypticClue": "Flamboyant gilt and marble style of grand basilicas (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BASILICA",
+      "straightClue": "Large oblong hall or church with double colonnades and a semicircular apse",
+      "crypticClue": "Grand papal church with cavernous nave and dome (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BASTION",
+      "straightClue": "Fortification projecting from the wall of a castle or city",
+      "crypticClue": "Projecting stone corner guarding fortress walls (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BELFRY",
+      "straightClue": "Part of a bell tower or steeple in which bells are hung",
+      "crypticClue": "High cathedral loft housing resonant bronze bells (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BOULEVARD",
+      "straightClue": "Wide street in a town or city, typically one lined with trees",
+      "crypticClue": "Broad tree-lined avenue sweeping through Paris (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BRIDGE",
+      "straightClue": "Structure carrying a road or path across a river, such as Rialto",
+      "crypticClue": "Arched stone crossing spanning Venetian canals (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CAMPANILE",
+      "straightClue": "Freestanding bell tower, especially an Italian one like St. Mark's",
+      "crypticClue": "Slender Italian bell tower soaring above piazza (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CARNIVAL",
+      "straightClue": "Period of public revelry held annually before Lent in Venice",
+      "crypticClue": "Masked festive celebration with velvet cloaks (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CASTLE",
+      "straightClue": "Large fortified building dating from the Middle Ages in Europe",
+      "crypticClue": "Towers, battlements, and moat of medieval kings (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CATHEDRAL",
+      "straightClue": "Principal church of a diocese, containing the bishop's throne",
+      "crypticClue": "Gothic stone masterpiece with stained glass rose (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CHAMPAGNE",
+      "straightClue": "Sparkling white wine from the Champagne region of France",
+      "crypticClue": "Effervescent celebratory wine from chalk cellars (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CHATEAU",
+      "straightClue": "Large French country house or castle, often giving its name to wine",
+      "crypticClue": "Grand Loire valley castle with formal parterres (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CLOISTER",
+      "straightClue": "Covered walk in a monastery or cathedral with wall on one side and colonnade",
+      "crypticClue": "Arched courtyard corridor for contemplative monks (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "COLOSSEUM",
+      "straightClue": "Large amphitheater built in Rome in the first century AD",
+      "crypticClue": "Vast Roman arena where gladiator games were held (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "COMMUNE",
+      "straightClue": "Group of people living together or small administrative district in France",
+      "crypticClue": "Rustic administrative district of French villages (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CONCERTO",
+      "straightClue": "Musical composition for a solo instrument accompanied by an orchestra",
+      "crypticClue": "Virtuoso solo piece accompanied by symphony (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CORONATION",
+      "straightClue": "Ceremony of crowning a sovereign at an ancient European cathedral",
+      "crypticClue": "Solemn ceremony placing the crown on monarch (10)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "COURIER",
+      "straightClue": "Messenger who transports goods or documents across historic frontiers",
+      "crypticClue": "Diplomatic dispatch rider carrying royal seals (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CREPE",
+      "straightClue": "Thin pancake, typically filled and rolled or folded",
+      "crypticClue": "Wafer-thin French pancake with lemon and sugar (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CROISSANT",
+      "straightClue": "Crescent-shaped roll made of sweet flaky yeast dough",
+      "crypticClue": "Flaky crescent pastry golden-baked with butter (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CUPOLA",
+      "straightClue": "Small dome on a drum on top of a larger dome or on a roof",
+      "crypticClue": "Miniature crown dome capping cathedral summit (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "DOCKYARD",
+      "straightClue": "Area with docks and equipment for building and repairing ships",
+      "crypticClue": "Historic naval basin where wooden frigates built (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "DOLMEN",
+      "straightClue": "Megalithic tomb with a large flat stone laid on upright ones",
+      "crypticClue": "Prehistoric stone portal tomb on Celtic moors (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ESTATE",
+      "straightClue": "Extensive area of land in the country, usually with a large house",
+      "crypticClue": "Aristocratic parkland manor with manicured woods (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "GALLERY",
+      "straightClue": "Room or building for the display or sale of works of art",
+      "crypticClue": "Hall lined with renaissance oil masterpieces (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "GARGOYLE",
+      "straightClue": "Carved human or animal face projecting from church gutter",
+      "crypticClue": "Grotesque stone water spout on Notre Dame roof (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "GLACIER",
+      "straightClue": "Slowly moving mass or river of ice formed by snow on mountains",
+      "crypticClue": "Creeping ice river carving Alpine granite peaks (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "GUILD",
+      "straightClue": "Medieval association of European craftsmen with exclusive charters",
+      "crypticClue": "Craft association safeguarding trade secrets (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "HAMLET",
+      "straightClue": "Small settlement, generally one smaller than a village, and without a church",
+      "crypticClue": "Tiny rural cluster of stone cottages (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "HARPSICHORD",
+      "straightClue": "Keyboard instrument with horizontal strings plucked by points of quill",
+      "crypticClue": "Early baroque keyboard with plucked wire strings (11)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "HEATH",
+      "straightClue": "Area of open uncultivated land with coarse grasses and heather",
+      "crypticClue": "Purple-flowered moorland across Scottish hills (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "KILN",
+      "straightClue": "Furnace or oven for burning, baking, or drying pottery",
+      "crypticClue": "Brick oven firing fine Meissen porcelain vases (4)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "KILT",
+      "straightClue": "Knee-length skirt of pleated tartan cloth, worn by men in Scotland",
+      "crypticClue": "Pleated tartan wool wrap worn with sporran (4)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "LAGOON",
+      "straightClue": "Stretch of salt water separated from the sea by a low sandbank, like Venice",
+      "crypticClue": "Shallow island-studded basin cradling Venice (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "LANTERN",
+      "straightClue": "Square or polygonal structure crowning a dome to let in light",
+      "crypticClue": "Glass tower perched high atop basilica dome (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MADRIGAL",
+      "straightClue": "Part-song for several voices, especially one of the Renaissance period",
+      "crypticClue": "Unaccompanied polyphonic song of the Renaissance (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MANOR",
+      "straightClue": "Large country house with lands; the principal house of a landed estate",
+      "crypticClue": "Stately ancestral hall surrounded by gardens (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MARINA",
+      "straightClue": "Specially designed harbor with moorings for pleasure yachts",
+      "crypticClue": "Mediterranean boat basin packed with white sails (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MARKET",
+      "straightClue": "Regular gathering of people for the purchase and sale of provisions",
+      "crypticClue": "Cobblestone square filled with cheese stalls (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MASQUE",
+      "straightClue": "Form of aristocratic entertainment popular in England in the 16th and 17th centuries",
+      "crypticClue": "Lavish court pageant with elaborate costumes (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MINARET",
+      "straightClue": "Slender tower with balcony from which muezzin calls Muslims to prayer",
+      "crypticClue": "Graceful spire standing beside Byzantine domes (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MONASTERY",
+      "straightClue": "Building or buildings occupied by a community of monks living under vows",
+      "crypticClue": "Walled religious sanctuary perched on hilltop (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MOSAIC",
+      "straightClue": "Picture produced by arranging together small colored pieces of stone or glass",
+      "crypticClue": "Glittering Byzantine pattern of glass tesserae (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PALACE",
+      "straightClue": "Large and impressive building forming the official residence of royalty",
+      "crypticClue": "Versailles gilded residence of Sun King (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PARTHENON",
+      "straightClue": "Temple of Athena Parthenos on the Acropolis at Athens",
+      "crypticClue": "Doric marble temple gracing Athenian Acropolis (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PAVILION",
+      "straightClue": "Ornamental building in a park or garden",
+      "crypticClue": "Garden summerhouse set in royal parkland (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PIAZZA",
+      "straightClue": "Public square or marketplace, especially in an Italian town",
+      "crypticClue": "Sunlit Italian square ringing with church bells (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PILGRIM",
+      "straightClue": "Person who journeys to a sacred place for religious reasons",
+      "crypticClue": "Wayfarer walking the historic Camino de Santiago (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "POTTERY",
+      "straightClue": "Pots, dishes, and other articles made of baked clay",
+      "crypticClue": "Hand-thrown ceramic bowls with cobalt glazes (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PROMENADE",
+      "straightClue": "Paved public walk, typically one along a waterfront at a resort",
+      "crypticClue": "Seaside walkway strolling along the French Riviera (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "RELIC",
+      "straightClue": "Object surviving from an earlier time or bone of a saint",
+      "crypticClue": "Holy venerated artifact housed in gold casket (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "RIVIERA",
+      "straightClue": "Coastal region of southern France and northwest Italy famous for beauty",
+      "crypticClue": "Glamorous sun-drenched Mediterranean coast (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ROSETTE",
+      "straightClue": "Rose-shaped decoration, especially carved design in stone or wood",
+      "crypticClue": "Carved stone floral ornament on Gothic capitals (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ROSTRUM",
+      "straightClue": "Raised platform on which a person stands to make a public speech",
+      "crypticClue": "Speaker's dais in ancient forum of debate (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "SAUNA",
+      "straightClue": "Small room used as a hot-air or steam bath for cleaning and refreshing",
+      "crypticClue": "Cedar steam bath integral to Nordic well-being (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "SERENADE",
+      "straightClue": "Piece of music sung or played in the open air, typically by a lover",
+      "crypticClue": "Gentle acoustic song played beneath balconies (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "SPIRE",
+      "straightClue": "Tapering conical or pyramidal structure on the top of a building",
+      "crypticClue": "Needle-sharp steeple pointing heavenward (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "SQUARE",
+      "straightClue": "Open, typically four-sided, area at the meeting of two or more streets",
+      "crypticClue": "Historic town center framed by guild halls (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "STADIUM",
+      "straightClue": "Sports arena with tiers of seats for spectators, ancient Greek measure",
+      "crypticClue": "Tiered amphitheater hosting athletic contests (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "TAPESTRY",
+      "straightClue": "Piece of thick textile fabric with pictures or designs formed by weaving",
+      "crypticClue": "Woven wall hanging depicting historic conquests (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "TRATTORIA",
+      "straightClue": "Italian restaurant serving simple food in casual atmosphere",
+      "crypticClue": "Informal Italian tavern serving fresh pasta (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "TRIPTYCH",
+      "straightClue": "Picture or relief carving on three panels, typically hinged together",
+      "crypticClue": "Three-paneled altar painting folded on hinges (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "TURRET",
+      "straightClue": "Small tower on top of a larger tower or at the corner of a building",
+      "crypticClue": "Cylindrical corner spire on fairy-tale castle (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "TYROL",
+      "straightClue": "Alpine region of western Austria and northern Italy",
+      "crypticClue": "Lush Alpine valley famed for yodeling and peaks (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "VALLEY",
+      "straightClue": "Low area of land between hills or mountains, typically with a river",
+      "crypticClue": "Green glacial basin dotted with stone barns (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "VIADUCT",
+      "straightClue": "Long bridge-like structure carrying a road or railway across a valley",
+      "crypticClue": "Multi-arched stone railway bridge spanning valley (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "VILLA",
+      "straightClue": "Large and luxurious country house in its own grounds",
+      "crypticClue": "Terracotta-roofed country estate in Tuscany (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "VINTAGE",
+      "straightClue": "Year or place in which wine, especially wine of high quality, was produced",
+      "crypticClue": "Celebrated harvest season of Bordeaux vineyards (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "WINDMILL",
+      "straightClue": "Building with sails or vanes turned by the wind, icon of the Netherlands",
+      "crypticClue": "Canal-side canvas-sailed mill pumping water (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "YACHT",
+      "straightClue": "Medium-sized sailboat equipped for cruising or racing in luxury",
+      "crypticClue": "Sleek pleasure cruiser moored in Monaco harbor (5)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "FONDUE",
+      "straightClue": "Swiss dish of melted cheese served in a communal pot over portable stove",
+      "crypticClue": "Melted Alpine Gruyere pot shared with bread cubes (6)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "ZEPPELIN",
+      "straightClue": "Large rigid airship with internal gas cells pioneered in Germany",
+      "crypticClue": "Rigid German airship floating over cities (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "PROVENCE",
+      "straightClue": "Region of southeastern France bordering Italy and the Mediterranean",
+      "crypticClue": "Sun-drenched lavender hills and olive groves (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "STRUDEL",
+      "straightClue": "Confection of thin pastry rolled up around a fruit filling, especially apple",
+      "crypticClue": "Flaky rolled Viennese apple pastry with cinnamon (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BASTILLE",
+      "straightClue": "Fortress in Paris used as state prison whose storming began the Revolution",
+      "crypticClue": "Parisian prison fortress stormed for liberty (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "COLONNADE",
+      "straightClue": "Row of columns supporting a roof, an entablature, or arcade",
+      "crypticClue": "Majestic row of classical marble pillars (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "AUSTRIAN",
+      "straightClue": "Pertaining to Vienna, Alps, and Danube culture",
+      "crypticClue": "Danubian nation famed for waltzes and peaks (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "BAVARIA",
+      "straightClue": "State in southeastern Germany noted for beer and castles",
+      "crypticClue": "Southern German realm of timbered beer gardens (7)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "CARRIAGE",
+      "straightClue": "Four-wheeled passenger vehicle pulled by horses",
+      "crypticClue": "Ornamental horse-drawn coach of royal courts (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "COBBLESTONE",
+      "straightClue": "Naturally rounded stone used for paving historic streets",
+      "crypticClue": "Historic rounded paving stone lining old lanes (11)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "FLORENCE",
+      "straightClue": "Tuscan capital, birthplace of the Italian Renaissance",
+      "crypticClue": "Cradle of Renaissance art along the Arno river (8)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "GONDOLIER",
+      "straightClue": "Person who propels and steers a gondola in Venice",
+      "crypticClue": "Striped-shirt oarman navigating Venetian canals (9)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "HIGHSTREET",
+      "straightClue": "Main street of an English town where shops congregate",
+      "crypticClue": "Central shopping thoroughfare of market towns (10)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "RENAISSANCE",
+      "straightClue": "Great cultural revival of art and learning in Europe",
+      "crypticClue": "Golden rebirth of science, painting, and letters (11)",
+      "category": "Europe & Culture"
+    },
+    {
+      "answer": "MADRID",
+      "straightClue": "Central capital of Spain home to the Prado Museum",
+      "crypticClue": "Spanish heartland city of grand boulevards (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "DUBLIN",
+      "straightClue": "Capital of Ireland situated at the mouth of River Liffey",
+      "crypticClue": "Emerald isle literary haven by the bay (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "LISBON",
+      "straightClue": "Hilly coastal capital city of Portugal overlooking Tagus River",
+      "crypticClue": "City of seven hills crowned with tiles (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "PRAGUE",
+      "straightClue": "Czech capital known as the City of a Hundred Spires",
+      "crypticClue": "Bohemian jewel with gothic bridge (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "VIENNA",
+      "straightClue": "Austrian capital on Danube famed for imperial palaces and waltzes",
+      "crypticClue": "Danube waltz capital of grand music (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "ALPS",
+      "straightClue": "High mountain range system of south-central Europe",
+      "crypticClue": "Snowy European peaks towering above green chalets (4)",
+      "category": "Europe"
+    },
+    {
+      "answer": "MUSEUM",
+      "straightClue": "Building in which objects of historical or artistic value are kept",
+      "crypticClue": "Temple of culture showcasing historic masterpieces (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "TOWER",
+      "straightClue": "Tall narrow building either freestanding or forming part of castle",
+      "crypticClue": "Medieval spire commanding panoramic rampart view (5)",
+      "category": "Europe"
+    },
+    {
+      "answer": "STRAND",
+      "straightClue": "Beach or famous street along the Thames in London",
+      "crypticClue": "Thames boulevard connecting city and theatreland (6)",
+      "category": "Europe"
+    },
+    {
+      "answer": "PARIS",
+      "straightClue": "Capital of France world center for art, fashion, and culture",
+      "crypticClue": "City of light gracing the banks of the Seine (5)",
+      "category": "Europe"
+    },
+    {
+      "answer": "ROME",
+      "straightClue": "Capital city of Italy historic center of ancient empire",
+      "crypticClue": "Eternal city cradling seven legendary hills (4)",
+      "category": "Europe"
     }
   ]
 }

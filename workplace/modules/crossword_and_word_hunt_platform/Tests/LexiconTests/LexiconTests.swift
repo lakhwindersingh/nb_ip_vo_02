@@ -277,9 +277,9 @@ struct LexiconTests {
             #expect(!CleanRoomLexicon.shared.themedPassages(topic: topic, difficulty: .intermediate).isEmpty)
         }
 
-        // 3. Verify all 10 WordLadder stages have a valid <= 8 step BFS path
+        // 3. Verify all 30 WordLadder stages have a valid <= 8 step BFS path
         let dictByLen4 = Array(CleanRoomLexicon.shared.dictionaryWords).filter { $0.count == 4 }
-        for s in 1...10 {
+        for s in 1...30 {
             let l = WordLadderState.make(stage: s)
             var queue: [[String]] = [[l.startWord]]
             var visited: Set<String> = [l.startWord]
@@ -306,13 +306,14 @@ struct LexiconTests {
     func externalizedAssetsAndEnrichment() throws {
         #expect(LexiconAssetLoader.bundledDataDirectory() != nil)
         let content = CleanRoomLexicon.shared.content
-        #expect(content.clues.count >= 160)
-        #expect(content.stories.count >= 20)
-        #expect(content.passages.count >= 30)
-        #expect(content.syllablePresets.count >= 20)
-        #expect(content.rebusRiddles.count >= 35)
-        #expect(content.wordLadders.count == 10)
-        #expect(content.perimeterBoxes.count == 6)
+        #expect(content.clues.count >= 1100)
+        #expect(content.stories.count >= 100)
+        #expect(content.passages.count >= 150)
+        #expect(content.syllablePresets.count >= 100)
+        #expect(content.rebusRiddles.count >= 180)
+        #expect(content.wordLadders.count == 30)
+        #expect(content.perimeterBoxes.count == 15)
+        #expect(content.endLinkStarters.count >= 25)
         #expect(content.templatesByDifficulty.count == 3)
 
         let tmpRoot = FileManager.default.temporaryDirectory.appendingPathComponent("LexiconEnrichTest-\(UUID().uuidString)", isDirectory: true)
@@ -330,9 +331,9 @@ struct LexiconTests {
           "topic": "Science",
           "entries": [
             {
-              "answer": "ASTEROID",
-              "straightClue": "Rocky minor planet orbiting within the solar belt",
-              "crypticClue": "Deep-space boulder gliding between Mars and Jupiter (8)",
+              "answer": "EXOPLANET",
+              "straightClue": "Planet orbiting a star outside the solar system",
+              "crypticClue": "Distant world detected beyond our sun (9)",
               "category": "Science"
             }
           ]
@@ -344,10 +345,10 @@ struct LexiconTests {
         try customClueJSON.write(to: cluesDir.appendingPathComponent("custom_space.json"), atomically: true, encoding: .utf8)
         try customVocabJSON.write(to: vocabDir.appendingPathComponent("space_words.json"), atomically: true, encoding: .utf8)
 
-        #expect(!CleanRoomLexicon.shared.isValidWord("ASTEROID"))
+        #expect(!CleanRoomLexicon.shared.isValidWord("EXOPLANET"))
         CleanRoomLexicon.shared.enrichFromExternalDirectory(tmpRoot)
-        #expect(CleanRoomLexicon.shared.isValidWord("ASTEROID"))
+        #expect(CleanRoomLexicon.shared.isValidWord("EXOPLANET"))
         #expect(CleanRoomLexicon.shared.isValidWord("SUPERNOVA"))
-        #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "ASTEROID" })
+        #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "EXOPLANET" })
     }
 }

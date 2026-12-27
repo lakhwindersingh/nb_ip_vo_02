@@ -759,6 +759,3126 @@
         "MYRRH",
         "DESERT"
       ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Sunset over the Granite Ridge",
+      "segments": [
+        "As dusk fell upon the mountain ",
+        ", crimson light illuminated the deep rocky ",
+        " below. A gentle evening ",
+        " stirred the high alpine ",
+        " needles until silence returned to the ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PEAK",
+          "hint": "Summit or high point of a mountain"
+        },
+        {
+          "word": "GORGE",
+          "hint": "Narrow valley with steep rocky walls"
+        },
+        {
+          "word": "BREEZE",
+          "hint": "Gentle, cooling wind"
+        },
+        {
+          "word": "PINE",
+          "hint": "Evergreen tree with needle leaves"
+        },
+        {
+          "word": "FOREST",
+          "hint": "Dense woodland sanctuary"
+        }
+      ],
+      "decoys": [
+        "SAND",
+        "COAST",
+        "SURF"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Spring Thaw in the High Valley",
+      "segments": [
+        "Warm sunshine began to melt winter ",
+        " on the northern slopes. The rushing ",
+        " overflowed into the green ",
+        ", awakening colorful wildflowers beneath the towering ",
+        " trees beside the winding ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FROST",
+          "hint": "Thin layer of ice crystals"
+        },
+        {
+          "word": "CREEK",
+          "hint": "Small, swift stream"
+        },
+        {
+          "word": "MEADOW",
+          "hint": "Open grassy field"
+        },
+        {
+          "word": "CEDAR",
+          "hint": "Aromatic coniferous evergreen tree"
+        },
+        {
+          "word": "TRAIL",
+          "hint": "Marked path through the woods"
+        }
+      ],
+      "decoys": [
+        "DUNE",
+        "DESERT",
+        "REEF"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Tideline Secrets",
+      "segments": [
+        "At low tide along the sandy ",
+        ", gentle waves left smooth polished ",
+        " upon the shore. White gulls circled above the sparkling tidal ",
+        ", watching for crabs sheltered under sea ",
+        " clinging to coastal ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "BEACH",
+          "hint": "Sandy expanse along the shore"
+        },
+        {
+          "word": "SHELL",
+          "hint": "Hard outer covering of mollusks"
+        },
+        {
+          "word": "POOL",
+          "hint": "Small body of standing water"
+        },
+        {
+          "word": "WEED",
+          "hint": "Marine algae growing in the ocean"
+        },
+        {
+          "word": "CLIFF",
+          "hint": "Steep rock face rising from water"
+        }
+      ],
+      "decoys": [
+        "CACTUS",
+        "PEAK",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Autumn in the Orchard",
+      "segments": [
+        "October brought crisp morning ",
+        " across the rolling hillside. Workers gathered ripe red ",
+        " from bending boughs, while pumpkins ripened along the wooden ",
+        " under the golden afternoon ",
+        " before twilight gathered over the quiet ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MIST",
+          "hint": "Fine spray of water vapor"
+        },
+        {
+          "word": "APPLE",
+          "hint": "Classic red autumn orchard fruit"
+        },
+        {
+          "word": "FENCE",
+          "hint": "Wooden boundary enclosure"
+        },
+        {
+          "word": "SUN",
+          "hint": "Daytime celestial source of warmth"
+        },
+        {
+          "word": "BARN",
+          "hint": "Farm building for storing harvest"
+        }
+      ],
+      "decoys": [
+        "SURF",
+        "CORAL",
+        "LAVA"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Desert Bloom After Rain",
+      "segments": [
+        "A rare deluge fell across the dry ",
+        ", soaking parched reddish ",
+        ". Within days, bright yellow ",
+        " sprouted across the sandy ",
+        ", transforming the stark wilderness into living ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "DESERT",
+          "hint": "Arid region with scarce precipitation"
+        },
+        {
+          "word": "CLAY",
+          "hint": "Fine-grained earthy soil"
+        },
+        {
+          "word": "FLOWER",
+          "hint": "Colorful blooming plant blossom"
+        },
+        {
+          "word": "DUNE",
+          "hint": "Wind-sculpted ridge of sand"
+        },
+        {
+          "word": "COLOR",
+          "hint": "Vibrant visual hue"
+        }
+      ],
+      "decoys": [
+        "FJORD",
+        "GLACIER",
+        "ICE"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Glacial Realm",
+      "segments": [
+        "High above the clouds, a massive river of blue ",
+        " descended slowly into the alpine ",
+        ". Pure meltwater carved a deep subterranean ",
+        ", where echoing drops fell into a crystal ",
+        " surrounded by sheer granite ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "ICE",
+          "hint": "Frozen solid state of water"
+        },
+        {
+          "word": "VALLEY",
+          "hint": "Low area between mountains"
+        },
+        {
+          "word": "CAVE",
+          "hint": "Natural underground hollow"
+        },
+        {
+          "word": "LAKE",
+          "hint": "Still inland body of water"
+        },
+        {
+          "word": "STONE",
+          "hint": "Hard rock mineral formation"
+        }
+      ],
+      "decoys": [
+        "PALM",
+        "FERN",
+        "JUNGLE"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "Canopy Awakening",
+      "segments": [
+        "Before dawn, dense fog shrouded the rainforest ",
+        ". As first light touched the topmost ",
+        ", singing birds fluttered through hanging ",
+        ", shaking dewdrops onto broad green ",
+        " in the lush forest ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FLOOR",
+          "hint": "Ground level of the forest"
+        },
+        {
+          "word": "BRANCH",
+          "hint": "Woody limb extending from a tree trunk"
+        },
+        {
+          "word": "VINE",
+          "hint": "Climbing woody forest stem"
+        },
+        {
+          "word": "LEAF",
+          "hint": "Green photosynthetic foliage"
+        },
+        {
+          "word": "GLADE",
+          "hint": "Open sunlit clearing in woods"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "STORM"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "title": "River to the Ocean",
+      "segments": [
+        "From high mountain springs, fresh water surged toward the ",
+        ". Winding through farmland, it deposited rich dark ",
+        " along fertile banks before spreading across the coastal ",
+        " where salt tides mingled with sweet ",
+        " under the open ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "SEA",
+          "hint": "Expansive body of salt water"
+        },
+        {
+          "word": "SILT",
+          "hint": "Fine sand and clay carried by running water"
+        },
+        {
+          "word": "DELTA",
+          "hint": "Fan-shaped river mouth deposit"
+        },
+        {
+          "word": "WATER",
+          "hint": "Essential clear liquid of life"
+        },
+        {
+          "word": "SKY",
+          "hint": "Upper atmosphere overhead"
+        }
+      ],
+      "decoys": [
+        "BRICK",
+        "TOWER",
+        "STEEL"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "The Cosmic Journey",
+      "segments": [
+        "Deep in space, a distant dying ",
+        " collapsed under intense gravitational ",
+        ". The resulting shockwave propelled stellar ",
+        " across the void, seeding new solar ",
+        " with heavy elemental ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "STAR",
+          "hint": "Luminous celestial sphere of plasma"
+        },
+        {
+          "word": "FORCE",
+          "hint": "Push or pull acting upon an object"
+        },
+        {
+          "word": "DUST",
+          "hint": "Fine particulate matter in cosmic space"
+        },
+        {
+          "word": "ORBIT",
+          "hint": "Curved path of a celestial body"
+        },
+        {
+          "word": "ATOM",
+          "hint": "Basic building block of chemistry"
+        }
+      ],
+      "decoys": [
+        "BREEZE",
+        "MOSS",
+        "CREEK"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "The Chemistry of Life",
+      "segments": [
+        "Inside every plant leaf, green chlorophyll traps photon ",
+        ". Using solar radiation, water, and atmospheric ",
+        ", cells synthesize glucose and release vital ",
+        ", sustaining living organisms across our vibrant home ",
+        " with pure ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LIGHT",
+          "hint": "Electromagnetic visible radiation"
+        },
+        {
+          "word": "GAS",
+          "hint": "State of matter expanding freely"
+        },
+        {
+          "word": "OXYGEN",
+          "hint": "Colorless element essential for respiration"
+        },
+        {
+          "word": "PLANET",
+          "hint": "Celestial body orbiting a star"
+        },
+        {
+          "word": "POWER",
+          "hint": "Energy transferred per unit time"
+        }
+      ],
+      "decoys": [
+        "SWORD",
+        "CASTLE",
+        "SHIELD"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "Electricity and Circuits",
+      "segments": [
+        "When a switch is closed, subatomic electron ",
+        " races through flexible copper ",
+        ". This energetic current illuminates an LED ",
+        ", powers a magnetic ",
+        ", and generates invisible radiant ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CHARGE",
+          "hint": "Fundamental property of matter in physics"
+        },
+        {
+          "word": "WIRE",
+          "hint": "Conductive metal filament or cable"
+        },
+        {
+          "word": "LAMP",
+          "hint": "Device that produces artificial light"
+        },
+        {
+          "word": "MOTOR",
+          "hint": "Machine transforming electrical energy into motion"
+        },
+        {
+          "word": "HEAT",
+          "hint": "Thermal energy in transit"
+        }
+      ],
+      "decoys": [
+        "FROST",
+        "GLACIER",
+        "RIVER"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "Microscopic Marvels",
+      "segments": [
+        "Looking through the optical glass ",
+        ", the biologist observed tiny single-cell ",
+        " swimming in pond water. Each living unit possessed a protective outer ",
+        ", containing genetic code written in long molecular ",
+        " of chemical ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LENS",
+          "hint": "Curved transparent glass for focusing light"
+        },
+        {
+          "word": "ALGAE",
+          "hint": "Simple aquatic photosynthetic organism"
+        },
+        {
+          "word": "WALL",
+          "hint": "Protective boundary enclosure"
+        },
+        {
+          "word": "CHAIN",
+          "hint": "Series of connected molecular links"
+        },
+        {
+          "word": "BASE",
+          "hint": "Nucleotide subunit in DNA strands"
+        }
+      ],
+      "decoys": [
+        "CROWN",
+        "THRONE",
+        "KNIGHT"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "The Physics of Motion",
+      "segments": [
+        "Sir Isaac Newton discovered that every physical ",
+        " maintains constant speed unless an external ",
+        " intervenes. Gravitational attraction depends directly on the total ",
+        " of the interacting bodies and the physical ",
+        " between their centers of ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "BODY",
+          "hint": "Physical object having mass and inertia"
+        },
+        {
+          "word": "FORCE",
+          "hint": "Interaction that changes the motion of an object"
+        },
+        {
+          "word": "MASS",
+          "hint": "Fundamental measure of matter in physics"
+        },
+        {
+          "word": "SPACE",
+          "hint": "Boundless three-dimensional extent"
+        },
+        {
+          "word": "GRAVITY",
+          "hint": "Universal attraction between masses"
+        }
+      ],
+      "decoys": [
+        "ARROW",
+        "BOW",
+        "SPEAR"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "States of Matter",
+      "segments": [
+        "When thermal energy rises, rigid solid ",
+        " melts into clear flowing ",
+        ". Adding even more heat produces boiling ",
+        ", where energetic gas particles disperse freely into the ambient ",
+        " under uniform barometric ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "ICE",
+          "hint": "Solid crystal state of water"
+        },
+        {
+          "word": "LIQUID",
+          "hint": "Fluid state with definite volume"
+        },
+        {
+          "word": "STEAM",
+          "hint": "Vapor phase of heated water"
+        },
+        {
+          "word": "AIR",
+          "hint": "Atmospheric mixture of gases"
+        },
+        {
+          "word": "PRESSURE",
+          "hint": "Force applied perpendicular to a surface"
+        }
+      ],
+      "decoys": [
+        "CANYON",
+        "VALLEY",
+        "PEAK"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "Echoes of Sound",
+      "segments": [
+        "Vibrating vocal cords create longitudinal wave ",
+        " in the surrounding air. Sound travels through dense elastic ",
+        ", reflecting off hard stone surfaces to create a crisp resonant ",
+        ", which our sensitive inner ear translates into harmonious musical ",
+        " and distinct human ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MOTION",
+          "hint": "Continuous change in position"
+        },
+        {
+          "word": "MEDIA",
+          "hint": "Material substance through which waves travel"
+        },
+        {
+          "word": "ECHO",
+          "hint": "Reflected sound wave heard again"
+        },
+        {
+          "word": "TONE",
+          "hint": "Musical or vocal sound with reference to pitch"
+        },
+        {
+          "word": "VOICE",
+          "hint": "Sound uttered through mouth and larynx"
+        }
+      ],
+      "decoys": [
+        "SWAMP",
+        "BOG",
+        "MARSH"
+      ]
+    },
+    {
+      "topic": "Science",
+      "title": "The Wonders of Light",
+      "segments": [
+        "White solar illumination enters the triangular glass ",
+        ", which separates light according to wave ",
+        ". Red, yellow, and violet photons bend at distinct angles to display a brilliant color ",
+        ", demonstrating that pure sunshine contains every visible radiant ",
+        " in the electromagnetic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PRISM",
+          "hint": "Transparent geometric crystal that refracts light"
+        },
+        {
+          "word": "SPEED",
+          "hint": "Rate at which distance is covered"
+        },
+        {
+          "word": "BAND",
+          "hint": "Strip or range of optical frequencies"
+        },
+        {
+          "word": "HUE",
+          "hint": "Specific tint or characteristic shade of color"
+        },
+        {
+          "word": "SPECTRUM",
+          "hint": "Continuous range of electromagnetic radiation"
+        }
+      ],
+      "decoys": [
+        "MUD",
+        "STONE",
+        "ROCK"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Roman Frontier",
+      "segments": [
+        "Guarding the northern border of the vast Roman ",
+        ", legionary soldiers manned tall stone ",
+        ". Centurions signaled along paved stone ",
+        ", keeping watchful guard over the empire's frontier ",
+        " beneath cold northern ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "EMPIRE",
+          "hint": "Extensive group of states under single supreme authority"
+        },
+        {
+          "word": "TOWER",
+          "hint": "Tall defensive architectural structure"
+        },
+        {
+          "word": "ROAD",
+          "hint": "Paved military highway built of layered stone"
+        },
+        {
+          "word": "GATE",
+          "hint": "Fortified entrance into a wall"
+        },
+        {
+          "word": "SKIES",
+          "hint": "Open heavens overhead"
+        }
+      ],
+      "decoys": [
+        "OCEAN",
+        "REEF",
+        "CORAL"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Scribe of Thebes",
+      "segments": [
+        "Inside the sacred stone temple near the Nile ",
+        ", the royal scribe dipped his reed pen into black ",
+        ". On smooth golden rolls of dried ",
+        ", he carefully recorded the Pharaoh's victorious ",
+        " across fertile desert ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "RIVER",
+          "hint": "Major freshwater flowing waterway"
+        },
+        {
+          "word": "INK",
+          "hint": "Pigmented liquid used for writing"
+        },
+        {
+          "word": "PAPYRUS",
+          "hint": "Ancient Egyptian reed paper"
+        },
+        {
+          "word": "DECREE",
+          "hint": "Official legal order or royal proclamation"
+        },
+        {
+          "word": "LAND",
+          "hint": "Solid earth territory"
+        }
+      ],
+      "decoys": [
+        "STEAM",
+        "ENGINE",
+        "RAIL"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Medieval Guild Hall",
+      "segments": [
+        "In the bustling medieval market ",
+        ", master blacksmiths heated raw iron in the glowing ",
+        ". With heavy hammers, they shaped sturdy horse ",
+        " and tempered sharp steel ",
+        " for knights sworn to the royal ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "TOWN",
+          "hint": "Urban settlement larger than a village"
+        },
+        {
+          "word": "FORGE",
+          "hint": "Blacksmith workshop furnace"
+        },
+        {
+          "word": "SHOE",
+          "hint": "Protective iron fitting for horses' hooves"
+        },
+        {
+          "word": "BLADE",
+          "hint": "Sharp cutting edge of a sword or tool"
+        },
+        {
+          "word": "CROWN",
+          "hint": "Ornamental headdress worn by a reigning monarch"
+        }
+      ],
+      "decoys": [
+        "CIRCUIT",
+        "VOLT",
+        "ATOM"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Age of Sail",
+      "segments": [
+        "The captain unfurled white canvas sails upon the wooden ",
+        ". Navigating by compass and the guiding North ",
+        ", the expedition crossed the tempestuous Atlantic ",
+        ", searching for new trade routes and uncharted safe ",
+        " beyond the western ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "SHIP",
+          "hint": "Large seafaring sailing vessel"
+        },
+        {
+          "word": "STAR",
+          "hint": "Polar celestial navigation beacon"
+        },
+        {
+          "word": "OCEAN",
+          "hint": "Vast expanse of salt water"
+        },
+        {
+          "word": "HARBOR",
+          "hint": "Sheltered coastal port for anchorage"
+        },
+        {
+          "word": "HORIZON",
+          "hint": "Line where earth and sky seem to meet"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Greek Agora",
+      "segments": [
+        "Citizens gathered beneath marble columns in the open Athens ",
+        ". Orators passionately debated principles of democratic ",
+        ", while philosophers taught virtue, ethics, and civic ",
+        " under the warm Mediterranean ",
+        " near the Acropolis ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "AGORA",
+          "hint": "Public open marketplace and assembly space in ancient Greece"
+        },
+        {
+          "word": "LAW",
+          "hint": "Binding rule of conduct enacted by community consent"
+        },
+        {
+          "word": "DUTY",
+          "hint": "Moral or civic obligation"
+        },
+        {
+          "word": "SUN",
+          "hint": "Bright midday star of heaven"
+        },
+        {
+          "word": "HILL",
+          "hint": "Elevated rocky mound or elevation"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Silk Weaver's Art",
+      "segments": [
+        "In ancient Chang'an, weavers wound fine silkworm ",
+        " upon wooden frames. Dyed with vibrant mineral ",
+        ", the lustrous fabric was packed into sturdy caravan ",
+        " for the perilous desert journey across Central ",
+        " to the Roman ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "THREAD",
+          "hint": "Fine spun strand of textile fiber"
+        },
+        {
+          "word": "PIGMENT",
+          "hint": "Natural coloring substance for textiles"
+        },
+        {
+          "word": "BALES",
+          "hint": "Large tightly bound bundles of goods"
+        },
+        {
+          "word": "ASIA",
+          "hint": "Largest continent on Earth"
+        },
+        {
+          "word": "WEST",
+          "hint": "Direction of the setting sun"
+        }
+      ],
+      "decoys": [
+        "PISTON",
+        "VALVE",
+        "STEAM"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Printing Revolution",
+      "segments": [
+        "Johannes Gutenberg assembled movable metal ",
+        " inside his Mainz workshop. Spreading oil-based ink upon the lead ",
+        ", the mechanical press transferred crisp Latin words onto clean linen ",
+        ", sparking a continent-wide revival of humanist ",
+        " and democratic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "TYPE",
+          "hint": "Individual raised metal letter blocks for printing"
+        },
+        {
+          "word": "PLATE",
+          "hint": "Flat metal surface holding inked lettering"
+        },
+        {
+          "word": "PAPER",
+          "hint": "Thin sheets of pressed fibers for writing and printing"
+        },
+        {
+          "word": "LEARN",
+          "hint": "Acquisition of knowledge and scholarship"
+        },
+        {
+          "word": "THOUGHT",
+          "hint": "Intellectual philosophy and independent reasoning"
+        }
+      ],
+      "decoys": [
+        "SPEAR",
+        "SHIELD",
+        "SWORD"
+      ]
+    },
+    {
+      "topic": "History",
+      "title": "The Castle Siege",
+      "segments": [
+        "Surrounded by a wide defensive water ",
+        ", the ancient stone fortress closed its heavy iron ",
+        ". Archery marksmen stood ready upon the castle ",
+        ", determined to protect the historic citadel's independence and sovereign ",
+        " against every enemy ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MOAT",
+          "hint": "Deep wide ditch filled with water surrounding a castle"
+        },
+        {
+          "word": "PORT",
+          "hint": "Fortified entryway or gate"
+        },
+        {
+          "word": "WALL",
+          "hint": "High defensive stone rampart"
+        },
+        {
+          "word": "REALM",
+          "hint": "Kingdom or sovereign territorial domain"
+        },
+        {
+          "word": "FORCE",
+          "hint": "Organized military troops or hostile armed army"
+        }
+      ],
+      "decoys": [
+        "REEF",
+        "CORAL",
+        "LAGOON"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "Monarch of the Arctic",
+      "segments": [
+        "Across the frozen sea ice of the far ",
+        ", the great white polar ",
+        " prowled silently. With powerful webbed paws, it swam through icy ",
+        " to hunt ringed seals resting upon floating ",
+        " under the pale midnight ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "NORTH",
+          "hint": "Compass cardinal direction of the Arctic pole"
+        },
+        {
+          "word": "BEAR",
+          "hint": "Large apex Arctic mammal with thick fur"
+        },
+        {
+          "word": "WATER",
+          "hint": "Freezing liquid of the polar ocean"
+        },
+        {
+          "word": "FLOES",
+          "hint": "Sheets of floating sea ice"
+        },
+        {
+          "word": "SUN",
+          "hint": "Celestial light that never sets in high summer"
+        }
+      ],
+      "decoys": [
+        "JUNGLE",
+        "PALM",
+        "TROPIC"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "Coral Reef Builders",
+      "segments": [
+        "Beneath turquoise tropical ocean ",
+        ", tiny coral polyps build massive limestone ",
+        ". Playful clownfish seek shelter within stinging sea anemone ",
+        ", while spotted leopard rays glide gracefully over the sandy ocean ",
+        " beside schools of golden ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "WAVES",
+          "hint": "Undulating surface swells of sea water"
+        },
+        {
+          "word": "REEFS",
+          "hint": "Submerged ridge of coral and rock"
+        },
+        {
+          "word": "ARMS",
+          "hint": "Tentacles or appendages of marine creatures"
+        },
+        {
+          "word": "FLOOR",
+          "hint": "Bottom seabed layer of the ocean"
+        },
+        {
+          "word": "FISH",
+          "hint": "Aquatic gill-bearing vertebrate animals"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CACTUS"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "The Forest Architect",
+      "segments": [
+        "Along the wooded bank of a clear forest ",
+        ", a busy brown ",
+        " felled young birch trees using sharp orange teeth. It built a sturdy stick ",
+        " to create a peaceful and secure pond for its family ",
+        " safe from every wandering predator in the ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CREEK",
+          "hint": "Narrow freshwater stream"
+        },
+        {
+          "word": "BEAVER",
+          "hint": "Aquatic mammal famous for building dams"
+        },
+        {
+          "word": "DAM",
+          "hint": "Sturdy wooden barrier holding back flowing water"
+        },
+        {
+          "word": "LODGE",
+          "hint": "Dome-shaped dwelling of beavers built in water"
+        },
+        {
+          "word": "WOODS",
+          "hint": "Dense forest expanse of trees"
+        }
+      ],
+      "decoys": [
+        "OCEAN",
+        "SURF",
+        "TIDE"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "The Desert Survivor",
+      "segments": [
+        "With two prominent humps storing energy-rich ",
+        ", the sturdy camel traversed blazing sand ",
+        ". Thick long eyelashes protected its eyes from blinding sandstorm ",
+        ", carrying weary desert travelers safely toward the welcoming green palm ",
+        " before nightfall chilled the vast ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FAT",
+          "hint": "Stored lipid substance providing endurance"
+        },
+        {
+          "word": "DUNES",
+          "hint": "Shifting hills of desert sand"
+        },
+        {
+          "word": "WINDS",
+          "hint": "Fierce gusting atmospheric air currents"
+        },
+        {
+          "word": "OASIS",
+          "hint": "Fertile spot in a desert where water is found"
+        },
+        {
+          "word": "WASTE",
+          "hint": "Stark arid desolate expanse"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "GLACIER",
+        "ICE"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "The Mountain Aerialist",
+      "segments": [
+        "Soaring high above snowcapped mountain ",
+        ", the golden ",
+        " scanned the rocky canyon floor far below. Spotting an alpine marmot on a sunlit ",
+        ", it folded broad feathered wings and descended with breathtaking ",
+        " through the crisp alpine ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PEAKS",
+          "hint": "Highest pointed summits of mountains"
+        },
+        {
+          "word": "EAGLE",
+          "hint": "Magnificent bird of prey with keen eyesight"
+        },
+        {
+          "word": "LEDGE",
+          "hint": "Narrow horizontal shelf of rock on a cliff"
+        },
+        {
+          "word": "SPEED",
+          "hint": "Swift velocity of downward diving flight"
+        },
+        {
+          "word": "AIR",
+          "hint": "Clean mountain atmosphere"
+        }
+      ],
+      "decoys": [
+        "SWAMP",
+        "MUD",
+        "REEF"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "The Night Hunter",
+      "segments": [
+        "As darkness descended upon the woodland ",
+        ", a silent barn ",
+        " opened large round eyes. Flying without a sound on velvet-soft ",
+        ", its acute hearing detected tiny field mice rustling in the tall autumn ",
+        " beside the sleepy country ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "GROVE",
+          "hint": "Small cluster or stand of trees"
+        },
+        {
+          "word": "OWL",
+          "hint": "Nocturnal bird of prey known for silent flight"
+        },
+        {
+          "word": "WINGS",
+          "hint": "Feathered limbs used for avian flying"
+        },
+        {
+          "word": "GRASS",
+          "hint": "Common green groundcover vegetation"
+        },
+        {
+          "word": "LANE",
+          "hint": "Quiet narrow rural roadway"
+        }
+      ],
+      "decoys": [
+        "STEAM",
+        "IRON",
+        "ENGINE"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "Jungle Acrobat",
+      "segments": [
+        "High in the dense tropical rainforest ",
+        ", a playful spider ",
+        " swung effortlessly by its flexible prehensile tail. Leaping across wide tree ",
+        ", it gathered sweet ripe figs to share with its chatty troop members in the humid morning ",
+        " beneath emerald leafy ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CANOPY",
+          "hint": "Upper leafy umbrella layer of a rainforest"
+        },
+        {
+          "word": "MONKEY",
+          "hint": "Agile arboreal primate with a grasping tail"
+        },
+        {
+          "word": "LIMBS",
+          "hint": "Large branches of forest trees"
+        },
+        {
+          "word": "MIST",
+          "hint": "Humid atmospheric cloud of water vapor"
+        },
+        {
+          "word": "VINES",
+          "hint": "Woody climbing jungle plants"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "title": "Ocean Wanderers",
+      "segments": [
+        "Every spring, majestic humpback ",
+        " travel thousands of leagues through deep blue ",
+        ". Singing complex underwater melodies that carry across vast ocean ",
+        ", mothers gently guide newborn calves to nutrient-rich northern feeding ",
+        " where icy currents nourish abundant sea ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "WHALES",
+          "hint": "Enormous marine mammals known for ocean songs"
+        },
+        {
+          "word": "SEAS",
+          "hint": "Expansive bodies of saltwater"
+        },
+        {
+          "word": "BASINS",
+          "hint": "Deep underwater geological trenches and floors"
+        },
+        {
+          "word": "BANKS",
+          "hint": "Shallow ocean feeding shallows and shelves"
+        },
+        {
+          "word": "LIFE",
+          "hint": "Diverse living biological organisms"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The Golden Gate Bridge",
+      "segments": [
+        "Rising through thick Pacific ocean ",
+        ", the towering orange steel ",
+        " connects the city to scenic coastal hills. Underneath its soaring suspended ",
+        ", massive container ships steam out into open ocean ",
+        " toward the setting western ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FOG",
+          "hint": "Dense coastal marine mist and cloud"
+        },
+        {
+          "word": "BRIDGE",
+          "hint": "Iconic suspension span over water"
+        },
+        {
+          "word": "CABLES",
+          "hint": "Heavy braided steel ropes supporting the roadway"
+        },
+        {
+          "word": "WAVES",
+          "hint": "Swells of Pacific sea water"
+        },
+        {
+          "word": "SUN",
+          "hint": "Bright golden celestial daytime star"
+        }
+      ],
+      "decoys": [
+        "CACTUS",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The County Fair",
+      "segments": [
+        "Under strings of twinkling carnival ",
+        ", families gathered to taste sweet homemade apple ",
+        ". Children squealed with delight riding the giant ferris ",
+        ", viewing the sprawling livestock barns and cornfields under a star-filled summer ",
+        " while musicians played lively banjo ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LIGHTS",
+          "hint": "Bright festive electric bulbs"
+        },
+        {
+          "word": "PIE",
+          "hint": "Baked pastry dessert with fruit filling"
+        },
+        {
+          "word": "WHEEL",
+          "hint": "Revolving fairground amusement ride"
+        },
+        {
+          "word": "NIGHT",
+          "hint": "Dark evening hours after sunset"
+        },
+        {
+          "word": "TUNES",
+          "hint": "Lively musical melodies and folk songs"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The Old Baseball Diamond",
+      "segments": [
+        "On a warm July afternoon at the town ",
+        ", players gathered around the clay pitcher's ",
+        ". With the crack of a solid wooden ash ",
+        ", the white leather ball sailed over the outfield ",
+        " as the hometown crowd erupted in joyful ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PARK",
+          "hint": "Public open ground for sports and recreation"
+        },
+        {
+          "word": "MOUND",
+          "hint": "Raised circular elevation where pitcher stands"
+        },
+        {
+          "word": "BAT",
+          "hint": "Wooden club used to strike the baseball"
+        },
+        {
+          "word": "FENCE",
+          "hint": "Outfield boundary enclosure barrier"
+        },
+        {
+          "word": "CHEERS",
+          "hint": "Loud enthusiastic shouts of approval"
+        }
+      ],
+      "decoys": [
+        "OCEAN",
+        "REEF",
+        "CORAL"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The Prairie Locomotive",
+      "segments": [
+        "With a piercing steam whistle that echoed across the open ",
+        ", the iron horse crossed the Great American ",
+        ". Heavy steel rails hummed beneath rumbling cargo ",
+        ", carrying wheat harvest from heartland grain elevators to bustling eastern ",
+        " beside the Atlantic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PLAIN",
+          "hint": "Broad level expanse of prairie land"
+        },
+        {
+          "word": "WEST",
+          "hint": "Historic American frontier territory"
+        },
+        {
+          "word": "CARS",
+          "hint": "Railroad train rolling stock wagons"
+        },
+        {
+          "word": "PORTS",
+          "hint": "Harbor cities where ships load cargo"
+        },
+        {
+          "word": "COAST",
+          "hint": "Seaboard where land meets the ocean"
+        }
+      ],
+      "decoys": [
+        "PYRAMID",
+        "TOMB",
+        "PHARAOH"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The Great Redwood Grove",
+      "segments": [
+        "Walking among ancient coastal redwood ",
+        ", visitors gazed up at emerald tree ",
+        " that touched the coastal fog. Soft fallen needles carpeted the peaceful forest ",
+        ", where gentle rays of afternoon sun filtered through mossy wooden ",
+        " into quiet woodland ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "TREES",
+          "hint": "Towering perennial woody evergreen plants"
+        },
+        {
+          "word": "TOPS",
+          "hint": "Highest uppermost branches and crowns"
+        },
+        {
+          "word": "FLOOR",
+          "hint": "Natural ground surface of the forest"
+        },
+        {
+          "word": "BARK",
+          "hint": "Thick fire-resistant outer trunk layer"
+        },
+        {
+          "word": "GLEN",
+          "hint": "Secluded narrow quiet valley"
+        }
+      ],
+      "decoys": [
+        "BRICK",
+        "STEEL",
+        "CONCRETE"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "Route 66 Neon Glow",
+      "segments": [
+        "Driving through the desert twilight along historic Route ",
+        ", glowing red neon signs welcomed tired road ",
+        ". A classic chrome diner served warm black coffee and slices of cherry ",
+        ", while vintage jukebox music spun classic rock tunes into the quiet desert ",
+        " beneath a starry Texas ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "SIXTY",
+          "hint": "Decade number in the famous highway name"
+        },
+        {
+          "word": "CREWS",
+          "hint": "Traveling motorists and highway voyagers"
+        },
+        {
+          "word": "PIE",
+          "hint": "Sweet fruit-filled baked dessert pastry"
+        },
+        {
+          "word": "AIR",
+          "hint": "Surrounding atmosphere of the night"
+        },
+        {
+          "word": "SKY",
+          "hint": "Vast open celestial expanse overhead"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The Harvest Barn Dance",
+      "segments": [
+        "Inside the high-raftered wooden timber ",
+        ", warm lanterns illuminated bales of golden sweet ",
+        ". A fiddler tapped his heel to a brisk bluegrass ",
+        ", calling dance figures as smiling neighbors swung hand in hand across the worn wooden ",
+        " celebrating autumn's abundant ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "BARN",
+          "hint": "Large rural farm outbuilding"
+        },
+        {
+          "word": "HAY",
+          "hint": "Dried grass harvested and cured for animal feed"
+        },
+        {
+          "word": "REEL",
+          "hint": "Lively traditional folk dance rhythm"
+        },
+        {
+          "word": "FLOOR",
+          "hint": "Planked timber walking surface of a building"
+        },
+        {
+          "word": "CROP",
+          "hint": "Harvested grain and agricultural produce"
+        }
+      ],
+      "decoys": [
+        "REEF",
+        "SHARK",
+        "CORAL"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "title": "The Bayou Fisherman",
+      "segments": [
+        "Gliding in a flat-bottom skiff through the Louisiana ",
+        ", Spanish moss draped from ancient cypress ",
+        ". The fisherman cast a line beside a submerged cypress ",
+        ", watching for jumping channel catfish as the lazy muddy river flowed peacefully toward the southern ",
+        " of Mexico under the humid ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "BAYOU",
+          "hint": "Marshy marshland inlet of a river or lake"
+        },
+        {
+          "word": "TREES",
+          "hint": "Cypress perennial woody plants growing in swamps"
+        },
+        {
+          "word": "KNEE",
+          "hint": "Woody projection rising from a bald cypress root"
+        },
+        {
+          "word": "GULF",
+          "hint": "Large sea inlet almost surrounded by land"
+        },
+        {
+          "word": "HEAT",
+          "hint": "Warm humid thermal climate"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "GLACIER",
+        "ICE"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "Venetian Gondola",
+      "segments": [
+        "Gliding silently along the Grand ",
+        ", the black gondola passed historic marble ",
+        ". The gondolier steered past arched stone ",
+        ", singing traditional Italian barcarolle songs as morning sunlight reflected off mirror-like green ",
+        " in the tranquil Adriatic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CANAL",
+          "hint": "Artificial waterway for boat navigation"
+        },
+        {
+          "word": "PALACES",
+          "hint": "Grand aristocratic residences lining Venetian waters"
+        },
+        {
+          "word": "BRIDGES",
+          "hint": "Stone structures spanning across canals"
+        },
+        {
+          "word": "TIDES",
+          "hint": "Periodic rises and falls of lagoon water"
+        },
+        {
+          "word": "LAGOON",
+          "hint": "Shallow body of water protected by barrier islands"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "Alpine Chalet Morning",
+      "segments": [
+        "High in the Swiss Alps above the morning ",
+        ", smoke curled from the stone chimney of a wooden ",
+        ". Golden sunshine touched snowy mountain ",
+        ", while silver cowbells echoed across high flower-strewn green ",
+        " beneath towering limestone ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CLOUDS",
+          "hint": "Visible mass of condensed water vapor in the sky"
+        },
+        {
+          "word": "CHALET",
+          "hint": "Traditional Swiss wooden alpine dwelling"
+        },
+        {
+          "word": "PEAKS",
+          "hint": "Pointed mountain summits capped with snow"
+        },
+        {
+          "word": "PASTURES",
+          "hint": "Grassy mountain fields for grazing livestock"
+        },
+        {
+          "word": "WALLS",
+          "hint": "Steep rocky vertical cliffs of the massif"
+        }
+      ],
+      "decoys": [
+        "REEF",
+        "CORAL",
+        "TROPIC"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "Parisian Boulevard Cafe",
+      "segments": [
+        "Along the lively cobblestone Parisian ",
+        ", patrons relaxed at outdoor marble ",
+        ". The waiter served warm buttery croissants and rich espresso ",
+        ", while artists sketched the distant iron silhouette of the Eiffel ",
+        " rising above the Seine ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "STREET",
+          "hint": "Public paved city thoroughfare"
+        },
+        {
+          "word": "TABLES",
+          "hint": "Pieces of furniture for outdoor sidewalk dining"
+        },
+        {
+          "word": "COFFEE",
+          "hint": "Dark brewed aromatic beverage"
+        },
+        {
+          "word": "TOWER",
+          "hint": "Famous Parisian wrought-iron landmark"
+        },
+        {
+          "word": "RIVER",
+          "hint": "Waterway flowing through the heart of Paris"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CACTUS"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "The Dutch Windmill",
+      "segments": [
+        "Beside a tranquil countryside drainage ",
+        ", the four wooden sails of the historic windmill turned gracefully in the North Sea ",
+        ". Endless rows of bright crimson ",
+        " blossomed across the reclaimed polder ",
+        ", where peaceful dairy cows grazed under open Dutch ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CANAL",
+          "hint": "Engineered ditch for water drainage and transport"
+        },
+        {
+          "word": "BREEZE",
+          "hint": "Gentle ocean wind turning mill sails"
+        },
+        {
+          "word": "TULIPS",
+          "hint": "Famous spring blooming bulbous flowers"
+        },
+        {
+          "word": "SOIL",
+          "hint": "Fertile dark earth of reclaimed lowlands"
+        },
+        {
+          "word": "SKIES",
+          "hint": "Wide flat coastal horizons overhead"
+        }
+      ],
+      "decoys": [
+        "JUNGLE",
+        "PALM",
+        "CACAO"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "Castles of the Rhine",
+      "segments": [
+        "Perched high on rugged vineyard-covered ",
+        ", medieval stone castles guarded the scenic German ",
+        ". River passenger boats cruised past rocky cliff ",
+        ", where historic legend told of sirens singing to sailors navigating treacherous river ",
+        " beneath the afternoon ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "HILLS",
+          "hint": "Elevations rising above the river valley"
+        },
+        {
+          "word": "RIVER",
+          "hint": "Major German waterway lined with fortresses"
+        },
+        {
+          "word": "BENDS",
+          "hint": "Curves and turns in the course of a river"
+        },
+        {
+          "word": "CURRENTS",
+          "hint": "Fast-flowing streams of river water"
+        },
+        {
+          "word": "SUN",
+          "hint": "Bright daytime star giving warmth to grapes"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "GLACIER",
+        "IGLOO"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "Flamenco Rhythm in Seville",
+      "segments": [
+        "Inside a whitewashed courtyard adorned with blooming red ",
+        ", the acoustic guitar struck a passionate minor ",
+        ". The dancer's heeled shoes clicked rhythmically upon the tiled ",
+        ", swirling a vibrant ruffled crimson ",
+        " to the enthusiastic applause of captivated ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "ROSES",
+          "hint": "Fragrant flowering garden shrubs with thorns"
+        },
+        {
+          "word": "CHORD",
+          "hint": "Harmonious combination of musical notes"
+        },
+        {
+          "word": "FLOOR",
+          "hint": "Ceramic tiled dancing surface of a patio"
+        },
+        {
+          "word": "DRESS",
+          "hint": "Traditional flamenco gown with frills"
+        },
+        {
+          "word": "GUESTS",
+          "hint": "Spectators and patrons attending the performance"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "FROST",
+        "ICE"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "The Scottish Highlands",
+      "segments": [
+        "Mist drifted over the purple heather-covered ",
+        ", shrouding the dark waters of the mysterious ",
+        ". A lone piper played a mournful Celtic air upon the castle ",
+        ", sending haunting melodies echoing through the rocky glen toward the rugged northern ",
+        " as twilight fell on the ancient ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MOORS",
+          "hint": "Open uncultivated upland tracts of peat and heather"
+        },
+        {
+          "word": "LOCH",
+          "hint": "Scottish word for a lake or sea inlet"
+        },
+        {
+          "word": "TOWER",
+          "hint": "Stone turret of a Highland stronghold"
+        },
+        {
+          "word": "COAST",
+          "hint": "Rocky seashore where ocean meets crags"
+        },
+        {
+          "word": "REALM",
+          "hint": "Historic Scottish kingdom and lands"
+        }
+      ],
+      "decoys": [
+        "PALM",
+        "TROPIC",
+        "CORAL"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "title": "The Tuscan Olive Harvest",
+      "segments": [
+        "On terraced slopes overlooking cypress-lined country ",
+        ", families spread wide green nets under ancient olive ",
+        ". Rake tines shook ripe purple fruit into woven wicker ",
+        ", ready to be crushed by heavy stone wheels into fragrant golden extra virgin ",
+        " for the evening village ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "ROADS",
+          "hint": "Rural pathways through the Italian hills"
+        },
+        {
+          "word": "TREES",
+          "hint": "Olive perennial evergreen cultivated plants"
+        },
+        {
+          "word": "BASKETS",
+          "hint": "Woven containers for carrying harvest"
+        },
+        {
+          "word": "OIL",
+          "hint": "Liquid fat extracted from pressed olives"
+        },
+        {
+          "word": "FEAST",
+          "hint": "Sumptuous celebration meal with family"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "Kyoto Cherry Blossom Rain",
+      "segments": [
+        "In the historic garden of an ancient Zen ",
+        ", pale pink cherry petals drifted upon the surface of a stone ",
+        ". Orange koi swam lazily beneath wooden arched ",
+        ", while bamboo water flutes tapped softly against smooth river ",
+        " in the tranquil morning ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "TEMPLE",
+          "hint": "Sacred Buddhist place of worship and meditation"
+        },
+        {
+          "word": "POND",
+          "hint": "Small still body of water in a Japanese garden"
+        },
+        {
+          "word": "BRIDGES",
+          "hint": "Curved wooden walkways crossing garden waters"
+        },
+        {
+          "word": "ROCKS",
+          "hint": "Arranged mineral stones in Zen landscaping"
+        },
+        {
+          "word": "AIR",
+          "hint": "Quiet morning atmosphere"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Terraced Paddies of Bali",
+      "segments": [
+        "Carved into misty volcanic mountain ",
+        ", emerald green rice terraces reflected the equatorial ",
+        ". Traditional water temples channeled mountain streams through bamboo ",
+        ", irrigating the golden grain ready for harvest by singing village ",
+        " beneath swaying coconut ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "SLOPES",
+          "hint": "Inclined sides of volcanic peaks"
+        },
+        {
+          "word": "SUN",
+          "hint": "Warm daytime tropical star of heaven"
+        },
+        {
+          "word": "PIPES",
+          "hint": "Hollow bamboo conduits for irrigation"
+        },
+        {
+          "word": "CREWS",
+          "hint": "Gathered workers harvesting rice"
+        },
+        {
+          "word": "PALMS",
+          "hint": "Tropical trees with feather-like fronds"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Great Wall Beacon",
+      "segments": [
+        "Snaking across rugged northern mountain ",
+        ", the ancient stone wall stood guard against northern frontier ",
+        ". Watchmen lit dry pine branches inside the brick signal ",
+        ", sending plumes of white smoke rising high into the blue ",
+        " to warn the distant imperial ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "RIDGES",
+          "hint": "Narrow elevated crests of mountains"
+        },
+        {
+          "word": "RAIDS",
+          "hint": "Sudden hostile cavalry incursions"
+        },
+        {
+          "word": "TOWER",
+          "hint": "Defensive brick outpost on the wall"
+        },
+        {
+          "word": "SKY",
+          "hint": "Open heavens above the mountain passes"
+        },
+        {
+          "word": "COURT",
+          "hint": "Palace of the emperor and magistrates"
+        }
+      ],
+      "decoys": [
+        "OCEAN",
+        "REEF",
+        "CORAL"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Pearl of the South Pacific",
+      "segments": [
+        "Encircled by a calm turquoise ocean ",
+        ", the tropical volcanic island rose steeply from the Pacific ",
+        ". Traditional outrigger canoes glided past vibrant coral ",
+        ", where sea turtles swam peacefully beside white sandy palm-shaded ",
+        " under the warm southern ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LAGOON",
+          "hint": "Shallow body of water protected by a coral reef"
+        },
+        {
+          "word": "SEA",
+          "hint": "Vast expanse of open saltwater"
+        },
+        {
+          "word": "REEFS",
+          "hint": "Submerged living ridges of colorful coral"
+        },
+        {
+          "word": "BEACHES",
+          "hint": "Sandy shores bordering the ocean water"
+        },
+        {
+          "word": "SUN",
+          "hint": "Bright daytime star warming tropical islands"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Jasmine Tea Garden",
+      "segments": [
+        "High on the misty slopes of Mount Wuyi, women picked tender green tea ",
+        ". Placed in shallow bamboo wicker ",
+        ", the leaves were gently dried over charcoal heat and scented with fresh jasmine ",
+        ", brewing a delicate fragrant infusion treasured by tea masters across the ",
+        " for its calming therapeutic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LEAVES",
+          "hint": "Green photosynthetic foliage harvested from tea bushes"
+        },
+        {
+          "word": "TRAYS",
+          "hint": "Flat shallow containers for drying harvest"
+        },
+        {
+          "word": "BLOOMS",
+          "hint": "Fragrant white floral blossoms"
+        },
+        {
+          "word": "LAND",
+          "hint": "Country or sovereign territorial empire"
+        },
+        {
+          "word": "POWER",
+          "hint": "Natural herbal efficacy and strength"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Polynesian Navigator",
+      "segments": [
+        "Sailing in a twin-hulled voyaging ",
+        ", the master navigator looked up at the rising evening ",
+        ". Reading ocean wave swells and watching migrating sea ",
+        ", he steered true toward distant uncharted tropical volcanic ",
+        " across thousands of miles of open ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CANOE",
+          "hint": "Light narrow wooden voyaging vessel"
+        },
+        {
+          "word": "STARS",
+          "hint": "Nighttime celestial navigation beacons"
+        },
+        {
+          "word": "BIRDS",
+          "hint": "Feathered winged creatures that guide sailors to land"
+        },
+        {
+          "word": "ISLES",
+          "hint": "Small islands surrounded by water"
+        },
+        {
+          "word": "OCEAN",
+          "hint": "Vast open expanse of Pacific salt water"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Porcelain Kiln",
+      "segments": [
+        "In the historic pottery workshops of Jingdezhen, master artisans wedged pure white kaolin ",
+        ". Shaping delicate bowls on a spinning wooden potter's ",
+        ", they painted cobalt blue dragon motifs before firing the pieces in the roaring wood-fired dragon ",
+        ", producing translucent imperial porcelain admired around the ",
+        " for its flawless artistic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CLAY",
+          "hint": "Fine white earthy mineral used in ceramics"
+        },
+        {
+          "word": "WHEEL",
+          "hint": "Revolving circular disc for throwing pottery"
+        },
+        {
+          "word": "KILN",
+          "hint": "High-temperature furnace for baking ceramic ware"
+        },
+        {
+          "word": "WORLD",
+          "hint": "Global community of nations"
+        },
+        {
+          "word": "GRACE",
+          "hint": "Refined elegance and visual beauty"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "title": "The Floating Market of Bangkok",
+      "segments": [
+        "At dawn along the bustling canal ",
+        ", wooden sampan boats brimmed with ripe tropical yellow ",
+        ". Vendors paddled side by side, ladling bowls of savory noodle ",
+        " and sweet sticky rice wrapped in dark green banana ",
+        " as shoppers hailed them from the wooden canal ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "BANKS",
+          "hint": "Sloping edges of canal waterways"
+        },
+        {
+          "word": "MANGOES",
+          "hint": "Sweet juicy tropical stone fruits"
+        },
+        {
+          "word": "SOUP",
+          "hint": "Hot liquid food cooked with broth"
+        },
+        {
+          "word": "LEAVES",
+          "hint": "Broad foliage used for steaming and wrapping food"
+        },
+        {
+          "word": "DOCKS",
+          "hint": "Wooden landings for mooring boats"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "FROST",
+        "ICE"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "The Serengeti Crossing",
+      "segments": [
+        "Tens of thousands of migrating wildebeest gathered on the banks of the roaring Mara ",
+        ". Driven by primal instinct to reach fresh green savanna ",
+        ", they plunged into the swirling muddy brown ",
+        ", swimming desperately to escape giant crocodiles lurking in the deep river ",
+        " before reaching the safety of the grassy southern ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "RIVER",
+          "hint": "Major freshwater flowing watercourse"
+        },
+        {
+          "word": "GRASS",
+          "hint": "Nutritious green vegetation of the plains"
+        },
+        {
+          "word": "WATER",
+          "hint": "Turbulent liquid of the river"
+        },
+        {
+          "word": "POOLS",
+          "hint": "Deep still spots in a river course"
+        },
+        {
+          "word": "SHORE",
+          "hint": "Land bordering the water edge"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "GLACIER",
+        "FROST"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Shadows of the Baobab",
+      "segments": [
+        "Standing like ancient wooden sentinels across the dry savanna ",
+        ", giant baobab trees stored thousands of gallons of precious ",
+        " inside their swollen gray trunks. In their high leafy branches, sleeping fruit bats hung during the heat of midday ",
+        ", awaiting the cool twilight breeze when the red sun dropped below the flat African ",
+        " into starry night ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PLAIN",
+          "hint": "Broad flat expanse of African grassland"
+        },
+        {
+          "word": "WATER",
+          "hint": "Vital liquid stored inside baobab tree trunks"
+        },
+        {
+          "word": "HOURS",
+          "hint": "Periods of daytime heat"
+        },
+        {
+          "word": "RIDGE",
+          "hint": "Elevated line where land meets the sky"
+        },
+        {
+          "word": "SKIES",
+          "hint": "Open celestial heavens overhead"
+        }
+      ],
+      "decoys": [
+        "FJORD",
+        "GLACIER",
+        "ICE"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Cheetah Sprint",
+      "segments": [
+        "Perched atop an abandoned termite ",
+        ", the slender female cheetah spotted a grazing Thomson's ",
+        ". Creeping silently through golden stalks of savanna ",
+        ", she exploded into a breathtaking eighty-mile-an-hour sprint across the open ",
+        ", kicking up a cloud of dry red ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "MOUND",
+          "hint": "Earthen hill built by termite insects"
+        },
+        {
+          "word": "GAZELLE",
+          "hint": "Small swift horned antelope of the plains"
+        },
+        {
+          "word": "HAY",
+          "hint": "Dry golden grass of the dry season"
+        },
+        {
+          "word": "FIELD",
+          "hint": "Open grassy hunting ground"
+        },
+        {
+          "word": "DUST",
+          "hint": "Fine powdered red soil of the savanna"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Amboseli Giants",
+      "segments": [
+        "Beneath the majestic snow-capped peak of Mount ",
+        ", a multi-generational elephant herd marched toward the swampy green ",
+        ". The matriarch raised her curved ivory ",
+        ", trumpeting softly to guide her playful young ",
+        " through the cool mud shallows under the midday ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "KILIMANJARO",
+          "hint": "Highest volcanic mountain summit in Africa"
+        },
+        {
+          "word": "OASIS",
+          "hint": "Fertile wetland area in an arid landscape"
+        },
+        {
+          "word": "TUSKS",
+          "hint": "Elongated ivory teeth of an elephant"
+        },
+        {
+          "word": "CALF",
+          "hint": "Young baby elephant"
+        },
+        {
+          "word": "SUN",
+          "hint": "Warm daytime star of the heavens"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "GLACIER",
+        "FROST"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Zanzibar Spice Dhow",
+      "segments": [
+        "With its distinctive triangular white cotton ",
+        ", the traditional wooden dhow boat tacked into the harbor of Stone ",
+        ". Bales of pungent cloves and aromatic cinnamon bark were loaded onto wooden ",
+        ", perfuming the warm salty sea air as ocean waves lapped against the coral ",
+        " under tropical azure ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "SAIL",
+          "hint": "Triangular fabric canvas catching the wind"
+        },
+        {
+          "word": "TOWN",
+          "hint": "Historic coastal trading port city"
+        },
+        {
+          "word": "CARTS",
+          "hint": "Two-wheeled vehicles for transporting cargo"
+        },
+        {
+          "word": "REEF",
+          "hint": "Submerged living ridge of colorful coral"
+        },
+        {
+          "word": "SKIES",
+          "hint": "Clear blue heavens of the Indian Ocean"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "Campfire Drums of the Kalahari",
+      "segments": [
+        "As sparks drifted into the clear night ",
+        ", the rhythmic beat of wooden tribal drums echoed across the acacia ",
+        ". Elders shared ancient folklore around the glowing embers of the crackling bush ",
+        ", while silver constellations rotated overhead across the vast southern hemisphere ",
+        " above the slumbering desert ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "AIR",
+          "hint": "Crisp nighttime atmosphere"
+        },
+        {
+          "word": "BUSH",
+          "hint": "Shrubland vegetation of the dry Kalahari"
+        },
+        {
+          "word": "FIRE",
+          "hint": "Flames and glowing coals of the campfire"
+        },
+        {
+          "word": "SKY",
+          "hint": "Celestial expanse holding the stars"
+        },
+        {
+          "word": "CAMP",
+          "hint": "Temporary outdoor settlement"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "GLACIER",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "The Flamingo Lake",
+      "segments": [
+        "In the Great Rift Valley, shallow alkaline waters filled the crater ",
+        ". Hundreds of thousands of pink flamingos dipped curved black bills into the mineral-rich ",
+        ", feeding on microscopic algae that gave their feathers their vibrant rose ",
+        ", creating a dazzling pink carpet that mirrored the blue mountain ",
+        " surrounding the quiet volcanic ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LAKE",
+          "hint": "Inland soda water basin"
+        },
+        {
+          "word": "SOUP",
+          "hint": "Algae-rich water broth sustaining bird life"
+        },
+        {
+          "word": "HUES",
+          "hint": "Shades and tints of pink color"
+        },
+        {
+          "word": "RIDGE",
+          "hint": "Mountain wall enclosing the caldera"
+        },
+        {
+          "word": "BOWL",
+          "hint": "Concave crater basin holding the lake"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "title": "The Lion Pride at Dusk",
+      "segments": [
+        "Resting upon a smooth sun-warmed granite ",
+        ", the dominant male lion yawned, shaking his thick dark ",
+        ". Lionesses rose to begin their coordinated nighttime hunt across the darkening savanna ",
+        ", their amber eyes reflecting the last rays of golden sunlight fading beyond the distant acacia ",
+        " into deep twilight ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "ROCK",
+          "hint": "Granite kopje boulder rising from the plains"
+        },
+        {
+          "word": "MANE",
+          "hint": "Long heavy hair growth around a male lion's neck"
+        },
+        {
+          "word": "PLAIN",
+          "hint": "Flat open grassland expanse"
+        },
+        {
+          "word": "TREES",
+          "hint": "Acacia woody vegetation of the bush"
+        },
+        {
+          "word": "PEACE",
+          "hint": "Tranquil calm of the African evening"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "Machu Picchu in the Clouds",
+      "segments": [
+        "High on a knife-edge ridge above the Urubamba River ",
+        ", the lost stone citadel of the Incas emerged from morning ",
+        ". Master stone masons had fitted massive granite blocks together without mortar or ",
+        ", aligning sacred temple windows with the winter solstice ",
+        " rising above surrounding snowcapped Andean ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "VALLEY",
+          "hint": "Deep mountain canyon far below the ruins"
+        },
+        {
+          "word": "MIST",
+          "hint": "Cloud vapor rising from tropical ravines"
+        },
+        {
+          "word": "LIME",
+          "hint": "Mineral cement or mortar binding stones"
+        },
+        {
+          "word": "SUN",
+          "hint": "Sacred Incan solar deity Inti"
+        },
+        {
+          "word": "PEAKS",
+          "hint": "Pointed mountain summits of the Andes"
+        }
+      ],
+      "decoys": [
+        "REEF",
+        "CORAL",
+        "TROPIC"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "The Amazon River Basin",
+      "segments": [
+        "Flowing through thousands of miles of virgin tropical rain ",
+        ", the mighty Amazon carried more fresh water than any other river on the ",
+        ". Pink river dolphins surfaced beside giant floating lily pad ",
+        ", while howler monkeys called through the dense emerald jungle ",
+        " under heavy afternoon tropical ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FOREST",
+          "hint": "Dense biodiverse equatorial woodland"
+        },
+        {
+          "word": "GLOBE",
+          "hint": "Spherical model of planet Earth"
+        },
+        {
+          "word": "LEAVES",
+          "hint": "Enormous floating Victoria amazonica pads"
+        },
+        {
+          "word": "CANOPY",
+          "hint": "High continuous leafy roof of the jungle"
+        },
+        {
+          "word": "RAINS",
+          "hint": "Heavy equatorial deluges of precipitation"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "Buenos Aires Tango Salon",
+      "segments": [
+        "In an atmospheric salon in the historic San Telmo ",
+        ", a passionate bandoneon accordion led the dramatic ",
+        ". Dancers in tailored suits and elegant gowns moved in sharp dramatic synchrony across polished parquet wooden ",
+        ", their heels tapping complex rhythmic steps to melodies born in the port ",
+        " of the Rio de la Plata ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "DISTRICT",
+          "hint": "Historic neighborhood quarter of the city"
+        },
+        {
+          "word": "TANGO",
+          "hint": "Passionate partner dance of Argentine origin"
+        },
+        {
+          "word": "FLOORS",
+          "hint": "Smooth polished dancing surfaces"
+        },
+        {
+          "word": "BARS",
+          "hint": "Waterfront taverns where tango was born"
+        },
+        {
+          "word": "BASIN",
+          "hint": "River estuary region of Buenos Aires"
+        }
+      ],
+      "decoys": [
+        "DESERT",
+        "DUNE",
+        "CAMEL"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "The Iguazu Falls Roar",
+      "segments": [
+        "Crashing over a two-mile crescent of volcanic basalt ",
+        ", the thundering torrents of Iguazu plunge into the misty Devil's ",
+        ". Permanent rainbows arched through rising clouds of cool water ",
+        ", while colorful toucans and blue morpho butterflies fluttered among lush subtropical jungle ",
+        " along the scenic wooden observation ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CLIFFS",
+          "hint": "Steep rocky rock precipices"
+        },
+        {
+          "word": "THROAT",
+          "hint": "Narrow gorge where the cataract crashes"
+        },
+        {
+          "word": "SPRAY",
+          "hint": "Mist of fine water droplets in the air"
+        },
+        {
+          "word": "FERNS",
+          "hint": "Feathery non-flowering jungle plants"
+        },
+        {
+          "word": "WALKS",
+          "hint": "Elevated footpaths for tourists"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "ICE",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "The Mayan Pyramid of Kukulcan",
+      "segments": [
+        "Rising in symmetrical stepped terraces from the sunlit Yucatan ",
+        ", the ancient limestone temple of Chichen Itza crowned the jungle ",
+        ". On spring equinox afternoons, sunlight and shadow created the illusion of an undulating diamond-backed feathered ",
+        " slithering down the northern pyramid ",
+        " toward the sacred ceremonial ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PLAIN",
+          "hint": "Flat limestone peninsula of southeastern Mexico"
+        },
+        {
+          "word": "CLEARING",
+          "hint": "Open ground cleared of forest trees"
+        },
+        {
+          "word": "SERPENT",
+          "hint": "Sacred Mayan snake deity Kukulcan"
+        },
+        {
+          "word": "STAIRS",
+          "hint": "Steep stone steps climbing the pyramid face"
+        },
+        {
+          "word": "PLAZA",
+          "hint": "Central open public square of the city"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "The Cacao Harvest",
+      "segments": [
+        "Under the protective shade of giant tropical canopy ",
+        ", small farmers harvested bright golden and crimson cacao ",
+        ". Splitting the woody rinds with machetes, they extracted sweet white pulp-covered beans to ferment in wooden ",
+        ", later drying them in warm sunshine before roasting them to produce pure dark ",
+        " prized around the ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "TREES",
+          "hint": "Tall forest trees sheltering cacao bushes"
+        },
+        {
+          "word": "PODS",
+          "hint": "Large woody fruits containing cocoa beans"
+        },
+        {
+          "word": "BOXES",
+          "hint": "Cedar containers for curing and fermenting seeds"
+        },
+        {
+          "word": "CHOCOLATE",
+          "hint": "Rich confection made from roasted cacao seeds"
+        },
+        {
+          "word": "WORLD",
+          "hint": "Global marketplace of dessert lovers"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "SNOW",
+        "FROST"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "Galapagos Tortoise Haven",
+      "segments": [
+        "On remote volcanic islands cooled by the Humboldt Ocean ",
+        ", giant tortoises slowly grazed on pads of prickly pear ",
+        ". Their dome-shaped shells had weathered centuries of sun and tropical volcanic ",
+        ", living symbols of an ancient isolated island ecosystem preserved in pristine isolation across the Pacific ",
+        " under the equatorial ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "CURRENT",
+          "hint": "Cold sea stream flowing along western South America"
+        },
+        {
+          "word": "CACTUS",
+          "hint": "Succulent desert plant with sharp spines"
+        },
+        {
+          "word": "ASH",
+          "hint": "Powdered volcanic residue covering lava fields"
+        },
+        {
+          "word": "SEAS",
+          "hint": "Vast saltwater expanses of the ocean"
+        },
+        {
+          "word": "SUN",
+          "hint": "Daytime celestial source of tropical warmth"
+        }
+      ],
+      "decoys": [
+        "GLACIER",
+        "ICE",
+        "FROST"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "title": "Rio Carnival Samba",
+      "segments": [
+        "As thunderous bateria percussion drums shook the stadium ",
+        ", thousands of dancers in shimmering sequined ",
+        " paraded down the vibrant Sambadrome. Spectacular multi-story floats depicting tropical rainforest wildlife rolled through cheering ",
+        ", celebrating Brazilian joy, community spirit, and irresistible musical ",
+        " beneath warm coastal night ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "FLOOR",
+          "hint": "Paved performance runway of the arena"
+        },
+        {
+          "word": "SUITS",
+          "hint": "Elaborate feathered and beaded costumes"
+        },
+        {
+          "word": "CROWDS",
+          "hint": "Gathered masses of enthusiastic spectators"
+        },
+        {
+          "word": "RHYTHM",
+          "hint": "Pulsing cadence of samba music"
+        },
+        {
+          "word": "SKIES",
+          "hint": "Evening tropical atmosphere overhead"
+        }
+      ],
+      "decoys": [
+        "SNOW",
+        "ICE",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Caravanserai Gate",
+      "segments": [
+        "As desert dusk deepened over the barren ",
+        ", weary camel drivers guided their thirsty beasts through the massive arched iron ",
+        ". Inside the fortified stone courtyard, merchants unpacked precious bales of raw ",
+        ", gathering around bubbling samovars to sip spiced saffron ",
+        " in the cool desert night ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "WASTE",
+          "hint": "Arid barren expanse of desert sand and rock"
+        },
+        {
+          "word": "GATES",
+          "hint": "Heavy fortified doors of the staging post"
+        },
+        {
+          "word": "SILK",
+          "hint": "Precious lustrous fabric spun from silkworm cocoons"
+        },
+        {
+          "word": "TEA",
+          "hint": "Aromatic brewed beverage spiced with cardamom"
+        },
+        {
+          "word": "AIR",
+          "hint": "Nighttime desert atmosphere"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Domes of Samarkand",
+      "segments": [
+        "Rising majestically above the central Registan ",
+        ", azure turquoise tiles coated towering mosque ",
+        ". Medieval astronomers plotted planetary orbits from stone observatory ",
+        ", while calligraphers inscribed Quranic verses in gold leaf upon smooth vellum ",
+        " inside quiet marble ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PLAZA",
+          "hint": "Grand central square of Samarkand"
+        },
+        {
+          "word": "DOMES",
+          "hint": "Rounded hemispherical architectural roofs"
+        },
+        {
+          "word": "WALLS",
+          "hint": "High masonry ramparts of the scientific station"
+        },
+        {
+          "word": "PAGES",
+          "hint": "Sheets of bound manuscript parchment"
+        },
+        {
+          "word": "HALLS",
+          "hint": "Spacious chambers of the madrassa school"
+        }
+      ],
+      "decoys": [
+        "REEF",
+        "CORAL",
+        "TROPIC"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Green Oasis of Turpan",
+      "segments": [
+        "Deep in a scorching desert depression far below sea ",
+        ", ancient subterranean karez channels brought cold mountain snowmelt into the lush ",
+        ". Ripe seedless green grapes hung in heavy clusters from shady overhead ",
+        ", where sweet honey melons ripened under blazing desert ",
+        " beside cool irrigation ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LEVEL",
+          "hint": "Standard sea elevation benchmark"
+        },
+        {
+          "word": "OASIS",
+          "hint": "Fertile green spot in an arid wasteland"
+        },
+        {
+          "word": "VINES",
+          "hint": "Climbing woody grape plants supported on trellises"
+        },
+        {
+          "word": "SUNS",
+          "hint": "Fierce daytime star giving heat to fruit"
+        },
+        {
+          "word": "CANALS",
+          "hint": "Engineered waterways distributing melting snow"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Pamir Mountain Pass",
+      "segments": [
+        "At twelve thousand feet above sea level, bitter icy winds swept the rocky mountain ",
+        ". Shaggy yaks hauled heavy chests of lapis lazuli and silver ",
+        " along narrow cliff-side ledges, while hardy Kyrgyz nomadic guides scanned the snowy ",
+        " for sudden blizzard squalls before reaching the warmth of felt yurt ",
+        " in the sheltered alpine ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "PASS",
+          "hint": "Narrow gap or route through a mountain range"
+        },
+        {
+          "word": "COINS",
+          "hint": "Minted metal currency pieces used in commerce"
+        },
+        {
+          "word": "PEAKS",
+          "hint": "Pointed snowcapped mountain summits"
+        },
+        {
+          "word": "TENTS",
+          "hint": "Circular felt nomadic dwellings"
+        },
+        {
+          "word": "VALE",
+          "hint": "Sheltered valley between crags"
+        }
+      ],
+      "decoys": [
+        "SURF",
+        "CORAL",
+        "REEF"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Spice Bazaar of Kashgar",
+      "segments": [
+        "Under canvas awnings in the ancient crossroad market ",
+        ", the intoxicating aroma of freshly ground cumin, cardamom, and yellow saffron filled the ",
+        ". Merchants weighed fragrant sacks on brass counter ",
+        ", bartering ruby red pomegranate fruits for finely woven Persian ",
+        " under the warm afternoon ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "TOWN",
+          "hint": "Historic oasis trading city at the foot of mountains"
+        },
+        {
+          "word": "AIR",
+          "hint": "Ambient atmosphere carrying scents of spices"
+        },
+        {
+          "word": "SCALES",
+          "hint": "Balancing instruments for measuring weight"
+        },
+        {
+          "word": "RUGS",
+          "hint": "Hand-knotted wool and silk floor coverings"
+        },
+        {
+          "word": "SUN",
+          "hint": "Bright midday star of heaven"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Persian Carpet Loom",
+      "segments": [
+        "Sitting before tall upright timber weaving ",
+        ", master knotters tied thousands of tiny knots of dyed wool and silk ",
+        ". Intricate floral arabesques and hunting scenes emerged across the dense textile ",
+        ", creating heirloom carpets treasured in imperial palaces across the civilized ",
+        " for their enduring craft and breathtaking ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "LOOMS",
+          "hint": "Wooden frames holding warp threads under tension"
+        },
+        {
+          "word": "YARN",
+          "hint": "Spun continuous strand of textile fiber"
+        },
+        {
+          "word": "PIECE",
+          "hint": "Woven rug or artistic work"
+        },
+        {
+          "word": "WORLD",
+          "hint": "Global family of nations"
+        },
+        {
+          "word": "BEAUTY",
+          "hint": "Visual visual elegance and aesthetic perfection"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Dunhuang Cave Murals",
+      "segments": [
+        "Carved into sandstone cliffs bordering the Singing Sand ",
+        ", hundreds of Buddhist cave temples sheltered vibrant wall ",
+        ". Monks painted celestial flying apsaras with mineral pigments of cinnabar, malachite, and gold ",
+        ", creating an enduring sacred sanctuary for weary desert caravan travelers praying for safe ",
+        " across the treacherous Taklamakan ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "DUNES",
+          "hint": "Wind-sculpted sand hills of the desert"
+        },
+        {
+          "word": "MURALS",
+          "hint": "Large paintings executed directly upon wall plaster"
+        },
+        {
+          "word": "LEAF",
+          "hint": "Ultra-thin beaten sheets of gold for illumination"
+        },
+        {
+          "word": "TRAVEL",
+          "hint": "Perilous journey across unknown distances"
+        },
+        {
+          "word": "WASTE",
+          "hint": "Arid barren sand sea"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "title": "The Desert Bread Maker",
+      "segments": [
+        "Inside the courtyard of a mud-brick mud baker's ",
+        ", the clay tandoor oven glowed with white-hot charcoal ",
+        ". The baker slapped flat rounds of sesame-seeded dough against the curved clay ",
+        ", pulling out blistered, fragrant, golden flatbread for the departing caravan ",
+        " before dawn broke over the eastern sand ",
+        "."
+      ],
+      "answers": [
+        {
+          "word": "SHOP",
+          "hint": "Artisan bakery premises"
+        },
+        {
+          "word": "HEAT",
+          "hint": "Thermal energy radiating from burning coals"
+        },
+        {
+          "word": "WALL",
+          "hint": "Interior circular clay face of the tandoor oven"
+        },
+        {
+          "word": "TRAIN",
+          "hint": "Mounted column of pack camels and travelers"
+        },
+        {
+          "word": "DUNES",
+          "hint": "Shifting hills of golden desert sand"
+        }
+      ],
+      "decoys": [
+        "ICE",
+        "FROST",
+        "GLACIER"
+      ]
     }
   ]
 }

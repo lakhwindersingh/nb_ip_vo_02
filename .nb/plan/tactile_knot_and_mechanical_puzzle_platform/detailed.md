@@ -1,7 +1,7 @@
 ---
 plan_id: tactile_knot_and_mechanical_puzzle_platform
 name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
-version: 1.0.0
+version: 1.1.0
 status: planned
 owner: percipience-domain-apps
 layer: 1
@@ -117,3 +117,10 @@ To give **Knotas** a cohesive, tactile, physical-workshop aesthetic matching its
 - **State-Machine & Solver Tests**: `swift test` / Kotlin unit tests verifying that all 20 games generate solvable states across all 3 difficulty levels, enforce illegal-move detection, and reach valid win states under their AI solvers.
 - **Asset & Contrast Gate**: Automated verification that all Light/Dark ComfyUI-generated (or fallback) assets exist in `Assets.xcassets` and `res/drawable-*` and preserve WCAG AA (`>= 4.5:1`) / AAA (`>= 7.0:1`) foreground legibility.
 - **60fps Interaction Gate**: Dragging vertices (`Untangle`), sliding blocks (`Klotski`/`Rush Hour`), and pouring (`Water Sort`) maintain `<16ms` frame times with `TimelineView`-isolated timers.
+
+## 6. Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable alternatives for drag-only or dense-cell interactions.
+- Give interactive puzzle pieces, cells, tubes, dials, and game-state changes meaningful names, values, and hints; do not rely on color alone for puzzle state.
+- Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.
+- Size boards to available space while preserving aspect ratios and artwork; verify representative puzzle families in light, dark, and increased-contrast modes.
+- Reuse existing artwork when it remains clear across themes; generate new assets only for a documented accessibility or contrast deficiency.

@@ -150,6 +150,624 @@
       "straightClue": "Pouch-billed coastal fisher gliding just above waves",
       "crypticClue": "Long-winged angler carrying catch in throat sac (7)",
       "category": "Animals"
+    },
+    {
+      "answer": "ALBATROSS",
+      "straightClue": "Very large oceanic bird with long narrow wings capable of gliding for hours",
+      "crypticClue": "Gliding oceanic seabird riding southern gales (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ALLIGATOR",
+      "straightClue": "Large semiaquatic reptile of the Americas with broad snout",
+      "crypticClue": "Semiaquatic southern reptile with armored snout (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ANTELOPE",
+      "straightClue": "Swift-running deerlike ruminant with long horns found in Africa and Asia",
+      "crypticClue": "Graceful horned herbivore bounding across savannah (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BEAVER",
+      "straightClue": "Large semiaquatic broad-tailed rodent that builds lodges and dams",
+      "crypticClue": "Paddle-tailed rodent engineering forest dams (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BOBCAT",
+      "straightClue": "Small North American lynx with spotted reddish-brown coat and short tail",
+      "crypticClue": "Stub-tailed spotted feline hunting forest brush (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BUFFALO",
+      "straightClue": "Heavily built wild ox with backward-curving horns",
+      "crypticClue": "Massive horned ox wallowing along riverbanks (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "CAMEL",
+      "straightClue": "Large long-necked ungulate with one or two humps on its back",
+      "crypticClue": "Desert survivor storing fat within dorsal humps (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "CANARY",
+      "straightClue": "Small predominantly yellow finch popular as a singing cage bird",
+      "crypticClue": "Bright yellow songbird once warning coal miners (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "CHEETAH",
+      "straightClue": "Large slender spotted cat of Africa and Asia, the fastest land mammal",
+      "crypticClue": "Spotted feline sprinter clocking highway speeds (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "CHIMPANZEE",
+      "straightClue": "Great ape with dark hair and bare face native to equatorial Africa",
+      "crypticClue": "Tool-using African great ape living in troops (10)",
+      "category": "Animals"
+    },
+    {
+      "answer": "COBRA",
+      "straightClue": "Venomous hooded snake of Africa and Asia that rears up when alarmed",
+      "crypticClue": "Hooded venomous serpent rising to warning posture (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "CONDOR",
+      "straightClue": "Very large New World vulture with bare head and broad black wings",
+      "crypticClue": "Giant Andes scavenger soaring on thermal drafts (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "COUGAR",
+      "straightClue": "Large slender tawny-colored cat found in North and South America",
+      "crypticClue": "Secretive tawny mountain lion stalking alpine trails (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "COYOTE",
+      "straightClue": "Wolf-like wild dog native to North America known for nocturnal howling",
+      "crypticClue": "Clever prairie dog howling at the desert moon (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "DOLPHIN",
+      "straightClue": "Small gregarious toothed whale with beaklike snout and blowhole",
+      "crypticClue": "Playful marine mammal leaping alongside bows (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "DONKEY",
+      "straightClue": "Domesticated hoofed mammal of the horse family with long ears",
+      "crypticClue": "Sturdy long-eared pack animal traversing trails (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ELEPHANT",
+      "straightClue": "Very large herbivorous mammal with trunk, ivory tusks, and large ears",
+      "crypticClue": "Trunk-bearing giant roaming African savannah (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "FERRET",
+      "straightClue": "Domesticated albino or brown weasel used for catching rabbits and rats",
+      "crypticClue": "Slender domesticated mustelid hunting warrens (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "FLAMINGO",
+      "straightClue": "Tall wading bird with pink or scarlet plumage and long neck and legs",
+      "crypticClue": "Pink-feathered wader balancing on one thin leg (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "GIRAFFE",
+      "straightClue": "Tall African mammal with very long neck and legs and spotted coat",
+      "crypticClue": "Towering African browser nibbling acacia tops (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "GORILLA",
+      "straightClue": "Powerfully built great ape with black hair and broad chest native to Africa",
+      "crypticClue": "Silverback forest primate dwelling in misty hills (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HAMSTER",
+      "straightClue": "Small burrowing rodent with large cheek pouches",
+      "crypticClue": "Pocket-sized pet rodent storing seed in pouches (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HARE",
+      "straightClue": "Fast-running mammal resembling a large rabbit with long ears and hind legs",
+      "crypticClue": "Long-eared swift runner bounding across fields (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HAWK",
+      "straightClue": "Diurnal bird of prey with broad rounded wings and long tail",
+      "crypticClue": "Keen-sighted diurnal hunter circling above fields (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HEDGEHOG",
+      "straightClue": "Small nocturnal spiny mammal capable of rolling itself into a ball",
+      "crypticClue": "Spiny woodland creature curling into prickly ball (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HIPPO",
+      "straightClue": "Large thick-skinned semiaquatic African mammal with broad snout",
+      "crypticClue": "River-dwelling river horse basking in muddy pools (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HORSE",
+      "straightClue": "Solid-hoofed herbivorous quadruped domesticated since antiquity",
+      "crypticClue": "Majestic hoofed steed galloping across pastures (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "HYENA",
+      "straightClue": "Carnivorous mammal with powerful jaws and sloping back of Africa and Asia",
+      "crypticClue": "Pack scavenger known for cackling vocal calls (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "IBIS",
+      "straightClue": "Wading bird with long downcurved bill and long legs",
+      "crypticClue": "Curved-billed sacred bird honored in ancient Egypt (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "IGUANA",
+      "straightClue": "Large arboreal tropical American lizard with spiny crest along back",
+      "crypticClue": "Spiny-crested sunbathing lizard of tropical isles (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "JACKAL",
+      "straightClue": "Slender wild dog of Africa and Asia that hunts in packs and scavenges",
+      "crypticClue": "Cunning nocturnal wild dog patrolling savannah edge (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "JAGUAR",
+      "straightClue": "Large spotted cat of Central and South America with powerful bite",
+      "crypticClue": "Amazonian spotted apex cat swimming across rivers (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "KANGAROO",
+      "straightClue": "Large Australian marsupial with powerful hind legs for leaping",
+      "crypticClue": "Pouched Australian jumper bounding across outback (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "KOALA",
+      "straightClue": "Australian arboreal marsupial with round furry ears and leathery nose",
+      "crypticClue": "Eucalyptus-munching marsupial dozing in branches (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LEOPARD",
+      "straightClue": "Large spotted cat of Africa and Asia noted for strength and arboreal habits",
+      "crypticClue": "Spotted feline hauling quarry high into branches (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LEMUR",
+      "straightClue": "Arboreal primate with pointed snout and typically a long tail native to Madagascar",
+      "crypticClue": "Ring-tailed island primate leaping between boughs (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LLAMA",
+      "straightClue": "Domesticated South American camelid with soft fleece",
+      "crypticClue": "Pack-bearing Andean camelid with woolly fleece (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LION",
+      "straightClue": "Large tawny-colored cat of Africa and NW India with tufted tail",
+      "crypticClue": "Maned pride leader ruling the golden savannah (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LIZARD",
+      "straightClue": "Reptile that typically has a long body and tail, four legs, and rough skin",
+      "crypticClue": "Sun-loving scaly reptile scurrying over rocks (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LYNX",
+      "straightClue": "Wild cat with yellowish-brown coat, tufted ears, and short tail",
+      "crypticClue": "Tufted-eared northern cat padding over deep snow (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MALLARD",
+      "straightClue": "Common wild duck, the male having dark green head and white collar",
+      "crypticClue": "Green-headed dabbling duck swimming in ponds (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MAMMOTH",
+      "straightClue": "Extinct large hairy elephant with curving tusks of the Ice Age",
+      "crypticClue": "Extinct woolly giant with sweeping ivory tusks (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MANATEE",
+      "straightClue": "Large aquatic herbivorous mammal with paddle-like flippers and rounded tail",
+      "crypticClue": "Gentle sea cow grazing upon shallow seagrass (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MEERKAT",
+      "straightClue": "Small southern African mongoose living in colonies in underground burrows",
+      "crypticClue": "Sentried desert mammal standing erect on watch (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MONKEY",
+      "straightClue": "Small to medium-sized primate that typically has a long tail and lives in trees",
+      "crypticClue": "Agile canopy acrobat swinging by prehensile tail (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MOOSE",
+      "straightClue": "Large deer with broad flattened palmate antlers native to northern forests",
+      "crypticClue": "Giant northern deer with flat palmate antlers (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "OCTOPUS",
+      "straightClue": "Cephalopod mollusk with eight sucker-bearing arms and soft body",
+      "crypticClue": "Eight-armed marine cephalopod squirting ink defense (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "OCELOT",
+      "straightClue": "Medium-sized wild cat with spotted coat found in parts of the Americas",
+      "crypticClue": "Nocturnal spotted feline hunting rain forest floors (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "OSTRICH",
+      "straightClue": "Flightless swift-running African bird with long neck and legs",
+      "crypticClue": "Giant flightless bird running across open plains (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PANDA",
+      "straightClue": "Large bearlike mammal with characteristic black and white markings of China",
+      "crypticClue": "Black and white bamboo chewer of misty valleys (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PANTHER",
+      "straightClue": "Black leopard or melanistic jaguar",
+      "crypticClue": "Dark-furred stealthy hunter stalking the shadows (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PARROT",
+      "straightClue": "Bird with bright plumage and curved hooked bill capable of mimicking speech",
+      "crypticClue": "Vibrant tropical bird mimicking spoken phrases (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PENGUIN",
+      "straightClue": "Flightless marine bird with black and white plumage and flipper-like wings",
+      "crypticClue": "Tuxedoed flightless swimmer nesting on ice (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PUMA",
+      "straightClue": "Large wild cat native to the Americas, also called mountain lion or cougar",
+      "crypticClue": "Solitary mountain hunter leaping across granite (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PYTHON",
+      "straightClue": "Large heavy-bodied nonvenomous constrictor snake of the Old World tropics",
+      "crypticClue": "Large tropical constrictor coiling around prey (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "RABBIT",
+      "straightClue": "Gregarious burrowing herbivorous mammal with long ears and short tail",
+      "crypticClue": "Long-eared meadow herbivore hopping into burrows (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "RACCOON",
+      "straightClue": "Nocturnal mammal with grayish-brown coat, black mask, and ringed tail",
+      "crypticClue": "Masked ring-tailed forager washing stream food (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "RAVEN",
+      "straightClue": "Large heavily built crow with glossy black plumage and prominent bill",
+      "crypticClue": "Deep-croaking black bird symbolizing wisdom (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "RHINO",
+      "straightClue": "Large, heavily built herbivorous mammal with one or two horns on the snout",
+      "crypticClue": "Armored two-horned vegetarian charging grass (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SALMON",
+      "straightClue": "Large edible marine and freshwater fish with pink flesh that spawns upriver",
+      "crypticClue": "Pink-fleshed leaper migrating up turbulent rivers (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SEAL",
+      "straightClue": "Fish-eating marine mammal with flippers that lives on seacoasts",
+      "crypticClue": "Sleek blubbery pinniped sunning on rocky shores (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SHARK",
+      "straightClue": "Marine fish with cartilaginous skeleton, prominent dorsal fin, and tooth rows",
+      "crypticClue": "Apex ocean predator with rows of serrated teeth (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SLOTH",
+      "straightClue": "Slow-moving tropical American mammal hanging upside down in trees",
+      "crypticClue": "Arboreal canopy hanger moving at glacial pace (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SNAKE",
+      "straightClue": "Long limbless reptile with scales and lidless eyes",
+      "crypticClue": "Limbless scaly crawler slithering through grass (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SPARROW",
+      "straightClue": "Small finchlike Old World bird with brown and gray plumage",
+      "crypticClue": "Modest brown garden bird chirping on fence posts (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SQUID",
+      "straightClue": "Elongate cephalopod mollusk with ten arms and internal shell",
+      "crypticClue": "Deep-sea ten-armed swimmer flashing bioluminescence (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SQUIRREL",
+      "straightClue": "Tree-dwelling rodent with bushy tail that feeds on nuts and seeds",
+      "crypticClue": "Bushy-tailed rodent burying acorns for winter (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "STAG",
+      "straightClue": "Male deer, especially a male red deer after its fifth year",
+      "crypticClue": "Antlered male red deer standing at forest edge (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "STORK",
+      "straightClue": "Tall long-legged wading bird with long bill that nests on chimneys",
+      "crypticClue": "Long-legged migratory bird nesting on roof towers (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SWAN",
+      "straightClue": "Large waterbird with long flexible neck and predominantly white plumage",
+      "crypticClue": "Graceful white aquatic bird gliding across lakes (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "TIGER",
+      "straightClue": "Very large solitary cat with striped orange and black coat of Asia",
+      "crypticClue": "Striped apex predator stalking jungle foliage (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "TOUCAN",
+      "straightClue": "Tropical American bird with vibrant massive curved bill",
+      "crypticClue": "Rainbow-billed rainforest bird plucking jungle fruit (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "TROUT",
+      "straightClue": "Chiefly freshwater fish of the salmon family highly prized as food and game",
+      "crypticClue": "Spotted freshwater swimmer darting across currents (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "TURTLE",
+      "straightClue": "Slow-moving reptile enclosed in scaly or leathery domed shell",
+      "crypticClue": "Hard-shelled reptile paddling through oceans (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "VIPER",
+      "straightClue": "Venomous snake with large hinged fangs and typically stout body",
+      "crypticClue": "Hinged-fang venomous serpent lying in ambush (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WALRUS",
+      "straightClue": "Large marine mammal with long tusks and whiskers of Arctic seas",
+      "crypticClue": "Tusked Arctic pinniped hauling out on pack ice (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WOLF",
+      "straightClue": "Wild carnivorous mammal of the dog family living and hunting in packs",
+      "crypticClue": "Pack-hunting canid howling across winter forests (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WOMBAT",
+      "straightClue": "Burrowing herbivorous Australian marsupial with short legs and heavy body",
+      "crypticClue": "Stocky Australian marsupial digging burrows (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WOODPECKER",
+      "straightClue": "Bird with strong bill and stiff tail that pecks tree bark for insects",
+      "crypticClue": "Tree-drumming forest bird foraging for grubs (10)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WREN",
+      "straightClue": "Very small short-winged songbird with cocked tail",
+      "crypticClue": "Tiny active songbird with upright tail (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "YAK",
+      "straightClue": "Large domesticated wild ox with shaggy hair and humped shoulders of Tibet",
+      "crypticClue": "Shaggy Himalayan ox bearing heavy mountain loads (3)",
+      "category": "Animals"
+    },
+    {
+      "answer": "AARDVARK",
+      "straightClue": "Nocturnal burrowing mammal of Africa with long snout feeding on termites",
+      "crypticClue": "Nocturnal ant-eating excavator of Africa (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ARMADILLO",
+      "straightClue": "Nocturnal mammal with body covered in bony plates native to the Americas",
+      "crypticClue": "Bony-plated roller shielding against predators (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BARRACUDA",
+      "straightClue": "Large predatory tropical marine fish with slender body and sharp teeth",
+      "crypticClue": "Sleek razor-toothed predator of tropical reefs (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "CHAMELEON",
+      "straightClue": "Small slow-moving lizard with prehensile tail and color-changing skin",
+      "crypticClue": "Color-shifting reptile with swivel eyes (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "DINGO",
+      "straightClue": "Wild or half-domesticated Australian dog with sandy coat",
+      "crypticClue": "Wild golden canid roaming Australian bush (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "GECKO",
+      "straightClue": "Small nocturnal lizard with adhesive pads on its feet",
+      "crypticClue": "Wall-climbing lizard with sticky toe pads (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "JELLYFISH",
+      "straightClue": "Free-swimming marine coelenterate with gelatinous bell-shaped body",
+      "crypticClue": "Translucent drifting bell trailing stinging tentacles (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "KINGFISHER",
+      "straightClue": "Brightly colored bird with large head and long bill hunting fish",
+      "crypticClue": "Iridescent riverside diver catching minnows (10)",
+      "category": "Animals"
+    },
+    {
+      "answer": "PORCUPINE",
+      "straightClue": "Large rodent with protective spines or quills on the body and tail",
+      "crypticClue": "Barbed woodland rodent defending with sharp quills (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SEAHORSE",
+      "straightClue": "Small marine fish with upright posture and curled prehensile tail",
+      "crypticClue": "Equine-headed ocean fish clinging to seagrass (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "STARFISH",
+      "straightClue": "Marine echinoderm with five or more radiating arms and suction feet",
+      "crypticClue": "Radial marine invertebrate creeping across seabed (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "TORTOISE",
+      "straightClue": "Slow-moving land-dwelling reptile with domed shell",
+      "crypticClue": "Long-lived vegetarian reptile in heavy shell (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "ZEBRA",
+      "straightClue": "African wild horse with black and white stripes and upright mane",
+      "crypticClue": "Striped savannah horse grazing in mixed herds (5)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BEETLE",
+      "straightClue": "Insect with hard front wings forming wing cases",
+      "crypticClue": "Hard-shelled winged crawler found in bark (6)",
+      "category": "Animals"
+    },
+    {
+      "answer": "BULLFROG",
+      "straightClue": "Large amphibious frog with deep resonating croak",
+      "crypticClue": "Deep-voiced amphibian croaking in lily ponds (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "DRAGONFLY",
+      "straightClue": "Fast-flying insect with two pairs of transparent wings",
+      "crypticClue": "Iridescent predatory insect hovering over ponds (9)",
+      "category": "Animals"
+    },
+    {
+      "answer": "FIREFLY",
+      "straightClue": "Soft-bodied beetle with light-emitting organs",
+      "crypticClue": "Nocturnal luminescent beetle flashing in meadows (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "GOLDFISH",
+      "straightClue": "Small domesticated carp with orange or gold coloration",
+      "crypticClue": "Orange aquarium swimmer gliding in clean bowl (8)",
+      "category": "Animals"
+    },
+    {
+      "answer": "LADYBUG",
+      "straightClue": "Small round beetle, typically red with black spots",
+      "crypticClue": "Spotted red garden beetle eating garden aphids (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "MINK",
+      "straightClue": "Semiaquatic carnivorous mammal of the weasel family",
+      "crypticClue": "Sleek dark-furred mustelid hunting riverbanks (4)",
+      "category": "Animals"
+    },
+    {
+      "answer": "SALAMANDER",
+      "straightClue": "Newtlike amphibian with slender body and long tail",
+      "crypticClue": "Moist-skinned amphibian hiding under wet moss (10)",
+      "category": "Animals"
+    },
+    {
+      "answer": "WOODCHUCK",
+      "straightClue": "North American ground squirrel, also called groundhog",
+      "crypticClue": "Chunky burrowing marmot forecasting early spring (9)",
+      "category": "Animals"
     }
   ]
 }

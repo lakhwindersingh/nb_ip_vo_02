@@ -329,6 +329,1326 @@
         "ALMOND",
         "TURBAN"
       ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Golden sunlight warms the quiet river valley as wild geese soar over ancient granite peaks and deep forest trails.",
+      "targets": [
+        "RIVER",
+        "VALLEY",
+        "SOAR",
+        "PEAK",
+        "TRAIL"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Silver birch groves rustle in autumn winds while red berries ripen along the rocky gorge where clear water flows.",
+      "targets": [
+        "BIRCH",
+        "GROVE",
+        "WIND",
+        "AUTUMN",
+        "GORGE"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "A gentle coastal breeze sweeps over sandy shores where driftwood rests beside sparkling tidal pools under blue skies.",
+      "targets": [
+        "BREEZE",
+        "SHORE",
+        "DRIFT",
+        "TIDAL",
+        "POOL"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "High alpine glaciers slowly carve steep canyons while purple wildflowers bloom across green meadows in early summer.",
+      "targets": [
+        "ALPINE",
+        "STEEP",
+        "CANYON",
+        "BLOOM",
+        "MEADOW"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Dense pine forests shelter quiet deer as evening fog rolls down the ridge toward a slumbering mountain lake.",
+      "targets": [
+        "DENSE",
+        "PINE",
+        "DEER",
+        "RIDGE",
+        "LAKE"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Under the canopy of giant redwood trees, damp moss carpets the forest floor where rushing creek water shines.",
+      "targets": [
+        "CANOPY",
+        "GIANT",
+        "MOSS",
+        "FLOOR",
+        "CREEK"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Rolling ocean waves crash against rugged sea cliffs while white gulls dive into the chilly northern surf.",
+      "targets": [
+        "WAVE",
+        "RUGGED",
+        "CLIFF",
+        "GULL",
+        "SURF"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Silent winter snow blankets the dormant apple orchard while cold frost coats every wooden fence and stone barn.",
+      "targets": [
+        "SNOW",
+        "ORCHARD",
+        "FROST",
+        "FENCE",
+        "BARN"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Warm desert winds sculpt sweeping sand dunes under bright starlight as nocturnal desert foxes hunt near rocky hills.",
+      "targets": [
+        "DESERT",
+        "SCULPT",
+        "DUNE",
+        "STAR",
+        "HILLS"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Spring rain awakens fragrant clover blossoms in open pastures where honeybees gather nectar beneath morning clouds.",
+      "targets": [
+        "RAIN",
+        "CLOVER",
+        "SPRING",
+        "NECTAR",
+        "CLOUD"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Sunlight filters through bamboo thickets where small stone lanterns guide travelers along a winding garden path.",
+      "targets": [
+        "BAMBOO",
+        "STONE",
+        "GUIDE",
+        "GARDEN",
+        "PATH"
+      ]
+    },
+    {
+      "topic": "Nature",
+      "text": "Crisp autumn air chills the quiet maple marsh where amber leaves drift upon still water before winter dusk.",
+      "targets": [
+        "CRISP",
+        "MAPLE",
+        "MARSH",
+        "AMBER",
+        "DUSK"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Modern telescopes detect distant stellar galaxies while radio antennas capture cosmic signals from outer space.",
+      "targets": [
+        "STELLAR",
+        "RADIO",
+        "COSMIC",
+        "SIGNAL",
+        "SPACE"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Chemical reactions occur when sodium atoms bond with chlorine to produce crystalline mineral salt in the laboratory.",
+      "targets": [
+        "SODIUM",
+        "ATOM",
+        "BOND",
+        "SALT",
+        "LAB"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Magnetic fields protect living organisms on Earth from dangerous solar radiation and charged solar particles.",
+      "targets": [
+        "MAGNET",
+        "FIELD",
+        "EARTH",
+        "SOLAR",
+        "PART"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Green plant cells absorb red photon light during photosynthesis to generate glucose sugar and fresh oxygen.",
+      "targets": [
+        "CELL",
+        "PHOTON",
+        "LIGHT",
+        "SUGAR",
+        "OXYGEN"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Electrons flow through conductive copper circuits to deliver electric energy across large modern power grids.",
+      "targets": [
+        "FLOW",
+        "COPPER",
+        "ENERGY",
+        "POWER",
+        "GRID"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Liquid water turns into vapor steam when thermal boiling heat excites vibrating microscopic water molecules.",
+      "targets": [
+        "LIQUID",
+        "VAPOR",
+        "STEAM",
+        "HEAT",
+        "WATER"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Biologists inspect microscopic bacteria cultures on agar plates to study cellular genetics and antibiotic cures.",
+      "targets": [
+        "PLATE",
+        "STUDY",
+        "GENE",
+        "CURE",
+        "CELL"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Gravity pulls orbiting satellites along elliptic trajectories while rocket thrusters stabilize flight orientation.",
+      "targets": [
+        "PULL",
+        "ORBIT",
+        "FLIGHT",
+        "THRUST",
+        "ROCKET"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Geologists examine igneous volcanic basalt rock layers to decipher seismic tectonic mantle plate movements.",
+      "targets": [
+        "ROCK",
+        "LAYER",
+        "PLATE",
+        "MANTLE",
+        "SEISMIC"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Optical lenses focus visible light beams into clean focal points inside precision scientific microscopes.",
+      "targets": [
+        "LENS",
+        "FOCUS",
+        "LIGHT",
+        "BEAM",
+        "POINT"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Subatomic quarks combine through the strong nuclear force to form stable protons and neutral neutrons.",
+      "targets": [
+        "FORCE",
+        "FORM",
+        "STABLE",
+        "PROTON",
+        "STRONG"
+      ]
+    },
+    {
+      "topic": "Science",
+      "text": "Oceanographers measure ocean water salinity and hydrothermal thermal vents deep within underwater trenches.",
+      "targets": [
+        "OCEAN",
+        "WATER",
+        "THERMAL",
+        "VENT",
+        "DEEP"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Roman legions marched along paved stone roads to secure frontier outposts across the ancient imperial empire.",
+      "targets": [
+        "LEGION",
+        "MARCH",
+        "STONE",
+        "ROAD",
+        "EMPIRE"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Medieval castles featured tall defensive stone towers surrounded by wide moats and wooden drawbridge gates.",
+      "targets": [
+        "CASTLE",
+        "TOWER",
+        "MOAT",
+        "GATE",
+        "WOODEN"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Ancient Egyptian scribes wrote official royal decrees on papyrus scrolls using carved stone hieroglyphics.",
+      "targets": [
+        "SCRIBE",
+        "ROYAL",
+        "DECREE",
+        "SCROLL",
+        "STONE"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Greek philosophers gathered in the marble agora to debate democratic law, civic ethics, and human virtue.",
+      "targets": [
+        "MARBLE",
+        "AGORA",
+        "DEBATE",
+        "CIVIC",
+        "VIRTUE"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Viking longships crossed stormy northern seas to trade silver bullion and furs in distant harbor markets.",
+      "targets": [
+        "STORM",
+        "TRADE",
+        "SILVER",
+        "HARBOR",
+        "MARKET"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "The Renaissance inspired brilliant oil painters, bronze sculptors, and innovative clockwork architects in Florence.",
+      "targets": [
+        "BRONZE",
+        "CLOCK",
+        "OIL",
+        "FLORENCE",
+        "PAINTER"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Steam locomotives transformed inland continental commerce during the dramatic nineteenth century industrial era.",
+      "targets": [
+        "STEAM",
+        "COMMERCE",
+        "ERA",
+        "DRAMA",
+        "INLAND"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "The Magna Carta established formal limits on royal monarch authority under written English common law.",
+      "targets": [
+        "CARTA",
+        "ROYAL",
+        "LIMIT",
+        "LAW",
+        "AUTHOR"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Courageous explorers sailed tall wooden caravels past uncharted rocky capes into vast southern oceans.",
+      "targets": [
+        "SAIL",
+        "WOODEN",
+        "CAPE",
+        "VAST",
+        "OCEAN"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Bronze Age artisans smelted tin with raw copper ore to forge durable tools, spear heads, and shields.",
+      "targets": [
+        "BRONZE",
+        "COPPER",
+        "FORGE",
+        "TOOL",
+        "SHIELD"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "Ancient Mesopotamian builders erected towering mud brick ziggurats beside the fertile Euphrates river.",
+      "targets": [
+        "BRICK",
+        "TOWER",
+        "RIVER",
+        "MUD",
+        "FERTILE"
+      ]
+    },
+    {
+      "topic": "History",
+      "text": "The invention of the movable metal type printing press spread classical literacy across European cities.",
+      "targets": [
+        "METAL",
+        "TYPE",
+        "PRESS",
+        "PRINT",
+        "SPREAD"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Arctic polar bears roam across floating sea ice floes while hunting seals in the freezing northern ocean.",
+      "targets": [
+        "BEAR",
+        "ROAM",
+        "ICE",
+        "SEAL",
+        "OCEAN"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Colorful coral reef clownfish hide among stinging sea anemone tentacles to evade hungry marine barracuda predators.",
+      "targets": [
+        "CORAL",
+        "REEF",
+        "FISH",
+        "HIDE",
+        "TENT"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Graceful red foxes leap over fallen logs while stalking field mice through deep winter snow banks.",
+      "targets": [
+        "FOX",
+        "LEAP",
+        "LOG",
+        "MICE",
+        "SNOW"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Wild African elephants travel in close family herds across dusty savanna plains in search of fresh water.",
+      "targets": [
+        "HERD",
+        "TRAVEL",
+        "DUST",
+        "PLAIN",
+        "WATER"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Tiny ruby hummingbirds hover with rapid wing beats while drinking sweet nectar from red garden flowers.",
+      "targets": [
+        "RUBY",
+        "HOVER",
+        "WING",
+        "SWEET",
+        "FLOWER"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Clever river otters slide down muddy riverbanks and juggle smooth river pebbles between webbed front paws.",
+      "targets": [
+        "OTTER",
+        "SLIDE",
+        "PEBBLE",
+        "MUD",
+        "PAW"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Stealthy snow leopards prowl along rocky Himalayan mountain cliffs in search of agile wild horned ibex.",
+      "targets": [
+        "SNOW",
+        "PROWL",
+        "ROCK",
+        "CLIFF",
+        "WILD"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Playful bottlenose dolphins leap through turquoise ocean waves alongside migrating humpback whale pods.",
+      "targets": [
+        "WAVE",
+        "LEAP",
+        "POD",
+        "WHALE",
+        "OCEAN"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Nocturnal barn owls fly with silent feathers through dark woods while hunting small woodland voles.",
+      "targets": [
+        "OWL",
+        "SILENT",
+        "WOOD",
+        "HUNT",
+        "VOLE"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Striped Bengal tigers stalk prey silently through dense green jungle bamboo groves beside muddy mangrove pools.",
+      "targets": [
+        "TIGER",
+        "STALK",
+        "JUNGLE",
+        "BAMBOO",
+        "POOL"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Giant sea turtles swim thousands of miles across tropical oceans to lay eggs on warm sandy beaches.",
+      "targets": [
+        "TURTLE",
+        "SWIM",
+        "TROPICAL",
+        "SAND",
+        "BEACH"
+      ]
+    },
+    {
+      "topic": "Animals",
+      "text": "Busy brown beavers construct sturdy wooden stick dams across forest streams to create peaceful pond lodges.",
+      "targets": [
+        "BEAVER",
+        "STICK",
+        "DAM",
+        "STREAM",
+        "POND"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Steam whistles echo over the wide Mississippi river as paddle steamers carry cargo past historic river docks.",
+      "targets": [
+        "STEAM",
+        "RIVER",
+        "CARGO",
+        "DOCK",
+        "ECHO"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Neon signs glow along old Route 66 as vintage muscle cars cruise past classic roadside burger diners.",
+      "targets": [
+        "NEON",
+        "SIGN",
+        "ROUTE",
+        "CRUISE",
+        "DINER"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Cowboys herd cattle across sweeping prairie pastures beneath the wide open blue sky of west Texas.",
+      "targets": [
+        "COWBOY",
+        "HERD",
+        "PRAIRIE",
+        "BLUE",
+        "TEXAS"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "The brass liberty bell stands in Philadelphia as an enduring symbol of American freedom and independence.",
+      "targets": [
+        "BRASS",
+        "BELL",
+        "STAND",
+        "SYMBOL",
+        "FREEDOM"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Jazz musicians play trumpet melodies in New Orleans French Quarter courtyards under warm southern moonlight.",
+      "targets": [
+        "JAZZ",
+        "TRUMPET",
+        "COURT",
+        "WARM",
+        "MOON"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Fans cheer at historic baseball ballparks on warm summer afternoons while eating hot dogs and peanuts.",
+      "targets": [
+        "CHEER",
+        "BALL",
+        "SUMMER",
+        "DOG",
+        "PEANUT"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Golden wheat fields wave in the breeze across the Great Plains beneath towering white grain silos.",
+      "targets": [
+        "WHEAT",
+        "FIELD",
+        "BREEZE",
+        "PLAIN",
+        "GRAIN"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Families gather at county fairs to taste homemade apple pie, ride giant ferris wheels, and watch horse races.",
+      "targets": [
+        "FAIR",
+        "APPLE",
+        "PIE",
+        "RIDE",
+        "WHEEL"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Tall redwood trees shade scenic coastal highway bridges where waves crash against rocky California shores.",
+      "targets": [
+        "SHADE",
+        "SCENIC",
+        "BRIDGE",
+        "WAVE",
+        "SHORE"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Campers roast sweet marshmallows around crackling campfires under starry mountain skies in Yosemite national park.",
+      "targets": [
+        "ROAST",
+        "SWEET",
+        "FIRE",
+        "STAR",
+        "PARK"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Harvest celebrations feature colorful patchwork quilts, fresh cider barrels, and sweet pumpkin pie baking.",
+      "targets": [
+        "QUILT",
+        "CIDER",
+        "BARREL",
+        "SWEET",
+        "PIE"
+      ]
+    },
+    {
+      "topic": "Americana",
+      "text": "Freight trains rumble across tall iron trestles carrying Midwest corn harvest to busy seaport grain elevators.",
+      "targets": [
+        "TRAIN",
+        "IRON",
+        "CORN",
+        "PORT",
+        "GRAIN"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Gondolas glide through Venice canals beneath ancient stone bridges while church bells ring across the lagoon.",
+      "targets": [
+        "GLIDE",
+        "CANAL",
+        "STONE",
+        "BRIDGE",
+        "BELL"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Parisian cafes serve fresh butter croissants and hot espresso coffee beside cobblestone street sidewalks.",
+      "targets": [
+        "CAFE",
+        "BUTTER",
+        "COFFEE",
+        "STREET",
+        "SIDE"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Snowy Swiss alpine villages feature wooden chalets nestled beneath dramatic peak summits and evergreen firs.",
+      "targets": [
+        "SWISS",
+        "ALPINE",
+        "WOODEN",
+        "PEAK",
+        "EVERGREEN"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "The majestic Colosseum in Rome showcases classical Roman arches, gladiator gates, and travertine stone pillars.",
+      "targets": [
+        "ROME",
+        "ARCH",
+        "GATE",
+        "STONE",
+        "PILLAR"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Norwegian fjords cut through towering coastal cliffs where cold waterfalls plunge into mirror calm blue seas.",
+      "targets": [
+        "FJORD",
+        "CLIFF",
+        "WATER",
+        "CALM",
+        "BLUE"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Classical symphony orchestras perform Mozart sonatas with violins and cellos in historic Vienna concert halls.",
+      "targets": [
+        "SONATA",
+        "VIOLIN",
+        "CELLO",
+        "HALL",
+        "VIENNA"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Dutch windmills turn beside colorful tulip flower fields along quiet country bicycle canal paths.",
+      "targets": [
+        "WINDMILL",
+        "TULIP",
+        "FIELD",
+        "CANAL",
+        "PATH"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Spanish dancers perform spirited flamenco rhythms in Seville courtyards with acoustic guitars and castanets.",
+      "targets": [
+        "DANCE",
+        "COURT",
+        "GUITAR",
+        "RHYTHM",
+        "SPIRIT"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Ancient Greek marble temples crown the rocky Acropolis hill overlooking the sunlit Aegean sea.",
+      "targets": [
+        "TEMPLE",
+        "MARBLE",
+        "HILL",
+        "SEA",
+        "ROCK"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Gothic stone cathedrals feature vibrant stained glass windows that illuminate quiet sacred choir chapels.",
+      "targets": [
+        "STONE",
+        "GLASS",
+        "WINDOW",
+        "CHOIR",
+        "CHAPEL"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Olive groves and sunlit vineyards carpet Tuscan hills where traditional stone farmhouses produce rich olive oil.",
+      "targets": [
+        "OLIVE",
+        "GROVE",
+        "HILL",
+        "STONE",
+        "OIL"
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "text": "Historic medieval market plazas in Prague feature astronomical clock towers and artisan crystal glass shops.",
+      "targets": [
+        "MARKET",
+        "PLAZA",
+        "CLOCK",
+        "TOWER",
+        "GLASS"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Pink cherry blossom petals drift across quiet Kyoto temple gardens beside clear koi fish reflection ponds.",
+      "targets": [
+        "CHERRY",
+        "TEMPLE",
+        "GARDEN",
+        "KOI",
+        "POND"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "The Great Wall stretches across rugged mountain ridges guarding ancient northern frontier territory.",
+      "targets": [
+        "WALL",
+        "RUGGED",
+        "RIDGE",
+        "GUARD",
+        "FRONTIER"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Terraced emerald rice paddies climb misty tropical mountainsides in Bali under warm equatorial morning rain.",
+      "targets": [
+        "RICE",
+        "MISTY",
+        "RAIN",
+        "TROPICAL",
+        "CLIMB"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Traditional wooden junks sail past towering limestone karst islands in quiet emerald ocean bays.",
+      "targets": [
+        "SAIL",
+        "WOODEN",
+        "ISLAND",
+        "OCEAN",
+        "BAY"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Aroma of steamed jasmine tea and savory dumplings fills vibrant night market stalls in Taipei.",
+      "targets": [
+        "STEAM",
+        "TEA",
+        "MARKET",
+        "STALL",
+        "SAVOR"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Shining golden pagodas rise above lush tropical riverbanks where Buddhist monks chant evening prayers.",
+      "targets": [
+        "PAGODA",
+        "GOLDEN",
+        "RIVER",
+        "PRAYER",
+        "CHANT"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Giant coral atolls in the South Pacific shelter tropical clownfish, sea turtles, and giant clam shells.",
+      "targets": [
+        "CORAL",
+        "ATOLL",
+        "TURTLE",
+        "CLAM",
+        "SHELL"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Artisans weave fine silk fabrics with intricate embroidery patterns using traditional wooden hand looms.",
+      "targets": [
+        "WEAVE",
+        "SILK",
+        "FABRIC",
+        "WOODEN",
+        "LOOM"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Snowy Mount Fuji reflects upon the still waters of lake Kawaguchi during peaceful autumn morning twilight.",
+      "targets": [
+        "SNOW",
+        "MOUNT",
+        "LAKE",
+        "WATER",
+        "TWILIGHT"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Bamboo forests whisper in the breeze as red crowned cranes dance along marshy river wetlands.",
+      "targets": [
+        "BAMBOO",
+        "FOREST",
+        "BREEZE",
+        "CRANE",
+        "DANCE"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Polynesian voyagers navigated across the open Pacific ocean using stars, ocean swells, and sea birds.",
+      "targets": [
+        "STAR",
+        "OCEAN",
+        "SWELL",
+        "BIRD",
+        "OPEN"
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "text": "Ceramic masters throw delicate porcelain bowls decorated with cobalt blue landscape paintings.",
+      "targets": [
+        "CERAMIC",
+        "BOWL",
+        "BLUE",
+        "PAINT",
+        "COBALT"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Golden lions rest under the shade of flat acacia trees across the vast sunlit Serengeti savanna plain.",
+      "targets": [
+        "LION",
+        "REST",
+        "SHADE",
+        "ACACIA",
+        "PLAIN"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Ancient massive baobab trees store precious rainwater inside giant trunks across the dry savanna bush.",
+      "targets": [
+        "BAOBAB",
+        "TREE",
+        "RAIN",
+        "GIANT",
+        "TRUNK"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Great herds of wildebeest migrate across the muddy Mara river while crocodiles wait in the deep current.",
+      "targets": [
+        "HERD",
+        "RIVER",
+        "WAIT",
+        "DEEP",
+        "CURRENT"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Tall giraffes graze on thorny acacia leaves against the glowing red horizon of an African sunset.",
+      "targets": [
+        "GRAZE",
+        "ACACIA",
+        "HORIZON",
+        "RED",
+        "SUNSET"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "The mighty Zambezi river plunges into a deep gorge creating the thundering mist of Victoria Falls.",
+      "targets": [
+        "RIVER",
+        "GORGE",
+        "MIST",
+        "FALL",
+        "DEEP"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Spotted cheetahs sprint across open grasslands reaching incredible speed while chasing nimble gazelles.",
+      "targets": [
+        "SPRINT",
+        "OPEN",
+        "SPEED",
+        "NIMBLE",
+        "GRASS"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Snow crowned Mount Kilimanjaro towers above elephant herds roaming across the green Amboseli plains.",
+      "targets": [
+        "SNOW",
+        "MOUNT",
+        "TOWER",
+        "HERD",
+        "ROAM"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Pink flamingos gather by the thousands in shallow alkaline soda lakes reflecting the bright blue sky.",
+      "targets": [
+        "FLAMINGO",
+        "LAKE",
+        "SHALLOW",
+        "BLUE",
+        "SKY"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Traditional wooden dhow boats with white triangular sails cruise along the spice island shores of Zanzibar.",
+      "targets": [
+        "BOAT",
+        "SAIL",
+        "CRUISE",
+        "SPICE",
+        "SHORE"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Campers gather around evening bush fires listening to rhythmic tribal drum beats beneath starry southern constellations.",
+      "targets": [
+        "FIRE",
+        "DRUM",
+        "BEAT",
+        "STAR",
+        "BUSH"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Hippos bathe in muddy river pools during hot midday hours while oxpecker birds peck insects from their backs.",
+      "targets": [
+        "HIPPO",
+        "MUD",
+        "POOL",
+        "BIRD",
+        "HOT"
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "text": "Striped zebras graze together on sweet savanna grass while watching for stealthy leopards on the ridge.",
+      "targets": [
+        "ZEBRA",
+        "GRAZE",
+        "SWEET",
+        "GRASS",
+        "RIDGE"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "The ancient stone citadel of Machu Picchu rests high upon misty Andean mountain peaks above the river valley.",
+      "targets": [
+        "STONE",
+        "HIGH",
+        "MISTY",
+        "PEAK",
+        "VALLEY"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "The dense Amazon rainforest shelters vibrant scarlet macaws, howler monkeys, and emerald tree boas.",
+      "targets": [
+        "DENSE",
+        "RAIN",
+        "MONKEY",
+        "TREE",
+        "FOREST"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Passionate tango dancers move gracefully across dimly lit Buenos Aires dance halls to accordion music.",
+      "targets": [
+        "TANGO",
+        "DANCE",
+        "HALL",
+        "MUSIC",
+        "MOVE"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Thundering Iguazu waterfalls crash into the churning gorge surrounded by lush subtropical tropical jungle greenery.",
+      "targets": [
+        "FALL",
+        "GORGE",
+        "LUSH",
+        "JUNGLE",
+        "GREEN"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Mayan stone pyramids rise above green jungle canopies on the sunlit Yucatan peninsula.",
+      "targets": [
+        "STONE",
+        "PYRAMID",
+        "RISE",
+        "JUNGLE",
+        "GREEN"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Colorful colonial plazas in Cartagena feature wooden flower balconies and bright yellow church towers.",
+      "targets": [
+        "PLAZA",
+        "FLOWER",
+        "YELLOW",
+        "TOWER",
+        "WOODEN"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Llamas graze on tough mountain grass across high Andean plateaus beneath snow capped volcanic peaks.",
+      "targets": [
+        "LLAMA",
+        "GRAZE",
+        "GRASS",
+        "SNOW",
+        "PEAK"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Artisans harvest sweet cacao pods and roast aromatic coffee beans on misty Colombian mountain farms.",
+      "targets": [
+        "SWEET",
+        "CACAO",
+        "ROAST",
+        "COFFEE",
+        "FARM"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Samba drummers lead joyful Carnival parades through the sun drenched coastal streets of Rio de Janeiro.",
+      "targets": [
+        "SAMBA",
+        "DRUM",
+        "LEAD",
+        "COAST",
+        "STREET"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Turquoise Caribbean waves lap against white sandy coral beaches shaded by swaying coconut palm trees.",
+      "targets": [
+        "WAVE",
+        "SAND",
+        "CORAL",
+        "BEACH",
+        "PALM"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Giant tortoises slowly roam across volcanic lava fields on the remote Pacific Galapagos islands.",
+      "targets": [
+        "GIANT",
+        "ROAM",
+        "LAVA",
+        "FIELD",
+        "ISLAND"
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "text": "Traditional woven alpaca blankets display bright geometric textile patterns dyed with natural berry colors.",
+      "targets": [
+        "ALPAC",
+        "BRIGHT",
+        "PATTERN",
+        "BERRY",
+        "COLOR"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Caravans of two humped camels carry precious bales of Chinese silk across vast golden desert dunes.",
+      "targets": [
+        "CAMEL",
+        "SILK",
+        "GOLDEN",
+        "DESERT",
+        "DUNE"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "The busy bazaars of Samarkand overflow with turquoise tiles, woven Persian rugs, and aromatic spices.",
+      "targets": [
+        "BAZAAR",
+        "TILE",
+        "RUG",
+        "SPICE",
+        "WOVEN"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "A refreshing green desert oasis provides cool spring water and sweet date palms for weary desert travelers.",
+      "targets": [
+        "OASIS",
+        "GREEN",
+        "SPRING",
+        "WATER",
+        "PALM"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Traders weighed raw golden bullion and silver coins on bronze balances to exchange goods along the trail.",
+      "targets": [
+        "GOLDEN",
+        "SILVER",
+        "COIN",
+        "BRONZE",
+        "TRAIL"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Clay ovens bake hot sesame flatbread while merchants drink spiced black tea in desert caravanserais.",
+      "targets": [
+        "CLAY",
+        "OVEN",
+        "BREAD",
+        "SPICE",
+        "TEA"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Blue glazed ceramic tiles adorn majestic mosque domes and towering minarets in ancient Isfahan.",
+      "targets": [
+        "BLUE",
+        "TILE",
+        "DOME",
+        "TOWER",
+        "ANCIENT"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Nomadic shepherds pitch felt yurt tents on the high mountain steppe beneath starry Asian skies.",
+      "targets": [
+        "FELT",
+        "YURT",
+        "TENT",
+        "STEPPE",
+        "STAR"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Merchants bartered precious saffron threads and dried ruby pomegranates at crossroad mountain markets.",
+      "targets": [
+        "SAFFRON",
+        "THREAD",
+        "RUBY",
+        "MARKET",
+        "PRECIOUS"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Ancient fortress walls built of dried mud brick guard mountain passes against sudden desert sandstorms.",
+      "targets": [
+        "WALL",
+        "MUD",
+        "BRICK",
+        "GUARD",
+        "PASS"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Skilled weavers spin pure wool and raw silk threads on wooden spindles beside calm oasis springs.",
+      "targets": [
+        "WOOL",
+        "SILK",
+        "THREAD",
+        "WOODEN",
+        "SPRING"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Dusty mountain passes cut through rugged snowy Pamir peaks connecting eastern empires with the western world.",
+      "targets": [
+        "DUST",
+        "PASS",
+        "PEAK",
+        "EMPIRE",
+        "WORLD"
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "text": "Travelers rested in cool stone courtyards listening to water fountains trickle into marble basins.",
+      "targets": [
+        "COOL",
+        "STONE",
+        "COURT",
+        "WATER",
+        "MARBLE"
+      ]
     }
   ]
 }

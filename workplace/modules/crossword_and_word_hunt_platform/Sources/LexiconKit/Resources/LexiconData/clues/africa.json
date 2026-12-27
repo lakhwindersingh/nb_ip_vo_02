@@ -114,6 +114,618 @@
       "straightClue": "Resonant gourd-backed African lamellaphone keyboard",
       "crypticClue": "Plucked steel-key folk instrument (5)",
       "category": "Africa & Safari"
+    },
+    {
+      "answer": "AMULET",
+      "straightClue": "Ornament or piece of jewelry thought to give protection against evil",
+      "crypticClue": "Beaded leather pendant shielding against misfortune (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "BABOON",
+      "straightClue": "Large gregarious Old World monkey with long doglike snout",
+      "crypticClue": "Troop-dwelling primate with doglike muzzle and cheek (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "BAZAAR",
+      "straightClue": "Market in a Middle Eastern or North African country",
+      "crypticClue": "Labyrinthine souk bustling with spices and rugs (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "BOMA",
+      "straightClue": "Enclosure for livestock or travelers camp made of thorn bushes",
+      "crypticClue": "Thorn fence fortification guarding village herds (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CALABASH",
+      "straightClue": "Vine cultivated for its fruit, which is dried and used as a bottle or bowl",
+      "crypticClue": "Hollowed dried gourd used as water jug or bowl (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CAMEL",
+      "straightClue": "Large long-necked ungulate with one or two humps traversing the Sahara",
+      "crypticClue": "Ships of the desert carrying salt across dunes (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CANOPY",
+      "straightClue": "Layer of forest treetops sheltering rain forest wildlife in the Congo",
+      "crypticClue": "Upper green foliage roof sheltering primates (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CARAVAN",
+      "straightClue": "Group of people, especially traders, traveling together across desert",
+      "crypticClue": "Traders leading pack camels across sandy dunes (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CHEETAH",
+      "straightClue": "Large slender spotted cat, fastest land mammal on African savannah",
+      "crypticClue": "Spotted speed king accelerating across flat plains (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CHIEFTAIN",
+      "straightClue": "Leader of a village, clan, or historic tribal council",
+      "crypticClue": "Traditional elder bearing beaded staff of authority (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "COPPER",
+      "straightClue": "Reddish-brown metal heavily mined in the central African belt",
+      "crypticClue": "Reddish malleable metal mined in Katanga belt (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "COWRIE",
+      "straightClue": "Small shiny porcelain-like shell used historically as currency in Africa",
+      "crypticClue": "Polished speckled sea shell used as historic money (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CRATER",
+      "straightClue": "Large bowl-shaped cavity, such as Ngorongoro caldera",
+      "crypticClue": "Massive volcanic caldera sheltering rich wildlife (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CROCODILE",
+      "straightClue": "Large predatory semiaquatic reptile with armored skin and long jaws",
+      "crypticClue": "Armored river reptile lurking beneath muddy waters (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "DESERT",
+      "straightClue": "Dry, barren area of land, such as the vast Sahara or Kalahari",
+      "crypticClue": "Arid expanse of shifting dunes under blazing sun (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "DJEMBE",
+      "straightClue": "Rope-tuned skin-covered goblet drum played with bare hands",
+      "crypticClue": "Goblet-shaped wooden hand drum beating rhythms (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "DUNES",
+      "straightClue": "Mounds or ridges of sand formed by the wind in the desert",
+      "crypticClue": "Wind-sculpted sand ridges rippling across Sahara (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "EBONY",
+      "straightClue": "Heavy, hard, dark, dense wood used for fine furniture and carvings",
+      "crypticClue": "Deep black tropical hardwood prized by sculptors (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "ELEPHANT",
+      "straightClue": "Very large herbivorous mammal with trunk and tusks roaming the bush",
+      "crypticClue": "Majestic matriarch leading herd to watering holes (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "EMERALD",
+      "straightClue": "Bright green precious stone found in African mineral mines",
+      "crypticClue": "Vivid green gemstone unearthed in southern crags (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "GAZELLE",
+      "straightClue": "Small slender antelope bounding across the open plains",
+      "crypticClue": "Nimble fawn-colored antelope leaping over grass (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "GIRAFFE",
+      "straightClue": "Tall African mammal with very long neck and spotted coat",
+      "crypticClue": "Gentle long-necked browser reaching thorn tops (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "GORILLA",
+      "straightClue": "Powerfully built great ape native to African mountain forests",
+      "crypticClue": "Misty mountain primate beating proud silver chest (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "HERD",
+      "straightClue": "Large group of animals, especially hoofed mammals, living together",
+      "crypticClue": "Thundering sea of migrating wildebeest and zebra (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "HIPPO",
+      "straightClue": "Large thick-skinned semiaquatic African mammal in muddy rivers",
+      "crypticClue": "Heavyweight river dweller yawning with mighty jaws (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "HORNBILL",
+      "straightClue": "Bird with large curved bill topped by a casque, found in Africa",
+      "crypticClue": "Large forest bird with hollow casque atop bill (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "HYENA",
+      "straightClue": "Carnivorous mammal with powerful bone-cracking jaws",
+      "crypticClue": "Nocturnal savannah pack hunter with laughing howl (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "IBIS",
+      "straightClue": "Wading bird with long downcurved bill sacred along the Nile",
+      "crypticClue": "Curved-bill marsh bird honored in ancient tombs (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "JACKAL",
+      "straightClue": "Slender wild dog of Africa hunting small prey and scavenging",
+      "crypticClue": "Wily savannah canid patrolling the twilight brush (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "KALAHARI",
+      "straightClue": "Large semi-arid sandy savannah in Southern Africa",
+      "crypticClue": "Red-sanded southern basin home to desert wildlife (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "KORA",
+      "straightClue": "Stringed instrument of West Africa with gourd resonator and harp-lute build",
+      "crypticClue": "Gourd-bodied harp played by West African griots (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "KUDU",
+      "straightClue": "African antelope with long spiral horns and white stripes on body",
+      "crypticClue": "Majestic antelope bearing spectacular corkscrew horns (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "LAGOON",
+      "straightClue": "Stretch of salt water separated from sea, common along Gulf of Guinea",
+      "crypticClue": "Coastal saltwater inlet fringed with mangrove roots (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "LEOPARD",
+      "straightClue": "Large spotted solitary cat that caches prey in trees",
+      "crypticClue": "Spotted predator resting on high acacia limbs (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MAMBA",
+      "straightClue": "Fast-moving, highly venomous African snake, such as black mamba",
+      "crypticClue": "Lethal fast-moving serpent striking from branches (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MEERKAT",
+      "straightClue": "Small southern African mongoose standing sentinel on hind legs",
+      "crypticClue": "Watchful burrower scanning the skies for hawks (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MINARET",
+      "straightClue": "Slender tower of a mosque from which call to prayer is sounded",
+      "crypticClue": "Rising architectural tower overlooking desert souks (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MIRAGE",
+      "straightClue": "Optical illusion caused by atmospheric conditions in hot deserts",
+      "crypticClue": "Shimmering illusion of water across blazing heat (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MONARCH",
+      "straightClue": "Sovereign ruler, historically leading great African empires",
+      "crypticClue": "Ruler of historic kingdoms like Mali and Songhai (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MOSAIC",
+      "straightClue": "Decorative pattern fashioned from stone tiles found in Roman Africa",
+      "crypticClue": "Intricate tiled floors preserved in Carthage ruins (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "OKAPI",
+      "straightClue": "Forest-dwelling ruminant related to the giraffe with striped hindquarters",
+      "crypticClue": "Shy rainforest herbivore with zebra-like legs (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "ORYX",
+      "straightClue": "Large antelope with long straight horns adapted to arid desert life",
+      "crypticClue": "Long-horned desert antelope surviving without water (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "OSTRICH",
+      "straightClue": "Flightless swift-running African bird with long neck and powerful legs",
+      "crypticClue": "Feathered giant sprinting at highway speeds (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "PALM",
+      "straightClue": "Unbranched evergreen tree with crown of long feathered leaves",
+      "crypticClue": "Date-bearing desert tree leaning over cool springs (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "PAPYRUS",
+      "straightClue": "Aquatic plant with tall stems pressed into ancient writing sheets",
+      "crypticClue": "Tall river reed pressed into early writing sheets (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "PYRAMID",
+      "straightClue": "Monumental stone tomb with four triangular sides in Egypt and Sudan",
+      "crypticClue": "Limestone monumental tomb aligned with desert stars (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "RAINBOW",
+      "straightClue": "Arch of colors formed in sky, famous over Victoria Falls mist",
+      "crypticClue": "Prismatic arch rising above roaring waterfall mist (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "RAVINE",
+      "straightClue": "Deep, narrow gorge with steep sides carved by seasonal torrents",
+      "crypticClue": "Steep rock canyon cut by rushing seasonal floods (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "REED",
+      "straightClue": "Tall, slender-leaved plant of the grass family growing in water",
+      "crypticClue": "Flexible marsh grass woven into durable mats (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "RIVER",
+      "straightClue": "Large natural stream of water flowing in a channel, like the Congo",
+      "crypticClue": "Mighty waterway carving through deep equatorial forests (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SAVANNAH",
+      "straightClue": "Grassy plain in tropical and subtropical regions with few trees",
+      "crypticClue": "Expansive golden grasslands dotted with flat-topped trees (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SCARAB",
+      "straightClue": "Large dung beetle treated as a symbol of rebirth in ancient Egypt",
+      "crypticClue": "Sacred jewel-like beetle revered by pharaohs (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SERENGETI",
+      "straightClue": "Vast ecosystem in east-central Africa famous for animal migration",
+      "crypticClue": "Endless plains hosting the great annual migration (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SHIELD",
+      "straightClue": "Broad piece of defensive armor, historically made of cowhide by Zulus",
+      "crypticClue": "Oval ox-hide defense carried by Zulu impis (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SPHINX",
+      "straightClue": "Mythical creature with head of a human and body of a lion in Egypt",
+      "crypticClue": "Colossal limestone guardian with lion body and human face (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SPRINGBOK",
+      "straightClue": "Graceful southwestern African antelope that leaps into the air",
+      "crypticClue": "National leaping gazelle bounding high over veld (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SUNDIAL",
+      "straightClue": "Instrument showing the time by the shadow of a pointer",
+      "crypticClue": "Shadow-casting stone clock aligned with desert sun (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SULTAN",
+      "straightClue": "Muslim sovereign or noble ruler of historical coastal realms",
+      "crypticClue": "Sovereign palace ruler of historical Zanzibar (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "TALISMAN",
+      "straightClue": "Object, typically an inscribed ring or stone, thought to have magic powers",
+      "crypticClue": "Inscribed charm carried for protection and fortune (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "TAMARIND",
+      "straightClue": "Sticky brown acidic pulp from pod of tropical tree, used in cooking",
+      "crypticClue": "Sour-sweet pod pulp used to season stews (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "TERMITES",
+      "straightClue": "Small pale soft-bodied social insects building towering dirt mounds",
+      "crypticClue": "Colony builders raising cathedral mounds of clay (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "TOMB",
+      "straightClue": "Large vault for burying the dead, cut into rock in Valley of Kings",
+      "crypticClue": "Underground royal vault carved into desert cliffs (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "VALLEY",
+      "straightClue": "Low area of land between hills, like the Great Rift Valley",
+      "crypticClue": "Continental geological trench running south (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "VELD",
+      "straightClue": "Open, uncultivated country or grassland in southern Africa",
+      "crypticClue": "Rolling brush-covered plateau of southern Africa (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "VILLAGE",
+      "straightClue": "Group of houses and associated buildings, larger than a hamlet",
+      "crypticClue": "Cluster of thatched round huts circled by kraal (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "VIPER",
+      "straightClue": "Venomous snake with large fangs, such as the horned or puff adder",
+      "crypticClue": "Lethal camouflaged serpent striking from sands (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "VULTURE",
+      "straightClue": "Large bird of prey with naked head feeding on carrion",
+      "crypticClue": "Scavenging thermal soarer cleaning savannah bone (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "WARTHOG",
+      "straightClue": "African wild pig with four large tusks and warty facial bumps",
+      "crypticClue": "Mane-crested wild swine trotting with tail upright (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "WATERHOLE",
+      "straightClue": "Depression in the ground where water collects, oasis for game",
+      "crypticClue": "Vital wilderness pool where thirsty herds gather (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "WEAVER",
+      "straightClue": "Small tropical bird constructing elaborate woven hanging nests",
+      "crypticClue": "Clever songbird weaving intricate hanging grass nests (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "WILDEBEEST",
+      "straightClue": "Large African antelope with curved horns and dark mane, also called gnu",
+      "crypticClue": "Bearded migratory grazer crossing crocodile rivers (10)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "ZULU",
+      "straightClue": "Member of a South African people traditionally noted for military prowess",
+      "crypticClue": "Proud southern nation celebrated for courage and craft (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "BONGO",
+      "straightClue": "Large forest antelope with reddish-brown coat and white vertical stripes",
+      "crypticClue": "Elusive striped forest antelope with lyre horns (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CARACAL",
+      "straightClue": "Long-legged wild cat with black-tufted ears and reddish-gold coat",
+      "crypticClue": "Tufted-eared desert lynx leaping to catch birds (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CHAMELEON",
+      "straightClue": "Lizard capable of changing skin color with independently mobile eyes",
+      "crypticClue": "Slow-stalking reptile with long projectile tongue (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CUB",
+      "straightClue": "Young of a fox, bear, lion, or other carnivorous mammal",
+      "crypticClue": "Playful young lion nursing under mother's care (3)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "FANGS",
+      "straightClue": "Long, sharp canine teeth of carnivorous animals or venomous snakes",
+      "crypticClue": "Serrated venom injectors of strike-ready serpents (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "FOSSIL",
+      "straightClue": "Remains or impression of prehistoric plant or animal in rock, like Olduvai",
+      "crypticClue": "Ancient hominid bone preserved in Rift Valley shale (6)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "GNU",
+      "straightClue": "Another name for the wildebeest, large African antelope",
+      "crypticClue": "Ox-like antelope making epic migratory crossings (3)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "LODGE",
+      "straightClue": "Hotel or resort in a national park or game reserve",
+      "crypticClue": "Thatched safari hotel overlooking wildlife plains (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "PRIDE",
+      "straightClue": "Group of lions forming a social unit",
+      "crypticClue": "Family troop of lions resting together at dusk (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SPEAR",
+      "straightClue": "Long weapon with pointed head used by traditional warriors",
+      "crypticClue": "Iron-tipped wooden shaft carried by Masai hunters (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "SOUK",
+      "straightClue": "Arab market or marketplace in North African cities",
+      "crypticClue": "Bustling covered alleyways laden with spices (4)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "TUSKS",
+      "straightClue": "Long pointed teeth, especially those protruding from elephant snout",
+      "crypticClue": "Elongated ivory incisors used for digging roots (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MASAI",
+      "straightClue": "Pastoral people of Kenya and Tanzania known for red shuka robes",
+      "crypticClue": "Cattle-herding warriors wearing beaded jewelry (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "VELDT",
+      "straightClue": "Variant spelling of open uncultivated grassland in southern Africa",
+      "crypticClue": "Rolling grassy expanse under vast southern skies (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "KRAAL",
+      "straightClue": "Traditional African village of huts enclosed by a fence",
+      "crypticClue": "Circular stockade protecting cattle and homes (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "KOPJE",
+      "straightClue": "Small hill rising from the African veld",
+      "crypticClue": "Rocky granite outcrop where lions survey plains (5)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "AASVOGEL",
+      "straightClue": "South African vulture feeding on plains carrion",
+      "crypticClue": "Southern scavenging vulture scanning the veld (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "BUSHVELD",
+      "straightClue": "Subtropical woodland ecoregion of southern Africa",
+      "crypticClue": "Thorny savanna woodland rich in game animals (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CASSAVA",
+      "straightClue": "Starchy tuberous root of tropical tree, staple food",
+      "crypticClue": "Hardy drought-resistant root ground into flour (7)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "DROMEDARY",
+      "straightClue": "One-humped Arabian camel used across the Sahara",
+      "crypticClue": "Single-humped desert camel racing over dunes (9)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "MANDRILL",
+      "straightClue": "Large West African baboon with brightly colored face",
+      "crypticClue": "Blue and scarlet-faced rain forest primate (8)",
+      "category": "Africa & Safari"
+    },
+    {
+      "answer": "CAIRO",
+      "straightClue": "Sprawling Egyptian capital set on the Nile River",
+      "crypticClue": "City of a thousand minarets near pyramids (5)",
+      "category": "Africa"
+    },
+    {
+      "answer": "NIGER",
+      "straightClue": "Principal river of West Africa with a distinctive boomerang crescent",
+      "crypticClue": "Great crescent waterway flowing south (5)",
+      "category": "Africa"
+    },
+    {
+      "answer": "CONGO",
+      "straightClue": "Deepest river in the world flowing through Central African rainforest",
+      "crypticClue": "Mighty rainforest river rushing to ocean (5)",
+      "category": "Africa"
+    },
+    {
+      "answer": "LOME",
+      "straightClue": "Coastal capital city of Togo on the Gulf of Guinea",
+      "crypticClue": "West African port by Atlantic surf (4)",
+      "category": "Africa"
+    },
+    {
+      "answer": "CHAD",
+      "straightClue": "Large shallow endorheic lake in the Sahel region",
+      "crypticClue": "Central basin oasis bordered by dunes (4)",
+      "category": "Africa"
+    },
+    {
+      "answer": "LIONESS",
+      "straightClue": "Female lion that typically does the hunting for pride",
+      "crypticClue": "Majestic hunter stalking across golden grasslands (7)",
+      "category": "Animals"
+    },
+    {
+      "answer": "VALE",
+      "straightClue": "Valley often used in poetic or pastoral contexts",
+      "crypticClue": "Verdant hollow between rising rift valley escarpments (4)",
+      "category": "Africa"
+    },
+    {
+      "answer": "RIFT",
+      "straightClue": "Linear zone where lithosphere is being pulled apart",
+      "crypticClue": "Continental split cradling deep freshwater lakes (4)",
+      "category": "Africa"
+    },
+    {
+      "answer": "KILIMANJARO",
+      "straightClue": "Dormant volcano in Tanzania, highest mountain in Africa",
+      "crypticClue": "Snowcapped giant rising above equatorial plains (11)",
+      "category": "Africa"
     }
   ]
 }

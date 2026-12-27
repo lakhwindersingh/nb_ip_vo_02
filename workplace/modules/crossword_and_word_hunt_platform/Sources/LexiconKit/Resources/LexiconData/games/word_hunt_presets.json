@@ -30,6 +30,94 @@
           "BLOOM"
         ],
         "anchorWord": "COAST"
+      },
+      {
+        "theme": "Woodland Canopy",
+        "words": [
+          "ACORN",
+          "BIRCH",
+          "CEDAR",
+          "MAPLE"
+        ],
+        "anchorWord": "ACORN",
+        "themeName": "Nature Weave 4"
+      },
+      {
+        "theme": "River Current",
+        "words": [
+          "BROOK",
+          "RIVER",
+          "CANAL",
+          "DELTA"
+        ],
+        "anchorWord": "BROOK",
+        "themeName": "Nature Weave 5"
+      },
+      {
+        "theme": "Ocean Coast",
+        "words": [
+          "CORAL",
+          "TIDES",
+          "WAVES",
+          "REEFS"
+        ],
+        "anchorWord": "CORAL",
+        "themeName": "Nature Weave 6"
+      },
+      {
+        "theme": "Desert Oasis",
+        "words": [
+          "DUNES",
+          "OASIS",
+          "PALMS",
+          "SANDS"
+        ],
+        "anchorWord": "DUNES",
+        "themeName": "Nature Weave 7"
+      },
+      {
+        "theme": "Mountain Heights",
+        "words": [
+          "PEAKS",
+          "RIDGE",
+          "CLIFF",
+          "SLOPE"
+        ],
+        "anchorWord": "PEAKS",
+        "themeName": "Nature Weave 8"
+      },
+      {
+        "theme": "Rainforest Floor",
+        "words": [
+          "FERNS",
+          "FUNGI",
+          "MOSSS",
+          "LIANA"
+        ],
+        "anchorWord": "FERNS",
+        "themeName": "Nature Weave 9"
+      },
+      {
+        "theme": "Autumn Meadow",
+        "words": [
+          "BLOOM",
+          "GRASS",
+          "FLORA",
+          "PETAL"
+        ],
+        "anchorWord": "BLOOM",
+        "themeName": "Nature Weave 10"
+      },
+      {
+        "theme": "Winter Frost",
+        "words": [
+          "FROST",
+          "STORM",
+          "SLEET",
+          "CHILL"
+        ],
+        "anchorWord": "FROST",
+        "themeName": "Nature Weave 11"
       }
     ],
     "Science": [
@@ -52,6 +140,94 @@
           "SPARK"
         ],
         "anchorWord": "ENERGY"
+      },
+      {
+        "theme": "Wave Optics",
+        "words": [
+          "LIGHT",
+          "LASER",
+          "PRISM",
+          "RAYON"
+        ],
+        "anchorWord": "LIGHT",
+        "themeName": "Science Weave 3"
+      },
+      {
+        "theme": "Atomic Orbit",
+        "words": [
+          "ORBIT",
+          "DECAY",
+          "ANION",
+          "PULSE"
+        ],
+        "anchorWord": "ORBIT",
+        "themeName": "Science Weave 4"
+      },
+      {
+        "theme": "Solar System",
+        "words": [
+          "VENUS",
+          "EARTH",
+          "COMET",
+          "PLUTO"
+        ],
+        "anchorWord": "VENUS",
+        "themeName": "Science Weave 5"
+      },
+      {
+        "theme": "Lab Apparatus",
+        "words": [
+          "FLASK",
+          "GAUGE",
+          "SCALE",
+          "PROBE"
+        ],
+        "anchorWord": "FLASK",
+        "themeName": "Science Weave 6"
+      },
+      {
+        "theme": "Organic Units",
+        "words": [
+          "LIPID",
+          "AMINE",
+          "ESTER",
+          "FIBER"
+        ],
+        "anchorWord": "LIPID",
+        "themeName": "Science Weave 7"
+      },
+      {
+        "theme": "Cell Genetics",
+        "words": [
+          "GENES",
+          "CLONE",
+          "TRAIT",
+          "VIRUS"
+        ],
+        "anchorWord": "GENES",
+        "themeName": "Science Weave 8"
+      },
+      {
+        "theme": "Kinetic Energy",
+        "words": [
+          "FORCE",
+          "SPEED",
+          "DRIFT",
+          "SHOCK"
+        ],
+        "anchorWord": "FORCE",
+        "themeName": "Science Weave 9"
+      },
+      {
+        "theme": "Geology Core",
+        "words": [
+          "MAGMA",
+          "BASIN",
+          "CRUST",
+          "FAULT"
+        ],
+        "anchorWord": "MAGMA",
+        "themeName": "Science Weave 10"
       }
     ],
     "History": [
@@ -74,6 +250,94 @@
           "RELIC"
         ],
         "anchorWord": "ARCHIVE"
+      },
+      {
+        "theme": "Medieval Arms",
+        "words": [
+          "SWORD",
+          "SPEAR",
+          "LANCE",
+          "ARMOR"
+        ],
+        "anchorWord": "SWORD",
+        "themeName": "History Weave 3"
+      },
+      {
+        "theme": "Ancient Monarchs",
+        "words": [
+          "CROWN",
+          "QUEEN",
+          "REIGN",
+          "BARON"
+        ],
+        "anchorWord": "CROWN",
+        "themeName": "History Weave 4"
+      },
+      {
+        "theme": "Fortress Stone",
+        "words": [
+          "TOWER",
+          "MOATS",
+          "GATES",
+          "WALLS"
+        ],
+        "anchorWord": "TOWER",
+        "themeName": "History Weave 5"
+      },
+      {
+        "theme": "Maritime Sail",
+        "words": [
+          "PROWS",
+          "GALES",
+          "MASTS",
+          "SAILS"
+        ],
+        "anchorWord": "PROWS",
+        "themeName": "History Weave 6"
+      },
+      {
+        "theme": "Sacred Sanctuaries",
+        "words": [
+          "ALTAR",
+          "ABBEY",
+          "TOMBS",
+          "CRYPT"
+        ],
+        "anchorWord": "ALTAR",
+        "themeName": "History Weave 7"
+      },
+      {
+        "theme": "Feudal Orders",
+        "words": [
+          "LORDS",
+          "SERFS",
+          "MANOR",
+          "GUILD"
+        ],
+        "anchorWord": "LORDS",
+        "themeName": "History Weave 8"
+      },
+      {
+        "theme": "Historic Treaties",
+        "words": [
+          "PACTS",
+          "SEALS",
+          "OATHS",
+          "ORDER"
+        ],
+        "anchorWord": "PACTS",
+        "themeName": "History Weave 9"
+      },
+      {
+        "theme": "Classical Rome",
+        "words": [
+          "ROMAN",
+          "GREEK",
+          "TIBER",
+          "FORUM"
+        ],
+        "anchorWord": "ROMAN",
+        "themeName": "History Weave 10"
       }
     ],
     "Animals": [
@@ -96,6 +360,94 @@
           "EAGLE"
         ],
         "anchorWord": "HABITAT"
+      },
+      {
+        "theme": "Savannah Grazers",
+        "words": [
+          "ZEBRA",
+          "RHINO",
+          "HIPPO",
+          "BISON"
+        ],
+        "anchorWord": "ZEBRA",
+        "themeName": "Animals Weave 3"
+      },
+      {
+        "theme": "Predatory Cats",
+        "words": [
+          "LIONS",
+          "TIGER",
+          "PUMAS",
+          "LYNXE"
+        ],
+        "anchorWord": "LIONS",
+        "themeName": "Animals Weave 4"
+      },
+      {
+        "theme": "Woodland Birds",
+        "words": [
+          "EAGLE",
+          "HAWKS",
+          "RAVEN",
+          "ROBIN"
+        ],
+        "anchorWord": "EAGLE",
+        "themeName": "Animals Weave 5"
+      },
+      {
+        "theme": "Aquatic Swimmers",
+        "words": [
+          "WHALE",
+          "SHARK",
+          "TROUT",
+          "OTTER"
+        ],
+        "anchorWord": "WHALE",
+        "themeName": "Animals Weave 6"
+      },
+      {
+        "theme": "Nocturnal Hunters",
+        "words": [
+          "OWLET",
+          "VIPER",
+          "DINGO",
+          "HYENA"
+        ],
+        "anchorWord": "OWLET",
+        "themeName": "Animals Weave 7"
+      },
+      {
+        "theme": "Desert Survivors",
+        "words": [
+          "CAMEL",
+          "GECKO",
+          "HARES",
+          "FOXES"
+        ],
+        "anchorWord": "CAMEL",
+        "themeName": "Animals Weave 8"
+      },
+      {
+        "theme": "Canopy Climbers",
+        "words": [
+          "LEMUR",
+          "SLOTH",
+          "KOALA",
+          "PANDA"
+        ],
+        "anchorWord": "LEMUR",
+        "themeName": "Animals Weave 9"
+      },
+      {
+        "theme": "Marshland Waders",
+        "words": [
+          "HERON",
+          "STORK",
+          "CRANE",
+          "DUCKS"
+        ],
+        "anchorWord": "HERON",
+        "themeName": "Animals Weave 10"
       }
     ],
     "Americana": [
@@ -118,6 +470,94 @@
           "DENIM"
         ],
         "anchorWord": "HOMESTEAD"
+      },
+      {
+        "theme": "Frontier West",
+        "words": [
+          "RANCH",
+          "RODEO",
+          "TRAIL",
+          "CABIN"
+        ],
+        "anchorWord": "RANCH",
+        "themeName": "Americana Weave 3"
+      },
+      {
+        "theme": "Appalachian Folk",
+        "words": [
+          "BANJO",
+          "CREEK",
+          "BAYOU",
+          "HEAVY"
+        ],
+        "anchorWord": "BANJO",
+        "themeName": "Americana Weave 4"
+      },
+      {
+        "theme": "Roadside Diner",
+        "words": [
+          "DINER",
+          "PIECR",
+          "GRAVY",
+          "STEAK"
+        ],
+        "anchorWord": "DINER",
+        "themeName": "Americana Weave 5"
+      },
+      {
+        "theme": "City Skyline",
+        "words": [
+          "PLAZA",
+          "METRO",
+          "TOWER",
+          "PARKS"
+        ],
+        "anchorWord": "PLAZA",
+        "themeName": "Americana Weave 6"
+      },
+      {
+        "theme": "Prairie Heartland",
+        "words": [
+          "FARMS",
+          "SILOS",
+          "WHEAT",
+          "CROPS"
+        ],
+        "anchorWord": "FARMS",
+        "themeName": "Americana Weave 7"
+      },
+      {
+        "theme": "Desert Southwest",
+        "words": [
+          "ADOBE",
+          "MESAS",
+          "CACTI",
+          "BUTTE"
+        ],
+        "anchorWord": "ADOBE",
+        "themeName": "Americana Weave 8"
+      },
+      {
+        "theme": "Coastal Harbors",
+        "words": [
+          "FERRY",
+          "DOCKS",
+          "WHARF",
+          "PIERS"
+        ],
+        "anchorWord": "FERRY",
+        "themeName": "Americana Weave 9"
+      },
+      {
+        "theme": "Music Roots",
+        "words": [
+          "BLUES",
+          "TEMPO",
+          "RHYTH",
+          "DRUMS"
+        ],
+        "anchorWord": "BLUES",
+        "themeName": "Americana Weave 10"
       }
     ],
     "Europe & Culture": [
@@ -140,6 +580,94 @@
           "WALTZ"
         ],
         "anchorWord": "CLASSIC"
+      },
+      {
+        "theme": "Alpine Heights",
+        "words": [
+          "CHALE",
+          "PEAKS",
+          "SLOPE",
+          "PINES"
+        ],
+        "anchorWord": "CHALE",
+        "themeName": "Europe & Culture Weave 3"
+      },
+      {
+        "theme": "Venetian Waters",
+        "words": [
+          "CANAL",
+          "BRIDG",
+          "PIAZZ",
+          "ISLES"
+        ],
+        "anchorWord": "CANAL",
+        "themeName": "Europe & Culture Weave 4"
+      },
+      {
+        "theme": "Renaissance Art",
+        "words": [
+          "MURAL",
+          "CANVA",
+          "EASEL",
+          "PAINT"
+        ],
+        "anchorWord": "MURAL",
+        "themeName": "Europe & Culture Weave 5"
+      },
+      {
+        "theme": "Gothic Architecture",
+        "words": [
+          "SPIRE",
+          "AISLE",
+          "VAULT",
+          "NAVES"
+        ],
+        "anchorWord": "SPIRE",
+        "themeName": "Europe & Culture Weave 6"
+      },
+      {
+        "theme": "Nordic Fjords",
+        "words": [
+          "FJORD",
+          "INLET",
+          "CREST",
+          "CLIFF"
+        ],
+        "anchorWord": "FJORD",
+        "themeName": "Europe & Culture Weave 7"
+      },
+      {
+        "theme": "French Bakery",
+        "words": [
+          "BREAD",
+          "CREPE",
+          "TARTE",
+          "FLOUR"
+        ],
+        "anchorWord": "BREAD",
+        "themeName": "Europe & Culture Weave 8"
+      },
+      {
+        "theme": "Classical Symphony",
+        "words": [
+          "CELLO",
+          "FLUTE",
+          "ORGAN",
+          "PIANO"
+        ],
+        "anchorWord": "CELLO",
+        "themeName": "Europe & Culture Weave 9"
+      },
+      {
+        "theme": "Balkan Valleys",
+        "words": [
+          "GORGE",
+          "RIVER",
+          "HILLS",
+          "PINES"
+        ],
+        "anchorWord": "GORGE",
+        "themeName": "Europe & Culture Weave 10"
       }
     ],
     "Asia & Pacific": [
@@ -162,6 +690,94 @@
           "KYOTO"
         ],
         "anchorWord": "MONSOON"
+      },
+      {
+        "theme": "Kyoto Temples",
+        "words": [
+          "SHRIN",
+          "PAGOD",
+          "GARDN",
+          "GATES"
+        ],
+        "anchorWord": "SHRIN",
+        "themeName": "Asia & Pacific Weave 3"
+      },
+      {
+        "theme": "Island Coral",
+        "words": [
+          "ATOLL",
+          "CORAL",
+          "LAGOO",
+          "REEFS"
+        ],
+        "anchorWord": "ATOLL",
+        "themeName": "Asia & Pacific Weave 4"
+      },
+      {
+        "theme": "Paddy Terraces",
+        "words": [
+          "RICES",
+          "CANAL",
+          "BASIN",
+          "SLOPE"
+        ],
+        "anchorWord": "RICES",
+        "themeName": "Asia & Pacific Weave 5"
+      },
+      {
+        "theme": "Spice Trade",
+        "words": [
+          "CLOVE",
+          "BASIL",
+          "CURRY",
+          "THYME"
+        ],
+        "anchorWord": "CLOVE",
+        "themeName": "Asia & Pacific Weave 6"
+      },
+      {
+        "theme": "Pacific Voyagers",
+        "words": [
+          "CANOE",
+          "STARS",
+          "WAVES",
+          "SAILS"
+        ],
+        "anchorWord": "CANOE",
+        "themeName": "Asia & Pacific Weave 7"
+      },
+      {
+        "theme": "Zen Sanctuary",
+        "words": [
+          "BONSA",
+          "STONE",
+          "WATER",
+          "TREES"
+        ],
+        "anchorWord": "BONSA",
+        "themeName": "Asia & Pacific Weave 8"
+      },
+      {
+        "theme": "Tropical Flora",
+        "words": [
+          "BAMBO",
+          "LOTUS",
+          "PALMS",
+          "FERNS"
+        ],
+        "anchorWord": "BAMBO",
+        "themeName": "Asia & Pacific Weave 9"
+      },
+      {
+        "theme": "Mountain Mists",
+        "words": [
+          "PEAKS",
+          "VALLE",
+          "CLOUD",
+          "PINES"
+        ],
+        "anchorWord": "PEAKS",
+        "themeName": "Asia & Pacific Weave 10"
       }
     ],
     "Africa & Safari": [
@@ -184,6 +800,94 @@
           "OASIS"
         ],
         "anchorWord": "SAVANNA"
+      },
+      {
+        "theme": "Great Rift",
+        "words": [
+          "BASIN",
+          "CLIFF",
+          "LAKES",
+          "RIDGE"
+        ],
+        "anchorWord": "BASIN",
+        "themeName": "Africa & Safari Weave 3"
+      },
+      {
+        "theme": "Sahara Dunes",
+        "words": [
+          "DUNES",
+          "OASIS",
+          "SANDS",
+          "WINDS"
+        ],
+        "anchorWord": "DUNES",
+        "themeName": "Africa & Safari Weave 4"
+      },
+      {
+        "theme": "Congo Rainforest",
+        "words": [
+          "CANOP",
+          "VINES",
+          "RIVER",
+          "FERNS"
+        ],
+        "anchorWord": "CANOP",
+        "themeName": "Africa & Safari Weave 5"
+      },
+      {
+        "theme": "Serengeti Migration",
+        "words": [
+          "HERDS",
+          "GRASS",
+          "WATER",
+          "PLAIN"
+        ],
+        "anchorWord": "HERDS",
+        "themeName": "Africa & Safari Weave 6"
+      },
+      {
+        "theme": "Acacia Savannah",
+        "words": [
+          "ACACI",
+          "THORN",
+          "SHADE",
+          "TREES"
+        ],
+        "anchorWord": "ACACI",
+        "themeName": "Africa & Safari Weave 7"
+      },
+      {
+        "theme": "Ancient Nile",
+        "words": [
+          "DELTA",
+          "REEDS",
+          "FLOOD",
+          "BANKS"
+        ],
+        "anchorWord": "DELTA",
+        "themeName": "Africa & Safari Weave 8"
+      },
+      {
+        "theme": "Southern Veld",
+        "words": [
+          "KOPJE",
+          "VELDT",
+          "HILLS",
+          "BUSHS"
+        ],
+        "anchorWord": "KOPJE",
+        "themeName": "Africa & Safari Weave 9"
+      },
+      {
+        "theme": "Kalahari Scrub",
+        "words": [
+          "DUNES",
+          "SCRUB",
+          "WELLS",
+          "SALTS"
+        ],
+        "anchorWord": "DUNES",
+        "themeName": "Africa & Safari Weave 10"
       }
     ],
     "Latin America": [
@@ -206,6 +910,94 @@
           "QUENA"
         ],
         "anchorWord": "ANDES"
+      },
+      {
+        "theme": "Andean Peaks",
+        "words": [
+          "ANDES",
+          "PEAKS",
+          "SLOPE",
+          "RIDGE"
+        ],
+        "anchorWord": "ANDES",
+        "themeName": "Latin America Weave 3"
+      },
+      {
+        "theme": "Amazon Jungle",
+        "words": [
+          "CANOP",
+          "RIVER",
+          "VINES",
+          "FERNS"
+        ],
+        "anchorWord": "CANOP",
+        "themeName": "Latin America Weave 4"
+      },
+      {
+        "theme": "Yucatan Cenotes",
+        "words": [
+          "CAVES",
+          "POOLS",
+          "WATER",
+          "ROCKS"
+        ],
+        "anchorWord": "CAVES",
+        "themeName": "Latin America Weave 5"
+      },
+      {
+        "theme": "Pampas Ranches",
+        "words": [
+          "RANCH",
+          "PLAIN",
+          "HERDS",
+          "HORSE"
+        ],
+        "anchorWord": "RANCH",
+        "themeName": "Latin America Weave 6"
+      },
+      {
+        "theme": "Tropical Fruits",
+        "words": [
+          "MANGO",
+          "GUAVA",
+          "LEMON",
+          "MELON"
+        ],
+        "anchorWord": "MANGO",
+        "themeName": "Latin America Weave 7"
+      },
+      {
+        "theme": "Colonial Plazas",
+        "words": [
+          "PLAZA",
+          "PATIO",
+          "FOUNT",
+          "ARCHS"
+        ],
+        "anchorWord": "PLAZA",
+        "themeName": "Latin America Weave 8"
+      },
+      {
+        "theme": "Caribbean Coast",
+        "words": [
+          "BEACH",
+          "WAVES",
+          "CORAL",
+          "PALMS"
+        ],
+        "anchorWord": "BEACH",
+        "themeName": "Latin America Weave 9"
+      },
+      {
+        "theme": "Mayan Pyramids",
+        "words": [
+          "STONE",
+          "STEPS",
+          "TEMPL",
+          "ALTAR"
+        ],
+        "anchorWord": "STONE",
+        "themeName": "Latin America Weave 10"
       }
     ],
     "Silk Road & Oasis": [
@@ -228,6 +1020,94 @@
           "SPICE"
         ],
         "anchorWord": "CARAVAN"
+      },
+      {
+        "theme": "Desert Waystation",
+        "words": [
+          "CARAV",
+          "OASIS",
+          "WELLS",
+          "TENTS"
+        ],
+        "anchorWord": "CARAV",
+        "themeName": "Silk Road & Oasis Weave 3"
+      },
+      {
+        "theme": "Samarkand Domes",
+        "words": [
+          "DOMES",
+          "TILES",
+          "ARCHS",
+          "GATES"
+        ],
+        "anchorWord": "DOMES",
+        "themeName": "Silk Road & Oasis Weave 4"
+      },
+      {
+        "theme": "Carpet Weaving",
+        "words": [
+          "LOOMS",
+          "WOOLS",
+          "WARPS",
+          "WEFTS"
+        ],
+        "anchorWord": "LOOMS",
+        "themeName": "Silk Road & Oasis Weave 5"
+      },
+      {
+        "theme": "Steppe Nomads",
+        "words": [
+          "YURTS",
+          "HERDS",
+          "HORSE",
+          "CAMEL"
+        ],
+        "anchorWord": "YURTS",
+        "themeName": "Silk Road & Oasis Weave 6"
+      },
+      {
+        "theme": "Mountain Passes",
+        "words": [
+          "TRAIL",
+          "RIDGE",
+          "CRAGS",
+          "PEAKS"
+        ],
+        "anchorWord": "TRAIL",
+        "themeName": "Silk Road & Oasis Weave 7"
+      },
+      {
+        "theme": "Bazaar Spices",
+        "words": [
+          "CLOVE",
+          "MINTY",
+          "THYME",
+          "CUMIN"
+        ],
+        "anchorWord": "CLOVE",
+        "themeName": "Silk Road & Oasis Weave 8"
+      },
+      {
+        "theme": "Ancient Scrolls",
+        "words": [
+          "PARCH",
+          "INKSS",
+          "SEALS",
+          "BOOKS"
+        ],
+        "anchorWord": "PARCH",
+        "themeName": "Silk Road & Oasis Weave 9"
+      },
+      {
+        "theme": "Precious Stones",
+        "words": [
+          "JADES",
+          "OPALS",
+          "AGATE",
+          "BERYL"
+        ],
+        "anchorWord": "JADES",
+        "themeName": "Silk Road & Oasis Weave 10"
       }
     ],
     "All Topics": [
@@ -310,6 +1190,94 @@
           "CAMEL"
         ],
         "anchorWord": "BAZAAR"
+      },
+      {
+        "theme": "Celestial Orbit",
+        "words": [
+          "STARS",
+          "MOONS",
+          "SOLAR",
+          "ORBIT"
+        ],
+        "anchorWord": "STARS",
+        "themeName": "All Topics Weave 9"
+      },
+      {
+        "theme": "Ocean Currents",
+        "words": [
+          "TIDES",
+          "WAVES",
+          "SURFS",
+          "REEFS"
+        ],
+        "anchorWord": "TIDES",
+        "themeName": "All Topics Weave 10"
+      },
+      {
+        "theme": "Timber Forest",
+        "words": [
+          "CEDAR",
+          "PINES",
+          "OAKEN",
+          "BIRCH"
+        ],
+        "anchorWord": "CEDAR",
+        "themeName": "All Topics Weave 11"
+      },
+      {
+        "theme": "Spring Blossoms",
+        "words": [
+          "BLOOM",
+          "PETAL",
+          "ROSES",
+          "LILAC"
+        ],
+        "anchorWord": "BLOOM",
+        "themeName": "All Topics Weave 12"
+      },
+      {
+        "theme": "Precious Metals",
+        "words": [
+          "GOLDS",
+          "BRASS",
+          "STEEL",
+          "COPPR"
+        ],
+        "anchorWord": "GOLDS",
+        "themeName": "All Topics Weave 13"
+      },
+      {
+        "theme": "Ancient Citadels",
+        "words": [
+          "WALLS",
+          "MOATS",
+          "GATES",
+          "TOWER"
+        ],
+        "anchorWord": "WALLS",
+        "themeName": "All Topics Weave 14"
+      },
+      {
+        "theme": "Wild Winds",
+        "words": [
+          "GALES",
+          "GUSTS",
+          "BREEZ",
+          "STORM"
+        ],
+        "anchorWord": "GALES",
+        "themeName": "All Topics Weave 15"
+      },
+      {
+        "theme": "Grand Rivers",
+        "words": [
+          "DELTA",
+          "BASIN",
+          "CANAL",
+          "RIVER"
+        ],
+        "anchorWord": "DELTA",
+        "themeName": "All Topics Weave 16"
       }
     ]
   },
@@ -347,6 +1315,97 @@
           "S",
           "E"
         ]
+      },
+      {
+        "center": "E",
+        "outer": [
+          "A",
+          "R",
+          "T",
+          "H",
+          "P",
+          "O",
+          "N",
+          "D"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "P",
+          "L",
+          "A",
+          "N",
+          "T",
+          "E",
+          "R",
+          "S"
+        ]
+      },
+      {
+        "center": "R",
+        "outer": [
+          "I",
+          "V",
+          "E",
+          "R",
+          "F",
+          "O",
+          "S",
+          "T"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "C",
+          "E",
+          "A",
+          "N",
+          "S",
+          "T",
+          "R",
+          "M"
+        ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "A",
+          "K",
+          "E",
+          "S",
+          "W",
+          "I",
+          "N",
+          "D"
+        ]
+      },
+      {
+        "center": "F",
+        "outer": [
+          "O",
+          "R",
+          "E",
+          "S",
+          "T",
+          "A",
+          "I",
+          "L"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "L",
+          "I",
+          "F",
+          "F",
+          "S",
+          "A",
+          "N",
+          "D"
+        ]
       }
     ],
     "Science": [
@@ -380,6 +1439,97 @@
           "A",
           "R",
           "T",
+          "E"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "A",
+          "T",
+          "O",
+          "M",
+          "S",
+          "P",
+          "E",
+          "C"
+        ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "A",
+          "S",
+          "E",
+          "R",
+          "P",
+          "O",
+          "N",
+          "T"
+        ]
+      },
+      {
+        "center": "M",
+        "outer": [
+          "A",
+          "G",
+          "N",
+          "E",
+          "T",
+          "I",
+          "C",
+          "S"
+        ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "R",
+          "I",
+          "S",
+          "M",
+          "A",
+          "T",
+          "I",
+          "C"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "O",
+          "L",
+          "A",
+          "R",
+          "E",
+          "N",
+          "G",
+          "Y"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "R",
+          "B",
+          "I",
+          "T",
+          "A",
+          "L",
+          "E",
+          "S"
+        ]
+      },
+      {
+        "center": "G",
+        "outer": [
+          "R",
+          "A",
+          "V",
+          "I",
+          "T",
+          "Y",
+          "N",
           "E"
         ]
       }
@@ -417,6 +1567,97 @@
           "S",
           "M"
         ]
+      },
+      {
+        "center": "K",
+        "outer": [
+          "N",
+          "I",
+          "G",
+          "H",
+          "T",
+          "S",
+          "E",
+          "A"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "R",
+          "O",
+          "W",
+          "N",
+          "S",
+          "E",
+          "A",
+          "L"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "W",
+          "O",
+          "R",
+          "D",
+          "P",
+          "A",
+          "T",
+          "H"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "O",
+          "W",
+          "E",
+          "R",
+          "S",
+          "P",
+          "A",
+          "N"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "R",
+          "M",
+          "O",
+          "R",
+          "S",
+          "P",
+          "E",
+          "D"
+        ]
+      },
+      {
+        "center": "R",
+        "outer": [
+          "E",
+          "I",
+          "G",
+          "N",
+          "S",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "A",
+          "N",
+          "N",
+          "E",
+          "R",
+          "S",
+          "T",
+          "O"
+        ]
       }
     ],
     "Animals": [
@@ -450,6 +1691,97 @@
           "L",
           "E",
           "S",
+          "T"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "I",
+          "G",
+          "E",
+          "R",
+          "S",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "E",
+        "outer": [
+          "A",
+          "G",
+          "L",
+          "E",
+          "S",
+          "P",
+          "A",
+          "N"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "I",
+          "S",
+          "O",
+          "N",
+          "P",
+          "A",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "A",
+          "M",
+          "E",
+          "L",
+          "S",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "T",
+          "T",
+          "E",
+          "R",
+          "S",
+          "P",
+          "A",
+          "N"
+        ]
+      },
+      {
+        "center": "H",
+        "outer": [
+          "A",
+          "W",
+          "K",
+          "S",
+          "P",
+          "I",
+          "N",
+          "E"
+        ]
+      },
+      {
+        "center": "R",
+        "outer": [
+          "A",
+          "V",
+          "E",
+          "N",
+          "S",
+          "P",
+          "O",
           "T"
         ]
       }
@@ -487,6 +1819,97 @@
           "S",
           "E"
         ]
+      },
+      {
+        "center": "R",
+        "outer": [
+          "A",
+          "N",
+          "C",
+          "H",
+          "E",
+          "S",
+          "P",
+          "O"
+        ]
+      },
+      {
+        "center": "D",
+        "outer": [
+          "I",
+          "N",
+          "E",
+          "R",
+          "S",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "A",
+          "N",
+          "J",
+          "O",
+          "S",
+          "T",
+          "A",
+          "R"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "A",
+          "B",
+          "I",
+          "N",
+          "S",
+          "T",
+          "O",
+          "P"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "R",
+          "A",
+          "I",
+          "L",
+          "S",
+          "P",
+          "O",
+          "N"
+        ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "R",
+          "A",
+          "I",
+          "R",
+          "I",
+          "E",
+          "S",
+          "T"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "H",
+          "E",
+          "R",
+          "I",
+          "F",
+          "F",
+          "A",
+          "N"
+        ]
       }
     ],
     "Europe & Culture": [
@@ -521,6 +1944,97 @@
           "Z",
           "S",
           "E"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "A",
+          "S",
+          "T",
+          "L",
+          "E",
+          "R",
+          "I",
+          "M"
+        ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "I",
+          "A",
+          "Z",
+          "Z",
+          "A",
+          "T",
+          "O",
+          "R"
+        ]
+      },
+      {
+        "center": "F",
+        "outer": [
+          "J",
+          "O",
+          "R",
+          "D",
+          "S",
+          "A",
+          "T",
+          "E"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "P",
+          "I",
+          "R",
+          "E",
+          "T",
+          "A",
+          "L",
+          "O"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "A",
+          "L",
+          "L",
+          "E",
+          "T",
+          "R",
+          "O",
+          "S"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "P",
+          "E",
+          "R",
+          "A",
+          "S",
+          "T",
+          "I",
+          "N"
+        ]
+      },
+      {
+        "center": "V",
+        "outer": [
+          "I",
+          "L",
+          "L",
+          "A",
+          "S",
+          "T",
+          "E",
+          "R"
         ]
       }
     ],
@@ -557,6 +2071,97 @@
           "A",
           "E"
         ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "A",
+          "G",
+          "O",
+          "D",
+          "A",
+          "S",
+          "T",
+          "R"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "A",
+          "M",
+          "B",
+          "O",
+          "O",
+          "S",
+          "T",
+          "R"
+        ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "O",
+          "T",
+          "U",
+          "S",
+          "P",
+          "A",
+          "I",
+          "R"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "I",
+          "L",
+          "K",
+          "Y",
+          "P",
+          "A",
+          "T",
+          "H"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "O",
+          "R",
+          "A",
+          "L",
+          "S",
+          "P",
+          "I",
+          "T"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "E",
+          "M",
+          "P",
+          "L",
+          "E",
+          "S",
+          "A",
+          "R"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "T",
+          "O",
+          "L",
+          "L",
+          "S",
+          "P",
+          "I",
+          "R"
+        ]
       }
     ],
     "Africa & Safari": [
@@ -590,6 +2195,97 @@
           "T",
           "A",
           "S",
+          "R"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "A",
+          "F",
+          "A",
+          "R",
+          "I",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "C",
+          "A",
+          "C",
+          "I",
+          "A",
+          "S",
+          "T",
+          "R"
+        ]
+      },
+      {
+        "center": "D",
+        "outer": [
+          "U",
+          "N",
+          "E",
+          "S",
+          "P",
+          "A",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "A",
+          "S",
+          "I",
+          "S",
+          "P",
+          "A",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "A",
+          "O",
+          "B",
+          "A",
+          "B",
+          "S",
+          "T",
+          "R"
+        ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "R",
+          "I",
+          "D",
+          "E",
+          "S",
+          "A",
+          "T",
+          "O"
+        ]
+      },
+      {
+        "center": "V",
+        "outer": [
+          "E",
+          "L",
+          "D",
+          "T",
+          "S",
+          "P",
+          "A",
           "R"
         ]
       }
@@ -627,6 +2323,97 @@
           "E",
           "T"
         ]
+      },
+      {
+        "center": "A",
+        "outer": [
+          "N",
+          "D",
+          "E",
+          "S",
+          "P",
+          "A",
+          "T",
+          "H"
+        ]
+      },
+      {
+        "center": "L",
+        "outer": [
+          "L",
+          "A",
+          "M",
+          "A",
+          "S",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "O",
+          "N",
+          "D",
+          "O",
+          "R",
+          "S",
+          "A",
+          "P"
+        ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "A",
+          "M",
+          "P",
+          "A",
+          "S",
+          "T",
+          "O",
+          "R"
+        ]
+      },
+      {
+        "center": "J",
+        "outer": [
+          "A",
+          "G",
+          "U",
+          "A",
+          "R",
+          "S",
+          "T",
+          "O"
+        ]
+      },
+      {
+        "center": "M",
+        "outer": [
+          "A",
+          "Y",
+          "A",
+          "N",
+          "S",
+          "P",
+          "O",
+          "T"
+        ]
+      },
+      {
+        "center": "T",
+        "outer": [
+          "A",
+          "N",
+          "G",
+          "O",
+          "S",
+          "P",
+          "A",
+          "R"
+        ]
       }
     ],
     "Silk Road & Oasis": [
@@ -659,6 +2446,97 @@
           "P",
           "C",
           "E",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "A",
+          "R",
+          "A",
+          "V",
+          "A",
+          "N",
+          "S",
+          "T"
+        ]
+      },
+      {
+        "center": "O",
+        "outer": [
+          "A",
+          "S",
+          "I",
+          "S",
+          "P",
+          "A",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "A",
+          "Z",
+          "A",
+          "A",
+          "R",
+          "S",
+          "P",
+          "T"
+        ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "I",
+          "L",
+          "K",
+          "S",
+          "P",
+          "A",
+          "T",
+          "H"
+        ]
+      },
+      {
+        "center": "J",
+        "outer": [
+          "A",
+          "D",
+          "E",
+          "S",
+          "P",
+          "O",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "Y",
+        "outer": [
+          "U",
+          "R",
+          "T",
+          "S",
+          "P",
+          "A",
+          "N",
+          "E"
+        ]
+      },
+      {
+        "center": "K",
+        "outer": [
+          "H",
+          "A",
+          "N",
+          "S",
+          "P",
+          "O",
           "R",
           "T"
         ]
@@ -730,6 +2608,97 @@
           "E",
           "S"
         ]
+      },
+      {
+        "center": "S",
+        "outer": [
+          "T",
+          "A",
+          "R",
+          "S",
+          "P",
+          "O",
+          "I",
+          "L"
+        ]
+      },
+      {
+        "center": "W",
+        "outer": [
+          "A",
+          "V",
+          "E",
+          "S",
+          "P",
+          "O",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "P",
+        "outer": [
+          "E",
+          "A",
+          "K",
+          "S",
+          "L",
+          "O",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "C",
+        "outer": [
+          "L",
+          "O",
+          "U",
+          "D",
+          "S",
+          "P",
+          "A",
+          "R"
+        ]
+      },
+      {
+        "center": "F",
+        "outer": [
+          "I",
+          "R",
+          "E",
+          "S",
+          "P",
+          "O",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "M",
+        "outer": [
+          "O",
+          "O",
+          "N",
+          "S",
+          "P",
+          "A",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "center": "B",
+        "outer": [
+          "R",
+          "E",
+          "E",
+          "Z",
+          "E",
+          "S",
+          "P",
+          "T"
+        ]
       }
     ]
   },
@@ -738,61 +2707,121 @@
       "GARDEN",
       "MEADOW",
       "FOREST",
-      "CANOPY"
+      "CANOPY",
+      "TIMBER",
+      "STREAM",
+      "FLOWER",
+      "SPRING",
+      "VALLEY",
+      "BREEZE"
     ],
     "Science": [
       "ORCHARD",
       "SILVER",
       "PLANETS",
-      "CRYSTAL"
+      "CRYSTAL",
+      "ENERGY",
+      "PLANET",
+      "ORBITS",
+      "SIGNAL",
+      "VECTOR",
+      "OPTICS"
     ],
     "History": [
       "CASTLE",
       "BRIDGE",
       "EMPIRE",
-      "HERALD"
+      "HERALD",
+      "CASTLE",
+      "SHIELD",
+      "KNIGHT",
+      "TEMPLE",
+      "LEGION",
+      "MONARCH"
     ],
     "Animals": [
       "FALCON",
       "BADGER",
       "GARDEN",
-      "MEADOW"
+      "MEADOW",
+      "FALCON",
+      "BADGER",
+      "DOLPHIN",
+      "BEAVER",
+      "JAGUAR",
+      "RABBIT"
     ],
     "Americana": [
       "HARBOR",
       "MAPLES",
       "GARDEN",
-      "LANTERN"
+      "LANTERN",
+      "COWBOY",
+      "CANYON",
+      "HARBOR",
+      "TAVERN",
+      "PIONEER",
+      "SILVER"
     ],
     "Europe & Culture": [
       "ALPINE",
       "BISTRO",
       "VIOLIN",
-      "SONATA"
+      "SONATA",
+      "PALACE",
+      "BISTRO",
+      "ALPINE",
+      "CHALET",
+      "SONNET",
+      "WALTZES"
     ],
     "Asia & Pacific": [
       "TEMPLE",
       "ORCHARD",
       "SILVER",
-      "TEAPOT"
+      "TEAPOT",
+      "SAMURAI",
+      "MONSOON",
+      "LOTUSES",
+      "BAMBOOS",
+      "PAGODAS",
+      "GARDENS"
     ],
     "Africa & Safari": [
       "SAFARI",
       "SERVAL",
       "MEADOW",
-      "IMPALA"
+      "IMPALA",
+      "SAFARIS",
+      "BAOBABS",
+      "SERVALS",
+      "IMPALAS",
+      "GAZELLE",
+      "SAVANNA"
     ],
     "Latin America": [
       "CENOTE",
       "CONDOR",
       "SIERRA",
-      "FIESTA"
+      "FIESTA",
+      "LLAMAS",
+      "CONDORS",
+      "JAGUARS",
+      "FIESTAS",
+      "TANGOES",
+      "PAMPAS"
     ],
     "Silk Road & Oasis": [
       "DESERT",
       "CITADEL",
       "TURBAN",
-      "ALMOND"
+      "ALMOND",
+      "CARAVAN",
+      "CARPETS",
+      "BAZAARS",
+      "TURBAN",
+      "YURTMAN",
+      "DAMASKS"
     ],
     "All Topics": [
       "GARDEN",
@@ -802,7 +2831,13 @@
       "SILVER",
       "MEADOW",
       "TEMPLE",
-      "DESERT"
+      "DESERT",
+      "VINTAGE",
+      "VOYAGER",
+      "GOLDEN",
+      "SILVER",
+      "CRYSTAL",
+      "HARMONY"
     ]
   },
   "wordLadders": [
@@ -845,6 +2880,86 @@
     {
       "start": "SEAL",
       "target": "DEER"
+    },
+    {
+      "start": "BIRD",
+      "target": "CAST"
+    },
+    {
+      "start": "FIRE",
+      "target": "LAKE"
+    },
+    {
+      "start": "MOON",
+      "target": "BEAR"
+    },
+    {
+      "start": "STAR",
+      "target": "PEAK"
+    },
+    {
+      "start": "TREE",
+      "target": "SEED"
+    },
+    {
+      "start": "DUST",
+      "target": "TENT"
+    },
+    {
+      "start": "WIND",
+      "target": "WARM"
+    },
+    {
+      "start": "SHIP",
+      "target": "BLOW"
+    },
+    {
+      "start": "BELL",
+      "target": "BARK"
+    },
+    {
+      "start": "CORN",
+      "target": "BARK"
+    },
+    {
+      "start": "FISH",
+      "target": "BIRD"
+    },
+    {
+      "start": "DOVE",
+      "target": "HAWK"
+    },
+    {
+      "start": "ROSE",
+      "target": "LILY"
+    },
+    {
+      "start": "ROCK",
+      "target": "SAND"
+    },
+    {
+      "start": "TIDE",
+      "target": "WAVE"
+    },
+    {
+      "start": "DARK",
+      "target": "MOON"
+    },
+    {
+      "start": "HILL",
+      "target": "PEAK"
+    },
+    {
+      "start": "WIND",
+      "target": "GALE"
+    },
+    {
+      "start": "POND",
+      "target": "LAKE"
+    },
+    {
+      "start": "SEED",
+      "target": "ROOT"
     }
   ],
   "endLinkStarters": [
@@ -857,7 +2972,22 @@
     "JADE",
     "NILE",
     "INCA",
-    "DUNE"
+    "DUNE",
+    "PARK",
+    "FERN",
+    "MINT",
+    "ROSE",
+    "WIND",
+    "GOLD",
+    "LEAF",
+    "REEF",
+    "PEAK",
+    "DEER",
+    "HAWK",
+    "SWAN",
+    "PINE",
+    "FORK",
+    "BELL"
   ],
   "perimeterBoxes": [
     [
@@ -990,6 +3120,204 @@
         "R",
         "S",
         "T"
+      ]
+    ],
+    [
+      [
+        "P",
+        "L",
+        "T"
+      ],
+      [
+        "R",
+        "S",
+        "M"
+      ],
+      [
+        "A",
+        "E",
+        "O"
+      ],
+      [
+        "B",
+        "D",
+        "K"
+      ]
+    ],
+    [
+      [
+        "F",
+        "N",
+        "V"
+      ],
+      [
+        "C",
+        "T",
+        "L"
+      ],
+      [
+        "E",
+        "I",
+        "U"
+      ],
+      [
+        "S",
+        "R",
+        "P"
+      ]
+    ],
+    [
+      [
+        "W",
+        "G",
+        "M"
+      ],
+      [
+        "B",
+        "R",
+        "D"
+      ],
+      [
+        "A",
+        "O",
+        "I"
+      ],
+      [
+        "L",
+        "N",
+        "T"
+      ]
+    ],
+    [
+      [
+        "S",
+        "C",
+        "H"
+      ],
+      [
+        "M",
+        "P",
+        "T"
+      ],
+      [
+        "E",
+        "A",
+        "Y"
+      ],
+      [
+        "R",
+        "N",
+        "D"
+      ]
+    ],
+    [
+      [
+        "B",
+        "V",
+        "F"
+      ],
+      [
+        "L",
+        "T",
+        "N"
+      ],
+      [
+        "O",
+        "E",
+        "I"
+      ],
+      [
+        "R",
+        "S",
+        "D"
+      ]
+    ],
+    [
+      [
+        "C",
+        "G",
+        "P"
+      ],
+      [
+        "R",
+        "S",
+        "T"
+      ],
+      [
+        "A",
+        "I",
+        "E"
+      ],
+      [
+        "M",
+        "N",
+        "L"
+      ]
+    ],
+    [
+      [
+        "H",
+        "W",
+        "F"
+      ],
+      [
+        "M",
+        "P",
+        "L"
+      ],
+      [
+        "A",
+        "E",
+        "O"
+      ],
+      [
+        "R",
+        "T",
+        "S"
+      ]
+    ],
+    [
+      [
+        "D",
+        "N",
+        "B"
+      ],
+      [
+        "C",
+        "R",
+        "T"
+      ],
+      [
+        "O",
+        "I",
+        "U"
+      ],
+      [
+        "P",
+        "L",
+        "S"
+      ]
+    ],
+    [
+      [
+        "K",
+        "G",
+        "V"
+      ],
+      [
+        "S",
+        "L",
+        "T"
+      ],
+      [
+        "E",
+        "A",
+        "O"
+      ],
+      [
+        "R",
+        "N",
+        "D"
       ]
     ]
   ]

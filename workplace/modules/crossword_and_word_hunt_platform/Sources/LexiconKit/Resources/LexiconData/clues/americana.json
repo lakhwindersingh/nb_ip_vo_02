@@ -120,6 +120,612 @@
       "straightClue": "Sturdy indigo-dyed cotton twill worn at ranches",
       "crypticClue": "Classic blue workwear woven tough for trails (5)",
       "category": "Americana"
+    },
+    {
+      "answer": "ADOBE",
+      "straightClue": "Kind of clay used as building material in the American Southwest",
+      "crypticClue": "Sun-dried Southwest clay brick for desert homes (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "ALAMO",
+      "straightClue": "Mission in San Antonio Texas, site of a historic 1836 siege",
+      "crypticClue": "Historic San Antonio mission remembered for defense (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "APPALACHIA",
+      "straightClue": "Cultural and geographic region of the eastern United States mountains",
+      "crypticClue": "Mountain region known for bluegrass and folkways (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "AVENUE",
+      "straightClue": "Broad road in a town or city, typically having trees at regular intervals",
+      "crypticClue": "Wide urban thoroughfare lined with city shops (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BALLPARK",
+      "straightClue": "Baseball stadium or field where American baseball games are played",
+      "crypticClue": "Diamond arena where grand slams are hit (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BARBECUE",
+      "straightClue": "Meal or gathering at which meat is cooked outdoors over an open fire",
+      "crypticClue": "Slow-smoked meat seasoned with savory glaze (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BEACON",
+      "straightClue": "Fire or light set up in a high position as a warning or signal",
+      "crypticClue": "Lighthouse beam guiding ships past Cape Cod (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BLUES",
+      "straightClue": "Melancholic music of black American folk origin",
+      "crypticClue": "Soulful twelve-bar music born in Delta fields (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BOBCAT",
+      "straightClue": "Small North American lynx with spotted reddish-brown coat",
+      "crypticClue": "Wild American lynx roaming canyon brush (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BONANZA",
+      "straightClue": "Situation or event that creates a sudden increase in wealth or luck",
+      "crypticClue": "Rich vein of gold striking fortune out west (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BOURBON",
+      "straightClue": "Straight whiskey distilled from a mash containing at least 51 percent corn",
+      "crypticClue": "Kentucky oak-aged amber corn spirit (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BROADWAY",
+      "straightClue": "Major thoroughfare in New York City famous for commercial theaters",
+      "crypticClue": "Neon-lit Manhattan avenue famed for theater (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BRONCO",
+      "straightClue": "Wild or half-tamed horse of the western US plains",
+      "crypticClue": "Bucking wild mustang ridden at western rodeo (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BUFFALO",
+      "straightClue": "American bison that formerly roamed the Great Plains in vast herds",
+      "crypticClue": "Great Plains grazer once roaming in massive herds (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CAMPFIRE",
+      "straightClue": "Open-air fire in a camp, used for cooking and as a focal point for social activity",
+      "crypticClue": "Crackling outdoor blaze for roasting marshmallows (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CASINO",
+      "straightClue": "Public room or building where gambling games are played",
+      "crypticClue": "Glittering neon resort of games on Vegas strip (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CHOPPER",
+      "straightClue": "Type of customized motorcycle or informal term for a helicopter",
+      "crypticClue": "Custom high-handlebar highway motorcycle (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CHUCKWAGON",
+      "straightClue": "Wagon carrying cooking facilities and food for cowhands on a cattle drive",
+      "crypticClue": "Prairie cook wagon serving trail riders (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CORNBREAD",
+      "straightClue": "Bread made with cornmeal, a traditional staple of Southern cooking",
+      "crypticClue": "Golden skillet loaf baked with yellow cornmeal (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "COWBOY",
+      "straightClue": "Man who herds and tends cattle on a ranch in the western US",
+      "crypticClue": "Ranch hand wearing stetson boots and spurs (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "COYOTE",
+      "straightClue": "Wolf-like wild dog native to North America known for nocturnal howling",
+      "crypticClue": "Clever desert canid serenading the canyon moon (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CREEK",
+      "straightClue": "Stream, brook, or minor tributary of a river",
+      "crypticClue": "Winding stream splashing over gravel beds (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "DELI",
+      "straightClue": "Store selling cold cuts, cheeses, and a variety of prepared foods",
+      "crypticClue": "Corner eatery slicing pastrami on rye (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "DOOLEY",
+      "straightClue": "Legendary folk figure or rural sheriff of mountain ballads",
+      "crypticClue": "Folk ballad figure hanging down his head (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "DOWNTOWN",
+      "straightClue": "Central area or main business and commercial area of a city",
+      "crypticClue": "High-rise core of commerce and skyscrapers (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "FIDDLE",
+      "straightClue": "Violin, especially when used to play folk music",
+      "crypticClue": "Country bowed instrument playing hoedowns (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "FRONTIER",
+      "straightClue": "Border between settled and unsettled territory in western expansion",
+      "crypticClue": "Pioneer boundary moving across uncharted west (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GARAGE",
+      "straightClue": "Building or shed for keeping a motor vehicle or rock band birthplace",
+      "crypticClue": "Suburban car shelter where rock bands form (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GEYSER",
+      "straightClue": "Hot spring in which water intermittently boils, sending tall column of steam",
+      "crypticClue": "Yellowstone boiling spout erupting on schedule (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HARMONICA",
+      "straightClue": "Small rectangular wind instrument with tuned metal reeds",
+      "crypticClue": "Pocket blues harp played on front porches (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HIGHWAY",
+      "straightClue": "Main road, especially one connecting major towns or cities",
+      "crypticClue": "Open interstate road stretching coast to coast (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HOMESTEAD",
+      "straightClue": "House, especially a farmhouse, and outbuildings on frontier tract",
+      "crypticClue": "Frontier farm claimed under historic land acts (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HONKYTONK",
+      "straightClue": "Cheap or disreputable bar or club playing country music",
+      "crypticClue": "Roadhouse bar with jukebox and neon sign (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "JUKEBOX",
+      "straightClue": "Coin-operated record player with push buttons to select songs",
+      "crypticClue": "Coin-operated music machine glowing in diners (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "LIBERTY",
+      "straightClue": "State of being free within society or colossal harbor statue",
+      "crypticClue": "Torch-bearing harbor monument greeting ships (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "LONGHORN",
+      "straightClue": "Breed of cattle with very long horns formerly common in SW US",
+      "crypticClue": "Iconic Texas cattle breed with sprawling horns (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "MOTEL",
+      "straightClue": "Roadside hotel designed primarily for motorists",
+      "crypticClue": "Roadside motor inn with parking outside doors (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "MUSTANG",
+      "straightClue": "Wild horse of the western plains descended from Spanish stock",
+      "crypticClue": "Free-roaming wild horse of western rangelands (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "OUTLAW",
+      "straightClue": "Person who has broken the law and is wanted by authorities",
+      "crypticClue": "Wild West gunslinger fleeing deputy posse (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "PACIFIC",
+      "straightClue": "Ocean bordering the American West Coast",
+      "crypticClue": "Vast western ocean lapping California shores (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "PASTRAMI",
+      "straightClue": "Highly seasoned smoked beef, typically served sliced in sandwiches",
+      "crypticClue": "Spiced deli meat stacked high on caraway rye (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "PICKUP",
+      "straightClue": "Small truck with an open body and low sides",
+      "crypticClue": "Workhorse farm truck hauling timber and tools (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "PIPELINE",
+      "straightClue": "Long pipe used for conveying oil or gas across vast distances",
+      "crypticClue": "Trans-Alaska conduit carrying northern crude (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "RANCH",
+      "straightClue": "Large farm, especially in the western US, where cattle are bred",
+      "crypticClue": "Sprawling western spread raising cattle herds (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "REDWOOD",
+      "straightClue": "Extremely tall coniferous tree of northern California",
+      "crypticClue": "Ancient giant tree soaring above coastal fog (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "RIVERBOAT",
+      "straightClue": "Boat designed for navigating rivers, especially paddle steamer",
+      "crypticClue": "Mississippi paddle wheeler churning brown water (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SALOON",
+      "straightClue": "Bar or tavern, especially in the Old West",
+      "crypticClue": "Batwing-doored tavern serving dusty cowhands (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SHERIFF",
+      "straightClue": "Elected county officer responsible for law enforcement in American counties",
+      "crypticClue": "Badge-wearing county lawman keeping order (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SILO",
+      "straightClue": "Tall tower on a farm used to store grain or silage",
+      "crypticClue": "Cylindrical concrete tower storing feed grain (4)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SKYSCRAPER",
+      "straightClue": "Very tall building of many stories, architectural icon of Chicago and NY",
+      "crypticClue": "Towering steel-framed monument piercing clouds (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SLEDGE",
+      "straightClue": "Heavy hammer used for driving stakes or breaking stone",
+      "crypticClue": "Heavy two-handed hammer driving railroad spikes (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "STEAMBOAT",
+      "straightClue": "Boat powered by a steam engine, especially a paddle-wheel craft",
+      "crypticClue": "Paddle-driven river vessel with smoking stacks (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "STETSON",
+      "straightClue": "Brand of wide-brimmed felt hat worn especially by cowboys",
+      "crypticClue": "Classic wide-brimmed felt hat worn by cattlemen (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SUBWAY",
+      "straightClue": "Underground railway system, especially in New York City",
+      "crypticClue": "Underground electric transit linking city boroughs (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TAVERN",
+      "straightClue": "Inn or pub where travelers lodge and drink",
+      "crypticClue": "Historic colonial pub where patriots gathered (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TEEPEE",
+      "straightClue": "Cone-shaped tent made of animal skins and wooden poles",
+      "crypticClue": "Traditional nomadic conical skin lodge of plains (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TRACTOR",
+      "straightClue": "Powerful motor vehicle with large rear wheels used on farms",
+      "crypticClue": "Green and yellow diesel machine tilling fields (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TRAMWAY",
+      "straightClue": "Cable car or trolley transit system",
+      "crypticClue": "Hill-climbing cable car clattering up city slopes (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TRIBUTARY",
+      "straightClue": "River or stream flowing into a larger river or lake",
+      "crypticClue": "Feeding stream pouring into the Mississippi (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "VINTAGE",
+      "straightClue": "Denoting something from the past of high quality, especially classic cars",
+      "crypticClue": "Classic cruiser car restored to showroom shine (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "VOLUNTEER",
+      "straightClue": "Person who freely offers to take part in an enterprise or state nickname",
+      "crypticClue": "Willing helper or nickname for Tennessee (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WAGON",
+      "straightClue": "Four-wheeled vehicle for carrying heavy loads drawn by horses or oxen",
+      "crypticClue": "Conestoga canvas freighter crossing the plains (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WALKWAY",
+      "straightClue": "Passage or path for walking along, especially one connecting buildings",
+      "crypticClue": "Boardwalk path along Atlantic beach sands (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WAMPUM",
+      "straightClue": "Quantity of small cylindrical beads made by North American Indians from shells",
+      "crypticClue": "Polished purple shell beads used for trade (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WARRIOR",
+      "straightClue": "Brave fighter in traditional tribal societies",
+      "crypticClue": "Honored tribal defender on horseback (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WESTERN",
+      "straightClue": "Film, novel, or genre dealing with the American Old West",
+      "crypticClue": "Cinematic frontier tale of quick-draw duels (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WILDERNESS",
+      "straightClue": "Ungraced, uninhabited, and inhospitable region of natural land",
+      "crypticClue": "Untamed expanse of untracked mountain forest (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WINDMILL",
+      "straightClue": "Wind-driven turbine or wheel used on western plains to pump well water",
+      "crypticClue": "Spoked iron wheel pumping cattle water from wells (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "YELLOWSTONE",
+      "straightClue": "First national park in the world, located in Wyoming, Montana, and Idaho",
+      "crypticClue": "Geothermal wonderland famed for geysers and elk (11)",
+      "category": "Americana"
+    },
+    {
+      "answer": "YUKON",
+      "straightClue": "Territory in northwest Canada famous for historic Gold Rush",
+      "crypticClue": "Subarctic river territory famed for Gold Rush (5)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BLIZZARD",
+      "straightClue": "Severe snowstorm with high winds and low visibility",
+      "crypticClue": "Howling winter gale burying plains in snow (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BOUNTY",
+      "straightClue": "Monetary reward offered for capturing an outlaw or criminal",
+      "crypticClue": "Cash reward posted on western wanted poster (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CATERPILLAR",
+      "straightClue": "Heavy track-type earthmoving machine or crawl tractor",
+      "crypticClue": "Yellow steel bulldozer reshaping the landscape (11)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CHEYENNE",
+      "straightClue": "Capital of Wyoming named after Great Plains Native American nation",
+      "crypticClue": "Wyoming cowboy capital named for plains tribe (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CHOPSTICK",
+      "straightClue": "Eating utensil common in American chinatowns",
+      "crypticClue": "Slender bamboo utensil pairing with noodle bowls (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "COALFIELD",
+      "straightClue": "Area containing coal deposits, especially in the Appalachian basin",
+      "crypticClue": "Subterranean energy seam mined by Appalachians (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CONESTOGA",
+      "straightClue": "Heavy, broad-wheeled covered wagon used extensively in pioneer transit",
+      "crypticClue": "Broad-wheeled prairie schooner carrying settlers (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "COTTONWOOD",
+      "straightClue": "North American poplar tree with cottony seeds common along prairie streams",
+      "crypticClue": "Water-loving river poplar with fluffy seed tufts (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "COVERED",
+      "straightClue": "Adjective describing historic pioneer wagons with canvas tops",
+      "crypticClue": "Canvas-topped prairie wagon heading westward (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "DERRICK",
+      "straightClue": "Framework tower erected over an oil well to hold drilling machinery",
+      "crypticClue": "Tall steel lattice tower over Texas oil gusher (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "DUGOUT",
+      "straightClue": "Shelter dug in the side of a hill or bench in baseball",
+      "crypticClue": "Subterranean sod home or baseball bench shelter (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "EVERGLADES",
+      "straightClue": "Vast region of subtropical wetland in southern Florida",
+      "crypticClue": "Florida river of grass teeming with gators (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "FARMLAND",
+      "straightClue": "Land used for or suitable for farming across the heartland",
+      "crypticClue": "Rich fertile acreage planted with corn and wheat (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GALLOWS",
+      "straightClue": "Structure for the hanging of criminals in frontier towns",
+      "crypticClue": "Frontier timber scaffold where justice was served (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GHOSTTOWN",
+      "straightClue": "Deserted town with few or no remaining inhabitants",
+      "crypticClue": "Abandoned mining camp with creaking saloons (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GOLDMINE",
+      "straightClue": "Mine from which gold is extracted, symbol of sudden wealth",
+      "crypticClue": "Deep mountain shaft yielding glittering ore (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GUSHER",
+      "straightClue": "Oil well from which oil flows without being pumped",
+      "crypticClue": "Explosive oil discovery shooting high into sky (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HEARTH",
+      "straightClue": "Floor of a fireplace or symbol of home and family life",
+      "crypticClue": "Brick fireplace radiating warmth in winter (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HOEDOWN",
+      "straightClue": "Lively folk dance or party with fiddles and square dancing",
+      "crypticClue": "Rousing country barn dance with lively fiddling (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "BULLDOG",
+      "straightClue": "Sturdy muscular breed of dog, popular university mascot",
+      "crypticClue": "Stocky jowled canine adopted as sports mascot (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CACTUS",
+      "straightClue": "Spiny succulent emblematic of the Sonoran desert",
+      "crypticClue": "Prickly green sentinel of the desert border (6)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CORNSTALK",
+      "straightClue": "Main stem of the maize plant growing in heartland fields",
+      "crypticClue": "Tall golden stalk rustling in autumn breeze (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "FARMHOUSE",
+      "straightClue": "Dwelling place attached to a farm in rural areas",
+      "crypticClue": "White clapboard home with wraparound porch (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "GRAVESTONE",
+      "straightClue": "Carved stone marker in colonial churchyard",
+      "crypticClue": "Carved slate marker recording pioneer dates (10)",
+      "category": "Americana"
+    },
+    {
+      "answer": "HORSESHOE",
+      "straightClue": "U-shaped iron band nailed to horse hoof for protection",
+      "crypticClue": "Curved iron shoe tossed in backyard pit (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SADDLEBAG",
+      "straightClue": "Pair of bags laid across horse behind saddle",
+      "crypticClue": "Leather pouches carrying canteen and maps (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "SAWMILL",
+      "straightClue": "Factory in which logs are sawn into lumber by machine",
+      "crypticClue": "Riverbank mill cutting pine into lumber (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TOWNSHIP",
+      "straightClue": "Division of a county with some corporate powers",
+      "crypticClue": "Rural geographic quadrant laid out on grid (8)",
+      "category": "Americana"
+    },
+    {
+      "answer": "WATERMILL",
+      "straightClue": "Mill driven by water wheel grinding corn and flour",
+      "crypticClue": "Ponderous timber wheel turning with the river (9)",
+      "category": "Americana"
+    },
+    {
+      "answer": "CANYONS",
+      "straightClue": "Deep rocky ravines characteristic of the American Southwest",
+      "crypticClue": "Sunbaked red rock depths framing desert vistas (7)",
+      "category": "Americana"
+    },
+    {
+      "answer": "TRAIN",
+      "straightClue": "Series of railway cars coupled together and pulled by locomotive",
+      "crypticClue": "Cross-country locomotive rattling down iron rails (5)",
+      "category": "Americana"
     }
   ]
 }

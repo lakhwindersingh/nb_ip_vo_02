@@ -210,6 +210,684 @@
       "straightClue": "Brilliantly shining core of an active distant galaxy",
       "crypticClue": "Deep-space beacon fueled by giant gravity (6)",
       "category": "Science"
+    },
+    {
+      "answer": "ACID",
+      "straightClue": "Chemical substance with pH less than 7 that donates protons",
+      "crypticClue": "Sour chemical reaction turning litmus red (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "ALLOY",
+      "straightClue": "Metallic substance composed of two or more chemical elements",
+      "crypticClue": "Bronze mixture of copper and molten tin (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "ALPHA",
+      "straightClue": "First letter of Greek alphabet denoting radioactive particle",
+      "crypticClue": "Helium nucleus emitted during atomic decay (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "AMPERE",
+      "straightClue": "Base unit of electric current in the International System",
+      "crypticClue": "Measure of electron flow in live circuits (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "ANODE",
+      "straightClue": "Positively charged electrode by which electrons leave a device",
+      "crypticClue": "Positive terminal attracting energetic ions (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "ASTEROID",
+      "straightClue": "Small rocky body orbiting the Sun mainly between Mars and Jupiter",
+      "crypticClue": "Space boulder circling inside planetary belt (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "AXIS",
+      "straightClue": "Imaginary line about which a body or planet rotates",
+      "crypticClue": "Central line around which Earth spins daily (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "BASE",
+      "straightClue": "Chemical compound that reacts with acid to form salt",
+      "crypticClue": "Alkaline solution with high pH measurement (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "BATTERY",
+      "straightClue": "Device that converts chemical energy directly into electricity",
+      "crypticClue": "Cell pack storing electrical voltage power (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "BEAKER",
+      "straightClue": "Cylindrical glass container with a lip used in laboratories",
+      "crypticClue": "Graduated vessel for mixing scientific fluids (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "BETA",
+      "straightClue": "High-energy high-speed electron or positron emitted in decay",
+      "crypticClue": "Fast radiation particle released from atoms (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "BINARY",
+      "straightClue": "Base-two numeral system using only digits 0 and 1",
+      "crypticClue": "Computer code composed of ones and zeros (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "BIOME",
+      "straightClue": "Large community of plants and animals occupying a distinct region",
+      "crypticClue": "Ecological habitat with specific climate life (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "BOND",
+      "straightClue": "Attractive force that holds atoms together in a molecule",
+      "crypticClue": "Chemical link sharing valency electrons (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "CARBON",
+      "straightClue": "Chemical element that forms the basis of all organic chemistry",
+      "crypticClue": "Element six forming diamonds and graphite (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "CATALYST",
+      "straightClue": "Substance that increases the rate of a chemical reaction",
+      "crypticClue": "Agent accelerating reactions without change (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "CATHODE",
+      "straightClue": "Negatively charged electrode through which electrons enter",
+      "crypticClue": "Negative terminal in an electron vacuum tube (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "CELL",
+      "straightClue": "Smallest structural and functional unit of an organism",
+      "crypticClue": "Microscopic unit containing nucleus and genes (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "CHARGE",
+      "straightClue": "Physical property of matter causing electrostatic force",
+      "crypticClue": "Electrical state carried by protons and electrons (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "CHLORINE",
+      "straightClue": "Halogen element used for water purification and bleaching",
+      "crypticClue": "Greenish disinfectant gas added to pools (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "CIRCUIT",
+      "straightClue": "Complete circular path through which electric current travels",
+      "crypticClue": "Closed loop of conductive copper wiring (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "CLONE",
+      "straightClue": "Organism produced asexually from one ancestor with identical DNA",
+      "crypticClue": "Genetically exact duplicate living organism (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "COMET",
+      "straightClue": "Icy celestial body that develops a streaming gas tail near Sun",
+      "crypticClue": "Cosmic snowball orbiting in deep space (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "COMPOUND",
+      "straightClue": "Substance formed from two or more chemically bonded elements",
+      "crypticClue": "Pure molecule combining distinct elements (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "CONDUCTOR",
+      "straightClue": "Material that allows electrical current to flow freely",
+      "crypticClue": "Metal wire transmitting electricity with ease (9)",
+      "category": "Science"
+    },
+    {
+      "answer": "CRATER",
+      "straightClue": "Bowl-shaped cavity formed by meteorite impact or volcano",
+      "crypticClue": "Impact hollow left on the surface of the Moon (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "CRYSTAL",
+      "straightClue": "Solid material with atoms arranged in microscopic periodic lattice",
+      "crypticClue": "Symmetrical mineral faceted by geometry (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "CURRENT",
+      "straightClue": "Flow of electric charge carriers through a conductive medium",
+      "crypticClue": "Stream of electrons measured in amperes (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "DATA",
+      "straightClue": "Facts and statistics collected together for analysis",
+      "crypticClue": "Numerical measurements logged in experiment (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "DENSITY",
+      "straightClue": "Degree of compactness of a substance measured as mass per volume",
+      "crypticClue": "Mass divided by volume of a solid object (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "DIODE",
+      "straightClue": "Semiconductor device that conducts current in one direction",
+      "crypticClue": "Electronic component letting power flow one way (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "DOPPLER",
+      "straightClue": "Apparent shift in frequency due to motion of the observer",
+      "crypticClue": "Sonic pitch change of an approaching siren (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "ECLIPSE",
+      "straightClue": "Obscuring of light from one celestial body by the passage of another",
+      "crypticClue": "Moon blocking the Sun during total shadow (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "ELECTRON",
+      "straightClue": "Stable subatomic particle with negative electric charge",
+      "crypticClue": "Orbiting particle carrying negative charge (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "ELEMENT",
+      "straightClue": "Pure chemical substance consisting of atoms of one type",
+      "crypticClue": "Pure substance on the periodic table of atoms (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "ENERGY",
+      "straightClue": "Capacity for doing physical work or producing heat",
+      "crypticClue": "Work capacity stored as kinetic or potential (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "ENZYME",
+      "straightClue": "Biological catalyst that speeds up biochemical reactions",
+      "crypticClue": "Protein accelerating cellular metabolism (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "EQUATOR",
+      "straightClue": "Imaginary line around the middle of a planet at zero latitude",
+      "crypticClue": "Great circle dividing Earth into hemispheres (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "FIBER",
+      "straightClue": "Thread-like strand of optical glass for data transmission",
+      "crypticClue": "Glass filament transmitting light data pulses (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "FISSION",
+      "straightClue": "Nuclear reaction in which a heavy atomic nucleus splits",
+      "crypticClue": "Splitting of atomic nuclei to release power (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "FLUID",
+      "straightClue": "Substance that has no fixed shape and yields easily to pressure",
+      "crypticClue": "Continuous liquid or gas that flows smoothly (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "FORCE",
+      "straightClue": "Interaction that changes the motion of a physical mass",
+      "crypticClue": "Push or pull acting on mass in physics (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "FREQUENCY",
+      "straightClue": "Number of occurrences of a repeating event per unit time",
+      "crypticClue": "Hertz measurement of oscillations per second (9)",
+      "category": "Science"
+    },
+    {
+      "answer": "FUSION",
+      "straightClue": "Nuclear reaction where light atomic nuclei combine",
+      "crypticClue": "Solar reaction uniting hydrogen into helium (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "GENOME",
+      "straightClue": "Complete set of genetic material in an organism",
+      "crypticClue": "Total DNA blueprint of an organism's traits (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "GRAVITY",
+      "straightClue": "Universal attraction between masses proportional to mass",
+      "crypticClue": "Newtonian force pulling apple to earth (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "HEAT",
+      "straightClue": "Thermal energy transferred between systems at different temperatures",
+      "crypticClue": "Thermal vibration of microscopic molecules (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "HELIUM",
+      "straightClue": "Light noble gas with atomic number 2 used in airships",
+      "crypticClue": "Second element lifting party balloons in air (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "HYDROGEN",
+      "straightClue": "Lightest and most abundant chemical element in the universe",
+      "crypticClue": "Element one forming water with oxygen (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "INERTIA",
+      "straightClue": "Tendency of an object to resist changes in its state of motion",
+      "crypticClue": "Property resisting acceleration or stop (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "ISOTOPE",
+      "straightClue": "Variant of a chemical element with different number of neutrons",
+      "crypticClue": "Element atom with variant neutron tally (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "JOULE",
+      "straightClue": "SI unit of work or energy equal to one watt-second",
+      "crypticClue": "Energy unit of one newton over one meter (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "KELVIN",
+      "straightClue": "SI base unit of thermodynamic temperature",
+      "crypticClue": "Absolute zero temperature measurement scale (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "KINETIC",
+      "straightClue": "Relating to or resulting from the physical motion of bodies",
+      "crypticClue": "Energy possessed by virtue of moving speed (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "LIGHT",
+      "straightClue": "Electromagnetic radiation that can be detected by the human eye",
+      "crypticClue": "Visible spectrum wave moving at cosmic speed (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "LIPID",
+      "straightClue": "Organic compound that is insoluble in water including fats and oils",
+      "crypticClue": "Fatty biochemical molecule storing energy (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "MASS",
+      "straightClue": "Fundamental measure of the amount of matter in a physical body",
+      "crypticClue": "Inertial quantity measured in kilograms (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "MATTER",
+      "straightClue": "Physical substance that has mass and occupies volume",
+      "crypticClue": "Physical substance existing as solid or gas (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "METEOR",
+      "straightClue": "Small body of matter from space glowing in Earth's atmosphere",
+      "crypticClue": "Shooting star burning upon entry friction (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "MINERAL",
+      "straightClue": "Naturally occurring inorganic element or compound with crystal structure",
+      "crypticClue": "Pure inorganic crystalline earth compound (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "MOLECULE",
+      "straightClue": "Group of atoms bonded together representing smallest unit of compound",
+      "crypticClue": "Chemical group of atoms bonded together (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "MOTION",
+      "straightClue": "Action or process of moving or being moved across space",
+      "crypticClue": "Change of physical position over elapsed time (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "NEON",
+      "straightClue": "Noble gas that glows reddish-orange in high-voltage signs",
+      "crypticClue": "Inert gas glowing bright in urban signage (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "NEUTRON",
+      "straightClue": "Subatomic particle of about the same mass as proton but without charge",
+      "crypticClue": "Neutral particle inside atomic nucleus (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "NEWTON",
+      "straightClue": "SI unit of force that gives mass of 1 kg acceleration of 1 m/s\u00b2",
+      "crypticClue": "Force unit named for English gravity savant (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "NODE",
+      "straightClue": "Point along a standing wave where the wave has minimum amplitude",
+      "crypticClue": "Zero vibration point on a standing wave (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "NUCLEUS",
+      "straightClue": "Positively charged central core of an atom containing nucleons",
+      "crypticClue": "Dense atomic center holding protons (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "OPTICS",
+      "straightClue": "Branch of physics studying the behavior and properties of light",
+      "crypticClue": "Science of lenses, mirrors, and light rays (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "OSMOSIS",
+      "straightClue": "Process by which molecules of a solvent pass through semipermeable membrane",
+      "crypticClue": "Solvent diffusion across semipermeable wall (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "OXYGEN",
+      "straightClue": "Colorless gas with atomic number 8 essential for aerobic respiration",
+      "crypticClue": "Element eight breathed by living animals (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "PARTICLE",
+      "straightClue": "Minute portion of matter such as a subatomic component",
+      "crypticClue": "Subatomic speck like quark or electron (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "PHASE",
+      "straightClue": "Distinct state of matter such as solid, liquid, gas, or plasma",
+      "crypticClue": "State of matter undergoing latent change (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "PHYSICS",
+      "straightClue": "Branch of science concerned with nature and properties of matter and energy",
+      "crypticClue": "Fundamental science of forces and motion (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "PISTON",
+      "straightClue": "Sliding cylinder moving inside a tube under pressure in an engine",
+      "crypticClue": "Engine cylinder compressing fuel mixture (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "PLANET",
+      "straightClue": "Celestial body orbiting a star that has cleared its orbital neighborhood",
+      "crypticClue": "Large world orbiting our central star (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "PLASMA",
+      "straightClue": "Ionized gas consisting of positive ions and free electrons",
+      "crypticClue": "Fourth state of matter found in star cores (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "POLAR",
+      "straightClue": "Relating to the poles of a magnet or geographic extremities",
+      "crypticClue": "Having opposite positive and negative ends (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "POLYMER",
+      "straightClue": "Substance having molecular structure consisting of repeating units",
+      "crypticClue": "Chain molecule made of linked monomers (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "PRESSURE",
+      "straightClue": "Continuous physical force exerted per unit area against a surface",
+      "crypticClue": "Force per square meter measured in pascals (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "PULSAR",
+      "straightClue": "Rapidly rotating neutron star emitting pulses of radiation",
+      "crypticClue": "Spinning dead star pulsing radio beams (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "QUANTUM",
+      "straightClue": "Discrete minimum amount of physical entity involved in an interaction",
+      "crypticClue": "Smallest indivisible packet of radiation (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "QUARK",
+      "straightClue": "Elementary particle and fundamental constituent of matter",
+      "crypticClue": "Subatomic component making up protons (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "RADIATION",
+      "straightClue": "Emission of energy as electromagnetic waves or moving subatomic particles",
+      "crypticClue": "Energy rays traveling through empty space (9)",
+      "category": "Science"
+    },
+    {
+      "answer": "RADIUS",
+      "straightClue": "Straight line from the center to the circumference of a circle or sphere",
+      "crypticClue": "Distance from circle center to boundary (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "REACTION",
+      "straightClue": "Process where substances chemically transform into new substances",
+      "crypticClue": "Chemical process yielding new compounds (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "ROBOT",
+      "straightClue": "Machine capable of carrying out complex actions automatically",
+      "crypticClue": "Automated machine guided by programmed code (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "ROCKET",
+      "straightClue": "Vehicle propelled by the exhaust of burning chemical propellant",
+      "crypticClue": "Spacecraft driven by roaring thrusters (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "SAMPLE",
+      "straightClue": "Small part or quantity intended to show what the whole is like",
+      "crypticClue": "Specimen collected for chemical analysis (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "SENSOR",
+      "straightClue": "Device that detects and responds to physical stimulus or input",
+      "crypticClue": "Electronic probe detecting heat or motion (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "SERUM",
+      "straightClue": "Amber-colored liquid separating out when blood coagulates",
+      "crypticClue": "Clear blood fluid used in medical testing (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "SHOCK",
+      "straightClue": "Violent impact or sudden electrical stimulation through the body",
+      "crypticClue": "High-pressure wave caused by supersonic speed (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "SIGNAL",
+      "straightClue": "Electrical impulse or radio wave transmitted to convey information",
+      "crypticClue": "Data pulse transmitted across wireless wave (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "SILICON",
+      "straightClue": "Semiconductor element with atomic number 14 used in microchips",
+      "crypticClue": "Semiconductor base for digital processors (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "SPECIES",
+      "straightClue": "Group of living organisms capable of exchanging genes or interbreeding",
+      "crypticClue": "Biological category of related organisms (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "SPECTRUM",
+      "straightClue": "Band of colors produced by separation of components of light",
+      "crypticClue": "Rainbow array of optical wavelengths (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "SYNAPSE",
+      "straightClue": "Junction between two nerve cells across which impulses pass",
+      "crypticClue": "Microscopic junction where neurons signal (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "TELESCOPE",
+      "straightClue": "Optical instrument designed to make distant celestial objects appear nearer",
+      "crypticClue": "Observatory barrel magnifying distant stars (9)",
+      "category": "Science"
+    },
+    {
+      "answer": "THEORY",
+      "straightClue": "Supposition or system of ideas intended to explain scientific phenomena",
+      "crypticClue": "Formulated scientific framework of laws (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "THERMAL",
+      "straightClue": "Relating to heat and thermodynamic transfer",
+      "crypticClue": "Heat-related energy moving across metals (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "VACUUM",
+      "straightClue": "Space entirely devoid of matter and atmospheric pressure",
+      "crypticClue": "Empty space lacking any gas molecules (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "VALENCE",
+      "straightClue": "Combining power of an element determined by outermost electrons",
+      "crypticClue": "Outer electron tally for chemical bonds (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "VECTOR",
+      "straightClue": "Quantity having direction as well as magnitude in physics",
+      "crypticClue": "Quantity defined by speed and direction (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "VELOCITY",
+      "straightClue": "Speed of something in a given physical direction",
+      "crypticClue": "Vector rate of motion across distance (8)",
+      "category": "Science"
+    },
+    {
+      "answer": "VESSEL",
+      "straightClue": "Hollow container for liquids or a duct carrying blood in anatomy",
+      "crypticClue": "Glass container or circulatory pipeline (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "VIRUS",
+      "straightClue": "Infective agent consisting of nucleic acid inside a protein coat",
+      "crypticClue": "Microscopic agent replicating inside cells (5)",
+      "category": "Science"
+    },
+    {
+      "answer": "VOLT",
+      "straightClue": "SI unit of electromotive force and electric potential difference",
+      "crypticClue": "Potential difference pushing electric flow (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "VOLUME",
+      "straightClue": "Amount of three-dimensional space occupied by a substance",
+      "crypticClue": "Space measurement in liters or cubic units (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "WATT",
+      "straightClue": "SI unit of power equivalent to one joule per second",
+      "crypticClue": "Power unit measuring rate of electricity (4)",
+      "category": "Science"
+    },
+    {
+      "answer": "WEIGHT",
+      "straightClue": "Body's relative mass or the quantity of matter giving rise to gravity force",
+      "crypticClue": "Force of gravity acting on a body's mass (6)",
+      "category": "Science"
+    },
+    {
+      "answer": "BAROMETER",
+      "straightClue": "Instrument measuring atmospheric pressure",
+      "crypticClue": "Mercury tube forecasting weather changes (9)",
+      "category": "Science"
+    },
+    {
+      "answer": "DECIBEL",
+      "straightClue": "Unit used to measure the intensity of a sound",
+      "crypticClue": "Acoustic scale measuring loudness of sound (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "ENTROPY",
+      "straightClue": "Measure of disorder or randomness in a closed system",
+      "crypticClue": "Thermodynamic measure of universal disorder (7)",
+      "category": "Science"
+    },
+    {
+      "answer": "NEURON",
+      "straightClue": "Specialized cell transmitting nerve impulses",
+      "crypticClue": "Nerve cell transmitting electrical thoughts (6)",
+      "category": "Science"
     }
   ]
 }

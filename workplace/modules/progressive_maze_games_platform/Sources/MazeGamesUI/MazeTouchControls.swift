@@ -54,22 +54,27 @@ public struct MazeCompassPad: View {
     public var body: some View {
         VStack(spacing: 6) {
             Button { onDirection(.up) } label: {
-                Image(systemName: "arrow.up").frame(width: 52, height: 44)
+                Image(systemName: "arrow.up").frame(width: 52, height: 48)
             }
             .buttonStyle(MazeSecondaryButtonStyle())
+            .accessibilityLabel("Move up")
+            .accessibilityHint("Moves one space up if the path is clear.")
 
             HStack(spacing: 8) {
                 Button { onDirection(.left) } label: {
-                    Image(systemName: "arrow.left").frame(width: 52, height: 44)
+                    Image(systemName: "arrow.left").frame(width: 52, height: 48)
                 }
                 .buttonStyle(MazeSecondaryButtonStyle())
+                .accessibilityLabel("Move left")
+                .accessibilityHint("Moves one space left if the path is clear.")
 
                 if let onWait {
                     Button { onWait() } label: {
                         Text("Wait")
-                            .frame(width: 56, height: 44)
+                            .frame(width: 56, height: 48)
                     }
                     .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentGold))
+                    .accessibilityLabel("Wait one turn")
                 } else {
                     Text(title)
                         .font(.caption2.bold())
@@ -78,15 +83,19 @@ public struct MazeCompassPad: View {
                 }
 
                 Button { onDirection(.right) } label: {
-                    Image(systemName: "arrow.right").frame(width: 52, height: 44)
+                    Image(systemName: "arrow.right").frame(width: 52, height: 48)
                 }
                 .buttonStyle(MazeSecondaryButtonStyle())
+                .accessibilityLabel("Move right")
+                .accessibilityHint("Moves one space right if the path is clear.")
             }
 
             Button { onDirection(.down) } label: {
-                Image(systemName: "arrow.down").frame(width: 52, height: 44)
+                Image(systemName: "arrow.down").frame(width: 52, height: 48)
             }
             .buttonStyle(MazeSecondaryButtonStyle())
+            .accessibilityLabel("Move down")
+            .accessibilityHint("Moves one space down if the path is clear.")
         }
     }
 }

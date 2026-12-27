@@ -1,7 +1,7 @@
 ---
 plan_id: progressive_maze_games_platform
 name: Progressive Twist Maze Games Platform (MazeShift)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -134,6 +134,13 @@ Because many classic maze concepts originated on keyboards, mice, or physical ti
 - **Zero-Lag Timing Check (`Timing Steps 3D`)**: Full-width `≥ 56 pt` bottom **STOP** button synced to `CADisplayLink` for deterministic frame-accurate stops.
 - **Responsive iPad Scaling**: `MazeResponsiveBoardModifier` caps board width cleanly on 13-inch iPad while keeping `New`, `Undo`, `Hint`, `Reset`, and touch pads within comfortable thumb reach.
 
-## 7. Verification & Gatekeeping Plan
+## 7. Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; where dense maze cells cannot meet that size, provide equivalent accessible move controls.
+- Give interactive cells, actions, and game-state changes meaningful VoiceOver/TalkBack names, values, and hints; do not communicate hazards, goals, selection, or teams by color alone.
+- Support larger text, compact/regular devices, and high-contrast appearances; wrap or scroll action groups instead of shrinking labels or clipping controls.
+- Fit boards to available dimensions while preserving square/aspect-locked geometry and asset proportions; verify representative games in light, dark, and increased-contrast modes.
+- Reuse existing theme assets when they meet the contrast and clarity needs; generate replacements only for a documented deficiency.
+
+## 8. Verification & Gatekeeping Plan
 - **Unit & Invariant Tests**: `swift test` covering all 20 engines (deterministic seed reproducibility, anti-softlock A*/BFS validation, physics sub-stepping, hyperbolic coordinate normalization, vision-cone wall occlusion, and fluid swarm particle conservation).
 - **UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify `New`, `Undo`, `Hint`, `Reset`, touch/gimbal controls, dark/light contrast, and progression unlocks across all 20 games.

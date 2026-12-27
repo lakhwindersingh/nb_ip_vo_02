@@ -36,6 +36,7 @@ public struct ChakraGameHostView: View {
                     Image(systemName: "slider.horizontal.3")
                 }
                 .buttonStyle(ChakraSecondaryButtonStyle())
+                .accessibilityLabel("Game settings")
                 .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
 
                 Button("New") {
@@ -113,6 +114,7 @@ public struct ChakraTableView: View {
     public let onComplete: ((Bool, Int) -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
     private var activeTheme: ChakraBoardTheme { ChakraBoardTheme(rawValue: themeRaw) ?? .marble }
 
@@ -176,6 +178,13 @@ public struct ChakraTableView: View {
         return palette[s.accentIndex % palette.count]
     }
 
+    private func cardAccessibilityDescription(_ card: GanjifaCard) -> String {
+        let polarityDescription = card.suit.polarity == .strongHigh10
+            ? "strong polarity, higher numbers rank higher"
+            : "weak polarity, lower numbers rank higher"
+        return "\(card.rank.displayName) of \(card.suit.name), \(polarityDescription), marked \(card.suit.polarity.rawValue)"
+    }
+
     private var canHukmSweep: Bool {
         let seat = activeViewingSeat
         guard currentTurnSeat == seat && currentTrick.isEmpty && !hands[seat].isEmpty && !solved && !isLost else { return false }
@@ -189,32 +198,39 @@ public struct ChakraTableView: View {
                     .padding(.horizontal, 10)
 
                 // Seat Strip
-                HStack(spacing: 6) {
-                    ForEach(0..<spec.seatCount, id: \.self) { seat in
-                        let isMe = seat == activeViewingSeat
-                        VStack(spacing: 2) {
-                            Text(isMe ? "You (S\(seat + 1))" : (spec.isPartnership && seat == (activeViewingSeat + 2) % 4 ? "Partner (S\(seat + 1))" : "Seat \(seat + 1)"))
-                                .font(.system(size: 9.5, weight: .bold, design: .rounded))
-                                .foregroundStyle(currentTurnSeat == seat ? ChakraDesignTokens.accentGold : .secondary)
-                            Text("\(trickWins[seat])T • \(hands[seat].count)C")
-                                .font(.system(size: 9.5, design: .monospaced))
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(0..<spec.seatCount, id: \.self) { seat in
+                            let isMe = seat == activeViewingSeat
+                            let seatName = isMe ? "You" : (spec.isPartnership && seat == (activeViewingSeat + 2) % 4 ? "Partner" : "Seat \(seat + 1)")
+                            VStack(spacing: 2) {
+                                Text("\(seatName) (S\(seat + 1))")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(currentTurnSeat == seat ? ChakraDesignTokens.accentGold : .secondary)
+                                Text("\(trickWins[seat])T • \(hands[seat].count)C")
+                                    .font(.caption2.monospacedDigit())
+                            }
+                            .frame(minWidth: 72)
+                            .padding(.vertical, 5)
+                            .background(currentTurnSeat == seat ? ChakraDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("\(seatName), seat \(seat + 1)")
+                            .accessibilityValue("\(trickWins[seat]) tricks won, \(hands[seat].count) cards remaining\(currentTurnSeat == seat ? ", current turn" : "")")
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 5)
-                        .background(currentTurnSeat == seat ? ChakraDesignTokens.accentGold.opacity(0.16) : Color.gray.opacity(0.10))
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
+                    .padding(.horizontal, 8)
                 }
-                .padding(.horizontal, 8)
 
                 // Circular Trick Table
                 ZStack {
                     Canvas { ctx, size in
                         let isDark = colorScheme == .dark
-                        let lineColor = activeTheme.inlayLineColor(isDark: isDark)
+                        let highContrast = accessibilityContrast == .increased
+                        let lineColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: highContrast)
                         let r = min(size.width, size.height) * 0.42
                         let rect = CGRect(x: size.width * 0.5 - r, y: size.height * 0.5 - r, width: r * 2, height: r * 2)
-                        ctx.stroke(Path(ellipseIn: rect), with: .color(lineColor), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                        ctx.stroke(Path(ellipseIn: rect), with: .color(lineColor), style: StrokeStyle(lineWidth: highContrast ? 2.5 : 1.5, dash: [5, 4]))
                         let innerR = r * 0.58
                         let innerRect = CGRect(x: size.width * 0.5 - innerR, y: size.height * 0.5 - innerR, width: innerR * 2, height: innerR * 2)
                         ctx.stroke(Path(ellipseIn: innerRect), with: .color(ChakraDesignTokens.accentGold.opacity(0.45)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
@@ -248,6 +264,8 @@ public struct ChakraTableView: View {
                                             .font(.system(size: 9, weight: .bold))
                                             .foregroundStyle(.secondary)
                                     }
+                                    .accessibilityElement(children: .ignore)
+                                    .accessibilityLabel("\(play.seat == activeViewingSeat ? "You" : "Seat \(play.seat + 1)") played \(cardAccessibilityDescription(play.card))")
                                 }
                             }
                         }
@@ -257,6 +275,8 @@ public struct ChakraTableView: View {
                 .padding(8)
                 .chakra3DBoard()
                 .padding(.horizontal, 6)
+                .frame(maxWidth: 640)
+                .frame(maxWidth: .infinity)
 
                 // Player Hand OR Pass-and-Play Privacy Curtain
                 if let curtainSeat = passCurtainSeat {
@@ -307,6 +327,9 @@ public struct ChakraTableView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .disabled(!isLegal || isAITurn || currentTurnSeat != seat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
+                                .accessibilityLabel(cardAccessibilityDescription(card))
+                                .accessibilityValue("\(isLegal ? "Legal to play" : "Not legal now")\(isHinted ? ", hint suggestion" : "")")
+                                .accessibilityHint(isLegal ? "Play this card." : "Choose a card that follows the led suit.")
                             }
                         }
                         .padding(.horizontal, 10)
@@ -332,7 +355,11 @@ public struct ChakraTableView: View {
                     .foregroundStyle(solved ? .green : (isLost ? .red : .secondary))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
+                    .accessibilityLabel("Game status")
+                    .accessibilityValue(status)
             }
+            .frame(maxWidth: 860)
+            .frame(maxWidth: .infinity)
         }
         .onAppear {
             p2p.maximumRemoteSeats = max(1, spec.seatCount - 1)

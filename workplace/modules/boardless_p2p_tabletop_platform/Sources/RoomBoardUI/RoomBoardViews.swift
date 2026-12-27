@@ -27,8 +27,8 @@ private enum RoomBoardAdaptiveColors {
         colorScheme == .dark ? .white.opacity(0.10) : .black.opacity(0.06)
     }
 
-    static func outline(for colorScheme: ColorScheme) -> Color {
-        colorScheme == .dark ? .white.opacity(0.12) : .black.opacity(0.08)
+    static func outline(for colorScheme: ColorScheme, highContrast: Bool = false) -> Color {
+        colorScheme == .dark ? .white.opacity(highContrast ? 0.48 : 0.12) : .black.opacity(highContrast ? 0.42 : 0.08)
     }
 
     static func accent(for colorScheme: ColorScheme) -> Color {
@@ -40,6 +40,7 @@ private enum RoomBoardAdaptiveColors {
 
 // MARK: - Neutron Binary Standardized 3D Glassy Button & Pill Styles
 public struct RoomBoardGlassyButtonStyle: ButtonStyle {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     public var tint: Color = Color(red: 0.24, green: 0.34, blue: 0.68)
     public var compact: Bool = false
 
@@ -52,8 +53,11 @@ public struct RoomBoardGlassyButtonStyle: ButtonStyle {
         configuration.label
             .font(compact ? .caption.weight(.semibold) : .subheadline.weight(.semibold))
             .fontDesign(.rounded)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, compact ? 11 : 14)
             .padding(.vertical, compact ? 7 : 9)
+            .frame(minWidth: 48, minHeight: 48)
             .background(
                 ZStack {
                     LinearGradient(
@@ -75,7 +79,7 @@ public struct RoomBoardGlassyButtonStyle: ButtonStyle {
             .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .stroke(Color.white.opacity(0.45), lineWidth: 1)
+                    .stroke(Color.white.opacity(accessibilityContrast == .increased ? 0.9 : 0.45), lineWidth: accessibilityContrast == .increased ? 2 : 1)
             )
             .shadow(color: tint.opacity(0.28), radius: 3, x: 0, y: 2)
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
@@ -84,20 +88,23 @@ public struct RoomBoardGlassyButtonStyle: ButtonStyle {
 
 private struct RoomBoardControlPillModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     func body(content: Content) -> some View {
         content
             .font(.caption.weight(.semibold))
             .fontDesign(.rounded)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
+            .frame(minHeight: 48)
             .background(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(RoomBoardAdaptiveColors.card(for: colorScheme))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(RoomBoardAdaptiveColors.outline(for: colorScheme), lineWidth: 1)
+                    .stroke(RoomBoardAdaptiveColors.outline(for: colorScheme, highContrast: accessibilityContrast == .increased), lineWidth: accessibilityContrast == .increased ? 2 : 1)
             )
             .shadow(color: .black.opacity(0.06), radius: 2, x: 0, y: 1)
     }
@@ -106,6 +113,7 @@ private struct RoomBoardControlPillModifier: ViewModifier {
 public struct RoomBoardRootView: View {
     @StateObject private var session = RoomBoardSession(gameID: .chineseCheckers, seatCount: 2)
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @State private var selectedTab: Int = 0
     @State private var showP2PSheet = false
     @State private var showSplash = true
@@ -169,6 +177,7 @@ public struct RoomBoardRootView: View {
                     .frame(width: 34, height: 34)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.black.opacity(0.15), lineWidth: 1))
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(meta.title)
@@ -261,15 +270,17 @@ public struct RoomBoardRootView: View {
             }
 
             // Status Pill
-            HStack(spacing: 8) {
-                Circle()
-                    .fill(seatColor(session.snapshot.currentSeat))
-                    .frame(width: 11, height: 11)
-                    .overlay(Circle().stroke(Color.white.opacity(0.6), lineWidth: 1))
-                Text(session.snapshot.statusMessage)
-                    .font(.system(.footnote, design: .rounded).weight(.medium))
-                    .lineLimit(2)
-                Spacer()
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .top, spacing: 8) {
+                    Circle()
+                        .fill(seatColor(session.snapshot.currentSeat))
+                        .frame(width: 11, height: 11)
+                        .overlay(Circle().stroke(Color.white.opacity(0.6), lineWidth: 1))
+                        .accessibilityHidden(true)
+                    Text(session.snapshot.statusMessage)
+                        .font(.system(.footnote, design: .rounded).weight(.medium))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if !session.snapshot.lastDice.isEmpty {
                     Text("Dice: \(session.snapshot.lastDice.map(String.init).joined(separator: ", "))")
                         .font(.system(.caption, design: .rounded).weight(.bold))
@@ -281,15 +292,20 @@ public struct RoomBoardRootView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(Color(red: 0.94, green: 0.95, blue: 0.97))
+            .background(RoomBoardAdaptiveColors.card(for: colorScheme))
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme, highContrast: accessibilityContrast == .increased), lineWidth: accessibilityContrast == .increased ? 2 : 1))
             .padding(.horizontal, 10)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Game status")
+            .accessibilityValue(session.snapshot.statusMessage + (session.snapshot.lastDice.isEmpty ? "" : ", dice: \(session.snapshot.lastDice.map(String.init).joined(separator: ", "))"))
 
             if let err = session.errorBanner {
                 Text(err)
                     .font(.system(.caption, design: .rounded).weight(.semibold))
                     .foregroundStyle(.red)
                     .padding(.horizontal, 12)
+                    .accessibilityLabel("Error: \(err)")
             }
 
             // Virtual Board or Controller
@@ -299,6 +315,8 @@ public struct RoomBoardRootView: View {
                 } else {
                     RoomBoardCanvasView(session: session)
                         .padding(.horizontal, 8)
+                        .frame(maxWidth: 720)
+                        .frame(maxWidth: .infinity)
                         .contentShape(Rectangle())
                         .clipped()
                         .zIndex(0)
@@ -325,6 +343,23 @@ public struct RoomBoardRootView: View {
                 }
             }
             .frame(maxHeight: .infinity)
+
+            if session.isLocalTurnAllowed && !session.legalTargets.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(session.legalTargets.sorted(), id: \.self) { target in
+                            Button("Position \(target + 1)") {
+                                session.handleTap(cell: target)
+                            }
+                            .buttonStyle(RoomBoardGlassyButtonStyle(compact: true))
+                            .accessibilityLabel("Move to position \(target + 1)")
+                            .accessibilityHint("Activates this legal board target.")
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                }
+                .accessibilityLabel("Available legal moves")
+            }
 
             // Dice Roll Action
             if session.gameID == .snakesAndLadders ||

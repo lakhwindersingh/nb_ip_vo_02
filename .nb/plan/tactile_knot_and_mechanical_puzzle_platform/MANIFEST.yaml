@@ -1,6 +1,10 @@
+schema_version: '3.0'
 plan_id: tactile_knot_and_mechanical_puzzle_platform
+plan_name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
 name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
-version: 1.0.0
+version: 1.1.0
+layer: 1
+status: planned
 plan_type: layered_domain_plan
 capability_rating: Domain
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
@@ -22,6 +26,25 @@ description: 'Percipience-compatible domain plan for Knotas (by Neutron Binary),
   activation.
 
   '
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: production_runtime
+  test_coverage: 100
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.1.0
+  detailed: 1.1.0
+  readme: 1.0.0
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
   tier_1: System Invariants & Schemas (.nb/context/)

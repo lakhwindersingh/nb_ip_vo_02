@@ -1,7 +1,7 @@
 ---
 plan_id: indian_circular_card_games_platform
 name: Indian Circular Card Games Platform (Chakra)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: IMPLEMENTATION_READY
   implementation_status: production_runtime
@@ -59,3 +59,10 @@ plan_dag:
 ## 4. Strict Comfy Cloud Prompting & Standardized Look & Feel
 - Locked Flux prompt grammar (`CARD_THUMB_ENV`, `SUIT_EMBLEM_ENV`, `CIRCULAR_CARD_FRAME_ENV`) + strict negative prompt + `#FFFFFF` flood-fill `RGBA` transparent PNG post-processing.
 - Aligns with `master/neutron-binary-app-look-and-feel-standard` (white/grey striped list cards, Marble/Sandalwood/Jade themes, structured Rules & History, liability-hardened Privacy & Disclaimers, Neutron Binary icon & horizontal logo).
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; preserve a usable card selection target in compact hand layouts.
+- Give cards, turns, seats, and actions meaningful VoiceOver/TalkBack names and values, including suit, rank, polarity, legality, and selected state; do not rely on suit color alone.
+- Support larger text, compact/regular devices, and high-contrast appearances; wrap or scroll seats and actions instead of shrinking labels or clipping controls.
+- Fit circular table and hand layouts to available space without distorting card artwork; verify representative games in light, dark, and increased-contrast modes.
+- Reuse existing card and board artwork when it remains legible; generate replacements only for a documented contrast or clarity deficiency.

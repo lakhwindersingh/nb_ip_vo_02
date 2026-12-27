@@ -5,7 +5,7 @@ import UIKit
 #endif
 
 public enum MazeDesignTokens {
-    public static let minTapTarget: CGFloat = 44
+    public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0
     public static let surfacePrimaryDark = Color(red: 0.043, green: 0.055, blue: 0.078)  // #0B0E14
@@ -76,6 +76,7 @@ public enum MazeBoardTheme: String, CaseIterable, Identifiable {
 public struct MazeBoardBackdropView: View {
     public let theme: MazeBoardTheme
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     public init(theme: MazeBoardTheme) {
         self.theme = theme
@@ -83,15 +84,16 @@ public struct MazeBoardBackdropView: View {
 
     public var body: some View {
         let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
         ZStack {
             #if canImport(UIKit)
             if UIImage(named: theme.textureAssetName) != nil {
                 Image(theme.textureAssetName)
                     .resizable()
                     .scaledToFill()
-                    .opacity(isDark ? 0.85 : 0.72)
+                    .opacity(highContrast ? 0.18 : (isDark ? 0.85 : 0.72))
                 Rectangle()
-                    .fill(theme.boardSurface(isDark: isDark).opacity(isDark ? 0.32 : 0.45))
+                    .fill(theme.boardSurface(isDark: isDark).opacity(highContrast ? 0.82 : (isDark ? 0.32 : 0.45)))
             } else {
                 theme.boardSurface(isDark: isDark)
             }
@@ -107,6 +109,7 @@ public struct MazeWallBlockView: View {
     public let theme: MazeBoardTheme
     public let isGoldShift: Bool
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     public init(theme: MazeBoardTheme, isGoldShift: Bool = false) {
         self.theme = theme
@@ -116,6 +119,7 @@ public struct MazeWallBlockView: View {
     public var body: some View {
         let asset = isGoldShift ? "MazeWall_GoldShift" : theme.wallAssetName
         let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
         ZStack {
             #if canImport(UIKit)
             if UIImage(named: asset) != nil {
@@ -138,7 +142,7 @@ public struct MazeWallBlockView: View {
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ),
-                    lineWidth: 1
+                    lineWidth: highContrast ? 2 : 1
                 )
         )
         .shadow(color: Color.black.opacity(0.32), radius: 1.5, x: 0, y: 1.5)
@@ -149,6 +153,7 @@ public struct Maze3DBoardFrameModifier: ViewModifier {
     public let theme: MazeBoardTheme
     public let cornerRadius: CGFloat
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     public init(theme: MazeBoardTheme, cornerRadius: CGFloat = 16) {
         self.theme = theme
@@ -158,6 +163,7 @@ public struct Maze3DBoardFrameModifier: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
         content
             .background { MazeBoardBackdropView(theme: theme) }
             .clipShape(shape)
@@ -168,7 +174,7 @@ public struct Maze3DBoardFrameModifier: ViewModifier {
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ),
-                    lineWidth: 2.2
+                    lineWidth: highContrast ? 3.2 : 2.2
                 )
             )
             .padding(5)
@@ -196,11 +202,11 @@ public struct MazePrimaryButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.footnote.weight(.bold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .frame(minHeight: MazeDesignTokens.minTapTarget)
+            .frame(minWidth: MazeDesignTokens.minTapTarget, minHeight: MazeDesignTokens.minTapTarget)
             .background(
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
                     .fill(tint.opacity(configuration.isPressed ? 0.78 : 0.95))
@@ -218,11 +224,11 @@ public struct MazeSecondaryButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.footnote.weight(.semibold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .frame(minHeight: MazeDesignTokens.minTapTarget)
+            .frame(minWidth: MazeDesignTokens.minTapTarget, minHeight: MazeDesignTokens.minTapTarget)
             .background(
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
                     .fill(tint.opacity(configuration.isPressed ? 0.24 : 0.14))
@@ -421,18 +427,21 @@ public struct MazeGameplayHUD: View {
                         Image(systemName: "chevron.left")
                     }
                     .buttonStyle(MazeSecondaryButtonStyle())
+                    .accessibilityLabel("Previous stage")
                     .disabled(stage <= 1)
 
                     Button { onNextStage() } label: {
                         Image(systemName: "chevron.right")
                     }
                     .buttonStyle(MazeSecondaryButtonStyle())
+                    .accessibilityLabel("Next stage")
                     .disabled(stage >= maxStages)
 
                     Button { onShowRules() } label: {
                         Image(systemName: "book.closed")
                     }
                     .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentGold))
+                    .accessibilityLabel("Rules and instructions")
                 }
             }
 
@@ -443,16 +452,20 @@ public struct MazeGameplayHUD: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(RoundedRectangle(cornerRadius: 8).fill(Color.secondary.opacity(0.12)))
+                .accessibilityLabel("Game status")
+                .accessibilityValue(status)
 
-            HStack(spacing: 8) {
-                Button("New / Reset", action: onNew)
-                    .buttonStyle(MazeSecondaryButtonStyle())
-                if let onUndo {
-                    Button("Undo", action: onUndo)
-                        .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentGold))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    Button("New / Reset", action: onNew)
+                        .buttonStyle(MazeSecondaryButtonStyle())
+                    if let onUndo {
+                        Button("Undo", action: onUndo)
+                            .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentGold))
+                    }
+                    Button("Hint", action: onHint)
+                        .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentEmerald))
                 }
-                Button("Hint", action: onHint)
-                    .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentEmerald))
             }
         }
         .padding(.horizontal)

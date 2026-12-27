@@ -1,7 +1,7 @@
 import SwiftUI
 
 public enum KnotasDesignTokens {
-    public static let minTapTarget: CGFloat = 44
+    public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0
     public static let surfacePrimaryDark = Color(red: 0.043, green: 0.055, blue: 0.078)  // #0B0E14
@@ -12,6 +12,7 @@ public enum KnotasDesignTokens {
 }
 
 private struct KnotasGlassSurface: ViewModifier {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let tint: Color
     let cornerRadius: CGFloat
     let isFilled: Bool
@@ -19,6 +20,7 @@ private struct KnotasGlassSurface: ViewModifier {
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let highContrast = accessibilityContrast == .increased
         content
             .background {
                 ZStack {
@@ -27,7 +29,7 @@ private struct KnotasGlassSurface: ViewModifier {
                         LinearGradient(
                             colors: isFilled
                                 ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)]
-                                : [tint.opacity(isPressed ? 0.22 : 0.14), tint.opacity(isPressed ? 0.14 : 0.06)],
+                                : [tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)), tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06))],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -43,8 +45,8 @@ private struct KnotasGlassSurface: ViewModifier {
             }
             .overlay {
                 ZStack {
-                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom), lineWidth: 1.5)
-                    shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(0.48), lineWidth: 1)
+                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2 : 1.5)
+                    shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 1.8 : 1)
                 }
             }
             .clipShape(shape)
@@ -68,17 +70,18 @@ public struct KnotasPrimaryButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.footnote.weight(.semibold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.85)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .frame(minHeight: 36)
+            .frame(minWidth: KnotasDesignTokens.minTapTarget, minHeight: KnotasDesignTokens.minTapTarget)
             .foregroundStyle(.white)
             .modifier(KnotasGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
 public struct KnotasSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public var isActive: Bool
     public init(tint: Color = KnotasDesignTokens.accentBrandLight, isActive: Bool = false) {
@@ -88,12 +91,12 @@ public struct KnotasSecondaryButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.caption.weight(.semibold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.85)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .frame(minHeight: 32)
-            .foregroundStyle(isActive ? .white : tint)
+            .frame(minWidth: KnotasDesignTokens.minTapTarget, minHeight: KnotasDesignTokens.minTapTarget)
+            .foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
             .modifier(KnotasGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
@@ -138,6 +141,7 @@ public struct KnotasAssetThemeModifier: ViewModifier {
 
 public struct Knotas3DBoardModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @AppStorage("knotas_board_theme") private var themeRaw: String = KnotasBoardTheme.marble.rawValue
     public var tint: Color
     public var cornerRadius: CGFloat
@@ -146,20 +150,21 @@ public struct Knotas3DBoardModifier: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
         content
             .background {
                 ZStack {
                     Image(theme.textureName)
                         .resizable()
                         .scaledToFill()
-                        .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85)
+                        .opacity(highContrast ? 0.16 : (isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85))
                     shape.fill(LinearGradient(colors: [Color.white.opacity(isDark ? 0.06 : 0.14), tint.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
             .overlay {
                 ZStack {
-                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: 1.5)
-                    shape.strokeBorder(tint.opacity(0.55), lineWidth: 1.5)
+                    shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2.5 : 1.5)
+                    shape.strokeBorder(tint.opacity(highContrast ? 0.95 : 0.55), lineWidth: highContrast ? 2 : 1.5)
                 }
             }
             .clipShape(shape)
@@ -174,12 +179,14 @@ public struct Knotas3DBoardModifier: ViewModifier {
 }
 
 public struct Knotas3DTileModifier: ViewModifier {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     public var cornerRadius: CGFloat
     public var borderColor: Color
     public var borderWidth: CGFloat
     public var depth: CGFloat
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let highContrast = accessibilityContrast == .increased
         content
             .overlay {
                 shape.fill(LinearGradient(colors: [Color.white.opacity(0.22), Color.clear, Color.black.opacity(0.08)], startPoint: .top, endPoint: .bottom))
@@ -189,11 +196,11 @@ public struct Knotas3DTileModifier: ViewModifier {
                 Rectangle().fill(Color.black.opacity(0.14)).frame(height: depth).allowsHitTesting(false)
             }
             .overlay {
-                shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2 : 1)
                     .allowsHitTesting(false)
             }
             .clipShape(shape)
-            .overlay(shape.stroke(borderColor, lineWidth: borderWidth).allowsHitTesting(false))
+            .overlay(shape.stroke(borderColor, lineWidth: max(borderWidth, highContrast ? 2 : 1)).allowsHitTesting(false))
     }
 }
 

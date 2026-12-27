@@ -1,7 +1,7 @@
 ---
 plan_id: boardless_p2p_tabletop_platform
 name: Boardless P2P Tabletop Platform (RoomBoard)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -125,3 +125,10 @@ Every build ships an in-app **Privacy Policy & Disclaimers** screen (and footer 
 3. **Milestone 3 — Comfy Cloud 3D Asset Pipeline**: Generate and bundle transparent 3D tokens, dice, and 12 uniform game tiles.
 4. **Milestone 4 — SwiftUI / Compose UI, Rules & Disclaimers**: Synced Mirror Board, Center-Table mode, Pass & Play curtain, `Rules & Coach` (How to Play + Strategies), and `Privacy & Disclaimers` views.
 5. **Milestone 5 — Verification & Parity Gate**: 100% unit test pass rate across all 12 engines + P2P state hashing, simulator/emulator launch, and `percipience gate` / `validate_dag.py` green.
+
+## 8. Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide usable alternatives where dense board cells or edge controls cannot meet that size.
+- Give interactive cells, pieces, dice, and actions contextual VoiceOver/TalkBack names and values for position, owner, legal/selected state, and turn; do not rely on color alone.
+- Support larger text, compact/regular devices, and high-contrast appearances; keep action groups visible and navigable without clipping.
+- Fit board geometry to available space without distorting assets; verify representative games in light, dark, and increased-contrast modes.
+- Reuse existing tabletop textures and tokens when they meet clarity needs; generate replacements only for a documented deficiency.

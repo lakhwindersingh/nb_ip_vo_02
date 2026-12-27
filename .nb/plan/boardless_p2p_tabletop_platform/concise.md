@@ -1,7 +1,7 @@
 ---
 plan_id: boardless_p2p_tabletop_platform
 name: Boardless P2P Tabletop Platform (RoomBoard)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -64,3 +64,10 @@ Deliver **RoomBoard** (by **Neutron Binary**), a zero-server, near-field peer-to
   - **Pass & Play + AI Bot Fill-In**: Play solo or mix human peers with AI bots in the same room.
 - **Comfy Cloud 3D Assets**: Unified transparent PNG tokens, pawns, dice, and 3D game tiles following `master_neutron_binary_look_and_feel_standard`.
 - **Rules, Strategies, Privacy & Disclaimers**: Built-in step-by-step `How to Play`, `Strategy & Tips`, local-network P2P privacy notice, and public-domain / non-affiliation / liability disclaimers.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide usable alternatives where dense board cells or edge controls cannot meet that size.
+- Give interactive cells, pieces, dice, and actions contextual VoiceOver/TalkBack names and values for position, owner, legal/selected state, and turn; do not rely on color alone.
+- Support larger text, compact/regular devices, and high-contrast appearances; keep action groups visible and navigable without clipping.
+- Fit board geometry to available space without distorting assets; verify representative games in light, dark, and increased-contrast modes.
+- Reuse existing tabletop textures and tokens when they meet clarity needs; generate replacements only for a documented deficiency.

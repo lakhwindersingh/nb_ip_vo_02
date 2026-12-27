@@ -1,337 +1,1678 @@
 {
   "riddles": [
     {
-      "leftEmoji": "☀️",
+      "leftEmoji": "\u2600\ufe0f",
       "leftLabel": "SUN",
-      "rightEmoji": "🌸",
+      "rightEmoji": "\ud83c\udf3b",
       "rightLabel": "FLOWER",
       "answer": "SUNFLOWER",
       "category": "Nature",
-      "riddleHint": "Golden bloom that turns toward midday light"
+      "riddleHint": "Tall yellow bloom"
     },
     {
-      "leftEmoji": "🌧️",
+      "leftEmoji": "\ud83d\udca7",
       "leftLabel": "RAIN",
-      "rightEmoji": "🎀",
+      "rightEmoji": "BOW",
       "rightLabel": "BOW",
       "answer": "RAINBOW",
       "category": "Nature",
-      "riddleHint": "Colorful sky arc shining after spring showers"
+      "riddleHint": "Color arc in sky"
     },
     {
-      "leftEmoji": "⭐",
+      "leftEmoji": "\ud83c\udf1f",
       "leftLabel": "STAR",
-      "rightEmoji": "🐟",
+      "rightEmoji": "\ud83d\udc1f",
       "rightLabel": "FISH",
       "answer": "STARFISH",
-      "category": "Animals",
-      "riddleHint": "Five-armed ocean creature on tidal rocks"
+      "category": "Nature",
+      "riddleHint": "Five-armed sea creature"
     },
     {
-      "leftEmoji": "🔥",
+      "leftEmoji": "\ud83d\udd25",
       "leftLabel": "FIRE",
-      "rightEmoji": "🪰",
+      "rightEmoji": "\ud83e\udeb0",
       "rightLabel": "FLY",
       "answer": "FIREFLY",
       "category": "Animals",
-      "riddleHint": "Warm summer meadow beetle glowing at dusk"
+      "riddleHint": "Bioluminescent beetle of summer"
     },
     {
-      "leftEmoji": "🍯",
+      "leftEmoji": "\ud83c\udf6f",
       "leftLabel": "HONEY",
-      "rightEmoji": "🐝",
+      "rightEmoji": "\ud83d\udc1d",
       "rightLabel": "BEE",
       "answer": "HONEYBEE",
       "category": "Animals",
       "riddleHint": "Pollinating hive worker carrying nectar"
     },
     {
-      "leftEmoji": "💧",
+      "leftEmoji": "\ud83d\udca7",
       "leftLabel": "WATER",
-      "rightEmoji": "🍂",
+      "rightEmoji": "\ud83c\udf42",
       "rightLabel": "FALL",
       "answer": "WATERFALL",
       "category": "Nature",
       "riddleHint": "Mountain stream plunging cleanly over stone cliffs"
     },
     {
-      "leftEmoji": "🌲",
+      "leftEmoji": "\ud83c\udf32",
       "leftLabel": "PINE",
-      "rightEmoji": "🍦",
+      "rightEmoji": "\ud83c\udf66",
       "rightLabel": "CONE",
       "answer": "PINECONE",
       "category": "Nature",
       "riddleHint": "Woody evergreen seed vessel on forest floor"
     },
     {
-      "leftEmoji": "🌕",
+      "leftEmoji": "\ud83c\udf19",
       "leftLabel": "MOON",
-      "rightEmoji": "💡",
+      "rightEmoji": "\ud83d\udca1",
       "rightLabel": "LIGHT",
       "answer": "MOONLIGHT",
-      "category": "Science",
-      "riddleHint": "Reflected solar glow illuminating night skies"
+      "category": "Nature",
+      "riddleHint": "Nighttime glow"
     },
     {
-      "leftEmoji": "📚",
+      "leftEmoji": "\ud83d\udcd6",
       "leftLabel": "BOOK",
-      "rightEmoji": "🐛",
+      "rightEmoji": "\ud83d\udc1b",
       "rightLabel": "WORM",
       "answer": "BOOKWORM",
-      "category": "History",
-      "riddleHint": "Avid library reader who devours every volume"
+      "category": "School",
+      "riddleHint": "Avid enthusiastic reader"
     },
     {
-      "leftEmoji": "🌊",
+      "leftEmoji": "\ud83c\udf0a",
       "leftLabel": "SEA",
-      "rightEmoji": "🐚",
+      "rightEmoji": "\ud83d\udc1a",
       "rightLabel": "SHELL",
       "answer": "SEASHELL",
-      "category": "Animals",
-      "riddleHint": "Calcium spiral home washed softly onto sand"
+      "category": "Nature",
+      "riddleHint": "Ocean souvenir"
     },
     {
-      "leftEmoji": "🔵",
+      "leftEmoji": "\ud83d\udd35",
       "leftLabel": "BLUE",
-      "rightEmoji": "🐦",
+      "rightEmoji": "\ud83d\udc26",
       "rightLabel": "BIRD",
       "answer": "BLUEBIRD",
       "category": "Animals",
       "riddleHint": "Bright sky-colored songbird of North American orchards"
     },
     {
-      "leftEmoji": "💡",
+      "leftEmoji": "\ud83d\udca1",
       "leftLabel": "LIGHT",
-      "rightEmoji": "🏠",
+      "rightEmoji": "\ud83c\udfe0",
       "rightLabel": "HOUSE",
       "answer": "LIGHTHOUSE",
-      "category": "Americana",
-      "riddleHint": "Coastal beacon guiding ships safely to harbor"
+      "category": "Maritime",
+      "riddleHint": "Coastal beacon guiding vessels"
     },
     {
-      "leftEmoji": "🚂",
+      "leftEmoji": "\ud83d\ude82",
       "leftLabel": "RAIL",
-      "rightEmoji": "🛣️",
+      "rightEmoji": "\ud83d\udee3\ufe0f",
       "rightLabel": "ROAD",
       "answer": "RAILROAD",
       "category": "Americana",
       "riddleHint": "Steel track network uniting historic frontier towns"
     },
     {
-      "leftEmoji": "🌽",
+      "leftEmoji": "\ud83c\udf3d",
       "leftLabel": "CORN",
-      "rightEmoji": "🍞",
+      "rightEmoji": "\ud83c\udf5e",
       "rightLabel": "BREAD",
       "answer": "CORNBREAD",
       "category": "Americana",
       "riddleHint": "Warm golden skillet loaf baked at family suppers"
     },
     {
-      "leftEmoji": "⛺",
+      "leftEmoji": "\ud83d\udd25",
       "leftLabel": "CAMP",
-      "rightEmoji": "🔥",
+      "rightEmoji": "\ud83d\udd25",
       "rightLabel": "FIRE",
       "answer": "CAMPFIRE",
       "category": "Americana",
-      "riddleHint": "Crackling outdoor hearth beneath clear starry skies"
+      "riddleHint": "Outdoor blaze for s'mores"
     },
     {
-      "leftEmoji": "🧈",
+      "leftEmoji": "\ud83e\uddc8",
       "leftLabel": "BUTTER",
-      "rightEmoji": "🪰",
+      "rightEmoji": "\ud83e\udeb0",
       "rightLabel": "FLY",
       "answer": "BUTTERFLY",
       "category": "Nature",
       "riddleHint": "Four-winged garden pollinator dancing over clover"
     },
     {
-      "leftEmoji": "❄️",
+      "leftEmoji": "\u2744\ufe0f",
       "leftLabel": "SNOW",
-      "rightEmoji": "⚽",
+      "rightEmoji": "\u26bd",
       "rightLabel": "BALL",
       "answer": "SNOWBALL",
       "category": "Nature",
       "riddleHint": "Packed winter orb tossed playfully in fresh powder"
     },
     {
-      "leftEmoji": "🏖️",
+      "leftEmoji": "\ud83c\udff0",
       "leftLabel": "SAND",
-      "rightEmoji": "🏰",
+      "rightEmoji": "\ud83c\udff0",
       "rightLabel": "CASTLE",
       "answer": "SANDCASTLE",
-      "category": "Europe & Culture",
-      "riddleHint": "Shoreline fortress sculpted along sunny beaches"
+      "category": "Nature",
+      "riddleHint": "Beach fortress"
     },
     {
-      "leftEmoji": "🗝️",
+      "leftEmoji": "\ud83d\udddd\ufe0f",
       "leftLabel": "KEY",
-      "rightEmoji": "🪵",
+      "rightEmoji": "\ud83e\udeb5",
       "rightLabel": "BOARD",
       "answer": "KEYBOARD",
       "category": "Science",
       "riddleHint": "Tactile rows of letter keys for writing"
     },
     {
-      "leftEmoji": "⌛",
+      "leftEmoji": "\u231b",
       "leftLabel": "CLOCK",
-      "rightEmoji": "⚙️",
+      "rightEmoji": "\u2699\ufe0f",
       "rightLabel": "WORK",
       "answer": "CLOCKWORK",
       "category": "Europe & Culture",
       "riddleHint": "Precision brass gears ticking steadily inside towers"
     },
     {
-      "leftEmoji": "🍵",
+      "leftEmoji": "\ud83c\udf75",
       "leftLabel": "TEA",
-      "rightEmoji": "🫖",
+      "rightEmoji": "\ud83e\uded6",
       "rightLabel": "POT",
       "answer": "TEAPOT",
       "category": "Asia & Pacific",
       "riddleHint": "Porcelain kettle brewing warm jasmine or oolong"
     },
     {
-      "leftEmoji": "🌕",
+      "leftEmoji": "\ud83c\udf15",
       "leftLabel": "MOON",
-      "rightEmoji": "🍰",
+      "rightEmoji": "\ud83c\udf70",
       "rightLabel": "CAKE",
       "answer": "MOONCAKE",
       "category": "Asia & Pacific",
       "riddleHint": "Golden lotus-paste pastry shared at autumn lantern festivals"
     },
     {
-      "leftEmoji": "🧣",
+      "leftEmoji": "\ud83e\udde3",
       "leftLabel": "SILK",
-      "rightEmoji": "🐛",
+      "rightEmoji": "\ud83d\udc1b",
       "rightLabel": "WORM",
       "answer": "SILKWORM",
       "category": "Silk Road & Oasis",
       "riddleHint": "Mulberry-feeding caterpillar spinning shining threads"
     },
     {
-      "leftEmoji": "🌬️",
+      "leftEmoji": "\ud83c\udf42",
       "leftLabel": "WIND",
-      "rightEmoji": "⚙️",
+      "rightEmoji": "\ud83c\udf2a\ufe0f",
       "rightLabel": "MILL",
       "answer": "WINDMILL",
-      "category": "Europe & Culture",
-      "riddleHint": "Spinning countryside blades catching Dutch breezes"
+      "category": "Europe",
+      "riddleHint": "Dutch grain grinding tower"
     },
     {
-      "leftEmoji": "⭐",
+      "leftEmoji": "\u2b50",
       "leftLabel": "STAR",
-      "rightEmoji": "💡",
+      "rightEmoji": "\ud83d\udca1",
       "rightLabel": "LIGHT",
       "answer": "STARLIGHT",
       "category": "Science",
       "riddleHint": "Shimmering beam arriving from distant suns"
     },
     {
-      "leftEmoji": "☀️",
+      "leftEmoji": "\u2600\ufe0f",
       "leftLabel": "SUN",
-      "rightEmoji": "🌅",
+      "rightEmoji": "\ud83c\udf05",
       "rightLabel": "RISE",
       "answer": "SUNRISE",
       "category": "Africa & Safari",
       "riddleHint": "Golden dawn breaking smoothly over the Serengeti"
     },
     {
-      "leftEmoji": "🌴",
+      "leftEmoji": "\ud83c\udf34",
       "leftLabel": "PALM",
-      "rightEmoji": "🌳",
+      "rightEmoji": "\ud83c\udf33",
       "rightLabel": "TREE",
       "answer": "PALMTREE",
       "category": "Africa & Safari",
       "riddleHint": "Tall feathered frond tree shading desert springs"
     },
     {
-      "leftEmoji": "💧",
+      "leftEmoji": "\ud83d\udca7",
       "leftLabel": "RAIN",
-      "rightEmoji": "🧥",
+      "rightEmoji": "\ud83e\udde5",
       "rightLabel": "COAT",
       "answer": "RAINCOAT",
       "category": "Nature",
       "riddleHint": "Waterproof jacket worn during spring showers"
     },
     {
-      "leftEmoji": "🍯",
+      "leftEmoji": "\ud83d\udc1d",
       "leftLabel": "HONEY",
-      "rightEmoji": "💈",
+      "rightEmoji": "COMB",
       "rightLabel": "COMB",
       "answer": "HONEYCOMB",
-      "category": "Animals",
-      "riddleHint": "Hexagonal golden wax cells built inside hives"
+      "category": "Nature",
+      "riddleHint": "Hexagonal beeswax structure"
     },
     {
-      "leftEmoji": "🏔️",
+      "leftEmoji": "\ud83c\udfd4\ufe0f",
       "leftLabel": "EVER",
-      "rightEmoji": "🌿",
+      "rightEmoji": "\ud83c\udf3f",
       "rightLabel": "GREEN",
       "answer": "EVERGREEN",
       "category": "Latin America",
       "riddleHint": "Leafy rainforest or pine holding color year-round"
     },
     {
-      "leftEmoji": "🌊",
+      "leftEmoji": "\ud83c\udf0a",
       "leftLabel": "DRIFT",
-      "rightEmoji": "🪵",
+      "rightEmoji": "\ud83e\udeb5",
       "rightLabel": "WOOD",
       "answer": "DRIFTWOOD",
       "category": "Asia & Pacific",
       "riddleHint": "Sun-bleached timber washed ashore by Pacific tides"
     },
     {
-      "leftEmoji": "👣",
+      "leftEmoji": "\ud83d\udc63",
       "leftLabel": "FOOT",
-      "rightEmoji": "🖨️",
+      "rightEmoji": "\ud83d\udda8\ufe0f",
       "rightLabel": "PRINT",
       "answer": "FOOTPRINT",
-      "category": "History",
-      "riddleHint": "Pressed trail mark studied by trackers and fossil hunters"
+      "category": "Nature",
+      "riddleHint": "Tread mark left in mud or sand"
     },
     {
-      "leftEmoji": "🔵",
+      "leftEmoji": "\ud83d\udd14",
       "leftLabel": "BLUE",
-      "rightEmoji": "🔔",
+      "rightEmoji": "\ud83d\udd14",
       "rightLabel": "BELL",
       "answer": "BLUEBELL",
-      "category": "Europe & Culture",
-      "riddleHint": "Nodding violet-blue spring woodland wildflower"
+      "category": "Europe",
+      "riddleHint": "Woodland flower"
     },
     {
-      "leftEmoji": "🏜️",
+      "leftEmoji": "\ud83c\udfdc\ufe0f",
       "leftLabel": "SAND",
-      "rightEmoji": "⛈️",
+      "rightEmoji": "\u26c8\ufe0f",
       "rightLabel": "STORM",
       "answer": "SANDSTORM",
       "category": "Silk Road & Oasis",
       "riddleHint": "Swirling wall of desert dust sweeping across dunes"
     },
     {
-      "leftEmoji": "🪙",
+      "leftEmoji": "\ud83e\ude99",
       "leftLabel": "GOLD",
-      "rightEmoji": "🐠",
+      "rightEmoji": "\ud83d\udc20",
       "rightLabel": "FISH",
       "answer": "GOLDFISH",
       "category": "Asia & Pacific",
       "riddleHint": "Bright orange pond swimmer treasured in garden basins"
     },
     {
-      "leftEmoji": "🌧️",
+      "leftEmoji": "\ud83c\udf27\ufe0f",
       "leftLabel": "RAIN",
-      "rightEmoji": "🌲",
+      "rightEmoji": "\ud83c\udf32",
       "rightLabel": "FOREST",
       "answer": "RAINFOREST",
       "category": "Latin America",
       "riddleHint": "Lush misty canopy thriving along the Amazon"
     },
     {
-      "leftEmoji": "🪙",
+      "leftEmoji": "\ud83e\ude99",
       "leftLabel": "GOLD",
-      "rightEmoji": "⛏️",
+      "rightEmoji": "\u26cf\ufe0f",
       "rightLabel": "MINE",
       "answer": "GOLDMINE",
       "category": "History",
       "riddleHint": "Rich historic vein gleaming inside granite tunnels"
+    },
+    {
+      "leftEmoji": "\ud83c\udf32",
+      "leftLabel": "PINE",
+      "rightEmoji": "\ud83c\udf4e",
+      "rightLabel": "APPLE",
+      "answer": "PINEAPPLE",
+      "category": "Nature",
+      "riddleHint": "Spiky tropical fruit"
+    },
+    {
+      "leftEmoji": "\ud83c\udf3f",
+      "leftLabel": "WILD",
+      "rightEmoji": "\ud83c\udf38",
+      "rightLabel": "FLOWER",
+      "answer": "WILDFLOWER",
+      "category": "Nature",
+      "riddleHint": "Untamed colorful bloom growing in mountain meadows"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "SAND",
+      "rightEmoji": "\ud83c\udff0",
+      "rightLabel": "STONE",
+      "answer": "SANDSTONE",
+      "category": "Nature",
+      "riddleHint": "Sedimentary rock layered by ancient desert winds"
+    },
+    {
+      "leftEmoji": "\ud83c\udf05",
+      "leftLabel": "SUN",
+      "rightEmoji": "\ud83d\udca5",
+      "rightLabel": "BURST",
+      "answer": "SUNBURST",
+      "category": "Nature",
+      "riddleHint": "Radiant explosion of golden morning solar rays"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb5",
+      "leftLabel": "WOOD",
+      "rightEmoji": "\ud83c\udf31",
+      "rightLabel": "LAND",
+      "answer": "WOODLAND",
+      "category": "Nature",
+      "riddleHint": "Shaded expanse of towering forest trees and moss"
+    },
+    {
+      "leftEmoji": "\ud83c\udf3e",
+      "leftLabel": "MARSH",
+      "rightEmoji": "\ud83c\udf3f",
+      "rightLabel": "LAND",
+      "answer": "MARSHLAND",
+      "category": "Nature",
+      "riddleHint": "Low-lying wetland habitat covered in reeds and water"
+    },
+    {
+      "leftEmoji": "\ud83d\udca7",
+      "leftLabel": "RAIN",
+      "rightEmoji": "\ud83d\udca7",
+      "rightLabel": "DROP",
+      "answer": "RAINDROP",
+      "category": "Nature",
+      "riddleHint": "Single sphere of moisture falling from stormy skies"
+    },
+    {
+      "leftEmoji": "\ud83c\udf0a",
+      "leftLabel": "RIVER",
+      "rightEmoji": "\ud83d\udecf\ufe0f",
+      "rightLabel": "BED",
+      "answer": "RIVERBED",
+      "category": "Nature",
+      "riddleHint": "Stony channel bottom carved by running freshwater"
+    },
+    {
+      "leftEmoji": "\u26a1",
+      "leftLabel": "FLASH",
+      "rightEmoji": "\ud83d\udca1",
+      "rightLabel": "LIGHT",
+      "answer": "FLASHLIGHT",
+      "category": "Science",
+      "riddleHint": "Portable battery-powered torch illuminating the dark"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "IRON",
+      "rightEmoji": "\ud83e\udeb5",
+      "rightLabel": "WOOD",
+      "answer": "IRONWOOD",
+      "category": "Science",
+      "riddleHint": "Exceptionally dense timber that sinks in water"
+    },
+    {
+      "leftEmoji": "\ud83e\uddea",
+      "leftLabel": "TEST",
+      "rightEmoji": "\ud83e\uddea",
+      "rightLabel": "TUBE",
+      "answer": "TESTTUBE",
+      "category": "Science",
+      "riddleHint": "Cylindrical glass vessel for laboratory chemistry"
+    },
+    {
+      "leftEmoji": "\u2600\ufe0f",
+      "leftLabel": "SOLAR",
+      "rightEmoji": "\u26a1",
+      "rightLabel": "POWER",
+      "answer": "SOLARPOWER",
+      "category": "Science",
+      "riddleHint": "Renewable electrical energy captured from sunlight"
+    },
+    {
+      "leftEmoji": "\ud83d\udca8",
+      "leftLabel": "STEAM",
+      "rightEmoji": "\ud83d\udea2",
+      "rightLabel": "SHIP",
+      "answer": "STEAMSHIP",
+      "category": "Science",
+      "riddleHint": "Vessel propelled across waters by coal-fired boilers"
+    },
+    {
+      "leftEmoji": "\ud83e\ude90",
+      "leftLabel": "SPACE",
+      "rightEmoji": "\ud83d\udea2",
+      "rightLabel": "SHIP",
+      "answer": "SPACESHIP",
+      "category": "Science",
+      "riddleHint": "Orbital craft traveling beyond Earth's atmosphere"
+    },
+    {
+      "leftEmoji": "\ud83e\uddf2",
+      "leftLabel": "FORCE",
+      "rightEmoji": "\ud83d\udee1\ufe0f",
+      "rightLabel": "FIELD",
+      "answer": "FORCEFIELD",
+      "category": "Science",
+      "riddleHint": "Electromagnetic energy barrier deflecting particles"
+    },
+    {
+      "leftEmoji": "\ud83c\udf0a",
+      "leftLabel": "WAVE",
+      "rightEmoji": "\ud83d\udccf",
+      "rightLabel": "LENGTH",
+      "answer": "WAVELENGTH",
+      "category": "Science",
+      "riddleHint": "Distance between successive crests of a radiant wave"
+    },
+    {
+      "leftEmoji": "\u26a1",
+      "leftLabel": "THUNDER",
+      "rightEmoji": "\ud83c\udf29\ufe0f",
+      "rightLabel": "STORM",
+      "answer": "THUNDERSTORM",
+      "category": "Science",
+      "riddleHint": "Severe atmospheric weather with lightning discharges"
+    },
+    {
+      "leftEmoji": "\ud83e\uddca",
+      "leftLabel": "ICE",
+      "rightEmoji": "\ud83c\udfd4\ufe0f",
+      "rightLabel": "BERG",
+      "answer": "ICEBERG",
+      "category": "Science",
+      "riddleHint": "Massive floating chunk of freshwater glacial ice"
+    },
+    {
+      "leftEmoji": "\ud83c\udf0d",
+      "leftLabel": "EARTH",
+      "rightEmoji": "\ud83d\udca5",
+      "rightLabel": "QUAKE",
+      "answer": "EARTHQUAKE",
+      "category": "Science",
+      "riddleHint": "Seismic ground shaking caused by tectonic plate fault"
+    },
+    {
+      "leftEmoji": "\ud83d\udca7",
+      "leftLabel": "WATER",
+      "rightEmoji": "\ud83d\udca8",
+      "rightLabel": "SPOUT",
+      "answer": "WATERSPOUT",
+      "category": "Science",
+      "riddleHint": "Vortical funnel cloud descending over ocean water"
+    },
+    {
+      "leftEmoji": "\ud83d\udd2c",
+      "leftLabel": "MICRO",
+      "rightEmoji": "\ud83d\udd2d",
+      "rightLabel": "SCOPE",
+      "answer": "MICROSCOPE",
+      "category": "Science",
+      "riddleHint": "Optical scientific instrument magnifying tiny cells"
+    },
+    {
+      "leftEmoji": "\ud83d\udcfb",
+      "leftLabel": "RADIO",
+      "rightEmoji": "\ud83c\udf0a",
+      "rightLabel": "WAVE",
+      "answer": "RADIOWAVE",
+      "category": "Science",
+      "riddleHint": "Long-frequency electromagnetic signal for broadcasts"
+    },
+    {
+      "leftEmoji": "\ud83e\udded",
+      "leftLabel": "NORTH",
+      "rightEmoji": "\ud83c\udf1f",
+      "rightLabel": "STAR",
+      "answer": "NORTHSTAR",
+      "category": "Science",
+      "riddleHint": "Polaris celestial beacon fixed above the Arctic"
+    },
+    {
+      "leftEmoji": "\u2694\ufe0f",
+      "leftLabel": "BATTLE",
+      "rightEmoji": "\ud83d\udee1\ufe0f",
+      "rightLabel": "FIELD",
+      "answer": "BATTLEFIELD",
+      "category": "History",
+      "riddleHint": "Open terrain where historic armies clashed in war"
+    },
+    {
+      "leftEmoji": "\ud83d\udc51",
+      "leftLabel": "KING",
+      "rightEmoji": "\ud83c\udff0",
+      "rightLabel": "DOM",
+      "answer": "KINGDOM",
+      "category": "History",
+      "riddleHint": "Sovereign realm ruled by a hereditary monarch"
+    },
+    {
+      "leftEmoji": "\ud83d\udee1\ufe0f",
+      "leftLabel": "WAR",
+      "rightEmoji": "\ud83d\udc0e",
+      "rightLabel": "HORSE",
+      "answer": "WARHORSE",
+      "category": "History",
+      "riddleHint": "Steed armored for battle"
+    },
+    {
+      "leftEmoji": "\ud83d\udee1\ufe0f",
+      "leftLabel": "STRONG",
+      "rightEmoji": "\ud83c\udff0",
+      "rightLabel": "HOLD",
+      "answer": "STRONGHOLD",
+      "category": "History",
+      "riddleHint": "Heavily fortified stone defensive citadel"
+    },
+    {
+      "leftEmoji": "\ud83c\udff9",
+      "leftLabel": "CROSS",
+      "rightEmoji": "\ud83c\udff9",
+      "rightLabel": "BOW",
+      "answer": "CROSSBOW",
+      "category": "History",
+      "riddleHint": "Medieval trigger weapon"
+    },
+    {
+      "leftEmoji": "\ud83d\udcdc",
+      "leftLabel": "BIRTH",
+      "rightEmoji": "\ud83c\udf1f",
+      "rightLabel": "RIGHT",
+      "answer": "BIRTHRIGHT",
+      "category": "History",
+      "riddleHint": "Hereditary noble privilege passed to firstborn heirs"
+    },
+    {
+      "leftEmoji": "\ud83e\uddf1",
+      "leftLabel": "FLAG",
+      "rightEmoji": "\ud83e\udea8",
+      "rightLabel": "STONE",
+      "answer": "FLAGSTONE",
+      "category": "History",
+      "riddleHint": "Flat quarried slab paving ancient royal courtyards"
+    },
+    {
+      "leftEmoji": "\u2693",
+      "leftLabel": "SEA",
+      "rightEmoji": "\ud83e\udded",
+      "rightLabel": "FARER",
+      "answer": "SEAFARER",
+      "category": "History",
+      "riddleHint": "Sailor venturing across stormy oceans on voyages"
+    },
+    {
+      "leftEmoji": "\ud83d\udeaa",
+      "leftLabel": "DRAW",
+      "rightEmoji": "\ud83c\udf09",
+      "rightLabel": "BRIDGE",
+      "answer": "DRAWBRIDGE",
+      "category": "History",
+      "riddleHint": "Hinged wooden roadway raised across castle moats"
+    },
+    {
+      "leftEmoji": "\ud83c\udfdb\ufe0f",
+      "leftLabel": "TOWN",
+      "rightEmoji": "\ud83c\udfe2",
+      "rightLabel": "HALL",
+      "answer": "TOWNHALL",
+      "category": "History",
+      "riddleHint": "Civic center where city magistrates conduct courts"
+    },
+    {
+      "leftEmoji": "\ud83d\udde1\ufe0f",
+      "leftLabel": "BROAD",
+      "rightEmoji": "\u2694\ufe0f",
+      "rightLabel": "SWORD",
+      "answer": "BROADSWORD",
+      "category": "History",
+      "riddleHint": "Two-handed heavy cutting blade of medieval knights"
+    },
+    {
+      "leftEmoji": "\u26ea",
+      "leftLabel": "CHURCH",
+      "rightEmoji": "\ud83e\udea8",
+      "rightLabel": "YARD",
+      "answer": "CHURCHYARD",
+      "category": "History",
+      "riddleHint": "Sacred ground surrounding historic stone chapels"
+    },
+    {
+      "leftEmoji": "\ud83d\udc0e",
+      "leftLabel": "HORSE",
+      "rightEmoji": "\ud83d\udc60",
+      "rightLabel": "SHOE",
+      "answer": "HORSESHOE",
+      "category": "Americana",
+      "riddleHint": "U-shaped iron charm"
+    },
+    {
+      "leftEmoji": "\ud83d\udee1\ufe0f",
+      "leftLabel": "IRON",
+      "rightEmoji": "\ud83d\udc55",
+      "rightLabel": "CLAD",
+      "answer": "IRONCLAD",
+      "category": "History",
+      "riddleHint": "Nineteenth-century warship armored with metal plates"
+    },
+    {
+      "leftEmoji": "\ud83d\udc09",
+      "leftLabel": "DRAGON",
+      "rightEmoji": "\ud83e\udeb0",
+      "rightLabel": "FLY",
+      "answer": "DRAGONFLY",
+      "category": "Animals",
+      "riddleHint": "Agile aerial insect hovering over freshwater ponds"
+    },
+    {
+      "leftEmoji": "\ud83e\udebc",
+      "leftLabel": "JELLY",
+      "rightEmoji": "\ud83d\udc1f",
+      "rightLabel": "FISH",
+      "answer": "JELLYFISH",
+      "category": "Animals",
+      "riddleHint": "Translucent gelatinous sea creature with stinging tentacles"
+    },
+    {
+      "leftEmoji": "\ud83d\udc02",
+      "leftLabel": "BULL",
+      "rightEmoji": "\ud83d\udc38",
+      "rightLabel": "FROG",
+      "answer": "BULLFROG",
+      "category": "Animals",
+      "riddleHint": "Large deep-croaking amphibian inhabiting lakes"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb5",
+      "leftLabel": "WOOD",
+      "rightEmoji": "\ud83d\udc26",
+      "rightLabel": "PECKER",
+      "answer": "WOODPECKER",
+      "category": "Animals",
+      "riddleHint": "Bird tapping tree trunks with chisel beak for bugs"
+    },
+    {
+      "leftEmoji": "\ud83d\udc26",
+      "leftLabel": "HUM",
+      "rightEmoji": "\ud83d\udc26",
+      "rightLabel": "MINGBIRD",
+      "answer": "HUMMINGBIRD",
+      "category": "Animals",
+      "riddleHint": "Tiny iridescent bird hovering to drink floral nectar"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb2",
+      "leftLabel": "LADY",
+      "rightEmoji": "\ud83e\udeb2",
+      "rightLabel": "BUG",
+      "answer": "LADYBUG",
+      "category": "Animals",
+      "riddleHint": "Spotted red beetle that feeds on garden plant aphids"
+    },
+    {
+      "leftEmoji": "\ud83d\udc08",
+      "leftLabel": "BOB",
+      "rightEmoji": "\ud83d\udc08",
+      "rightLabel": "CAT",
+      "answer": "BOBCAT",
+      "category": "Animals",
+      "riddleHint": "Short-tailed wild feline stalking forest thickets"
+    },
+    {
+      "leftEmoji": "\ud83d\udc0e",
+      "leftLabel": "SEA",
+      "rightEmoji": "\ud83d\udc34",
+      "rightLabel": "HORSE",
+      "answer": "SEAHORSE",
+      "category": "Animals",
+      "riddleHint": "Marine fish with upright posture and curling tail"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb0",
+      "leftLabel": "HORSE",
+      "rightEmoji": "\ud83e\udeb0",
+      "rightLabel": "FLY",
+      "answer": "HORSEFLY",
+      "category": "Animals",
+      "riddleHint": "Large biting fly that pesters grazing livestock"
+    },
+    {
+      "leftEmoji": "\ud83d\udc26",
+      "leftLabel": "BLACK",
+      "rightEmoji": "\ud83d\udc26",
+      "rightLabel": "BIRD",
+      "answer": "BLACKBIRD",
+      "category": "Animals",
+      "riddleHint": "Dark-feathered songbird calling from garden hedges"
+    },
+    {
+      "leftEmoji": "\ud83e\udd20",
+      "leftLabel": "COW",
+      "rightEmoji": "\ud83d\udc66",
+      "rightLabel": "BOY",
+      "answer": "COWBOY",
+      "category": "Americana",
+      "riddleHint": "Mounted ranch hand herding cattle across plains"
+    },
+    {
+      "leftEmoji": "\ud83e\udde2",
+      "leftLabel": "BASE",
+      "rightEmoji": "\u26be",
+      "rightLabel": "BALL",
+      "answer": "BASEBALL",
+      "category": "Americana",
+      "riddleHint": "America's pastime"
+    },
+    {
+      "leftEmoji": "\ud83e\udd5e",
+      "leftLabel": "PAN",
+      "rightEmoji": "\ud83c\udf70",
+      "rightLabel": "CAKE",
+      "answer": "PANCAKE",
+      "category": "Americana",
+      "riddleHint": "Fluffy breakfast stack"
+    },
+    {
+      "leftEmoji": "\ud83c\udf4e",
+      "leftLabel": "APPLE",
+      "rightEmoji": "\ud83e\udd67",
+      "rightLabel": "SAUCE",
+      "answer": "APPLESAUCE",
+      "category": "Americana",
+      "riddleHint": "Sweet cooked fruit pur\u00e9e served at autumn dinners"
+    },
+    {
+      "leftEmoji": "\ud83c\udf3e",
+      "leftLabel": "HAY",
+      "rightEmoji": "\ud83d\udecf\ufe0f",
+      "rightLabel": "STACK",
+      "answer": "HAYSTACK",
+      "category": "Americana",
+      "riddleHint": "Mounded pile of dried grass curing in farm fields"
+    },
+    {
+      "leftEmoji": "\ud83d\ude9c",
+      "leftLabel": "FARM",
+      "rightEmoji": "\ud83c\udfe0",
+      "rightLabel": "HOUSE",
+      "answer": "FARMHOUSE",
+      "category": "Americana",
+      "riddleHint": "Sprawling rural home overlooking corn and barns"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb5",
+      "leftLabel": "LOG",
+      "rightEmoji": "\ud83c\udfe0",
+      "rightLabel": "CABIN",
+      "answer": "LOGCABIN",
+      "category": "Americana",
+      "riddleHint": "Hand-hewn timber dwelling of pioneer frontiers"
+    },
+    {
+      "leftEmoji": "\ud83d\udede",
+      "leftLabel": "STEAM",
+      "rightEmoji": "\u26f5",
+      "rightLabel": "BOAT",
+      "answer": "STEAMBOAT",
+      "category": "Americana",
+      "riddleHint": "Paddlewheel vessel churning down Mississippi currents"
+    },
+    {
+      "leftEmoji": "\ud83c\udfb8",
+      "leftLabel": "BLUE",
+      "rightEmoji": "\ud83c\udf3e",
+      "rightLabel": "GRASS",
+      "answer": "BLUEGRASS",
+      "category": "Americana",
+      "riddleHint": "Appalachian acoustic music driven by fast banjos"
+    },
+    {
+      "leftEmoji": "\ud83e\udd5c",
+      "leftLabel": "PEA",
+      "rightEmoji": "\ud83c\udf30",
+      "rightLabel": "NUT",
+      "answer": "PEANUT",
+      "category": "Americana",
+      "riddleHint": "Underground legume snack roasted at ballpark games"
+    },
+    {
+      "leftEmoji": "\ud83e\udd67",
+      "leftLabel": "POT",
+      "rightEmoji": "\ud83e\udd67",
+      "rightLabel": "PIE",
+      "answer": "POTPIE",
+      "category": "Americana",
+      "riddleHint": "Savory chicken stew baked under flaky golden crust"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "KEY",
+      "rightEmoji": "\ud83e\udea8",
+      "rightLabel": "STONE",
+      "answer": "KEYSTONE",
+      "category": "Americana",
+      "riddleHint": "Central wedge stone supporting a masonry arch"
+    },
+    {
+      "leftEmoji": "\ud83d\udee3\ufe0f",
+      "leftLabel": "HIGH",
+      "rightEmoji": "\ud83d\udee3\ufe0f",
+      "rightLabel": "WAY",
+      "answer": "HIGHWAY",
+      "category": "Americana",
+      "riddleHint": "Open asphalt thoroughfare connecting distant states"
+    },
+    {
+      "leftEmoji": "\u26f5",
+      "leftLabel": "SAIL",
+      "rightEmoji": "\u26f5",
+      "rightLabel": "BOAT",
+      "answer": "SAILBOAT",
+      "category": "Europe & Culture",
+      "riddleHint": "Canvas-rigged craft tacking through Mediterranean bays"
+    },
+    {
+      "leftEmoji": "\ud83e\udd56",
+      "leftLabel": "SHORT",
+      "rightEmoji": "\ud83c\udf5e",
+      "rightLabel": "BREAD",
+      "answer": "SHORTBREAD",
+      "category": "Europe & Culture",
+      "riddleHint": "Rich Scottish buttery biscuit baked for tea time"
+    },
+    {
+      "leftEmoji": "\ud83d\udc5c",
+      "leftLabel": "HAND",
+      "rightEmoji": "\ud83d\udc5c",
+      "rightLabel": "BAG",
+      "answer": "HANDBAG",
+      "category": "Europe & Culture",
+      "riddleHint": "Stylish Parisian leather purse carried by travelers"
+    },
+    {
+      "leftEmoji": "\ud83c\udf47",
+      "leftLabel": "WINE",
+      "rightEmoji": "\ud83c\udf47",
+      "rightLabel": "PRESS",
+      "answer": "WINEPRESS",
+      "category": "Europe & Culture",
+      "riddleHint": "Wooden screw apparatus crushing grapes in vineyards"
+    },
+    {
+      "leftEmoji": "\ud83d\udd14",
+      "leftLabel": "BELL",
+      "rightEmoji": "\ud83c\udff0",
+      "rightLabel": "TOWER",
+      "answer": "BELLTOWER",
+      "category": "Europe & Culture",
+      "riddleHint": "Campanile rising above ancient Italian city plazas"
+    },
+    {
+      "leftEmoji": "\ud83c\udf0a",
+      "leftLabel": "WATER",
+      "rightEmoji": "\ud83c\udfa8",
+      "rightLabel": "COLOR",
+      "answer": "WATERCOLOR",
+      "category": "Europe & Culture",
+      "riddleHint": "Translucent painting technique using aqueous pigments"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "COBBLE",
+      "rightEmoji": "\ud83e\udea8",
+      "rightLabel": "STONE",
+      "answer": "COBBLESTONE",
+      "category": "Europe & Culture",
+      "riddleHint": "Rounded river rock paving old European streets"
+    },
+    {
+      "leftEmoji": "\ud83e\ude9e",
+      "leftLabel": "LOOKING",
+      "rightEmoji": "\ud83e\ude9e",
+      "rightLabel": "GLASS",
+      "answer": "LOOKINGGLASS",
+      "category": "Europe & Culture",
+      "riddleHint": "Ornate silvered wall mirror in Victorian parlors"
+    },
+    {
+      "leftEmoji": "\ud83e\ude70",
+      "leftLabel": "BALL",
+      "rightEmoji": "\ud83d\udc83",
+      "rightLabel": "ROOM",
+      "answer": "BALLROOM",
+      "category": "Europe & Culture",
+      "riddleHint": "Grand hall with chandeliers for dancing the waltz"
+    },
+    {
+      "leftEmoji": "\ud83c\udff0",
+      "leftLabel": "COURT",
+      "rightEmoji": "\ud83c\udf3f",
+      "rightLabel": "YARD",
+      "answer": "COURTYARD",
+      "category": "Europe & Culture",
+      "riddleHint": "Enclosed open-air patio inside a Renaissance palace"
+    },
+    {
+      "leftEmoji": "\ud83d\udd6f\ufe0f",
+      "leftLabel": "CANDLE",
+      "rightEmoji": "\ud83d\udca1",
+      "rightLabel": "LIGHT",
+      "answer": "CANDLELIGHT",
+      "category": "History",
+      "riddleHint": "Pre-electric illumination"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "STONE",
+      "rightEmoji": "\ud83d\udd28",
+      "rightLabel": "WORK",
+      "answer": "STONEWORK",
+      "category": "Europe & Culture",
+      "riddleHint": "Intricate masonry carved by Gothic guild artisans"
+    },
+    {
+      "leftEmoji": "\ud83c\udfa8",
+      "leftLabel": "MASTER",
+      "rightEmoji": "\ud83c\udfa8",
+      "rightLabel": "PIECE",
+      "answer": "MASTERPIECE",
+      "category": "Europe & Culture",
+      "riddleHint": "Supreme artwork demonstrating peerless creative skill"
+    },
+    {
+      "leftEmoji": "\u2615",
+      "leftLabel": "COFFEE",
+      "rightEmoji": "\u2615",
+      "rightLabel": "POT",
+      "answer": "COFFEEPOT",
+      "category": "Europe & Culture",
+      "riddleHint": "Ceramic or metal carafe brewing morning espresso"
+    },
+    {
+      "leftEmoji": "\ud83c\udf43",
+      "leftLabel": "TEA",
+      "rightEmoji": "\ud83e\udd44",
+      "rightLabel": "SPOON",
+      "answer": "TEASPOON",
+      "category": "Silk Road",
+      "riddleHint": "Small stirring utensil"
+    },
+    {
+      "leftEmoji": "\ud83c\udf8b",
+      "leftLabel": "BAMBOO",
+      "rightEmoji": "\ud83e\udeb5",
+      "rightLabel": "SHOOT",
+      "answer": "BAMBOOSHOOT",
+      "category": "Asia & Pacific",
+      "riddleHint": "Crisp edible young sprout harvested from groves"
+    },
+    {
+      "leftEmoji": "\ud83c\udfee",
+      "leftLabel": "PAPER",
+      "rightEmoji": "\ud83d\udca1",
+      "rightLabel": "LANTERN",
+      "answer": "PAPERLANTERN",
+      "category": "Asia & Pacific",
+      "riddleHint": "Folded illuminated lantern hung along temple paths"
+    },
+    {
+      "leftEmoji": "\ud83e\udd4b",
+      "leftLabel": "BLACK",
+      "rightEmoji": "\ud83e\udd4b",
+      "rightLabel": "BELT",
+      "answer": "BLACKBELT",
+      "category": "Asia & Pacific",
+      "riddleHint": "Mastery rank awarded in traditional martial arts"
+    },
+    {
+      "leftEmoji": "\ud83d\udc09",
+      "leftLabel": "DRAGON",
+      "rightEmoji": "\u26f5",
+      "rightLabel": "BOAT",
+      "answer": "DRAGONBOAT",
+      "category": "Asia & Pacific",
+      "riddleHint": "Long paddle vessel racing to drumbeats during festivals"
+    },
+    {
+      "leftEmoji": "\ud83c\udf38",
+      "leftLabel": "CHERRY",
+      "rightEmoji": "\ud83c\udf3a",
+      "rightLabel": "BLOSSOM",
+      "answer": "CHERRYBLOSSOM",
+      "category": "Asia & Pacific",
+      "riddleHint": "Ephemeral sakura bloom celebrated across Japan"
+    },
+    {
+      "leftEmoji": "\ud83c\udf0a",
+      "leftLabel": "TIDAL",
+      "rightEmoji": "\ud83c\udf0a",
+      "rightLabel": "WAVE",
+      "answer": "TIDALWAVE",
+      "category": "Asia & Pacific",
+      "riddleHint": "Towering ocean surge sweeping past coastal atolls"
+    },
+    {
+      "leftEmoji": "\ud83e\uddaa",
+      "leftLabel": "PEARL",
+      "rightEmoji": "\ud83e\uddaa",
+      "rightLabel": "DIVER",
+      "answer": "PEARLDIVER",
+      "category": "Asia & Pacific",
+      "riddleHint": "Swimmer plunging into tropical lagoons for oyster gems"
+    },
+    {
+      "leftEmoji": "\ud83c\udf5a",
+      "leftLabel": "RICE",
+      "rightEmoji": "\ud83c\udf3e",
+      "rightLabel": "FIELD",
+      "answer": "RICEFIELD",
+      "category": "Asia & Pacific",
+      "riddleHint": "Flooded terrace where green stalks grow in water"
+    },
+    {
+      "leftEmoji": "\ud83e\udd62",
+      "leftLabel": "CHOP",
+      "rightEmoji": "\ud83e\udd62",
+      "rightLabel": "STICK",
+      "answer": "CHOPSTICK",
+      "category": "Asia & Pacific",
+      "riddleHint": "Slender dining utensil paired for eating noodles"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb5",
+      "leftLabel": "AGAR",
+      "rightEmoji": "\ud83c\udf32",
+      "rightLabel": "WOOD",
+      "answer": "AGARWOOD",
+      "category": "Asia & Pacific",
+      "riddleHint": "Fragrant resinous heartwood burned as temple incense"
+    },
+    {
+      "leftEmoji": "\ud83d\udc1f",
+      "leftLabel": "FLYING",
+      "rightEmoji": "\ud83d\udc1f",
+      "rightLabel": "FISH",
+      "answer": "FLYINGFISH",
+      "category": "Asia & Pacific",
+      "riddleHint": "Tropical marine fish gliding over ocean swells"
+    },
+    {
+      "leftEmoji": "\ud83c\udfdd\ufe0f",
+      "leftLabel": "OUT",
+      "rightEmoji": "\ud83c\udfdd\ufe0f",
+      "rightLabel": "POST",
+      "answer": "OUTPOST",
+      "category": "Asia & Pacific",
+      "riddleHint": "Remote island navigation station in vast oceans"
+    },
+    {
+      "leftEmoji": "\ud83e\udd81",
+      "leftLabel": "LION",
+      "rightEmoji": "\ud83e\udd81",
+      "rightLabel": "HEART",
+      "answer": "LIONHEART",
+      "category": "Africa & Safari",
+      "riddleHint": "Symbol of extraordinary courage on the savanna"
+    },
+    {
+      "leftEmoji": "\ud83e\udd8f",
+      "leftLabel": "WHITE",
+      "rightEmoji": "\ud83e\udd8f",
+      "rightLabel": "RHINO",
+      "answer": "WHITERHINO",
+      "category": "Africa & Safari",
+      "riddleHint": "Massive square-lipped herbivore roaming the veld"
+    },
+    {
+      "leftEmoji": "\ud83d\udc06",
+      "leftLabel": "SPOTTED",
+      "rightEmoji": "\ud83d\udc06",
+      "rightLabel": "CAT",
+      "answer": "SPOTTEDCAT",
+      "category": "Africa & Safari",
+      "riddleHint": "Patterned savanna predator like the cheetah or leopard"
+    },
+    {
+      "leftEmoji": "\ud83e\udd9b",
+      "leftLabel": "RIVER",
+      "rightEmoji": "\ud83d\udc0e",
+      "rightLabel": "HORSE",
+      "answer": "RIVERHORSE",
+      "category": "Africa & Safari",
+      "riddleHint": "Literal Greek translation for the mighty hippopotamus"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "MUD",
+      "rightEmoji": "\ud83e\uddf1",
+      "rightLabel": "BRICK",
+      "answer": "MUDBRICK",
+      "category": "Africa & Safari",
+      "riddleHint": "Sun-dried earthen block building desert dwellings"
+    },
+    {
+      "leftEmoji": "\ud83c\udf34",
+      "leftLabel": "DATE",
+      "rightEmoji": "\ud83c\udf34",
+      "rightLabel": "PALM",
+      "answer": "DATEPALM",
+      "category": "Africa & Safari",
+      "riddleHint": "Desert oasis tree bearing clusters of sweet brown fruit"
+    },
+    {
+      "leftEmoji": "\ud83e\udeb6",
+      "leftLabel": "OSTRICH",
+      "rightEmoji": "\ud83e\udeb6",
+      "rightLabel": "FEATHER",
+      "answer": "OSTRICHFEATHER",
+      "category": "Africa & Safari",
+      "riddleHint": "Plume from the world's largest flightless bird"
+    },
+    {
+      "leftEmoji": "\ud83e\udd85",
+      "leftLabel": "FISH",
+      "rightEmoji": "\ud83e\udd85",
+      "rightLabel": "EAGLE",
+      "answer": "FISHEAGLE",
+      "category": "Africa & Safari",
+      "riddleHint": "Raptor with a haunting cry diving for lake tilapia"
+    },
+    {
+      "leftEmoji": "\ud83c\udf33",
+      "leftLabel": "BUSH",
+      "rightEmoji": "\ud83d\udd25",
+      "rightLabel": "FIRE",
+      "answer": "BUSHFIRE",
+      "category": "Africa & Safari",
+      "riddleHint": "Rapid seasonal blaze sweeping across dry savanna grass"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "STEPPING",
+      "rightEmoji": "\ud83e\udea8",
+      "rightLabel": "STONE",
+      "answer": "STEPPINGSTONE",
+      "category": "Africa & Safari",
+      "riddleHint": "Raised rock across a shallow river crossing"
+    },
+    {
+      "leftEmoji": "\ud83e\uddac",
+      "leftLabel": "WATER",
+      "rightEmoji": "\ud83e\uddac",
+      "rightLabel": "BUCK",
+      "answer": "WATERBUCK",
+      "category": "Africa & Safari",
+      "riddleHint": "Shaggy spiral-horned antelope grazing near reeds"
+    },
+    {
+      "leftEmoji": "\ud83c\udf04",
+      "leftLabel": "SUN",
+      "rightEmoji": "\ud83c\udf07",
+      "rightLabel": "DOWN",
+      "answer": "SUNDOWN",
+      "category": "Africa & Safari",
+      "riddleHint": "Evening twilight over acacia-dotted horizons"
+    },
+    {
+      "leftEmoji": "\u26fa",
+      "leftLabel": "CAMP",
+      "rightEmoji": "\u26fa",
+      "rightLabel": "SITE",
+      "answer": "CAMPSITE",
+      "category": "Africa & Safari",
+      "riddleHint": "Safari clearing where canvas tents are pitched"
+    },
+    {
+      "leftEmoji": "\ud83c\udf6b",
+      "leftLabel": "COCOA",
+      "rightEmoji": "\ud83e\uded8",
+      "rightLabel": "BEAN",
+      "answer": "COCOABEAN",
+      "category": "Latin America",
+      "riddleHint": "Seed harvested from cacao pods to produce chocolate"
+    },
+    {
+      "leftEmoji": "\ud83e\udd51",
+      "leftLabel": "GUACA",
+      "rightEmoji": "\ud83e\udd51",
+      "rightLabel": "MOLE",
+      "answer": "GUACAMOLE",
+      "category": "Latin America",
+      "riddleHint": "Creamy avocado dip prepared with lime and cilantro"
+    },
+    {
+      "leftEmoji": "\ud83e\udd99",
+      "leftLabel": "ALPACA",
+      "rightEmoji": "\ud83e\uddf6",
+      "rightLabel": "WOOL",
+      "answer": "ALPACAWOOL",
+      "category": "Latin America",
+      "riddleHint": "Soft warm fiber shorn from high Andean animals"
+    },
+    {
+      "leftEmoji": "\ud83c\udf0b",
+      "leftLabel": "LAVA",
+      "rightEmoji": "\ud83c\udf0b",
+      "rightLabel": "FLOW",
+      "answer": "LAVAFLOW",
+      "category": "Latin America",
+      "riddleHint": "Molten volcanic rock pouring from mountain vents"
+    },
+    {
+      "leftEmoji": "\ud83d\udc22",
+      "leftLabel": "SEA",
+      "rightEmoji": "\ud83d\udc22",
+      "rightLabel": "TURTLE",
+      "answer": "SEATURTLE",
+      "category": "Latin America",
+      "riddleHint": "Ancient marine reptile swimming off Galapagos reefs"
+    },
+    {
+      "leftEmoji": "\u2615",
+      "leftLabel": "COFFEE",
+      "rightEmoji": "\ud83e\uded8",
+      "rightLabel": "BEAN",
+      "answer": "COFFEEBEAN",
+      "category": "Latin America",
+      "riddleHint": "Roasted seed brewed for espresso"
+    },
+    {
+      "leftEmoji": "\ud83c\udf36\ufe0f",
+      "leftLabel": "CHILI",
+      "rightEmoji": "\ud83e\uded1",
+      "rightLabel": "PEPPER",
+      "answer": "CHILIPEPPER",
+      "category": "Latin America",
+      "riddleHint": "Spicy culinary pod giving fiery heat to Latin salsa"
+    },
+    {
+      "leftEmoji": "\ud83d\udef6",
+      "leftLabel": "DUG",
+      "rightEmoji": "\ud83d\udef6",
+      "rightLabel": "OUT",
+      "answer": "DUGOUT",
+      "category": "Latin America",
+      "riddleHint": "Canoe carved from a single giant jungle tree trunk"
+    },
+    {
+      "leftEmoji": "\ud83d\udc2b",
+      "leftLabel": "CAMEL",
+      "rightEmoji": "\ud83d\udc2b",
+      "rightLabel": "BACK",
+      "answer": "CAMELBACK",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Riding atop the humped saddle across desert dunes"
+    },
+    {
+      "leftEmoji": "\ud83c\udfdc\ufe0f",
+      "leftLabel": "QUICK",
+      "rightEmoji": "\ud83c\udfd6\ufe0f",
+      "rightLabel": "SAND",
+      "answer": "QUICKSAND",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Loose water-saturated sand that yields under weight"
+    },
+    {
+      "leftEmoji": "\ud83c\udffa",
+      "leftLabel": "WATER",
+      "rightEmoji": "\ud83c\udffa",
+      "rightLabel": "JUG",
+      "answer": "WATERJUG",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Clay amphora keeping drinking water cool in caravans"
+    },
+    {
+      "leftEmoji": "\ud83e\uded6",
+      "leftLabel": "TEA",
+      "rightEmoji": "\ud83c\udfe0",
+      "rightLabel": "HOUSE",
+      "answer": "TEAHOUSE",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Oasis meeting place where travelers sip spiced brews"
+    },
+    {
+      "leftEmoji": "\ud83e\uddf5",
+      "leftLabel": "SILK",
+      "rightEmoji": "\ud83e\uddf5",
+      "rightLabel": "THREAD",
+      "answer": "SILKTHREAD",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Fine lustrous fiber woven into precious tapestries"
+    },
+    {
+      "leftEmoji": "\ud83e\uddf1",
+      "leftLabel": "CLAY",
+      "rightEmoji": "\ud83e\uddf1",
+      "rightLabel": "BRICK",
+      "answer": "CLAYBRICK",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Sun-baked building block of ancient desert citadels"
+    },
+    {
+      "leftEmoji": "\ud83d\udc0e",
+      "leftLabel": "PACK",
+      "rightEmoji": "\ud83d\udc0e",
+      "rightLabel": "HORSE",
+      "answer": "PACKHORSE",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Hardy beast carrying saddlebags across mountain passes"
+    },
+    {
+      "leftEmoji": "\ud83e\ude99",
+      "leftLabel": "SILVER",
+      "rightEmoji": "\ud83e\ude99",
+      "rightLabel": "COIN",
+      "answer": "SILVERCOIN",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Minted bullion currency exchanged along the trade trail"
+    },
+    {
+      "leftEmoji": "\ud83e\udea8",
+      "leftLabel": "STEPPE",
+      "rightEmoji": "\ud83c\udf3f",
+      "rightLabel": "LAND",
+      "answer": "STEPPELAND",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Vast semi-arid grassland traversed by nomadic riders"
+    },
+    {
+      "leftEmoji": "\ud83e\ude94",
+      "leftLabel": "OIL",
+      "rightEmoji": "\ud83d\udca1",
+      "rightLabel": "LAMP",
+      "answer": "OILLAMP",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Clay vessel burning sesame fuel in desert night tents"
+    },
+    {
+      "leftEmoji": "\ud83c\udf47",
+      "leftLabel": "GRAPE",
+      "rightEmoji": "\ud83c\udf47",
+      "rightLabel": "FRUIT",
+      "answer": "GRAPEFRUIT",
+      "category": "Nature",
+      "riddleHint": "Tart pink citrus fruit eaten for breakfast"
+    },
+    {
+      "leftEmoji": "\ud83d\udeaa",
+      "leftLabel": "TRAP",
+      "rightEmoji": "\ud83e\ude9f",
+      "rightLabel": "DOOR",
+      "answer": "TRAPDOOR",
+      "category": "History",
+      "riddleHint": "Hinged wooden opening concealed in floorboards"
+    },
+    {
+      "leftEmoji": "\u2694\ufe0f",
+      "leftLabel": "WAR",
+      "rightEmoji": "\ud83d\udea2",
+      "rightLabel": "SHIP",
+      "answer": "WARSHIP",
+      "category": "History",
+      "riddleHint": "Armed naval frigate built for sea battles"
+    },
+    {
+      "leftEmoji": "\u2708\ufe0f",
+      "leftLabel": "AIR",
+      "rightEmoji": "\u2693",
+      "rightLabel": "PORT",
+      "answer": "AIRPORT",
+      "category": "Europe & Culture",
+      "riddleHint": "Terminal for embarking on international flights"
+    },
+    {
+      "leftEmoji": "\ud83d\udca7",
+      "leftLabel": "WATER",
+      "rightEmoji": "\ud83d\udd73\ufe0f",
+      "rightLabel": "HOLE",
+      "answer": "WATERHOLE",
+      "category": "Africa & Safari",
+      "riddleHint": "Vital wilderness pool where thirsty herds drink"
+    },
+    {
+      "leftEmoji": "\ud83c\udfb8",
+      "leftLabel": "PAN",
+      "rightEmoji": "\ud83c\udfb7",
+      "rightLabel": "PIPE",
+      "answer": "PANPIPE",
+      "category": "Latin America",
+      "riddleHint": "Cane bamboo flutes playing Andean melodies"
+    },
+    {
+      "leftEmoji": "\ud83d\udc2b",
+      "leftLabel": "CAMEL",
+      "rightEmoji": "\ud83d\ude82",
+      "rightLabel": "TRAIN",
+      "answer": "CAMELTRAIN",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Line of pack beasts tethered on desert trails"
+    },
+    {
+      "leftEmoji": "\ud83e\udded",
+      "leftLabel": "WAY",
+      "rightEmoji": "\ud83d\udeb6",
+      "rightLabel": "FARER",
+      "answer": "WAYFARER",
+      "category": "Silk Road & Oasis",
+      "riddleHint": "Weary traveler journeying across vast distances"
+    },
+    {
+      "leftEmoji": "\ud83d\udc8e",
+      "leftLabel": "MOON",
+      "rightEmoji": "\ud83e\udea8",
+      "rightLabel": "STONE",
+      "answer": "MOONSTONE",
+      "category": "Science",
+      "riddleHint": "Pearly iridescent feldspar gemstone glowing blue"
+    },
+    {
+      "leftEmoji": "\ud83c\udf7f",
+      "leftLabel": "POP",
+      "rightEmoji": "\ud83c\udf3d",
+      "rightLabel": "CORN",
+      "answer": "POPCORN",
+      "category": "Americana",
+      "riddleHint": "Movie theater snack"
+    },
+    {
+      "leftEmoji": "\ud83e\udd56",
+      "leftLabel": "BAG",
+      "rightEmoji": "PIPE",
+      "rightLabel": "PIPE",
+      "answer": "BAGPIPE",
+      "category": "Europe",
+      "riddleHint": "Highland musical instrument"
+    },
+    {
+      "leftEmoji": "\u2693",
+      "leftLabel": "SHIP",
+      "rightEmoji": "\ud83d\udca5",
+      "rightLabel": "WRECK",
+      "answer": "SHIPWRECK",
+      "category": "History",
+      "riddleHint": "Sunken nautical vessel"
+    },
+    {
+      "leftEmoji": "\ud83c\udffa",
+      "leftLabel": "CLAY",
+      "rightEmoji": "\ud83c\udf72",
+      "rightLabel": "POT",
+      "answer": "CLAYPOT",
+      "category": "Silk Road",
+      "riddleHint": "Earthenware cooking vessel"
+    },
+    {
+      "leftEmoji": "\ud83e\uddf3",
+      "leftLabel": "CARA",
+      "rightEmoji": "\ud83d\ude90",
+      "rightLabel": "VAN",
+      "answer": "CARAVAN",
+      "category": "Silk Road",
+      "riddleHint": "Traveling merchant group"
+    },
+    {
+      "leftEmoji": "\ud83c\udf75",
+      "leftLabel": "GREEN",
+      "rightEmoji": "\ud83c\udf43",
+      "rightLabel": "TEA",
+      "answer": "GREENTEA",
+      "category": "Asia",
+      "riddleHint": "Unoxidized herbal brew"
+    },
+    {
+      "leftEmoji": "\ud83c\udfd4\ufe0f",
+      "leftLabel": "SNOW",
+      "rightEmoji": "\u2744\ufe0f",
+      "rightLabel": "FLAKE",
+      "answer": "SNOWFLAKE",
+      "category": "Nature",
+      "riddleHint": "Unique ice crystal"
+    },
+    {
+      "leftEmoji": "\ud83c\udf4e",
+      "leftLabel": "APPLE",
+      "rightEmoji": "\ud83e\udd67",
+      "rightLabel": "PIE",
+      "answer": "APPLEPIE",
+      "category": "Americana",
+      "riddleHint": "Classic baked spiced dessert"
+    },
+    {
+      "leftEmoji": "\u26be",
+      "leftLabel": "BALL",
+      "rightEmoji": "\ud83c\udfdf\ufe0f",
+      "rightLabel": "PARK",
+      "answer": "BALLPARK",
+      "category": "Americana",
+      "riddleHint": "Stadium for baseball games"
+    },
+    {
+      "leftEmoji": "\ud83d\udecf\ufe0f",
+      "leftLabel": "BED",
+      "rightEmoji": "\u23f0",
+      "rightLabel": "TIME",
+      "answer": "BEDTIME",
+      "category": "Home",
+      "riddleHint": "Hour to go to sleep"
+    },
+    {
+      "leftEmoji": "\ud83e\uddc8",
+      "leftLabel": "BUTTER",
+      "rightEmoji": "\ud83e\udd5b",
+      "rightLabel": "MILK",
+      "answer": "BUTTERMILK",
+      "category": "Americana",
+      "riddleHint": "Tangy fermented dairy liquid"
+    },
+    {
+      "leftEmoji": "\ud83d\udd6f\ufe0f",
+      "leftLabel": "CANDLE",
+      "rightEmoji": "\ud83e\udeb5",
+      "rightLabel": "STICK",
+      "answer": "CANDLESTICK",
+      "category": "Home",
+      "riddleHint": "Holder for a wax candle"
+    },
+    {
+      "leftEmoji": "\ud83d\udc31",
+      "leftLabel": "CAT",
+      "rightEmoji": "\ud83d\udc1f",
+      "rightLabel": "FISH",
+      "answer": "CATFISH",
+      "category": "Animals",
+      "riddleHint": "Freshwater whisker fish"
+    },
+    {
+      "leftEmoji": "\ud83d\udeaa",
+      "leftLabel": "DOOR",
+      "rightEmoji": "\ud83d\udd14",
+      "rightLabel": "BELL",
+      "answer": "DOORBELL",
+      "category": "Home",
+      "riddleHint": "Chime signaling a visitor"
+    },
+    {
+      "leftEmoji": "\ud83e\udd41",
+      "leftLabel": "DRUM",
+      "rightEmoji": "\ud83e\udeb5",
+      "rightLabel": "STICK",
+      "answer": "DRUMSTICK",
+      "category": "Music",
+      "riddleHint": "Wooden rod for percussion"
+    },
+    {
+      "leftEmoji": "\ud83d\udc41\ufe0f",
+      "leftLabel": "EYE",
+      "rightEmoji": "\u26bd",
+      "rightLabel": "BALL",
+      "answer": "EYEBALL",
+      "category": "Science",
+      "riddleHint": "Globe organ of vision"
+    },
+    {
+      "leftEmoji": "\ud83c\udf47",
+      "leftLabel": "GRAPE",
+      "rightEmoji": "\ud83c\udf47",
+      "rightLabel": "VINE",
+      "answer": "GRAPEVINE",
+      "category": "Europe",
+      "riddleHint": "Climbing woody plant bearing clusters"
+    },
+    {
+      "leftEmoji": "\ud83d\udc87",
+      "leftLabel": "HAIR",
+      "rightEmoji": "\u2702\ufe0f",
+      "rightLabel": "CUT",
+      "answer": "HAIRCUT",
+      "category": "Life",
+      "riddleHint": "Trimming of locks at salon"
+    },
+    {
+      "leftEmoji": "\ud83c\udf6f",
+      "leftLabel": "HONEY",
+      "rightEmoji": "\ud83c\udf19",
+      "rightLabel": "MOON",
+      "answer": "HONEYMOON",
+      "category": "Life",
+      "riddleHint": "Post-wedding vacation"
+    },
+    {
+      "leftEmoji": "\ud83d\udc34",
+      "leftLabel": "HORSE",
+      "rightEmoji": "\ud83d\udd19",
+      "rightLabel": "BACK",
+      "answer": "HORSEBACK",
+      "category": "Animals",
+      "riddleHint": "Riding atop an equine"
+    },
+    {
+      "leftEmoji": "\ud83d\udcec",
+      "leftLabel": "MAIL",
+      "rightEmoji": "\ud83d\udce6",
+      "rightLabel": "BOX",
+      "answer": "MAILBOX",
+      "category": "Home",
+      "riddleHint": "Receptacle for letters and parcels"
+    },
+    {
+      "leftEmoji": "\ud83c\udf44",
+      "leftLabel": "TOAD",
+      "rightEmoji": "\ud83e\ude91",
+      "rightLabel": "STOOL",
+      "answer": "TOADSTOOL",
+      "category": "Nature",
+      "riddleHint": "Fairy ring woodland mushroom"
     }
   ]
 }

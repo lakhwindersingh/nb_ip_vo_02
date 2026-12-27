@@ -33,9 +33,9 @@
     },
     {
       "answer": "KYOTO",
-      "straightClue": "Historic Japanese imperial capital of wooden shrines",
-      "crypticClue": "Old temple city framed by maples (5)",
-      "category": "Asia & Pacific"
+      "straightClue": "Ancient imperial capital of Japan known for historic wooden temples",
+      "crypticClue": "Tokyo reshuffled becomes ancient capital (5)",
+      "category": "Asia"
     },
     {
       "answer": "CORAL",
@@ -114,6 +114,570 @@
       "straightClue": "Warm silk-shaded festival lamp glowing along harbor streets",
       "crypticClue": "Paper-wrapped festival light swaying softly (7)",
       "category": "Asia & Pacific"
+    },
+    {
+      "answer": "BONSAI",
+      "straightClue": "Art of growing dwarfed trees in small pots originating in East Asia",
+      "crypticClue": "Miniature potted tree shaped with patient shears (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CALDERA",
+      "straightClue": "Large volcanic crater, especially one formed by major eruption",
+      "crypticClue": "Massive volcanic basin holding steaming lakes (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CHOPSTICKS",
+      "straightClue": "Pair of thin sticks held between thumb and fingers to eat Asian food",
+      "crypticClue": "Slender eating batons lifting noodles from broth (10)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "DRAGON",
+      "straightClue": "Mythical monster like a giant reptile, symbol of good fortune in Asia",
+      "crypticClue": "Auspicious celestial serpent dancing in festivals (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "GELANG",
+      "straightClue": "Traditional Indonesian brass bracelet or ornament",
+      "crypticClue": "Javanese brass bangle worn for ceremonial dance (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "GINSENG",
+      "straightClue": "Plant with fleshy root used in traditional Chinese medicine",
+      "crypticClue": "Aromatic root valued for vitality and medicine (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "HAIKU",
+      "straightClue": "Japanese poem of seventeen syllables in three lines of five, seven, and five",
+      "crypticClue": "Seventeen-syllable nature poem capturing seasons (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "HARBOR",
+      "straightClue": "Place on coast where vessels find shelter, like Sydney or Hong Kong",
+      "crypticClue": "Sheltered Pacific haven framed by iconic bridges (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "ISLAND",
+      "straightClue": "Piece of land surrounded by water, such as Bali or Honshu",
+      "crypticClue": "Verdant landmass cradled by turquoise ocean (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "JUNGLE",
+      "straightClue": "Area of land overgrown with dense forest and tangled vegetation",
+      "crypticClue": "Dense tropical rainforest alive with songbirds (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "JUNO",
+      "straightClue": "Ancient goddess or island flower name",
+      "crypticClue": "Classic floral motif across island textiles (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "KABUKI",
+      "straightClue": "Classical Japanese dance-drama known for stylized drama and makeup",
+      "crypticClue": "Stylized theatrical drama with bold painted faces (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "LAGOON",
+      "straightClue": "Stretch of salt water separated from sea by low sandbank or coral reef",
+      "crypticClue": "Calm tropical seawater pool glowing with sapphire (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "NOODLE",
+      "straightClue": "Strip, ring, or tube of pasta or dough, cooked in boiling water",
+      "crypticClue": "Long wheat or rice strand twirled in fragrant broth (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "OUTBACK",
+      "straightClue": "Remote and usually uninhabited inland districts of Australia",
+      "crypticClue": "Vast red desert expanse of central Australia (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "OUTRIGGER",
+      "straightClue": "Beam, spar, or framework projected from boat to prevent capsize",
+      "crypticClue": "Stabilizing float attached to Polynesian canoe (9)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "PAPAYA",
+      "straightClue": "Tropical fruit with sweet yellow or red flesh and black seeds",
+      "crypticClue": "Melon-like tropical fruit packed with black seeds (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "PEARL",
+      "straightClue": "Hard, glistening object produced within the soft tissue of a living shelled mollusk",
+      "crypticClue": "Iridescent gem nurtured within island oyster shells (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "RAMEN",
+      "straightClue": "Japanese quick-cooking noodle soup typically served with sliced meat and seaweed",
+      "crypticClue": "Steaming noodle bowl enriched with savory miso broth (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "REEF",
+      "straightClue": "Ridge of jagged rock, coral, or sand just above or below sea surface",
+      "crypticClue": "Underwater coral ridge teeming with clownfish (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SAMURAI",
+      "straightClue": "Member of a powerful military caste in feudal Japan",
+      "crypticClue": "Noble armored warrior following the bushido code (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SARONG",
+      "straightClue": "Garment consisting of a length of printed cloth wrapped around waist",
+      "crypticClue": "Patterned batik fabric draped as casual skirt (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SHRINE",
+      "straightClue": "Place regarded as holy because of its associations with a divinity",
+      "crypticClue": "Tranquil wooden sanctuary nestled beneath cedars (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SPICE",
+      "straightClue": "Aromatic or pungent vegetable substance used to flavor food",
+      "crypticClue": "Fragrant cinnamon or nutmeg from island groves (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SURF",
+      "straightClue": "Mass or line of white foam formed by waves breaking on seashore",
+      "crypticClue": "Crashing ocean wave crest ridden by boarders (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SUSHI",
+      "straightClue": "Japanese dish of prepared vinegared rice with raw seafood and vegetables",
+      "crypticClue": "Bite-sized vinegared rice roll wrapped in nori (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "TERRACE",
+      "straightClue": "Each of a series of flat areas made on a slope, used for agriculture",
+      "crypticClue": "Stepped hillside bench cut for flooded rice crops (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "TYPHOON",
+      "straightClue": "Tropical storm in the region of the Indian or western Pacific oceans",
+      "crypticClue": "Violent rotating tropical cyclone lashing coasts (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "VALLEY",
+      "straightClue": "Low area of land between hills or mountains, often with tea plantations",
+      "crypticClue": "Mist-shrouded green hollow planted with tea (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "VOLCANO",
+      "straightClue": "Mountain or hill with crater through which lava, rock fragments, and gas erupt",
+      "crypticClue": "Smoking conical peak like Fuji crowned with snow (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "VOYAGER",
+      "straightClue": "Person who makes long journeys, especially across the Pacific by canoe",
+      "crypticClue": "Polynesian ocean navigator steering by the stars (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "WARRIOR",
+      "straightClue": "Brave fighter, such as Maori warrior performing the haka",
+      "crypticClue": "Fierce combatant chanting ancestral battlefield challenges (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "WASABI",
+      "straightClue": "Japanese plant with thick green root tasting like strong horseradish",
+      "crypticClue": "Pungent green paste giving spicy sushi kick (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "WOK",
+      "straightClue": "Bowl-shaped frying pan used typically in Chinese cooking",
+      "crypticClue": "Curved carbon-steel pan searing stir-fries (3)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "YAKITORI",
+      "straightClue": "Japanese dish of chicken pieces grilled on a skewer",
+      "crypticClue": "Skewered tender chicken grilled over charcoal (8)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "YUZU",
+      "straightClue": "Round yellowish citrus fruit with aromatic rind, used in Japanese cooking",
+      "crypticClue": "Tart aromatic citrus fruit perfuming sauces (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "ARCHIPELAGO",
+      "straightClue": "Group or chain of islands, such as Indonesia or the Philippines",
+      "crypticClue": "Sprawling chain of volcanic emerald islands (11)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "BOOMERANG",
+      "straightClue": "Curved flat wooden tool used by Australian Aborigines that can return",
+      "crypticClue": "Aerodynamic wooden crescent thrown to return (9)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CANOPY",
+      "straightClue": "Uppermost continuous layer of foliage in a tropical rainforest",
+      "crypticClue": "High leafy green roof of equatorial jungle (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CASHEW",
+      "straightClue": "Kidney-shaped nut that grows from the cashew apple tree",
+      "crypticClue": "Curved creamy nut harvested from tropical trees (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CATHAY",
+      "straightClue": "Historical name for China used in European poetry and travels",
+      "crypticClue": "Poetic ancient name for the Middle Kingdom (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CELEBES",
+      "straightClue": "Historical name for Sulawesi, major Indonesian island",
+      "crypticClue": "Sprawling orchid-shaped island of Indonesia (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CERAMIC",
+      "straightClue": "Made of clay and hardened by heat, such as celadon pottery",
+      "crypticClue": "Glazed porcelain plate fired in imperial kilns (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CINNAMON",
+      "straightClue": "Aromatic spice made from the peeled, dried, and rolled bark of a tree",
+      "crypticClue": "Sweet aromatic bark rolled into fragrant quills (8)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "CLOVE",
+      "straightClue": "Aromatic dried flower bud of a tree, used as a spice, native to Maluku",
+      "crypticClue": "Pungent dried spice bud from the Moluccas (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "COCONUT",
+      "straightClue": "Large brown oval seed of a tropical palm with edible white flesh and water",
+      "crypticClue": "Hard fibrous shell filled with sweet water and meat (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "DRUM",
+      "straightClue": "Percussion instrument sounded by being struck with sticks or the hands",
+      "crypticClue": "Taiko festival barrel beaten with wooden sticks (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "EUCALYPTUS",
+      "straightClue": "Fast-growing evergreen Australasian tree with aromatic leaves",
+      "crypticClue": "Aromatic gum tree providing sweet leaves to koalas (10)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "FERN",
+      "straightClue": "Flowerless plant which has feathery or leafy fronds, icon of New Zealand",
+      "crypticClue": "Silver frond emblem of southern island forests (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "GARDEN",
+      "straightClue": "Piece of ground adjoining house, celebrated in Zen dry rock design",
+      "crypticClue": "Raked gravel and moss sanctuary for meditation (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "GEYSER",
+      "straightClue": "Natural hot spring in New Zealand emitting intermittent water spouts",
+      "crypticClue": "Rotorua thermal vent hurling sulfurous steam (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "GINGER",
+      "straightClue": "Hot, fragrant spice made from the rhizome of a plant",
+      "crypticClue": "Knobby pungent root seasoning island curries (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "HORIZON",
+      "straightClue": "Line at which the earth's surface and the sky appear to meet over ocean",
+      "crypticClue": "Distant ocean boundary where sea meets clouds (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "INDIGO",
+      "straightClue": "Dark blue dye obtained from plants, traditional textile dye in Asia",
+      "crypticClue": "Deep blue herbal dye staining woven cotton (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "ISLET",
+      "straightClue": "Very small island, often uninhabited, dotting Pacific waters",
+      "crypticClue": "Tiny palm-fringed coral rock in the blue sea (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "JASPER",
+      "straightClue": "Opaque reddish-brown variety of chalcedony used in carvings",
+      "crypticClue": "Polished red and brown ornamental quartz stone (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "KAYAK",
+      "straightClue": "Canoe of a type originally used by Arctic and coastal voyagers",
+      "crypticClue": "Sleek covered paddleboat slicing ocean currents (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "KOWTOW",
+      "straightClue": "Act of kneeling and touching the ground with the forehead in respect",
+      "crypticClue": "Deep traditional prostration before imperial throne (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "KUDZU",
+      "straightClue": "Quick-growing Asian climbing plant of the pea family",
+      "crypticClue": "Prolific climbing vine draping hillside woods (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "LACQUER",
+      "straightClue": "Liquid made of shellac dissolved in alcohol, used on wooden boxes",
+      "crypticClue": "Glossy polished resin coating ornamental boxes (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "LYCHEE",
+      "straightClue": "Small rounded fruit with sweet white scented flesh and rough red skin",
+      "crypticClue": "Translucent perfumed fruit inside pebbled red skin (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "MANTA",
+      "straightClue": "Large ray of tropical seas with triangular wings and hornlike fins",
+      "crypticClue": "Gentle ocean glider with massive triangular wings (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "MARIMBA",
+      "straightClue": "Deep-toned xylophone of African and Pacific tradition",
+      "crypticClue": "Wooden bar percussion struck with padded mallets (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "MISO",
+      "straightClue": "Paste made from fermented soybeans, used in Japanese cooking",
+      "crypticClue": "Fermented soybean paste enriching morning soups (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "NUTMEG",
+      "straightClue": "Fragrant spice made by grating the seed of a tropical tree",
+      "crypticClue": "Warm pungent seed harvested in the Spice Islands (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "PADDY",
+      "straightClue": "Field where rice is grown under water",
+      "crypticClue": "Flooded agricultural basin reflecting blue sky (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "PANDAN",
+      "straightClue": "Tropical plant with fragrant leaves used in Southeast Asian cooking",
+      "crypticClue": "Sweet fragrant green leaf flavoring sweet cakes (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "PASSAGE",
+      "straightClue": "Narrow way, channel, or strait connecting bodies of water",
+      "crypticClue": "Navigable marine strait between rocky headlands (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "RATTAN",
+      "straightClue": "Thin pliable stems of a palm, used to make furniture and baskets",
+      "crypticClue": "Flexible climbing palm fiber woven into chairs (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SAMPAN",
+      "straightClue": "Small, relatively flat-bottomed Chinese wooden boat",
+      "crypticClue": "Oar-propelled flat-bottomed river skiff (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SANDALWOOD",
+      "straightClue": "Close-grained fragrant yellowish wood of a south Asian tree",
+      "crypticClue": "Aromatic sacred wood carved into fragrant fans (10)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SASH",
+      "straightClue": "Long strip of cloth worn over one shoulder or around waist, like an obi",
+      "crypticClue": "Broad decorative silk band securing a kimono (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SHOYU",
+      "straightClue": "Japanese soy sauce made from fermented soybeans and wheat",
+      "crypticClue": "Rich dark savory sauce brewed from soy and wheat (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "STRAIT",
+      "straightClue": "Narrow passage of water connecting two seas or large water areas",
+      "crypticClue": "Chokepoint maritime corridor like Malacca (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "TAIKO",
+      "straightClue": "Japanese barrel-shaped drum played with heavy wooden sticks",
+      "crypticClue": "Thundering festival drum beaten with rhythmic vigor (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "TARO",
+      "straightClue": "Tropical Asian plant with edible starchy corms",
+      "crypticClue": "Purple-fleshed root crop boiled for traditional poi (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "TOFU",
+      "straightClue": "Curd made from mashed soybeans, used chiefly in Asian cooking",
+      "crypticClue": "Soybean curd cubes soaking up savory sauces (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "TSUNAMI",
+      "straightClue": "Long high sea wave caused by an earthquake or other disturbance",
+      "crypticClue": "Seismic harbor wave surging over coastal defenses (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "UMAMI",
+      "straightClue": "Category of taste in food corresponding to savory flavor",
+      "crypticClue": "Deep savory fifth taste found in broths and mushrooms (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "ZENITH",
+      "straightClue": "Time at which something is most powerful, or celestial high point",
+      "crypticClue": "Apex position of the midday tropical sun (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "ZITHER",
+      "straightClue": "Musical instrument with strings stretched over flat sound box, like koto",
+      "crypticClue": "Multi-stringed plucked tabletop instrument (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "BONITO",
+      "straightClue": "Fish related to the mackerel, flakes of which are used in dashi broth",
+      "crypticClue": "Smoked fish flakes dancing atop hot street food (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "DURIAN",
+      "straightClue": "Large spiky tropical fruit with notoriously pungent odor and custardy flesh",
+      "crypticClue": "King of tropical fruits armed with pungent spikes (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "EDAMAME",
+      "straightClue": "Young green soybeans boiled or steamed in their pods",
+      "crypticClue": "Steamed salted green soybean pods popped as snack (7)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SOBA",
+      "straightClue": "Japanese noodles made from buckwheat flour",
+      "crypticClue": "Thin nutty buckwheat noodles served chilled or hot (4)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "HIBISCUS",
+      "straightClue": "Tropical plant with large bright trumpet-shaped flowers",
+      "crypticClue": "Vibrant tropical bloom gracing island hair (8)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "ORCHID",
+      "straightClue": "Exotic epiphytic bloom growing in cloud forests",
+      "crypticClue": "Delicate fragrant flower perched on mossy branches (6)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "PORCELAIN",
+      "straightClue": "White vitrified translucent ceramic ware from Jingdezhen",
+      "crypticClue": "Translucent fine china painted with cobalt blue (9)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "SHIBA",
+      "straightClue": "Small agile Japanese dog breed with curled tail",
+      "crypticClue": "Compact spirited spitz dog with foxlike face (5)",
+      "category": "Asia & Pacific"
+    },
+    {
+      "answer": "OSAKA",
+      "straightClue": "Major Japanese commercial hub famed for street food and castle",
+      "crypticClue": "Port city harboring tasty skewers (5)",
+      "category": "Asia"
+    },
+    {
+      "answer": "SEOUL",
+      "straightClue": "Vibrant capital city of South Korea on the Han River",
+      "crypticClue": "Heart and spirit of Korean peninsula (5)",
+      "category": "Asia"
+    },
+    {
+      "answer": "BALI",
+      "straightClue": "Indonesian volcanic island famous for beaches and coral reefs",
+      "crypticClue": "Tropical resort island with sacred temples (4)",
+      "category": "Asia"
+    },
+    {
+      "answer": "DELHI",
+      "straightClue": "Sprawling historic capital territory of India",
+      "crypticClue": "Ancient gates standing in northern plains (5)",
+      "category": "Asia"
+    },
+    {
+      "answer": "SARI",
+      "straightClue": "Garment consisting of length of cotton or silk draped around body",
+      "crypticClue": "Flowing woven drape adorned with border embroidery (4)",
+      "category": "Asia"
     }
   ]
 }

@@ -982,6 +982,3931 @@
           ]
         }
       ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "BLOSSOM",
+          "parts": [
+            "BLOS",
+            "SOM"
+          ]
+        },
+        {
+          "word": "CANYON",
+          "parts": [
+            "CAN",
+            "YON"
+          ]
+        },
+        {
+          "word": "GLACIER",
+          "parts": [
+            "GLA",
+            "CIER"
+          ]
+        },
+        {
+          "word": "HORIZON",
+          "parts": [
+            "HO",
+            "RI",
+            "ZON"
+          ]
+        },
+        {
+          "word": "STREAMLET",
+          "parts": [
+            "STREAM",
+            "LET"
+          ]
+        },
+        {
+          "word": "SUNLIGHT",
+          "parts": [
+            "SUN",
+            "LIGHT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "CASCADE",
+          "parts": [
+            "CAS",
+            "CADE"
+          ]
+        },
+        {
+          "word": "PEBBLE",
+          "parts": [
+            "PEB",
+            "BLE"
+          ]
+        },
+        {
+          "word": "VALLEY",
+          "parts": [
+            "VAL",
+            "LEY"
+          ]
+        },
+        {
+          "word": "WILDFIRE",
+          "parts": [
+            "WILD",
+            "FIRE"
+          ]
+        },
+        {
+          "word": "WOODLAND",
+          "parts": [
+            "WOOD",
+            "LAND"
+          ]
+        },
+        {
+          "word": "MOUNTAIN",
+          "parts": [
+            "MOUN",
+            "TAIN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "BREEZES",
+          "parts": [
+            "BREEZ",
+            "ES"
+          ]
+        },
+        {
+          "word": "MEADOW",
+          "parts": [
+            "MEA",
+            "DOW"
+          ]
+        },
+        {
+          "word": "SUNBURST",
+          "parts": [
+            "SUN",
+            "BURST"
+          ]
+        },
+        {
+          "word": "RAINDROP",
+          "parts": [
+            "RAIN",
+            "DROP"
+          ]
+        },
+        {
+          "word": "ISLAND",
+          "parts": [
+            "IS",
+            "LAND"
+          ]
+        },
+        {
+          "word": "RAINBOW",
+          "parts": [
+            "RAIN",
+            "BOW"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "FROSTING",
+          "parts": [
+            "FROST",
+            "ING"
+          ]
+        },
+        {
+          "word": "TIMBER",
+          "parts": [
+            "TIM",
+            "BER"
+          ]
+        },
+        {
+          "word": "CANOPY",
+          "parts": [
+            "CA",
+            "NO",
+            "PY"
+          ]
+        },
+        {
+          "word": "SEASHORE",
+          "parts": [
+            "SEA",
+            "SHORE"
+          ]
+        },
+        {
+          "word": "STARLIGHT",
+          "parts": [
+            "STAR",
+            "LIGHT"
+          ]
+        },
+        {
+          "word": "VOLCANO",
+          "parts": [
+            "VOL",
+            "CA",
+            "NO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "RIDGEWAY",
+          "parts": [
+            "RIDGE",
+            "WAY"
+          ]
+        },
+        {
+          "word": "PINEWOOD",
+          "parts": [
+            "PINE",
+            "WOOD"
+          ]
+        },
+        {
+          "word": "MUSHROOM",
+          "parts": [
+            "MUSH",
+            "ROOM"
+          ]
+        },
+        {
+          "word": "EVERGREEN",
+          "parts": [
+            "EV",
+            "ER",
+            "GREEN"
+          ]
+        },
+        {
+          "word": "HILLSIDE",
+          "parts": [
+            "HILL",
+            "SIDE"
+          ]
+        },
+        {
+          "word": "RIVERBED",
+          "parts": [
+            "RIV",
+            "ER",
+            "BED"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "SUNFLOWER",
+          "parts": [
+            "SUN",
+            "FLOW",
+            "ER"
+          ]
+        },
+        {
+          "word": "TWILIGHT",
+          "parts": [
+            "TWI",
+            "LIGHT"
+          ]
+        },
+        {
+          "word": "MISTINESS",
+          "parts": [
+            "MIST",
+            "I",
+            "NESS"
+          ]
+        },
+        {
+          "word": "BLUEBELL",
+          "parts": [
+            "BLUE",
+            "BELL"
+          ]
+        },
+        {
+          "word": "FERNWOOD",
+          "parts": [
+            "FERN",
+            "WOOD"
+          ]
+        },
+        {
+          "word": "SANDSTONE",
+          "parts": [
+            "SAND",
+            "STONE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "MOONBEAM",
+          "parts": [
+            "MOON",
+            "BEAM"
+          ]
+        },
+        {
+          "word": "WATERFALL",
+          "parts": [
+            "WA",
+            "TER",
+            "FALL"
+          ]
+        },
+        {
+          "word": "CLOVER",
+          "parts": [
+            "CLO",
+            "VER"
+          ]
+        },
+        {
+          "word": "REDWOOD",
+          "parts": [
+            "RED",
+            "WOOD"
+          ]
+        },
+        {
+          "word": "CLEARING",
+          "parts": [
+            "CLEAR",
+            "ING"
+          ]
+        },
+        {
+          "word": "DRAGONS",
+          "parts": [
+            "DRAG",
+            "ONS"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Nature",
+      "words": [
+        {
+          "word": "WINDMILL",
+          "parts": [
+            "WIND",
+            "MILL"
+          ]
+        },
+        {
+          "word": "SHORELINE",
+          "parts": [
+            "SHORE",
+            "LINE"
+          ]
+        },
+        {
+          "word": "MARSHLAND",
+          "parts": [
+            "MARSH",
+            "LAND"
+          ]
+        },
+        {
+          "word": "THICKET",
+          "parts": [
+            "THICK",
+            "ET"
+          ]
+        },
+        {
+          "word": "CORALWOOD",
+          "parts": [
+            "COR",
+            "AL",
+            "WOOD"
+          ]
+        },
+        {
+          "word": "GARDEN",
+          "parts": [
+            "GAR",
+            "DEN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "ATOM",
+          "parts": [
+            "AT",
+            "OM"
+          ]
+        },
+        {
+          "word": "GRAVITY",
+          "parts": [
+            "GRAV",
+            "I",
+            "TY"
+          ]
+        },
+        {
+          "word": "ORBIT",
+          "parts": [
+            "OR",
+            "BIT"
+          ]
+        },
+        {
+          "word": "PHOTON",
+          "parts": [
+            "PHO",
+            "TON"
+          ]
+        },
+        {
+          "word": "CIRCUIT",
+          "parts": [
+            "CIR",
+            "CUIT"
+          ]
+        },
+        {
+          "word": "ELECTRON",
+          "parts": [
+            "E",
+            "LEC",
+            "TRON"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "ENERGY",
+          "parts": [
+            "EN",
+            "ER",
+            "GY"
+          ]
+        },
+        {
+          "word": "MAGNET",
+          "parts": [
+            "MAG",
+            "NET"
+          ]
+        },
+        {
+          "word": "PRISM",
+          "parts": [
+            "PRI",
+            "SM"
+          ]
+        },
+        {
+          "word": "CRYSTAL",
+          "parts": [
+            "CRYS",
+            "TAL"
+          ]
+        },
+        {
+          "word": "SPECTRUM",
+          "parts": [
+            "SPEC",
+            "TRUM"
+          ]
+        },
+        {
+          "word": "NEUTRON",
+          "parts": [
+            "NEU",
+            "TRON"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "CARBON",
+          "parts": [
+            "CAR",
+            "BON"
+          ]
+        },
+        {
+          "word": "OPTICS",
+          "parts": [
+            "OP",
+            "TICS"
+          ]
+        },
+        {
+          "word": "HELIUM",
+          "parts": [
+            "HE",
+            "LI",
+            "UM"
+          ]
+        },
+        {
+          "word": "RADAR",
+          "parts": [
+            "RA",
+            "DAR"
+          ]
+        },
+        {
+          "word": "LASER",
+          "parts": [
+            "LA",
+            "SER"
+          ]
+        },
+        {
+          "word": "PRESSURE",
+          "parts": [
+            "PRES",
+            "SURE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "OXYGEN",
+          "parts": [
+            "OX",
+            "Y",
+            "GEN"
+          ]
+        },
+        {
+          "word": "PLASMA",
+          "parts": [
+            "PLAS",
+            "MA"
+          ]
+        },
+        {
+          "word": "SENSOR",
+          "parts": [
+            "SEN",
+            "SOR"
+          ]
+        },
+        {
+          "word": "FUSION",
+          "parts": [
+            "FU",
+            "SION"
+          ]
+        },
+        {
+          "word": "SIGNAL",
+          "parts": [
+            "SIG",
+            "NAL"
+          ]
+        },
+        {
+          "word": "SATELLITE",
+          "parts": [
+            "SAT",
+            "EL",
+            "LITE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "CELLULAR",
+          "parts": [
+            "CEL",
+            "LU",
+            "LAR"
+          ]
+        },
+        {
+          "word": "GENETIC",
+          "parts": [
+            "GE",
+            "NET",
+            "IC"
+          ]
+        },
+        {
+          "word": "ROBOT",
+          "parts": [
+            "RO",
+            "BOT"
+          ]
+        },
+        {
+          "word": "VOLTAGE",
+          "parts": [
+            "VOLT",
+            "AGE"
+          ]
+        },
+        {
+          "word": "CURRENT",
+          "parts": [
+            "CUR",
+            "RENT"
+          ]
+        },
+        {
+          "word": "LABORATORY",
+          "parts": [
+            "LAB",
+            "O",
+            "RA",
+            "TORY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "SILICON",
+          "parts": [
+            "SIL",
+            "I",
+            "CON"
+          ]
+        },
+        {
+          "word": "MATRIX",
+          "parts": [
+            "MA",
+            "TRIX"
+          ]
+        },
+        {
+          "word": "GALAXY",
+          "parts": [
+            "GAL",
+            "AX",
+            "Y"
+          ]
+        },
+        {
+          "word": "METEOR",
+          "parts": [
+            "ME",
+            "TE",
+            "OR"
+          ]
+        },
+        {
+          "word": "FOSSIL",
+          "parts": [
+            "FOS",
+            "SIL"
+          ]
+        },
+        {
+          "word": "COMET",
+          "parts": [
+            "COM",
+            "ET"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "MINERAL",
+          "parts": [
+            "MIN",
+            "ER",
+            "AL"
+          ]
+        },
+        {
+          "word": "ECLIPSE",
+          "parts": [
+            "E",
+            "CLIPSE"
+          ]
+        },
+        {
+          "word": "THERMAL",
+          "parts": [
+            "THER",
+            "MAL"
+          ]
+        },
+        {
+          "word": "VELOCITY",
+          "parts": [
+            "VE",
+            "LOC",
+            "I",
+            "TY"
+          ]
+        },
+        {
+          "word": "DYNAMIC",
+          "parts": [
+            "DY",
+            "NAM",
+            "IC"
+          ]
+        },
+        {
+          "word": "VACUUM",
+          "parts": [
+            "VAC",
+            "U",
+            "UM"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Science",
+      "words": [
+        {
+          "word": "FRICTION",
+          "parts": [
+            "FRIC",
+            "TION"
+          ]
+        },
+        {
+          "word": "PLANET",
+          "parts": [
+            "PLAN",
+            "ET"
+          ]
+        },
+        {
+          "word": "NEBULA",
+          "parts": [
+            "NEB",
+            "U",
+            "LA"
+          ]
+        },
+        {
+          "word": "ROCKET",
+          "parts": [
+            "ROCK",
+            "ET"
+          ]
+        },
+        {
+          "word": "QUANTUM",
+          "parts": [
+            "QUAN",
+            "TUM"
+          ]
+        },
+        {
+          "word": "BIOLOGY",
+          "parts": [
+            "BI",
+            "OL",
+            "O",
+            "GY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "EMPIRE",
+          "parts": [
+            "EM",
+            "PIRE"
+          ]
+        },
+        {
+          "word": "LEGION",
+          "parts": [
+            "LE",
+            "GION"
+          ]
+        },
+        {
+          "word": "TOWER",
+          "parts": [
+            "TOW",
+            "ER"
+          ]
+        },
+        {
+          "word": "CASTLE",
+          "parts": [
+            "CAS",
+            "TLE"
+          ]
+        },
+        {
+          "word": "KNIGHTHOOD",
+          "parts": [
+            "KNIGHT",
+            "HOOD"
+          ]
+        },
+        {
+          "word": "CHARIOT",
+          "parts": [
+            "CHAR",
+            "I",
+            "OT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "PAPYRUS",
+          "parts": [
+            "PA",
+            "PY",
+            "RUS"
+          ]
+        },
+        {
+          "word": "SCROLL",
+          "parts": [
+            "SC",
+            "ROLL"
+          ]
+        },
+        {
+          "word": "MONARCH",
+          "parts": [
+            "MON",
+            "ARCH"
+          ]
+        },
+        {
+          "word": "KINGDOM",
+          "parts": [
+            "KING",
+            "DOM"
+          ]
+        },
+        {
+          "word": "TEMPLE",
+          "parts": [
+            "TEM",
+            "PLE"
+          ]
+        },
+        {
+          "word": "PHARAOH",
+          "parts": [
+            "PHA",
+            "RAOH"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "TREATY",
+          "parts": [
+            "TREA",
+            "TY"
+          ]
+        },
+        {
+          "word": "HERALD",
+          "parts": [
+            "HER",
+            "ALD"
+          ]
+        },
+        {
+          "word": "SHIELD",
+          "parts": [
+            "SHI",
+            "ELD"
+          ]
+        },
+        {
+          "word": "ARMOR",
+          "parts": [
+            "AR",
+            "MOR"
+          ]
+        },
+        {
+          "word": "CITADEL",
+          "parts": [
+            "CIT",
+            "A",
+            "DEL"
+          ]
+        },
+        {
+          "word": "COLONY",
+          "parts": [
+            "COL",
+            "O",
+            "NY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "SENATE",
+          "parts": [
+            "SEN",
+            "ATE"
+          ]
+        },
+        {
+          "word": "BATTLE",
+          "parts": [
+            "BAT",
+            "TLE"
+          ]
+        },
+        {
+          "word": "VICTOR",
+          "parts": [
+            "VIC",
+            "TOR"
+          ]
+        },
+        {
+          "word": "FORUM",
+          "parts": [
+            "FO",
+            "RUM"
+          ]
+        },
+        {
+          "word": "DYNASTY",
+          "parts": [
+            "DY",
+            "NAS",
+            "TY"
+          ]
+        },
+        {
+          "word": "PALACE",
+          "parts": [
+            "PAL",
+            "ACE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "BARON",
+          "parts": [
+            "BAR",
+            "ON"
+          ]
+        },
+        {
+          "word": "VASSAL",
+          "parts": [
+            "VAS",
+            "SAL"
+          ]
+        },
+        {
+          "word": "HERITAGE",
+          "parts": [
+            "HER",
+            "IT",
+            "AGE"
+          ]
+        },
+        {
+          "word": "BASTION",
+          "parts": [
+            "BAS",
+            "TION"
+          ]
+        },
+        {
+          "word": "BALLOT",
+          "parts": [
+            "BAL",
+            "LOT"
+          ]
+        },
+        {
+          "word": "TRIBE",
+          "parts": [
+            "TR",
+            "IBE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "REPUBLIC",
+          "parts": [
+            "RE",
+            "PUB",
+            "LIC"
+          ]
+        },
+        {
+          "word": "CENSUS",
+          "parts": [
+            "CEN",
+            "SUS"
+          ]
+        },
+        {
+          "word": "CHARTER",
+          "parts": [
+            "CHAR",
+            "TER"
+          ]
+        },
+        {
+          "word": "ARCHIVE",
+          "parts": [
+            "AR",
+            "CHIVE"
+          ]
+        },
+        {
+          "word": "CORONET",
+          "parts": [
+            "COR",
+            "O",
+            "NET"
+          ]
+        },
+        {
+          "word": "CARAVEL",
+          "parts": [
+            "CAR",
+            "A",
+            "VEL"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "COMPASS",
+          "parts": [
+            "COM",
+            "PASS"
+          ]
+        },
+        {
+          "word": "CHRONICLE",
+          "parts": [
+            "CHRON",
+            "I",
+            "CLE"
+          ]
+        },
+        {
+          "word": "GALLEON",
+          "parts": [
+            "GAL",
+            "LE",
+            "ON"
+          ]
+        },
+        {
+          "word": "TAVERN",
+          "parts": [
+            "TAV",
+            "ERN"
+          ]
+        },
+        {
+          "word": "SCEPTRE",
+          "parts": [
+            "SCEP",
+            "TRE"
+          ]
+        },
+        {
+          "word": "TRIBUTE",
+          "parts": [
+            "TRIB",
+            "UTE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "History",
+      "words": [
+        {
+          "word": "STATUE",
+          "parts": [
+            "STAT",
+            "UE"
+          ]
+        },
+        {
+          "word": "PILLAR",
+          "parts": [
+            "PIL",
+            "LAR"
+          ]
+        },
+        {
+          "word": "MONUMENT",
+          "parts": [
+            "MON",
+            "U",
+            "MENT"
+          ]
+        },
+        {
+          "word": "RELIC",
+          "parts": [
+            "REL",
+            "IC"
+          ]
+        },
+        {
+          "word": "TOMBSTONE",
+          "parts": [
+            "TOMB",
+            "STONE"
+          ]
+        },
+        {
+          "word": "SOCIETY",
+          "parts": [
+            "SO",
+            "CI",
+            "E",
+            "TY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "BADGER",
+          "parts": [
+            "BAD",
+            "GER"
+          ]
+        },
+        {
+          "word": "BEAVER",
+          "parts": [
+            "BEA",
+            "VER"
+          ]
+        },
+        {
+          "word": "DOLPHIN",
+          "parts": [
+            "DOL",
+            "PHIN"
+          ]
+        },
+        {
+          "word": "FALCON",
+          "parts": [
+            "FAL",
+            "CON"
+          ]
+        },
+        {
+          "word": "GIRAFFE",
+          "parts": [
+            "GI",
+            "RAFFE"
+          ]
+        },
+        {
+          "word": "OTTER",
+          "parts": [
+            "OT",
+            "TER"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "PANTHER",
+          "parts": [
+            "PAN",
+            "THER"
+          ]
+        },
+        {
+          "word": "RABBIT",
+          "parts": [
+            "RAB",
+            "BIT"
+          ]
+        },
+        {
+          "word": "SALMON",
+          "parts": [
+            "SAL",
+            "MON"
+          ]
+        },
+        {
+          "word": "TOUCAN",
+          "parts": [
+            "TOU",
+            "CAN"
+          ]
+        },
+        {
+          "word": "WALRUS",
+          "parts": [
+            "WAL",
+            "RUS"
+          ]
+        },
+        {
+          "word": "ZEBRA",
+          "parts": [
+            "ZE",
+            "BRA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "ANTELOPE",
+          "parts": [
+            "AN",
+            "TE",
+            "LOPE"
+          ]
+        },
+        {
+          "word": "CHEETAH",
+          "parts": [
+            "CHEE",
+            "TAH"
+          ]
+        },
+        {
+          "word": "FLAMINGO",
+          "parts": [
+            "FLA",
+            "MIN",
+            "GO"
+          ]
+        },
+        {
+          "word": "HAMSTER",
+          "parts": [
+            "HAM",
+            "STER"
+          ]
+        },
+        {
+          "word": "JAGUAR",
+          "parts": [
+            "JAG",
+            "U",
+            "AR"
+          ]
+        },
+        {
+          "word": "KOALA",
+          "parts": [
+            "KO",
+            "A",
+            "LA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "LOBSTER",
+          "parts": [
+            "LOB",
+            "STER"
+          ]
+        },
+        {
+          "word": "MEERKAT",
+          "parts": [
+            "MEER",
+            "KAT"
+          ]
+        },
+        {
+          "word": "PENGUIN",
+          "parts": [
+            "PEN",
+            "GUIN"
+          ]
+        },
+        {
+          "word": "SEAGULL",
+          "parts": [
+            "SEA",
+            "GULL"
+          ]
+        },
+        {
+          "word": "TURTLE",
+          "parts": [
+            "TUR",
+            "TLE"
+          ]
+        },
+        {
+          "word": "WOMBAT",
+          "parts": [
+            "WOM",
+            "BAT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "PELICAN",
+          "parts": [
+            "PEL",
+            "I",
+            "CAN"
+          ]
+        },
+        {
+          "word": "CONDOR",
+          "parts": [
+            "CON",
+            "DOR"
+          ]
+        },
+        {
+          "word": "IGUANA",
+          "parts": [
+            "I",
+            "GUA",
+            "NA"
+          ]
+        },
+        {
+          "word": "BUFFALO",
+          "parts": [
+            "BUF",
+            "FA",
+            "LO"
+          ]
+        },
+        {
+          "word": "GRIZZLY",
+          "parts": [
+            "GRIZ",
+            "ZLY"
+          ]
+        },
+        {
+          "word": "PARROT",
+          "parts": [
+            "PAR",
+            "ROT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "FERRET",
+          "parts": [
+            "FER",
+            "RET"
+          ]
+        },
+        {
+          "word": "GECKO",
+          "parts": [
+            "GEC",
+            "KO"
+          ]
+        },
+        {
+          "word": "HERON",
+          "parts": [
+            "HER",
+            "ON"
+          ]
+        },
+        {
+          "word": "KANGAROO",
+          "parts": [
+            "KAN",
+            "GA",
+            "ROO"
+          ]
+        },
+        {
+          "word": "LEOPARD",
+          "parts": [
+            "LEOP",
+            "ARD"
+          ]
+        },
+        {
+          "word": "OSTRICH",
+          "parts": [
+            "OS",
+            "TRICH"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "SPARROW",
+          "parts": [
+            "SPAR",
+            "ROW"
+          ]
+        },
+        {
+          "word": "TIGER",
+          "parts": [
+            "TI",
+            "GER"
+          ]
+        },
+        {
+          "word": "WEASEL",
+          "parts": [
+            "WEA",
+            "SEL"
+          ]
+        },
+        {
+          "word": "BOBCAT",
+          "parts": [
+            "BOB",
+            "CAT"
+          ]
+        },
+        {
+          "word": "CHAMELEON",
+          "parts": [
+            "CHA",
+            "MEL",
+            "E",
+            "ON"
+          ]
+        },
+        {
+          "word": "DONKEY",
+          "parts": [
+            "DON",
+            "KEY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Animals",
+      "words": [
+        {
+          "word": "HORNET",
+          "parts": [
+            "HOR",
+            "NET"
+          ]
+        },
+        {
+          "word": "MANTIS",
+          "parts": [
+            "MAN",
+            "TIS"
+          ]
+        },
+        {
+          "word": "PANDA",
+          "parts": [
+            "PAN",
+            "DA"
+          ]
+        },
+        {
+          "word": "ROBIN",
+          "parts": [
+            "ROB",
+            "IN"
+          ]
+        },
+        {
+          "word": "SWALLOW",
+          "parts": [
+            "SWAL",
+            "LOW"
+          ]
+        },
+        {
+          "word": "WOODPECKER",
+          "parts": [
+            "WOOD",
+            "PECK",
+            "ER"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "COWBOY",
+          "parts": [
+            "COW",
+            "BOY"
+          ]
+        },
+        {
+          "word": "BASEBALL",
+          "parts": [
+            "BASE",
+            "BALL"
+          ]
+        },
+        {
+          "word": "PRAIRIE",
+          "parts": [
+            "PRAI",
+            "RIE"
+          ]
+        },
+        {
+          "word": "CANYON",
+          "parts": [
+            "CAN",
+            "YON"
+          ]
+        },
+        {
+          "word": "HIGHWAY",
+          "parts": [
+            "HIGH",
+            "WAY"
+          ]
+        },
+        {
+          "word": "RANCHER",
+          "parts": [
+            "RANCH",
+            "ER"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "BLUEGRASS",
+          "parts": [
+            "BLUE",
+            "GRASS"
+          ]
+        },
+        {
+          "word": "CABOOSE",
+          "parts": [
+            "CA",
+            "BOOSE"
+          ]
+        },
+        {
+          "word": "FIDDLE",
+          "parts": [
+            "FID",
+            "DLE"
+          ]
+        },
+        {
+          "word": "HARVEST",
+          "parts": [
+            "HAR",
+            "VEST"
+          ]
+        },
+        {
+          "word": "JUKEBOX",
+          "parts": [
+            "JUKE",
+            "BOX"
+          ]
+        },
+        {
+          "word": "LIBERTY",
+          "parts": [
+            "LIB",
+            "ER",
+            "TY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "CAMPFIRE",
+          "parts": [
+            "CAMP",
+            "FIRE"
+          ]
+        },
+        {
+          "word": "CORNBREAD",
+          "parts": [
+            "CORN",
+            "BREAD"
+          ]
+        },
+        {
+          "word": "FRONTIER",
+          "parts": [
+            "FRON",
+            "TIER"
+          ]
+        },
+        {
+          "word": "MUSTANG",
+          "parts": [
+            "MUS",
+            "TANG"
+          ]
+        },
+        {
+          "word": "PADDLE",
+          "parts": [
+            "PAD",
+            "DLE"
+          ]
+        },
+        {
+          "word": "RODEO",
+          "parts": [
+            "RO",
+            "DE",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "BANJO",
+          "parts": [
+            "BAN",
+            "JO"
+          ]
+        },
+        {
+          "word": "BARBECUE",
+          "parts": [
+            "BAR",
+            "BE",
+            "CUE"
+          ]
+        },
+        {
+          "word": "HOMESTEAD",
+          "parts": [
+            "HOME",
+            "STEAD"
+          ]
+        },
+        {
+          "word": "PIONEER",
+          "parts": [
+            "PI",
+            "O",
+            "NEER"
+          ]
+        },
+        {
+          "word": "STEAMBOAT",
+          "parts": [
+            "STEAM",
+            "BOAT"
+          ]
+        },
+        {
+          "word": "SUNFLOWER",
+          "parts": [
+            "SUN",
+            "FLOW",
+            "ER"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "APPLE",
+          "parts": [
+            "AP",
+            "PLE"
+          ]
+        },
+        {
+          "word": "DINER",
+          "parts": [
+            "DI",
+            "NER"
+          ]
+        },
+        {
+          "word": "FARMHOUSE",
+          "parts": [
+            "FARM",
+            "HOUSE"
+          ]
+        },
+        {
+          "word": "GLORY",
+          "parts": [
+            "GLO",
+            "RY"
+          ]
+        },
+        {
+          "word": "MEADOW",
+          "parts": [
+            "MEA",
+            "DOW"
+          ]
+        },
+        {
+          "word": "QUILTING",
+          "parts": [
+            "QUILT",
+            "ING"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "BEACON",
+          "parts": [
+            "BEA",
+            "CON"
+          ]
+        },
+        {
+          "word": "CHIMNEY",
+          "parts": [
+            "CHIM",
+            "NEY"
+          ]
+        },
+        {
+          "word": "DIXIE",
+          "parts": [
+            "DIX",
+            "IE"
+          ]
+        },
+        {
+          "word": "HEARTH",
+          "parts": [
+            "HE",
+            "ARTH"
+          ]
+        },
+        {
+          "word": "LOGGING",
+          "parts": [
+            "LOG",
+            "GING"
+          ]
+        },
+        {
+          "word": "TIMBER",
+          "parts": [
+            "TIM",
+            "BER"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "ACORN",
+          "parts": [
+            "A",
+            "CORN"
+          ]
+        },
+        {
+          "word": "BOUNTY",
+          "parts": [
+            "BOUN",
+            "TY"
+          ]
+        },
+        {
+          "word": "CRANBERRY",
+          "parts": [
+            "CRAN",
+            "BER",
+            "RY"
+          ]
+        },
+        {
+          "word": "MAPLE",
+          "parts": [
+            "MA",
+            "PLE"
+          ]
+        },
+        {
+          "word": "NATION",
+          "parts": [
+            "NA",
+            "TION"
+          ]
+        },
+        {
+          "word": "PATRIOT",
+          "parts": [
+            "PA",
+            "TRI",
+            "OT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Americana",
+      "words": [
+        {
+          "word": "CABIN",
+          "parts": [
+            "CAB",
+            "IN"
+          ]
+        },
+        {
+          "word": "FERRY",
+          "parts": [
+            "FER",
+            "RY"
+          ]
+        },
+        {
+          "word": "HICKORY",
+          "parts": [
+            "HICK",
+            "O",
+            "RY"
+          ]
+        },
+        {
+          "word": "ORCHARD",
+          "parts": [
+            "OR",
+            "CHARD"
+          ]
+        },
+        {
+          "word": "RUSTIC",
+          "parts": [
+            "RUS",
+            "TIC"
+          ]
+        },
+        {
+          "word": "VALLEY",
+          "parts": [
+            "VAL",
+            "LEY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "CHALET",
+          "parts": [
+            "CHA",
+            "LET"
+          ]
+        },
+        {
+          "word": "CANAL",
+          "parts": [
+            "CA",
+            "NAL"
+          ]
+        },
+        {
+          "word": "FRESCO",
+          "parts": [
+            "FRES",
+            "CO"
+          ]
+        },
+        {
+          "word": "GONDOLA",
+          "parts": [
+            "GON",
+            "DO",
+            "LA"
+          ]
+        },
+        {
+          "word": "SONATA",
+          "parts": [
+            "SO",
+            "NA",
+            "TA"
+          ]
+        },
+        {
+          "word": "WALTZ",
+          "parts": [
+            "WAL",
+            "TZ"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "BALLET",
+          "parts": [
+            "BAL",
+            "LET"
+          ]
+        },
+        {
+          "word": "BISTRO",
+          "parts": [
+            "BIS",
+            "TRO"
+          ]
+        },
+        {
+          "word": "CASTLE",
+          "parts": [
+            "CAS",
+            "TLE"
+          ]
+        },
+        {
+          "word": "OPERA",
+          "parts": [
+            "OP",
+            "ER",
+            "A"
+          ]
+        },
+        {
+          "word": "TAVERN",
+          "parts": [
+            "TAV",
+            "ERN"
+          ]
+        },
+        {
+          "word": "VIOLIN",
+          "parts": [
+            "VI",
+            "O",
+            "LIN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "ABBEY",
+          "parts": [
+            "AB",
+            "BEY"
+          ]
+        },
+        {
+          "word": "CHOPIN",
+          "parts": [
+            "CHO",
+            "PIN"
+          ]
+        },
+        {
+          "word": "FLAMENCO",
+          "parts": [
+            "FLA",
+            "MEN",
+            "CO"
+          ]
+        },
+        {
+          "word": "MOSAIC",
+          "parts": [
+            "MO",
+            "SA",
+            "IC"
+          ]
+        },
+        {
+          "word": "PALACE",
+          "parts": [
+            "PAL",
+            "ACE"
+          ]
+        },
+        {
+          "word": "STRADA",
+          "parts": [
+            "STRA",
+            "DA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "BAROQUE",
+          "parts": [
+            "BA",
+            "ROQUE"
+          ]
+        },
+        {
+          "word": "CLOISTER",
+          "parts": [
+            "CLOIS",
+            "TER"
+          ]
+        },
+        {
+          "word": "FJORD",
+          "parts": [
+            "FJO",
+            "RD"
+          ]
+        },
+        {
+          "word": "MADONNA",
+          "parts": [
+            "MA",
+            "DON",
+            "NA"
+          ]
+        },
+        {
+          "word": "PASTA",
+          "parts": [
+            "PAS",
+            "TA"
+          ]
+        },
+        {
+          "word": "VINTAGE",
+          "parts": [
+            "VIN",
+            "TAGE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "ARCHWAY",
+          "parts": [
+            "ARCH",
+            "WAY"
+          ]
+        },
+        {
+          "word": "CATHEDRAL",
+          "parts": [
+            "CA",
+            "THE",
+            "DRAL"
+          ]
+        },
+        {
+          "word": "DUOMO",
+          "parts": [
+            "DU",
+            "O",
+            "MO"
+          ]
+        },
+        {
+          "word": "GALLERY",
+          "parts": [
+            "GAL",
+            "LER",
+            "Y"
+          ]
+        },
+        {
+          "word": "PLAZA",
+          "parts": [
+            "PLA",
+            "ZA"
+          ]
+        },
+        {
+          "word": "TAPESTRY",
+          "parts": [
+            "TAP",
+            "ES",
+            "TRY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "BRIGADE",
+          "parts": [
+            "BRI",
+            "GADE"
+          ]
+        },
+        {
+          "word": "CARILLON",
+          "parts": [
+            "CAR",
+            "IL",
+            "LON"
+          ]
+        },
+        {
+          "word": "FORUM",
+          "parts": [
+            "FO",
+            "RUM"
+          ]
+        },
+        {
+          "word": "HARBOR",
+          "parts": [
+            "HAR",
+            "BOR"
+          ]
+        },
+        {
+          "word": "PIAZZA",
+          "parts": [
+            "PI",
+            "AZ",
+            "ZA"
+          ]
+        },
+        {
+          "word": "ROCOCO",
+          "parts": [
+            "RO",
+            "CO",
+            "CO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "BAGPIPE",
+          "parts": [
+            "BAG",
+            "PIPE"
+          ]
+        },
+        {
+          "word": "CARNIVAL",
+          "parts": [
+            "CAR",
+            "NI",
+            "VAL"
+          ]
+        },
+        {
+          "word": "FIESTA",
+          "parts": [
+            "FI",
+            "ES",
+            "TA"
+          ]
+        },
+        {
+          "word": "MANOR",
+          "parts": [
+            "MAN",
+            "OR"
+          ]
+        },
+        {
+          "word": "PIER",
+          "parts": [
+            "PI",
+            "ER"
+          ]
+        },
+        {
+          "word": "VILLAGE",
+          "parts": [
+            "VIL",
+            "LAGE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Europe & Culture",
+      "words": [
+        {
+          "word": "BAVARIA",
+          "parts": [
+            "BA",
+            "VAR",
+            "I",
+            "A"
+          ]
+        },
+        {
+          "word": "CORONA",
+          "parts": [
+            "CO",
+            "RO",
+            "NA"
+          ]
+        },
+        {
+          "word": "KILTER",
+          "parts": [
+            "KIL",
+            "TER"
+          ]
+        },
+        {
+          "word": "PENSION",
+          "parts": [
+            "PEN",
+            "SION"
+          ]
+        },
+        {
+          "word": "RENAISSANCE",
+          "parts": [
+            "RE",
+            "NAIS",
+            "SANCE"
+          ]
+        },
+        {
+          "word": "TARTAN",
+          "parts": [
+            "TAR",
+            "TAN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "BAMBOO",
+          "parts": [
+            "BAM",
+            "BOO"
+          ]
+        },
+        {
+          "word": "BONSAI",
+          "parts": [
+            "BON",
+            "SAI"
+          ]
+        },
+        {
+          "word": "KIMONO",
+          "parts": [
+            "KI",
+            "MO",
+            "NO"
+          ]
+        },
+        {
+          "word": "LANTERN",
+          "parts": [
+            "LAN",
+            "TERN"
+          ]
+        },
+        {
+          "word": "ORIGAMI",
+          "parts": [
+            "O",
+            "RI",
+            "GA",
+            "MI"
+          ]
+        },
+        {
+          "word": "PAGODA",
+          "parts": [
+            "PA",
+            "GO",
+            "DA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "ATOLL",
+          "parts": [
+            "AT",
+            "OLL"
+          ]
+        },
+        {
+          "word": "CANOE",
+          "parts": [
+            "CA",
+            "NOE"
+          ]
+        },
+        {
+          "word": "GARDEN",
+          "parts": [
+            "GAR",
+            "DEN"
+          ]
+        },
+        {
+          "word": "LOTUS",
+          "parts": [
+            "LO",
+            "TUS"
+          ]
+        },
+        {
+          "word": "MONSOON",
+          "parts": [
+            "MON",
+            "SOON"
+          ]
+        },
+        {
+          "word": "TEMPLE",
+          "parts": [
+            "TEM",
+            "PLE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "CERAMIC",
+          "parts": [
+            "CE",
+            "RAM",
+            "IC"
+          ]
+        },
+        {
+          "word": "DRAGON",
+          "parts": [
+            "DRAG",
+            "ON"
+          ]
+        },
+        {
+          "word": "JASMINE",
+          "parts": [
+            "JAS",
+            "MINE"
+          ]
+        },
+        {
+          "word": "OUTRIGGER",
+          "parts": [
+            "OUT",
+            "RIG",
+            "GER"
+          ]
+        },
+        {
+          "word": "TERRACE",
+          "parts": [
+            "TER",
+            "RACE"
+          ]
+        },
+        {
+          "word": "ZENITH",
+          "parts": [
+            "ZEN",
+            "ITH"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "GONG",
+          "parts": [
+            "GO",
+            "NG"
+          ]
+        },
+        {
+          "word": "JUNK",
+          "parts": [
+            "JU",
+            "NK"
+          ]
+        },
+        {
+          "word": "MANGO",
+          "parts": [
+            "MAN",
+            "GO"
+          ]
+        },
+        {
+          "word": "PORCELAIN",
+          "parts": [
+            "POR",
+            "CE",
+            "LAIN"
+          ]
+        },
+        {
+          "word": "SAMPAN",
+          "parts": [
+            "SAM",
+            "PAN"
+          ]
+        },
+        {
+          "word": "TYPHOON",
+          "parts": [
+            "TY",
+            "PHOON"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "CHOPSTICK",
+          "parts": [
+            "CHOP",
+            "STICK"
+          ]
+        },
+        {
+          "word": "LACQUER",
+          "parts": [
+            "LAC",
+            "QUER"
+          ]
+        },
+        {
+          "word": "NOODLE",
+          "parts": [
+            "NOO",
+            "DLE"
+          ]
+        },
+        {
+          "word": "SILKROAD",
+          "parts": [
+            "SILK",
+            "ROAD"
+          ]
+        },
+        {
+          "word": "SUNRISE",
+          "parts": [
+            "SUN",
+            "RISE"
+          ]
+        },
+        {
+          "word": "VOLCANO",
+          "parts": [
+            "VOL",
+            "CA",
+            "NO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "ARCHIPELAGO",
+          "parts": [
+            "AR",
+            "CHI",
+            "PEL",
+            "A",
+            "GO"
+          ]
+        },
+        {
+          "word": "GINGER",
+          "parts": [
+            "GIN",
+            "GER"
+          ]
+        },
+        {
+          "word": "LAGOON",
+          "parts": [
+            "LA",
+            "GOON"
+          ]
+        },
+        {
+          "word": "PEARL",
+          "parts": [
+            "PE",
+            "ARL"
+          ]
+        },
+        {
+          "word": "TATAMI",
+          "parts": [
+            "TA",
+            "TA",
+            "MI"
+          ]
+        },
+        {
+          "word": "WILLOW",
+          "parts": [
+            "WIL",
+            "LOW"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "BATIK",
+          "parts": [
+            "BA",
+            "TIK"
+          ]
+        },
+        {
+          "word": "GARDENER",
+          "parts": [
+            "GAR",
+            "DEN",
+            "ER"
+          ]
+        },
+        {
+          "word": "HARMONY",
+          "parts": [
+            "HAR",
+            "MO",
+            "NY"
+          ]
+        },
+        {
+          "word": "POETRY",
+          "parts": [
+            "PO",
+            "ET",
+            "RY"
+          ]
+        },
+        {
+          "word": "SHADOW",
+          "parts": [
+            "SHAD",
+            "OW"
+          ]
+        },
+        {
+          "word": "TRANQUIL",
+          "parts": [
+            "TRAN",
+            "QUIL"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Asia & Pacific",
+      "words": [
+        {
+          "word": "BLOSSOM",
+          "parts": [
+            "BLOS",
+            "SOM"
+          ]
+        },
+        {
+          "word": "ISLAND",
+          "parts": [
+            "IS",
+            "LAND"
+          ]
+        },
+        {
+          "word": "NATURE",
+          "parts": [
+            "NA",
+            "TURE"
+          ]
+        },
+        {
+          "word": "SHRINE",
+          "parts": [
+            "SHR",
+            "INE"
+          ]
+        },
+        {
+          "word": "VOYAGE",
+          "parts": [
+            "VOY",
+            "AGE"
+          ]
+        },
+        {
+          "word": "WARRIOR",
+          "parts": [
+            "WAR",
+            "RI",
+            "OR"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "ACACIA",
+          "parts": [
+            "A",
+            "CA",
+            "CIA"
+          ]
+        },
+        {
+          "word": "BAOBAB",
+          "parts": [
+            "BAO",
+            "BAB"
+          ]
+        },
+        {
+          "word": "GAZELLE",
+          "parts": [
+            "GA",
+            "ZELLE"
+          ]
+        },
+        {
+          "word": "KOPJE",
+          "parts": [
+            "KOP",
+            "JE"
+          ]
+        },
+        {
+          "word": "SAFARI",
+          "parts": [
+            "SA",
+            "FA",
+            "RI"
+          ]
+        },
+        {
+          "word": "SAVANNA",
+          "parts": [
+            "SA",
+            "VAN",
+            "NA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "CALDERA",
+          "parts": [
+            "CAL",
+            "DER",
+            "A"
+          ]
+        },
+        {
+          "word": "DELTA",
+          "parts": [
+            "DEL",
+            "TA"
+          ]
+        },
+        {
+          "word": "IMPALA",
+          "parts": [
+            "IM",
+            "PA",
+            "LA"
+          ]
+        },
+        {
+          "word": "LIONESS",
+          "parts": [
+            "LI",
+            "ON",
+            "ESS"
+          ]
+        },
+        {
+          "word": "SERENGETI",
+          "parts": [
+            "SER",
+            "EN",
+            "GET",
+            "I"
+          ]
+        },
+        {
+          "word": "ZEBRA",
+          "parts": [
+            "ZE",
+            "BRA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "BONGO",
+          "parts": [
+            "BON",
+            "GO"
+          ]
+        },
+        {
+          "word": "CHEETAH",
+          "parts": [
+            "CHEE",
+            "TAH"
+          ]
+        },
+        {
+          "word": "ELEPHANT",
+          "parts": [
+            "EL",
+            "E",
+            "PHANT"
+          ]
+        },
+        {
+          "word": "GIRAFFE",
+          "parts": [
+            "GI",
+            "RAFFE"
+          ]
+        },
+        {
+          "word": "HORNBILL",
+          "parts": [
+            "HORN",
+            "BILL"
+          ]
+        },
+        {
+          "word": "MEERKAT",
+          "parts": [
+            "MEER",
+            "KAT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "BABOON",
+          "parts": [
+            "BA",
+            "BOON"
+          ]
+        },
+        {
+          "word": "DJEMBE",
+          "parts": [
+            "DJEM",
+            "BE"
+          ]
+        },
+        {
+          "word": "KALAHARI",
+          "parts": [
+            "KA",
+            "LA",
+            "HA",
+            "RI"
+          ]
+        },
+        {
+          "word": "RHINO",
+          "parts": [
+            "RHI",
+            "NO"
+          ]
+        },
+        {
+          "word": "TERMITE",
+          "parts": [
+            "TER",
+            "MITE"
+          ]
+        },
+        {
+          "word": "ZAMBEZI",
+          "parts": [
+            "ZAM",
+            "BE",
+            "ZI"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "BUSHMAN",
+          "parts": [
+            "BUSH",
+            "MAN"
+          ]
+        },
+        {
+          "word": "CRATER",
+          "parts": [
+            "CRA",
+            "TER"
+          ]
+        },
+        {
+          "word": "FLAMINGO",
+          "parts": [
+            "FLA",
+            "MIN",
+            "GO"
+          ]
+        },
+        {
+          "word": "KUDU",
+          "parts": [
+            "KU",
+            "DU"
+          ]
+        },
+        {
+          "word": "OKAVANGO",
+          "parts": [
+            "O",
+            "KA",
+            "VAN",
+            "GO"
+          ]
+        },
+        {
+          "word": "WILDEBEEST",
+          "parts": [
+            "WIL",
+            "DE",
+            "BEEST"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "BUFFALO",
+          "parts": [
+            "BUF",
+            "FA",
+            "LO"
+          ]
+        },
+        {
+          "word": "DUNES",
+          "parts": [
+            "DU",
+            "NES"
+          ]
+        },
+        {
+          "word": "HYENA",
+          "parts": [
+            "HY",
+            "E",
+            "NA"
+          ]
+        },
+        {
+          "word": "LEOPARD",
+          "parts": [
+            "LEOP",
+            "ARD"
+          ]
+        },
+        {
+          "word": "OSTRICH",
+          "parts": [
+            "OS",
+            "TRICH"
+          ]
+        },
+        {
+          "word": "SUNSET",
+          "parts": [
+            "SUN",
+            "SET"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "CARACAL",
+          "parts": [
+            "CAR",
+            "A",
+            "CAL"
+          ]
+        },
+        {
+          "word": "EQUATOR",
+          "parts": [
+            "E",
+            "QUA",
+            "TOR"
+          ]
+        },
+        {
+          "word": "JACKAL",
+          "parts": [
+            "JACK",
+            "AL"
+          ]
+        },
+        {
+          "word": "MIGRATION",
+          "parts": [
+            "MI",
+            "GRA",
+            "TION"
+          ]
+        },
+        {
+          "word": "RIVERBED",
+          "parts": [
+            "RIV",
+            "ER",
+            "BED"
+          ]
+        },
+        {
+          "word": "VULTURE",
+          "parts": [
+            "VUL",
+            "TURE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Africa & Safari",
+      "words": [
+        {
+          "word": "CHAMELEON",
+          "parts": [
+            "CHA",
+            "MEL",
+            "E",
+            "ON"
+          ]
+        },
+        {
+          "word": "GENET",
+          "parts": [
+            "GEN",
+            "ET"
+          ]
+        },
+        {
+          "word": "MASAI",
+          "parts": [
+            "MA",
+            "SAI"
+          ]
+        },
+        {
+          "word": "NYALA",
+          "parts": [
+            "NYA",
+            "LA"
+          ]
+        },
+        {
+          "word": "SERVAL",
+          "parts": [
+            "SER",
+            "VAL"
+          ]
+        },
+        {
+          "word": "WARTHOG",
+          "parts": [
+            "WART",
+            "HOG"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "ALPACAS",
+          "parts": [
+            "AL",
+            "PA",
+            "CAS"
+          ]
+        },
+        {
+          "word": "CACAO",
+          "parts": [
+            "CA",
+            "CAO"
+          ]
+        },
+        {
+          "word": "FIESTA",
+          "parts": [
+            "FI",
+            "ES",
+            "TA"
+          ]
+        },
+        {
+          "word": "JUNGLE",
+          "parts": [
+            "JUN",
+            "GLE"
+          ]
+        },
+        {
+          "word": "PLAZA",
+          "parts": [
+            "PLA",
+            "ZA"
+          ]
+        },
+        {
+          "word": "TANGO",
+          "parts": [
+            "TAN",
+            "GO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "ANDES",
+          "parts": [
+            "AN",
+            "DES"
+          ]
+        },
+        {
+          "word": "CONDOR",
+          "parts": [
+            "CON",
+            "DOR"
+          ]
+        },
+        {
+          "word": "GUAVA",
+          "parts": [
+            "GUA",
+            "VA"
+          ]
+        },
+        {
+          "word": "LLAMA",
+          "parts": [
+            "LLA",
+            "MA"
+          ]
+        },
+        {
+          "word": "SALSA",
+          "parts": [
+            "SAL",
+            "SA"
+          ]
+        },
+        {
+          "word": "SAMBA",
+          "parts": [
+            "SAM",
+            "BA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "BOLERO",
+          "parts": [
+            "BO",
+            "LE",
+            "RO"
+          ]
+        },
+        {
+          "word": "CANYON",
+          "parts": [
+            "CAN",
+            "YON"
+          ]
+        },
+        {
+          "word": "IGUANA",
+          "parts": [
+            "I",
+            "GUA",
+            "NA"
+          ]
+        },
+        {
+          "word": "MACAW",
+          "parts": [
+            "MA",
+            "CAW"
+          ]
+        },
+        {
+          "word": "PAMPA",
+          "parts": [
+            "PAM",
+            "PA"
+          ]
+        },
+        {
+          "word": "PIRANHA",
+          "parts": [
+            "PI",
+            "RAN",
+            "HA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "AMAZON",
+          "parts": [
+            "AM",
+            "A",
+            "ZON"
+          ]
+        },
+        {
+          "word": "CARNIVAL",
+          "parts": [
+            "CAR",
+            "NI",
+            "VAL"
+          ]
+        },
+        {
+          "word": "GAUCHO",
+          "parts": [
+            "GAU",
+            "CHO"
+          ]
+        },
+        {
+          "word": "ORCHID",
+          "parts": [
+            "OR",
+            "CHID"
+          ]
+        },
+        {
+          "word": "PYRAMID",
+          "parts": [
+            "PYR",
+            "A",
+            "MID"
+          ]
+        },
+        {
+          "word": "TOUCAN",
+          "parts": [
+            "TOU",
+            "CAN"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "BANANA",
+          "parts": [
+            "BA",
+            "NAN",
+            "A"
+          ]
+        },
+        {
+          "word": "CASITA",
+          "parts": [
+            "CA",
+            "SI",
+            "TA"
+          ]
+        },
+        {
+          "word": "HACIENDA",
+          "parts": [
+            "HA",
+            "CIEN",
+            "DA"
+          ]
+        },
+        {
+          "word": "MARIMBA",
+          "parts": [
+            "MA",
+            "RIM",
+            "BA"
+          ]
+        },
+        {
+          "word": "SIERRA",
+          "parts": [
+            "SI",
+            "ER",
+            "RA"
+          ]
+        },
+        {
+          "word": "VOLCANO",
+          "parts": [
+            "VOL",
+            "CA",
+            "NO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "AVOCADO",
+          "parts": [
+            "AV",
+            "O",
+            "CA",
+            "DO"
+          ]
+        },
+        {
+          "word": "CEIBA",
+          "parts": [
+            "CEI",
+            "BA"
+          ]
+        },
+        {
+          "word": "IGUAZU",
+          "parts": [
+            "I",
+            "GUA",
+            "ZU"
+          ]
+        },
+        {
+          "word": "PAPAYA",
+          "parts": [
+            "PA",
+            "PAY",
+            "A"
+          ]
+        },
+        {
+          "word": "SOMBRERO",
+          "parts": [
+            "SOM",
+            "BRE",
+            "RO"
+          ]
+        },
+        {
+          "word": "VICUNA",
+          "parts": [
+            "VI",
+            "CU",
+            "NA"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "BONGO",
+          "parts": [
+            "BON",
+            "GO"
+          ]
+        },
+        {
+          "word": "CORONA",
+          "parts": [
+            "CO",
+            "RO",
+            "NA"
+          ]
+        },
+        {
+          "word": "JAGUAR",
+          "parts": [
+            "JAG",
+            "U",
+            "AR"
+          ]
+        },
+        {
+          "word": "PIATA",
+          "parts": [
+            "PI",
+            "A",
+            "TA"
+          ]
+        },
+        {
+          "word": "RUINS",
+          "parts": [
+            "RU",
+            "INS"
+          ]
+        },
+        {
+          "word": "TORERO",
+          "parts": [
+            "TO",
+            "RE",
+            "RO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Latin America",
+      "words": [
+        {
+          "word": "AZTEC",
+          "parts": [
+            "AZ",
+            "TEC"
+          ]
+        },
+        {
+          "word": "COFFEE",
+          "parts": [
+            "COF",
+            "FEE"
+          ]
+        },
+        {
+          "word": "MANATEE",
+          "parts": [
+            "MAN",
+            "A",
+            "TEE"
+          ]
+        },
+        {
+          "word": "QUETZAL",
+          "parts": [
+            "QUET",
+            "ZAL"
+          ]
+        },
+        {
+          "word": "TAPIR",
+          "parts": [
+            "TA",
+            "PIR"
+          ]
+        },
+        {
+          "word": "ZOCALO",
+          "parts": [
+            "ZO",
+            "CA",
+            "LO"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "BAZAAR",
+          "parts": [
+            "BA",
+            "ZAAR"
+          ]
+        },
+        {
+          "word": "CARAVAN",
+          "parts": [
+            "CAR",
+            "A",
+            "VAN"
+          ]
+        },
+        {
+          "word": "DESERT",
+          "parts": [
+            "DES",
+            "ERT"
+          ]
+        },
+        {
+          "word": "MOSQUE",
+          "parts": [
+            "MOS",
+            "QUE"
+          ]
+        },
+        {
+          "word": "OASIS",
+          "parts": [
+            "O",
+            "A",
+            "SIS"
+          ]
+        },
+        {
+          "word": "TURQUOISE",
+          "parts": [
+            "TUR",
+            "QUOISE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "CAMEL",
+          "parts": [
+            "CAM",
+            "EL"
+          ]
+        },
+        {
+          "word": "DUNES",
+          "parts": [
+            "DU",
+            "NES"
+          ]
+        },
+        {
+          "word": "MINARET",
+          "parts": [
+            "MIN",
+            "A",
+            "RET"
+          ]
+        },
+        {
+          "word": "PALM",
+          "parts": [
+            "PA",
+            "LM"
+          ]
+        },
+        {
+          "word": "SAFFRON",
+          "parts": [
+            "SAF",
+            "FRON"
+          ]
+        },
+        {
+          "word": "SPICE",
+          "parts": [
+            "SP",
+            "ICE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "AMBER",
+          "parts": [
+            "AM",
+            "BER"
+          ]
+        },
+        {
+          "word": "CERAMIC",
+          "parts": [
+            "CE",
+            "RAM",
+            "IC"
+          ]
+        },
+        {
+          "word": "FORTRESS",
+          "parts": [
+            "FOR",
+            "TRESS"
+          ]
+        },
+        {
+          "word": "LAPIS",
+          "parts": [
+            "LA",
+            "PIS"
+          ]
+        },
+        {
+          "word": "MIRAGE",
+          "parts": [
+            "MI",
+            "RAGE"
+          ]
+        },
+        {
+          "word": "NOMAD",
+          "parts": [
+            "NO",
+            "MAD"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "BRONZE",
+          "parts": [
+            "BRON",
+            "ZE"
+          ]
+        },
+        {
+          "word": "CARPET",
+          "parts": [
+            "CAR",
+            "PET"
+          ]
+        },
+        {
+          "word": "MYRRH",
+          "parts": [
+            "MYR",
+            "RH"
+          ]
+        },
+        {
+          "word": "PAVILION",
+          "parts": [
+            "PA",
+            "VIL",
+            "ION"
+          ]
+        },
+        {
+          "word": "SILKWORM",
+          "parts": [
+            "SILK",
+            "WORM"
+          ]
+        },
+        {
+          "word": "STEPPE",
+          "parts": [
+            "STEP",
+            "PE"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "ALMOND",
+          "parts": [
+            "AL",
+            "MOND"
+          ]
+        },
+        {
+          "word": "CISTERN",
+          "parts": [
+            "CIS",
+            "TERN"
+          ]
+        },
+        {
+          "word": "INCENSE",
+          "parts": [
+            "IN",
+            "CENSE"
+          ]
+        },
+        {
+          "word": "PISTACHIO",
+          "parts": [
+            "PIS",
+            "TA",
+            "CHI",
+            "O"
+          ]
+        },
+        {
+          "word": "TANDOOR",
+          "parts": [
+            "TAN",
+            "DOOR"
+          ]
+        },
+        {
+          "word": "YURT",
+          "parts": [
+            "YU",
+            "RT"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "BALCONY",
+          "parts": [
+            "BAL",
+            "CO",
+            "NY"
+          ]
+        },
+        {
+          "word": "CYPRESS",
+          "parts": [
+            "CY",
+            "PRESS"
+          ]
+        },
+        {
+          "word": "JEWEL",
+          "parts": [
+            "JEW",
+            "EL"
+          ]
+        },
+        {
+          "word": "POMEGRANATE",
+          "parts": [
+            "POM",
+            "E",
+            "GRAN",
+            "ATE"
+          ]
+        },
+        {
+          "word": "SULTAN",
+          "parts": [
+            "SUL",
+            "TAN"
+          ]
+        },
+        {
+          "word": "VELVET",
+          "parts": [
+            "VEL",
+            "VET"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "ARCHWAY",
+          "parts": [
+            "ARCH",
+            "WAY"
+          ]
+        },
+        {
+          "word": "DAMASK",
+          "parts": [
+            "DA",
+            "MASK"
+          ]
+        },
+        {
+          "word": "FOUNTAIN",
+          "parts": [
+            "FOUN",
+            "TAIN"
+          ]
+        },
+        {
+          "word": "KAREZ",
+          "parts": [
+            "KA",
+            "REZ"
+          ]
+        },
+        {
+          "word": "POTTERY",
+          "parts": [
+            "POT",
+            "TER",
+            "Y"
+          ]
+        },
+        {
+          "word": "TRADER",
+          "parts": [
+            "TRA",
+            "DER"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "Silk Road & Oasis",
+      "words": [
+        {
+          "word": "CITADEL",
+          "parts": [
+            "CIT",
+            "A",
+            "DEL"
+          ]
+        },
+        {
+          "word": "EMBROIDERY",
+          "parts": [
+            "EM",
+            "BROI",
+            "DER",
+            "Y"
+          ]
+        },
+        {
+          "word": "KILIM",
+          "parts": [
+            "KI",
+            "LIM"
+          ]
+        },
+        {
+          "word": "PASSOVER",
+          "parts": [
+            "PASS",
+            "O",
+            "VER"
+          ]
+        },
+        {
+          "word": "SAMOVAR",
+          "parts": [
+            "SAM",
+            "O",
+            "VAR"
+          ]
+        },
+        {
+          "word": "WEAVING",
+          "parts": [
+            "WEAV",
+            "ING"
+          ]
+        }
+      ]
     }
   ]
 }

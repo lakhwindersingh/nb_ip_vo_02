@@ -1,7 +1,7 @@
 import SwiftUI
 
 public enum ChakraDesignTokens {
-    public static let minTapTarget: CGFloat = 44
+    public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941)
     public static let surfacePrimaryDark = Color(red: 0.043, green: 0.055, blue: 0.078)
@@ -23,11 +23,14 @@ public enum ChakraBoardTheme: String, CaseIterable, Identifiable, Sendable {
         case .jade: "BoardTex_Jade"
         }
     }
-    public func inlayLineColor(isDark: Bool) -> Color {
+    public func inlayLineColor(isDark: Bool, highContrast: Bool = false) -> Color {
         switch self {
-        case .marble: isDark ? Color(red: 0.62, green: 0.80, blue: 0.98).opacity(0.65) : Color(red: 0.12, green: 0.25, blue: 0.42).opacity(0.62)
-        case .sandalwood: isDark ? Color(red: 0.98, green: 0.86, blue: 0.58).opacity(0.65) : Color(red: 0.32, green: 0.16, blue: 0.06).opacity(0.65)
-        case .jade: isDark ? Color(red: 0.68, green: 0.96, blue: 0.84).opacity(0.68) : Color(red: 0.04, green: 0.32, blue: 0.24).opacity(0.68)
+        case .marble:
+            return (isDark ? Color(red: 0.62, green: 0.80, blue: 0.98) : Color(red: 0.12, green: 0.25, blue: 0.42)).opacity(highContrast ? 1 : (isDark ? 0.65 : 0.62))
+        case .sandalwood:
+            return (isDark ? Color(red: 0.98, green: 0.86, blue: 0.58) : Color(red: 0.32, green: 0.16, blue: 0.06)).opacity(highContrast ? 1 : 0.65)
+        case .jade:
+            return (isDark ? Color(red: 0.68, green: 0.96, blue: 0.84) : Color(red: 0.04, green: 0.32, blue: 0.24)).opacity(highContrast ? 1 : 0.68)
         }
     }
 }
@@ -44,17 +47,19 @@ public struct ChakraThemePicker: View {
 }
 
 private struct ChakraGlassSurface: ViewModifier {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let tint: Color; let cornerRadius: CGFloat; let isFilled: Bool; let isPressed: Bool
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let highContrast = accessibilityContrast == .increased
         content
             .background {
                 ZStack {
                     shape.fill(.ultraThinMaterial)
-                    shape.fill(LinearGradient(colors: isFilled ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)] : [tint.opacity(isPressed ? 0.22 : 0.14), tint.opacity(isPressed ? 0.14 : 0.06)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    shape.fill(LinearGradient(colors: isFilled ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)] : [tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)), tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06))], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
-            .overlay(shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(0.48), lineWidth: 1))
+            .overlay(shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 2 : 1))
             .clipShape(shape)
             .background(shape.fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32)).offset(y: isPressed ? 1 : 3.5))
             .offset(y: isPressed ? 2.5 : 0)
@@ -68,24 +73,28 @@ public struct ChakraPrimaryButtonStyle: ButtonStyle {
     public var tint: Color
     public init(tint: Color = ChakraDesignTokens.accentBrandLight) { self.tint = tint }
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.85)
-            .padding(.horizontal, 12).padding(.vertical, 6).frame(minHeight: 36).foregroundStyle(.white)
+        configuration.label.font(.footnote.weight(.semibold))
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 12).padding(.vertical, 6).frame(minWidth: ChakraDesignTokens.minTapTarget, minHeight: ChakraDesignTokens.minTapTarget).foregroundStyle(.white)
             .modifier(ChakraGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
 public struct ChakraSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color; public var isActive: Bool
     public init(tint: Color = ChakraDesignTokens.accentBrandLight, isActive: Bool = false) { self.tint = tint; self.isActive = isActive }
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.85)
-            .padding(.horizontal, 9).padding(.vertical, 5).frame(minHeight: 32).foregroundStyle(isActive ? .white : tint)
+        configuration.label.font(.caption.weight(.semibold))
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 9).padding(.vertical, 5).frame(minWidth: ChakraDesignTokens.minTapTarget, minHeight: ChakraDesignTokens.minTapTarget).foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
             .modifier(ChakraGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
 public struct ChakraTableBoardModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @AppStorage("chakra_board_theme") private var themeRaw: String = ChakraBoardTheme.marble.rawValue
     public var tint: Color; public var cornerRadius: CGFloat
     private var theme: ChakraBoardTheme { ChakraBoardTheme(rawValue: themeRaw) ?? .marble }
@@ -93,15 +102,16 @@ public struct ChakraTableBoardModifier: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
         content
             .background {
                 ZStack {
                     Image(theme.textureName).resizable().scaledToFill()
-                        .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.88)
+                        .opacity(highContrast ? 0.18 : (isDark ? (theme == .jade ? 0.48 : 0.24) : 0.88))
                     shape.fill(tint.opacity(0.04))
                 }
             }
-            .overlay(shape.strokeBorder(tint.opacity(0.42), lineWidth: 1.2))
+            .overlay(shape.strokeBorder(tint.opacity(highContrast ? 0.96 : 0.42), lineWidth: highContrast ? 2.4 : 1.2))
             .clipShape(shape)
             .background(shape.fill(tint.opacity(0.22)).offset(y: 4))
             .padding(.bottom, 4)

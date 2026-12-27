@@ -1,7 +1,7 @@
 ---
 plan_id: tactile_knot_and_mechanical_puzzle_platform
 name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
-version: 1.0.0
+version: 1.1.0
 status: planned
 owner: percipience-domain-apps
 layer: 1
@@ -56,3 +56,10 @@ While **Dokus** focuses on static pencil-and-paper deduction grids, **Knotas** (
 - **AI Optimal-Move Coach**: Domain-specific solvers (Planar geometry, Frame-Stewart, BFS/A* shortest path, GF(2) Gaussian elimination, Gray-code parity) power a **10-hint-per-game** coach.
 - **5-Mistake / Illegal-Move Rule**: Illegal or rule-violating moves count toward a **5-mistake** cap (`Mistakes: X / 5`) that triggers Game Over and records Win:Loss history.
 - **Standardized 3D Look & Feel + ComfyUI Visual Assets**: Inherits `master_neutron_binary_look_and_feel_standard` — Obsidian/Sapphire/Gold palette, `1.5s` splash, `54pt` tab banners, 3D frosted-glass buttons, 3D beveled boards/tiles, striped 3D cards across **Discover**, **Play**, **Rules & Coach**, **Privacy**, and **Disclaimers**, plus automatic **StoreKit 2 / Play Billing v7** Pro activation. Uses local ComfyUI (`sd_xl_base_1.0.safetensors` at `127.0.0.1:8188`) or `comfy_cloud` (with deterministic Pillow/CoreGraphics fallback) to generate Light/Dark `KnotasAppIcon`, `KnotasHeroBanner`, 4 category illustrations (`CategoryKnotsRopes`, `CategoryTowersBlocks`, `CategorySortingState`, `CategoryGearsLocks`), and subtle `BoardTrayTexture` assets.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable alternatives for drag-only or dense-cell interactions.
+- Give interactive puzzle pieces, cells, tubes, dials, and game-state changes meaningful names, values, and hints; do not rely on color alone for puzzle state.
+- Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.
+- Size boards to available space while preserving aspect ratios and artwork; verify representative puzzle families in light, dark, and increased-contrast modes.
+- Reuse existing artwork when it remains clear across themes; generate new assets only for a documented accessibility or contrast deficiency.

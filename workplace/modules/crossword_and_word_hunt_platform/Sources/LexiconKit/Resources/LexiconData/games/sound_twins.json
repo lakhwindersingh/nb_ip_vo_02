@@ -50,6 +50,211 @@
         "first": "MIST",
         "second": "FIST",
         "family": "-IST"
+      },
+      {
+        "first": "GROVE",
+        "second": "COVE",
+        "family": "-OVE"
+      },
+      {
+        "first": "BREEZE",
+        "second": "TREES",
+        "family": "-EES"
+      },
+      {
+        "first": "TIDE",
+        "second": "WIDE",
+        "family": "-IDE"
+      },
+      {
+        "first": "CLIFF",
+        "second": "SKIF",
+        "family": "-IFF"
+      },
+      {
+        "first": "GLADE",
+        "second": "SHADE",
+        "family": "-ADE"
+      },
+      {
+        "first": "BROOK",
+        "second": "NOOK",
+        "family": "-OOK"
+      },
+      {
+        "first": "SHORE",
+        "second": "ROAR",
+        "family": "-ORE"
+      },
+      {
+        "first": "MOSS",
+        "second": "LOSS",
+        "family": "-OSS"
+      },
+      {
+        "first": "DUNE",
+        "second": "MOON",
+        "family": "-OON"
+      },
+      {
+        "first": "TRAIL",
+        "second": "GALE",
+        "family": "-ALE"
+      },
+      {
+        "first": "DAWN",
+        "second": "FAWN",
+        "family": "-AWN"
+      },
+      {
+        "first": "WOOD",
+        "second": "HOOD",
+        "family": "-OOD"
+      },
+      {
+        "first": "LEAF",
+        "second": "REEF",
+        "family": "-EEF"
+      },
+      {
+        "first": "HILL",
+        "second": "CHILL",
+        "family": "-ILL"
+      },
+      {
+        "first": "STONE",
+        "second": "CONE",
+        "family": "-ONE"
+      },
+      {
+        "first": "FROST",
+        "second": "COST",
+        "family": "-OST"
+      },
+      {
+        "first": "FERN",
+        "second": "BURN",
+        "family": "-ERN"
+      },
+      {
+        "first": "BARK",
+        "second": "PARK",
+        "family": "-ARK"
+      },
+      {
+        "first": "MARSH",
+        "second": "HARSH",
+        "family": "-ARSH"
+      },
+      {
+        "first": "CLOUD",
+        "second": "LOUD",
+        "family": "-OUD"
+      },
+      {
+        "first": "MIST",
+        "second": "TWIST",
+        "family": "-IST"
+      },
+      {
+        "first": "CLAY",
+        "second": "BAY",
+        "family": "-AY"
+      },
+      {
+        "first": "POOL",
+        "second": "COOL",
+        "family": "-OOL"
+      },
+      {
+        "first": "VALE",
+        "second": "DALE",
+        "family": "-ALE"
+      },
+      {
+        "first": "RIDGE",
+        "second": "BRIDGE",
+        "family": "-IDGE"
+      },
+      {
+        "first": "WEED",
+        "second": "REED",
+        "family": "-EED"
+      },
+      {
+        "first": "SURF",
+        "second": "TURF",
+        "family": "-URF"
+      },
+      {
+        "first": "STREAM",
+        "second": "BEAM",
+        "family": "-EAM"
+      },
+      {
+        "first": "FIELD",
+        "second": "YIELD",
+        "family": "-IELD"
+      },
+      {
+        "first": "SOIL",
+        "second": "TOIL",
+        "family": "-OIL"
+      },
+      {
+        "first": "DIRT",
+        "second": "SPURT",
+        "family": "-IRT"
+      },
+      {
+        "first": "ROOT",
+        "second": "SHOOT",
+        "family": "-OOT"
+      },
+      {
+        "first": "SEED",
+        "second": "FEED",
+        "family": "-EED"
+      },
+      {
+        "first": "VINE",
+        "second": "SHINE",
+        "family": "-INE"
+      },
+      {
+        "first": "PEBBLE",
+        "second": "TREBLE",
+        "family": "-EBBLE"
+      },
+      {
+        "first": "GULL",
+        "second": "HULL",
+        "family": "-ULL"
+      },
+      {
+        "first": "CRAG",
+        "second": "BRAG",
+        "family": "-AG"
+      },
+      {
+        "first": "SWAMP",
+        "second": "CAMP",
+        "family": "-AMP"
+      },
+      {
+        "first": "SNOW",
+        "second": "GLOW",
+        "family": "-OW"
+      },
+      {
+        "first": "SOIL",
+        "second": "BOIL",
+        "family": "-OIL"
+      },
+      {
+        "first": "CRAG",
+        "second": "FLAG",
+        "family": "-AG"
       }
     ],
     "Science": [
@@ -102,6 +307,206 @@
         "first": "LENS",
         "second": "TENS",
         "family": "-ENS"
+      },
+      {
+        "first": "RAY",
+        "second": "DAY",
+        "family": "-AY"
+      },
+      {
+        "first": "BEAM",
+        "second": "STREAM",
+        "family": "-EAM"
+      },
+      {
+        "first": "CELL",
+        "second": "BELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "MASS",
+        "second": "PASS",
+        "family": "-ASS"
+      },
+      {
+        "first": "WAVE",
+        "second": "CAVE",
+        "family": "-AVE"
+      },
+      {
+        "first": "VOLT",
+        "second": "BOLT",
+        "family": "-OLT"
+      },
+      {
+        "first": "HEAT",
+        "second": "NEAT",
+        "family": "-EAT"
+      },
+      {
+        "first": "POLE",
+        "second": "HOLE",
+        "family": "-OLE"
+      },
+      {
+        "first": "TUBE",
+        "second": "CUBE",
+        "family": "-UBE"
+      },
+      {
+        "first": "LENS",
+        "second": "PENS",
+        "family": "-ENS"
+      },
+      {
+        "first": "FLUX",
+        "second": "CRUX",
+        "family": "-UX"
+      },
+      {
+        "first": "COIL",
+        "second": "BOIL",
+        "family": "-OIL"
+      },
+      {
+        "first": "GRID",
+        "second": "SLID",
+        "family": "-ID"
+      },
+      {
+        "first": "ARC",
+        "second": "SPARK",
+        "family": "-ARK"
+      },
+      {
+        "first": "ION",
+        "second": "NEON",
+        "family": "-ON"
+      },
+      {
+        "first": "GEAR",
+        "second": "CLEAR",
+        "family": "-EAR"
+      },
+      {
+        "first": "PUMP",
+        "second": "JUMP",
+        "family": "-UMP"
+      },
+      {
+        "first": "VENT",
+        "second": "BENT",
+        "family": "-ENT"
+      },
+      {
+        "first": "TEST",
+        "second": "BEST",
+        "family": "-EST"
+      },
+      {
+        "first": "TANK",
+        "second": "RANK",
+        "family": "-ANK"
+      },
+      {
+        "first": "GAUGE",
+        "second": "STAGE",
+        "family": "-AGE"
+      },
+      {
+        "first": "CORE",
+        "second": "ORE",
+        "family": "-ORE"
+      },
+      {
+        "first": "SCALE",
+        "second": "PALE",
+        "family": "-ALE"
+      },
+      {
+        "first": "WEIGHT",
+        "second": "EIGHT",
+        "family": "-AIT"
+      },
+      {
+        "first": "TONE",
+        "second": "ZONE",
+        "family": "-ONE"
+      },
+      {
+        "first": "FORCE",
+        "second": "SOURCE",
+        "family": "-ORCE"
+      },
+      {
+        "first": "FLOW",
+        "second": "BLOW",
+        "family": "-OW"
+      },
+      {
+        "first": "CHIP",
+        "second": "GRIP",
+        "family": "-IP"
+      },
+      {
+        "first": "LAMP",
+        "second": "RAMP",
+        "family": "-AMP"
+      },
+      {
+        "first": "DISC",
+        "second": "RISK",
+        "family": "-ISK"
+      },
+      {
+        "first": "PLOT",
+        "second": "SPOT",
+        "family": "-OT"
+      },
+      {
+        "first": "LINE",
+        "second": "FINE",
+        "family": "-INE"
+      },
+      {
+        "first": "PULL",
+        "second": "FULL",
+        "family": "-ULL"
+      },
+      {
+        "first": "SCAN",
+        "second": "PLAN",
+        "family": "-AN"
+      },
+      {
+        "first": "SPIN",
+        "second": "TWIN",
+        "family": "-IN"
+      },
+      {
+        "first": "SPEED",
+        "second": "FEED",
+        "family": "-EED"
+      },
+      {
+        "first": "PHASE",
+        "second": "BLAZE",
+        "family": "-AZE"
+      },
+      {
+        "first": "RATE",
+        "second": "STATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "CODE",
+        "second": "NODE",
+        "family": "-ODE"
+      },
+      {
+        "first": "WAVE",
+        "second": "SAVE",
+        "family": "-AVE"
       }
     ],
     "Animals": [
@@ -154,6 +559,196 @@
         "first": "DEER",
         "second": "CHEER",
         "family": "-EER"
+      },
+      {
+        "first": "DEER",
+        "second": "PEER",
+        "family": "-EER"
+      },
+      {
+        "first": "HARE",
+        "second": "BEAR",
+        "family": "-ARE"
+      },
+      {
+        "first": "TOAD",
+        "second": "ROAD",
+        "family": "-OAD"
+      },
+      {
+        "first": "SNAKE",
+        "second": "LAKE",
+        "family": "-AKE"
+      },
+      {
+        "first": "MOLE",
+        "second": "HOLE",
+        "family": "-OLE"
+      },
+      {
+        "first": "ANT",
+        "second": "PLANT",
+        "family": "-ANT"
+      },
+      {
+        "first": "BAT",
+        "second": "CAT",
+        "family": "-AT"
+      },
+      {
+        "first": "LAMB",
+        "second": "RAM",
+        "family": "-AM"
+      },
+      {
+        "first": "GOAT",
+        "second": "COAT",
+        "family": "-OAT"
+      },
+      {
+        "first": "COLT",
+        "second": "BOLT",
+        "family": "-OLT"
+      },
+      {
+        "first": "SWAN",
+        "second": "DAWN",
+        "family": "-AWN"
+      },
+      {
+        "first": "LION",
+        "second": "SCION",
+        "family": "-ION"
+      },
+      {
+        "first": "HAWK",
+        "second": "WALK",
+        "family": "-AWK"
+      },
+      {
+        "first": "CRANE",
+        "second": "LANE",
+        "family": "-ANE"
+      },
+      {
+        "first": "EAGLE",
+        "second": "BEAGLE",
+        "family": "-EAGLE"
+      },
+      {
+        "first": "CHICK",
+        "second": "QUICK",
+        "family": "-ICK"
+      },
+      {
+        "first": "DUCK",
+        "second": "LUCK",
+        "family": "-UCK"
+      },
+      {
+        "first": "SEAL",
+        "second": "MEAL",
+        "family": "-EAL"
+      },
+      {
+        "first": "WHALE",
+        "second": "TAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "SHARK",
+        "second": "BARK",
+        "family": "-ARK"
+      },
+      {
+        "first": "CRAB",
+        "second": "GRAB",
+        "family": "-AB"
+      },
+      {
+        "first": "CLAM",
+        "second": "DAM",
+        "family": "-AM"
+      },
+      {
+        "first": "SNAIL",
+        "second": "TRAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "SLUG",
+        "second": "BUG",
+        "family": "-UG"
+      },
+      {
+        "first": "MOTH",
+        "second": "CLOTH",
+        "family": "-OTH"
+      },
+      {
+        "first": "WASP",
+        "second": "CLASP",
+        "family": "-ASP"
+      },
+      {
+        "first": "WOLF",
+        "second": "GULF",
+        "family": "-ULF"
+      },
+      {
+        "first": "LYNX",
+        "second": "MINX",
+        "family": "-INX"
+      },
+      {
+        "first": "RAM",
+        "second": "DAM",
+        "family": "-AM"
+      },
+      {
+        "first": "BULL",
+        "second": "WOOL",
+        "family": "-ULL"
+      },
+      {
+        "first": "CALF",
+        "second": "HALF",
+        "family": "-ALF"
+      },
+      {
+        "first": "FOAL",
+        "second": "GOAL",
+        "family": "-OAL"
+      },
+      {
+        "first": "BOAR",
+        "second": "ROAR",
+        "family": "-OAR"
+      },
+      {
+        "first": "HOUND",
+        "second": "GROUND",
+        "family": "-OUND"
+      },
+      {
+        "first": "FINCH",
+        "second": "PINCH",
+        "family": "-INCH"
+      },
+      {
+        "first": "LARK",
+        "second": "SPARK",
+        "family": "-ARK"
+      },
+      {
+        "first": "CROW",
+        "second": "SLOW",
+        "family": "-OW"
+      },
+      {
+        "first": "HARE",
+        "second": "MARE",
+        "family": "-ARE"
       }
     ],
     "History": [
@@ -206,6 +801,201 @@
         "first": "INK",
         "second": "LINK",
         "family": "-INK"
+      },
+      {
+        "first": "SHIELD",
+        "second": "FIELD",
+        "family": "-IELD"
+      },
+      {
+        "first": "TOWER",
+        "second": "POWER",
+        "family": "-OWER"
+      },
+      {
+        "first": "SWORD",
+        "second": "LORD",
+        "family": "-ORD"
+      },
+      {
+        "first": "KNIGHT",
+        "second": "FIGHT",
+        "family": "-IGHT"
+      },
+      {
+        "first": "GATE",
+        "second": "STATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "MOAT",
+        "second": "BOAT",
+        "family": "-OAT"
+      },
+      {
+        "first": "HALL",
+        "second": "WALL",
+        "family": "-ALL"
+      },
+      {
+        "first": "HELM",
+        "second": "REALM",
+        "family": "-ELM"
+      },
+      {
+        "first": "PAGE",
+        "second": "AGE",
+        "family": "-AGE"
+      },
+      {
+        "first": "FLAG",
+        "second": "BRAG",
+        "family": "-AG"
+      },
+      {
+        "first": "CAMP",
+        "second": "RAMP",
+        "family": "-AMP"
+      },
+      {
+        "first": "TENT",
+        "second": "SENT",
+        "family": "-ENT"
+      },
+      {
+        "first": "REIGN",
+        "second": "TRAIN",
+        "family": "-AIN"
+      },
+      {
+        "first": "SEAL",
+        "second": "ZEAL",
+        "family": "-EAL"
+      },
+      {
+        "first": "MARCH",
+        "second": "ARCH",
+        "family": "-ARCH"
+      },
+      {
+        "first": "RING",
+        "second": "KING",
+        "family": "-ING"
+      },
+      {
+        "first": "THRONE",
+        "second": "STONE",
+        "family": "-ONE"
+      },
+      {
+        "first": "BOW",
+        "second": "ROW",
+        "family": "-OW"
+      },
+      {
+        "first": "SPEAR",
+        "second": "FEAR",
+        "family": "-EAR"
+      },
+      {
+        "first": "TOMB",
+        "second": "WOMB",
+        "family": "-OMB"
+      },
+      {
+        "first": "DEED",
+        "second": "STEED",
+        "family": "-EED"
+      },
+      {
+        "first": "SAIL",
+        "second": "MAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "FLEET",
+        "second": "MEET",
+        "family": "-EET"
+      },
+      {
+        "first": "BAND",
+        "second": "LAND",
+        "family": "-AND"
+      },
+      {
+        "first": "GUILD",
+        "second": "BUILD",
+        "family": "-ILD"
+      },
+      {
+        "first": "SCROLL",
+        "second": "TOLL",
+        "family": "-OLL"
+      },
+      {
+        "first": "COIN",
+        "second": "JOIN",
+        "family": "-OIN"
+      },
+      {
+        "first": "ROBE",
+        "second": "GLOBE",
+        "family": "-OBE"
+      },
+      {
+        "first": "CREST",
+        "second": "VEST",
+        "family": "-EST"
+      },
+      {
+        "first": "HORN",
+        "second": "BORN",
+        "family": "-ORN"
+      },
+      {
+        "first": "DRUM",
+        "second": "STRUM",
+        "family": "-UM"
+      },
+      {
+        "first": "PIKE",
+        "second": "STRIKE",
+        "family": "-IKE"
+      },
+      {
+        "first": "TREK",
+        "second": "DECK",
+        "family": "-ECK"
+      },
+      {
+        "first": "PEACE",
+        "second": "LEASE",
+        "family": "-EACE"
+      },
+      {
+        "first": "LAW",
+        "second": "DRAW",
+        "family": "-AW"
+      },
+      {
+        "first": "WAR",
+        "second": "SCAR",
+        "family": "-AR"
+      },
+      {
+        "first": "CLAN",
+        "second": "MAN",
+        "family": "-AN"
+      },
+      {
+        "first": "SPEAR",
+        "second": "CLEAR",
+        "family": "-EAR"
+      },
+      {
+        "first": "MACE",
+        "second": "PACE",
+        "family": "-ACE"
       }
     ],
     "Americana": [
@@ -258,6 +1048,206 @@
         "first": "CREAM",
         "second": "STEAM",
         "family": "-EAM"
+      },
+      {
+        "first": "TRAIN",
+        "second": "RAIN",
+        "family": "-AIN"
+      },
+      {
+        "first": "PIE",
+        "second": "TIE",
+        "family": "-IE"
+      },
+      {
+        "first": "RODEO",
+        "second": "RADIO",
+        "family": "-DIO"
+      },
+      {
+        "first": "TRAIL",
+        "second": "SAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "PINE",
+        "second": "MINE",
+        "family": "-INE"
+      },
+      {
+        "first": "BOOT",
+        "second": "ROOT",
+        "family": "-OOT"
+      },
+      {
+        "first": "SPUR",
+        "second": "FUR",
+        "family": "-UR"
+      },
+      {
+        "first": "HAT",
+        "second": "FLAT",
+        "family": "-AT"
+      },
+      {
+        "first": "HORN",
+        "second": "CORN",
+        "family": "-ORN"
+      },
+      {
+        "first": "WAGON",
+        "second": "DRAGON",
+        "family": "-AGON"
+      },
+      {
+        "first": "STAGE",
+        "second": "PAGE",
+        "family": "-AGE"
+      },
+      {
+        "first": "TRACK",
+        "second": "BACK",
+        "family": "-ACK"
+      },
+      {
+        "first": "STEAM",
+        "second": "TEAM",
+        "family": "-EAM"
+      },
+      {
+        "first": "COWBOY",
+        "second": "TOY",
+        "family": "-OY"
+      },
+      {
+        "first": "CABIN",
+        "second": "ROBIN",
+        "family": "-IN"
+      },
+      {
+        "first": "CAMP",
+        "second": "LAMP",
+        "family": "-AMP"
+      },
+      {
+        "first": "FIRE",
+        "second": "WIRE",
+        "family": "-IRE"
+      },
+      {
+        "first": "LAKE",
+        "second": "BAKE",
+        "family": "-AKE"
+      },
+      {
+        "first": "MILL",
+        "second": "HILL",
+        "family": "-ILL"
+      },
+      {
+        "first": "ROAD",
+        "second": "LOAD",
+        "family": "-OAD"
+      },
+      {
+        "first": "SIGN",
+        "second": "LINE",
+        "family": "-IGN"
+      },
+      {
+        "first": "TOWN",
+        "second": "DOWN",
+        "family": "-OWN"
+      },
+      {
+        "first": "CREEK",
+        "second": "PEEK",
+        "family": "-EEK"
+      },
+      {
+        "first": "POST",
+        "second": "COAST",
+        "family": "-OST"
+      },
+      {
+        "first": "FENCE",
+        "second": "DENSE",
+        "family": "-ENSE"
+      },
+      {
+        "first": "GATE",
+        "second": "LATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "WELL",
+        "second": "BELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "SHACK",
+        "second": "PACK",
+        "family": "-ACK"
+      },
+      {
+        "first": "CHORD",
+        "second": "FORD",
+        "family": "-ORD"
+      },
+      {
+        "first": "SONG",
+        "second": "LONG",
+        "family": "-ONG"
+      },
+      {
+        "first": "REEL",
+        "second": "STEEL",
+        "family": "-EEL"
+      },
+      {
+        "first": "WHEEL",
+        "second": "FEEL",
+        "family": "-EEL"
+      },
+      {
+        "first": "CRAFT",
+        "second": "RAFT",
+        "family": "-AFT"
+      },
+      {
+        "first": "STEED",
+        "second": "SPEED",
+        "family": "-EED"
+      },
+      {
+        "first": "HAY",
+        "second": "DAY",
+        "family": "-AY"
+      },
+      {
+        "first": "SHED",
+        "second": "RED",
+        "family": "-ED"
+      },
+      {
+        "first": "PALE",
+        "second": "BALE",
+        "family": "-ALE"
+      },
+      {
+        "first": "CIDER",
+        "second": "RIDER",
+        "family": "-IDER"
+      },
+      {
+        "first": "TRAIL",
+        "second": "RAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "MINE",
+        "second": "PINE",
+        "family": "-INE"
       }
     ],
     "Europe & Culture": [
@@ -310,6 +1300,211 @@
         "first": "SEA",
         "second": "TEA",
         "family": "-EA"
+      },
+      {
+        "first": "CHORD",
+        "second": "SWORD",
+        "family": "-ORD"
+      },
+      {
+        "first": "HALL",
+        "second": "BALL",
+        "family": "-ALL"
+      },
+      {
+        "first": "CANAL",
+        "second": "PAL",
+        "family": "-AL"
+      },
+      {
+        "first": "DANCE",
+        "second": "GLANCE",
+        "family": "-ANCE"
+      },
+      {
+        "first": "WALTZ",
+        "second": "FAULTS",
+        "family": "-ALTS"
+      },
+      {
+        "first": "VIOLIN",
+        "second": "CHIN",
+        "family": "-IN"
+      },
+      {
+        "first": "BREAD",
+        "second": "SPREAD",
+        "family": "-EAD"
+      },
+      {
+        "first": "WINE",
+        "second": "DINE",
+        "family": "-INE"
+      },
+      {
+        "first": "CHEESE",
+        "second": "BREEZE",
+        "family": "-EESE"
+      },
+      {
+        "first": "CUP",
+        "second": "SUP",
+        "family": "-UP"
+      },
+      {
+        "first": "PLATE",
+        "second": "LATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "FORK",
+        "second": "CORK",
+        "family": "-ORK"
+      },
+      {
+        "first": "SPOON",
+        "second": "MOON",
+        "family": "-OON"
+      },
+      {
+        "first": "VAULT",
+        "second": "FAULT",
+        "family": "-AULT"
+      },
+      {
+        "first": "DOME",
+        "second": "HOME",
+        "family": "-OME"
+      },
+      {
+        "first": "SPIRE",
+        "second": "FIRE",
+        "family": "-IRE"
+      },
+      {
+        "first": "ARCH",
+        "second": "LARCH",
+        "family": "-ARCH"
+      },
+      {
+        "first": "ROOF",
+        "second": "PROOF",
+        "family": "-OOF"
+      },
+      {
+        "first": "GLASS",
+        "second": "CLASS",
+        "family": "-ASS"
+      },
+      {
+        "first": "LIGHT",
+        "second": "SIGHT",
+        "family": "-IGHT"
+      },
+      {
+        "first": "BELL",
+        "second": "TELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "CHOIR",
+        "second": "WIRE",
+        "family": "-IRE"
+      },
+      {
+        "first": "HYMN",
+        "second": "LIMB",
+        "family": "-IM"
+      },
+      {
+        "first": "PRAY",
+        "second": "STAY",
+        "family": "-AY"
+      },
+      {
+        "first": "TOWER",
+        "second": "POWER",
+        "family": "-OWER"
+      },
+      {
+        "first": "GATE",
+        "second": "DATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "BRIDGE",
+        "second": "RIDGE",
+        "family": "-IDGE"
+      },
+      {
+        "first": "TOWN",
+        "second": "GOWN",
+        "family": "-OWN"
+      },
+      {
+        "first": "STREET",
+        "second": "MEET",
+        "family": "-EET"
+      },
+      {
+        "first": "LANE",
+        "second": "PANE",
+        "family": "-ANE"
+      },
+      {
+        "first": "SHOP",
+        "second": "STOP",
+        "family": "-OP"
+      },
+      {
+        "first": "CRAFT",
+        "second": "SHAFT",
+        "family": "-AFT"
+      },
+      {
+        "first": "GUILD",
+        "second": "SHIELD",
+        "family": "-ILD"
+      },
+      {
+        "first": "MASTER",
+        "second": "FASTER",
+        "family": "-ASTER"
+      },
+      {
+        "first": "PAINT",
+        "second": "FAINT",
+        "family": "-AINT"
+      },
+      {
+        "first": "BRUSH",
+        "second": "RUSH",
+        "family": "-USH"
+      },
+      {
+        "first": "INK",
+        "second": "THINK",
+        "family": "-INK"
+      },
+      {
+        "first": "PEN",
+        "second": "TEN",
+        "family": "-EN"
+      },
+      {
+        "first": "TOWN",
+        "second": "DOWN",
+        "family": "-OWN"
+      },
+      {
+        "first": "BELL",
+        "second": "WELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "WALL",
+        "second": "FALL",
+        "family": "-ALL"
       }
     ],
     "Asia & Pacific": [
@@ -362,6 +1557,191 @@
         "first": "CRANE",
         "second": "RAIN",
         "family": "-AIN"
+      },
+      {
+        "first": "BOWL",
+        "second": "SOUL",
+        "family": "-OWL"
+      },
+      {
+        "first": "JADE",
+        "second": "BLADE",
+        "family": "-ADE"
+      },
+      {
+        "first": "PEARL",
+        "second": "SWIRL",
+        "family": "-EARL"
+      },
+      {
+        "first": "REEF",
+        "second": "BRIEF",
+        "family": "-EEF"
+      },
+      {
+        "first": "PALM",
+        "second": "CALM",
+        "family": "-ALM"
+      },
+      {
+        "first": "ISLE",
+        "second": "SMILE",
+        "family": "-ILE"
+      },
+      {
+        "first": "SAND",
+        "second": "STRAND",
+        "family": "-AND"
+      },
+      {
+        "first": "TIDE",
+        "second": "GLIDE",
+        "family": "-IDE"
+      },
+      {
+        "first": "SHORE",
+        "second": "MORE",
+        "family": "-ORE"
+      },
+      {
+        "first": "DECK",
+        "second": "NECK",
+        "family": "-ECK"
+      },
+      {
+        "first": "MAST",
+        "second": "FAST",
+        "family": "-AST"
+      },
+      {
+        "first": "OAR",
+        "second": "SOAR",
+        "family": "-OAR"
+      },
+      {
+        "first": "SAIL",
+        "second": "TRAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "CANOE",
+        "second": "BLUE",
+        "family": "-UE"
+      },
+      {
+        "first": "NET",
+        "second": "WET",
+        "family": "-ET"
+      },
+      {
+        "first": "HOOK",
+        "second": "BROOK",
+        "family": "-OOK"
+      },
+      {
+        "first": "LINE",
+        "second": "VINE",
+        "family": "-INE"
+      },
+      {
+        "first": "CREST",
+        "second": "WEST",
+        "family": "-EST"
+      },
+      {
+        "first": "FOAM",
+        "second": "ROAM",
+        "family": "-OAM"
+      },
+      {
+        "first": "DRIFT",
+        "second": "SWIFT",
+        "family": "-IFT"
+      },
+      {
+        "first": "FLOW",
+        "second": "GROW",
+        "family": "-OW"
+      },
+      {
+        "first": "DEEP",
+        "second": "KEEP",
+        "family": "-EEP"
+      },
+      {
+        "first": "BLUE",
+        "second": "TRUE",
+        "family": "-UE"
+      },
+      {
+        "first": "GREEN",
+        "second": "SCENE",
+        "family": "-EEN"
+      },
+      {
+        "first": "GOLD",
+        "second": "HOLD",
+        "family": "-OLD"
+      },
+      {
+        "first": "SUN",
+        "second": "ONE",
+        "family": "-UN"
+      },
+      {
+        "first": "STAR",
+        "second": "FAR",
+        "family": "-AR"
+      },
+      {
+        "first": "WIND",
+        "second": "SPINNED",
+        "family": "-IND"
+      },
+      {
+        "first": "RAIN",
+        "second": "PLAIN",
+        "family": "-AIN"
+      },
+      {
+        "first": "STORM",
+        "second": "WARM",
+        "family": "-ORM"
+      },
+      {
+        "first": "CALM",
+        "second": "BALM",
+        "family": "-ALM"
+      },
+      {
+        "first": "BELL",
+        "second": "WELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "DRUM",
+        "second": "HUM",
+        "family": "-UM"
+      },
+      {
+        "first": "PIPE",
+        "second": "RIPE",
+        "family": "-IPE"
+      },
+      {
+        "first": "LOOM",
+        "second": "BLOOM",
+        "family": "-OOM"
+      },
+      {
+        "first": "YARN",
+        "second": "BARN",
+        "family": "-ARN"
+      },
+      {
+        "first": "PALE",
+        "second": "VALE",
+        "family": "-ALE"
       }
     ],
     "Africa & Safari": [
@@ -414,6 +1794,196 @@
         "first": "TREE",
         "second": "BEE",
         "family": "-EE"
+      },
+      {
+        "first": "PRIDE",
+        "second": "HIDE",
+        "family": "-IDE"
+      },
+      {
+        "first": "MANE",
+        "second": "PLAIN",
+        "family": "-ANE"
+      },
+      {
+        "first": "TAIL",
+        "second": "TRAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "PAW",
+        "second": "CLAW",
+        "family": "-AW"
+      },
+      {
+        "first": "TOOTH",
+        "second": "YOUTH",
+        "family": "-OOTH"
+      },
+      {
+        "first": "HORN",
+        "second": "THORN",
+        "family": "-ORN"
+      },
+      {
+        "first": "HIDE",
+        "second": "RIDE",
+        "family": "-IDE"
+      },
+      {
+        "first": "BONE",
+        "second": "STONE",
+        "family": "-ONE"
+      },
+      {
+        "first": "BUSH",
+        "second": "RUSH",
+        "family": "-USH"
+      },
+      {
+        "first": "TREE",
+        "second": "FREE",
+        "family": "-EE"
+      },
+      {
+        "first": "GRASS",
+        "second": "PASS",
+        "family": "-ASS"
+      },
+      {
+        "first": "POOL",
+        "second": "COOL",
+        "family": "-OOL"
+      },
+      {
+        "first": "MUD",
+        "second": "FLOOD",
+        "family": "-UD"
+      },
+      {
+        "first": "ROCK",
+        "second": "FLOCK",
+        "family": "-OCK"
+      },
+      {
+        "first": "HILL",
+        "second": "STILL",
+        "family": "-ILL"
+      },
+      {
+        "first": "DUSK",
+        "second": "TUSK",
+        "family": "-USK"
+      },
+      {
+        "first": "DAWN",
+        "second": "FAWN",
+        "family": "-AWN"
+      },
+      {
+        "first": "MOON",
+        "second": "NOON",
+        "family": "-OON"
+      },
+      {
+        "first": "STAR",
+        "second": "FAR",
+        "family": "-AR"
+      },
+      {
+        "first": "NIGHT",
+        "second": "BRIGHT",
+        "family": "-IGHT"
+      },
+      {
+        "first": "HEAT",
+        "second": "BEAT",
+        "family": "-EAT"
+      },
+      {
+        "first": "FIRE",
+        "second": "WIRE",
+        "family": "-IRE"
+      },
+      {
+        "first": "SPARK",
+        "second": "DARK",
+        "family": "-ARK"
+      },
+      {
+        "first": "SMOKE",
+        "second": "OAK",
+        "family": "-OKE"
+      },
+      {
+        "first": "TRACK",
+        "second": "BACK",
+        "family": "-ACK"
+      },
+      {
+        "first": "TRAIL",
+        "second": "GALE",
+        "family": "-AIL"
+      },
+      {
+        "first": "SPOOR",
+        "second": "DOOR",
+        "family": "-OOR"
+      },
+      {
+        "first": "SCENT",
+        "second": "WENT",
+        "family": "-ENT"
+      },
+      {
+        "first": "WIND",
+        "second": "PINNED",
+        "family": "-IND"
+      },
+      {
+        "first": "PACK",
+        "second": "BLACK",
+        "family": "-ACK"
+      },
+      {
+        "first": "TROOP",
+        "second": "GROUP",
+        "family": "-OOP"
+      },
+      {
+        "first": "SPEED",
+        "second": "STEED",
+        "family": "-EED"
+      },
+      {
+        "first": "LEAP",
+        "second": "DEEP",
+        "family": "-EAP"
+      },
+      {
+        "first": "BOUND",
+        "second": "GROUND",
+        "family": "-OUND"
+      },
+      {
+        "first": "REST",
+        "second": "NEST",
+        "family": "-EST"
+      },
+      {
+        "first": "SLEEP",
+        "second": "KEEP",
+        "family": "-EEP"
+      },
+      {
+        "first": "BUSH",
+        "second": "PUSH",
+        "family": "-USH"
+      },
+      {
+        "first": "TUSK",
+        "second": "DUSK",
+        "family": "-USK"
       }
     ],
     "Latin America": [
@@ -466,6 +2036,221 @@
         "first": "SKY",
         "second": "FLY",
         "family": "-Y"
+      },
+      {
+        "first": "BEAT",
+        "second": "FEET",
+        "family": "-EAT"
+      },
+      {
+        "first": "STEP",
+        "second": "PREP",
+        "family": "-EP"
+      },
+      {
+        "first": "TURN",
+        "second": "BURN",
+        "family": "-URN"
+      },
+      {
+        "first": "SPIN",
+        "second": "CHIN",
+        "family": "-IN"
+      },
+      {
+        "first": "SWAY",
+        "second": "PLAY",
+        "family": "-AY"
+      },
+      {
+        "first": "SONG",
+        "second": "STRONG",
+        "family": "-ONG"
+      },
+      {
+        "first": "TUNE",
+        "second": "JUNE",
+        "family": "-UNE"
+      },
+      {
+        "first": "NOTE",
+        "second": "BOAT",
+        "family": "-OTE"
+      },
+      {
+        "first": "HORN",
+        "second": "MORN",
+        "family": "-ORN"
+      },
+      {
+        "first": "STRING",
+        "second": "WING",
+        "family": "-ING"
+      },
+      {
+        "first": "BELL",
+        "second": "SHELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "HEAT",
+        "second": "STREET",
+        "family": "-EAT"
+      },
+      {
+        "first": "NIGHT",
+        "second": "LIGHT",
+        "family": "-IGHT"
+      },
+      {
+        "first": "MOON",
+        "second": "SOON",
+        "family": "-OON"
+      },
+      {
+        "first": "STAR",
+        "second": "GUITAR",
+        "family": "-AR"
+      },
+      {
+        "first": "BEACH",
+        "second": "REACH",
+        "family": "-EACH"
+      },
+      {
+        "first": "WAVE",
+        "second": "BRAVE",
+        "family": "-AVE"
+      },
+      {
+        "first": "COAST",
+        "second": "BOAST",
+        "family": "-OAST"
+      },
+      {
+        "first": "SHORE",
+        "second": "ROAR",
+        "family": "-ORE"
+      },
+      {
+        "first": "BAY",
+        "second": "DAY",
+        "family": "-AY"
+      },
+      {
+        "first": "PALM",
+        "second": "CALM",
+        "family": "-ALM"
+      },
+      {
+        "first": "FRUIT",
+        "second": "SUIT",
+        "family": "-UIT"
+      },
+      {
+        "first": "BEAN",
+        "second": "GREEN",
+        "family": "-EAN"
+      },
+      {
+        "first": "CORN",
+        "second": "BORN",
+        "family": "-ORN"
+      },
+      {
+        "first": "SEED",
+        "second": "WEED",
+        "family": "-EED"
+      },
+      {
+        "first": "LEAF",
+        "second": "CHIEF",
+        "family": "-EAF"
+      },
+      {
+        "first": "TREE",
+        "second": "FREE",
+        "family": "-EE"
+      },
+      {
+        "first": "WOOD",
+        "second": "GOOD",
+        "family": "-OOD"
+      },
+      {
+        "first": "VINE",
+        "second": "FINE",
+        "family": "-INE"
+      },
+      {
+        "first": "PEAK",
+        "second": "SEEK",
+        "family": "-EAK"
+      },
+      {
+        "first": "RIDGE",
+        "second": "BRIDGE",
+        "family": "-IDGE"
+      },
+      {
+        "first": "TRAIL",
+        "second": "HAIL",
+        "family": "-AIL"
+      },
+      {
+        "first": "PATH",
+        "second": "BATH",
+        "family": "-ATH"
+      },
+      {
+        "first": "RUIN",
+        "second": "BREWING",
+        "family": "-UIN"
+      },
+      {
+        "first": "WALL",
+        "second": "CALL",
+        "family": "-ALL"
+      },
+      {
+        "first": "GATE",
+        "second": "FATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "TOWN",
+        "second": "CROWN",
+        "family": "-OWN"
+      },
+      {
+        "first": "ROAD",
+        "second": "BROAD",
+        "family": "-OAD"
+      },
+      {
+        "first": "CART",
+        "second": "HEART",
+        "family": "-ART"
+      },
+      {
+        "first": "LOAD",
+        "second": "ROAD",
+        "family": "-OAD"
+      },
+      {
+        "first": "DRUM",
+        "second": "HUM",
+        "family": "-UM"
+      },
+      {
+        "first": "GOLD",
+        "second": "BOLD",
+        "family": "-OLD"
+      },
+      {
+        "first": "SONG",
+        "second": "LONG",
+        "family": "-ONG"
       }
     ],
     "Silk Road & Oasis": [
@@ -518,6 +2303,260 @@
         "first": "RING",
         "second": "SING",
         "family": "-ING"
+      },
+      {
+        "first": "ROAD",
+        "second": "LOAD",
+        "family": "-OAD"
+      },
+      {
+        "first": "WAY",
+        "second": "DAY",
+        "family": "-AY"
+      },
+      {
+        "first": "GATE",
+        "second": "LATE",
+        "family": "-ATE"
+      },
+      {
+        "first": "DOOR",
+        "second": "FLOOR",
+        "family": "-OOR"
+      },
+      {
+        "first": "WALL",
+        "second": "TALL",
+        "family": "-ALL"
+      },
+      {
+        "first": "DOME",
+        "second": "ROAM",
+        "family": "-OME"
+      },
+      {
+        "first": "TOWER",
+        "second": "FLOWER",
+        "family": "-OWER"
+      },
+      {
+        "first": "ARCH",
+        "second": "MARCH",
+        "family": "-ARCH"
+      },
+      {
+        "first": "COURT",
+        "second": "PORT",
+        "family": "-OURT"
+      },
+      {
+        "first": "WELL",
+        "second": "BELL",
+        "family": "-ELL"
+      },
+      {
+        "first": "POOL",
+        "second": "COOL",
+        "family": "-OOL"
+      },
+      {
+        "first": "SPRING",
+        "second": "RING",
+        "family": "-ING"
+      },
+      {
+        "first": "FLOW",
+        "second": "GLOW",
+        "family": "-OW"
+      },
+      {
+        "first": "STREAM",
+        "second": "BEAM",
+        "family": "-EAM"
+      },
+      {
+        "first": "SAND",
+        "second": "HAND",
+        "family": "-AND"
+      },
+      {
+        "first": "DUNE",
+        "second": "TUNE",
+        "family": "-UNE"
+      },
+      {
+        "first": "DUST",
+        "second": "RUST",
+        "family": "-UST"
+      },
+      {
+        "first": "WIND",
+        "second": "GRINNED",
+        "family": "-IND"
+      },
+      {
+        "first": "HEAT",
+        "second": "FEAT",
+        "family": "-EAT"
+      },
+      {
+        "first": "SUN",
+        "second": "RUN",
+        "family": "-UN"
+      },
+      {
+        "first": "MOON",
+        "second": "NOON",
+        "family": "-OON"
+      },
+      {
+        "first": "NIGHT",
+        "second": "SIGHT",
+        "family": "-IGHT"
+      },
+      {
+        "first": "DUSK",
+        "second": "MUSK",
+        "family": "-USK"
+      },
+      {
+        "first": "DAWN",
+        "second": "DRAWN",
+        "family": "-AWN"
+      },
+      {
+        "first": "PACK",
+        "second": "TRACK",
+        "family": "-ACK"
+      },
+      {
+        "first": "LOAD",
+        "second": "TOAD",
+        "family": "-OAD"
+      },
+      {
+        "first": "BALE",
+        "second": "TALE",
+        "family": "-ALE"
+      },
+      {
+        "first": "SACK",
+        "second": "BACK",
+        "family": "-ACK"
+      },
+      {
+        "first": "CHEST",
+        "second": "REST",
+        "family": "-EST"
+      },
+      {
+        "first": "COIN",
+        "second": "JOIN",
+        "family": "-OIN"
+      },
+      {
+        "first": "GOLD",
+        "second": "BOLD",
+        "family": "-OLD"
+      },
+      {
+        "first": "RING",
+        "second": "BRING",
+        "family": "-ING"
+      },
+      {
+        "first": "BEAD",
+        "second": "THREAD",
+        "family": "-EAD"
+      },
+      {
+        "first": "YARN",
+        "second": "DARN",
+        "family": "-ARN"
+      },
+      {
+        "first": "LOOM",
+        "second": "ROOM",
+        "family": "-OOM"
+      },
+      {
+        "first": "THREAD",
+        "second": "BREAD",
+        "family": "-EAD"
+      },
+      {
+        "first": "WEAVE",
+        "second": "LEAVE",
+        "family": "-EAVE"
+      },
+      {
+        "first": "CAMP",
+        "second": "LAMP",
+        "family": "-AMP"
+      },
+      {
+        "first": "WOOL",
+        "second": "POOL",
+        "family": "-OOL"
+      },
+      {
+        "first": "TENT",
+        "second": "VENT",
+        "family": "-ENT"
+      }
+    ],
+    "Asia": [
+      {
+        "first": "SHINE",
+        "second": "PINE",
+        "family": "-ine"
+      },
+      {
+        "first": "TIDE",
+        "second": "GUIDE",
+        "family": "-ide"
+      },
+      {
+        "first": "PEAK",
+        "second": "SEEK",
+        "family": "-eek"
+      },
+      {
+        "first": "BREEZE",
+        "second": "FREEZE",
+        "family": "-eeze"
+      },
+      {
+        "first": "GLOW",
+        "second": "FLOW",
+        "family": "-ow"
+      }
+    ],
+    "Europe": [
+      {
+        "first": "STONE",
+        "second": "BONE",
+        "family": "-one"
+      },
+      {
+        "first": "TOWER",
+        "second": "POWER",
+        "family": "-ower"
+      },
+      {
+        "first": "CROWN",
+        "second": "TOWN",
+        "family": "-own"
+      },
+      {
+        "first": "BELL",
+        "second": "WELL",
+        "family": "-ell"
+      },
+      {
+        "first": "SHIELD",
+        "second": "FIELD",
+        "family": "-ield"
       }
     ]
   }

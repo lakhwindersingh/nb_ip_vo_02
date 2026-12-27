@@ -912,6 +912,44 @@ public struct SensoryStealthGameView: View {
             .frame(width: cell, height: cell)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(cellAccessibilityLabel(coord: coord, playerCoord: playerCoord))
+        .accessibilityHint(directionFrom(playerCoord, to: coord) == nil ? "Use the directional controls to move one adjacent cell." : "Activate to move one cell toward this location.")
+    }
+
+    private func cellAccessibilityLabel(coord: GridCoord, playerCoord: GridCoord) -> String {
+        let location = "Row \(coord.r + 1), column \(coord.c + 1)"
+        if coord == playerCoord { return "\(location), your position" }
+
+        switch entry.id {
+        case "acoustic_stalker":
+            if coord == acoustic.exit { return "\(location), exit" }
+            if coord == acoustic.stalker { return "\(location), acoustic stalker" }
+            return "\(location), \(acoustic.walls[coord.r][coord.c] ? "wall" : "open path")"
+        case "blind_echo":
+            if coord == blind.exit { return "\(location), exit" }
+            return "\(location), \(blind.walls[coord.r][coord.c] ? "wall" : "open path")"
+        case "flash_memory":
+            guard flash.isFlashing else { return "\(location), hidden tile" }
+            if flash.walls[coord.r][coord.c] { return "\(location), wall" }
+            if coord == flash.exit { return "\(location), exit" }
+            if flash.traps.contains(coord) { return "\(location), hazard" }
+            return "\(location), open path"
+        case "whiteout_hidden_path":
+            if coord == whiteOut.exit { return "\(location), exit" }
+            if whiteOut.revealedWalls.contains(coord) { return "\(location), revealed wall" }
+            if whiteOut.revealedOpen.contains(coord) { return "\(location), revealed path" }
+            return "\(location), unknown tile"
+        case "torch_radius":
+            guard torch.isVisible(coord) else { return "\(location), dark unexplored area" }
+            if torch.walls[coord.r][coord.c] { return "\(location), wall" }
+            if coord == torch.exit { return "\(location), exit" }
+            if torch.embers.contains(coord) { return "\(location), ember" }
+            return "\(location), visible path"
+        default:
+            if coord == guardState.exit { return "\(location), exit" }
+            if guardState.guards.contains(where: { $0.coord == coord }) { return "\(location), guard" }
+            return "\(location), \(guardState.walls[coord.r][coord.c] ? "wall" : "open path")"
+        }
     }
 
     @ViewBuilder

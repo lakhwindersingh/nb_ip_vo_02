@@ -3,6 +3,8 @@ import RoomBoardKit
 
 public struct RoomBoardCanvasView: View {
     @ObservedObject public var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     public init(session: RoomBoardSession) {
         self.session = session
@@ -11,10 +13,11 @@ public struct RoomBoardCanvasView: View {
     public var body: some View {
         ZStack {
             boardBackground
+                .overlay(Color.black.opacity(colorScheme == .dark ? 0.20 : 0).allowsHitTesting(false))
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Color.black.opacity(0.22), lineWidth: 1.5)
+                        .stroke(colorScheme == .dark ? Color.white.opacity(accessibilityContrast == .increased ? 0.82 : 0.28) : Color.black.opacity(accessibilityContrast == .increased ? 0.72 : 0.22), lineWidth: accessibilityContrast == .increased ? 3 : 1.5)
                 )
                 .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 4)
 
@@ -85,6 +88,9 @@ public struct RoomBoardCanvasView: View {
             }
         }
         .id(session.snapshot.gameID)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(RoomGameCatalog.metadata(for: session.snapshot.gameID).title) game board")
+        .accessibilityValue("Seat \(session.snapshot.currentSeat + 1) to move. \(session.snapshot.statusMessage)")
     }
 }
 
@@ -96,6 +102,7 @@ private extension Array {
 
 // MARK: - Shared 3D Token
 struct Token3DView: View {
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let color: Color
     let size: CGFloat
     var isSelected: Bool = false
@@ -103,6 +110,7 @@ struct Token3DView: View {
     var label: String? = nil
 
     var body: some View {
+        let highContrast = accessibilityContrast == .increased
         ZStack {
             Circle()
                 .fill(
@@ -116,7 +124,7 @@ struct Token3DView: View {
                 .frame(width: size, height: size)
                 .overlay(
                     Circle()
-                        .stroke(isSelected ? Color.yellow : Color.white.opacity(0.65), lineWidth: isSelected ? 2.5 : 1)
+                        .stroke(isSelected ? Color.yellow : Color.white.opacity(highContrast ? 1 : 0.65), lineWidth: isSelected ? (highContrast ? 4 : 2.5) : (highContrast ? 2 : 1))
                 )
                 .shadow(color: .black.opacity(0.35), radius: 2, x: 0, y: 2)
 
@@ -183,6 +191,9 @@ private struct ChineseCheckersBoardView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!isTarget && cell != session.snapshot.currentSeat)
+                    .accessibilityLabel(cell >= 0 ? "Seat \(cell + 1) piece at Chinese Checkers space \(idx + 1)" : "Empty Chinese Checkers space \(idx + 1)")
+                    .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : "Not selected"))
+                    .accessibilityHint(cell == session.snapshot.currentSeat ? "Select this piece, then choose a legal destination." : (isTarget ? "Move the selected piece here." : "Unavailable this turn."))
                     .position(x: x, y: y)
                 }
             }
@@ -280,6 +291,9 @@ private struct LudoBoardView: View {
                         }
                         .buttonStyle(.plain)
                         .disabled(!canTap)
+                        .accessibilityLabel("Seat \(s + 1), piece \(t + 1), \(rel < 0 ? "in yard" : (rel <= 50 ? "track space \(rel + 1)" : "home path space \(rel - 50)"))")
+                        .accessibilityValue(canTap ? "Can move" : "Not currently movable")
+                        .accessibilityHint(canTap ? "Select to move this piece." : "A dice roll or another turn may be needed.")
                         .position(x: pos.0 * cell, y: pos.1 * cell)
                     }
                 }
@@ -335,6 +349,7 @@ private struct SnakesAndLaddersBoardView: View {
                             .rotationEffect(.radians(angle))
                             .opacity(0.92)
                             .position(x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2)
+                            .accessibilityLabel("Ladder from square \(start) to square \(end)")
                     }
                 }
 
@@ -351,6 +366,7 @@ private struct SnakesAndLaddersBoardView: View {
                             .rotationEffect(.radians(angle))
                             .opacity(0.92)
                             .position(x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2)
+                            .accessibilityLabel("Snake from square \(head) to square \(tail)")
                     }
                 }
 
@@ -413,6 +429,9 @@ private struct NineMensMorrisBoardView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!isTarget && cell != session.snapshot.currentSeat)
+                    .accessibilityLabel(cell >= 0 ? "Seat \(cell + 1) piece on Morris point \(idx + 1)" : "Empty Morris point \(idx + 1)")
+                    .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : "Not selected"))
+                    .accessibilityHint(cell == session.snapshot.currentSeat ? "Select this point, then choose a legal destination." : (isTarget ? "Move the selected piece here." : "Unavailable this turn."))
                     .position(x: (CGFloat(pt.x) + 0.5) * step, y: (CGFloat(pt.y) + 0.5) * step)
                 }
             }
@@ -449,6 +468,9 @@ private struct HalmaBoardView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(!isTarget && val != session.snapshot.currentSeat)
+                            .accessibilityLabel(val >= 0 ? "Seat \(val + 1) piece, row \(r + 1), column \(c + 1)" : "Empty square, row \(r + 1), column \(c + 1)")
+                            .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : "Not selected"))
+                            .accessibilityHint(val == session.snapshot.currentSeat ? "Select this piece, then choose a legal destination." : (isTarget ? "Move the selected piece here." : "Unavailable this turn."))
                         }
                     }
                 }
@@ -462,29 +484,31 @@ private struct MancalaBoardView: View {
     @ObservedObject var session: RoomBoardSession
 
     var body: some View {
-        HStack(spacing: 8) {
-            // Seat 2 Store (13)
-            storeView(count: session.snapshot.boardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1))
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                // Seat 2 Store (13)
+                storeView(count: session.snapshot.boardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1))
 
-            VStack(spacing: 12) {
-                // Top row: Seat 2 pits (12 down to 7)
-                HStack(spacing: 6) {
-                    ForEach((7...12).reversed(), id: \.self) { pit in
-                        pitButton(pit: pit, seat: 1)
+                VStack(spacing: 6) {
+                    // Top row: Seat 2 pits (12 down to 7)
+                    HStack(spacing: 4) {
+                        ForEach((7...12).reversed(), id: \.self) { pit in
+                            pitButton(pit: pit, seat: 1)
+                        }
+                    }
+                    // Bottom row: Seat 1 pits (0 up to 5)
+                    HStack(spacing: 4) {
+                        ForEach(0..<6, id: \.self) { pit in
+                            pitButton(pit: pit, seat: 0)
+                        }
                     }
                 }
-                // Bottom row: Seat 1 pits (0 up to 5)
-                HStack(spacing: 6) {
-                    ForEach(0..<6, id: \.self) { pit in
-                        pitButton(pit: pit, seat: 0)
-                    }
-                }
+
+                // Seat 1 Store (6)
+                storeView(count: session.snapshot.boardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0))
             }
-
-            // Seat 1 Store (6)
-            storeView(count: session.snapshot.boardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0))
+            .padding(8)
         }
-        .padding(8)
     }
 
     private func storeView(count: Int, label: String, color: Color) -> some View {
@@ -492,13 +516,16 @@ private struct MancalaBoardView: View {
             Text(label).font(.caption2.bold()).foregroundStyle(color)
             RoundedRectangle(cornerRadius: 16)
                 .fill(Color.black.opacity(0.2))
-                .frame(width: 44, height: 150)
+                .frame(width: 36, height: 150)
                 .overlay(
                     Text("\(count)")
                         .font(.title2.bold())
                         .foregroundStyle(.white)
                 )
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Seat \(label == "S1" ? "1" : "2") store")
+        .accessibilityValue("\(count) seeds")
     }
 
     private func pitButton(pit: Int, seat: Int) -> some View {
@@ -515,6 +542,10 @@ private struct MancalaBoardView: View {
         }
         .buttonStyle(.plain)
         .disabled(!isActive)
+        .frame(minWidth: 48, minHeight: 48)
+        .accessibilityLabel("Seat \(seat + 1) pit \(pit - (seat == 1 ? 6 : -1))")
+        .accessibilityValue("\(count) seeds\(isActive ? ", playable this turn" : "")")
+        .accessibilityHint(isActive ? "Sow the seeds in this pit." : "This pit cannot be played now.")
     }
 }
 
@@ -548,6 +579,9 @@ private struct ReversiBoardView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(!isLegal)
+                            .accessibilityLabel(val >= 0 ? "Seat \(val + 1) disk, row \(r + 1), column \(c + 1)" : "Empty Reversi square, row \(r + 1), column \(c + 1)")
+                            .accessibilityValue(isLegal ? "Legal move" : "Unavailable")
+                            .accessibilityHint(isLegal ? "Place a disk here to capture along legal lines." : "Not a legal move this turn.")
                         }
                     }
                 }
@@ -582,6 +616,10 @@ private struct FourInARowBoardView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(!columnAvailable)
+                            .accessibilityHidden(r != 0)
+                            .accessibilityLabel("Drop disk in column \(c + 1)")
+                            .accessibilityValue(columnAvailable ? "Column available" : "Column full")
+                            .accessibilityHint("Drops your disk into the lowest available space in this column.")
                         }
                     }
                 }
@@ -624,12 +662,19 @@ private struct DotsAndBoxesBoardView: View {
                         Button {
                             session.handleEdgeTap(key)
                         } label: {
-                            Capsule()
-                                .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
-                                .frame(width: step - 12, height: 8)
+                            ZStack {
+                                Capsule()
+                                    .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
+                                    .frame(width: step - 12, height: 8)
+                            }
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .disabled(owner != nil)
+                        .accessibilityLabel("Horizontal edge, row \(r + 1), column \(c + 1)")
+                        .accessibilityValue(owner.map { "Claimed by seat \($0 + 1)" } ?? "Available")
+                        .accessibilityHint(owner == nil ? "Draw this edge." : "This edge is already claimed.")
                         .position(x: offset + (CGFloat(c) + 0.5) * step, y: offset + CGFloat(r) * step)
                     }
                 }
@@ -642,12 +687,19 @@ private struct DotsAndBoxesBoardView: View {
                         Button {
                             session.handleEdgeTap(key)
                         } label: {
-                            Capsule()
-                                .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
-                                .frame(width: 8, height: step - 12)
+                            ZStack {
+                                Capsule()
+                                    .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
+                                    .frame(width: 8, height: step - 12)
+                            }
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .disabled(owner != nil)
+                        .accessibilityLabel("Vertical edge, row \(r + 1), column \(c + 1)")
+                        .accessibilityValue(owner.map { "Claimed by seat \($0 + 1)" } ?? "Available")
+                        .accessibilityHint(owner == nil ? "Draw this edge." : "This edge is already claimed.")
                         .position(x: offset + CGFloat(c) * step, y: offset + (CGFloat(r) + 0.5) * step)
                     }
                 }
@@ -680,6 +732,7 @@ private struct CheckersBoardView: View {
                         ForEach(0..<8, id: \.self) { c in
                             let idx = r * 8 + c
                             let val = session.snapshot.boardCells[safe: idx] ?? 0
+                            let pieceName = val == 0 ? "empty square" : "Seat \(val > 0 ? 1 : 2) \(abs(val) == 2 ? "king" : "checker")"
                             let isDark = (r + c) % 2 == 1
                             let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                             let isSelected = session.selectedCell == idx
@@ -696,6 +749,9 @@ private struct CheckersBoardView: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(!isTarget && (val == 0 || (session.snapshot.currentSeat == 0 ? val < 0 : val > 0)))
+                            .accessibilityLabel("\(pieceName), row \(r + 1), column \(c + 1)")
+                            .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : "Not selected"))
+                            .accessibilityHint(isTarget ? "Move the selected checker here." : (val == 0 ? "Unavailable square." : "Select this checker to move."))
                         }
                     }
                 }
@@ -761,6 +817,9 @@ private struct BackgammonBoardView: View {
         }
         .buttonStyle(.plain)
         .disabled(!isTarget && !isCurrentPiece)
+        .accessibilityLabel("Backgammon point \(pt + 1), seat \(owner + 1), \(count) checkers")
+        .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : (isCurrentPiece ? "Your checkers" : "Unavailable this turn")))
+        .accessibilityHint(isCurrentPiece ? "Select this point, then choose a legal destination." : (isTarget ? "Move the selected checker here." : "Unavailable this turn."))
     }
 }
 
@@ -808,6 +867,9 @@ private struct FoxAndGeeseBoardView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!isTarget && val != (session.snapshot.currentSeat == 0 ? 0 : 1))
+                    .accessibilityLabel(val == 0 ? "Empty Fox and Geese point \(idx + 1)" : (val == 1 ? "Fox at point \(idx + 1)" : "Goose at point \(idx + 1)"))
+                    .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : "Not selected"))
+                    .accessibilityHint(isTarget ? "Move the selected piece here." : "Select your piece to reveal legal destinations.")
                     .position(x: (CGFloat(pt.x) + 0.5) * step, y: (CGFloat(pt.y) + 0.5) * step)
                 }
             }

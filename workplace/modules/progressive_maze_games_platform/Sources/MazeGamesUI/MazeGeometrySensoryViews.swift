@@ -13,6 +13,29 @@ private func directionFrom(_ from: GridCoord, to: GridCoord) -> MazeDirection? {
     return .right
 }
 
+private struct SonarPingRipple: View {
+    let cellSize: CGFloat
+    let center: CGPoint
+
+    @State private var expansion: CGFloat = 0.08
+
+    var body: some View {
+        Circle()
+            .stroke(MazeDesignTokens.accentGoldBright, lineWidth: max(1.5, cellSize * 0.045))
+            .frame(width: cellSize * 3, height: cellSize * 3)
+            .scaleEffect(expansion)
+            .opacity(1 - expansion)
+            .position(center)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.85)) {
+                    expansion = 1
+                }
+            }
+    }
+}
+
 // MARK: 1. Hyperbolic Maze (Poincaré Disk View)
 
 public struct HyperbolicMazeView: View {
@@ -636,6 +659,9 @@ public struct SensoryStealthGameView: View {
     @State private var torch: TorchRadiusState
     @State private var guardState: GuardConesState
     @State private var peekTimerTask: Task<Void, Never>?
+    @State private var flashRevealOpacity: Double = 1
+    @State private var sonarPulseOrigin: GridCoord?
+    @State private var sonarPulseID = 0
     @State private var startDate = Date()
     @State private var showRules = false
     @Environment(\.colorScheme) private var colorScheme
@@ -721,7 +747,7 @@ public struct SensoryStealthGameView: View {
                         .padding(.horizontal)
                 } else if entry.id == "whiteout_hidden_path" {
                     Button("Fire Sonar Ping (\(whiteOut.sonarPingsLeft) left)") {
-                        _ = whiteOut.triggerSonarPing()
+                        triggerSonarPing()
                     }
                     .buttonStyle(MazeSecondaryButtonStyle(tint: MazeDesignTokens.accentGold))
                     .disabled(whiteOut.sonarPingsLeft <= 0)
@@ -781,23 +807,88 @@ public struct SensoryStealthGameView: View {
 
         GeometryReader { geo in
             let cell = min(geo.size.width, geo.size.height) / CGFloat(n)
-            let guardVision = entry.id == "guard_cones" ? guardState.visionTiles() : []
+            let guardRays = entry.id == "guard_cones" ? guardState.visionRays : []
 
-            VStack(spacing: 0) {
-                ForEach(0..<n, id: \.self) { r in
-                    HStack(spacing: 0) {
-                        ForEach(0..<n, id: \.self) { c in
-                            let coord = GridCoord(r, c)
-                            cellButton(coord: coord, cell: cell, guardVision: guardVision)
+            ZStack {
+                if entry.id == "torch_radius" {
+                    RadialGradient(
+                        stops: [
+                            .init(color: MazeDesignTokens.accentGoldBright.opacity(0.30), location: 0),
+                            .init(color: MazeDesignTokens.accentGold.opacity(0.17), location: 0.52),
+                            .init(color: MazeDesignTokens.accentGold.opacity(0.04), location: 0.86),
+                            .init(color: .clear, location: 1)
+                        ],
+                        center: UnitPoint(
+                            x: (CGFloat(torch.player.c) + 0.5) / CGFloat(n),
+                            y: (CGFloat(torch.player.r) + 0.5) / CGFloat(n)
+                        ),
+                        startRadius: cell * 0.08,
+                        endRadius: cell * CGFloat(torch.radius + 1)
+                    )
+                    .allowsHitTesting(false)
+                }
+
+                if entry.id == "guard_cones" {
+                    Canvas { context, _ in
+                        for (guard, ray) in zip(guardState.guards, guardRays) where !ray.isEmpty {
+                            let start = CGPoint(
+                                x: (CGFloat(guard.coord.c) + 0.5) * cell,
+                                y: (CGFloat(guard.coord.r) + 0.5) * cell
+                            )
+                            guard let lastTile = ray.last else { continue }
+                            let end = CGPoint(
+                                x: (CGFloat(lastTile.c) + 0.5) * cell,
+                                y: (CGFloat(lastTile.r) + 0.5) * cell
+                            )
+                            let dx = end.x - start.x
+                            let dy = end.y - start.y
+                            let length = max(1, hypot(dx, dy))
+                            let perpendicular = CGPoint(x: -dy / length, y: dx / length)
+                            let nearHalfWidth = cell * 0.30
+                            let farHalfWidth = cell * 0.10
+                            var shaft = Path()
+                            shaft.move(to: CGPoint(x: start.x + perpendicular.x * nearHalfWidth, y: start.y + perpendicular.y * nearHalfWidth))
+                            shaft.addLine(to: CGPoint(x: end.x + perpendicular.x * farHalfWidth, y: end.y + perpendicular.y * farHalfWidth))
+                            shaft.addLine(to: CGPoint(x: end.x - perpendicular.x * farHalfWidth, y: end.y - perpendicular.y * farHalfWidth))
+                            shaft.addLine(to: CGPoint(x: start.x - perpendicular.x * nearHalfWidth, y: start.y - perpendicular.y * nearHalfWidth))
+                            shaft.closeSubpath()
+                            context.fill(
+                                shaft,
+                                with: .linearGradient(
+                                    Gradient(colors: [MazeDesignTokens.accentGoldBright.opacity(0.12), MazeDesignTokens.accentGoldBright.opacity(0.34)]),
+                                    startPoint: start,
+                                    endPoint: end
+                                )
+                            )
                         }
                     }
+                    .allowsHitTesting(false)
+                }
+
+                VStack(spacing: 0) {
+                    ForEach(0..<n, id: \.self) { r in
+                        HStack(spacing: 0) {
+                            ForEach(0..<n, id: \.self) { c in
+                                let coord = GridCoord(r, c)
+                                cellButton(coord: coord, cell: cell)
+                            }
+                        }
+                    }
+                }
+
+                if entry.id == "whiteout_hidden_path", let origin = sonarPulseOrigin {
+                    SonarPingRipple(
+                        cellSize: cell,
+                        center: CGPoint(x: (CGFloat(origin.c) + 0.5) * cell, y: (CGFloat(origin.r) + 0.5) * cell)
+                    )
+                    .id(sonarPulseID)
                 }
             }
         }
     }
 
     @ViewBuilder
-    private func cellButton(coord: GridCoord, cell: CGFloat, guardVision: Set<GridCoord>) -> some View {
+    private func cellButton(coord: GridCoord, cell: CGFloat) -> some View {
         let playerCoord: GridCoord = {
             switch entry.id {
             case "acoustic_stalker": return acoustic.player
@@ -815,7 +906,7 @@ public struct SensoryStealthGameView: View {
             }
         } label: {
             ZStack {
-                cellBackground(coord: coord, guardVision: guardVision)
+                cellBackground(coord: coord)
                 cellOverlay(coord: coord, cell: cell)
             }
             .frame(width: cell, height: cell)
@@ -824,13 +915,13 @@ public struct SensoryStealthGameView: View {
     }
 
     @ViewBuilder
-    private func cellBackground(coord: GridCoord, guardVision: Set<GridCoord>) -> some View {
+    private func cellBackground(coord: GridCoord) -> some View {
         let isDarkMode = colorScheme == .dark
         let isWall: Bool = {
             switch entry.id {
             case "acoustic_stalker": return acoustic.walls[coord.r][coord.c]
             case "blind_echo": return blind.walls[coord.r][coord.c]
-            case "flash_memory": return (flash.isFlashing || coord == flash.player) && flash.walls[coord.r][coord.c]
+            case "flash_memory": return (flashRevealOpacity > 0 || coord == flash.player) && flash.walls[coord.r][coord.c]
             case "whiteout_hidden_path": return whiteOut.revealedWalls.contains(coord)
             case "torch_radius": return torch.isVisible(coord) && torch.walls[coord.r][coord.c]
             default: return guardState.walls[coord.r][coord.c]
@@ -839,17 +930,16 @@ public struct SensoryStealthGameView: View {
 
         if isWall {
             MazeWallBlockView(theme: theme)
+                .opacity(entry.id == "flash_memory" ? flashRevealOpacity : 1)
         } else {
             let tint: Color = {
                 switch entry.id {
                 case "flash_memory":
-                    return (flash.isFlashing || coord == flash.player) ? Color.clear : Color.black.opacity(0.92)
+                    return coord == flash.player ? Color.clear : Color.black.opacity(flash.isFlashing ? 0.92 * (1 - flashRevealOpacity) : 0.92)
                 case "whiteout_hidden_path":
                     return whiteOut.revealedOpen.contains(coord) ? MazeDesignTokens.accentGold.opacity(0.18) : Color.clear
                 case "torch_radius":
-                    return torch.isVisible(coord) ? Color.clear : Color.black.opacity(0.92)
-                case "guard_cones":
-                    return guardVision.contains(coord) ? MazeDesignTokens.accentGoldBright.opacity(0.32) : Color.clear
+                    return torch.isVisible(coord) ? Color.clear : Color.black.opacity(0.97)
                 default:
                     return Color.clear
                 }
@@ -871,8 +961,8 @@ public struct SensoryStealthGameView: View {
             if coord == blind.exit { MazeTokenView(role: .portalExit, cellSize: cell) }
             if blind.revealPeekUsed && coord == blind.hiddenPlayer { MazeTokenView(role: .actorGold, cellSize: cell) }
         case "flash_memory":
-            if flash.isFlashing && flash.traps.contains(coord) { MazeTokenView(role: .trapHazard, cellSize: cell) }
-            if flash.isFlashing && coord == flash.exit { MazeTokenView(role: .portalExit, cellSize: cell) }
+            if flash.isFlashing && flash.traps.contains(coord) { MazeTokenView(role: .trapHazard, cellSize: cell).opacity(flashRevealOpacity) }
+            if flash.isFlashing && coord == flash.exit { MazeTokenView(role: .portalExit, cellSize: cell).opacity(flashRevealOpacity) }
             if coord == flash.player { MazeTokenView(role: .actorGold, cellSize: cell) }
         case "whiteout_hidden_path":
             if coord == whiteOut.exit { MazeTokenView(role: .portalExit, cellSize: cell) }
@@ -932,7 +1022,7 @@ public struct SensoryStealthGameView: View {
             flash.isFlashing = true
             scheduleFlashOff()
         case "whiteout_hidden_path":
-            _ = whiteOut.triggerSonarPing()
+            triggerSonarPing()
         case "torch_radius":
             torch.radius = 3
         default:
@@ -947,8 +1037,11 @@ public struct SensoryStealthGameView: View {
         case "blind_echo": blind = BlindEchoState.make(stage: s)
         case "flash_memory":
             flash = FlashMemoryState.make(stage: s)
+            flashRevealOpacity = 1
             scheduleFlashOff()
-        case "whiteout_hidden_path": whiteOut = WhiteOutHiddenState.make(stage: s)
+        case "whiteout_hidden_path":
+            whiteOut = WhiteOutHiddenState.make(stage: s)
+            sonarPulseOrigin = nil
         case "torch_radius": torch = TorchRadiusState.make(stage: s)
         default: guardState = GuardConesState.make(stage: s)
         }
@@ -956,9 +1049,22 @@ public struct SensoryStealthGameView: View {
 
     private func scheduleFlashOff() {
         peekTimerTask?.cancel()
+        flashRevealOpacity = 1
         peekTimerTask = Task { @MainActor in
-            try? await Task.sleep(for: .seconds(2.2))
+            try? await Task.sleep(for: .seconds(1.4))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.8)) {
+                flashRevealOpacity = 0
+            }
+            try? await Task.sleep(for: .milliseconds(800))
             if !Task.isCancelled { flash.isFlashing = false }
         }
+    }
+
+    private func triggerSonarPing() {
+        let origin = whiteOut.player
+        guard whiteOut.triggerSonarPing() else { return }
+        sonarPulseOrigin = origin
+        sonarPulseID += 1
     }
 }

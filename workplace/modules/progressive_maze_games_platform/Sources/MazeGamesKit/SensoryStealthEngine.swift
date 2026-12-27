@@ -268,7 +268,37 @@ public struct TorchRadiusState: Codable, Sendable {
     }
 
     public func isVisible(_ coord: GridCoord) -> Bool {
-        coord.manhattan(to: player) <= radius
+        guard coord.r >= 0, coord.r < gridSize, coord.c >= 0, coord.c < gridSize,
+              coord.r < walls.count, coord.c < walls[coord.r].count,
+              player.r >= 0, player.r < walls.count,
+              player.c >= 0, player.c < walls[player.r].count,
+              coord.manhattan(to: player) <= radius else { return false }
+
+        var x = player.c
+        var y = player.r
+        let endX = coord.c
+        let endY = coord.r
+        let dx = abs(endX - x)
+        let sx = x < endX ? 1 : -1
+        let dy = -abs(endY - y)
+        let sy = y < endY ? 1 : -1
+        var error = dx + dy
+
+        while x != endX || y != endY {
+            let doubledError = 2 * error
+            if doubledError >= dy {
+                error += dy
+                x += sx
+            }
+            if doubledError <= dx {
+                error += dx
+                y += sy
+            }
+            if walls[y][x] {
+                return x == endX && y == endY
+            }
+        }
+        return true
     }
 
     @discardableResult
@@ -330,20 +360,26 @@ public struct GuardConesState: Codable, Sendable {
         return GuardConesState(stage: stage, gridSize: n, walls: walls, guards: guards, exit: GridCoord(n - 1, n - 1))
     }
 
-    /// Computes wall-occluded vision tiles up to five tiles ahead of advanced-stage guards.
-    public func visionTiles() -> Set<GridCoord> {
-        var visible = Set<GridCoord>()
+    /// Computes each guard's wall-occluded light shaft, up to five tiles ahead.
+    public var visionRays: [[GridCoord]] {
         let visionRange = min(5, 3 + max(0, stage - 10) / 6)
-        for g in guards {
+        return guards.map { g in
+            var ray: [GridCoord] = []
             for dist in 1...visionRange {
                 let probe = GridCoord(g.coord.r + g.facing.dr * dist, g.coord.c + g.facing.dc * dist)
-                guard probe.r >= 0, probe.r < gridSize, probe.c >= 0, probe.c < gridSize, !walls[probe.r][probe.c] else {
+                guard probe.r >= 0, probe.r < gridSize, probe.c >= 0, probe.c < gridSize,
+                      probe.r < walls.count, probe.c < walls[probe.r].count, !walls[probe.r][probe.c] else {
                     break // occluded by solid wall
                 }
-                visible.insert(probe)
+                ray.append(probe)
             }
+            return ray
         }
-        return visible
+    }
+
+    /// Computes the union of all cells covered by guards' wall-occluded rays.
+    public func visionTiles() -> Set<GridCoord> {
+        Set(visionRays.flatMap { $0 })
     }
 
     @discardableResult

@@ -97,6 +97,33 @@ struct MazeGamesTests {
         }
     }
 
+    @Test("Torch Radius light cannot pass through an intervening wall")
+    func torchVisibilityStopsAtWalls() {
+        var torch = TorchRadiusState.make(stage: 1)
+        torch.gridSize = 5
+        torch.walls = Array(repeating: Array(repeating: false, count: 5), count: 5)
+        torch.walls[2][1] = true
+        torch.player = GridCoord(2, 0)
+        torch.radius = 4
+
+        #expect(torch.isVisible(GridCoord(2, 1)))
+        #expect(!torch.isVisible(GridCoord(2, 2)))
+        #expect(torch.isVisible(GridCoord(1, 0)))
+    }
+
+    @Test("Guard light shafts stop at walls and share their gameplay coverage")
+    func guardVisionRaysStopAtWalls() {
+        var guards = GuardConesState.make(stage: 1)
+        guards.gridSize = 5
+        guards.walls = Array(repeating: Array(repeating: false, count: 5), count: 5)
+        guards.walls[2][2] = true
+        guards.guards = [GuardPatrol(coord: GridCoord(2, 0), facing: .right)]
+
+        let rays = guards.visionRays
+        #expect(rays == [[GridCoord(2, 1)]])
+        #expect(guards.visionTiles() == Set([GridCoord(2, 1)]))
+    }
+
     @Test("Swarm Tide conserves total particle count across simulation ticks")
     func swarmParticleConservation() {
         var swarm = SwarmTideState.make(stage: 1)

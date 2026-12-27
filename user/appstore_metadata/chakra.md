@@ -1,5 +1,8 @@
 # Chakra — App Store Metadata
 
+## Subtitle (28 / 30 chars)
+16 Indian Ganjifa Card Games
+
 ## Promotional Text (166 / 170 chars)
 Discover 16 authentic Indian circular Ganjifa & Ganjapa card games—from Mughal & Dashabatar to Mysore Chad, Sawantwadi & Solahrangi. Solo AI & pass-and-play, offline.
 
@@ -29,3 +32,9 @@ FREE & CHAKRA PRO
 
 ## Keywords (98 / 100 chars)
 ganjifa,ganjapa,indian cards,trick taking,card game,mughal,dashabatar,traditional,strategy,offline
+
+---
+
+## App Encryption Documentation (1 of 3)
+**Short Description of App's Functionality and Purpose:**
+Chakra is an offline iOS and iPadOS cultural strategy card game collection featuring 16 traditional Indian circular Ganjifa and Ganjapa trick-taking variants (such as Mughal Ganjifa, Dashabatar, and Mysore Chad). All card dealing, rule engines, on-device AI opponents, and local match history run strictly on-device with no external servers, user accounts, or custom encryption. Standard Apple OS frameworks (including StoreKit 2 for optional Pro in-app purchase verification) are used; `ITSAppUsesNonExemptEncryption` is set to `false`.

@@ -1,5 +1,8 @@
 # Knotas — App Store Metadata
 
+## Subtitle (25 / 30 chars)
+20 Tactile & Rope Puzzles
+
 ## Promotional Text (164 / 170 chars)
 Untangle 20 tactile mechanical & spatial puzzles—from Planarity, Chinese Rings & Tower of Hanoi to Klotski, Rush Hour, Tangrams & Cryptex Locks. 100% offline, ad-free.
 
@@ -31,3 +34,9 @@ FREE & KNOTAS PRO
 
 ## Keywords (100 / 100 chars)
 untangle,klotski,hanoi,tangram,pentomino,rush hour,water sort,peg solitaire,mechanical,tactile,logic
+
+---
+
+## App Encryption Documentation (1 of 3)
+**Short Description of App's Functionality and Purpose:**
+Knotas is an offline, single-player iOS and iPadOS tactile and mechanical puzzle app featuring 20 spatial, topological, and sequential puzzles (such as Planarity, Tower of Hanoi, Klotski, Tangrams, and Peg Solitaire). All puzzle logic, move tracking, and local statistics run strictly on-device with no external servers, user accounts, or custom encryption. Standard Apple OS frameworks (including StoreKit 2 for optional Pro in-app purchase verification) are used; `ITSAppUsesNonExemptEncryption` is set to `false`.

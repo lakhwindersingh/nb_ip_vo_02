@@ -1,5 +1,8 @@
 # PasaCowrie — App Store Metadata
 
+## Subtitle (30 / 30 chars)
+20 Indian Heritage Board Games
+
 ## Promotional Text (166 / 170 chars)
 Play 20 authentic Indian heritage board & war games—Chaturanga, Pachisi, Chaupar, Carrom, Pallanguzhi & Aadu Puli Aattam. Rich rules, smart AI, and 100% offline play.
 
@@ -31,3 +34,9 @@ FREE & PASACOWRIE PRO
 
 ## Keywords (98 / 100 chars)
 chaturanga,pachisi,carrom,pallanguzhi,chaupar,indian games,board games,strategy,heritage,offline
+
+---
+
+## App Encryption Documentation (1 of 3)
+**Short Description of App's Functionality and Purpose:**
+PasaCowrie is an offline iOS and iPadOS heritage board and war game collection featuring 20 traditional Indian strategy games (such as Chaturanga, Pachisi, Chaupar, Carrom, and Pallanguzhi) with solo AI and local pass-and-play modes. All game engines, rule validators, and local match statistics run strictly on-device with no external servers, user accounts, or custom encryption. Standard Apple OS frameworks (including StoreKit 2 for optional Pro in-app purchase verification) are used; `ITSAppUsesNonExemptEncryption` is set to `false`.

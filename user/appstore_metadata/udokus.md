@@ -1,5 +1,8 @@
 # Udokus — App Store Metadata
 
+## Subtitle (29 / 30 chars)
+21 Offline Logic Grid Puzzles
+
 ## Promotional Text (166 / 170 chars)
 Master 21 handcrafted logic & number puzzles—from Classic, Killer & Samurai Sudoku to Kakuro, Nonograms, Slitherlink & Nurikabe. Offline, ad-free, and built for focus.
 
@@ -31,3 +34,9 @@ FREE & UDOKUS PRO
 
 ## Keywords (99 / 100 chars)
 sudoku,killer,kakuro,kenken,nonogram,picross,slitherlink,nurikabe,hashi,logic,puzzle,brain,offline
+
+---
+
+## App Encryption Documentation (1 of 3)
+**Short Description of App's Functionality and Purpose:**
+Udokus is an offline, single-player iOS and iPadOS logic puzzle collection featuring 21 classic and modern number, grid, and loop puzzles (such as Sudoku, Killer Sudoku, Kakuro, Nonograms, and Slitherlink). All puzzle generation, rule validation, and local match history run strictly on-device with no external network servers, user accounts, or custom encryption. Standard Apple OS frameworks (including StoreKit 2 for optional Pro in-app purchase verification) are used; `ITSAppUsesNonExemptEncryption` is set to `false`.

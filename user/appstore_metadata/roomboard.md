@@ -1,5 +1,8 @@
 # RoomBoard — App Store Metadata
 
+## Subtitle (26 / 30 chars)
+Near-Field P2P Board Games
+
 ## Promotional Text (169 / 170 chars)
 Turn nearby iPhones & iPads into a shared tabletop—no board or Wi-Fi needed! Play 12 classics like Backgammon, Ludo, Mancala, Reversi & Checkers via near-field P2P.
 
@@ -30,3 +33,9 @@ FREE & ROOMBOARD PRO
 
 ## Keywords (99 / 100 chars)
 backgammon,ludo,mancala,reversi,checkers,board games,multiplayer,local,p2p,tabletop,offline,family
+
+---
+
+## App Encryption Documentation (1 of 3)
+**Short Description of App's Functionality and Purpose:**
+RoomBoard is an iOS and iPadOS tabletop gaming app featuring 12 classic board games (such as Backgammon, Ludo, Mancala, Reversi, and Checkers) playable solo against on-device AI, in local pass-and-play, or across nearby devices using Apple's MultipeerConnectivity framework for near-field peer-to-peer room discovery and turn-state synchronization without internet servers. No custom or non-exempt encryption is implemented; only standard Apple OS frameworks (MultipeerConnectivity and StoreKit 2 for optional Pro in-app purchase verification) are used, and `ITSAppUsesNonExemptEncryption` is set to `false`.

@@ -12,6 +12,7 @@
 		A10000030000000000000001 /* PuzzlePlatformUI in Frameworks */ = {isa = PBXBuildFile; productRef = A30000020000000000000001 /* PuzzlePlatformUI */; };
 		A10000040000000000000001 /* SiriFoundationKit in Frameworks */ = {isa = PBXBuildFile; productRef = A30000030000000000000001 /* SiriFoundationKit */; };
 		A10000050000000000000001 /* App/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* App/Assets.xcassets */; };
+		AC297F7A30E0B20400C76FA3 /* GameCenterResources.gamekit in Resources */ = {isa = PBXBuildFile; fileRef = AC297F7930E0B20400C76FA3 /* GameCenterResources.gamekit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		A20000020000000000000001 /* App/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
 		A20000030000000000000001 /* Udokus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Udokus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000040000000000000001 /* App/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = "<group>"; };
+		AC297F7930E0B20400C76FA3 /* GameCenterResources.gamekit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = GameCenterResources.gamekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -36,6 +38,7 @@
 		A50000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				AC297F7930E0B20400C76FA3 /* GameCenterResources.gamekit */,
 				A20000010000000000000001 /* App/PuzzlePlatformApp.swift */,
 				A20000020000000000000001 /* App/Info.plist */,
 				A20000040000000000000001 /* App/Assets.xcassets */,
@@ -110,6 +113,7 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				A10000050000000000000001 /* App/Assets.xcassets in Resources */,
+				AC297F7A30E0B20400C76FA3 /* GameCenterResources.gamekit in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */

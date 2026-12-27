@@ -123,6 +123,7 @@ public struct GraphWarBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
@@ -534,6 +535,7 @@ public struct ChaturangaBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
@@ -923,6 +925,7 @@ public struct CowrieRaceBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
     private var startingPosition: Int { Self.startingPosition(for: entry.id) }
@@ -1360,6 +1363,7 @@ public struct MancalaCarromBoardView: View {
     }
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
@@ -1484,6 +1488,10 @@ public struct MancalaCarromBoardView: View {
         let count = pits[idx]
         let isActive = activePit == idx
         let visibleSeeds = min(count, 5)
+        let isPad = horizontalSizeClass == .regular
+        let pitDiameter: CGFloat = isPad ? 68 : 44
+        let seedSize: CGFloat = isPad ? 20 : 13
+        let ringRadius: CGFloat = isPad ? 13 : 8
         return Button {
             if isPlayer { startSowing(from: idx, isPlayerTurn: true) }
         } label: {
@@ -1502,22 +1510,22 @@ public struct MancalaCarromBoardView: View {
                         ZStack {
                             ForEach(0..<visibleSeeds, id: \.self) { sIdx in
                                 let angle = Double(sIdx) * (2.0 * Double.pi / Double(max(1, visibleSeeds)))
-                                let rad: CGFloat = visibleSeeds == 1 ? 0 : 8
-                                Circle()
-                                    .fill(isPlayer ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight)
-                                    .overlay(Circle().strokeBorder(Color.white.opacity(0.82), lineWidth: 1))
-                                    .frame(width: 11, height: 11)
+                                let rad: CGFloat = visibleSeeds == 1 ? 0 : ringRadius
+                                Image("InGame_TamarindSeed")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: seedSize, height: seedSize)
                                     .offset(x: cos(angle) * rad, y: sin(angle) * rad)
                             }
                         }
                     }
                 }
-                .frame(width: 44, height: 44)
+                .frame(width: pitDiameter, height: pitDiameter)
                 Text("\(count)")
                     .font(.caption2.monospacedDigit().bold())
                     .foregroundStyle(count == 0 ? .secondary : .primary)
             }
-            .frame(maxWidth: .infinity, minHeight: 64)
+            .frame(maxWidth: .infinity, minHeight: isPad ? 88 : 64)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1530,68 +1538,73 @@ public struct MancalaCarromBoardView: View {
         isSowing = true
         turnTask?.cancel()
         turnTask = Task { @MainActor in
-            var cur = startPit
-            var seeds = pits[cur]
-            pits[cur] = 0
-            activePit = cur
-            status = isPlayerTurn ? "Sowing from your pit \(startPit + 1)..." : "AI sowing from pit \(startPit - 6)..."
-            while seeds > 0 {
-                try? await Task.sleep(nanoseconds: 120_000_000)
-                if Task.isCancelled { return }
-                cur = (cur + 1) % 14
-                pits[cur] += 1
-                seeds -= 1
-                activePit = cur
-                if pits[cur] == 4 {
-                    if cur < 7 { playerScore += 4 } else { aiScore += 4 }
-                    pits[cur] = 0
-                    status = "Pasu! 4 seeds captured!"
-                }
-            }
-            let next = (cur + 1) % 14
-            if pits[next] == 0 {
-                let cap = (next + 1) % 14
-                if pits[cap] > 0 {
-                    if isPlayerTurn { playerScore += pits[cap] } else { aiScore += pits[cap] }
-                    status = "Captured \(pits[cap]) seeds from pit \(cap + 1)!"
-                    pits[cap] = 0
-                }
-            }
+            await runSowing(from: startPit, isPlayerTurn: isPlayerTurn)
             activePit = nil
             isSowing = false
+        }
+    }
 
-            if pits.reduce(0, +) <= 4 {
+    @MainActor
+    private func runSowing(from startPit: Int, isPlayerTurn: Bool) async {
+        var cur = startPit
+        var seeds = pits[cur]
+        pits[cur] = 0
+        activePit = cur
+        status = isPlayerTurn ? "Sowing from your pit \(startPit + 1)..." : "AI sowing from pit \(startPit - 6)..."
+        while seeds > 0 {
+            try? await Task.sleep(nanoseconds: 120_000_000)
+            if Task.isCancelled { return }
+            cur = (cur + 1) % 14
+            pits[cur] += 1
+            seeds -= 1
+            activePit = cur
+            if pits[cur] == 4 {
+                if cur < 7 { playerScore += 4 } else { aiScore += 4 }
+                pits[cur] = 0
+                status = "Pasu! 4 seeds captured!"
+            }
+        }
+        let next = (cur + 1) % 14
+        if pits[next] == 0 {
+            let cap = (next + 1) % 14
+            if pits[cap] > 0 {
+                if isPlayerTurn { playerScore += pits[cap] } else { aiScore += pits[cap] }
+                status = "Captured \(pits[cap]) seeds from pit \(cap + 1)!"
+                pits[cap] = 0
+            }
+        }
+
+        if pits.reduce(0, +) <= 4 {
+            playerScore += pits[0..<7].reduce(0, +)
+            aiScore += pits[7..<14].reduce(0, +)
+            pits = Array(repeating: 0, count: 14)
+            solved = playerScore >= aiScore; isLost = !solved
+            if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
+            status = solved ? "Pallanguzhi won! \(playerScore)-\(aiScore)" : "AI won \(aiScore)-\(playerScore)."
+            return
+        }
+
+        if isPlayerTurn {
+            if let aiPit = (7..<14).first(where: { pits[$0] > 0 }) {
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                if Task.isCancelled { return }
+                await runSowing(from: aiPit, isPlayerTurn: false)
+            } else {
                 playerScore += pits[0..<7].reduce(0, +)
+                pits = Array(repeating: 0, count: 14)
+                solved = playerScore >= aiScore; isLost = !solved
+                if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
+                status = solved ? "AI out of seeds! You win \(playerScore)-\(aiScore)." : "Game over \(playerScore)-\(aiScore)."
+            }
+        } else {
+            if !(0..<7).contains(where: { pits[$0] > 0 }) {
                 aiScore += pits[7..<14].reduce(0, +)
                 pits = Array(repeating: 0, count: 14)
                 solved = playerScore >= aiScore; isLost = !solved
                 if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
-                status = solved ? "Pallanguzhi won! \(playerScore)-\(aiScore)" : "AI won \(aiScore)-\(playerScore)."
-                return
-            }
-
-            if isPlayerTurn {
-                if let aiPit = (7..<14).first(where: { pits[$0] > 0 }) {
-                    try? await Task.sleep(nanoseconds: 250_000_000)
-                    if Task.isCancelled { return }
-                    startSowing(from: aiPit, isPlayerTurn: false)
-                } else {
-                    playerScore += pits[0..<7].reduce(0, +)
-                    pits = Array(repeating: 0, count: 14)
-                    solved = playerScore >= aiScore; isLost = !solved
-                    if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
-                    status = solved ? "AI out of seeds! You win \(playerScore)-\(aiScore)." : "Game over \(playerScore)-\(aiScore)."
-                }
+                status = solved ? "Out of seeds! You win \(playerScore)-\(aiScore)." : "Out of seeds! AI wins \(aiScore)-\(playerScore)."
             } else {
-                if !(0..<7).contains(where: { pits[$0] > 0 }) {
-                    aiScore += pits[7..<14].reduce(0, +)
-                    pits = Array(repeating: 0, count: 14)
-                    solved = playerScore >= aiScore; isLost = !solved
-                    if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(solved, s) }
-                    status = solved ? "Out of seeds! You win \(playerScore)-\(aiScore)." : "Out of seeds! AI wins \(aiScore)-\(playerScore)."
-                } else {
-                    status = "Your turn — tap a Gold pit to sow."
-                }
+                status = "Your turn — tap a Gold pit to sow."
             }
         }
     }
@@ -1638,6 +1651,7 @@ public struct AshtapadaSpiralBoardView: View {
     public let onNewGame: (() -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
 
@@ -1832,8 +1846,8 @@ public struct AshtapadaSpiralBoardView: View {
                                             )
                                         if isSafe {
                                             Text("✕")
-                                                .font(.system(size: n >= 10 ? 9 : 11, weight: .bold))
-                                                .foregroundStyle(activeTheme.inlayAccentColor(isDark: colorScheme == .dark).opacity(0.65))
+                                                .font(.system(size: n >= 10 ? 13 : 16, weight: .heavy))
+                                                .foregroundStyle(activeTheme.inlayAccentColor(isDark: colorScheme == .dark).opacity(0.85))
                                         }
                                     }
                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1862,13 +1876,53 @@ public struct AshtapadaSpiralBoardView: View {
                         ctx.stroke(hp, with: .color(groove), style: StyleWithGroove(dash))
                         ctx.stroke(hp, with: .color(lineColor), style: dash)
                     }
-                    // Subtle dotted counterclockwise spiral path for Player 1
-                    var spiral = Path()
-                    for (idx, coord) in spec.playerPaths[0].enumerated() {
-                        let pt = CGPoint(x: (CGFloat(coord.1) + 0.5) * cw, y: (CGFloat(coord.0) + 0.5) * ch)
-                        if idx == 0 { spiral.move(to: pt) } else { spiral.addLine(to: pt) }
+                    // Prominent carved-groove + brass-inlay counterclockwise spiral path
+                    let pathPts: [CGPoint] = spec.playerPaths[0].map { coord in
+                        CGPoint(x: (CGFloat(coord.1) + 0.5) * cw, y: (CGFloat(coord.0) + 0.5) * ch)
                     }
-                    ctx.stroke(spiral, with: .color(activeTheme.inlayAccentColor(isDark: isDark).opacity(0.42)), style: StrokeStyle(lineWidth: 1.25, lineCap: .round, dash: [2, 5]))
+                    if pathPts.count >= 2 {
+                        var spiral = Path()
+                        var spiralGroove = Path()
+                        for (idx, pt) in pathPts.enumerated() {
+                            let gpt = CGPoint(x: pt.x, y: pt.y + 1.2)
+                            if idx == 0 {
+                                spiral.move(to: pt)
+                                spiralGroove.move(to: gpt)
+                            } else {
+                                spiral.addLine(to: pt)
+                                spiralGroove.addLine(to: gpt)
+                            }
+                        }
+                        let pathWidth = max(2.6, min(4.2, cw * 0.065))
+                        let grooveStyle = StrokeStyle(lineWidth: pathWidth + 1.6, lineCap: .round, lineJoin: .round)
+                        let inlayStyle = StrokeStyle(lineWidth: pathWidth, lineCap: .round, lineJoin: .round)
+                        let inlayColor = activeTheme.inlayAccentColor(isDark: isDark)
+
+                        ctx.stroke(spiralGroove, with: .color(Color.black.opacity(isDark ? 0.55 : 0.25)), style: grooveStyle)
+                        ctx.stroke(spiral, with: .color(inlayColor.opacity(0.86)), style: inlayStyle)
+                        ctx.stroke(
+                            spiral,
+                            with: .color(Color.white.opacity(isDark ? 0.28 : 0.42)),
+                            style: StrokeStyle(lineWidth: max(1.0, pathWidth * 0.35), lineCap: .round, dash: [4, 7])
+                        )
+
+                        // Directional carved chevrons along the spiral to show movement flow
+                        let arrowStep = max(3, pathPts.count / 10)
+                        for idx in stride(from: 1, to: pathPts.count - 1, by: arrowStep) {
+                            let a = pathPts[idx - 1], b = pathPts[idx]
+                            let dx = b.x - a.x, dy = b.y - a.y
+                            let len = hypot(dx, dy)
+                            guard len > 1 else { continue }
+                            let ux = dx / len, uy = dy / len
+                            let mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5
+                            let tip = CGPoint(x: mx + ux * 5.0, y: my + uy * 5.0)
+                            let left = CGPoint(x: mx - ux * 3.5 - uy * 4.5, y: my - uy * 3.5 + ux * 4.5)
+                            let right = CGPoint(x: mx - ux * 3.5 + uy * 4.5, y: my - uy * 3.5 - ux * 4.5)
+                            var chev = Path()
+                            chev.move(to: left); chev.addLine(to: tip); chev.addLine(to: right)
+                            ctx.stroke(chev, with: .color(inlayColor), style: StrokeStyle(lineWidth: 2.0, lineCap: .round, lineJoin: .round))
+                        }
+                    }
                 }
                 .drawingGroup(opaque: false)
                 .allowsHitTesting(false)

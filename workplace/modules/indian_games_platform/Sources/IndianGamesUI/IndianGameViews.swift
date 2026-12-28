@@ -233,6 +233,7 @@ public struct GraphWarBoardView: View {
                             }
                         }
                         .drawingGroup(opaque: false)
+                        .allowsHitTesting(false)
 
                         ForEach(spec.nodes, id: \.id) { node in
                             let owner = owners[node.id]
@@ -732,6 +733,7 @@ public struct ChaturangaBoardView: View {
                             }
                         }
                     }
+                    .zIndex(1)
                 }
                 .frame(width: boardSide, height: boardSide)
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)

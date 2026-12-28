@@ -199,26 +199,11 @@ public struct ChakraPatraStandardCardFaceView: View {
                         .allowsHitTesting(false)
                 }
             } else {
-                VStack(spacing: size * 0.08) {
-                    Image(systemName: "sparkle")
-                        .font(.system(size: size * 0.09, weight: .medium))
-                    ZStack {
-                        Circle().strokeBorder(inlayColor.opacity(0.92), lineWidth: max(1, size * 0.018))
-                        Circle().strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.78), lineWidth: max(0.8, size * 0.012)).padding(size * 0.08)
-                        Image(systemName: "circle.hexagongrid.fill")
-                            .font(.system(size: size * 0.30, weight: .medium))
-                    }
-                    .frame(width: size * 0.58, height: size * 0.58)
-                    Image(systemName: "sparkle")
-                        .font(.system(size: size * 0.09, weight: .medium))
-                }
-                .foregroundStyle(inlayColor)
-                .overlay {
-                    RoundedRectangle(cornerRadius: size * 0.10, style: .continuous)
-                        .strokeBorder(inlayColor.opacity(0.88), lineWidth: max(1, size * 0.018))
-                        .padding(size * 0.065)
-                        .allowsHitTesting(false)
-                }
+                Image("ChakraPatraCardBack")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: size, height: size * 1.32)
+                    .clipShape(cardShape)
             }
         }
         .overlay(cardShape.strokeBorder(borderColor, lineWidth: isSelected ? 3 : (colorSchemeContrast == .increased ? 2 : 1.2)))

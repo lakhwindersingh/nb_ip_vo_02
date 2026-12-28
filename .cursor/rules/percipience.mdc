@@ -114,6 +114,7 @@ specs).
 ## Security and supply chain
 
 - Never commit secrets, tokens, private keys, or credentials.
+- Keep `COMFY_API_KEY` only in the local, git-ignored root `.env`; load it silently for authorized Comfy Cloud work, and never print or copy its value into source, logs, or instructions. When migrating credentials, extract only the Comfy key needed for the task.
 - Deny destructive or exfiltration commands by default.
 - Every heavy task ends with tests, a rulesync projection, and a Merkle seal.
 

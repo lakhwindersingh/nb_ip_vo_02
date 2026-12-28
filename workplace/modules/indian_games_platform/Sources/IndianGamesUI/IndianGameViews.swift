@@ -705,7 +705,7 @@ public struct ChaturangaBoardView: View {
                                     .disabled(entry.id != "chaturanga" || solved || isLost)
                                     .accessibilityLabel(chaturangaSquareAccessibilityLabel(piece: piece, row: r, column: c))
                                     .accessibilityValue(isHintTarget ? "Hint destination" : (isLegalDestination ? "Legal move destination" : (isSel ? "Selected square" : "")))
-                                    .accessibilityHint(entry.id != "chaturanga" ? "" : (piece?.isGold == true ? "Select this Gold piece to see its legal moves." : "Tap after selecting a Gold piece to move here."))
+                                    .accessibilityHint(entry.id != "chaturanga" ? "" : (isLegalDestination ? "Tap to move the selected piece here." : (piece?.isGold == true ? "Select this Gold piece to see its legal moves." : "Select a Gold piece, then tap a highlighted legal destination.")))
                                 }
                             }
                         }

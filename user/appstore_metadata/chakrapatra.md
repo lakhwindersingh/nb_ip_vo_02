@@ -38,3 +38,86 @@ ganjifa,ganjapa,indian cards,trick taking,card game,mughal,dashabatar,traditiona
 ## App Encryption Documentation (1 of 3)
 **Short Description of App's Functionality and Purpose:**
 ChakraPatra is an offline iOS and iPadOS cultural strategy card game collection featuring 16 traditional Indian circular Ganjifa and Ganjapa trick-taking variants (such as Mughal Ganjifa, Dashabatar, and Mysore Chad). All card dealing, rule engines, on-device AI opponents, and local match history run strictly on-device with no external servers, user accounts, or custom encryption. Standard Apple OS frameworks (including StoreKit 2 for optional Pro in-app purchase verification) are used; `ITSAppUsesNonExemptEncryption` is set to `false`.
+
+---
+
+## App Store Connect Review Response (App Review Notes)
+
+**App Name:** ChakraPatra  
+**Bundle Identifier:** `com.neutronbinary.chakrapatra`  
+**Platform:** iOS / iPadOS  
+**Publisher:** Neutron Binary  
+
+### Overview
+This response addresses Apple App Review's request for additional information for **ChakraPatra**. Each response is directly aligned with the specific features, user interface architecture, and game mechanics implemented in the app build.
+
+### 1. Screen Recording Demonstration (Aligned with App Features)
+- **Account Registration, Login, and Account Deletion:**  
+  **Not Applicable.** ChakraPatra has **no user accounts, no registration screens, and no cloud logins**. All player settings, trick-taking records, win/loss tallies, and campaign progression are saved strictly on-device in local storage via `PlayerStatsStore`. Because no remote user profile or account is ever created, an account deletion mechanism is not applicable.
+- **User-Generated Content (UGC):**  
+  **Not Applicable.** ChakraPatra is a strictly local single-player (vs on-device AI) and local pass-and-play cultural card game experience. There are no social feeds, public chat boards, card trading lobbies, or user-submitted card design tools. As such, content reporting and user blocking features are not applicable.
+- **Accessing Paid Content & Features (ChakraPatra Pro):**  
+  The screen recording clearly demonstrates how paid features and the StoreKit 2 paywall are accessed in the app:
+  1. *Quota & Pro Badging:* Core free variants display a badge indicating remaining daily matches, while advanced regional decks (such as *Mysore Chad Ganjifa*, *Solahrangi Navagraha 16-Suit*, or *Krishnalila Ganjapa*) are marked with a distinct `PRO` badge.
+  2. *Triggering the Paywall Sheet (`TierPaywallSheet`):* Tapping on any Pro-tier Ganjifa variant, or exhausting the daily free match limit, presents the native **ChakraPatra Pro** StoreKit 2 sheet.
+  3. *Paywall Actions:* The sheet displays the subscription and lifetime purchase options, details the Pro benefits (all 16 circular card games unlocked, unlimited daily matches, expert AI tier), and provides a working **Restore Purchases** button (`StoreKit2EntitlementService.restorePurchases()`).
+
+### 2. App Purpose, Target Audience, and Value Proposition
+- **App Purpose:**  
+  ChakraPatra is an authentic digital preservation and playable sanctuary of 16 traditional Indian circular Ganjifa and Ganjapa card games across 3 major traditions:
+  1. *Mughal & Court Traditions:* Mughal Ganjifa (96 cards, 8 suits with Day & Night Mir/Wazir hierarchy), Chaukas 4-Player Ganjifa, Teen Pani Ganjifa, and Sawantwadi Ganjifa.
+  2. *Dashabatar & Mythological Decks:* Dashabatar Avatar Tas (120 cards, 10 Vishnu avatars), Dashabatar 1v1 Duel, Dashabatar Time & Weather Lead, Ramayana Ganjapa, and Krishnalila Ganjapa.
+  3. *Regional & Multi-Suit Classics:* Navaratna 9-Suit Bengal, Atharangi Ganjapa (8-Suit), Dasarangi Ganjapa (10-Suit), Bararangi Ganjapa (12-Suit), Solahrangi Navagraha (16-Suit, 192 cards), Mysore Chad Ganjifa, and Naksha Quick-Play (4-Suit).
+- **Target Audience:**  
+  Card game strategists, historians, cultural heritage enthusiasts, students, and families looking for rich, historical trick-taking games on iPhone and iPad without real-money gambling, ads, or online toxicity.
+- **Problem It Solves:**  
+  Traditional hand-painted circular Ganjifa cards are rare museum artifacts seldom played today due to complex suit orders, day/night trump inversion rules, and scarcity of physical decks. ChakraPatra preserves these living traditions with:
+  - Accessible on-device AI partners and opponents across 3 difficulty tiers (Beginner, Intermediate, Expert).
+  - Clear visual indicators of trump hierarchy, trick leads, and suit day/night inverted rank orders (where night suits invert numeral card values).
+  - Zero gambling, zero microtransactions, zero ads, and zero telemetry.
+- **Value Provided:**  
+  - *Cultural Encyclopedia & Rulebooks:* Detailed background histories, avatar iconography, suit symbolism, and historical provenance for all 16 games.
+  - *Tactile Circular Rendering:* High-resolution vector circular cards with dynamic rotation, trick capture animations, and card sorting by suit.
+  - *Accessibility & Comfort:* High-contrast card face mode, senior-friendly touch targets, VoiceOver accessibility labels, and Sandalwood/Vellum board themes.
+
+### 3. Step-by-Step Instructions for Setting Up and Accessing Features
+- **Login Credentials or Sample Files:**  
+  **None Required.** The app is completely accessible immediately upon installation without logins, passwords, or sample files.
+- **Navigation Structure & Key Feature Walkthrough:**
+  1. *Tab 1 — Discover / Library (`GanjifaCatalogView`):* Browse the 16 circular card variants organized by heritage (Mughal, Dashabatar, Regional Multi-Suit). Tap any card to launch immediately into the game setup.
+  2. *Tab 2 — Play / Match Host (`GanjifaGameHostView`):* Select AI difficulty (**Beginner**, **Intermediate**, **Expert**) or local Pass-and-Play. Tap **Deal Cards** to start.
+  3. *In-Game Trick-Taking Controls:* Tap circular cards from your hand carousel to inspect their rank, avatar/suit symbol, and lead legality. Tap **Play Card** to place it into the trick center. View the trick summary banner showing who took the trick and current captured trick counters.
+  4. *Tab 3 — Heritage & Rules (`GanjifaRulesView`):* Select any variant to read complete step-by-step trick rules, Day/Night suit hierarchies, Pratham/Dvitia lead conventions, and historical notes.
+  5. *Testing ChakraPatra Pro & In-App Purchases:* Tap any game with a `PRO` badge (e.g., *Solahrangi Navagraha* or *Mysore Chad Ganjifa*) to trigger `TierPaywallSheet`. In Sandbox / TestFlight, tap purchase options to verify StoreKit 2 transactions or tap **Restore Purchases**.
+
+### 4. External Services, Tools, and Platforms
+- **Zero External Third-Party Services or SDKs:**  
+  ChakraPatra incorporates **no third-party servers, no remote databases, no tracking beacons, no analytics SDKs, no advertising networks, and no external cloud AI services**. All card shuffling, trick resolution engines, on-device AI heuristics, and player statistics run 100% on-device.
+- **Native Apple OS Frameworks Used:**  
+  - **Apple StoreKit 2:** In-App Purchase transactions, subscriptions, and local cryptographic entitlement verification.
+  - **SwiftUI & Combine:** Declarative UI layout, fluid card rotation, and dark/light mode rendering.
+  - **CoreHaptics & AVFoundation:** Tactile card-deal snaps and trick-collection sound feedback.
+  - **CoreSpotlight & App Intents:** Indexes Ganjifa variants in local Spotlight for rapid Siri launch.
+
+### 5. Regional Differences
+- **Consistent Worldwide Functionality:**  
+  ChakraPatra functions with **100% uniformity across all geographic regions and App Store storefronts**. All 16 card games, rules, historical notes, and AI engines operate identically on-device worldwide.
+
+### 6. Regulated Industry and Third-Party Material
+- **Not in a Regulated Industry:**  
+  ChakraPatra is a recreational cultural card game. It is not a real-money gambling application, banking service, or clinical medical tool. It includes **no real-money wagering, no simulated casino gambling mechanics, and no cash prizes**.
+- **Centuries-Old Cultural Heritage:**  
+  All 16 Ganjifa and Ganjapa variants represent traditional, historical public-domain Indian card games dating from the 16th to 19th centuries. All card artwork, suit iconography, and trick-taking rule engines were original creations developed by Neutron Binary.
+- **No Protected Third-Party Material:**  
+  Contains no copyrighted syndication assets, commercial trademarks, or third-party licensed media.
+
+### 7. In-App Purchase Details (ChakraPatra Pro)
+ChakraPatra offers an optional **ChakraPatra Pro** upgrade using Apple StoreKit 2:
+
+| Product Identifier | Product Name | Type | In-App Feature Unlocked |
+| :--- | :--- | :--- | :--- |
+| `com.neutronbinary.chakrapatra.pro.monthly` | **ChakraPatra Pro — Monthly** | Auto-Renewable Subscription | Unlocks all 16 Ganjifa variants and removes the daily match limit. |
+| `com.neutronbinary.chakrapatra.pro.annual` | **ChakraPatra Pro — Annual** | Auto-Renewable Subscription | Unlocks all 16 Ganjifa variants with annual subscription pricing. |
+| `com.neutronbinary.chakrapatra.pro.lifetime` | **ChakraPatra Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all 16 circular card games and future variants. |
+
+*Key Features Unlocked:* Full 16-game access (unlocking large-deck regional classics like *Solahrangi Navagraha 16-Suit*, *Mysore Chad*, *Krishnalila*, and *Sawantwadi Ganjifa*), unlimited daily matches, expert AI tier, and Apple Family Sharing support.

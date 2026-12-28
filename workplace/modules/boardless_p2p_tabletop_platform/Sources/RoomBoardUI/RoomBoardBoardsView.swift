@@ -17,7 +17,7 @@ public struct RoomBoardCanvasView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(colorScheme == .dark ? Color.white.opacity(accessibilityContrast == .increased ? 0.82 : 0.28) : Color.black.opacity(accessibilityContrast == .increased ? 0.72 : 0.22), lineWidth: accessibilityContrast == .increased ? 3 : 1.5)
+                        .stroke(colorScheme == .dark ? Color.white.opacity(accessibilityContrast == .increased ? 0.9 : 0.48) : Color.black.opacity(accessibilityContrast == .increased ? 0.82 : 0.38), lineWidth: accessibilityContrast == .increased ? 3 : 1.8)
                 )
                 .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 4)
 
@@ -159,6 +159,31 @@ public extension RoomBoardTheme {
         case .midnightFelt:
             return Color(red: 0.06, green: 0.10, blue: 0.13)
         }
+    }
+
+    func markingColor(isDark: Bool, highContrast: Bool) -> Color {
+        let color: Color
+        if isDark || self == .midnightFelt {
+            color = primaryTrim
+        } else {
+            switch self {
+            case .beechwood:
+                color = Color(red: 0.30, green: 0.20, blue: 0.13)
+            case .slateMarble:
+                color = Color(red: 0.20, green: 0.27, blue: 0.36)
+            case .midnightFelt:
+                color = primaryTrim
+            }
+        }
+        return color.opacity(highContrast ? 1 : 0.9)
+    }
+
+    func moveTargetFill(highContrast: Bool) -> Color {
+        Color(red: 0.04, green: 0.72, blue: 0.60).opacity(highContrast ? 0.72 : 0.54)
+    }
+
+    func moveTargetOutline(isDark: Bool, highContrast: Bool) -> Color {
+        (isDark ? Color.white : Color(red: 0.0, green: 0.34, blue: 0.30)).opacity(highContrast ? 1 : 0.95)
     }
 }
 
@@ -307,6 +332,8 @@ func seatColor(_ seat: Int) -> Color {
 // MARK: - 1. Chinese Checkers
 private struct ChineseCheckersBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
@@ -315,6 +342,10 @@ private struct ChineseCheckersBoardView: View {
             let scale = (min(w, h) / 20.5) * CGFloat(session.boardZoom)
             let cx = w / 2
             let cy = h / 2
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
+            let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
+            let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
                 ForEach(0..<RoomBoardLayouts.chineseCheckersCoords.count, id: \.self) { idx in
                     let coord = RoomBoardLayouts.chineseCheckersCoords[idx]
@@ -329,17 +360,17 @@ private struct ChineseCheckersBoardView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(isTarget ? Color.yellow.opacity(0.45) : session.boardTheme.primaryTrim.opacity(0.16))
+                                .fill(isTarget ? targetFill : markingColor.opacity(0.24))
                                 .frame(width: scale * 0.84, height: scale * 0.84)
                                 .overlay(
                                     Circle()
-                                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.28), lineWidth: 1)
+                                        .strokeBorder(isTarget ? targetOutline : markingColor, lineWidth: isTarget ? (highContrast ? 2.5 : 2) : (highContrast ? 1.8 : 1.3))
                                 )
                             if cell >= 0 {
                                 RoomBoardPieceToken(color: seatColor(cell), size: scale * 0.78, boardTheme: session.boardTheme, style: .peg, isSelected: isSelected)
                             } else if isTarget {
                                 Circle()
-                                    .stroke(Color.yellow, lineWidth: 2)
+                                    .stroke(targetOutline, lineWidth: highContrast ? 3 : 2.5)
                                     .frame(width: scale * 0.76, height: scale * 0.76)
                             }
                         }
@@ -359,6 +390,8 @@ private struct ChineseCheckersBoardView: View {
 // MARK: - 2. Ludo
 private struct LudoBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     private static let trackCoords: [(Int, Int)] = [
         (1, 6), (2, 6), (3, 6), (4, 6), (5, 6),
@@ -401,6 +434,8 @@ private struct LudoBoardView: View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let cell = side / 15.0
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
                 // 4 corner yards
                 ForEach(0..<4, id: \.self) { s in
@@ -420,8 +455,8 @@ private struct LudoBoardView: View {
                     Rectangle()
                         .fill(isSafe ? Color(red: 1.0, green: 0.85, blue: 0.35).opacity(0.35) : session.boardTheme.lightCell.opacity(0.75))
                         .frame(width: cell - 1, height: cell - 1)
-                        .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.25), lineWidth: 0.6))
-                        .overlay(isSafe ? Image(systemName: "star.fill").font(.system(size: cell * 0.45)).foregroundStyle(session.boardTheme.primaryTrim) : nil)
+                        .overlay(Rectangle().stroke(markingColor.opacity(0.68), lineWidth: highContrast ? 1.25 : 0.9))
+                        .overlay(isSafe ? Image(systemName: "star.fill").font(.system(size: cell * 0.45, weight: .semibold)).foregroundStyle(markingColor).shadow(color: .black.opacity(0.35), radius: 1) : nil)
                         .position(x: (CGFloat(pt.0) + 0.5) * cell, y: (CGFloat(pt.1) + 0.5) * cell)
                 }
 
@@ -429,7 +464,7 @@ private struct LudoBoardView: View {
                 RoundedRectangle(cornerRadius: 8)
                     .fill(session.boardTheme.frameBackground)
                     .frame(width: 3 * cell, height: 3 * cell)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(session.boardTheme.primaryTrim.opacity(0.5), lineWidth: 1.5))
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(markingColor, lineWidth: highContrast ? 2.5 : 2))
                     .overlay(Image(systemName: "trophy.fill").foregroundStyle(session.boardTheme.primaryTrim))
                     .position(x: 7.5 * cell, y: 7.5 * cell)
 
@@ -461,6 +496,8 @@ private struct LudoBoardView: View {
 // MARK: - 3. Snakes & Ladders
 private struct SnakesAndLaddersBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     private func centerOfSquare(_ sq: Int, cell: CGFloat) -> CGPoint {
         let zeroIdx = max(0, min(99, sq - 1))
@@ -475,6 +512,8 @@ private struct SnakesAndLaddersBoardView: View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let cell = side / 10.0
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
                 ForEach(1...100, id: \.self) { sq in
                     let pt = centerOfSquare(sq, cell: cell)
@@ -484,10 +523,11 @@ private struct SnakesAndLaddersBoardView: View {
                         Rectangle()
                             .fill(isLadder ? Color(red: 0.16, green: 0.58, blue: 0.32).opacity(0.25) : (isSnake ? Color(red: 0.78, green: 0.22, blue: 0.20).opacity(0.22) : ((sq % 2 == 0) ? session.boardTheme.lightCell.opacity(0.75) : session.boardTheme.darkCell.opacity(0.35))))
                             .frame(width: cell - 1, height: cell - 1)
-                            .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.20), lineWidth: 0.5))
+                            .overlay(Rectangle().stroke(markingColor.opacity(0.7), lineWidth: highContrast ? 1.2 : 0.8))
                         Text("\(sq)")
-                            .font(.system(size: cell * 0.30, weight: .semibold, design: .rounded))
-                            .foregroundStyle(session.boardTheme.primaryTrim.opacity(0.85))
+                            .font(.system(size: cell * 0.32, weight: .bold, design: .rounded))
+                            .foregroundStyle(colorScheme == .dark || session.boardTheme == .midnightFelt || isSnake || isLadder || sq % 2 != 0 ? Color.white : markingColor)
+                            .shadow(color: .black.opacity(0.55), radius: 1, x: 0, y: 1)
                     }
                     .position(pt)
                 }
@@ -544,11 +584,17 @@ private struct SnakesAndLaddersBoardView: View {
 // MARK: - 4. Nine Men's Morris
 private struct NineMensMorrisBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let step = side / 7.0
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
+            let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
+            let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
                 // Lines
                 ForEach(0..<RoomBoardLayouts.morrisAdjacency.count, id: \.self) { i in
@@ -560,7 +606,7 @@ private struct NineMensMorrisBoardView: View {
                                 path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
                                 path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
                             }
-                            .stroke(session.boardTheme.primaryTrim, lineWidth: 2.2)
+                            .stroke(markingColor, style: StrokeStyle(lineWidth: highContrast ? 3 : 2.6, lineCap: .round))
                         }
                     }
                 }
@@ -576,11 +622,11 @@ private struct NineMensMorrisBoardView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(isTarget ? Color.yellow.opacity(0.6) : Color.black.opacity(0.30))
+                                .fill(isTarget ? targetFill : markingColor.opacity(0.82))
                                 .frame(width: step * 0.45, height: step * 0.45)
                                 .overlay(
                                     Circle()
-                                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.45), lineWidth: 1.2)
+                                        .strokeBorder(isTarget ? targetOutline : (colorScheme == .dark ? Color.white.opacity(0.75) : Color.white.opacity(0.9)), lineWidth: isTarget ? (highContrast ? 2.5 : 2) : (highContrast ? 2 : 1.2))
                                 )
                             if cell >= 0 {
                                 RoomBoardPieceToken(color: seatColor(cell), size: step * 0.72, boardTheme: session.boardTheme, style: .standard, isSelected: isSelected)
@@ -602,11 +648,17 @@ private struct NineMensMorrisBoardView: View {
 // MARK: - 5. Halma (10x10)
 private struct HalmaBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let cell = side / 10.0
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
+            let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
+            let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             VStack(spacing: 1) {
                 ForEach(0..<10, id: \.self) { r in
                     HStack(spacing: 1) {
@@ -620,7 +672,8 @@ private struct HalmaBoardView: View {
                             } label: {
                                 ZStack {
                                     Rectangle()
-                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (((r + c) % 2 == 0) ? session.boardTheme.lightCell.opacity(0.70) : session.boardTheme.darkCell.opacity(0.35)))
+                                        .fill(isTarget ? targetFill : (((r + c) % 2 == 0) ? session.boardTheme.lightCell.opacity(0.70) : session.boardTheme.darkCell.opacity(0.35)))
+                                        .overlay(Rectangle().stroke(isTarget ? targetOutline : markingColor.opacity(0.5), lineWidth: isTarget ? (highContrast ? 2.5 : 2) : (highContrast ? 1 : 0.65)))
                                     if val >= 0 {
                                         RoomBoardPieceToken(color: seatColor(val), size: cell * 0.72, boardTheme: session.boardTheme, style: .peg, isSelected: isSelected)
                                     }
@@ -642,6 +695,12 @@ private struct HalmaBoardView: View {
 // MARK: - 6. Mancala (Kalah)
 private struct MancalaBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
+
+    private var markingColor: Color {
+        session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
+    }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -679,7 +738,7 @@ private struct MancalaBoardView: View {
                 .frame(width: 36, height: 150)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
-                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 1.5)
+                        .strokeBorder(markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
                 )
                 .overlay(
                     Text("\(count)")
@@ -701,8 +760,8 @@ private struct MancalaBoardView: View {
             Circle()
                 .fill(isActive ? seatColor(seat).opacity(0.32) : session.boardTheme.darkCell.opacity(0.35))
                 .frame(width: 36, height: 36)
-                .overlay(Circle().stroke(isActive ? seatColor(seat) : session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 1.5))
-                .overlay(Text("\(count)").font(.headline.bold()).foregroundStyle(.white))
+                .overlay(Circle().stroke(isActive ? seatColor(seat) : markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2))
+                .overlay(Text("\(count)").font(.headline.bold()).foregroundStyle(.white).shadow(color: .black.opacity(0.7), radius: 1))
         }
         .buttonStyle(.plain)
         .disabled(!isActive)
@@ -716,9 +775,15 @@ private struct MancalaBoardView: View {
 // MARK: - 7. Reversi (8x8)
 private struct ReversiBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         let valid = RoomRulesEngine.legalTargets(in: session.snapshot, from: nil)
+        let highContrast = accessibilityContrast == .increased
+        let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
+        let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
+        let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let cell = side / 8.0
@@ -735,11 +800,14 @@ private struct ReversiBoardView: View {
                                 ZStack {
                                     Rectangle()
                                         .fill(session.boardTheme.boardFelt)
-                                        .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.18), lineWidth: 0.5))
+                                        .overlay(Rectangle().stroke(markingColor.opacity(0.7), lineWidth: highContrast ? 1.2 : 0.8))
                                     if val >= 0 {
                                         RoomBoardPieceToken(color: val == 0 ? Color(red: 0.12, green: 0.12, blue: 0.14) : Color(red: 0.94, green: 0.94, blue: 0.92), size: cell * 0.78, boardTheme: session.boardTheme, style: .disk, isLightPiece: val == 1)
                                     } else if isLegal {
-                                        Circle().fill(Color.yellow.opacity(0.55)).frame(width: cell * 0.25, height: cell * 0.25)
+                                        Circle()
+                                            .fill(targetFill)
+                                            .frame(width: cell * 0.30, height: cell * 0.30)
+                                            .overlay(Circle().strokeBorder(targetOutline, lineWidth: highContrast ? 2.5 : 2))
                                     }
                                 }
                             }
@@ -759,11 +827,15 @@ private struct ReversiBoardView: View {
 // MARK: - 8. Four-in-a-Row (7x6)
 private struct FourInARowBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
             let cell = w / 7.0
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
             VStack(spacing: 4) {
                 ForEach(0..<6, id: \.self) { r in
                     HStack(spacing: 4) {
@@ -775,8 +847,9 @@ private struct FourInARowBoardView: View {
                             } label: {
                                 ZStack {
                                     Circle()
-                                        .fill(Color.black.opacity(0.42))
-                                        .overlay(Circle().stroke(session.boardTheme.primaryTrim.opacity(0.25), lineWidth: 0.8))
+                                        .fill(Color.black.opacity(0.58))
+                                        .overlay(Circle().stroke(markingColor, lineWidth: highContrast ? 2 : 1.4))
+                                        .overlay(Circle().stroke(Color.white.opacity(0.5), lineWidth: 1).padding(cell * 0.08))
                                     if val >= 0 {
                                         RoomBoardPieceToken(color: seatColor(val), size: cell * 0.78, boardTheme: session.boardTheme, style: .disk)
                                     }
@@ -798,7 +871,7 @@ private struct FourInARowBoardView: View {
                     .fill(session.boardTheme.frameBackground)
                     .overlay(
                         RoundedRectangle(cornerRadius: 14)
-                            .stroke(session.boardTheme.primaryTrim.opacity(0.45), lineWidth: 1.5)
+                            .stroke(markingColor, lineWidth: highContrast ? 2.5 : 2)
                     )
             )
         }
@@ -808,12 +881,16 @@ private struct FourInARowBoardView: View {
 // MARK: - 9. Dots & Boxes (4x4 boxes = 5x5 dots)
 private struct DotsAndBoxesBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let step = side / 4.4
             let offset = step * 0.2
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
                 // Claimed boxes
                 ForEach(0..<4, id: \.self) { r in
@@ -840,8 +917,9 @@ private struct DotsAndBoxesBoardView: View {
                         } label: {
                             ZStack {
                                 Capsule()
-                                    .fill(owner.map(seatColor) ?? session.boardTheme.primaryTrim.opacity(0.18))
-                                    .frame(width: step - 12, height: 8)
+                                    .fill(owner.map(seatColor) ?? markingColor)
+                                    .frame(width: step - 12, height: highContrast ? 9 : 8)
+                                    .overlay(Capsule().strokeBorder(colorScheme == .dark ? Color.white.opacity(0.85) : Color.black.opacity(0.55), lineWidth: 0.8))
                             }
                             .frame(minWidth: 44, minHeight: 44)
                             .contentShape(Rectangle())
@@ -865,8 +943,9 @@ private struct DotsAndBoxesBoardView: View {
                         } label: {
                             ZStack {
                                 Capsule()
-                                    .fill(owner.map(seatColor) ?? session.boardTheme.primaryTrim.opacity(0.18))
-                                    .frame(width: 8, height: step - 12)
+                                    .fill(owner.map(seatColor) ?? markingColor)
+                                    .frame(width: highContrast ? 9 : 8, height: step - 12)
+                                    .overlay(Capsule().strokeBorder(colorScheme == .dark ? Color.white.opacity(0.85) : Color.black.opacity(0.55), lineWidth: 0.8))
                             }
                             .frame(minWidth: 44, minHeight: 44)
                             .contentShape(Rectangle())
@@ -884,8 +963,9 @@ private struct DotsAndBoxesBoardView: View {
                 ForEach(0...4, id: \.self) { r in
                     ForEach(0...4, id: \.self) { c in
                         Circle()
-                            .fill(session.boardTheme.primaryTrim)
-                            .frame(width: 10, height: 10)
+                            .fill(markingColor)
+                            .frame(width: highContrast ? 13 : 12, height: highContrast ? 13 : 12)
+                            .overlay(Circle().strokeBorder(colorScheme == .dark ? Color.white : Color.black.opacity(0.7), lineWidth: 1))
                             .shadow(color: .black.opacity(0.3), radius: 1, x: 0, y: 1)
                             .position(x: offset + CGFloat(c) * step, y: offset + CGFloat(r) * step)
                     }
@@ -898,11 +978,16 @@ private struct DotsAndBoxesBoardView: View {
 // MARK: - 10. Checkers (8x8)
 private struct CheckersBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let cell = side / 8.0
+            let highContrast = accessibilityContrast == .increased
+            let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
+            let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             VStack(spacing: 0) {
                 ForEach(0..<8, id: \.self) { r in
                     HStack(spacing: 0) {
@@ -918,7 +1003,12 @@ private struct CheckersBoardView: View {
                             } label: {
                                 ZStack {
                                     Rectangle()
-                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (isDark ? session.boardTheme.darkCell : session.boardTheme.lightCell))
+                                        .fill(isTarget ? targetFill : (isDark ? session.boardTheme.darkCell : session.boardTheme.lightCell))
+                                        .overlay {
+                                            if isTarget {
+                                                Rectangle().stroke(targetOutline, lineWidth: highContrast ? 2.5 : 2)
+                                            }
+                                        }
                                     if val != 0 {
                                         RoomBoardPieceToken(color: val > 0 ? seatColor(0) : seatColor(1), size: cell * 0.76, boardTheme: session.boardTheme, style: .standard, isSelected: isSelected, isKing: abs(val) == 2)
                                     }
@@ -940,6 +1030,20 @@ private struct CheckersBoardView: View {
 // MARK: - 11. Backgammon (24 Points)
 private struct BackgammonBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
+
+    private var markingColor: Color {
+        session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
+    }
+
+    private var targetFill: Color {
+        session.boardTheme.moveTargetFill(highContrast: accessibilityContrast == .increased)
+    }
+
+    private var targetOutline: Color {
+        session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
+    }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -989,8 +1093,13 @@ private struct BackgammonBoardView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(isTarget ? Color.yellow.opacity(0.45) : (pt % 2 == 0 ? session.boardTheme.darkCell.opacity(0.45) : session.boardTheme.lightCell.opacity(0.35)))
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(session.boardTheme.primaryTrim.opacity(0.18), lineWidth: 0.6))
+                    .fill(isTarget ? targetFill : (pt % 2 == 0 ? session.boardTheme.darkCell.opacity(0.45) : session.boardTheme.lightCell.opacity(0.35)))
+                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(markingColor.opacity(0.75), lineWidth: accessibilityContrast == .increased ? 1.4 : 0.9))
+                    .overlay {
+                        if isTarget {
+                            RoundedRectangle(cornerRadius: 4).stroke(targetOutline, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
+                        }
+                    }
             )
         }
         .buttonStyle(.plain)
@@ -1004,11 +1113,17 @@ private struct BackgammonBoardView: View {
 // MARK: - 12. Fox & Geese (33-point Cross)
 private struct FoxAndGeeseBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let step = side / 7.0
+            let highContrast = accessibilityContrast == .increased
+            let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
+            let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
+            let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
                 ForEach(0..<33, id: \.self) { i in
                     let p1 = RoomBoardLayouts.foxCrossPoints[i]
@@ -1019,7 +1134,7 @@ private struct FoxAndGeeseBoardView: View {
                                 path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
                                 path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
                             }
-                            .stroke(session.boardTheme.primaryTrim.opacity(0.65), lineWidth: 2.2)
+                            .stroke(markingColor, style: StrokeStyle(lineWidth: highContrast ? 3 : 2.6, lineCap: .round))
                         }
                     }
                 }
@@ -1034,11 +1149,11 @@ private struct FoxAndGeeseBoardView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(isTarget ? Color.yellow.opacity(0.55) : Color.black.opacity(0.28))
+                                .fill(isTarget ? targetFill : markingColor.opacity(0.82))
                                 .frame(width: step * 0.42, height: step * 0.42)
                                 .overlay(
                                     Circle()
-                                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 1)
+                                        .strokeBorder(isTarget ? targetOutline : Color.white.opacity(0.9), lineWidth: isTarget ? (highContrast ? 2.5 : 2) : (highContrast ? 2 : 1.2))
                                 )
                             if val == 0 {
                                 RoomBoardPieceToken(color: Color(red: 0.92, green: 0.92, blue: 0.95), size: step * 0.72, boardTheme: session.boardTheme, style: .goose, isSelected: isSelected, label: "G", isLightPiece: true)

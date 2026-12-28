@@ -213,7 +213,7 @@ Siru Kattam and Chaupar Team use the selected difficulty and campaign stage to p
 - Improve the Siru Kattam and Chaupar Team decision policies with bounded, rule-valid strategic selection; do not alter turn order, placement, movement, capture, or victory rules.
 - Add deterministic tests for legal replies and tier-specific tactical choices; run Indian-games tests and rebuild the PasaCowrie simulator app.
 
-### * Step 22: Unify Charkoni pawn artwork and board theming
+### ✓ Step 22: Unify Charkoni pawn artwork and board theming
 Charkoni-family games use a coordinated, seat-distinct pawn set and an ornamented, adaptive board that remains readable and playable across themes and appearances.
 
 - Replace borrowed pawn imagery on Pachisi, Chaupar, and Chaupar Team with a consistent four-seat token family; preserve piece identity, accessible names, and contrast.

@@ -1,0 +1,645 @@
+{
+  "plan_id": "ultra_rare_indian_games_platform",
+  "plan_dir": ".nb/plan/ultra_rare_indian_games_platform",
+  "total_items": 91,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "tablan_boustrophedon_race_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "pancha_keliya_bent_track_race_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "nakshatra_vilayattu_pentagram_star_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "classical_ashtapada_twin_stacking_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "four_row_mahabalipuram_pallanguzhi_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "dadu_bohra_team_race_and_king_reset_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "solah_seedhi_37_node_war_game_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "kattam_vilayattu_dynamic_shift_alignment_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.key_capabilities",
+      "description": "panchi_vimana_stepped_pyramid_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.key_capabilities",
+      "description": "ellora_cave_nard_backgammon_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.key_capabilities",
+      "description": "sectarian_gyan_chaupar_cosmic_overshoot_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "manifest.key_capabilities",
+      "description": "procedural_stone_basalt_granite_metal_shaders",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "**Tablan (Taabla)** — $4 \\times 12$ grid (48 squares), 12v12 pegs, binary stick dice (*Taabla Kocchu*), Duga opening rule, split moves (`1+1`, `4+4`, `6+6`), and sequential finish zone filling.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "**Pancha Keliya** — 31-space serpent track with 5 corner Castles (`X`), 3 pieces/player, 6 cowrie shells, exact-overshoot exit.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "**Nakshatra Vilayattu / Panch Kone** — 5-pointed star (10 nodes), Mode A: Solitaire (9 counters), Mode B: Competitive Duel (4v4 drop and shift/capture).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "**Classical Ashtapada & Dashapada** — Buddhist-era $8 \\times 8$ uncheckered grid with 16 Castle sanctuaries (`X`), Keep at `d4, e4, d5, e5`, Twin-stacking (*Jodi*) immunity, spiral race, Keep bear-off on 1.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "**Four-Row Pallanguzhi** — Mahabalipuram Shore Temple 4-tier 28-pit mancala, 112 tamarind seeds, boustrophedon relay sowing, opposite-row captures, 4-seed *Pasu* claims.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "**Dadu** — Gujarati Dawoodi Bohra 42-square continuous serpentine track (7 segments of 6), 8 Pawns + 1 King per team (4–16 players in 2 teams), 5 cowries, bodyguard stacking, King-kill board wipes, Blood-Gate entry.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "**Solah Seedhi (Sixteen Sepoys)** — Kolhapur Mahalakshmi Temple 37-node tactical graph ($5 \\times 5$ Alquerque grid + 2 triangular wings), 16v16 pieces, straight-line jumps, mandatory multi-jump chains, 30-ply anti-stall.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Kattam Vilayattu (Siru Kattam / Periya Kattam)** — Ancient Tamil Nadu $3 \\times 3$ or $4 \\times 4$ webbed grid, Drop Phase followed by dynamic Shift Phase (zero draws).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "**Panchi (Vimana)** — 5-tier stepped pyramid mimicking temple spire (*Vimana*), 5 chariot tokens, 6 cowries, tier portal locks, summiting *Kalasha*.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "**Early Indian Backgammon / Nard** — Ellora Cave 21 Shiva-Parvati reliefs, 2 rows of 12 points (24 points), 15 counters per player, 2 cubical dice, hitting lone *blotts* to bar, bearing off.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "**Vaishnava Gyan Chaupar** — $8 \\times 9$ grid (72 squares), 10 virtue ladders, 10 vice snakes, Vaikuntha at Sq 68, Cosmic Overshoot into ego-traps (`Sq 70, 71, 72`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "**Jain Gyan Chaupar** — 84 cells mapped into cosmic person silhouette (*Lokapurusha*), traversing 14 *Gunasthanas* to *Siddhashila*.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "**Sufi Gyan Chaupar (*Shatranj al-Arifin*)** — 360-station celestial chart ($18 \\times 20$ or mandala), journey across *Nasut*, *Malakut*, and *Jabarut* to divine union (*Fana/Baqa*).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "detailed.md",
+      "description": "**Volume I: Temple-Carved & Archaeological Games** (5 games)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "detailed.md",
+      "description": "**Volume II: Regional & Community Tabletop Rarities** (5 games)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "detailed.md",
+      "description": "**Volume III: Sectarian Cosmic Boards of Gyan Chaupar** (3 games)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "**Archaeological & Royal Heritage**: While ancient 3×12 board variants exist etched into 9th-century Jain Cave floors at Ellora, the complete, balanced, and playable ruleset of **Tablan** (also known as *Taabla*) was meticulously preserved in Mysore and documented by ludologists H.J.R. Murray, R.C. Bell (*Board and Table Games from Many Civilizations*), and Cyningstan. Its $4 \\times 12$ grid structure (48 cells) and mathematical stick-dice distribution make it fiercely tactical, deadlock-free, and ideally suited for digital reconstruction and tabletop P2P play.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "detailed.md",
+      "description": "**The Board ($4 \\times 12$ Grid / 48 Squares)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "detailed.md",
+      "description": "**Row 1 (Bottom, Rank 1)**: Player A’s Home Row (White/Light, squares `A1` through `L1`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "detailed.md",
+      "description": "**Row 2 & Row 3 (Ranks 2–3)**: The Central Battleground (24 squares).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "detailed.md",
+      "description": "**Row 4 (Top, Rank 4)**: Player B’s Home Row (Black/Dark, squares `A4` through `L4`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "detailed.md",
+      "description": "**Player Pieces (24 Total)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "**12 White pieces** for Player A.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "**12 Black pieces** for Player B.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "*Strict Occupancy*: Exactly one piece may occupy a square at any time. Stacking multiple pieces on one square is forbidden.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "**Binary Stick-Dice (*Taabla Kocchu*)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "4 flat, oblong split bamboo/rosewood sticks (or cowrie shells/two-sided coins).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "Each stick has one **Plain (Blank/Flat)** side and one **Painted (Marked/Rounded)** side.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "**Player A's Path (White)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "Rank 1 (Home): Moves **Left to Right** (`A1 → L1`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "Rank 2: Steps up to `L2`, moves **Right to Left** (`L2 → A2`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "Rank 3: Steps up to `A3`, moves **Left to Right** (`A3 → L3`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "Rank 4: Steps up to `L4`, moves **Right to Left** into Player B’s Home Row (`L4 → A4`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-046",
+      "source": "detailed.md",
+      "description": "**Player B's Path (Black)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-047",
+      "source": "detailed.md",
+      "description": "Rank 4 (Home): Moves **Right to Left** (`L4 → A4`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-048",
+      "source": "detailed.md",
+      "description": "Rank 3: Steps down to `A3`, moves **Left to Right** (`A3 → L3`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-049",
+      "source": "detailed.md",
+      "description": "Rank 2: Steps down to `L2`, moves **Right to Left** (`L2 → A2`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-050",
+      "source": "detailed.md",
+      "description": "Rank 1: Steps down to `A1`, moves **Left to Right** into Player A’s Home Row (`A1 → L1`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-051",
+      "source": "detailed.md",
+      "description": "**Opening a Piece (The \"Duga / 2\" Rule)**: A piece cannot leave its starting square on the Home Row until a **2 (Duga)** is rolled. Once opened, it advances with 2, 8, or 12.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-052",
+      "source": "detailed.md",
+      "description": "**Splitting Moves**: Any valid scoring throw can move one piece in full or be divided equally between two pieces (`1+1`, `4+4`, `6+6`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-053",
+      "source": "detailed.md",
+      "description": "**Mandatory Full Use**: If a legal move exists, the full roll must be used. Both halves of a split must be playable.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-054",
+      "source": "detailed.md",
+      "description": "**Stacking & Jumping**: Pieces can jump over friendly or enemy pieces, but cannot land on an occupied friendly square.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-055",
+      "source": "detailed.md",
+      "description": "**Running Fight Captures**: Landing by exact count permanently captures an enemy piece. Home-row protection applies: players cannot capture enemies on their own starting home row, but invading pieces reaching the end of the track can capture un-opened enemies.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-056",
+      "source": "detailed.md",
+      "description": "**Finish Zone & Sequential Filling**: Reaching the opponent's home row immobilizes and protects the piece safely, filling sequentially (`A4 \\to L4` for White, `L1 \\to A1` for Black).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-057",
+      "source": "detailed.md",
+      "description": "**Archaeological Provenance**: Hoysala and Chola temple flagstones in Karnataka and Tamil Nadu; 31-space bent track with corner sanctuaries.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-058",
+      "source": "detailed.md",
+      "description": "**Track Geometry**: 9-square base row (`1–9`), vertical ascent (`10–14`), right turn (`15–19`), upward spire (`20–24`), diagonal dog-leg (`25–28`), descent to sanctum (`29–31`). Corners `5, 14, 19, 24, 28` marked with `X` (Sanctuaries).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-059",
+      "source": "detailed.md",
+      "description": "**Pieces & Dice**: 3 pieces per player; 6 cowrie shells. Rolls of **1, 5, or 6** grant bonus throws and enter pieces.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-060",
+      "source": "detailed.md",
+      "description": "**Exact-Overshoot Exit**: Exiting requires rolling **exactly 1 more than remaining spaces** (e.g. from space 30, needs a 2; from space 31, needs a 1).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-061",
+      "source": "detailed.md",
+      "description": "**Board Topology**: Pentagram graph with 10 intersections (5 outer tips + 5 inner pentagon vertices).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-062",
+      "source": "detailed.md",
+      "description": "**Mode A (Solitaire)**: 9 counters; straight-line jumping captures until 1 counter remains.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-063",
+      "source": "detailed.md",
+      "description": "**Mode B (Competitive Duel)**: 4 Light vs. 4 Dark counters; Drop Phase followed by straight-line sliding and jumping captures. First to reduce opponent to 1 piece wins.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-064",
+      "source": "detailed.md",
+      "description": "**Board Topology**: Uncheckered $8 \\times 8$ grid (64 squares) featuring 16 Castle Safe Squares (`X`) including 4 corners, 8 ring sanctuaries, and central $2 \\times 2$ **Keep** (`d4, e4, d5, e5`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-065",
+      "source": "detailed.md",
+      "description": "**Pieces & Randomizer**: 4 pieces per player; 4 cowries (1, 2, 3, 4, 8). Rolls 1, 4, 8 grant bonus throws accumulated in pool until 2 or 3 is rolled.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-066",
+      "source": "detailed.md",
+      "description": "**Twin (*Jodi*) Stacking**: Landing on friendly piece merges them into a Twin moving as a single unit. Single pieces cannot capture Twins; only enemy Twins can capture Twins.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-067",
+      "source": "detailed.md",
+      "description": "**Bear-off**: Spend an accumulated roll of 1 per piece from the Keep. First to bear off all 4 pieces wins.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-068",
+      "source": "detailed.md",
+      "description": "**Board Topology**: 4 parallel rows of 7 pits (28 pits total) plus 2 storage pits (*Kasi*). 112 seeds (4 per pit).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-069",
+      "source": "detailed.md",
+      "description": "**Sowing & Capture**: 4-tier boustrophedon relay sowing; landing before an empty pit captures the pit directly opposite. Accumulating 4 seeds converts to a *Pasu* (Sacred Cow) claimed by the row owner.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-070",
+      "source": "detailed.md",
+      "description": "**Board Topology**: 42-square serpentine track (7 segments of 6 squares; 1st & 6th marked with `X`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-071",
+      "source": "detailed.md",
+      "description": "**Teams & Pieces**: Team A vs. Team B (4–16 players); 8 Pawns + 1 King per team (18 total).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-072",
+      "source": "detailed.md",
+      "description": "**Dice**: 5 cowries (1–4, 5 = 10 + bonus, 1 = 1 + bonus, 0 = bust cancelling all accumulated throws).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-073",
+      "source": "detailed.md",
+      "description": "**Bodyguards & King-Kill**: Pawns on King act as bodyguards. Capturing unprotected King wipes all active team pieces back to reserve. King capturing enemy King wipes even finished pieces.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-074",
+      "source": "detailed.md",
+      "description": "**Blood-Gate**: Must make at least 1 capture before entering opponent's final home segment.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-075",
+      "source": "detailed.md",
+      "description": "**Board Topology**: Central $5 \\times 5$ Alquerque grid + 2 triangular wings (37 nodes, 72 edges).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-076",
+      "source": "detailed.md",
+      "description": "**Pieces & Setup**: 16 Light vs. 16 Dark; only center node vacant at setup.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-077",
+      "source": "detailed.md",
+      "description": "**Combat**: Step moves along lines; mandatory straight-line jumping captures and mandatory multi-jumps.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-078",
+      "source": "detailed.md",
+      "description": "**Anti-Stall**: 30 plies without capture awards win to piece-lead player.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-079",
+      "source": "detailed.md",
+      "description": "**Boards**: $3 \\times 3$ (Siru Kattam, 3 pieces) or $4 \\times 4$ (Periya Kattam, 4 pieces).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-080",
+      "source": "detailed.md",
+      "description": "**Two Phases**: Drop Phase (alternate placing pieces) $\\to$ Shift Phase (slide along lines to adjacent empty intersection). Eliminates draws.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-081",
+      "source": "detailed.md",
+      "description": "**Board Topology**: 5-tier stepped pyramid mimicking temple spire (*Vimana*); 5 chariot tokens per player; 6 cowrie shells.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-082",
+      "source": "detailed.md",
+      "description": "**Ascension**: Circle each tier before earning right to ascend via portal squares.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-083",
+      "source": "detailed.md",
+      "description": "**Board Topology**: 2 rows of 12 points (24 points); 15 counters per player; 2 cubical stone dice (1–6).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-084",
+      "source": "detailed.md",
+      "description": "**Mechanics**: Contrary directional race, hitting lone *blotts* to bar, bearing off.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-085",
+      "source": "detailed.md",
+      "description": "**Board Architecture**: $8 \\times 9$ grid (72 squares). Vaikuntha at `Square 68`. 10 virtue ladders, 10 vice snakes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-086",
+      "source": "detailed.md",
+      "description": "**Cosmic Overshoot**: Rolling past 68 advances into upper celestial planes (`Squares 69–72`), where pride snakes on `70, 71, 72` plunge players back down.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-087",
+      "source": "detailed.md",
+      "description": "**Board Architecture**: 84 cells in cosmic man silhouette; traversing 14 *Gunasthanas* to *Siddhashila*.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-088",
+      "source": "detailed.md",
+      "description": "**Board Architecture**: 360-station celestial chart traversing *Nasut*, *Malakut*, *Jabarut* to *Fana/Baqa*.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-089",
+      "source": "detailed.md",
+      "description": "**Metal Shaders**: `ElloraBasalt.metal` (volcanic rock), `ShoreTempleGranite.metal` (wind-weathered granite).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-090",
+      "source": "detailed.md",
+      "description": "**AI Heuristics**: Alpha-Beta with Transposition Tables for `Solah Seedhi` and `Kattam Vilayattu`; Expectiminimax for `Tablan` and `Ellora Nard`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-091",
+      "source": "detailed.md",
+      "description": "**Dual-Device P2P**: MultipeerConnectivity integration in `boardless_p2p_tabletop_platform` (`RoomBoard`).",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

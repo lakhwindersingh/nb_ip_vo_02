@@ -43,11 +43,22 @@ public struct PasaCowrieCharkoniBoard: View {
                             height: cell
                         ).insetBy(dx: 0.55, dy: 0.55)
                         let isCenter = (8..<11).contains(boardCell.row) && (8..<11).contains(boardCell.column)
-                        context.fill(Path(rect), with: .color(cellFill(isCenter: isCenter, isDark: isDark)))
+                        let isAlternate = (boardCell.row + boardCell.column).isMultiple(of: 2)
+                        context.fill(Path(rect), with: .color(cellFill(isCenter: isCenter, isAlternate: isAlternate, isDark: isDark)))
                         context.stroke(Path(rect), with: .color(line.opacity(highContrast ? 1 : 0.78)), lineWidth: highContrast ? 1.25 : 0.8)
                     }
                     let centerRect = CGRect(x: 8 * cell, y: 8 * cell, width: 3 * cell, height: 3 * cell).insetBy(dx: 0.6, dy: 0.6)
-                    context.stroke(Path(centerRect), with: .color(accent), lineWidth: highContrast ? 2.4 : 1.6)
+                    context.stroke(Path(roundedRect: centerRect, cornerRadius: cell * 0.18), with: .color(accent), lineWidth: highContrast ? 2.4 : 1.6)
+                    let gharInset = centerRect.insetBy(dx: cell * 0.27, dy: cell * 0.27)
+                    var gharDiamond = Path()
+                    gharDiamond.move(to: CGPoint(x: gharInset.midX, y: gharInset.minY))
+                    gharDiamond.addLine(to: CGPoint(x: gharInset.maxX, y: gharInset.midY))
+                    gharDiamond.addLine(to: CGPoint(x: gharInset.midX, y: gharInset.maxY))
+                    gharDiamond.addLine(to: CGPoint(x: gharInset.minX, y: gharInset.midY))
+                    gharDiamond.closeSubpath()
+                    context.stroke(gharDiamond, with: .color(accent.opacity(highContrast ? 0.72 : 0.48)), lineWidth: highContrast ? 1.5 : 1)
+                    let outerFrame = CGRect(origin: .zero, size: canvasSize).insetBy(dx: 2, dy: 2)
+                    context.stroke(Path(roundedRect: outerFrame, cornerRadius: cell * 0.65), with: .color(line.opacity(highContrast ? 0.92 : 0.55)), lineWidth: highContrast ? 2 : 1.1)
                     for seat in 0..<4 {
                         for square in safeSquares {
                             guard let marker = CharkoniBoardGeometry.trackCell(position: square, seat: seat) else { continue }
@@ -77,7 +88,12 @@ public struct PasaCowrieCharkoniBoard: View {
                     ForEach(positions[seat].indices, id: \.self) { pieceIndex in
                         let position = positions[seat][pieceIndex]
                         let point = pegPoint(position: position, seat: seat, pieceIndex: pieceIndex, count: positions[seat].count, size: side)
-                        PasaCowrieTopDownPeg(label: seatLabel(seat), tint: seatColor(seat), size: min(cellSide * 1.35, 29))
+                        PasaCowrieTopDownPeg(
+                            label: seatLabel(seat),
+                            tint: seatColor(seat),
+                            size: min(cellSide * 1.35, 29),
+                            assetName: seatAssetName(seat)
+                        )
                             .position(point)
                             .accessibilityHidden(true)
                     }
@@ -116,14 +132,19 @@ public struct PasaCowrieCharkoniBoard: View {
         [PasaCowrieDesignTokens.accentGold, Color(red: 0.80, green: 0.20, blue: 0.24), PasaCowrieDesignTokens.accentBrandLight, Color(red: 0.10, green: 0.52, blue: 0.32)][seat % 4]
     }
 
-    private func cellFill(isCenter: Bool, isDark: Bool) -> Color {
+    private func seatAssetName(_ seat: Int) -> String {
+        "InGame_CharkoniPawn_" + ["Amber", "Ruby", "Sapphire", "Emerald"][seat % 4]
+    }
+
+    private func cellFill(isCenter: Bool, isAlternate: Bool, isDark: Bool) -> Color {
+        let variation: Double = isAlternate ? 1 : 0.72
         switch activeTheme {
         case .marble:
-            return (isCenter ? PasaCowrieDesignTokens.accentGold : Color.white).opacity(isDark ? (isCenter ? 0.17 : 0.10) : (isCenter ? 0.24 : 0.17))
+            return (isCenter ? PasaCowrieDesignTokens.accentGold : Color.white).opacity((isDark ? (isCenter ? 0.17 : 0.10) : (isCenter ? 0.24 : 0.17)) * (isCenter ? 1 : variation))
         case .sandalwood:
-            return (isCenter ? Color(red: 0.84, green: 0.48, blue: 0.13) : Color(red: 0.53, green: 0.30, blue: 0.13)).opacity(isDark ? (isCenter ? 0.25 : 0.16) : (isCenter ? 0.28 : 0.20))
+            return (isCenter ? Color(red: 0.84, green: 0.48, blue: 0.13) : Color(red: 0.53, green: 0.30, blue: 0.13)).opacity((isDark ? (isCenter ? 0.25 : 0.16) : (isCenter ? 0.28 : 0.20)) * (isCenter ? 1 : variation))
         case .jade:
-            return (isCenter ? Color(red: 0.89, green: 0.31, blue: 0.35) : Color(red: 0.16, green: 0.55, blue: 0.40)).opacity(isDark ? (isCenter ? 0.24 : 0.17) : (isCenter ? 0.23 : 0.15))
+            return (isCenter ? Color(red: 0.89, green: 0.31, blue: 0.35) : Color(red: 0.16, green: 0.55, blue: 0.40)).opacity((isDark ? (isCenter ? 0.24 : 0.17) : (isCenter ? 0.23 : 0.15)) * (isCenter ? 1 : variation))
         }
     }
 }

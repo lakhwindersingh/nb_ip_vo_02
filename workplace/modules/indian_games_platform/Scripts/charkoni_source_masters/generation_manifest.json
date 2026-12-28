@@ -1,0 +1,19 @@
+{
+  "provider": "Comfy Cloud",
+  "model": "FLUX.2 Klein 4B",
+  "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+  "prompt": "Single premium Indian heritage race-game pawn medallion, perfectly top-down orthographic view, one centered circular coin filling most of the square frame. The center has a bold, symmetrical four-petal lotus rosette in raised bas-relief with four tiny engraved dots, surrounded by a finely ridged concentric rim. Antique gold metal, crisp restrained hand engraving, crafted collectible game token, straight overhead with no perspective or tilt. Isolated on a perfectly flat vivid magenta background, no cast shadow.",
+  "negative_prompt": "letters, text, words, numbers, watermark, extra objects, multiple coins, stacked coins, angled view, perspective, side view, oval, cropped coin, cast shadow, textured background, gradients, blurry details, cluttered engraving",
+  "seed": 2812261201,
+  "source_master_sha256": "ac0c489814351e08b0bbee6d55b9f0ac1a3657ee7f1441955e34ef20036d37b4",
+  "seat_colorways": [
+    "Amber",
+    "Ruby",
+    "Sapphire",
+    "Emerald"
+  ],
+  "appearances": [
+    "Light",
+    "Dark"
+  ]
+}

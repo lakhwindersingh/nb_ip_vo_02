@@ -169,6 +169,14 @@ public struct ChakraPatraStandardCardFaceView: View {
         ZStack {
             cardShape.fill(isFaceUp ? facePaperColor : Color(red: 0.07, green: 0.10, blue: 0.16))
             if isFaceUp {
+                Image("ChakraPatraCardFaceFrame")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size, height: size * 1.32)
+                    .clipShape(cardShape)
+                    .opacity(colorSchemeContrast == .increased ? 0.06 : 0.18)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 VStack(spacing: 0) {
                     HStack(alignment: .top, spacing: 1) {
                         cornerIndex(upsideDown: false)

@@ -400,7 +400,7 @@ struct PasaCowrieRulesHistoryView: View {
                             Spacer()
                             Picker("Tier", selection: $access.entitlement) {
                                 Text("Free (3/day)").tag(EntitlementTier.free)
-                                Text("Pro (All 20)").tag(EntitlementTier.pro)
+                                Text("Pro (All 23)").tag(EntitlementTier.pro)
                             }
                             .pickerStyle(.segmented)
                             .frame(maxWidth: 190)

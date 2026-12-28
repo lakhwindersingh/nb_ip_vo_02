@@ -55,6 +55,24 @@ public struct PasaCowrieGameHostView: View {
 
                 Group {
                     switch entry.id {
+                    case "chaupar_team":
+                        ChauparTeamBoardView(entry: entry, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                    case "siru_kattam":
+                        SiruKattamBoardView(entry: entry, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
+                    case "panch_kone_solitaire":
+                        PanchKoneSolitaireBoardView(entry: entry, onNewGame: startNewGame) { won, secs in
+                            handleMatchCompletion(won: won, elapsedSeconds: secs)
+                        }
+                        .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
+
                     case "chaturanga":
                         ChaturangaBoardView(entry: entry, spec: IndianGamesLibrary.board8x8Spec(for: entry.id, level: level, seed: puzzleSeed), level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
                             handleMatchCompletion(won: won, elapsedSeconds: secs)
@@ -1301,96 +1319,12 @@ public struct CowrieRaceBoardView: View {
         }
     }
 
-    private func crossTrackPoint(step: Int, in size: CGSize) -> CGPoint {
-        let clamped = max(1, min(spec.trackLength, step))
-        let frac = Double(clamped - 1) / Double(max(1, spec.trackLength - 1))
-        let angle = frac * 2.0 * Double.pi - Double.pi / 2.0
-        // Cruciform path radius modulation for 4-arm Charkoni silhouette
-        let arm = 0.24 + 0.16 * pow(abs(cos(2.0 * angle)), 1.5)
-        return CGPoint(
-            x: size.width * (0.5 + arm * cos(angle)),
-            y: size.height * (0.5 + arm * sin(angle))
-        )
-    }
-
     private var cruciformRaceBoard: some View {
-        GeometryReader { geo in
-            let size = geo.size
-            ZStack {
-                Canvas { ctx, canvasSize in
-                    let scale = min(canvasSize.width, canvasSize.height) / 390
-                    let isDark = colorScheme == .dark
-                    let groove = isDark ? Color.black.opacity(0.42) : Color.white.opacity(0.42)
-                    let lineColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
-                    let accentColor = activeTheme.inlayAccentColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
-                    let dash = StrokeStyle(lineWidth: 1.65 * scale, lineCap: .round, dash: [5 * scale, 4 * scale])
-                    var track = Path()
-                    for s in 1...spec.trackLength {
-                        let pt = crossTrackPoint(step: s, in: canvasSize)
-                        if s == 1 { track.move(to: pt) } else { track.addLine(to: pt) }
-                    }
-                    ctx.stroke(track, with: .color(groove), style: StrokeStyle(lineWidth: 2.6 * scale, lineCap: .round, dash: [5 * scale, 4 * scale]))
-                    ctx.stroke(track, with: .color(lineColor), style: dash)
-
-                    for s in 1...spec.trackLength {
-                        let pt = crossTrackPoint(step: s, in: canvasSize)
-                        let isSafe = spec.safeSquares.contains(s)
-                        let r: CGFloat = (isSafe ? 9.5 : 4.5) * scale
-                        let rect = CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)
-                        if isSafe {
-                            ctx.fill(Path(ellipseIn: rect), with: .color(accentColor.opacity(0.28)))
-                            ctx.stroke(Path(ellipseIn: rect), with: .color(accentColor), style: StrokeStyle(lineWidth: 1.35 * scale, dash: [2.5 * scale, 2 * scale]))
-                        } else {
-                            ctx.fill(Path(ellipseIn: rect), with: .color(lineColor.opacity(0.70)))
-                        }
-                    }
-                    // Central Charkoni sanctuary
-                    let sanctuarySize = min(canvasSize.width, canvasSize.height) * 0.154
-                    let cRect = CGRect(x: canvasSize.width * 0.5 - sanctuarySize * 0.5, y: canvasSize.height * 0.5 - sanctuarySize * 0.5, width: sanctuarySize, height: sanctuarySize)
-                    ctx.stroke(Path(roundedRect: cRect, cornerRadius: sanctuarySize * 0.16), with: .color(accentColor), style: StrokeStyle(lineWidth: 1.6 * scale, dash: [4 * scale, 3 * scale]))
-                }
-                .drawingGroup(opaque: false)
-                Text("Charkoni")
-                    .font(.system(size: max(8, min(size.width, size.height) * 0.026), weight: .semibold))
-                    .foregroundStyle(PasaCowrieDesignTokens.accentGold.opacity(0.85))
-
-                ForEach(aiPositions.indices, id: \.self) { pieceIndex in
-                    let position = aiPositions[pieceIndex]
-                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
-                    let pieceOffset = (CGFloat(pieceIndex) - CGFloat(aiPositions.count - 1) / 2) * pegSize * 0.32
-                    if entry.id == "pachisi" && position == 0 {
-                        PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
-                            .position(x: size.width * 0.5 + pegSize * 0.55 + pieceOffset, y: size.height * 0.5 + pieceOffset)
-                            .allowsHitTesting(false)
-                    } else if position > 0 {
-                        let pt = crossTrackPoint(step: position, in: size)
-                        PasaCowrieTopDownPeg(label: "A", tint: PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
-                            .position(x: pt.x + pegSize * 0.12 + pieceOffset, y: pt.y + pegSize * 0.12 + pieceOffset)
-                            .animation(.spring(response: 0.35, dampingFraction: 0.78), value: aiPositions)
-                    }
-                }
-                ForEach(playerPositions.indices, id: \.self) { pieceIndex in
-                    let position = playerPositions[pieceIndex]
-                    let pegSize = min(76, max(24, min(size.width, size.height) * 0.12))
-                    let pieceOffset = (CGFloat(pieceIndex) - CGFloat(playerPositions.count - 1) / 2) * pegSize * 0.32
-                    if entry.id == "pachisi" && position == 0 {
-                        PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
-                            .position(x: size.width * 0.5 - pegSize * 0.55 + pieceOffset, y: size.height * 0.5 + pieceOffset)
-                            .allowsHitTesting(false)
-                    } else if position > 0 {
-                        let pt = crossTrackPoint(step: position, in: size)
-                        PasaCowrieTopDownPeg(label: "Y", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
-                            .position(x: pt.x - pegSize * 0.08 + pieceOffset, y: pt.y - pegSize * 0.08 + pieceOffset)
-                            .animation(.spring(response: 0.35, dampingFraction: 0.78), value: playerPositions)
-                    }
-                }
-            }
-        }
-        .vargaResponsiveBoard(maxWidth: 620)
-        .padding(8).varga3DBoard().padding(.horizontal, 6)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(entry.name) race board")
-        .accessibilityValue("Your furthest pawn is at square \(playerPos) of \(spec.trackLength); opponent's furthest pawn is at square \(aiPos). Last throw: \(lastRoll).")
+        PasaCowrieCharkoniBoard(
+            positions: [playerPositions, [], aiPositions, []],
+            safeSquares: spec.safeSquares,
+            title: "\(entry.name) four-arm Charkoni board. Your furthest pawn is at square \(playerPos) of \(spec.trackLength); the opponent's furthest pawn is at square \(aiPos). Last throw: \(lastRoll)."
+        )
     }
 
     private func throwRaceDice() -> (step: Int, label: String, bonus: Bool, cowrieFaces: [Bool]?) {

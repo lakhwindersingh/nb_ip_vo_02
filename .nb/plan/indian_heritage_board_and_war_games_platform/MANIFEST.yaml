@@ -1,8 +1,31 @@
+schema_version: '3.0'
 plan_id: indian_heritage_board_and_war_games_platform
+plan_name: Indian Heritage Board & War Games Platform (Varga)
 name: Indian Heritage Board & War Games Platform (Varga)
 version: 1.0.0
+layer: 1
+status: SPECIFICATION
 plan_type: layered_domain_plan
 capability_rating: Domain
+maturity:
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.0.0
+  detailed: 1.0.0
+  readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
 - plan_id: master_neutron_binary_look_and_feel_standard
@@ -50,7 +73,9 @@ plan_dag:
   - plan_id: master_cross_platform_voice_ui_design_system
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
-  successors: []
+  successors:
+  - arbigent_physical_device_testing_platform
+  - ultra_rare_indian_games_platform
   emits:
     capabilities:
     - asymmetric_tiger_goat_crow_hunt_engine

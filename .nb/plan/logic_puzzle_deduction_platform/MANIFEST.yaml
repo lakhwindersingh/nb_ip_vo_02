@@ -1,8 +1,16 @@
+schema_version: '3.0'
 plan_id: logic_puzzle_deduction_platform
+plan_name: No-Guessing Logic Puzzle Discovery, Rules & AI-Guided Gameplay Platform
 name: No-Guessing Logic Puzzle Discovery, Rules & AI-Guided Gameplay Platform
 version: 1.2.0
+layer: 1
+status: SPECIFICATION
 plan_type: layered_domain_plan
 capability_rating: Domain
+file_versions:
+  concise: 1.2.0
+  detailed: 1.2.0
+  readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
 - plan_id: master_siri_ai_app_intents_foundation

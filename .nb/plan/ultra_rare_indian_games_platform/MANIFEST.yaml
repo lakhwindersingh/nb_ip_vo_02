@@ -1,0 +1,103 @@
+schema_version: '3.0'
+plan_id: ultra_rare_indian_games_platform
+plan_name: Ultra-Rare Indian Heritage Board Games Platform (PasaCowrie Expansion)
+name: Ultra-Rare Indian Heritage Board Games Platform (PasaCowrie Expansion)
+version: 1.0.0
+layer: 2
+status: SPECIFICATION
+plan_type: layered_domain_plan
+capability_rating: Domain
+maturity:
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.0.0
+  detailed: 1.0.0
+  readme: 1.0.0
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain expansion plan for PasaCowrie and RoomBoard
+  (by Neutron Binary), reconstructing 13 ultra-rare, temple-carved, archaeological,
+  and regional Indian board games from stone petroglyphs, temple flagstones (Ellora,
+  Mahabalipuram, Hoysala, Kolhapur), and community manuscripts. Features complete
+  GDDs and deterministic Swift state engines for Tablan (4x12 grid with binary stick
+  dice), Solah Seedhi (37-node tactical war graph), Ashtapada (8x8 uncheckered twin-stacking
+  spiral race), Pancha Keliya (31-space serpent track), Dadu (42-square Bohra team
+  race with king-kill wipe), Nakshatra Vilayattu (pentagram star solitaire & duel),
+  Kattam Vilayattu (zero-draw dynamic alignment), Panchi Vimana (5-tier stepped pyramid),
+  Early Indian Nard Backgammon, and 3 Sectarian Cosmic Boards of Gyan Chaupar (Vaishnava
+  72-cell, Jain 84-cell Lokapurusha, Sufi 360-station). Includes Metal procedural
+  basalt/granite shaders and single-player offline heuristic AI. '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, Rule Reconstructions & Asset Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/indian_games_platform/)
+key_capabilities:
+- tablan_boustrophedon_race_engine
+- pancha_keliya_bent_track_race_engine
+- nakshatra_vilayattu_pentagram_star_engine
+- classical_ashtapada_twin_stacking_engine
+- four_row_mahabalipuram_pallanguzhi_engine
+- dadu_bohra_team_race_and_king_reset_engine
+- solah_seedhi_37_node_war_game_engine
+- kattam_vilayattu_dynamic_shift_alignment_engine
+- panchi_vimana_stepped_pyramid_engine
+- ellora_cave_nard_backgammon_engine
+- sectarian_gyan_chaupar_cosmic_overshoot_engine
+- procedural_stone_basalt_granite_metal_shaders
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - indian_heritage_board_and_war_games_platform
+  - boardless_p2p_tabletop_platform
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: boardless_p2p_tabletop_platform
+  - plan_id: indian_heritage_board_and_war_games_platform
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  successors: []
+  emits:
+    capabilities:
+    - classical_ashtapada_twin_stacking_engine
+    - dadu_bohra_team_race_and_king_reset_engine
+    - ellora_cave_nard_backgammon_engine
+    - four_row_mahabalipuram_pallanguzhi_engine
+    - kattam_vilayattu_dynamic_shift_alignment_engine
+    - nakshatra_vilayattu_pentagram_star_engine
+    - pancha_keliya_bent_track_race_engine
+    - panchi_vimana_stepped_pyramid_engine
+    - procedural_stone_basalt_granite_metal_shaders
+    - sectarian_gyan_chaupar_cosmic_overshoot_engine
+    - solah_seedhi_37_node_war_game_engine
+    - tablan_boustrophedon_race_engine
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

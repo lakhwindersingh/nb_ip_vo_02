@@ -20,6 +20,10 @@ semantic_parity:
     handover_parity: 0.99
     doc_parity: 0.99
     supply_chain_parity: 1.0
+file_versions:
+  concise: 2.0.0
+  detailed: 2.0.0
+  readme: 1.0.0
 dependencies:
   requires: []
   enables: []
@@ -27,12 +31,14 @@ plan_dag:
   layer: 0
   predecessors: []
   successors:
+  - arbigent_physical_device_testing_platform
   - boardless_p2p_tabletop_platform
   - crossword_and_word_hunt_platform
   - indian_circular_card_games_platform
   - indian_heritage_board_and_war_games_platform
   - progressive_maze_games_platform
   - tactile_knot_and_mechanical_puzzle_platform
+  - ultra_rare_indian_games_platform
   emits:
     capabilities:
     - 1_5s_startup_splash_screen_with_hero_banner_subtle_attribution

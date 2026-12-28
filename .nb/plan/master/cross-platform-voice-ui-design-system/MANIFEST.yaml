@@ -20,6 +20,10 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 1.0
+file_versions:
+  concise: 1.1.0
+  detailed: 1.1.0
+  readme: 1.0.0
 dependencies:
   requires: []
   enables:

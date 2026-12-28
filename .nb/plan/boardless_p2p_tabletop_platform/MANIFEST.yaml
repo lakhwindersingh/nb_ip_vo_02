@@ -73,7 +73,9 @@ plan_dag:
   - plan_id: master_cross_platform_voice_ui_design_system
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
-  successors: []
+  successors:
+  - arbigent_physical_device_testing_platform
+  - ultra_rare_indian_games_platform
   emits:
     capabilities:
     - comfy_cloud_3d_tabletop_assets

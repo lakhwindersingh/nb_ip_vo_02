@@ -1,0 +1,91 @@
+schema_version: '3.0'
+plan_id: arbigent_physical_device_testing_platform
+plan_name: Arbigent Physical iOS Device AI Testing Platform
+name: Arbigent Physical iOS Device AI Testing Platform
+version: 1.0.0
+layer: 2
+status: SPECIFICATION
+plan_type: layered_domain_plan
+capability_rating: Domain
+maturity:
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.0.0
+  detailed: 1.0.0
+  readme: 1.0.0
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain testing plan for autonomous black-box
+  UI testing across physical iPhone and physical iPad hardware using Arbigent (takahirom/arbigent),
+  Maestro iOS drivers, and multimodal vision LLMs (Gemini 2.0 Flash / GPT-4o). Encompasses
+  cold launch smoke suites, candidate notes/gesture testing for Udokus and Knotas,
+  classical card/board rule enforcement for ChakraPatra and PasaCowrie, StoreKit 2
+  paywall and legal link audits for LexiconForge, and synchronized dual-device MultipeerConnectivity
+  testing for RoomBoard P2P tabletop multiplayer, producing annotated step logs, failure
+  videos, and WCAG AAA contrast verifications. '
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts & Testing Schemas (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, Device Scripts, Scenarios & Reports (user/plans/arbigent_scenarios/)
+key_capabilities:
+- arbigent_cli_and_maestro_wda_orchestrator
+- vision_llm_screenshot_reasoning_loop
+- iphone_handheld_ergonomics_test_suite
+- ipad_split_view_and_tablet_scaling_test_suite
+- multipeer_connectivity_dual_device_p2p_testing
+- storekit_paywall_and_quota_gate_verification
+- wcag_aaa_contrast_and_dynamic_type_audit
+- automated_video_and_annotated_screen_evidence_capture
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - indian_heritage_board_and_war_games_platform
+  - boardless_p2p_tabletop_platform
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: boardless_p2p_tabletop_platform
+  - plan_id: indian_heritage_board_and_war_games_platform
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  successors: []
+  emits:
+    capabilities:
+    - arbigent_cli_and_maestro_wda_orchestrator
+    - automated_video_and_annotated_screen_evidence_capture
+    - ipad_split_view_and_tablet_scaling_test_suite
+    - iphone_handheld_ergonomics_test_suite
+    - multipeer_connectivity_dual_device_p2p_testing
+    - storekit_paywall_and_quota_gate_verification
+    - vision_llm_screenshot_reasoning_loop
+    - wcag_aaa_contrast_and_dynamic_type_audit
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

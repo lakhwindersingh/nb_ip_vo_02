@@ -3,9 +3,10 @@ import Testing
 @testable import IndianGamesKit
 @testable import IndianGamesUI
 
-@Test func all20IndianGamesCatalogAndSpecs() {
+@Test func allIndianGamesCatalogAndSpecs() {
     let catalog = IndianCatalog.shared
-    #expect(catalog.entries.count == 20)
+    #expect(catalog.entries.count == 23)
+    #expect(Set(catalog.entries.map(\.id)).count == catalog.entries.count)
     for entry in catalog.entries {
         #expect(!entry.historicalEvidence.isEmpty)
         #expect(!entry.ambiguityResolution.isEmpty)
@@ -25,9 +26,16 @@ import Testing
             case "pachisi", "chaupar", "dayakattai", "gyan_chauper":
                 let spec = IndianGamesLibrary.raceSpec(for: entry.id, level: level, seed: 42)
                 #expect(spec.trackLength >= 36)
+            case "chaupar_team":
+                #expect(ChauparTeamState().positions.count == 4)
             case "pallanguzhi", "carrom_strike":
                 let spec = IndianGamesLibrary.mancalaCarromSpec(for: entry.id, level: level, seed: 42)
                 #expect(spec.initialPits.count == 14)
+            case "siru_kattam":
+                #expect(SiruKattamState().reserves == [3, 3])
+            case "panch_kone_solitaire":
+                #expect(PanchKoneSolitaireEngine.initialMask().nonzeroBitCount == 9)
+                #expect(PanchKoneSolitaireEngine.isSolvable(PanchKoneSolitaireEngine.initialMask()))
             default:
                 let spec = IndianGamesLibrary.graphWarSpec(for: entry.id, level: level, seed: 42)
                 #expect(!spec.nodes.isEmpty && !spec.edges.isEmpty)
@@ -39,6 +47,100 @@ import Testing
             }
         }
     }
+}
+
+@Test func charkoniBoardHasFourThreeByEightArmsAndUniqueTrackCells() {
+    #expect(CharkoniBoardGeometry.dimension == 19)
+    #expect(CharkoniBoardGeometry.cells.count == 105)
+    let cells = (1...68).compactMap { CharkoniBoardGeometry.trackCell(position: $0) }
+    #expect(cells.count == 68)
+    #expect(Set(cells).count == 68)
+    #expect(cells.allSatisfy(CharkoniBoardGeometry.cells.contains))
+    #expect(CharkoniBoardGeometry.trackCell(position: 1, seat: 0) != CharkoniBoardGeometry.trackCell(position: 1, seat: 2))
+}
+
+@Test func chauparTeamSupportsSplitDiceCapturesAndFinishRestrictions() {
+    var game = ChauparTeamState()
+    let rolled = game.roll([1, 2, 6])
+    #expect(rolled)
+    #expect(game.availableSteps == [1, 2, 3, 6, 7, 8, 9])
+    let moved = game.move(pieceIndex: 0, using: 3)
+    #expect(moved)
+    #expect(game.positions[0][0] == 9)
+    #expect(game.remainingDice == [6])
+    let invalidRoll = game.roll([1, 2, 3])
+    #expect(!invalidRoll)
+
+    var capture = ChauparTeamState()
+    capture.positions[0] = [5, 6, 23, 24]
+    capture.positions[1] = [57, 57, 23, 24]
+    let captureRolled = capture.roll([1, 2, 6])
+    #expect(captureRolled)
+    #expect(capture.legalSteps(for: 0).contains(1))
+    let captureMoved = capture.move(pieceIndex: 0, using: 1)
+    #expect(captureMoved)
+    #expect(capture.positions[1][0] == 0 && capture.positions[1][1] == 0)
+    #expect(capture.capturedBySeat[0])
+
+    var protectedStack = ChauparTeamState()
+    protectedStack.positions[0] = [5, 7, 23, 24]
+    protectedStack.positions[1] = [57, 57, 23, 24]
+    let protectedRoll = protectedStack.roll([1, 2, 6])
+    #expect(protectedRoll)
+    #expect(!protectedStack.legalSteps(for: 0).contains(1))
+
+    var movingStack = ChauparTeamState()
+    movingStack.positions[0] = [5, 5, 23, 24]
+    let stackRoll = movingStack.roll([1, 2, 6])
+    #expect(stackRoll)
+    let stackMoved = movingStack.move(pieceIndex: 0, using: 1)
+    #expect(stackMoved)
+    #expect(movingStack.positions[0][0] == 6 && movingStack.positions[0][1] == 6)
+
+    var finish = ChauparTeamState()
+    finish.positions[0] = [67, 68, 68, 68]
+    finish.positions[2] = [65, 68, 68, 68]
+    finish.capturedBySeat[2] = true
+    finish.currentSeat = 2
+    let finishRolled = finish.roll([1, 2, 5])
+    #expect(finishRolled)
+    #expect(!finish.legalSteps(for: 0).contains(3))
+}
+
+@Test func siruKattamPlacementSlidingWinAndIllegalMoves() {
+    var game = SiruKattamState()
+    let firstPlacement = game.play(from: nil, to: 0)
+    let secondPlacement = game.play(from: nil, to: 3)
+    let thirdPlacement = game.play(from: nil, to: 1)
+    let fourthPlacement = game.play(from: nil, to: 4)
+    let winningPlacement = game.play(from: nil, to: 2)
+    #expect(firstPlacement && secondPlacement && thirdPlacement && fourthPlacement && winningPlacement)
+    #expect(game.winner == 0)
+    let rejectedPlacement = game.play(from: nil, to: 5)
+    #expect(!rejectedPlacement)
+
+    var sliding = SiruKattamState()
+    sliding.owners = [1, 0, 2, 0, 1, 0, 0, 2, 1]
+    sliding.reserves = [0, 0]
+    sliding.currentPlayer = 0
+    sliding.positionHistory = [SiruKattamState.positionKey(sliding.owners, currentPlayer: 0)]
+    let rejectedSlide = sliding.play(from: 0, to: 8)
+    #expect(!rejectedSlide)
+    #expect(sliding.owners[0] == 1 && sliding.owners[8] == 1)
+}
+
+@Test func panchKoneInitialPositionIsSolverVerifiedAndEveryJumpRemovesOnePeg() {
+    let mask = PanchKoneSolitaireEngine.initialMask()
+    #expect((0..<10).contains(PanchKoneSolitaireEngine.startingEmptyNode))
+    #expect(mask.nonzeroBitCount == 9)
+    #expect(PanchKoneSolitaireEngine.isSolvable(mask))
+    guard let move = PanchKoneSolitaireEngine.legalMoves(mask: mask).first,
+          let next = PanchKoneSolitaireEngine.applying(move, to: mask) else {
+        Issue.record("Solver-verified Panch Kone start must have a legal jump.")
+        return
+    }
+    #expect(next.nonzeroBitCount == 8)
+    #expect(PanchKoneSolitaireEngine.applying(move, to: next) == nil)
 }
 
 @Test func freePlayQuotaPersistsPerGameAndDate() {

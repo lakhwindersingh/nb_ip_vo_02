@@ -5,9 +5,9 @@ version: 1.0.0
 status: planned
 owner: percipience-domain-apps
 maturity:
-  stage: IMPLEMENTATION_READY
-  implementation_status: production_runtime
-  test_coverage: 100
+  stage: SPECIFICATION
+  implementation_status: planned
+  test_coverage: 0
   production_ready: false
 semantic_parity:
   composite_score: 0.99
@@ -33,7 +33,7 @@ plan_dag:
   - plan_id: master_cross_platform_voice_ui_design_system
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
-  successors: []
+  successors: [arbigent_physical_device_testing_platform, ultra_rare_indian_games_platform]
   emits:
     capabilities: [asymmetric_tiger_goat_crow_hunt_engine, chaturanga_and_ashtapada_strategy_engine, comfy_cloud_indian_heritage_3d_assets, cowrie_race_mancala_and_karma_engine, historical_evidence_and_rule_reconstruction_ledger, indian_board_and_war_games_catalog, indian_war_games_leap_capture_engine, minimax_alpha_beta_ai_opponent_and_10_hint_coach]
     specs: []

@@ -12,6 +12,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - **Preserve:** Game-specific board geometry, piece identity and move affordances, theme selection (`Marble`, `Sandalwood`, `Jade`), rules, and state transitions; scale boards and grids to their available space without changing their logical layouts.
 - **Out of scope:** Changes to game rules, catalogs, or networking. The user-requested extension also audits and improves the Progressive Maze, Tactile Puzzle, Indian Card Games, and Boardless Tabletop packages for accessible controls, device-adaptive presentation, consistent interaction availability, and light/dark board surfaces.
 - **Additional scope:** A per-game, per-difficulty ten-stage Indian-games campaign and responsive sizing refinement, implemented without changing the historical board rules or coordinate systems.
+- **Variant extension:** Add historically distinct, well-specified named Indian-game variants to PasaCowrie as separate catalog entries with independent rules and guides. Include a reusable four-arm 3-by-8 board layout meeting at a central ghar/charkoni for variants whose rules call for it; do not silently replace existing game rules or invent unspecified mechanics.
 
 ### Acceptance Criteria
 - Every playable board game uses a consistent hierarchy for title/timer, score or turn context, board surface, actions, and status/outcome feedback.
@@ -26,6 +27,8 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Chaturanga uses matched piece silhouettes for both sides, with color as the only player/opponent difference and legible light/dark appearance variants.
 - Chaturanga's pieces use polished, top-down coin-style artwork generated with Comfy Cloud, with exactly matched forms across player colors and light/dark variants.
 - Extend the polished coin-style artwork standard to other suitable PasaCowrie game pieces while preserving each game's distinct piece identity and non-piece artwork.
+- Add named variants only when their board setup, turn sequence, capture, and victory rules are sufficiently specified; preserve existing entries and document variants as distinct rulesets.
+- Provide the four-arm 3-by-8 ghar/charkoni board for applicable named variants, with responsive sizing and accessible interactive regions.
 
 # Technical Design
 
@@ -191,3 +194,12 @@ Suitable non-Chaturanga game pieces follow the polished coin-art standard withou
 - Preserve animal identity, player color distinctions, light/dark legibility, and game behavior; keep cowries, seeds, ladders, snakes, boards, and catalog art semantically intact.
 - Reuse existing source artwork or generate only necessary pieces; require explicit authorization before any new paid Comfy Cloud jobs.
 - Validate asset catalog appearance metadata, package tests, simulator build, and diff cleanliness.
+
+### ✓ Step 20: Add named variants and a four-arm race board
+PasaCowrie includes distinct playable Chaupar Team, Siru Kattam, and Panch Kone Solitaire entries; Pachisi and the existing simplified Chaupar show a responsive four-arm 3-by-8 board meeting at a central ghar/charkoni without changing their current rules.
+
+- Add separate catalog IDs, rules, guides, and regression coverage for the user-selected variants; retain the existing entries and their state transitions.
+- Render the 3-by-8 arms, central Charkoni, track cells, and pawn positions for Pachisi and existing Chaupar; use the same board geometry for Chaupar Team.
+- Validate Panch Kone’s selected starting configuration by solver-backed tests; do not claim unsupported historical certainty for reconstructed rules.
+- Reuse vector geometry and existing piece art; do not submit paid Comfy Cloud jobs unless existing materials cannot satisfy a demonstrated need.
+- Run Indian-games tests and an iOS Simulator build; validate catalog uniqueness, rule coverage, and diff cleanliness.

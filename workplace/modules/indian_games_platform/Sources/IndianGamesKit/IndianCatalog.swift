@@ -206,7 +206,7 @@ public extension IndianCatalog {
             strategyTip: "Crows should occupy outer star tips only after securing inner pentagon support."
         ),
 
-        // 3. Chaturanga & Alignment Strategy (3)
+        // 3. Chaturanga & Alignment Strategy (7)
         IndianGameEntry(
             id: "chaturanga", name: "Chaturanga", region: "Gupta Empire (~6th c.)",
             category: .chaturangaAndAlignment, tier: .free,
@@ -247,8 +247,24 @@ public extension IndianCatalog {
             ambiguityResolution: "Home-row 3-in-a-row is excluded from victory so players must advance and contest the center.",
             strategyTip: "Seize the center intersection (1,1) to threaten two winning lines at once."
         ),
+        IndianGameEntry(
+            id: "siru_kattam", name: "Siru Kattam", region: "Tamil Nadu",
+            category: .chaturangaAndAlignment, tier: .free,
+            summary: "Three-piece alignment variant with a placement phase followed by connected moves.",
+            historicalEvidence: "A New Indian Express account describes Kattam Vilayattu as a three-piece game that continues from placement into movement; this entry documents one 3×3 digital variant. Reference: https://www.newindianexpress.com/cities/chennai/2026/Sep/07/the-enduring-charm-of-three-in-a-row .",
+            ambiguityResolution: "Starts empty; each player places three pieces, then slides one piece along a drawn edge; three in a row wins, with threefold repetition treated as a draw.",
+            strategyTip: "Use the center to connect two threats, and track repeated board positions during the sliding phase."
+        ),
+        IndianGameEntry(
+            id: "panch_kone_solitaire", name: "Panch Kone Solitaire", region: "Tamil Nadu",
+            category: .chaturangaAndAlignment, tier: .free,
+            summary: "A five-point-star peg puzzle: jump counters until one remains.",
+            historicalEvidence: "The Centre for Contemporary Folklore and Madras Musings describe Panch Kone/Nakshatra Vilayattu as a single-player star-board game; Kreeda lists a nine-piece set. Surviving local rules vary. References: https://centreforcontemporaryfolklore.org/2025/05/02/traditional-games-of-tamil-nadu , https://madrasmusings.com/vol-32-no-20/lost-leisure-the-mystery-of-the-pink-granite-stone-with-the-game-of-panch-kone-kapaleeshwarar-temple , and https://kreedagames.com/products/kreeda-punch-kone .",
+            ambiguityResolution: "Uses a ten-intersection star graph and nine counters; its two-link jump routes and solver-verified starting point are this app's explicit digital rules, not a claim about the sole historical arrangement.",
+            strategyTip: "Plan jumps that preserve access to both inner and outer star points."
+        ),
 
-        // 4. Cross-Circle Race, Mancala & Karma (6)
+        // 4. Cross-Circle Race, Mancala & Karma (7)
         IndianGameEntry(
             id: "pachisi", name: "Pachisi", region: "North India",
             category: .raceMancalaAndKarma, tier: .free,
@@ -264,6 +280,14 @@ public extension IndianCatalog {
             historicalEvidence: "Two 4-sided stick dice; pawns landing on own pawn form a paired jodi.",
             ambiguityResolution: "Jodi pairs move together and can only be captured by an opposing jodi.",
             strategyTip: "Form a jodi early on your home arm to march safely through enemy territory."
+        ),
+        IndianGameEntry(
+            id: "chaupar_team", name: "Chaupar — Charkoni Teams", region: "India and Pakistan",
+            category: .raceMancalaAndKarma, tier: .paid,
+            summary: "Four players race in two teams on the four-arm Charkoni board with three long dice.",
+            historicalEvidence: "Masters of Games documents the four-player team setup, 6/7/23/24 starting squares, three long dice, split moves, and stack capture; W. Norman Brown's Penn Museum account confirms three long dice. References: https://www.mastersofgames.com/rules/pachisi-rules.htm and https://www.penn.museum/sites/expedition/the-indian-games-of-pachisi-chaupar-and-chausar/ .",
+            ambiguityResolution: "Separate four-seat ruleset: three 1/2/5/6 dice, split movement, no safe castles, stack-based capture immunity, and ordered partner finishing; existing Chaupar remains unchanged.",
+            strategyTip: "Coordinate captures and leave your partner's finish lane available before attempting to bear off."
         ),
         IndianGameEntry(
             id: "dayakattai", name: "Dayakattai", region: "Tamil Nadu",
@@ -510,6 +534,36 @@ public extension IndianCatalog {
                 "Avoid trapping your own pieces in opposite corners without central support."
             ]
         ),
+        "siru_kattam": IndianGameGuide(
+            id: "siru_kattam",
+            historyAndOrigin: "A New Indian Express account describes Kattam Vilayattu as a three-piece game that continues after placement into sliding play. Siru Kattam is presented here as one explicit 3×3 digital variant; regional rules vary. Reference: https://www.newindianexpress.com/cities/chennai/2026/Sep/07/the-enduring-charm-of-three-in-a-row .",
+            howToPlaySteps: [
+                "Setup: The board begins empty. You and the opponent each have three pieces in reserve.",
+                "Placement: Alternate placing one piece on an empty intersection until all six are placed.",
+                "Sliding: Then move one of your pieces to an adjacent empty intersection along a drawn line.",
+                "Victory: Make three in a row horizontally, vertically, or diagonally. A repeated position three times or 100 plies without a win is a draw."
+            ],
+            strategies: [
+                "Place toward the center when it supports more than one possible line.",
+                "Block an opponent's two-piece line before beginning a slower setup.",
+                "During sliding play, avoid repeating a position that gives the opponent the same threat."
+            ]
+        ),
+        "panch_kone_solitaire": IndianGameGuide(
+            id: "panch_kone_solitaire",
+            historyAndOrigin: "Panch Kone (also called Nakshatra Vilayattu in some descriptions) is a single-player game associated with a five-point-star board; Kreeda lists nine game pieces. Historical setups vary; this app uses a solver-verified digital starting arrangement and documents its own two-link jump rules rather than claiming a universal form. References: https://centreforcontemporaryfolklore.org/2025/05/02/traditional-games-of-tamil-nadu , https://madrasmusings.com/vol-32-no-20/lost-leisure-the-mystery-of-the-pink-granite-stone-with-the-game-of-panch-kone-kapaleeshwarar-temple , and https://kreedagames.com/products/kreeda-punch-kone .",
+            howToPlaySteps: [
+                "Setup: Ten intersections form the star; nine counters are placed and one marked starting point is empty.",
+                "Move: Jump a counter over one adjacent counter to an empty intersection two connected links away.",
+                "Capture: Each jump removes the counter that was jumped over; no non-jump move is allowed.",
+                "Victory: Continue until exactly one counter remains. The selected starting layout has a verified solution."
+            ],
+            strategies: [
+                "Look for a sequence that preserves at least one jump from the inner pentagon to an outer point.",
+                "Avoid clearing an entire branch before its pieces can be used as jump supports.",
+                "Work backward from a final counter that can be reached by the last available jump."
+            ]
+        ),
         "pachisi": IndianGameGuide(
             id: "pachisi",
             historyAndOrigin: "Known as the royal 'National Game of India' ('Pachis' = 25) and played by Emperor Akbar at Fatehpur Sikri, Pachisi uses 6 cowrie shells on a 4-arm cruciform board with Castle safe squares and the central Charkoni.",
@@ -538,6 +592,22 @@ public extension IndianCatalog {
                 "Advance steadily through the cross arms rather than stalling.",
                 "Time your safe-square stops so your opponent cannot overtake on a 5 or 6.",
                 "Keep track of exact distance remaining to enter square 36 cleanly."
+            ]
+        ),
+        "chaupar_team": IndianGameGuide(
+            id: "chaupar_team",
+            historyAndOrigin: "This separate digital Chaupar team variant follows the published Masters of Games rules summary; board and dice context are also described by the Penn Museum's W. Norman Brown account. Chaupar has regional variations, so this entry documents one ruleset. References: https://www.mastersofgames.com/rules/pachisi-rules.htm and https://www.penn.museum/sites/expedition/the-indian-games-of-pachisi-chaupar-and-chausar/ .",
+            howToPlaySteps: [
+                "Setup: Four seats form two opposite-seat teams, with four pieces per seat on the 3×8-arm Charkoni board.",
+                "Throw: Roll three long dice; each shows 1, 2, 5, or 6. Chaupar has no bonus throws.",
+                "Move: Use any non-empty subset of the rolled values for one piece, or split the dice across multiple pieces during the same turn.",
+                "Capture: No castle is safe. A stack can capture only a stack of equal or smaller size; captured pieces return to Charkoni.",
+                "Finish: Capture at least one opponent piece before finishing. The first partner must finish all four pieces before the second partner can finish; the first team to bring all eight home wins."
+            ],
+            strategies: [
+                "Coordinate dice splits so both partners can use their pieces efficiently.",
+                "Build a stack when crossing an exposed lane, but remember that an equal-or-larger enemy stack can capture it.",
+                "Secure a capture before moving a piece into its exact finish position."
             ]
         ),
         "dayakattai": IndianGameGuide(

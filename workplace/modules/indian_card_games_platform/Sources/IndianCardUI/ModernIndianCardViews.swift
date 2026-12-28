@@ -92,6 +92,79 @@ public struct ChakraPatraStandardCardFaceView: View {
         .rotationEffect(.degrees(upsideDown ? 180 : 0))
     }
 
+    private var pipPositions: [CGPoint] {
+        let left: CGFloat = 0.32
+        let right: CGFloat = 0.68
+        let top: CGFloat = 0.12
+        let upper: CGFloat = 0.31
+        let middle: CGFloat = 0.50
+        let lower: CGFloat = 0.69
+        let bottom: CGFloat = 0.88
+        let center = CGPoint(x: 0.5, y: middle)
+        return switch card.rank {
+        case 2: [CGPoint(x: 0.5, y: 0.22), CGPoint(x: 0.5, y: 0.78)]
+        case 3: [CGPoint(x: 0.5, y: 0.18), center, CGPoint(x: 0.5, y: 0.82)]
+        case 4: [CGPoint(x: left, y: 0.22), CGPoint(x: right, y: 0.22), CGPoint(x: left, y: 0.78), CGPoint(x: right, y: 0.78)]
+        case 5: [CGPoint(x: left, y: 0.22), CGPoint(x: right, y: 0.22), center, CGPoint(x: left, y: 0.78), CGPoint(x: right, y: 0.78)]
+        case 6: [CGPoint(x: left, y: 0.18), CGPoint(x: right, y: 0.18), CGPoint(x: left, y: middle), CGPoint(x: right, y: middle), CGPoint(x: left, y: 0.82), CGPoint(x: right, y: 0.82)]
+        case 7: [CGPoint(x: left, y: 0.18), CGPoint(x: right, y: 0.18), CGPoint(x: left, y: middle), CGPoint(x: right, y: middle), CGPoint(x: 0.5, y: 0.34), CGPoint(x: left, y: 0.82), CGPoint(x: right, y: 0.82)]
+        case 8: [CGPoint(x: left, y: top), CGPoint(x: right, y: top), CGPoint(x: left, y: upper), CGPoint(x: right, y: upper), CGPoint(x: left, y: lower), CGPoint(x: right, y: lower), CGPoint(x: left, y: bottom), CGPoint(x: right, y: bottom)]
+        case 9: [CGPoint(x: left, y: 0.16), CGPoint(x: right, y: 0.16), CGPoint(x: left, y: middle), CGPoint(x: right, y: middle), CGPoint(x: 0.5, y: 0.34), CGPoint(x: 0.5, y: 0.66), CGPoint(x: left, y: 0.84), CGPoint(x: right, y: 0.84), center]
+        case 10: [CGPoint(x: left, y: top), CGPoint(x: right, y: top), CGPoint(x: left, y: upper), CGPoint(x: right, y: upper), CGPoint(x: left, y: middle), CGPoint(x: right, y: middle), CGPoint(x: left, y: lower), CGPoint(x: right, y: lower), CGPoint(x: left, y: bottom), CGPoint(x: right, y: bottom)]
+        default: []
+        }
+    }
+
+    @ViewBuilder
+    private var centerArtwork: some View {
+        if (2...10).contains(card.rank) {
+            GeometryReader { geometry in
+                ZStack {
+                    RoundedRectangle(cornerRadius: size * 0.15, style: .continuous)
+                        .fill(ink.opacity(colorSchemeContrast == .increased ? 0.08 : 0.035))
+                    RoundedRectangle(cornerRadius: size * 0.15, style: .continuous)
+                        .strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.74), lineWidth: max(0.8, size * 0.012))
+                        .padding(size * 0.025)
+                    RoundedRectangle(cornerRadius: size * 0.13, style: .continuous)
+                        .strokeBorder(ink.opacity(0.32), style: StrokeStyle(lineWidth: max(0.7, size * 0.009), dash: [max(1, size * 0.025), max(1, size * 0.02)]))
+                        .padding(size * 0.065)
+                    ForEach(Array(pipPositions.enumerated()), id: \.offset) { _, point in
+                        Text(card.suit.symbol)
+                            .font(.system(size: max(7, min(size * 0.13, 12)), weight: .semibold, design: .serif))
+                            .position(x: geometry.size.width * point.x, y: geometry.size.height * point.y)
+                    }
+                }
+            }
+            .frame(width: size * 0.57, height: size * 0.76)
+        } else {
+            let emblem = switch card.rank {
+            case 11: "shield.fill"
+            case 12: "sparkles"
+            case 13: "crown.fill"
+            case 14: "sun.max.fill"
+            default: "star.fill"
+            }
+            ZStack {
+                Circle().fill(ink.opacity(colorSchemeContrast == .increased ? 0.10 : 0.045))
+                Circle()
+                    .strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.88), lineWidth: max(1, size * 0.018))
+                    .padding(size * 0.035)
+                Circle()
+                    .strokeBorder(ink.opacity(0.38), style: StrokeStyle(lineWidth: max(0.8, size * 0.012), dash: [max(1, size * 0.035), max(1, size * 0.022)]))
+                    .padding(size * 0.10)
+                VStack(spacing: size * 0.025) {
+                    Image(systemName: emblem)
+                        .font(.system(size: size * 0.16, weight: .medium))
+                        .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                    Text(card.isJoker ? card.suit.symbol : (card.rank == 14 ? card.suit.symbol : card.rankLabel))
+                        .font(.system(size: size * 0.26, weight: .bold, design: .serif))
+                        .minimumScaleFactor(0.65)
+                }
+            }
+            .frame(width: size * 0.56, height: size * 0.64)
+        }
+    }
+
     public var body: some View {
         ZStack {
             cardShape.fill(isFaceUp ? facePaperColor : Color(red: 0.07, green: 0.10, blue: 0.16))
@@ -106,19 +179,7 @@ public struct ChakraPatraStandardCardFaceView: View {
                             .padding(.top, size * 0.025)
                     }
                     Spacer(minLength: 2)
-                    ZStack {
-                        Circle().fill(ink.opacity(colorSchemeContrast == .increased ? 0.10 : 0.055))
-                        Circle()
-                            .strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.78), lineWidth: max(1, size * 0.018))
-                            .padding(size * 0.035)
-                        Circle()
-                            .strokeBorder(ink.opacity(0.34), style: StrokeStyle(lineWidth: max(0.8, size * 0.012), dash: [max(1, size * 0.035), max(1, size * 0.022)]))
-                            .padding(size * 0.10)
-                        Text(card.suit.symbol)
-                            .font(.system(size: size * 0.32, weight: .medium, design: .serif))
-                            .minimumScaleFactor(0.65)
-                    }
-                    .frame(width: size * 0.46, height: size * 0.46)
+                    centerArtwork
                     Spacer(minLength: 2)
                     HStack(alignment: .bottom, spacing: 1) {
                         Image(systemName: "sparkle")

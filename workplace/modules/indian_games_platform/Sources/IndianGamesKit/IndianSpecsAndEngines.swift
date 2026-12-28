@@ -205,6 +205,63 @@ public struct Board8x8Spec: Sendable {
     public let spiralOrder: [(Int, Int)]
 }
 
+public enum ChaturangaEngine {
+    public static func legalDestinations(on board: [[ChaturangaPiece?]], from: (Int, Int)) -> [(Int, Int)] {
+        guard hasValidBoardShape(board), isOnBoard(from) else { return [] }
+        return (0..<8).flatMap { row in
+            (0..<8).compactMap { column in
+                isLegalMove(on: board, from: from, to: (row, column)) ? (row, column) : nil
+            }
+        }
+    }
+
+    public static func isLegalMove(on board: [[ChaturangaPiece?]], from: (Int, Int), to: (Int, Int)) -> Bool {
+        guard hasValidBoardShape(board), isOnBoard(from), isOnBoard(to), from != to,
+              let piece = board[from.0][from.1] else { return false }
+        if let destination = board[to.0][to.1], destination.isGold == piece.isGold { return false }
+
+        let rowDelta = to.0 - from.0
+        let columnDelta = to.1 - from.1
+        switch piece.kind {
+        case .raja:
+            return max(abs(rowDelta), abs(columnDelta)) == 1
+        case .mantri:
+            return abs(rowDelta) == 1 && abs(columnDelta) == 1
+        case .gaja:
+            return abs(rowDelta) == 2 && abs(columnDelta) == 2
+        case .ashva:
+            return abs(rowDelta) * abs(columnDelta) == 2
+        case .ratha:
+            return (rowDelta == 0 || columnDelta == 0) && isClearLine(on: board, from: from, to: to)
+        case .padati:
+            let forward = piece.isGold ? -1 : 1
+            return (rowDelta == forward && columnDelta == 0 && board[to.0][to.1] == nil) ||
+                (rowDelta == forward && abs(columnDelta) == 1 && board[to.0][to.1] != nil)
+        }
+    }
+
+    private static func hasValidBoardShape(_ board: [[ChaturangaPiece?]]) -> Bool {
+        board.count == 8 && board.allSatisfy { $0.count == 8 }
+    }
+
+    private static func isOnBoard(_ square: (Int, Int)) -> Bool {
+        (0..<8).contains(square.0) && (0..<8).contains(square.1)
+    }
+
+    private static func isClearLine(on board: [[ChaturangaPiece?]], from: (Int, Int), to: (Int, Int)) -> Bool {
+        let rowStep = (to.0 - from.0).signum()
+        let columnStep = (to.1 - from.1).signum()
+        var row = from.0 + rowStep
+        var column = from.1 + columnStep
+        while (row, column) != to {
+            if board[row][column] != nil { return false }
+            row += rowStep
+            column += columnStep
+        }
+        return true
+    }
+}
+
 public struct SpiralRaceSpec: Sendable {
     public let puzzleID: String
     public let gridSize: Int

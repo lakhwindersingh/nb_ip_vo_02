@@ -633,6 +633,9 @@ public struct ChaturangaBoardView: View {
                                     let isSel = selected.map { $0 == (r, c) } ?? false
                                     let isHintTarget = hintTarget.map { $0 == (r, c) } ?? false
                                     let piece = board[r][c]
+                                    let isLegalDestination = !solved && !isLost && (selected.map {
+                                        ChaturangaEngine.isLegalMove(on: board, from: $0, to: (r, c))
+                                    } ?? false)
                                     Button {
                                         if entry.id == "chaturanga" { tapChaturanga(r, c) }
                                     } label: {
@@ -643,9 +646,11 @@ public struct ChaturangaBoardView: View {
                                                     ? Color.green.opacity(0.32)
                                                     : (isSel
                                                        ? PasaCowrieDesignTokens.accentGold.opacity(0.28)
-                                                       : (isCastle
-                                                          ? PasaCowrieDesignTokens.accentGold.opacity(0.11)
-                                                          : ((r + c).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.08))))
+                                                       : (isLegalDestination
+                                                          ? Color.green.opacity(0.22)
+                                                          : (isCastle
+                                                             ? PasaCowrieDesignTokens.accentGold.opacity(0.11)
+                                                             : ((r + c).isMultiple(of: 2) ? Color.clear : PasaCowrieDesignTokens.accentBrandLight.opacity(0.08)))))
                                                 )
                                             if let p = piece {
                                                 GeometryReader { cell in
@@ -655,6 +660,7 @@ public struct ChaturangaBoardView: View {
                                                         size: min(cell.size.width, cell.size.height) * chaturangaPegScale(for: p)
                                                     )
                                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                                    .allowsHitTesting(false)
                                                 }
                                             } else if isCastle {
                                                 Text("✕")
@@ -675,14 +681,31 @@ public struct ChaturangaBoardView: View {
                                                     .foregroundStyle(.green)
                                                     .background(Circle().fill(.white).padding(2))
                                             }
+                                            if isLegalDestination && !isHintTarget {
+                                                if piece == nil {
+                                                    Circle()
+                                                        .fill(Color.green)
+                                                        .frame(width: max(10, cellSide * 0.22), height: max(10, cellSide * 0.22))
+                                                } else {
+                                                    Circle()
+                                                        .strokeBorder(Color.orange, lineWidth: 2.5)
+                                                        .padding(cellSide * 0.12)
+                                                    Image(systemName: "xmark")
+                                                        .font(.system(size: max(9, cellSide * 0.22), weight: .bold))
+                                                        .foregroundStyle(Color.orange)
+                                                }
+                                            }
                                         }
                                         .frame(width: cellSide, height: cellSide)
                                         .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
+                                    .frame(width: cellSide, height: cellSide)
+                                    .contentShape(Rectangle())
                                     .disabled(entry.id != "chaturanga" || solved || isLost)
                                     .accessibilityLabel(chaturangaSquareAccessibilityLabel(piece: piece, row: r, column: c))
-                                    .accessibilityValue(isHintTarget ? "Hint destination" : (isSel ? "Selected square" : ""))
+                                    .accessibilityValue(isHintTarget ? "Hint destination" : (isLegalDestination ? "Legal move destination" : (isSel ? "Selected square" : "")))
+                                    .accessibilityHint(entry.id != "chaturanga" ? "" : (piece?.isGold == true ? "Select this Gold piece to see its legal moves." : "Tap after selecting a Gold piece to move here."))
                                 }
                             }
                         }
@@ -765,20 +788,30 @@ public struct ChaturangaBoardView: View {
     private func tapChaturanga(_ r: Int, _ c: Int) {
         guard !solved && !isLost else { return }
         hintTarget = nil
-        guard let sel = selected else {
-            if let p = board[r][c], p.isGold { selected = (r, c); status = "Selected \(p.kind.rawValue)." }
+        if let tappedPiece = board[r][c], tappedPiece.isGold {
+            if selected.map({ $0 == (r, c) }) == true {
+                selected = nil
+                status = "Selection cleared."
+            } else {
+                selected = (r, c)
+                let moveCount = ChaturangaEngine.legalDestinations(on: board, from: (r, c)).count
+                status = "Selected \(tappedPiece.kind.rawValue). \(moveCount) legal moves highlighted."
+            }
             return
         }
-        selected = nil
-        if sel == (r, c) { return }
-        guard let piece = board[sel.0][sel.1] else { return }
-        if let dest = board[r][c], dest.isGold { recordMistake("Cannot capture your own piece."); return }
 
-        guard isLegalMove(piece: piece, from: sel, to: (r, c)) else {
+        guard let sel = selected else {
+            status = "Select one of your Gold pieces first."
+            return
+        }
+        guard let piece = board[sel.0][sel.1] else { return }
+
+        guard ChaturangaEngine.isLegalMove(on: board, from: sel, to: (r, c)) else {
             recordMistake("Illegal \(piece.kind.rawValue) move.")
             return
         }
 
+        selected = nil
         let capturedRaja = board[r][c]?.kind == .raja
         board[sel.0][sel.1] = nil
         board[r][c] = (piece.kind == .padati && r == 0) ? ChaturangaPiece(kind: .mantri, isGold: true) : piece
@@ -807,21 +840,6 @@ public struct ChaturangaBoardView: View {
         return count == 1
     }
 
-    private func isLegalMove(piece: ChaturangaPiece, from: (Int, Int), to: (Int, Int)) -> Bool {
-        if let dest = board[to.0][to.1], dest.isGold == piece.isGold { return false }
-        let dr = to.0 - from.0, dc = to.1 - from.1
-        switch piece.kind {
-        case .raja: return max(abs(dr), abs(dc)) == 1
-        case .mantri: return abs(dr) == 1 && abs(dc) == 1
-        case .gaja: return abs(dr) == 2 && abs(dc) == 2
-        case .ashva: return abs(dr) * abs(dc) == 2
-        case .ratha: return (dr == 0 || dc == 0) && isClearLine(from: from, to: to)
-        case .padati:
-            let dir = piece.isGold ? -1 : 1
-            return (dr == dir && dc == 0 && board[to.0][to.1] == nil) || (dr == dir && abs(dc) == 1 && board[to.0][to.1] != nil)
-        }
-    }
-
     private func pieceValue(_ kind: ChaturangaPiece.Kind) -> Int {
         switch kind {
         case .raja: 100
@@ -840,7 +858,7 @@ public struct ChaturangaBoardView: View {
                 guard let ap = board[ar][ac], !ap.isGold else { continue }
                 for tr in 0..<8 {
                     for tc in 0..<8 {
-                        guard isLegalMove(piece: ap, from: (ar, ac), to: (tr, tc)) else { continue }
+                        guard ChaturangaEngine.isLegalMove(on: board, from: (ar, ac), to: (tr, tc)) else { continue }
                         let stageProfile = IndianGameStageProfile(stage: stage)
                         let effectiveDifficulty = stageProfile.effectiveDifficulty(for: level)
                         let difficultyBoost = switch effectiveDifficulty {
@@ -891,7 +909,7 @@ public struct ChaturangaBoardView: View {
                 guard let p = board[r][c], p.isGold == isGold else { continue }
                 for tr in 0..<8 {
                     for tc in 0..<8 {
-                        if isLegalMove(piece: p, from: (r, c), to: (tr, tc)) { return true }
+                        if ChaturangaEngine.isLegalMove(on: board, from: (r, c), to: (tr, tc)) { return true }
                     }
                 }
             }
@@ -905,7 +923,7 @@ public struct ChaturangaBoardView: View {
             for c in 0..<8 {
                 guard let p = board[r][c], p.isGold else { continue }
                 for tr in 0..<8 {
-                    for tc in 0..<8 where isLegalMove(piece: p, from: (r, c), to: (tr, tc)) {
+                    for tc in 0..<8 where ChaturangaEngine.isLegalMove(on: board, from: (r, c), to: (tr, tc)) {
                         if board[tr][tc] != nil || p.kind == .padati || p.kind == .ashva {
                             hintsUsed += 1
                             if hintsUsed >= maxHints {
@@ -930,15 +948,6 @@ public struct ChaturangaBoardView: View {
         }
     }
 
-    private func isClearLine(from: (Int, Int), to: (Int, Int)) -> Bool {
-        let sr = (to.0 - from.0).signum(), sc = (to.1 - from.1).signum()
-        var r = from.0 + sr, c = from.1 + sc
-        while (r, c) != to {
-            if board[r][c] != nil { return false }
-            r += sr; c += sc
-        }
-        return true
-    }
 
     private func chaturangaSquareAccessibilityLabel(piece: ChaturangaPiece?, row: Int, column: Int) -> String {
         guard let piece else { return "Empty square \(row + 1), \(column + 1)" }

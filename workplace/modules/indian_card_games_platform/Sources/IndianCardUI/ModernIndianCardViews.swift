@@ -63,7 +63,7 @@ public struct ChakraPatraStandardCardFaceView: View {
         self.isSelected = isSelected
     }
 
-    private var ink: Color { card.suit.isRed ? Color(red: 0.69, green: 0.12, blue: 0.16) : Color(red: 0.08, green: 0.10, blue: 0.15) }
+    private var ink: Color { card.suit.isRed ? Color(red: 0.62, green: 0.13, blue: 0.16) : Color(red: 0.10, green: 0.14, blue: 0.24) }
     private var activeTheme: ChakraPatraBoardTheme { ChakraPatraBoardTheme(rawValue: themeRaw) ?? .marble }
     private var facePaperColor: Color {
         switch activeTheme {
@@ -82,41 +82,81 @@ public struct ChakraPatraStandardCardFaceView: View {
         return colorSchemeContrast == .increased ? ink : inlayColor
     }
 
+    private func cornerIndex(upsideDown: Bool) -> some View {
+        VStack(spacing: 0) {
+            Text(card.rankLabel)
+                .font(.system(size: size * 0.16, weight: .bold, design: .serif))
+            Text(card.suit.symbol)
+                .font(.system(size: size * 0.12, weight: .semibold))
+        }
+        .rotationEffect(.degrees(upsideDown ? 180 : 0))
+    }
+
     public var body: some View {
         ZStack {
             cardShape.fill(isFaceUp ? facePaperColor : Color(red: 0.07, green: 0.10, blue: 0.16))
             if isFaceUp {
                 VStack(spacing: 0) {
                     HStack(alignment: .top, spacing: 1) {
-                        VStack(spacing: 0) {
-                            Text(card.rankLabel)
-                                .font(.system(size: size * 0.22, weight: .heavy, design: .rounded))
-                            Text(card.suit.symbol)
-                                .font(.system(size: size * 0.17, weight: .bold))
-                        }
+                        cornerIndex(upsideDown: false)
                         Spacer(minLength: 0)
+                        Image(systemName: "sparkle")
+                            .font(.system(size: size * 0.085, weight: .medium))
+                            .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                            .padding(.top, size * 0.025)
                     }
                     Spacer(minLength: 2)
-                    Text(card.suit.symbol)
-                        .font(.system(size: size * 0.48, weight: .medium))
-                        .minimumScaleFactor(0.65)
+                    ZStack {
+                        Circle().fill(ink.opacity(colorSchemeContrast == .increased ? 0.10 : 0.055))
+                        Circle()
+                            .strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.78), lineWidth: max(1, size * 0.018))
+                            .padding(size * 0.035)
+                        Circle()
+                            .strokeBorder(ink.opacity(0.34), style: StrokeStyle(lineWidth: max(0.8, size * 0.012), dash: [max(1, size * 0.035), max(1, size * 0.022)]))
+                            .padding(size * 0.10)
+                        Text(card.suit.symbol)
+                            .font(.system(size: size * 0.32, weight: .medium, design: .serif))
+                            .minimumScaleFactor(0.65)
+                    }
+                    .frame(width: size * 0.46, height: size * 0.46)
                     Spacer(minLength: 2)
-                    HStack {
+                    HStack(alignment: .bottom, spacing: 1) {
+                        Image(systemName: "sparkle")
+                            .font(.system(size: size * 0.085, weight: .medium))
+                            .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                            .padding(.bottom, size * 0.025)
                         Spacer(minLength: 0)
-                        Text(card.rankLabel)
-                            .font(.system(size: size * 0.19, weight: .heavy, design: .rounded))
-                            .rotationEffect(.degrees(180))
+                        cornerIndex(upsideDown: true)
                     }
                 }
                 .foregroundStyle(ink)
-                .padding(size * 0.09)
+                .padding(size * 0.105)
+                .overlay {
+                    RoundedRectangle(cornerRadius: size * 0.10, style: .continuous)
+                        .strokeBorder(inlayColor.opacity(colorSchemeContrast == .increased ? 0.95 : 0.58), lineWidth: max(0.8, size * 0.012))
+                        .padding(size * 0.045)
+                        .allowsHitTesting(false)
+                }
             } else {
-                ZStack {
-                    Circle().strokeBorder(inlayColor.opacity(0.95), lineWidth: max(1, size * 0.025)).padding(size * 0.16)
-                    Circle().strokeBorder(inlayColor.opacity(0.78), lineWidth: max(1, size * 0.02)).padding(size * 0.27)
-                    Image(systemName: "circle.hexagongrid.fill")
-                        .font(.system(size: size * 0.32, weight: .medium))
-                        .foregroundStyle(inlayColor)
+                VStack(spacing: size * 0.08) {
+                    Image(systemName: "sparkle")
+                        .font(.system(size: size * 0.09, weight: .medium))
+                    ZStack {
+                        Circle().strokeBorder(inlayColor.opacity(0.92), lineWidth: max(1, size * 0.018))
+                        Circle().strokeBorder(ChakraPatraDesignTokens.accentGold.opacity(0.78), lineWidth: max(0.8, size * 0.012)).padding(size * 0.08)
+                        Image(systemName: "circle.hexagongrid.fill")
+                            .font(.system(size: size * 0.30, weight: .medium))
+                    }
+                    .frame(width: size * 0.58, height: size * 0.58)
+                    Image(systemName: "sparkle")
+                        .font(.system(size: size * 0.09, weight: .medium))
+                }
+                .foregroundStyle(inlayColor)
+                .overlay {
+                    RoundedRectangle(cornerRadius: size * 0.10, style: .continuous)
+                        .strokeBorder(inlayColor.opacity(0.88), lineWidth: max(1, size * 0.018))
+                        .padding(size * 0.065)
+                        .allowsHitTesting(false)
                 }
             }
         }

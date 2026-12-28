@@ -196,6 +196,27 @@ import Testing
     #expect(GraphWarAI.chooseMove(spec: spec, owners: owners, level: .intermediate)?.to == 2)
 }
 
+@Test func tantFantOpeningAllowsPlayerMoveAndLegalOpponentReply() {
+    let spec = IndianGamesLibrary.graphWarSpec(for: "tant_fant", level: .beginner, seed: 42)
+    var owners = spec.initialOwners
+    let playerFrom = 6
+    let playerTo = 3
+
+    #expect(spec.edges.contains { ($0.0 == playerFrom && $0.1 == playerTo) || ($0.1 == playerFrom && $0.0 == playerTo) })
+    #expect(owners[playerFrom] == 1)
+    #expect(owners[playerTo] == 0)
+    owners[playerFrom] = 0
+    owners[playerTo] = 1
+
+    guard let response = GraphWarAI.chooseMove(spec: spec, owners: owners, level: .beginner, seed: 42) else {
+        Issue.record("Tant Fant AI should have a legal reply after the player's opening move.")
+        return
+    }
+    #expect(owners[response.from] == 2)
+    #expect(owners[response.to] == 0)
+    #expect(spec.edges.contains { ($0.0 == response.from && $0.1 == response.to) || ($0.1 == response.from && $0.0 == response.to) })
+}
+
 @MainActor
 @Test func raceGamesInitializeInTheSameStateUsedByReset() {
     #expect(CowrieRaceBoardView.startingPosition(for: "pachisi") == 0)

@@ -204,7 +204,7 @@ public struct GraphWarBoardView: View {
                     let h = geo.size.height
                     let boardSide = min(w, h)
                     let pegSize = min(74, max(26, boardSide * 0.115))
-                    let hitSize = min(88, max(PasaCowrieDesignTokens.minTapTarget, boardSide * 0.145))
+                    let hitSize = min(96, max(64, boardSide * 0.16))
                     ZStack {
                         Canvas { ctx, size in
                             let isDark = colorScheme == .dark
@@ -277,12 +277,14 @@ public struct GraphWarBoardView: View {
                                     }
                                 }
                                 .frame(width: hitSize, height: hitSize)
-                                .contentShape(Circle())
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                             .disabled(solved || isLost)
                             .accessibilityLabel(owner == 0 ? "Empty point \(node.id + 1)" : "\(owner == 1 ? "Your" : "Opponent") piece at point \(node.id + 1)")
                             .accessibilityValue(isHintTarget ? "Suggested move destination" : (isSel ? "Selected" : ""))
+                            .accessibilityHint(isSel ? "Tap an adjacent empty point to move this piece." : (owner == 1 ? "Select this piece, then tap an adjacent empty point." : (owner == 0 ? "Tap here after selecting one of your pieces." : "Opponent piece.")))
+                            .accessibilityIdentifier("graph-node-\(node.id)")
                             .position(x: node.x * w, y: node.y * h)
                         }
 

@@ -43,6 +43,14 @@ Knotas is an offline, single-player iOS and iPadOS tactile and mechanical puzzle
 
 ---
 
+## Organization Review (Neutron Binary)
+
+Neutron Binary aspires to bring classic tactile, topological, and mechanical puzzles to the masses by reverse-engineering their physical mechanics, geometry, and rules from historical puzzle literature and mathematical graph theory. This application revives 20 tactile and mechanical puzzles, complete with mathematical validation and optimal move benchmarks wherever possible. Each puzzle includes curated, step-by-step instructions derived from classical mechanical puzzle literature to guide players through the gameplay.
+
+Neutron Binary is also committed to providing a clean, cognitively challenging experience. Designed to stimulate the mind, these reconstructed puzzles are entirely self-contained on your device, focusing on tactile, offline play rather than global multiplayer competition, intrusive timers, or digital noise.
+
+---
+
 ## App Store Connect Review Response (App Review Notes)
 
 **App Name:** Knotas  
@@ -129,3 +137,44 @@ Knotas offers an optional **Knotas Pro** upgrade using Apple StoreKit 2:
 | `com.neutronbinary.knotas.pro.lifetime` | **Knotas Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all 20 mechanical puzzles and future stages. |
 
 *Key Features Unlocked:* Full 20-puzzle access (unlocking Pro-tier puzzles like *Cryptex*, *Gear Train*, *Rush Hour*, *Chinese Rings*, *Reve's 4-Peg*, and *Tangrams*), unlimited daily plays, all 3 difficulty tiers, and Apple Family Sharing support.
+
+---
+
+## Compact App Store Review Notes (Single-Paste Ready — Under 4,000 Chars)
+
+**ORGANIZATION & PURPOSE**
+Neutron Binary revives 20 classic mechanical, topological, and spatial puzzles (Untangle Planarity, Tower of Hanoi, Reve's 4-Peg, Chinese Rings, Klotski, Rush Hour, Tangrams, Cryptex, etc.) reverse-engineered from classical puzzle literature and mathematical graph theory. Designed for tactile focus, all engines run 100% on-device with zero ads or tracking.
+
+**1. SCREEN RECORDING & MANDATORY CHECKS**
+• Accounts & Deletion: N/A. No user accounts, registration, or cloud logins. Move logs and best solve times persist strictly locally via PlayerStatsStore.
+• User-Generated Content (UGC): N/A. Strictly local single-player tactile puzzle workshop. No social feeds, shared lobbies, or user level creators.
+• Accessing Paid Features (Knotas Pro): Core puzzles allow free daily plays; advanced spatial locks display a "PRO" badge. Tapping any Pro puzzle (e.g., Cryptex, Gear Train, Rush Hour) or exceeding free plays triggers the native StoreKit 2 sheet (TierPaywallSheet) with Monthly, Annual, Lifetime options and a functioning "Restore Purchases" button.
+
+**2. PURPOSE, AUDIENCE & VALUE**
+• Audience: Mechanical puzzle collectors, engineers, math students, seniors, and tactile puzzle lovers.
+• Problem Solved: Replaces ad-cluttered mobile puzzles with physics-calibrated tactile feedback, true mathematical validation, and optimal move benchmarks.
+• Value: Multi-finger dragging, step-by-step undo/reset, 3 difficulty tiers (Beginner, Intermediate, Expert), material-specific haptics/audio, and WCAG AAA high-contrast modes.
+
+**3. SETUP & NAVIGATION**
+• Credentials: None required. Fully accessible immediately upon launch.
+• Workshop / Catalog Tab: Browse 20 mechanical puzzles across 4 categories (Topological, Tower, Sliding, Mechanical Locks). Tap to open workshop stage.
+• Play / Stage Tab: Select difficulty, view target move count benchmark.
+• In-Game Controls: Drag graph vertices in Untangle (edges glow gold when uncrossed); tap disks/pegs in Hanoi; slide blocks in Klotski/Rush Hour; swipe cipher dials in Cryptex; tap Undo or Reset anytime.
+• Heritage & Mechanics Tab: Learn historical origins, mathematical algorithms (Frame-Stewart, Gray codes), and optimal heuristics.
+
+**4. EXTERNAL SERVICES & SDKs**
+• Zero Third-Party Services: No external servers, analytics SDKs, tracking beacons, or cloud AI services.
+• Native Frameworks: StoreKit 2 (in-app purchases), SwiftUI, CoreHaptics, AVFoundation, Spotlight/App Intents.
+
+**5. REGIONAL UNIFORMITY**
+100% consistent functionality across all geographic regions and storefronts. No geofencing or server dependencies.
+
+**6. REGULATORY & IP STATUS**
+• Non-Regulated: Recreational tactile logic game; makes no medical or cognitive therapy claims.
+• Intellectual Property: All 20 puzzles are classic public-domain mathematical/mechanical challenges. Validation engines and graphics were built cleanly from first principles by Neutron Binary.
+
+**7. IN-APP PURCHASES (KNOTAS PRO)**
+• com.neutronbinary.knotas.pro.monthly (Auto-Renewable Subscription)
+• com.neutronbinary.knotas.pro.annual (Auto-Renewable Subscription)
+• com.neutronbinary.knotas.pro.lifetime (Non-Consumable Unlock)
+Unlocks all 20 tactile puzzles (including Cryptex, Gear Train, Rush Hour, Reve's 4-Peg), unlimited daily plays, all difficulty tiers, and Family Sharing.

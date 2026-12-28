@@ -1,0 +1,25 @@
+config:
+  ai:
+    model: "gemini-2.0-flash"
+    maxSteps: 12
+  device:
+    platform: "ios"
+    deviceId: "${TARGET_DEVICE_UDID}"
+    appId: "com.neutronbinary.knotas"
+
+scenario:
+  name: "Knotas - Planar Graph Untangling & Touch Physics"
+  description: "Tests vertex dragging and edge intersection detection."
+  initialGoal: >
+    Launch Knotas. Choose 'Planar Untangle' from the puzzle list. Start Level 1.
+
+  steps:
+    - goal: "Examine the puzzle on screen."
+      assertions:
+        - "Multiple circular nodes connected by intersecting red lines are visible."
+        - "Level counter and move counter are displayed."
+
+    - goal: "Drag an outer node across the screen to separate intersecting lines."
+      assertions:
+        - "Node tracks smoothly with finger drag gesture."
+        - "Lines that no longer cross any other lines turn from red to gold/green."

@@ -1,0 +1,49 @@
+config:
+  ai:
+    model: "gemini-2.0-flash"
+    maxSteps: 20
+  orchestration: "dual_device"
+  devices:
+    host:
+      platform: "ios"
+      deviceId: "${IPAD_UDID}"
+      appId: "com.neutronbinary.roomboard"
+      role: "Host / Master"
+    client:
+      platform: "ios"
+      deviceId: "${IPHONE_UDID}"
+      appId: "com.neutronbinary.roomboard"
+      role: "Client / Peer"
+
+scenario:
+  name: "RoomBoard - Near-Field MultipeerConnectivity Session"
+  description: "iPad hosts a Chinese Checkers match; iPhone discovers, connects, and plays a turn."
+
+  flow:
+    - device: host
+      goal: "Launch RoomBoard on iPad. Select 'Chinese Checkers'. Tap 'Host Local P2P Room'."
+      assertions:
+        - "iPad displays 'Hosting Match' with local room name or QR code."
+        - "Waiting for peers indicator is active."
+
+    - device: client
+      goal: "Launch RoomBoard on iPhone. Tap 'Join Table'. Look for the nearby iPad room."
+      assertions:
+        - "iPhone lists the iPad's advertised room name."
+
+    - device: client
+      goal: "Tap the discovered room to connect."
+      assertions:
+        - "Connection status changes to 'Connected' or 'Ready'."
+
+    - device: host
+      goal: "Tap 'Start Game' on iPad."
+      assertions:
+        - "Both devices render the hexagonal Chinese Checkers star board."
+        - "iPad indicates 'Player 1's Turn' and iPhone indicates 'Waiting for Player 1'."
+
+    - device: host
+      goal: "Select a Player 1 peg and move it forward to an adjacent legal hole."
+      assertions:
+        - "iPad confirms move."
+        - "iPhone board updates in real-time, now showing 'Your Turn'."

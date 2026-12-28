@@ -41,6 +41,14 @@ ChakraPatra is an offline iOS and iPadOS cultural strategy card game collection 
 
 ---
 
+## Organization Review (Neutron Binary)
+
+Neutron Binary aspires to bring ancient card and board games to the masses by reverse-engineering their gameplay rules, assets, and boards from historical literature. This application revives 16 ancient Indian circular Ganjifa and Ganjapa card games, complete with computer opponents wherever possible. Each game includes curated, step-by-step instructions derived from ancient texts and historical court records to guide players through the gameplay.
+
+Neutron Binary is also committed to providing a clean, cognitively challenging experience. Designed to stimulate the mind, these reconstructed games are entirely self-contained on your device, focusing on thoughtful, offline play rather than real-money wagering or global multiplayer competition.
+
+---
+
 ## App Store Connect Review Response (App Review Notes)
 
 **App Name:** ChakraPatra  
@@ -121,3 +129,44 @@ ChakraPatra offers an optional **ChakraPatra Pro** upgrade using Apple StoreKit 
 | `com.neutronbinary.chakrapatra.pro.lifetime` | **ChakraPatra Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all 16 circular card games and future variants. |
 
 *Key Features Unlocked:* Full 16-game access (unlocking large-deck regional classics like *Solahrangi Navagraha 16-Suit*, *Mysore Chad*, *Krishnalila*, and *Sawantwadi Ganjifa*), unlimited daily matches, expert AI tier, and Apple Family Sharing support.
+
+---
+
+## Compact App Store Review Notes (Single-Paste Ready — Under 4,000 Chars)
+
+**ORGANIZATION & PURPOSE**
+Neutron Binary revives 16 traditional Indian circular Ganjifa and Ganjapa card games (Mughal Ganjifa, Dashabatar, Mysore Chad, Sawantwadi, Solahrangi Navagraha, etc.) reverse-engineered from historical literature and court records. Complete with on-device computer opponents, games run 100% self-contained on-device with zero ads, wagering, or tracking.
+
+**1. SCREEN RECORDING & MANDATORY CHECKS**
+• Accounts & Deletion: N/A. No user accounts, registration, or cloud logins exist. Game stats, trick records, and progression persist locally via PlayerStatsStore.
+• User-Generated Content (UGC): N/A. Strictly local single-player (vs on-device AI) and local pass-and-play. No public chats, lobbies, or user card creation.
+• Accessing Paid Features (ChakraPatra Pro): Core variants are free daily; advanced regional decks display a "PRO" badge. Tapping any Pro variant (e.g., Mysore Chad, Solahrangi Navagraha) or exceeding daily limits presents the StoreKit 2 sheet (TierPaywallSheet) with Monthly, Annual, Lifetime options and a functioning "Restore Purchases" button.
+
+**2. PURPOSE, AUDIENCE & VALUE**
+• Audience: Card game strategists, historians, cultural heritage enthusiasts, students, and families.
+• Problem Solved: Digitally preserves rare circular card traditions with complex Day/Night suit hierarchies and trick rules that are physically inaccessible today.
+• Value: On-device AI across 3 tiers (Beginner, Intermediate, Expert), cultural encyclopedia with historical notes and suit symbolism, high-resolution circular cards, high-contrast mode, and zero gambling/wagering.
+
+**3. SETUP & NAVIGATION**
+• Credentials: None required. Fully accessible immediately upon launch.
+• Discover / Library Tab: Browse 16 circular card variants by tradition (Mughal, Dashabatar, Regional Multi-Suit). Tap to start setup.
+• Play / Match Host Tab: Select AI difficulty or Pass-and-Play. Tap Deal Cards to start.
+• In-Game Controls: Tap cards from the circular carousel to inspect rank/avatar/suit legality, tap Play Card to lead or follow trick, view captured trick banner and counters.
+• Heritage & Rules Tab: Detailed step-by-step trick rules, Day/Night inverted numeral rules, and avatar provenance.
+
+**4. EXTERNAL SERVICES & SDKs**
+• Zero Third-Party Services: No remote servers, analytics SDKs, tracking beacons, or cloud AI services.
+• Native Frameworks: StoreKit 2 (in-app purchases), SwiftUI, CoreHaptics, AVFoundation, Spotlight/App Intents.
+
+**5. REGIONAL UNIFORMITY**
+100% consistent functionality across all geographic regions and storefronts. No geofencing or server dependencies.
+
+**6. REGULATORY & IP STATUS**
+• Non-Regulated: Recreational cultural card game; no real-money gambling, simulated casino mechanics, or cash prizes.
+• Cultural Heritage: All 16 variants represent centuries-old public-domain Indian card games. Card art and trick engines were original creations by Neutron Binary.
+
+**7. IN-APP PURCHASES (CHAKRAPATRA PRO)**
+• com.neutronbinary.chakrapatra.pro.monthly (Auto-Renewable Subscription)
+• com.neutronbinary.chakrapatra.pro.annual (Auto-Renewable Subscription)
+• com.neutronbinary.chakrapatra.pro.lifetime (Non-Consumable Unlock)
+Unlocks all 16 circular card games (including large-deck sets like 16-suit Solahrangi and Mysore Chad), unlimited daily matches, expert AI tier, and Family Sharing.

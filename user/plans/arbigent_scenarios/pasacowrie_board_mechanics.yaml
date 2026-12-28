@@ -1,0 +1,29 @@
+config:
+  ai:
+    model: "gemini-2.0-flash"
+    maxSteps: 12
+  device:
+    platform: "ios"
+    deviceId: "${TARGET_DEVICE_UDID}"
+    appId: "com.neutronbinary.pasacowrie"
+
+scenario:
+  name: "PasaCowrie - Chaupar Cowrie Throw and Token Movement"
+  description: "Throws cowrie shells and advances pawn along cruciform board."
+  initialGoal: >
+    Launch PasaCowrie. Select 'Chaupar / Pachisi'. Choose 'Play vs Bot'.
+
+  steps:
+    - goal: "Tap the cowrie shell casting cup to roll the shells."
+      assertions:
+        - "Cowrie shells animate and land showing either mouth-up or mouth-down."
+        - "Score banner displays total roll value (e.g., 'Roll: 6 - Move or Enter Token')."
+
+    - goal: "Tap a player token in the Charkoni center."
+      assertions:
+        - "Legal target destination square on the board is highlighted."
+
+    - goal: "Tap the highlighted destination square."
+      assertions:
+        - "Token moves to target square."
+        - "Turn indicator switches to the computer opponent."

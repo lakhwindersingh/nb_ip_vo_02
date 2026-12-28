@@ -1,0 +1,30 @@
+config:
+  ai:
+    model: "gemini-2.0-flash"
+    maxSteps: 15
+  device:
+    platform: "ios"
+    deviceId: "${TARGET_DEVICE_UDID}"
+    appId: "com.neutronbinary.lexiconforge"
+
+scenario:
+  name: "LexiconForge - American Crossword Navigation & Paywall Verification"
+  description: "Navigates clues, checks letter intersections, and verifies Pro Upgrade sheet."
+  initialGoal: >
+    Launch LexiconForge. Select 'Classic Crossword'. Open puzzle 'Daily Heritage 1'.
+
+  steps:
+    - goal: "Tap on clue '1 Across' in the clue list."
+      assertions:
+        - "Corresponding row in the crossword grid is highlighted."
+        - "Custom letter keyboard appears at bottom without obscuring the active row."
+
+    - goal: "Type the solution letters using the keyboard."
+      assertions:
+        - "Letters appear in the grid cells."
+
+    - goal: "Tap the 'Settings' or 'Pro Features' button, then tap 'Unlock Unlimited Daily Puzzles'."
+      assertions:
+        - "StoreKit 2 paywall sheet appears."
+        - "'Restore Purchases' button is present."
+        - "Terms of Use (EULA) and Privacy Policy links are visible."

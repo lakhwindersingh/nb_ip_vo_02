@@ -1,0 +1,27 @@
+config:
+  ai:
+    model: "gemini-2.0-flash"
+    maxSteps: 12
+  device:
+    platform: "ios"
+    deviceId: "${TARGET_DEVICE_UDID}"
+    appId: "com.neutronbinary.chakrapatra"
+
+scenario:
+  name: "ChakraPatra - Dashavatara Ganjifa Trick Evaluation"
+  description: "Tests dealing a 120-card Dashavatara Ganjifa game and leading with high card."
+  initialGoal: >
+    Launch ChakraPatra. Select 'Dashavatara Ganjifa (10 Suits)'.
+    Tap 'Start Solo Match vs Computer'.
+
+  steps:
+    - goal: "Inspect player's hand of circular Ganjifa cards at the bottom of the screen."
+      assertions:
+        - "Player's hand displays circular cards showing avatar suits (Matsya, Kurma, Varaha, etc.)."
+        - "Trick play arena in the center shows AI opponent seating."
+
+    - goal: "Tap on the highest rank Raja or Pradhan card in the Matsya suit to lead the trick."
+      assertions:
+        - "The selected card flies to the center trick area."
+        - "AI opponent responds by playing a following card."
+        - "Trick winner is declared according to Day/Night suit ranking rules."

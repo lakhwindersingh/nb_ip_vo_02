@@ -43,6 +43,14 @@ Udokus is an offline, single-player iOS and iPadOS logic puzzle collection featu
 
 ---
 
+## Organization Review (Neutron Binary)
+
+Neutron Binary aspires to bring classic and traditional logic and grid games to the masses by reverse-engineering and refining their deductive rules, assets, and grid systems from historical puzzle literature and mathematical first principles. This application curates and revives 21 classic and modern logic puzzles, complete with on-device heuristic guidance wherever possible. Each puzzle includes curated, step-by-step instructions and deduction strategies derived from logic literature to guide players through the gameplay.
+
+Neutron Binary is also committed to providing a clean, cognitively challenging experience. Designed to stimulate the mind, these reconstructed puzzles are entirely self-contained on your device, focusing on solo, offline play rather than global multiplayer competition, aggressive microtransactions, or digital noise.
+
+---
+
 ## App Store Connect Review Response (App Review Notes)
 
 **App Name:** Udokus  
@@ -125,3 +133,44 @@ Udokus offers an optional **Udokus Pro** upgrade using Apple StoreKit 2:
 | `com.neutronbinary.udokus.pro.lifetime` | **Udokus Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all current and future puzzle modes. |
 
 *Key Features Unlocked:* Full 21-game access (unlocking the 10 Pro-tier modes: *Skyscrapers*, *Nurikabe*, *Hashi*, *Sudoku X*, *Anti-Knight*, *Jigsaw*, *Samurai Sudoku (21x21)*, *Colorku*, *Tiwanaku*, *Rondoku*), unlimited daily plays, multi-grid marathons, unlimited heuristic solver hints, and Apple Family Sharing support.
+
+---
+
+## Compact App Store Review Notes (Single-Paste Ready — Under 4,000 Chars)
+
+**ORGANIZATION & PURPOSE**
+Neutron Binary curates 21 classic and modern logic grid puzzles (Classic/Killer/Samurai Sudoku, Kakuro, Nonograms, Slitherlink, Nurikabe, Hashi, etc.) reverse-engineered from mathematical first principles. Designed for mental stimulation and offline focus, all solvers and generators run 100% on-device with zero ads, tracking, or accounts.
+
+**1. SCREEN RECORDING & MANDATORY CHECKS**
+• Accounts & Deletion: N/A. No user accounts, registration, or cloud profiles exist. Player records (win rates, best solve times) are saved strictly locally via PlayerStatsStore.
+• User-Generated Content (UGC): N/A. Strictly local, single-player puzzles. No social feeds, public chats, or user puzzle uploads.
+• Accessing Paid Features (Udokus Pro): Free puzzles allow 3 plays/day; Pro puzzles display a "PRO" badge. Tapping any Pro puzzle (e.g., Skyscrapers, 21x21 Samurai Sudoku) or exceeding free quota triggers the native StoreKit 2 sheet (TierPaywallSheet), presenting Monthly, Annual, Lifetime options and a functioning "Restore Purchases" button.
+
+**2. PURPOSE, AUDIENCE & VALUE**
+• Audience: Logic puzzle enthusiasts, students, and seniors seeking distraction-free mental clarity.
+• Problem Solved: Replaces ad-riddled, guessing-heavy apps with mathematically verified unique solutions solvable purely by deduction.
+• Value: On-device step-by-step heuristic hints (Rule of 45, Naked/Hidden Singles), candidate pencil marks, conflict indicators, 3 difficulty tiers (Beginner, Intermediate, Expert), WCAG AAA high-contrast mode, and 5 tactile themes.
+
+**3. SETUP & NAVIGATION**
+• Credentials: None required. Fully accessible immediately upon launch.
+• Discover Tab: Tailored recommendations by pace (5-min, 15-min, deep multi-grid) and puzzle style.
+• Play Tab: Select difficulty, view player stats pill, and tap any puzzle to open the interactive board.
+• In-Game Controls: Keypad for numbers/marbles, Notes toggle for candidate pencil marks, AAA button for high contrast, Undo/Erase, AI Hint (up to 5/game), and Check Solution.
+• Rules & Coach Tab: Step-by-step tutorials, theme customizer, and legal notices.
+
+**4. EXTERNAL SERVICES & SDKs**
+• Zero Third-Party Services: No external servers, analytics SDKs, tracking beacons, or cloud AI services.
+• Native Frameworks: StoreKit 2 (in-app purchases), SwiftUI, CoreHaptics, AVFoundation, Spotlight/App Intents.
+
+**5. REGIONAL UNIFORMITY**
+100% consistent functionality across all geographic regions and storefronts. No geofencing or server dependencies.
+
+**6. REGULATORY & IP STATUS**
+• Non-Regulated: Recreational logic game; makes no medical or cognitive therapy claims.
+• Intellectual Property: All 21 formats are traditional public-domain mathematical logic. Solvers and heuristics are original clean-room code by Neutron Binary with no copyrighted syndication material.
+
+**7. IN-APP PURCHASES (UDOKUS PRO)**
+• com.neutronbinary.udokus.pro.monthly (Auto-Renewable Subscription)
+• com.neutronbinary.udokus.pro.annual (Auto-Renewable Subscription)
+• com.neutronbinary.udokus.pro.lifetime (Non-Consumable Unlock)
+Unlocks all 21 puzzle modes (including the 10 Pro puzzles like Skyscrapers, Hashi, Samurai Sudoku), unlimited daily plays, all difficulty tiers, unlimited hints, and Family Sharing.

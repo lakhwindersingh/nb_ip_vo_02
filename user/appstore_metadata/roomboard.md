@@ -42,6 +42,14 @@ RoomBoard is an iOS and iPadOS tabletop gaming app featuring 12 classic board ga
 
 ---
 
+## Organization Review (Neutron Binary)
+
+Neutron Binary aspires to bring timeless tabletop, board, and race games to the masses by reverse-engineering their gameplay rules, physical boards, and tactile assets from historical literature and tabletop traditions. This application revives 12 classic tabletop games, complete with computer opponents and near-field peer-to-peer connectivity wherever possible. Each game includes curated, step-by-step instructions derived from traditional rulebooks to guide players through the gameplay.
+
+Neutron Binary is also committed to providing a clean, cognitively challenging experience. Designed to stimulate the mind, these reconstructed games are entirely self-contained on your device, focusing on spontaneous face-to-face local play and offline solo practice rather than cloud servers, accounts, or global multiplayer matchmaking.
+
+---
+
 ## App Store Connect Review Response (App Review Notes)
 
 **App Name:** RoomBoard  
@@ -127,3 +135,44 @@ RoomBoard offers an optional **RoomBoard Pro** upgrade using Apple StoreKit 2:
 | `com.neutronbinary.roomboard.pro.lifetime` | **RoomBoard Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all 12 tabletop games and future additions. |
 
 *Key Features Unlocked:* Full 12-game access (unlocking Pro-tier classics like *Backgammon*, *Fox & Geese*, *Nine Men's Morris*, and *Halma*), unlimited daily near-field P2P and solo sessions, all 3 luxury board themes, and Apple Family Sharing support.
+
+---
+
+## Compact App Store Review Notes (Single-Paste Ready — Under 4,000 Chars)
+
+**ORGANIZATION & PURPOSE**
+Neutron Binary revives 12 classic tabletop games (Backgammon, Ludo, Mancala, Reversi, Checkers, Chinese Checkers, Nine Men's Morris, Four-in-a-Row, Fox & Geese, etc.) reverse-engineered from traditional tabletop literature. Designed for spontaneous local face-to-face play via Apple MultipeerConnectivity and solo on-device AI, games run 100% on-device with zero ads or tracking.
+
+**1. SCREEN RECORDING & MANDATORY CHECKS**
+• Accounts & Deletion: N/A. No user accounts, registration, or cloud logins exist. Game history and settings persist locally. Peer-to-peer multiplayer connects directly between nearby Apple devices without cloud servers.
+• User-Generated Content (UGC): N/A. Local multiplayer and single-player board game. Interactions are strictly game moves (checkers, dice rolls, disk drops). No text chat, voice channels, or UGC feeds.
+• Accessing Paid Features (RoomBoard Pro): Core tabletop games allow free daily sessions; advanced games display a "PRO" badge. Tapping any Pro game (e.g., Backgammon, Fox & Geese, Nine Men's Morris) or exceeding daily limits presents the StoreKit 2 sheet (TierPaywallSheet) with Monthly, Annual, Lifetime options and a functioning "Restore Purchases" button.
+
+**2. PURPOSE, AUDIENCE & VALUE**
+• Audience: Families, travelers, commuters, tabletop enthusiasts, and students.
+• Problem Solved: Eliminates bulky physical boards and pieces while avoiding cloud matchmaking servers or mandatory accounts.
+• Value: Near-field P2P tabletop over Bluetooth and Wi-Fi Direct without internet, solo on-device AI, pass-and-play, turned brass peg sockets, luxury tokens, and 3 board themes (Beechwood, Slate Marble, Midnight Felt).
+
+**3. SETUP & NAVIGATION**
+• Credentials: None required. Fully accessible immediately upon launch.
+• Play Tab: View current board; tap Room P2P to host/join nearby devices via Bluetooth/Wi-Fi Direct; toggle Vs AI / Pass & Play; tap pegs/spaces to move.
+• Games Tab: Browse all 12 classic tabletop games with player count indicators (2P, 4P, 6P). Tap to switch active board.
+• Rules & Coach Tab: Comprehensive step-by-step game rules, diagrams, and board theme switcher.
+• Privacy Tab: On-device privacy architecture and local networking notices.
+
+**4. EXTERNAL SERVICES & SDKs**
+• Zero Third-Party Services: No external servers, analytics SDKs, tracking beacons, or cloud AI services.
+• Native Frameworks: MultipeerConnectivity (device-to-device discovery & turn sync without internet), StoreKit 2 (in-app purchases), SwiftUI, CoreHaptics, AVFoundation, Spotlight/App Intents.
+
+**5. REGIONAL UNIFORMITY**
+100% consistent functionality across all geographic regions and storefronts. No geofencing or server dependencies.
+
+**6. REGULATORY & IP STATUS**
+• Non-Regulated: Recreational tabletop board game; no gambling, wagering, or cash prizes.
+• Intellectual Property: All 12 games are classic public-domain tabletop games. Visual assets and rule engines were developed cleanly by Neutron Binary.
+
+**7. IN-APP PURCHASES (ROOMBOARD PRO)**
+• com.neutronbinary.roomboard.pro.monthly (Auto-Renewable Subscription)
+• com.neutronbinary.roomboard.pro.annual (Auto-Renewable Subscription)
+• com.neutronbinary.roomboard.pro.lifetime (Non-Consumable Unlock)
+Unlocks all 12 tabletop games (including Backgammon, Fox & Geese, Nine Men's Morris), unlimited daily near-field P2P and solo sessions, all board themes, and Family Sharing.

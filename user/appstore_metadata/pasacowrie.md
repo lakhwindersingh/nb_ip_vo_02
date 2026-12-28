@@ -43,6 +43,14 @@ PasaCowrie is an offline iOS and iPadOS heritage board and war game collection f
 
 ---
 
+## Organization Review (Neutron Binary)
+
+Neutron Binary aspires to bring ancient card and board games to the masses by reverse-engineering their gameplay rules, assets, and boards from historical literature. This application revives 20 ancient Indian games, complete with computer opponents wherever possible. Each game includes curated, step-by-step instructions derived from ancient texts to guide players through the gameplay.
+
+Neutron Binary is also committed to providing a clean, cognitively challenging experience. Designed to stimulate the mind, these reconstructed games are entirely self-contained on your device, focusing on solo, offline play rather than global multiplayer competition.
+
+---
+
 ## App Store Connect Review Response (App Review Notes)
 
 **App Name:** PasaCowrie  
@@ -129,3 +137,43 @@ PasaCowrie offers an optional **PasaCowrie Pro** upgrade using Apple StoreKit 2:
 | `com.neutronbinary.varga.pro.lifetime` | **PasaCowrie Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all 20 heritage games and future additions. |
 
 *Key Features Unlocked:* Full 20-game access (unlocking Pro-tier classics like *Chaturanga*, *Chaupar / Chopat*, *Carrom*, *Aadu Puli Aattam*, and *Gyan Chauper*), unlimited daily matches, expert AI tier, and Apple Family Sharing support.
+
+---
+
+## Compact App Store Review Notes (Single-Paste Ready — Under 4,000 Chars)
+
+**ORGANIZATION & PURPOSE**
+Neutron Binary revives 20 ancient Indian board, hunt, race, and war games (Chaturanga, Pachisi, Chaupar, Aadu Puli Aattam, Pallanguzhi, Carrom, etc.) reverse-engineered from historical literature and ancient texts. Complete with on-device computer opponents, games run 100% self-contained on-device with zero ads, wagering, or tracking.
+
+**1. SCREEN RECORDING & MANDATORY CHECKS**
+• Accounts & Deletion: N/A. No user accounts, registration, or cloud logins exist. Match history, AI match records, and progression persist locally via PlayerStatsStore.
+• User-Generated Content (UGC): N/A. Strictly local single-player (vs on-device AI) and local pass-and-play. No public lobbies, user chats, or custom board editors.
+• Accessing Paid Features (PasaCowrie Pro): Core heritage games allow free daily matches; strategic war games display a "PRO" badge. Tapping any Pro game (e.g., Chaturanga, Chaupar, Carrom, Aadu Puli Aattam) or exceeding free matches presents the StoreKit 2 sheet (TierPaywallSheet) with Monthly, Annual, Lifetime options and a functioning "Restore Purchases" button.
+
+**2. PURPOSE, AUDIENCE & VALUE**
+• Audience: Board game enthusiasts, historians, educators, families, and seniors.
+• Problem Solved: Authentically preserves ancient games (like Chaturanga precursor to chess and regional guti games) with verified historical rules, free from casino ads or gambling.
+• Value: On-device AI across 3 tiers (Beginner, Intermediate, Expert), authentic cowrie shell dice casting (simulating 4, 6, or 7 cowries), dual board views (tactile 3D pegs & classic 2D lay-flat), and 3 tactile themes (Sandalwood, Marble, Jade).
+
+**3. SETUP & NAVIGATION**
+• Credentials: None required. Fully accessible immediately upon launch.
+• Treasury / Catalog Tab: Browse 20 heritage games across 4 categories (Hunt, Race, Alignment, Sowing). Tap to enter setup.
+• Play / Board Stage: Select AI difficulty or Pass-and-Play. Tap Roll Cowries / Dice, tap piece, and tap highlighted legal destination. In Pallanguzhi, tap pits to sow seeds clockwise; in Carrom, aim slider and tap Strike.
+• Rules & Provenance Tab: Step-by-step movement rules, historical literature origins, and winning tactics.
+
+**4. EXTERNAL SERVICES & SDKs**
+• Zero Third-Party Services: No remote servers, analytics SDKs, tracking beacons, or cloud AI services.
+• Native Frameworks: StoreKit 2 (in-app purchases), SwiftUI, CoreHaptics, AVFoundation, Spotlight/App Intents.
+
+**5. REGIONAL UNIFORMITY**
+100% consistent functionality across all geographic regions and storefronts. No geofencing or server dependencies.
+
+**6. REGULATORY & IP STATUS**
+• Non-Regulated: Recreational heritage board game; no real-money gambling, simulated casino mechanics, or cash prizes.
+• Cultural Heritage: All 20 games are ancient public-domain Indian board games. Boards, pieces, and rule engines were developed cleanly by Neutron Binary.
+
+**7. IN-APP PURCHASES (PASACOWRIE PRO)**
+• com.neutronbinary.varga.pro.monthly (Auto-Renewable Subscription)
+• com.neutronbinary.varga.pro.annual (Auto-Renewable Subscription)
+• com.neutronbinary.varga.pro.lifetime (Non-Consumable Unlock)
+Unlocks all 20 heritage games (including Chaturanga, Chaupar, Carrom, Aadu Puli Aattam), unlimited daily matches, expert AI tier, and Family Sharing.

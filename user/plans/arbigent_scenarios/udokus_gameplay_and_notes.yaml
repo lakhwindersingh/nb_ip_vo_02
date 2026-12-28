@@ -1,0 +1,33 @@
+config:
+  ai:
+    model: "gemini-2.0-flash"
+    maxSteps: 15
+  device:
+    platform: "ios"
+    deviceId: "${TARGET_DEVICE_UDID}"
+    appId: "com.neutronbinary.udokus"
+
+scenario:
+  name: "Udokus - Killer Sudoku Candidate Notes & Solve Verification"
+  description: "Navigates to Killer Sudoku, enters candidate notes, inputs a number, and tests undo."
+  initialGoal: >
+    Launch the Udokus app. On the main game catalog screen, find and tap on
+    'Killer Sudoku'. Start a new 'Medium' difficulty game.
+
+  steps:
+    - goal: "Tap on 'Killer Sudoku' card and press 'New Game' with 'Medium' difficulty."
+      assertions:
+        - "A 9x9 grid with colored dotted cages and cage sums is displayed."
+        - "Number pad (1 through 9) and 'Pencil/Notes' toggle are visible at the bottom."
+
+    - goal: "Tap cell at Row 1, Column 1. Tap the 'Pencil' button to enter notes mode, then tap numbers '1' and '3'."
+      assertions:
+        - "Cell (1,1) shows small candidate pencil marks '1' and '3'."
+
+    - goal: "Tap the 'Pencil' button again to return to normal entry mode. Tap number '5'."
+      assertions:
+        - "Cell (1,1) now displays a large prominent number '5'."
+
+    - goal: "Tap the 'Undo' button in the toolbar."
+      assertions:
+        - "Cell (1,1) reverts back to showing small candidate notes '1' and '3'."

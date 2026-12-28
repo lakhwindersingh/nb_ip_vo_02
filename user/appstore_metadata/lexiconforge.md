@@ -44,6 +44,14 @@ LexiconForge is an offline, single-player iOS and iPadOS word and crossword puzz
 
 ---
 
+## Organization Review (Neutron Binary)
+
+Neutron Binary aspires to bring classic and modern word, crossword, and cipher games to the masses by reverse-engineering their linguistic mechanics, clue conventions, and grid structures from historical puzzle literature and encyclopedic knowledge bases. This application revives 25 word and crossword puzzle formats, complete with an offline clue encyclopedia of over 5,000 definitions. Each game includes curated, step-by-step instructions and solving strategies derived from cruciverbalist traditions to guide players through the gameplay.
+
+Neutron Binary is also committed to providing a clean, cognitively challenging experience. Designed to stimulate the mind, these reconstructed word games are entirely self-contained on your device, focusing on solo, offline vocabulary enrichment rather than global multiplayer competition or ad-driven interruptions.
+
+---
+
 ## App Store Connect Review Response (App Review Notes)
 
 **App Name:** LexiconForge  
@@ -131,3 +139,43 @@ LexiconForge offers an optional **LexiconForge Pro** upgrade using Apple StoreKi
 | `com.neutronbinary.lexiconforge.pro.unlock` | **LexiconForge Pro — Lifetime** | Non-Consumable Purchase | One-time permanent unlock for all current and future word puzzle formats. |
 
 *Key Features Unlocked:* Full 25-game access (unlocking Pro-tier puzzles like *British Cryptic Crossword*, *Diagramless Crossword*, *Syllacrostic*, *Story Loom*, *Compass Trail*, *Sound Twin*, and *Picture Rebus*), unlimited daily plays, all difficulty tiers, and Apple Family Sharing support.
+
+---
+
+## Compact App Store Review Notes (Single-Paste Ready — Under 4,000 Chars)
+
+**ORGANIZATION & PURPOSE**
+Neutron Binary revives 25 classic and modern word, crossword, hunt, and cipher games (American Crosswords, British Cryptic Crosswords, Word Search, Boggle, Cryptograms, Syllacrostic, Rebus, etc.) reverse-engineered from cruciverbalist traditions and encyclopedic knowledge. Designed for vocabulary enrichment and focus, all engines run 100% on-device with zero ads or tracking.
+
+**1. SCREEN RECORDING & MANDATORY CHECKS**
+• Accounts & Deletion: N/A. No user accounts, registration, or cloud profiles. Scores, solve streaks, and crossword progress persist locally via PlayerStatsStore.
+• User-Generated Content (UGC): N/A. Strictly local single-player word puzzles. No public leaderboards, multiplayer chat rooms, or user crossword publishing.
+• Accessing Paid Features (LexiconForge Pro): Daily featured games are free; advanced crossword and cipher games display a "PRO" badge. Tapping any Pro game (e.g., British Cryptic Crossword, Diagramless, Syllacrostic) or exceeding free limits presents the StoreKit 2 sheet (TierPaywallSheet) with Monthly, Annual, Lifetime options and a functioning "Restore Purchases" button.
+
+**2. PURPOSE, AUDIENCE & VALUE**
+• Audience: Cruciverbalists, word game lovers, language students, writers, and seniors.
+• Problem Solved: Replaces ad-riddled word apps with an offline clue encyclopedia of 5,000+ curated definitions across science, arts, history, and literature.
+• Value: Dignified non-spoiling hints (letter check, reveal vowel), intuitive Across/Down clue navigation, smart keypad candidate highlighting, and dark/light paper themes.
+
+**3. SETUP & NAVIGATION**
+• Credentials: None required. Fully accessible immediately upon launch.
+• Discover / Library Tab: Browse 25 word games across 5 categories (Crosswords, Word Hunts, Ciphers, Anagrams, Visual/Sound Wordplay).
+• Play / Crossword Stage: Tap squares to toggle Across/Down clues; enter letters via custom keypad; drag across letters in Word Search / Boggle; tap cipher letters in Cryptogram; tap Check to validate or Reveal for hints.
+• Dictionary & Coach Tab: Browse clue topics, study cryptic crossword solving conventions, and track vocabulary mastery.
+
+**4. EXTERNAL SERVICES & SDKs**
+• Zero Third-Party Services: No external servers, analytics SDKs, tracking beacons, or cloud AI services.
+• Native Frameworks: StoreKit 2 (in-app purchases), SwiftUI, CoreHaptics, AVFoundation, Spotlight/App Intents.
+
+**5. REGIONAL UNIFORMITY**
+100% consistent functionality across all geographic regions and storefronts. No geofencing or server dependencies.
+
+**6. REGULATORY & IP STATUS**
+• Non-Regulated: Recreational vocabulary puzzle app; no clinical or diagnostic claims.
+• Intellectual Property: Clean-room word game algorithms and original 5,000+ clue encyclopedic database authored by Neutron Binary with no syndicated newspaper material.
+
+**7. IN-APP PURCHASES (LEXICONFORGE PRO)**
+• com.neutronbinary.lexiconforge.pro.monthly (Auto-Renewable Subscription)
+• com.neutronbinary.lexiconforge.pro.annual (Auto-Renewable Subscription)
+• com.neutronbinary.lexiconforge.pro.unlock (Non-Consumable Unlock)
+Unlocks all 25 word puzzle games (including British Cryptic, Diagramless, Syllacrostic, Picture Rebus), unlimited daily plays, all clue tiers, and Family Sharing.

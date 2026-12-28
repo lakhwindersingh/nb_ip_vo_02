@@ -77,8 +77,8 @@ public struct ChakraPatraGameHostView: View {
 
     private var ganjifaContent: some View {
         VStack(spacing: 6) {
-            HStack(spacing: 6) {
-                if settings.playMode == .p2pNearby {
+            if settings.playMode == .p2pNearby {
+                HStack {
                     Button {
                         showP2PLobby = true
                     } label: {
@@ -86,29 +86,24 @@ public struct ChakraPatraGameHostView: View {
                     }
                     .buttonStyle(ChakraPatraSecondaryButtonStyle(isActive: !p2p.connectedPeers.isEmpty))
                 }
+                .padding(.horizontal, 10)
+            }
 
-                Button {
-                    showSettings = true
-                } label: {
-                    Image(systemName: "slider.horizontal.3")
-                }
-                .buttonStyle(ChakraPatraSecondaryButtonStyle())
-                .accessibilityLabel("Game settings")
-                .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
-
-                Button("New") {
+            let spec = ChakraPatraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
+            ChakraPatraTableView(
+                entry: entry,
+                spec: spec,
+                settings: settings,
+                p2p: p2p,
+                initialSnapshot: pendingSnapshot,
+                onNewGame: {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                     if settings.playMode == .p2pNearby && p2p.isHosting {
                         p2p.send(ChakraPatraP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
                     }
-                }
-                .buttonStyle(ChakraPatraSecondaryButtonStyle())
-                .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
-            }
-            .padding(.horizontal, 10)
-
-            let spec = ChakraPatraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
-            ChakraPatraTableView(entry: entry, spec: spec, settings: settings, p2p: p2p, initialSnapshot: pendingSnapshot) { won, secs in
+                },
+                onShowSettings: { showSettings = true }
+            ) { won, secs in
                 onMatchComplete?(level, won, secs)
             }
             .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)-\(settings.showHukmBadges)-\(settings.dimIllegalCards)-\(settings.strictRevokeGuard)-\(pendingSnapshot?.sequence ?? 0)")
@@ -122,6 +117,8 @@ public struct ChakraPatraTableView: View {
     public let settings: ChakraPatraGameSettings
     @ObservedObject public var p2p: ChakraPatraP2PService
     public let onComplete: ((Bool, Int) -> Void)?
+    private let onNewGame: () -> Void
+    private let onShowSettings: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
@@ -158,12 +155,14 @@ public struct ChakraPatraTableView: View {
     private let maxMistakes = 5
     public let initialSnapshot: ChakraPatraMatchSnapshot?
 
-    public init(entry: IndianCardGameEntry, spec: ChakraPatraMatchSpec, settings: ChakraPatraGameSettings = ChakraPatraGameSettings(), p2p: ChakraPatraP2PService, initialSnapshot: ChakraPatraMatchSnapshot? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianCardGameEntry, spec: ChakraPatraMatchSpec, settings: ChakraPatraGameSettings = ChakraPatraGameSettings(), p2p: ChakraPatraP2PService, initialSnapshot: ChakraPatraMatchSnapshot? = nil, onNewGame: @escaping () -> Void = {}, onShowSettings: @escaping () -> Void = {}, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
         self.settings = settings
         self.p2p = p2p
         self.initialSnapshot = initialSnapshot
+        self.onNewGame = onNewGame
+        self.onShowSettings = onShowSettings
         self.onComplete = onComplete
         _hands = State(initialValue: spec.hands)
         _trickWins = State(initialValue: Array(repeating: 0, count: spec.seatCount))
@@ -352,19 +351,40 @@ public struct ChakraPatraTableView: View {
                     }
                 }
 
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Button("Reset") {
                         resetMatch()
                     }
                     .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
                     .buttonStyle(ChakraPatraSecondaryButtonStyle())
+                    .frame(maxWidth: .infinity)
 
                     Button("Hint (\(maxHints - hintsUsed))") {
                         applyHint()
                     }
                     .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
                     .buttonStyle(ChakraPatraSecondaryButtonStyle())
+                    .frame(maxWidth: .infinity)
+
+                    Button {
+                        onShowSettings()
+                    } label: {
+                        Label("Table", systemImage: "slider.horizontal.3")
+                            .lineLimit(1)
+                    }
+                    .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
+                    .buttonStyle(ChakraPatraSecondaryButtonStyle())
+                    .frame(maxWidth: .infinity)
+                    .accessibilityLabel("Table settings")
+
+                    Button("New", action: onNewGame)
+                        .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
+                        .buttonStyle(ChakraPatraSecondaryButtonStyle())
+                        .frame(maxWidth: .infinity)
                 }
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 10)
 
                 Text(status)
                     .font(.footnote)

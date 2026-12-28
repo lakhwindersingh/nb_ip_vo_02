@@ -624,6 +624,27 @@ public struct ChaturangaBoardView: View {
                 }
 
                 ZStack {
+                    Canvas { ctx, size in
+                        let isDark = colorScheme == .dark
+                        let dash = StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [3.5, 3.0])
+                        let grooveColor = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.38)
+                        let gridColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
+                        for i in 1..<8 {
+                            let x = size.width * CGFloat(i) / 8.0
+                            let y = size.height * CGFloat(i) / 8.0
+                            var vGroove = Path(); vGroove.move(to: CGPoint(x: x + 0.6, y: 0)); vGroove.addLine(to: CGPoint(x: x + 0.6, y: size.height))
+                            ctx.stroke(vGroove, with: .color(grooveColor), style: dash)
+                            var vPath = Path(); vPath.move(to: CGPoint(x: x, y: 0)); vPath.addLine(to: CGPoint(x: x, y: size.height))
+                            ctx.stroke(vPath, with: .color(gridColor), style: dash)
+                            var hGroove = Path(); hGroove.move(to: CGPoint(x: 0, y: y + 0.6)); hGroove.addLine(to: CGPoint(x: size.width, y: y + 0.6))
+                            ctx.stroke(hGroove, with: .color(grooveColor), style: dash)
+                            var hPath = Path(); hPath.move(to: CGPoint(x: 0, y: y)); hPath.addLine(to: CGPoint(x: size.width, y: y))
+                            ctx.stroke(hPath, with: .color(gridColor), style: dash)
+                        }
+                    }
+                    .drawingGroup(opaque: false)
+                    .allowsHitTesting(false)
+
                     VStack(spacing: 0) {
                         ForEach(0..<8, id: \.self) { r in
                             HStack(spacing: 0) {
@@ -711,26 +732,6 @@ public struct ChaturangaBoardView: View {
                             }
                         }
                     }
-                    Canvas { ctx, size in
-                        let isDark = colorScheme == .dark
-                        let dash = StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [3.5, 3.0])
-                        let grooveColor = isDark ? Color.black.opacity(0.40) : Color.white.opacity(0.38)
-                        let gridColor = activeTheme.inlayLineColor(isDark: isDark, highContrast: accessibilityContrast == .increased)
-                        for i in 1..<8 {
-                            let x = size.width * CGFloat(i) / 8.0
-                            let y = size.height * CGFloat(i) / 8.0
-                            var vGroove = Path(); vGroove.move(to: CGPoint(x: x + 0.6, y: 0)); vGroove.addLine(to: CGPoint(x: x + 0.6, y: size.height))
-                            ctx.stroke(vGroove, with: .color(grooveColor), style: dash)
-                            var vPath = Path(); vPath.move(to: CGPoint(x: x, y: 0)); vPath.addLine(to: CGPoint(x: x, y: size.height))
-                            ctx.stroke(vPath, with: .color(gridColor), style: dash)
-                            var hGroove = Path(); hGroove.move(to: CGPoint(x: 0, y: y + 0.6)); hGroove.addLine(to: CGPoint(x: size.width, y: y + 0.6))
-                            ctx.stroke(hGroove, with: .color(grooveColor), style: dash)
-                            var hPath = Path(); hPath.move(to: CGPoint(x: 0, y: y)); hPath.addLine(to: CGPoint(x: size.width, y: y))
-                            ctx.stroke(hPath, with: .color(gridColor), style: dash)
-                        }
-                    }
-                    .drawingGroup(opaque: false)
-                    .allowsHitTesting(false)
                 }
                 .frame(width: boardSide, height: boardSide)
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)

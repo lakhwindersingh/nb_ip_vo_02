@@ -170,7 +170,10 @@ import Testing
     }
     #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (7, 1)).contains { $0.0 == 5 && $0.1 == 0 })
     #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (7, 1)).contains { $0.0 == 5 && $0.1 == 2 })
+    #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (7, 2)).contains { $0.0 == 5 && $0.1 == 0 })
+    #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (7, 2)).contains { $0.0 == 5 && $0.1 == 4 })
     #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (7, 0)).isEmpty)
+    #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (7, 3)).isEmpty)
     #expect(!ChaturangaEngine.isLegalMove(on: spec.initialBoard, from: (7, 0), to: (5, 0)))
     #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (-1, 0)).isEmpty)
 }

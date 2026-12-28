@@ -175,6 +175,36 @@ import Testing
     #expect(ChaturangaEngine.legalDestinations(on: spec.initialBoard, from: (-1, 0)).isEmpty)
 }
 
+@Test func chaturangaHintsHonorSelectedPiecesAndEveryPieceHasLegalHints() {
+    let spec = IndianGamesLibrary.board8x8Spec(for: "chaturanga", level: .beginner, seed: 42)
+    let selectedGaja = ChaturangaEngine.hintMove(on: spec.initialBoard, forGold: true, preferredFrom: (7, 2))
+
+    #expect(selectedGaja?.from.0 == 7)
+    #expect(selectedGaja?.from.1 == 2)
+    if let selectedGaja {
+        #expect(ChaturangaEngine.isLegalMove(on: spec.initialBoard, from: selectedGaja.from, to: selectedGaja.to))
+    }
+
+    for kind in [ChaturangaPiece.Kind.raja, .mantri, .gaja, .ashva, .ratha, .padati] {
+        var board = Array(repeating: Array<ChaturangaPiece?>(repeating: nil, count: 8), count: 8)
+        board[3][3] = ChaturangaPiece(kind: kind, isGold: true)
+        guard let move = ChaturangaEngine.hintMove(on: board, forGold: true, preferredFrom: (3, 3)) else {
+            Issue.record("Expected a legal \(kind.rawValue) hint.")
+            continue
+        }
+        #expect(move.from.0 == 3 && move.from.1 == 3)
+        #expect(ChaturangaEngine.isLegalMove(on: board, from: move.from, to: move.to))
+    }
+
+    let sapphireHint = ChaturangaEngine.hintMove(on: spec.initialBoard, forGold: false)
+    if let sapphireHint {
+        #expect(spec.initialBoard[sapphireHint.from.0][sapphireHint.from.1]?.isGold == false)
+        #expect(ChaturangaEngine.isLegalMove(on: spec.initialBoard, from: sapphireHint.from, to: sapphireHint.to))
+    } else {
+        Issue.record("Sapphire should have an opening legal move for the computer.")
+    }
+}
+
 @Test func graphWarAIHonorsForcedCaptureContinuation() {
     let spec = GraphWarSpec(
         puzzleID: "test_chain",

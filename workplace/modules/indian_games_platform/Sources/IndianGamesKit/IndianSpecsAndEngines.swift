@@ -215,6 +215,24 @@ public enum ChaturangaEngine {
         }
     }
 
+    public static func hintMove(on board: [[ChaturangaPiece?]], forGold: Bool, preferredFrom: (Int, Int)? = nil) -> (from: (Int, Int), to: (Int, Int))? {
+        guard hasValidBoardShape(board) else { return nil }
+        if let preferredFrom, isOnBoard(preferredFrom), let piece = board[preferredFrom.0][preferredFrom.1], piece.isGold == forGold,
+           let destination = legalDestinations(on: board, from: preferredFrom).first {
+            return (preferredFrom, destination)
+        }
+
+        for row in 0..<8 {
+            for column in 0..<8 {
+                guard let piece = board[row][column], piece.isGold == forGold else { continue }
+                if let destination = legalDestinations(on: board, from: (row, column)).first {
+                    return ((row, column), destination)
+                }
+            }
+        }
+        return nil
+    }
+
     public static func isLegalMove(on board: [[ChaturangaPiece?]], from: (Int, Int), to: (Int, Int)) -> Bool {
         guard hasValidBoardShape(board), isOnBoard(from), isOnBoard(to), from != to,
               let piece = board[from.0][from.1] else { return false }

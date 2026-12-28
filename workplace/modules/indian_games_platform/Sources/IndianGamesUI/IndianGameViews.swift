@@ -660,8 +660,8 @@ public struct ChaturangaBoardView: View {
                                                         size: min(cell.size.width, cell.size.height) * chaturangaPegScale(for: p)
                                                     )
                                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                                    .allowsHitTesting(false)
                                                 }
+                                                .allowsHitTesting(false)
                                             } else if isCastle {
                                                 Text("✕")
                                                     .font(.caption2)
@@ -704,6 +704,7 @@ public struct ChaturangaBoardView: View {
                                     .contentShape(Rectangle())
                                     .disabled(entry.id != "chaturanga" || solved || isLost)
                                     .accessibilityLabel(chaturangaSquareAccessibilityLabel(piece: piece, row: r, column: c))
+                                    .accessibilityIdentifier("chaturanga-square-\(r)-\(c)")
                                     .accessibilityValue(isHintTarget ? "Hint destination" : (isLegalDestination ? "Legal move destination" : (isSel ? "Selected square" : "")))
                                     .accessibilityHint(entry.id != "chaturanga" ? "" : (isLegalDestination ? "Tap to move the selected piece here." : (piece?.isGold == true ? "Select this Gold piece to see its legal moves." : "Select a Gold piece, then tap a highlighted legal destination.")))
                                 }
@@ -795,13 +796,17 @@ public struct ChaturangaBoardView: View {
             } else {
                 selected = (r, c)
                 let moveCount = ChaturangaEngine.legalDestinations(on: board, from: (r, c)).count
-                status = "Selected \(tappedPiece.kind.rawValue). \(moveCount) legal moves highlighted."
+                status = moveCount > 0
+                    ? "Selected \(tappedPiece.kind.rawValue). \(moveCount) legal moves highlighted."
+                    : "Selected \(tappedPiece.kind.rawValue). No legal moves from this square yet; it is blocked by friendly pieces."
             }
             return
         }
 
         guard let sel = selected else {
-            status = "Select one of your Gold pieces first."
+            status = board[r][c]?.isGold == false
+                ? "Sapphire pieces are AI-controlled. Select a Gold piece to move."
+                : "Select a Gold piece to move."
             return
         }
         guard let piece = board[sel.0][sel.1] else { return }
@@ -919,33 +924,26 @@ public struct ChaturangaBoardView: View {
 
     private func applyChaturangaHint() {
         guard hintsUsed < maxHints && !solved && !isLost else { return }
-        for r in 0..<8 {
-            for c in 0..<8 {
-                guard let p = board[r][c], p.isGold else { continue }
-                for tr in 0..<8 {
-                    for tc in 0..<8 where ChaturangaEngine.isLegalMove(on: board, from: (r, c), to: (tr, tc)) {
-                        if board[tr][tc] != nil || p.kind == .padati || p.kind == .ashva {
-                            hintsUsed += 1
-                            if hintsUsed >= maxHints {
-                                isLost = true
-                                if !hasRecorded {
-                                    hasRecorded = true
-                                    let secs = elapsedNow()
-                                    frozenSecs = secs
-                                    onComplete?(false, secs)
-                                }
-                                status = "Game Over — 5/5 hints used. Loss recorded."
-                                return
-                            }
-                            selected = (r, c)
-                            hintTarget = (tr, tc)
-                            status = "Hint: move \(p.kind.rawValue) to green pointer (\(tr + 1),\(tc + 1)). (\(maxHints - hintsUsed) left)"
-                            return
-                        }
-                    }
-                }
-            }
+        guard let move = ChaturangaEngine.hintMove(on: board, forGold: true, preferredFrom: selected) else {
+            status = "No legal Gold moves are available."
+            return
         }
+        hintsUsed += 1
+        if hintsUsed >= maxHints {
+            isLost = true
+            if !hasRecorded {
+                hasRecorded = true
+                let secs = elapsedNow()
+                frozenSecs = secs
+                onComplete?(false, secs)
+            }
+            status = "Game Over — 5/5 hints used. Loss recorded."
+            return
+        }
+        guard let piece = board[move.from.0][move.from.1] else { return }
+        selected = move.from
+        hintTarget = move.to
+        status = "Hint: move your \(piece.kind.rawValue) from (\(move.from.0 + 1), \(move.from.1 + 1)) to the green marker (\(move.to.0 + 1), \(move.to.1 + 1)). (\(maxHints - hintsUsed) left)"
     }
 
 

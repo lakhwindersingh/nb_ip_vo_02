@@ -100,6 +100,78 @@ private extension Array {
     }
 }
 
+// MARK: - RoomBoard Theme Palette Extensions
+public extension RoomBoardTheme {
+    var primaryTrim: Color {
+        switch self {
+        case .beechwood:
+            return Color(red: 0.82, green: 0.65, blue: 0.38)
+        case .slateMarble:
+            return Color(red: 0.68, green: 0.74, blue: 0.82)
+        case .midnightFelt:
+            return Color(red: 0.88, green: 0.76, blue: 0.42)
+        }
+    }
+
+    var secondaryTrim: Color {
+        primaryTrim.opacity(0.35)
+    }
+
+    var darkCell: Color {
+        switch self {
+        case .beechwood:
+            return Color(red: 0.32, green: 0.22, blue: 0.14)
+        case .slateMarble:
+            return Color(red: 0.22, green: 0.25, blue: 0.29)
+        case .midnightFelt:
+            return Color(red: 0.08, green: 0.12, blue: 0.16)
+        }
+    }
+
+    var lightCell: Color {
+        switch self {
+        case .beechwood:
+            return Color(red: 0.94, green: 0.88, blue: 0.78)
+        case .slateMarble:
+            return Color(red: 0.92, green: 0.94, blue: 0.96)
+        case .midnightFelt:
+            return Color(red: 0.16, green: 0.24, blue: 0.28)
+        }
+    }
+
+    var boardFelt: Color {
+        switch self {
+        case .beechwood:
+            return Color(red: 0.22, green: 0.32, blue: 0.24)
+        case .slateMarble:
+            return Color(red: 0.18, green: 0.22, blue: 0.26)
+        case .midnightFelt:
+            return Color(red: 0.08, green: 0.18, blue: 0.16)
+        }
+    }
+
+    var frameBackground: Color {
+        switch self {
+        case .beechwood:
+            return Color(red: 0.28, green: 0.18, blue: 0.12)
+        case .slateMarble:
+            return Color(red: 0.16, green: 0.19, blue: 0.23)
+        case .midnightFelt:
+            return Color(red: 0.06, green: 0.10, blue: 0.13)
+        }
+    }
+}
+
+public enum RoomBoardPieceStyle: Sendable {
+    case standard
+    case peg
+    case pawn
+    case stone
+    case disk
+    case fox
+    case goose
+}
+
 // MARK: - Shared board-matched piece token
 struct RoomBoardPieceToken: View {
     @Environment(\.colorScheme) private var colorScheme
@@ -107,20 +179,26 @@ struct RoomBoardPieceToken: View {
     let color: Color
     let size: CGFloat
     let boardTheme: RoomBoardTheme
+    var style: RoomBoardPieceStyle = .standard
     var isSelected: Bool = false
     var isKing: Bool = false
     var label: String? = nil
     var isLightPiece: Bool = false
 
     private var themeAccent: Color {
-        switch boardTheme {
-        case .beechwood:
-            Color(red: 0.92, green: 0.72, blue: 0.38)
-        case .slateMarble:
-            Color(red: 0.78, green: 0.85, blue: 0.92)
-        case .midnightFelt:
-            Color(red: 0.34, green: 0.78, blue: 0.66)
-        }
+        boardTheme.primaryTrim
+    }
+
+    private var pieceGradient: LinearGradient {
+        LinearGradient(
+            colors: [
+                color.opacity(0.96),
+                color,
+                color.opacity(0.78)
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
     }
 
     var body: some View {
@@ -129,41 +207,99 @@ struct RoomBoardPieceToken: View {
             ? Color.black.opacity(highContrast ? 0.95 : 0.72)
             : (colorScheme == .dark ? Color.white.opacity(highContrast ? 1 : 0.9) : Color.black.opacity(highContrast ? 0.95 : 0.72))
         let ringWidth = max(size * 0.055, highContrast ? 1.5 : 1)
+
         ZStack {
+            // Tactile jewel piece with directional gradient
             Circle()
-                .fill(color)
-                .overlay(Circle().strokeBorder(themeAccent, lineWidth: ringWidth).padding(size * 0.12))
+                .fill(pieceGradient)
                 .overlay(
-                    Circle().strokeBorder(
-                        isSelected ? Color.yellow : rimColor,
-                        lineWidth: isSelected ? max(size * 0.075, highContrast ? 3 : 2.5) : (highContrast ? 2 : 1)
-                    )
+                    Circle()
+                        .strokeBorder(themeAccent.opacity(0.75), lineWidth: ringWidth)
+                        .padding(size * 0.12)
+                )
+                .overlay(
+                    Circle()
+                        .strokeBorder(
+                            isSelected ? Color(red: 1.0, green: 0.82, blue: 0.20) : (highContrast ? rimColor : themeAccent.opacity(0.85)),
+                            lineWidth: isSelected ? max(size * 0.08, highContrast ? 3 : 2.5) : (highContrast ? 2 : 1)
+                        )
                 )
 
+            // Modern minimalist asset texture overlays
+            switch style {
+            case .peg:
+                Image("Piece_Minimalist_Peg")
+                    .resizable()
+                    .scaledToFit()
+                    .opacity(0.40)
+                    .blendMode(.overlay)
+                    .clipShape(Circle())
+            case .standard, .disk:
+                Image("Piece_Minimalist_Token")
+                    .resizable()
+                    .scaledToFit()
+                    .opacity(0.32)
+                    .blendMode(.overlay)
+                    .clipShape(Circle())
+            case .pawn:
+                Circle()
+                    .strokeBorder(themeAccent.opacity(0.45), lineWidth: 1)
+                    .padding(size * 0.22)
+            case .stone:
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.white.opacity(0.32), Color.clear],
+                            center: .topLeading,
+                            startRadius: 0,
+                            endRadius: size * 0.45
+                        )
+                    )
+            case .fox:
+                Image(systemName: "flame.fill")
+                    .font(.system(size: size * 0.44, weight: .bold))
+                    .foregroundStyle(Color(red: 1.0, green: 0.84, blue: 0.20))
+            case .goose:
+                Image(systemName: "feather.fill")
+                    .font(.system(size: size * 0.42, weight: .bold))
+                    .foregroundStyle(Color(red: 0.24, green: 0.32, blue: 0.42))
+            }
+
+            // King insignia or label
             if isKing {
                 Image(systemName: "crown.fill")
                     .font(.system(size: size * 0.45, weight: .bold))
                     .foregroundStyle(isLightPiece ? Color(red: 0.48, green: 0.31, blue: 0.05) : themeAccent)
-            } else if let label {
+                    .shadow(color: .black.opacity(0.4), radius: 1, x: 0, y: 1)
+            } else if let label, style != .fox && style != .goose {
                 Text(label)
                     .font(.system(size: size * 0.42, weight: .bold, design: .rounded))
                     .foregroundStyle(isLightPiece ? Color.black : Color.white)
-                    .shadow(color: isLightPiece ? .white.opacity(0.3) : .black.opacity(0.6), radius: 1)
+                    .shadow(color: isLightPiece ? .white.opacity(0.4) : .black.opacity(0.6), radius: 1)
             }
         }
         .frame(width: size, height: size)
-        .shadow(color: .black.opacity(colorScheme == .dark ? 0.38 : 0.20), radius: max(size * 0.035, 1), x: 0, y: 1)
+        .shadow(color: .black.opacity(colorScheme == .dark ? 0.42 : 0.24), radius: max(size * 0.04, 1.5), x: 0, y: 1.5)
+        .overlay(
+            Group {
+                if isSelected {
+                    Circle()
+                        .stroke(Color.yellow.opacity(0.85), lineWidth: 2)
+                        .scaleEffect(1.12)
+                }
+            }
+        )
     }
 }
 
 func seatColor(_ seat: Int) -> Color {
     let palette: [Color] = [
-        Color(red: 0.85, green: 0.22, blue: 0.23),
-        Color(red: 0.15, green: 0.39, blue: 0.92),
-        Color(red: 0.09, green: 0.64, blue: 0.29),
-        Color(red: 0.85, green: 0.47, blue: 0.02),
-        Color(red: 0.49, green: 0.23, blue: 0.93),
-        Color(red: 0.06, green: 0.46, blue: 0.43)
+        Color(red: 0.82, green: 0.20, blue: 0.22), // Royal Ruby
+        Color(red: 0.14, green: 0.38, blue: 0.88), // Royal Sapphire
+        Color(red: 0.08, green: 0.58, blue: 0.28), // Deep Emerald
+        Color(red: 0.88, green: 0.52, blue: 0.04), // Warm Amber
+        Color(red: 0.48, green: 0.22, blue: 0.88), // Royal Amethyst
+        Color(red: 0.05, green: 0.48, blue: 0.52)  // Deep Cyan
     ]
     return palette[abs(seat) % palette.count]
 }
@@ -193,10 +329,14 @@ private struct ChineseCheckersBoardView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(isTarget ? Color.yellow.opacity(0.45) : Color.black.opacity(0.18))
+                                .fill(isTarget ? Color.yellow.opacity(0.45) : session.boardTheme.primaryTrim.opacity(0.16))
                                 .frame(width: scale * 0.84, height: scale * 0.84)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.28), lineWidth: 1)
+                                )
                             if cell >= 0 {
-                                RoomBoardPieceToken(color: seatColor(cell), size: scale * 0.78, boardTheme: session.boardTheme, isSelected: isSelected)
+                                RoomBoardPieceToken(color: seatColor(cell), size: scale * 0.78, boardTheme: session.boardTheme, style: .peg, isSelected: isSelected)
                             } else if isTarget {
                                 Circle()
                                     .stroke(Color.yellow, lineWidth: 2)
@@ -266,10 +406,10 @@ private struct LudoBoardView: View {
                 ForEach(0..<4, id: \.self) { s in
                     let xOff: CGFloat = (s == 1 || s == 2) ? 9 * cell : 0
                     let yOff: CGFloat = (s == 2 || s == 3) ? 9 * cell : 0
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(seatColor(s).opacity(0.24))
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(seatColor(s).opacity(0.18))
                         .frame(width: 6 * cell, height: 6 * cell)
-                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(seatColor(s), lineWidth: 2))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(seatColor(s).opacity(0.65), lineWidth: 1.5))
                         .position(x: xOff + 3 * cell, y: yOff + 3 * cell)
                 }
 
@@ -278,18 +418,19 @@ private struct LudoBoardView: View {
                     let pt = Self.trackCoords[idx]
                     let isSafe = RoomBoardLayouts.ludoSafeTrackSquares.contains(idx)
                     Rectangle()
-                        .fill(isSafe ? Color.yellow.opacity(0.32) : Color.white.opacity(0.75))
+                        .fill(isSafe ? Color(red: 1.0, green: 0.85, blue: 0.35).opacity(0.35) : session.boardTheme.lightCell.opacity(0.75))
                         .frame(width: cell - 1, height: cell - 1)
-                        .overlay(Rectangle().stroke(Color.black.opacity(0.22), lineWidth: 0.6))
-                        .overlay(isSafe ? Image(systemName: "star.fill").font(.system(size: cell * 0.45)).foregroundStyle(.orange.opacity(0.7)) : nil)
+                        .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.25), lineWidth: 0.6))
+                        .overlay(isSafe ? Image(systemName: "star.fill").font(.system(size: cell * 0.45)).foregroundStyle(session.boardTheme.primaryTrim) : nil)
                         .position(x: (CGFloat(pt.0) + 0.5) * cell, y: (CGFloat(pt.1) + 0.5) * cell)
                 }
 
                 // Center home
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(Color.white.opacity(0.85))
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(session.boardTheme.frameBackground)
                     .frame(width: 3 * cell, height: 3 * cell)
-                    .overlay(Image(systemName: "trophy.fill").foregroundStyle(.orange))
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(session.boardTheme.primaryTrim.opacity(0.5), lineWidth: 1.5))
+                    .overlay(Image(systemName: "trophy.fill").foregroundStyle(session.boardTheme.primaryTrim))
                     .position(x: 7.5 * cell, y: 7.5 * cell)
 
                 // Player tokens
@@ -302,7 +443,7 @@ private struct LudoBoardView: View {
                         Button {
                             if canTap { session.handleTap(cell: t) }
                         } label: {
-                            RoomBoardPieceToken(color: seatColor(s), size: cell * 0.82, boardTheme: session.boardTheme, isSelected: canTap, label: "\(t + 1)")
+                            RoomBoardPieceToken(color: seatColor(s), size: cell * 0.82, boardTheme: session.boardTheme, style: .pawn, isSelected: canTap, label: "\(t + 1)")
                         }
                         .buttonStyle(.plain)
                         .disabled(!canTap)
@@ -341,12 +482,12 @@ private struct SnakesAndLaddersBoardView: View {
                     let isSnake = RoomBoardLayouts.snakesAndLaddersSnakes[sq] != nil
                     ZStack {
                         Rectangle()
-                            .fill(isLadder ? Color.green.opacity(0.22) : (isSnake ? Color.red.opacity(0.20) : ((sq % 2 == 0) ? Color.white.opacity(0.72) : Color.white.opacity(0.48))))
+                            .fill(isLadder ? Color(red: 0.16, green: 0.58, blue: 0.32).opacity(0.25) : (isSnake ? Color(red: 0.78, green: 0.22, blue: 0.20).opacity(0.22) : ((sq % 2 == 0) ? session.boardTheme.lightCell.opacity(0.75) : session.boardTheme.darkCell.opacity(0.35))))
                             .frame(width: cell - 1, height: cell - 1)
-                            .overlay(Rectangle().stroke(Color.black.opacity(0.15), lineWidth: 0.5))
+                            .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.20), lineWidth: 0.5))
                         Text("\(sq)")
                             .font(.system(size: cell * 0.30, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.black.opacity(0.7))
+                            .foregroundStyle(session.boardTheme.primaryTrim.opacity(0.85))
                     }
                     .position(pt)
                 }
@@ -391,7 +532,7 @@ private struct SnakesAndLaddersBoardView: View {
                     if sq > 0 {
                         let pt = centerOfSquare(sq, cell: cell)
                         let jitter = CGFloat(s - 1) * 3.5
-                        RoomBoardPieceToken(color: seatColor(s), size: cell * 0.62, boardTheme: session.boardTheme, label: "\(s + 1)")
+                        RoomBoardPieceToken(color: seatColor(s), size: cell * 0.62, boardTheme: session.boardTheme, style: .pawn, label: "\(s + 1)")
                             .position(x: pt.x + jitter, y: pt.y)
                     }
                 }
@@ -419,7 +560,7 @@ private struct NineMensMorrisBoardView: View {
                                 path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
                                 path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
                             }
-                            .stroke(Color.black.opacity(0.55), lineWidth: 2.5)
+                            .stroke(session.boardTheme.primaryTrim, lineWidth: 2.2)
                         }
                     }
                 }
@@ -435,10 +576,14 @@ private struct NineMensMorrisBoardView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(isTarget ? Color.yellow.opacity(0.6) : Color.black.opacity(0.25))
+                                .fill(isTarget ? Color.yellow.opacity(0.6) : Color.black.opacity(0.30))
                                 .frame(width: step * 0.45, height: step * 0.45)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.45), lineWidth: 1.2)
+                                )
                             if cell >= 0 {
-                                RoomBoardPieceToken(color: seatColor(cell), size: step * 0.72, boardTheme: session.boardTheme, isSelected: isSelected)
+                                RoomBoardPieceToken(color: seatColor(cell), size: step * 0.72, boardTheme: session.boardTheme, style: .standard, isSelected: isSelected)
                             }
                         }
                     }
@@ -475,9 +620,9 @@ private struct HalmaBoardView: View {
                             } label: {
                                 ZStack {
                                     Rectangle()
-                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (((r + c) % 2 == 0) ? Color.white.opacity(0.55) : Color.black.opacity(0.12)))
+                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (((r + c) % 2 == 0) ? session.boardTheme.lightCell.opacity(0.70) : session.boardTheme.darkCell.opacity(0.35)))
                                     if val >= 0 {
-                                        RoomBoardPieceToken(color: seatColor(val), size: cell * 0.72, boardTheme: session.boardTheme, isSelected: isSelected)
+                                        RoomBoardPieceToken(color: seatColor(val), size: cell * 0.72, boardTheme: session.boardTheme, style: .peg, isSelected: isSelected)
                                     }
                                 }
                             }
@@ -530,8 +675,12 @@ private struct MancalaBoardView: View {
         VStack(spacing: 4) {
             Text(label).font(.caption2.bold()).foregroundStyle(color)
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color.black.opacity(0.2))
+                .fill(session.boardTheme.darkCell.opacity(0.45))
                 .frame(width: 36, height: 150)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 1.5)
+                )
                 .overlay(
                     Text("\(count)")
                         .font(.title2.bold())
@@ -550,9 +699,9 @@ private struct MancalaBoardView: View {
             if isActive { session.handleTap(cell: pit) }
         } label: {
             Circle()
-                .fill(isActive ? seatColor(seat).opacity(0.32) : Color.black.opacity(0.18))
+                .fill(isActive ? seatColor(seat).opacity(0.32) : session.boardTheme.darkCell.opacity(0.35))
                 .frame(width: 36, height: 36)
-                .overlay(Circle().stroke(isActive ? seatColor(seat) : Color.white.opacity(0.25), lineWidth: 1.5))
+                .overlay(Circle().stroke(isActive ? seatColor(seat) : session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 1.5))
                 .overlay(Text("\(count)").font(.headline.bold()).foregroundStyle(.white))
         }
         .buttonStyle(.plain)
@@ -584,9 +733,11 @@ private struct ReversiBoardView: View {
                                 if isLegal { session.handleTap(cell: idx) }
                             } label: {
                                 ZStack {
-                                    Rectangle().fill(Color(red: 0.11, green: 0.44, blue: 0.27))
+                                    Rectangle()
+                                        .fill(session.boardTheme.boardFelt)
+                                        .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.18), lineWidth: 0.5))
                                     if val >= 0 {
-                                        RoomBoardPieceToken(color: val == 0 ? .black : .white, size: cell * 0.78, boardTheme: session.boardTheme, isLightPiece: val == 1)
+                                        RoomBoardPieceToken(color: val == 0 ? Color(red: 0.12, green: 0.12, blue: 0.14) : Color(red: 0.94, green: 0.94, blue: 0.92), size: cell * 0.78, boardTheme: session.boardTheme, style: .disk, isLightPiece: val == 1)
                                     } else if isLegal {
                                         Circle().fill(Color.yellow.opacity(0.55)).frame(width: cell * 0.25, height: cell * 0.25)
                                     }
@@ -623,9 +774,11 @@ private struct FourInARowBoardView: View {
                                 session.handleTap(cell: c)
                             } label: {
                                 ZStack {
-                                    Circle().fill(Color.black.opacity(0.28))
+                                    Circle()
+                                        .fill(Color.black.opacity(0.42))
+                                        .overlay(Circle().stroke(session.boardTheme.primaryTrim.opacity(0.25), lineWidth: 0.8))
                                     if val >= 0 {
-                                        RoomBoardPieceToken(color: seatColor(val), size: cell * 0.78, boardTheme: session.boardTheme)
+                                        RoomBoardPieceToken(color: seatColor(val), size: cell * 0.78, boardTheme: session.boardTheme, style: .disk)
                                     }
                                 }
                             }
@@ -640,7 +793,14 @@ private struct FourInARowBoardView: View {
                 }
             }
             .padding(6)
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.blue.opacity(0.65)))
+            .background(
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(session.boardTheme.frameBackground)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(session.boardTheme.primaryTrim.opacity(0.45), lineWidth: 1.5)
+                    )
+            )
         }
     }
 }
@@ -660,9 +820,10 @@ private struct DotsAndBoxesBoardView: View {
                     ForEach(0..<4, id: \.self) { c in
                         let owner = session.snapshot.boardCells[safe: r * 4 + c] ?? -1
                         if owner >= 0 {
-                            Rectangle()
-                                .fill(seatColor(owner).opacity(0.35))
+                            RoundedRectangle(cornerRadius: 6)
+                                .fill(seatColor(owner).opacity(0.30))
                                 .frame(width: step - 8, height: step - 8)
+                                .overlay(RoundedRectangle(cornerRadius: 6).stroke(seatColor(owner).opacity(0.55), lineWidth: 1))
                                 .overlay(Text("S\(owner + 1)").font(.caption.bold()).foregroundStyle(seatColor(owner)))
                                 .position(x: offset + (CGFloat(c) + 0.5) * step, y: offset + (CGFloat(r) + 0.5) * step)
                         }
@@ -679,7 +840,7 @@ private struct DotsAndBoxesBoardView: View {
                         } label: {
                             ZStack {
                                 Capsule()
-                                    .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
+                                    .fill(owner.map(seatColor) ?? session.boardTheme.primaryTrim.opacity(0.18))
                                     .frame(width: step - 12, height: 8)
                             }
                             .frame(minWidth: 44, minHeight: 44)
@@ -704,7 +865,7 @@ private struct DotsAndBoxesBoardView: View {
                         } label: {
                             ZStack {
                                 Capsule()
-                                    .fill(owner.map(seatColor) ?? Color.black.opacity(0.18))
+                                    .fill(owner.map(seatColor) ?? session.boardTheme.primaryTrim.opacity(0.18))
                                     .frame(width: 8, height: step - 12)
                             }
                             .frame(minWidth: 44, minHeight: 44)
@@ -723,8 +884,9 @@ private struct DotsAndBoxesBoardView: View {
                 ForEach(0...4, id: \.self) { r in
                     ForEach(0...4, id: \.self) { c in
                         Circle()
-                            .fill(Color.primary)
+                            .fill(session.boardTheme.primaryTrim)
                             .frame(width: 10, height: 10)
+                            .shadow(color: .black.opacity(0.3), radius: 1, x: 0, y: 1)
                             .position(x: offset + CGFloat(c) * step, y: offset + CGFloat(r) * step)
                     }
                 }
@@ -756,9 +918,9 @@ private struct CheckersBoardView: View {
                             } label: {
                                 ZStack {
                                     Rectangle()
-                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (isDark ? Color(red: 0.36, green: 0.24, blue: 0.16) : Color(red: 0.92, green: 0.85, blue: 0.72)))
+                                        .fill(isTarget ? Color.yellow.opacity(0.45) : (isDark ? session.boardTheme.darkCell : session.boardTheme.lightCell))
                                     if val != 0 {
-                                        RoomBoardPieceToken(color: val > 0 ? seatColor(0) : seatColor(1), size: cell * 0.76, boardTheme: session.boardTheme, isSelected: isSelected, isKing: abs(val) == 2)
+                                        RoomBoardPieceToken(color: val > 0 ? seatColor(0) : seatColor(1), size: cell * 0.76, boardTheme: session.boardTheme, style: .standard, isSelected: isSelected, isKing: abs(val) == 2)
                                     }
                                 }
                             }
@@ -817,7 +979,7 @@ private struct BackgammonBoardView: View {
             VStack(spacing: 2) {
                 if !top { Spacer() }
                 ForEach(0..<min(count, 5), id: \.self) { _ in
-                    RoomBoardPieceToken(color: seatColor(owner), size: 18, boardTheme: session.boardTheme, isSelected: isSelected)
+                    RoomBoardPieceToken(color: seatColor(owner), size: 18, boardTheme: session.boardTheme, style: .standard, isSelected: isSelected)
                 }
                 if count > 5 {
                     Text("+\(count - 5)").font(.system(size: 9, weight: .bold))
@@ -827,7 +989,8 @@ private struct BackgammonBoardView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(isTarget ? Color.yellow.opacity(0.45) : (pt % 2 == 0 ? Color.brown.opacity(0.28) : Color.black.opacity(0.14)))
+                    .fill(isTarget ? Color.yellow.opacity(0.45) : (pt % 2 == 0 ? session.boardTheme.darkCell.opacity(0.45) : session.boardTheme.lightCell.opacity(0.35)))
+                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(session.boardTheme.primaryTrim.opacity(0.18), lineWidth: 0.6))
             )
         }
         .buttonStyle(.plain)
@@ -856,7 +1019,7 @@ private struct FoxAndGeeseBoardView: View {
                                 path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
                                 path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
                             }
-                            .stroke(Color.black.opacity(0.45), lineWidth: 2)
+                            .stroke(session.boardTheme.primaryTrim.opacity(0.65), lineWidth: 2.2)
                         }
                     }
                 }
@@ -871,12 +1034,16 @@ private struct FoxAndGeeseBoardView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(isTarget ? Color.yellow.opacity(0.55) : Color.black.opacity(0.20))
+                                .fill(isTarget ? Color.yellow.opacity(0.55) : Color.black.opacity(0.28))
                                 .frame(width: step * 0.42, height: step * 0.42)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 1)
+                                )
                             if val == 0 {
-                                RoomBoardPieceToken(color: .white, size: step * 0.72, boardTheme: session.boardTheme, isSelected: isSelected, label: "G", isLightPiece: true)
+                                RoomBoardPieceToken(color: Color(red: 0.92, green: 0.92, blue: 0.95), size: step * 0.72, boardTheme: session.boardTheme, style: .goose, isSelected: isSelected, label: "G", isLightPiece: true)
                             } else if val == 1 {
-                                RoomBoardPieceToken(color: seatColor(0), size: step * 0.78, boardTheme: session.boardTheme, isSelected: isSelected, label: "F")
+                                RoomBoardPieceToken(color: seatColor(0), size: step * 0.78, boardTheme: session.boardTheme, style: .fox, isSelected: isSelected, label: "F")
                             }
                         }
                     }

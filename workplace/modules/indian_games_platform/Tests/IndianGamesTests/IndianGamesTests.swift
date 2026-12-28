@@ -129,6 +129,55 @@ import Testing
     #expect(sliding.owners[0] == 1 && sliding.owners[8] == 1)
 }
 
+@Test func siruKattamAIUsesHigherTiersToFindForcedWin() {
+    var game = SiruKattamState()
+    game.owners = [0, 0, 0, 1, 1, 0, 2, 2, 0]
+    game.reserves = [1, 1]
+    game.currentPlayer = 0
+    game.positionHistory = [SiruKattamState.positionKey(game.owners, currentPlayer: 0)]
+
+    let beginnerMove = SiruKattamAI.chooseMove(for: game, skillTier: 0)
+    let intermediateMove = SiruKattamAI.chooseMove(for: game, skillTier: 1)
+    let expertMove = SiruKattamAI.chooseMove(for: game, skillTier: 9)
+
+    #expect(beginnerMove?.to == 0)
+    #expect(intermediateMove?.to == 5)
+    #expect(expertMove?.to == 5)
+    #expect(game.legalMoves().contains { $0.from == expertMove?.from && $0.to == expertMove?.to })
+}
+
+@Test func chauparTeamAdvancedAIChoosesLegalCapture() {
+    guard let targetCell = CharkoniBoardGeometry.trackCell(position: 6, seat: 0),
+          let enemyPosition = (1...ChauparTeamState.trackLength).first(where: {
+              CharkoniBoardGeometry.trackCell(position: $0, seat: 1) == targetCell
+          }) else {
+        Issue.record("Each seat's track must include the same Charkoni cells.")
+        return
+    }
+
+    var game = ChauparTeamState()
+    game.positions[0] = [40, 44, 48, 5]
+    game.positions[1] = [enemyPosition, 0, 0, 0]
+    game.positions[2] = [30, 34, 38, 42]
+    game.positions[3] = [0, 0, 0, 0]
+    let rolled = game.roll([1, 2, 6])
+    #expect(rolled)
+
+    let beginnerMove = ChauparTeamAI.chooseMove(for: game, skillTier: 0)
+    let advancedMove = ChauparTeamAI.chooseMove(for: game, skillTier: 5)
+
+    #expect(beginnerMove?.pieceIndex == 0)
+    #expect(advancedMove?.pieceIndex == 3)
+    #expect(advancedMove?.steps == 1)
+    if let advancedMove {
+        #expect(game.legalSteps(for: advancedMove.pieceIndex).contains(advancedMove.steps))
+        var afterMove = game
+        let moved = afterMove.move(pieceIndex: advancedMove.pieceIndex, using: advancedMove.steps)
+        #expect(moved)
+        #expect(afterMove.positions[1][0] == 0)
+    }
+}
+
 @Test func panchKoneInitialPositionIsSolverVerifiedAndEveryJumpRemovesOnePeg() {
     let mask = PanchKoneSolitaireEngine.initialMask()
     #expect((0..<10).contains(PanchKoneSolitaireEngine.startingEmptyNode))

@@ -56,13 +56,13 @@ public struct PasaCowrieGameHostView: View {
                 Group {
                     switch entry.id {
                     case "chaupar_team":
-                        ChauparTeamBoardView(entry: entry, onNewGame: startNewGame) { won, secs in
+                        ChauparTeamBoardView(entry: entry, level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
                             handleMatchCompletion(won: won, elapsedSeconds: secs)
                         }
                         .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
 
                     case "siru_kattam":
-                        SiruKattamBoardView(entry: entry, onNewGame: startNewGame) { won, secs in
+                        SiruKattamBoardView(entry: entry, level: level, stage: campaignStage, onNewGame: startNewGame) { won, secs in
                             handleMatchCompletion(won: won, elapsedSeconds: secs)
                         }
                         .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")

@@ -29,6 +29,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Extend the polished coin-style artwork standard to other suitable PasaCowrie game pieces while preserving each game's distinct piece identity and non-piece artwork.
 - Add named variants only when their board setup, turn sequence, capture, and victory rules are sufficiently specified; preserve existing entries and document variants as distinct rulesets.
 - Provide the four-arm 3-by-8 ghar/charkoni board for applicable named variants, with responsive sizing and accessible interactive regions.
+- Scale the named multiplayer variants' AI opponent strength using the selected difficulty and campaign stage; keep solo puzzles single-player and preserve each variant's legal rules.
 
 # Technical Design
 
@@ -203,3 +204,10 @@ PasaCowrie includes distinct playable Chaupar Team, Siru Kattam, and Panch Kone 
 - Validate Panch Kone’s selected starting configuration by solver-backed tests; do not claim unsupported historical certainty for reconstructed rules.
 - Reuse vector geometry and existing piece art; do not submit paid Comfy Cloud jobs unless existing materials cannot satisfy a demonstrated need.
 - Run Indian-games tests and an iOS Simulator build; validate catalog uniqueness, rule coverage, and diff cleanliness.
+
+### ✓ Step 21: Make named-variant AI difficulty-aware
+Siru Kattam and Chaupar Team use the selected difficulty and campaign stage to provide progressively stronger, legal AI turns; multiplayer games retain their existing seat assignments and solo games remain solo.
+
+- Pass the active difficulty and campaign stage from `PasaCowrieGameHostView` into the named variant views.
+- Improve the Siru Kattam and Chaupar Team decision policies with bounded, rule-valid strategic selection; do not alter turn order, placement, movement, capture, or victory rules.
+- Add deterministic tests for legal replies and tier-specific tactical choices; run Indian-games tests and rebuild the PasaCowrie simulator app.

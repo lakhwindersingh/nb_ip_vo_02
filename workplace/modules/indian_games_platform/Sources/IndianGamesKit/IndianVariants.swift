@@ -198,17 +198,62 @@ public struct ChauparTeamState: Sendable, Equatable {
 }
 
 public enum ChauparTeamAI {
-    public static func chooseMove(for state: ChauparTeamState) -> (pieceIndex: Int, steps: Int)? {
-        var best: (pieceIndex: Int, steps: Int, score: Int)?
+    public static func chooseMove(for state: ChauparTeamState, skillTier: Int = 0) -> (pieceIndex: Int, steps: Int)? {
+        guard state.positions.indices.contains(state.currentSeat) else { return nil }
+        let tier = max(0, skillTier)
+        var candidates: [(pieceIndex: Int, steps: Int)] = []
         for pieceIndex in state.positions[state.currentSeat].indices {
+            candidates.append(contentsOf: state.legalSteps(for: pieceIndex).map { (pieceIndex, $0) })
+        }
+        guard !candidates.isEmpty else { return nil }
+        guard tier > 0 else { return candidates[0] }
+
+        var best: (pieceIndex: Int, steps: Int, score: Int)?
+        for candidate in candidates {
+            let pieceIndex = candidate.pieceIndex
+            let steps = candidate.steps
             let current = state.positions[state.currentSeat][pieceIndex]
-            for steps in state.legalSteps(for: pieceIndex) {
-                let destination = (current == 0 ? 0 : current) + steps
-                var score = destination
-                if destination == ChauparTeamState.trackLength { score += 1_000 }
-                if state.positions[state.currentSeat].filter({ $0 == destination }).count > 0 { score += 4 }
-                if best == nil || score > best!.score { best = (pieceIndex, steps, score) }
+            let destination = current == 0 ? steps : current + steps
+            var next = state
+            guard next.move(pieceIndex: pieceIndex, using: steps) else { continue }
+            let team = state.currentSeat % 2
+            var score = destination * 4
+            if current == 0 { score += 12 }
+            if destination == ChauparTeamState.trackLength { score += 2_000 }
+            if next.winnerTeam == team { score += 20_000 }
+
+            if tier >= 2 {
+                let opposingSeats = state.positions.indices.filter { $0 % 2 != team }
+                let activeBefore = opposingSeats.reduce(0) { total, seat in
+                    total + state.positions[seat].filter { $0 > 0 && $0 < ChauparTeamState.trackLength }.count
+                }
+                let activeAfter = opposingSeats.reduce(0) { total, seat in
+                    total + next.positions[seat].filter { $0 > 0 && $0 < ChauparTeamState.trackLength }.count
+                }
+                score += (activeBefore - activeAfter) * 1_200
             }
+
+            if tier >= 3, destination < ChauparTeamState.trackLength,
+               let destinationCell = CharkoniBoardGeometry.trackCell(position: destination, seat: state.currentSeat) {
+                let partner = (state.currentSeat + 2) % ChauparTeamState.playerCount
+                let partnerSupport = next.positions[partner].filter { position in
+                    position > 0 && position < ChauparTeamState.trackLength &&
+                        CharkoniBoardGeometry.trackCell(position: position, seat: partner) == destinationCell
+                }.count
+                score += partnerSupport * 100
+            }
+
+            if tier >= 5 {
+                let teamProgress = next.positions.indices.filter { $0 % 2 == team }.reduce(0) { total, seat in
+                    total + next.positions[seat].reduce(0) { $0 + max(0, $1) }
+                }
+                let opposingProgress = next.positions.indices.filter { $0 % 2 != team }.reduce(0) { total, seat in
+                    total + next.positions[seat].reduce(0) { $0 + max(0, $1) }
+                }
+                score += (teamProgress - opposingProgress) / 4
+            }
+
+            if best == nil || score > best!.score { best = (pieceIndex, steps, score) }
         }
         guard let best else { return nil }
         return (best.pieceIndex, best.steps)
@@ -294,29 +339,108 @@ public struct SiruKattamState: Sendable, Equatable {
 }
 
 public enum SiruKattamAI {
-    public static func chooseMove(for state: SiruKattamState) -> (from: Int?, to: Int)? {
+    public static func chooseMove(for state: SiruKattamState, skillTier: Int = 0) -> (from: Int?, to: Int)? {
         let moves = state.legalMoves()
         guard !moves.isEmpty else { return nil }
         let player = state.currentPlayer
-        return moves.max { lhs, rhs in
-            score(lhs) < score(rhs)
+
+        guard skillTier > 0 else { return moves[0] }
+        for move in moves {
+            var next = state
+            if next.play(from: move.from, to: move.to), next.winner == player { return move }
         }
 
-        func score(_ move: (from: Int?, to: Int)) -> Int {
+        if skillTier == 1 {
+            let safeMoves = moves.filter { move in
+                var next = state
+                guard next.play(from: move.from, to: move.to) else { return false }
+                return next.winner == player || !hasImmediateWin(for: next, player: next.currentPlayer)
+            }
+            let candidates = safeMoves.isEmpty ? moves : safeMoves
+            return candidates.max { staticScore(after: $0, in: state, for: player) < staticScore(after: $1, in: state, for: player) }
+        }
+
+        let searchDepth = min(7, 2 * min(skillTier - 1, 3) + 1)
+        var bestMove: (from: Int?, to: Int)?
+        var bestScore = Int.min
+        var alpha = Int.min
+        for move in moves {
             var next = state
-            guard next.play(from: move.from, to: move.to) else { return Int.min }
-            if next.winner == player { return 100 }
-            if next.winner != nil { return 0 }
-            let opponentThreats = immediateWinningMoves(owners: next.owners, player: 1 - player)
-            let ownThreats = immediateWinningMoves(owners: next.owners, player: player)
-            return (ownThreats * 20) - (opponentThreats * 30) + (move.to == 4 ? 4 : 0)
+            guard next.play(from: move.from, to: move.to) else { continue }
+            let score = search(next, rootPlayer: player, depth: searchDepth - 1, alpha: alpha, beta: Int.max)
+            if bestMove == nil || score > bestScore {
+                bestMove = move
+                bestScore = score
+            }
+            alpha = max(alpha, bestScore)
+        }
+        return bestMove
+    }
+
+    private static func hasImmediateWin(for state: SiruKattamState, player: Int) -> Bool {
+        guard !state.isTerminal, state.currentPlayer == player else { return false }
+        return state.legalMoves().contains { move in
+            var next = state
+            return next.play(from: move.from, to: move.to) && next.winner == player
         }
     }
 
-    private static func immediateWinningMoves(owners: [Int], player: Int) -> Int {
-        SiruKattamState.winningLines.filter { line in
-            line.filter { owners[$0] == player + 1 }.count == 2 && line.contains { owners[$0] == 0 }
-        }.count
+    private static func staticScore(after move: (from: Int?, to: Int), in state: SiruKattamState, for player: Int) -> Int {
+        var next = state
+        guard next.play(from: move.from, to: move.to) else { return Int.min }
+        if next.winner == player { return 10_000 }
+        if next.winner != nil { return -10_000 }
+        return evaluate(next, for: player)
+    }
+
+    private static func search(_ state: SiruKattamState, rootPlayer: Int, depth: Int, alpha initialAlpha: Int, beta initialBeta: Int) -> Int {
+        if let winner = state.winner { return winner == rootPlayer ? 10_000 + depth : -10_000 - depth }
+        if state.isDraw { return 0 }
+        let moves = state.legalMoves()
+        if moves.isEmpty {
+            return state.reserves[state.currentPlayer] == 0
+                ? (state.currentPlayer == rootPlayer ? -10_000 - depth : 10_000 + depth)
+                : 0
+        }
+        guard depth > 0 else { return evaluate(state, for: rootPlayer) }
+
+        var alpha = initialAlpha
+        var beta = initialBeta
+        if state.currentPlayer == rootPlayer {
+            var best = Int.min
+            for move in moves {
+                var next = state
+                guard next.play(from: move.from, to: move.to) else { continue }
+                best = max(best, search(next, rootPlayer: rootPlayer, depth: depth - 1, alpha: alpha, beta: beta))
+                alpha = max(alpha, best)
+                if alpha >= beta { break }
+            }
+            return best
+        }
+
+        var best = Int.max
+        for move in moves {
+            var next = state
+            guard next.play(from: move.from, to: move.to) else { continue }
+            best = min(best, search(next, rootPlayer: rootPlayer, depth: depth - 1, alpha: alpha, beta: beta))
+            beta = min(beta, best)
+            if alpha >= beta { break }
+        }
+        return best
+    }
+
+    private static func evaluate(_ state: SiruKattamState, for player: Int) -> Int {
+        let opponent = 1 - player
+        var score = 0
+        for line in SiruKattamState.winningLines {
+            let own = line.filter { state.owners[$0] == player + 1 }.count
+            let other = line.filter { state.owners[$0] == opponent + 1 }.count
+            if other == 0 { score += [0, 2, 14, 0][own] }
+            if own == 0 { score -= [0, 2, 14, 0][other] }
+        }
+        if state.owners[4] == player + 1 { score += 3 }
+        if state.owners[4] == opponent + 1 { score -= 3 }
+        return score
     }
 }
 

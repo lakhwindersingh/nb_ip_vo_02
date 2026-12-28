@@ -130,6 +130,8 @@ public struct PasaCowrieCharkoniBoard: View {
 
 public struct SiruKattamBoardView: View {
     public let entry: IndianGameEntry
+    public let level: DifficultyLevel
+    public let stage: Int
     public let onNewGame: (() -> Void)?
     public let onComplete: ((Bool, Int) -> Void)?
 
@@ -149,13 +151,16 @@ public struct SiruKattamBoardView: View {
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     private let maxHints = 5
 
-    public init(entry: IndianGameEntry, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
+        self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
         self.onNewGame = onNewGame
         self.onComplete = onComplete
     }
 
     private var activeTheme: PasaCowrieBoardTheme { PasaCowrieBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var aiSkillTier: Int { IndianGameStageProfile(stage: stage).strategyTier(for: level) }
 
     public var body: some View {
         ScrollView {
@@ -274,7 +279,7 @@ public struct SiruKattamBoardView: View {
             return
         }
         guard game.currentPlayer == 1 else { return }
-        guard let move = SiruKattamAI.chooseMove(for: game) else {
+        guard let move = SiruKattamAI.chooseMove(for: game, skillTier: aiSkillTier) else {
             game.winner = 0
             complete(won: true, message: "Opponent has no legal move — you win.")
             return
@@ -291,7 +296,7 @@ public struct SiruKattamBoardView: View {
             return
         }
         hintsUsed += 1
-        guard let move = SiruKattamAI.chooseMove(for: game) else { return }
+        guard let move = SiruKattamAI.chooseMove(for: game, skillTier: aiSkillTier) else { return }
         selectedNode = move.from
         hintNode = move.to
         status = "Hint: the suggested destination is intersection \(move.to + 1)."
@@ -503,6 +508,8 @@ public struct PanchKoneSolitaireBoardView: View {
 
 public struct ChauparTeamBoardView: View {
     public let entry: IndianGameEntry
+    public let level: DifficultyLevel
+    public let stage: Int
     public let onNewGame: (() -> Void)?
     public let onComplete: ((Bool, Int) -> Void)?
 
@@ -518,11 +525,15 @@ public struct ChauparTeamBoardView: View {
 
     private let maxHints = 5
 
-    public init(entry: IndianGameEntry, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianGameEntry, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
+        self.level = level
+        self.stage = IndianGameStageProfile(stage: stage).stage
         self.onNewGame = onNewGame
         self.onComplete = onComplete
     }
+
+    private var aiSkillTier: Int { IndianGameStageProfile(stage: stage).strategyTier(for: level) }
 
     public var body: some View {
         ScrollView {
@@ -618,7 +629,7 @@ public struct ChauparTeamBoardView: View {
             var safetyCount = 0
             while game.hasLegalMove() && !game.isTerminal && safetyCount < 8 {
                 safetyCount += 1
-                guard let move = ChauparTeamAI.chooseMove(for: game) else { break }
+                guard let move = ChauparTeamAI.chooseMove(for: game, skillTier: aiSkillTier) else { break }
                 _ = game.move(pieceIndex: move.pieceIndex, using: move.steps)
                 if checkOutcome() { return }
             }
@@ -647,7 +658,7 @@ public struct ChauparTeamBoardView: View {
             return
         }
         hintsUsed += 1
-        if let move = ChauparTeamAI.chooseMove(for: game) {
+        if let move = ChauparTeamAI.chooseMove(for: game, skillTier: aiSkillTier) {
             selectedPiece = move.pieceIndex
             status = "Hint: pawn \(move.pieceIndex + 1) can move \(move.steps) squares."
         }

@@ -100,44 +100,59 @@ private extension Array {
     }
 }
 
-// MARK: - Shared 3D Token
-struct Token3DView: View {
+// MARK: - Shared board-matched piece token
+struct RoomBoardPieceToken: View {
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let color: Color
     let size: CGFloat
+    let boardTheme: RoomBoardTheme
     var isSelected: Bool = false
     var isKing: Bool = false
     var label: String? = nil
+    var isLightPiece: Bool = false
+
+    private var themeAccent: Color {
+        switch boardTheme {
+        case .beechwood:
+            Color(red: 0.92, green: 0.72, blue: 0.38)
+        case .slateMarble:
+            Color(red: 0.78, green: 0.85, blue: 0.92)
+        case .midnightFelt:
+            Color(red: 0.34, green: 0.78, blue: 0.66)
+        }
+    }
 
     var body: some View {
         let highContrast = accessibilityContrast == .increased
+        let rimColor = isLightPiece
+            ? Color.black.opacity(highContrast ? 0.95 : 0.72)
+            : (colorScheme == .dark ? Color.white.opacity(highContrast ? 1 : 0.9) : Color.black.opacity(highContrast ? 0.95 : 0.72))
+        let ringWidth = max(size * 0.055, highContrast ? 1.5 : 1)
         ZStack {
             Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [color.opacity(0.85), color, color.opacity(0.65)],
-                        center: .topLeading,
-                        startRadius: 1,
-                        endRadius: size * 0.75
+                .fill(color)
+                .overlay(Circle().strokeBorder(themeAccent, lineWidth: ringWidth).padding(size * 0.12))
+                .overlay(
+                    Circle().strokeBorder(
+                        isSelected ? Color.yellow : rimColor,
+                        lineWidth: isSelected ? max(size * 0.075, highContrast ? 3 : 2.5) : (highContrast ? 2 : 1)
                     )
                 )
-                .frame(width: size, height: size)
-                .overlay(
-                    Circle()
-                        .stroke(isSelected ? Color.yellow : Color.white.opacity(highContrast ? 1 : 0.65), lineWidth: isSelected ? (highContrast ? 4 : 2.5) : (highContrast ? 2 : 1))
-                )
-                .shadow(color: .black.opacity(0.35), radius: 2, x: 0, y: 2)
 
             if isKing {
                 Image(systemName: "crown.fill")
                     .font(.system(size: size * 0.45, weight: .bold))
-                    .foregroundStyle(.yellow)
+                    .foregroundStyle(isLightPiece ? Color(red: 0.48, green: 0.31, blue: 0.05) : themeAccent)
             } else if let label {
                 Text(label)
                     .font(.system(size: size * 0.42, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(isLightPiece ? Color.black : Color.white)
+                    .shadow(color: isLightPiece ? .white.opacity(0.3) : .black.opacity(0.6), radius: 1)
             }
         }
+        .frame(width: size, height: size)
+        .shadow(color: .black.opacity(colorScheme == .dark ? 0.38 : 0.20), radius: max(size * 0.035, 1), x: 0, y: 1)
     }
 }
 
@@ -181,7 +196,7 @@ private struct ChineseCheckersBoardView: View {
                                 .fill(isTarget ? Color.yellow.opacity(0.45) : Color.black.opacity(0.18))
                                 .frame(width: scale * 0.84, height: scale * 0.84)
                             if cell >= 0 {
-                                Token3DView(color: seatColor(cell), size: scale * 0.78, isSelected: isSelected)
+                                RoomBoardPieceToken(color: seatColor(cell), size: scale * 0.78, boardTheme: session.boardTheme, isSelected: isSelected)
                             } else if isTarget {
                                 Circle()
                                     .stroke(Color.yellow, lineWidth: 2)
@@ -287,7 +302,7 @@ private struct LudoBoardView: View {
                         Button {
                             if canTap { session.handleTap(cell: t) }
                         } label: {
-                            Token3DView(color: seatColor(s), size: cell * 0.82, isSelected: canTap, label: "\(t + 1)")
+                            RoomBoardPieceToken(color: seatColor(s), size: cell * 0.82, boardTheme: session.boardTheme, isSelected: canTap, label: "\(t + 1)")
                         }
                         .buttonStyle(.plain)
                         .disabled(!canTap)
@@ -376,7 +391,7 @@ private struct SnakesAndLaddersBoardView: View {
                     if sq > 0 {
                         let pt = centerOfSquare(sq, cell: cell)
                         let jitter = CGFloat(s - 1) * 3.5
-                        Token3DView(color: seatColor(s), size: cell * 0.62, label: "\(s + 1)")
+                        RoomBoardPieceToken(color: seatColor(s), size: cell * 0.62, boardTheme: session.boardTheme, label: "\(s + 1)")
                             .position(x: pt.x + jitter, y: pt.y)
                     }
                 }
@@ -423,7 +438,7 @@ private struct NineMensMorrisBoardView: View {
                                 .fill(isTarget ? Color.yellow.opacity(0.6) : Color.black.opacity(0.25))
                                 .frame(width: step * 0.45, height: step * 0.45)
                             if cell >= 0 {
-                                Token3DView(color: seatColor(cell), size: step * 0.72, isSelected: isSelected)
+                                RoomBoardPieceToken(color: seatColor(cell), size: step * 0.72, boardTheme: session.boardTheme, isSelected: isSelected)
                             }
                         }
                     }
@@ -462,7 +477,7 @@ private struct HalmaBoardView: View {
                                     Rectangle()
                                         .fill(isTarget ? Color.yellow.opacity(0.45) : (((r + c) % 2 == 0) ? Color.white.opacity(0.55) : Color.black.opacity(0.12)))
                                     if val >= 0 {
-                                        Token3DView(color: seatColor(val), size: cell * 0.72, isSelected: isSelected)
+                                        RoomBoardPieceToken(color: seatColor(val), size: cell * 0.72, boardTheme: session.boardTheme, isSelected: isSelected)
                                     }
                                 }
                             }
@@ -571,7 +586,7 @@ private struct ReversiBoardView: View {
                                 ZStack {
                                     Rectangle().fill(Color(red: 0.11, green: 0.44, blue: 0.27))
                                     if val >= 0 {
-                                        Token3DView(color: val == 0 ? .black : .white, size: cell * 0.78)
+                                        RoomBoardPieceToken(color: val == 0 ? .black : .white, size: cell * 0.78, boardTheme: session.boardTheme, isLightPiece: val == 1)
                                     } else if isLegal {
                                         Circle().fill(Color.yellow.opacity(0.55)).frame(width: cell * 0.25, height: cell * 0.25)
                                     }
@@ -610,7 +625,7 @@ private struct FourInARowBoardView: View {
                                 ZStack {
                                     Circle().fill(Color.black.opacity(0.28))
                                     if val >= 0 {
-                                        Token3DView(color: seatColor(val), size: cell * 0.78)
+                                        RoomBoardPieceToken(color: seatColor(val), size: cell * 0.78, boardTheme: session.boardTheme)
                                     }
                                 }
                             }
@@ -743,7 +758,7 @@ private struct CheckersBoardView: View {
                                     Rectangle()
                                         .fill(isTarget ? Color.yellow.opacity(0.45) : (isDark ? Color(red: 0.36, green: 0.24, blue: 0.16) : Color(red: 0.92, green: 0.85, blue: 0.72)))
                                     if val != 0 {
-                                        Token3DView(color: val > 0 ? seatColor(0) : seatColor(1), size: cell * 0.76, isSelected: isSelected, isKing: abs(val) == 2)
+                                        RoomBoardPieceToken(color: val > 0 ? seatColor(0) : seatColor(1), size: cell * 0.76, boardTheme: session.boardTheme, isSelected: isSelected, isKing: abs(val) == 2)
                                     }
                                 }
                             }
@@ -802,7 +817,7 @@ private struct BackgammonBoardView: View {
             VStack(spacing: 2) {
                 if !top { Spacer() }
                 ForEach(0..<min(count, 5), id: \.self) { _ in
-                    Token3DView(color: seatColor(owner), size: 18, isSelected: isSelected)
+                    RoomBoardPieceToken(color: seatColor(owner), size: 18, boardTheme: session.boardTheme, isSelected: isSelected)
                 }
                 if count > 5 {
                     Text("+\(count - 5)").font(.system(size: 9, weight: .bold))
@@ -859,9 +874,9 @@ private struct FoxAndGeeseBoardView: View {
                                 .fill(isTarget ? Color.yellow.opacity(0.55) : Color.black.opacity(0.20))
                                 .frame(width: step * 0.42, height: step * 0.42)
                             if val == 0 {
-                                Token3DView(color: .white, size: step * 0.72, isSelected: isSelected, label: "G")
+                                RoomBoardPieceToken(color: .white, size: step * 0.72, boardTheme: session.boardTheme, isSelected: isSelected, label: "G", isLightPiece: true)
                             } else if val == 1 {
-                                Token3DView(color: seatColor(0), size: step * 0.78, isSelected: isSelected, label: "F")
+                                RoomBoardPieceToken(color: seatColor(0), size: step * 0.78, boardTheme: session.boardTheme, isSelected: isSelected, label: "F")
                             }
                         }
                     }

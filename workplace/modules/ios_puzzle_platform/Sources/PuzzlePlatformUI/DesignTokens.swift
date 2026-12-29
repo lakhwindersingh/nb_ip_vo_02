@@ -78,13 +78,14 @@ private struct DokusGlassSurface: ViewModifier {
                         lineWidth: 1
                     )
                 }
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .background(
                 // 3D extruded bottom lip
                 shape
                     .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
-                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1))
+                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1).allowsHitTesting(false))
                     .offset(y: isPressed ? 1 : 3.5)
             )
             .offset(y: pressOffset)
@@ -144,10 +145,16 @@ public struct Dokus3DBoardModifier: ViewModifier {
         content
             .background {
                 ZStack {
-                    Image(theme.textureName)
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85)
+                    Color.clear
+                        .overlay {
+                            Image(theme.textureName)
+                                .resizable()
+                                .scaledToFill()
+                                .opacity(isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85)
+                                .allowsHitTesting(false)
+                        }
+                        .clipped()
+                        .allowsHitTesting(false)
                     shape.fill(
                         LinearGradient(
                             colors: [Color.white.opacity(isDark ? 0.06 : 0.14), tint.opacity(0.06)],
@@ -169,12 +176,13 @@ public struct Dokus3DBoardModifier: ViewModifier {
                     )
                     shape.strokeBorder(tint.opacity(0.55), lineWidth: 1.5)
                 }
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .background(
                 shape
                     .fill(tint.opacity(0.24))
-                    .overlay(shape.strokeBorder(tint.opacity(0.45), lineWidth: 1))
+                    .overlay(shape.strokeBorder(tint.opacity(0.45), lineWidth: 1).allowsHitTesting(false))
                     .offset(y: 4)
             )
             .padding(.bottom, 4)
@@ -272,7 +280,7 @@ public struct DokusPrimaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .frame(minHeight: 36)
+            .frame(minHeight: 44)
             .foregroundStyle(.white)
             .modifier(DokusGlassSurface(tint: resolvedTint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
@@ -307,7 +315,7 @@ public struct DokusSecondaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .frame(minHeight: 32)
+            .frame(minWidth: 44, minHeight: 44)
             .foregroundStyle(labelColor)
             .modifier(DokusGlassSurface(tint: surfaceTint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
@@ -326,7 +334,7 @@ public struct DokusKeypadButtonStyle: ButtonStyle {
             .font(.subheadline.monospacedDigit().weight(.semibold))
             .padding(.horizontal, 4)
             .padding(.vertical, 4)
-            .frame(maxWidth: .infinity, minHeight: 36, maxHeight: 38)
+            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 48)
             .foregroundStyle(.white)
             .modifier(DokusGlassSurface(tint: resolvedTint, cornerRadius: 9, isFilled: true, isPressed: configuration.isPressed))
     }

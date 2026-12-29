@@ -27,7 +27,9 @@ public struct PlayableGameHostView: View {
                         Text(lvl.displayName).tag(lvl)
                     }
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.menu)
+
+                Spacer(minLength: 8)
 
                 Button("New") {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
@@ -35,6 +37,7 @@ public struct PlayableGameHostView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
+            .frame(maxWidth: 680)
             .onChange(of: level) { _, _ in
                 puzzleSeed = UInt64.random(in: 2...UInt64.max)
             }
@@ -76,6 +79,9 @@ public struct PlayableGameHostView: View {
             }
         }
         .navigationTitle(entry.name)
+        #if os(iOS)
+        .toolbar(.hidden, for: .tabBar)
+        #endif
     }
 }
 
@@ -421,6 +427,8 @@ public struct NumberGridGameView: View {
                     .padding(.horizontal)
             }
             .padding(.vertical)
+            .frame(maxWidth: 680)
+            .frame(maxWidth: .infinity)
         }
     }
 

@@ -167,7 +167,8 @@ struct ChakraPatraHomeView: View {
                         }
                         .modifier(ChakraPatraStripedCardChrome(index: 0))
 
-                        ForEach(Array(catalog.entries.prefix(6).enumerated()), id: \.element.id) { idx, entry in
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 340), spacing: 12)], spacing: 12) {
+                        ForEach(Array(catalog.entries.enumerated()), id: \.element.id) { idx, entry in
                             Button {
                                 access.launchGame(entry)
                             } label: {
@@ -184,8 +185,10 @@ struct ChakraPatraHomeView: View {
                             }
                             .buttonStyle(.plain)
                         }
+                        }
                     }
                     .padding(.horizontal, 14)
+                    .padding(.bottom, 24)
                 }
             }
             .toolbar(.hidden, for: .navigationBar)

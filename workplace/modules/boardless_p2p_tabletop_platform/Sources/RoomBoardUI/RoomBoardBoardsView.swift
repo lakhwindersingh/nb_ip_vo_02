@@ -42,17 +42,17 @@ public struct RoomBoardCanvasView: View {
         case .beechwood:
             ZStack {
                 LinearGradient(colors: [Color(red: 0.92, green: 0.83, blue: 0.69), Color(red: 0.83, green: 0.71, blue: 0.54)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Image("BoardTex_Sandalwood").resizable().scaledToFill().opacity(0.24)
+                Color.clear.overlay { Image("BoardTex_Sandalwood").resizable().scaledToFill().opacity(0.24) }.clipped().allowsHitTesting(false)
             }
         case .slateMarble:
             ZStack {
                 LinearGradient(colors: [Color(red: 0.88, green: 0.90, blue: 0.93), Color(red: 0.76, green: 0.80, blue: 0.85)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Image("BoardTex_Marble").resizable().scaledToFill().opacity(0.28)
+                Color.clear.overlay { Image("BoardTex_Marble").resizable().scaledToFill().opacity(0.28) }.clipped().allowsHitTesting(false)
             }
         case .midnightFelt:
             ZStack {
                 LinearGradient(colors: [Color(red: 0.14, green: 0.22, blue: 0.26), Color(red: 0.09, green: 0.14, blue: 0.18)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Image("BoardTex_Jade").resizable().scaledToFill().opacity(0.22)
+                Color.clear.overlay { Image("BoardTex_Jade").resizable().scaledToFill().opacity(0.22) }.clipped().allowsHitTesting(false)
             }
         }
     }
@@ -339,7 +339,7 @@ private struct ChineseCheckersBoardView: View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
-            let scale = (min(w, h) / 20.5) * CGFloat(session.boardZoom)
+            let scale = (min(w, h) / 19.2) * CGFloat(session.boardZoom)
             let cx = w / 2
             let cy = h / 2
             let highContrast = accessibilityContrast == .increased
@@ -374,7 +374,7 @@ private struct ChineseCheckersBoardView: View {
                                     .frame(width: scale * 0.76, height: scale * 0.76)
                             }
                         }
-                        .frame(minWidth: max(scale * 0.84, 28), minHeight: max(scale * 0.84, 28))
+                        .frame(width: scale * 1.1, height: scale * 1.1)
                         .contentShape(Circle())
                     }
                     .buttonStyle(.plain)

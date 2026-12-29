@@ -97,7 +97,7 @@ private struct RoomBoardControlPillModifier: ViewModifier {
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
-            .frame(minHeight: 48)
+            .frame(maxWidth: .infinity, minHeight: 48)
             .background(
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(RoomBoardAdaptiveColors.card(for: colorScheme))
@@ -201,73 +201,7 @@ public struct RoomBoardRootView: View {
             .overlay(Rectangle().frame(height: 0.5).foregroundStyle(Color.black.opacity(0.08)), alignment: .bottom)
 
             // Uniform Control Pills
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    Picker("Game", selection: Binding(
-                        get: { session.gameID },
-                        set: { session.switchGame($0) }
-                    )) {
-                        ForEach(RoomGameCatalog.allGames) { game in
-                            Text(game.title).tag(game.id)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .modifier(RoomBoardControlPillModifier())
-                    .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
-
-                    Picker("Mode", selection: $session.topology) {
-                        ForEach(RoomTopology.allCases) { t in
-                            Text(t.rawValue).tag(t)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .modifier(RoomBoardControlPillModifier())
-                    .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
-
-                    if meta.maxPlayers > meta.minPlayers {
-                        Picker("Players", selection: Binding(
-                            get: { session.seatCount },
-                            set: { session.switchGame(session.gameID, seatCount: $0) }
-                        )) {
-                            ForEach(meta.minPlayers...meta.maxPlayers, id: \.self) { count in
-                                Text("\(count)P").tag(count)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .modifier(RoomBoardControlPillModifier())
-                        .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
-                    }
-
-                    Picker("Size", selection: $session.boardZoom) {
-                        Text("80%").tag(0.8)
-                        Text("90%").tag(0.9)
-                        Text("100%").tag(1.0)
-                        Text("115%").tag(1.15)
-                        Text("130%").tag(1.3)
-                    }
-                    .pickerStyle(.menu)
-                    .modifier(RoomBoardControlPillModifier())
-
-                    if session.topology == .centerTable {
-                        Toggle("Controller", isOn: $session.isControllerOnlyOnThisDevice)
-                            .toggleStyle(.button)
-                            .font(.system(.caption, design: .rounded).weight(.semibold))
-                    }
-
-                    Button("Hint (\(session.hintsUsed)/5)") {
-                        session.triggerHint()
-                    }
-                    .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.16, green: 0.56, blue: 0.32), compact: true))
-                    .disabled(!session.isLocalTurnAllowed || session.hintsUsed >= 5)
-
-                    Button("New") {
-                        session.resetGame()
-                    }
-                    .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.08, green: 0.52, blue: 0.48), compact: true))
-                    .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
-                }
-                .padding(.horizontal, 12)
-            }
+            controlPills(meta)
 
             // Status Pill
             VStack(alignment: .leading, spacing: 6) {
@@ -315,7 +249,7 @@ public struct RoomBoardRootView: View {
                 } else {
                     RoomBoardCanvasView(session: session)
                         .padding(.horizontal, 8)
-                        .frame(maxWidth: 720)
+                        .frame(maxWidth: 900)
                         .frame(maxWidth: .infinity)
                         .contentShape(Rectangle())
                         .clipped()
@@ -344,9 +278,10 @@ public struct RoomBoardRootView: View {
             }
             .frame(maxHeight: .infinity)
 
-            if session.isLocalTurnAllowed && !session.legalTargets.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+            // Fixed-height area so selecting a piece never moves the board
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    if session.isLocalTurnAllowed {
                         ForEach(session.legalTargets.sorted(), id: \.self) { target in
                             Button("Position \(target + 1)") {
                                 session.handleTap(cell: target)
@@ -356,27 +291,127 @@ public struct RoomBoardRootView: View {
                             .accessibilityHint("Activates this legal board target.")
                         }
                     }
-                    .padding(.horizontal, 12)
                 }
-                .accessibilityLabel("Available legal moves")
+                .padding(.horizontal, 12)
             }
+            .frame(height: 56)
+            .accessibilityLabel("Available legal moves")
 
-            // Dice Roll Action
-            if session.gameID == .snakesAndLadders ||
-               (session.gameID == .ludo && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
-               (session.gameID == .backgammon && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) {
+            actionBar
+        }
+    }
+
+    private var needsDiceRoll: Bool {
+        session.gameID == .snakesAndLadders ||
+            (session.gameID == .ludo && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
+            (session.gameID == .backgammon && (session.snapshot.extraData["needsRoll"] ?? 1) == 1)
+    }
+
+    private var actionBar: some View {
+        HStack(spacing: 10) {
+            Button {
+                session.triggerHint()
+            } label: {
+                Text("Hint (\(session.hintsUsed)/5)").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.16, green: 0.56, blue: 0.32)))
+            .disabled(!session.isLocalTurnAllowed || session.hintsUsed >= 5)
+
+            if needsDiceRoll {
                 Button {
                     session.rollDice()
                 } label: {
-                    Label("Roll Dice (Seat \(session.snapshot.currentSeat + 1))", systemImage: "die.face.5.fill")
+                    Label("Roll Dice", systemImage: "die.face.5.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(RoomBoardGlassyButtonStyle(tint: seatColor(session.snapshot.currentSeat)))
                 .disabled(!session.isLocalTurnAllowed)
-                .padding(.horizontal, 14)
-                .padding(.bottom, 6)
+                .accessibilityLabel("Roll Dice (Seat \(session.snapshot.currentSeat + 1))")
+            }
+
+            Button {
+                session.resetGame()
+            } label: {
+                Text("New").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(RoomBoardGlassyButtonStyle(tint: Color(red: 0.08, green: 0.52, blue: 0.48)))
+            .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
+        }
+        .frame(maxWidth: 720)
+        .padding(.horizontal, 14)
+        .padding(.bottom, 8)
+    }
+
+    private func controlPills(_ meta: RoomGameMetadata) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) {
+            pillMenu("Game", value: meta.title) {
+                Picker("Game", selection: Binding(
+                    get: { session.gameID },
+                    set: { session.switchGame($0) }
+                )) {
+                    ForEach(RoomGameCatalog.allGames) { game in
+                        Text(game.title).tag(game.id)
+                    }
+                }
+            }
+            .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
+
+            pillMenu("Mode", value: session.topology.rawValue) {
+                Picker("Mode", selection: $session.topology) {
+                    ForEach(RoomTopology.allCases) { t in
+                        Text(t.rawValue).tag(t)
+                    }
+                }
+            }
+            .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
+
+            if meta.maxPlayers > meta.minPlayers {
+                pillMenu("Players", value: "\(session.seatCount)P") {
+                    Picker("Players", selection: Binding(
+                        get: { session.seatCount },
+                        set: { session.switchGame(session.gameID, seatCount: $0) }
+                    )) {
+                        ForEach(meta.minPlayers...meta.maxPlayers, id: \.self) { count in
+                            Text("\(count)P").tag(count)
+                        }
+                    }
+                }
+                .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
+            }
+
+            pillMenu("Size", value: "\(Int((session.boardZoom * 100).rounded()))%") {
+                Picker("Size", selection: $session.boardZoom) {
+                    Text("80%").tag(0.8)
+                    Text("90%").tag(0.9)
+                    Text("100%").tag(1.0)
+                    Text("115%").tag(1.15)
+                    Text("130%").tag(1.3)
+                }
+            }
+
+            if session.topology == .centerTable {
+                Toggle("Controller", isOn: $session.isControllerOnlyOnThisDevice)
+                    .toggleStyle(.button)
+                    .font(.system(.caption, design: .rounded).weight(.semibold))
             }
         }
+        .frame(maxWidth: 720)
+        .padding(.horizontal, 12)
+    }
+
+    private func pillMenu<Content: View>(_ name: String, value: String, @ViewBuilder content: () -> Content) -> some View {
+        Menu {
+            content()
+        } label: {
+            HStack(spacing: 4) {
+                Text(value)
+                Image(systemName: "chevron.up.chevron.down")
+                    .accessibilityHidden(true)
+            }
+            .modifier(RoomBoardControlPillModifier())
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel("\(name), \(value)")
     }
 
     private var controllerOnlyView: some View {

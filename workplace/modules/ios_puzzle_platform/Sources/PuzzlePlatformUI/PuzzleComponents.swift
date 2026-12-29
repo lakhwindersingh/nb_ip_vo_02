@@ -87,7 +87,7 @@ public struct LiveSolveTimerCard: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(PuzzleDesignTokens.surfacePrimaryLight)
+        .background(Color.secondary.opacity(0.14))
         .clipShape(RoundedRectangle(cornerRadius: PuzzleDesignTokens.cardCornerRadius))
     }
 

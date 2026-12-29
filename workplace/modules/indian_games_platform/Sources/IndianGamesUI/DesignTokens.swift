@@ -54,7 +54,7 @@ private struct PasaCowrieGlassSurface: ViewModifier {
             .background(
                 shape
                     .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
-                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1))
+                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1).allowsHitTesting(false))
                     .offset(y: isPressed ? 1 : 3.5)
             )
             .offset(y: isPressed ? 2.5 : 0)
@@ -65,7 +65,12 @@ private struct PasaCowrieGlassSurface: ViewModifier {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var pasaCowrieButtonFillsWidth = false
+}
+
 public struct PasaCowriePrimaryButtonStyle: ButtonStyle {
+    @Environment(\.pasaCowrieButtonFillsWidth) private var fillsWidth
     public var tint: Color
     public init(tint: Color = PasaCowrieDesignTokens.accentBrandLight) { self.tint = tint }
     public func makeBody(configuration: Configuration) -> some View {
@@ -75,7 +80,7 @@ public struct PasaCowriePrimaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: PasaCowrieDesignTokens.minTapTarget)
             .foregroundStyle(.white)
             .modifier(PasaCowrieGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
             .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -86,6 +91,7 @@ public struct PasaCowrieSecondaryButtonStyle: ButtonStyle {
     @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public var isActive: Bool
+    @Environment(\.pasaCowrieButtonFillsWidth) private var fillsWidth
     public init(tint: Color = PasaCowrieDesignTokens.accentBrandLight, isActive: Bool = false) {
         self.tint = tint
         self.isActive = isActive
@@ -97,7 +103,7 @@ public struct PasaCowrieSecondaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.85)
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: PasaCowrieDesignTokens.minTapTarget)
             .foregroundStyle(isActive ? .white : (colorScheme == .dark ? Color.white : Color.primary))
             .modifier(PasaCowrieGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
             .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
@@ -210,10 +216,16 @@ public struct PasaCowrieMarbleBoardSurface: View {
         let isDark = colorScheme == .dark
         let highContrast = accessibilityContrast == .increased
         ZStack {
-            Image(theme.textureName)
-                .resizable()
-                .scaledToFill()
-                .opacity(isDark ? (highContrast ? 0.20 : 0.42) : (highContrast ? 0.44 : 0.68))
+            Color.clear
+                .overlay {
+                    Image(theme.textureName)
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(isDark ? (highContrast ? 0.20 : 0.42) : (highContrast ? 0.44 : 0.68))
+                        .allowsHitTesting(false)
+                }
+                .clipped()
+                .allowsHitTesting(false)
             LinearGradient(
                 colors: baseGradient(isDark: isDark),
                 startPoint: .topLeading,
@@ -227,6 +239,8 @@ public struct PasaCowrieMarbleBoardSurface: View {
                 endRadius: 360
             )
         }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     private func baseGradient(isDark: Bool) -> [Color] {
@@ -271,7 +285,7 @@ public struct PasaCowrie3DBoardModifier: ViewModifier {
             .clipShape(shape)
             .background(
                 shape.fill(tint.opacity(0.22))
-                    .overlay(shape.strokeBorder(tint.opacity(0.38), lineWidth: 1))
+                    .overlay(shape.strokeBorder(tint.opacity(0.38), lineWidth: 1).allowsHitTesting(false))
                     .offset(y: 4)
             )
             .padding(.bottom, 4)
@@ -358,7 +372,7 @@ public struct PasaCowrieTabBanner: View {
         ZStack(alignment: .leading) {
             Image("PasaCowrieHeroBanner")
                 .resizable()
-                .scaledToFill()
+                .scaledToFill().allowsHitTesting(false)
                 .frame(height: 54)
                 .clipped()
                 .overlay(
@@ -367,6 +381,7 @@ public struct PasaCowrieTabBanner: View {
                         startPoint: .leading,
                         endPoint: .trailing
                     )
+                    .allowsHitTesting(false)
                 )
             HStack {
                 VStack(alignment: .leading, spacing: 1) {

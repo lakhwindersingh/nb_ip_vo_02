@@ -227,3 +227,21 @@ Chaupar Team, Siru Kattam, and Panch Kone Solitaire display distinct matching ic
 - Generate three list icons consistent with existing PasaCowrie catalog artwork and each variant’s board/pieces.
 - Add the icons to the app asset catalog and map each game entry to its matching image without changing game behavior.
 - Validate asset metadata and catalog references, run Indian-games tests, and build the PasaCowrie Simulator app.
+
+### ✓ Step 24: Reproduce and fix tap and touch failures in every game app
+All game apps respond to real taps, verified by automated simulator interaction rather than inspection alone.
+
+- Drive each app with real touch events on the iOS Simulator and record controls that do not respond.
+- Fix root causes in shared chrome and game views without changing game rules.
+- Re-run the same interaction checks to confirm the fixes.
+
+### * Step 25: Balance widget sizing and distribution
+Gameplay screens in every game app distribute header, status, board, and actions proportionately on iPhone and iPad.
+
+- Capture screenshots, correct oversized, stretched, or cramped widgets, and re-capture.
+
+###   Step 26: Unify app artwork with Comfy Cloud
+App artwork follows one coherent look and feel, generated with Comfy Cloud where existing assets are inconsistent.
+
+- Inventory all app assets, identify inconsistent families, and confirm generation scope before paid jobs.
+- Generate, integrate, and validate assets with provenance, then build all apps.

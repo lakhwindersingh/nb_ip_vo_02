@@ -140,7 +140,7 @@ struct DokusSplashView: View {
 
                 Image("DokusHeroBanner")
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFill().allowsHitTesting(false)
                     .frame(height: 180)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .overlay(
@@ -230,8 +230,12 @@ struct TierPaywallSheet: View {
             .disabled(access.isProcessingPurchase)
             .buttonStyle(DokusSecondaryButtonStyle())
 
-            Button("Stay on Free Tier") {
+            Button {
                 dismiss()
+            } label: {
+                Text("Stay on Free Tier")
+                    .frame(minWidth: 160, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .font(.footnote.weight(.medium))
             .foregroundStyle(.secondary)
@@ -301,7 +305,7 @@ struct DokusTabBanner: View {
         ZStack(alignment: .leading) {
             Image("DokusHeroBanner")
                 .resizable()
-                .scaledToFill()
+                .scaledToFill().allowsHitTesting(false)
                 .frame(height: 54)
                 .clipped()
             LinearGradient(colors: [.black.opacity(0.78), .black.opacity(0.25)], startPoint: .leading, endPoint: .trailing)

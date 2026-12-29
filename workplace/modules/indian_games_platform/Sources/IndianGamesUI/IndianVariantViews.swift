@@ -106,6 +106,8 @@ public struct PasaCowrieCharkoniBoard: View {
         .vargaResponsiveBoard(maxWidth: 620, minimumWidth: 280)
         .padding(8)
         .varga3DBoard()
+        .padding(.horizontal, 10)
+        .vargaBoardWidth(maxWidth: 840)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue("Four arms, each three columns wide and eight squares long, meet at the central Charkoni. The board contains \(activePieceCount) active pieces on the track.")
@@ -118,7 +120,7 @@ public struct PasaCowrieCharkoniBoard: View {
         if position <= 0 || position >= ChauparTeamState.trackLength {
             let center = side * 0.5
             let seatOffset: CGFloat = seat.isMultiple(of: 2) ? -1 : 1
-            return CGPoint(x: center + seatOffset * cell * 0.55 + offset, y: center + (seat < 2 ? -1 : 1) * cell * 0.45 + offset)
+            return CGPoint(x: center + seatOffset * cell * 0.9 + offset, y: center + (seat < 2 ? -1 : 1) * cell * 0.95 + offset)
         }
         guard let boardCell = CharkoniBoardGeometry.trackCell(position: position, seat: seat) else { return CGPoint(x: side * 0.5, y: side * 0.5) }
         return CGPoint(x: (CGFloat(boardCell.column) + 0.5) * cell + offset, y: (CGFloat(boardCell.row) + 0.5) * cell + offset)
@@ -254,6 +256,8 @@ public struct SiruKattamBoardView: View {
         .vargaResponsiveBoard(maxWidth: 580, minimumWidth: 280)
         .padding(8)
         .varga3DBoard()
+        .padding(.horizontal, 10)
+        .vargaBoardWidth(maxWidth: 840)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Siru Kattam 3 by 3 board")
         .accessibilityValue("Your pieces in reserve: \(game.reserves[0]); opponent pieces in reserve: \(game.reserves[1]).")
@@ -451,6 +455,8 @@ public struct PanchKoneSolitaireBoardView: View {
         .vargaResponsiveBoard(maxWidth: 580, minimumWidth: 280)
         .padding(8)
         .varga3DBoard()
+        .padding(.horizontal, 10)
+        .vargaBoardWidth(maxWidth: 840)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Panch Kone five-point star solitaire board")
     }

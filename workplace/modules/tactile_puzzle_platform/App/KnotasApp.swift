@@ -125,7 +125,7 @@ struct KnotasSplashView: View {
                 Spacer()
                 Image("KnotasHeroBanner")
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFill().allowsHitTesting(false)
                     .frame(height: 180)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .overlay(RoundedRectangle(cornerRadius: 20).stroke(KnotasDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
@@ -533,7 +533,7 @@ struct KnotasPaywallSheet: View {
             .padding(.horizontal)
 
             Button("Restore Purchases") { access.restorePurchases() }.buttonStyle(KnotasSecondaryButtonStyle())
-            Button("Stay on Free Tier") { dismiss() }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+            Button { dismiss() } label: { Text("Stay on Free Tier").frame(minWidth: 160, minHeight: 44).contentShape(Rectangle()) }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
         }
         .padding()
         .onChange(of: access.entitlement) { _, v in if v == .pro { dismiss() } }

@@ -159,7 +159,7 @@ public struct HyperbolicMazeView: View {
                                         MazeTokenView(role: .relicGold, cellSize: nodeDim * 1.2)
                                     }
                                 }
-                                .frame(width: max(36, nodeDim), height: max(36, nodeDim))
+                                .frame(width: max(44, nodeDim), height: max(44, nodeDim))
                                 .contentShape(Circle())
                             }
                             .buttonStyle(.plain)

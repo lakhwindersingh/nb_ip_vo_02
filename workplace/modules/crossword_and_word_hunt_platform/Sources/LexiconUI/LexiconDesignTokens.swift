@@ -81,7 +81,7 @@ public struct LexiconBoardBackdrop: View {
                     if UIImage(named: theme.textureAssetName) != nil {
                         Image(theme.textureAssetName)
                             .resizable()
-                            .scaledToFill()
+                            .scaledToFill().allowsHitTesting(false)
                             .opacity(isDark ? 0.15 : 0.42)
                         Rectangle()
                             .fill(theme.boardSurface(isDark: isDark).opacity(isDark ? 0.88 : 0.56))
@@ -92,6 +92,7 @@ public struct LexiconBoardBackdrop: View {
                     theme.boardSurface(isDark: isDark)
                     #endif
                 }
+                .allowsHitTesting(false)
             }
             .clipped()
     }
@@ -116,7 +117,11 @@ public struct LexiconPrimaryButtonStyle: ButtonStyle {
 
 public struct LexiconSecondaryButtonStyle: ButtonStyle {
     public var tint: Color
-    public init(tint: Color = LexiconDesignTokens.accentBrandLight) { self.tint = tint }
+    public var fillsWidth: Bool
+    public init(tint: Color = LexiconDesignTokens.accentBrandLight, fillsWidth: Bool = false) {
+        self.tint = tint
+        self.fillsWidth = fillsWidth
+    }
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
@@ -124,11 +129,11 @@ public struct LexiconSecondaryButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.8)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .frame(minHeight: LexiconDesignTokens.minTapTarget)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: LexiconDesignTokens.minTapTarget)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(tint.opacity(configuration.isPressed ? 0.22 : 0.12))
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(tint.opacity(0.60), lineWidth: 1.4))
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(tint.opacity(0.60), lineWidth: 1.4).allowsHitTesting(false))
             )
             .foregroundStyle(.primary)
             .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
@@ -203,29 +208,41 @@ public struct LexiconEditorialKeyboard: View {
                         .opacity(isDisabled ? 0.45 : 1)
                         .accessibilityLabel(mark.map { "\(key), \($0 == .exactGold ? "exact" : ($0 == .presentBlue ? "present" : "absent"))" } ?? key)
                     }
+                    if onSubmit == nil, row == rows.last {
+                        Button {
+                            onBackspace()
+                        } label: {
+                            Image(systemName: "delete.left.fill")
+                                .frame(maxWidth: 60, minHeight: LexiconDesignTokens.minTapTarget)
+                                .background(RoundedRectangle(cornerRadius: 8).fill(LexiconDesignTokens.accentHazard.opacity(0.24)))
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Back")
+                    }
                 }
             }
 
-            HStack(spacing: 10) {
-                Button {
-                    onBackspace()
-                } label: {
-                    Label("Back", systemImage: "delete.left.fill")
-                        .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
-                }
-                .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentHazard))
+            if let onSubmit {
+                HStack(spacing: 10) {
+                    Button {
+                        onBackspace()
+                    } label: {
+                        Label("Back", systemImage: "delete.left.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentHazard))
 
-                if let onSubmit {
                     Button {
                         onSubmit()
                     } label: {
                         Label(submitLabel, systemImage: "checkmark.circle.fill")
-                            .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
+                            .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
                 }
+                .padding(.horizontal, 12)
             }
-            .padding(.horizontal, 12)
         }
         .padding(.horizontal, 6)
     }
@@ -287,28 +304,34 @@ public struct LexiconGameplayHUD: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(largePrint ? .title3.bold() : .headline.bold())
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
                     Text("Level \(stage) of \(maxStages)")
                         .font(.caption.monospacedDigit().weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
-                Spacer()
-                Button("Prev", action: onPrevStage)
+                Spacer(minLength: 4)
+                Button(action: onPrevStage) { Image(systemName: "chevron.left") }
                     .buttonStyle(LexiconSecondaryButtonStyle())
                     .disabled(stage <= 1)
-                Button("Next", action: onNextStage)
+                    .accessibilityLabel("Prev")
+                Button(action: onNextStage) { Image(systemName: "chevron.right") }
                     .buttonStyle(LexiconSecondaryButtonStyle())
                     .disabled(stage >= maxStages)
-                Button("Guide", action: onGuide)
+                    .accessibilityLabel("Next")
+                Button(action: onGuide) { Image(systemName: "book") }
                     .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+                    .accessibilityLabel("Guide")
             }
 
+            HStack(spacing: 8) {
             if let difficulty {
                 Picker("Difficulty", selection: difficulty) {
                     ForEach(LexiconDifficultyLevel.allCases) { lvl in
                         Text(lvl.rawValue).tag(lvl)
                     }
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.menu)
             }
 
             if let topic {
@@ -337,47 +360,57 @@ public struct LexiconGameplayHUD: View {
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .fill(LexiconDesignTokens.accentBrandLight.opacity(0.12))
-                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.55), lineWidth: 1.4))
+                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.55), lineWidth: 1.4).allowsHitTesting(false))
                     )
                     .foregroundStyle(.primary)
                 }
             }
+            }
 
-            Text(status)
-                .font(largePrint ? .body.weight(.semibold) : .subheadline.weight(.medium))
-                .foregroundStyle(.primary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+            if !status.isEmpty {
+                Text(status)
+                    .font(largePrint ? .body.weight(.semibold) : .subheadline.weight(.medium))
+                    .foregroundStyle(.primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+            }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    Button("New / Reset", action: onNew)
-                        .buttonStyle(LexiconSecondaryButtonStyle())
-                    if let onUndo {
-                        Button("Undo", action: onUndo)
-                            .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentGold))
-                    }
-                    if let onCheck {
-                        Button("Check", action: onCheck)
-                            .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentBrandLight))
-                    }
-                    Button("AI Hint", action: onHint)
-                        .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
-                    Button {
-                        if let onSpeak { onSpeak() } else { LexiconAppleAICoach.shared.speak(status) }
-                    } label: {
-                        Label("Speak", systemImage: "speaker.wave.2.fill")
-                    }
-                    .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentBrandLight))
-                    Toggle("Large Print", isOn: $largePrint)
-                        .toggleStyle(.button)
-                        .buttonStyle(LexiconSecondaryButtonStyle(tint: largePrint ? LexiconDesignTokens.accentGold : .secondary))
+            HStack(spacing: 6) {
+                actionButton("New", icon: "arrow.counterclockwise", label: "New / Reset", action: onNew)
+                if let onUndo {
+                    actionButton("Undo", icon: "arrow.uturn.backward", tint: LexiconDesignTokens.accentGold, action: onUndo)
                 }
+                if let onCheck {
+                    actionButton("Check", icon: "checkmark", action: onCheck)
+                }
+                actionButton("Hint", icon: "lightbulb", label: "AI Hint", tint: LexiconDesignTokens.accentEmerald, action: onHint)
+                actionButton("Speak", icon: "speaker.wave.2") {
+                    if let onSpeak { onSpeak() } else { LexiconAppleAICoach.shared.speak(status) }
+                }
+                actionButton("Large", icon: "textformat.size", label: "Large Print", tint: largePrint ? LexiconDesignTokens.accentGold : .secondary) {
+                    largePrint.toggle()
+                }
+                .accessibilityAddTraits(largePrint ? .isSelected : [])
             }
         }
         .padding(.horizontal)
+    }
+
+    private func actionButton(_ title: String, icon: String, label: String? = nil, tint: Color = LexiconDesignTokens.accentBrandLight, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 2) {
+                Image(systemName: icon)
+                Text(title)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(LexiconSecondaryButtonStyle(tint: tint, fillsWidth: true))
+        .accessibilityLabel(label ?? title)
     }
 }
 

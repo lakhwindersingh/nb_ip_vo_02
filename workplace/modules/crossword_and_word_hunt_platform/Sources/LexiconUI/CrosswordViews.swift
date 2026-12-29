@@ -54,13 +54,14 @@ public struct CrosswordSuiteGameView: View {
     }
 
     public var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: 12) {
                 LexiconGameplayHUD(
                     title: entry.name,
                     stage: puzzle.stage,
                     maxStages: entry.maxStages,
-                    status: puzzle.won ? "Solved! Every cell verified accurately." : (aiHintMessage ?? puzzle.lastNotice ?? activeClueBannerText),
+                    status: entry.id == "criss_cross_fill_in" ? statusText : "",
                     difficulty: $difficulty,
                     topic: $topic,
                     onPrevStage: { reload(stage: max(1, puzzle.stage - 1)) },
@@ -77,6 +78,7 @@ public struct CrosswordSuiteGameView: View {
                             onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate))))
                         }
                     },
+                    onSpeak: { LexiconAppleAICoach.shared.speak(statusText) },
                     onGuide: { showRules = true }
                 )
                 .onChange(of: difficulty) { _, _ in reload(stage: puzzle.stage) }
@@ -100,6 +102,7 @@ public struct CrosswordSuiteGameView: View {
                     HStack(alignment: .top, spacing: 20) {
                         crosswordGridCard
                             .frame(maxWidth: 460)
+                            .id("grid")
                         clueOrWordBankPanel
                             .frame(maxWidth: 420)
                     }
@@ -107,21 +110,36 @@ public struct CrosswordSuiteGameView: View {
                 } else {
                     VStack(spacing: 12) {
                         crosswordGridCard
+                            .id("grid")
                         clueOrWordBankPanel
                     }
                     .padding(.horizontal)
                 }
-
-                if entry.id != "criss_cross_fill_in" {
-                    LexiconEditorialKeyboard(
-                        onLetter: { handleType($0) },
-                        onBackspace: { handleBackspace() },
-                        onSubmit: { _ = puzzle.checkIncorrectEntries() },
-                        submitLabel: "Check"
-                    )
-                }
             }
             .padding(.vertical)
+        }
+        .onChange(of: selectedCell) {
+            withAnimation { proxy.scrollTo("grid", anchor: .top) }
+        }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if entry.id != "criss_cross_fill_in" {
+                VStack(spacing: 6) {
+                    Text(statusText)
+                        .font(.footnote.weight(.semibold))
+                        .lineLimit(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 8)
+                    LexiconEditorialKeyboard(
+                        onLetter: { handleType($0) },
+                        onBackspace: { handleBackspace() }
+                    )
+                }
+                .frame(maxWidth: 720)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+                .background(.bar)
+            }
         }
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
         #if canImport(UIKit)
@@ -131,6 +149,10 @@ public struct CrosswordSuiteGameView: View {
             }
         }
         #endif
+    }
+
+    private var statusText: String {
+        puzzle.won ? "Solved! Every cell verified accurately." : (aiHintMessage ?? puzzle.lastNotice ?? activeClueBannerText)
     }
 
     private var activeClueBannerText: String {

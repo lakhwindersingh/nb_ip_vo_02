@@ -30,6 +30,7 @@ public struct ChakraPatraGameHostView: View {
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         #endif
         .sheet(isPresented: $showSettings) {
             ChakraPatraSettingsSheet(entry: entry, settings: $settings)
@@ -352,15 +353,19 @@ public struct ChakraPatraTableView: View {
                 }
 
                 HStack(spacing: 6) {
-                    Button("Reset") {
+                    Button {
                         resetMatch()
+                    } label: {
+                        Text("Reset").frame(maxWidth: .infinity)
                     }
                     .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
                     .buttonStyle(ChakraPatraSecondaryButtonStyle())
                     .frame(maxWidth: .infinity)
 
-                    Button("Hint (\(maxHints - hintsUsed))") {
+                    Button {
                         applyHint()
+                    } label: {
+                        Text("Hint (\(maxHints - hintsUsed))").frame(maxWidth: .infinity)
                     }
                     .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
                     .buttonStyle(ChakraPatraSecondaryButtonStyle())
@@ -371,13 +376,16 @@ public struct ChakraPatraTableView: View {
                     } label: {
                         Label("Table", systemImage: "slider.horizontal.3")
                             .lineLimit(1)
+                            .frame(maxWidth: .infinity)
                     }
                     .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
                     .buttonStyle(ChakraPatraSecondaryButtonStyle())
                     .frame(maxWidth: .infinity)
                     .accessibilityLabel("Table settings")
 
-                    Button("New", action: onNewGame)
+                    Button(action: onNewGame) {
+                        Text("New").frame(maxWidth: .infinity)
+                    }
                         .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
                         .buttonStyle(ChakraPatraSecondaryButtonStyle())
                         .frame(maxWidth: .infinity)

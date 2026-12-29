@@ -69,7 +69,7 @@ private struct ChakraPatraGlassSurface: ViewModifier {
                     shape.fill(LinearGradient(colors: isFilled ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)] : [tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)), tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06))], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
-            .overlay(shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 2 : 1))
+            .overlay(shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 2 : 1).allowsHitTesting(false))
             .clipShape(shape)
             .background(shape.fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32)).offset(y: isPressed ? 1 : 3.5))
             .offset(y: isPressed ? 2.5 : 0)
@@ -117,15 +117,21 @@ public struct ChakraPatraTableBoardModifier: ViewModifier {
             .background {
                 ZStack {
                     shape.fill(theme.surfaceColor(isDark: isDark))
-                    Image(theme.textureName)
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(highContrast ? 0.12 : (isDark ? 0.15 : 0.42))
+                    Color.clear
+                        .overlay {
+                            Image(theme.textureName)
+                                .resizable()
+                                .scaledToFill()
+                                .opacity(highContrast ? 0.12 : (isDark ? 0.15 : 0.42))
+                                .allowsHitTesting(false)
+                        }
+                        .clipped()
+                        .allowsHitTesting(false)
                     shape.fill(tint.opacity(highContrast ? 0.04 : 0.025))
                 }
                 .clipShape(shape)
             }
-            .overlay(shape.strokeBorder(theme.inlayLineColor(isDark: isDark, highContrast: highContrast), lineWidth: highContrast ? 2.4 : 1.2))
+            .overlay(shape.strokeBorder(theme.inlayLineColor(isDark: isDark, highContrast: highContrast), lineWidth: highContrast ? 2.4 : 1.2).allowsHitTesting(false))
             .clipShape(shape)
             .shadow(color: Color.black.opacity(isDark ? 0.22 : 0.10), radius: 12, x: 0, y: 5)
     }
@@ -153,9 +159,10 @@ public struct ChakraPatraStripedCardChrome: ViewModifier {
             }
             .overlay(alignment: .leading) {
                 Rectangle().fill(LinearGradient(colors: [stripeColor, stripeColor.opacity(0.75)], startPoint: .top, endPoint: .bottom)).frame(width: 4.5)
+                .allowsHitTesting(false)
             }
-            .overlay(alignment: .bottom) { Rectangle().fill(stripeColor.opacity(0.22)).frame(height: 1.5) }
-            .overlay { shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)], startPoint: .top, endPoint: .bottom), lineWidth: 1) }
+            .overlay(alignment: .bottom) { Rectangle().fill(stripeColor.opacity(0.22)).frame(height: 1.5).allowsHitTesting(false) }
+            .overlay { shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)], startPoint: .top, endPoint: .bottom), lineWidth: 1).allowsHitTesting(false) }
             .clipShape(shape)
             .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
     }
@@ -166,8 +173,8 @@ public struct ChakraPatraTabBanner: View {
     public init(title: String, subtitle: String) { self.title = title; self.subtitle = subtitle }
     public var body: some View {
         ZStack(alignment: .leading) {
-            Image("ChakraPatraHeroBanner").resizable().scaledToFill().frame(height: 54).clipped()
-                .overlay(LinearGradient(colors: [ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.86), ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.45)], startPoint: .leading, endPoint: .trailing))
+            Image("ChakraPatraHeroBanner").resizable().scaledToFill().allowsHitTesting(false).frame(height: 54).clipped()
+                .overlay(LinearGradient(colors: [ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.86), ChakraPatraDesignTokens.surfacePrimaryDark.opacity(0.45)], startPoint: .leading, endPoint: .trailing).allowsHitTesting(false))
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.headline.bold()).foregroundStyle(.white)

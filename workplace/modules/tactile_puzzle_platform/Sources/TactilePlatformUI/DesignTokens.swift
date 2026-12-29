@@ -48,12 +48,13 @@ private struct KnotasGlassSurface: ViewModifier {
                     shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2 : 1.5)
                     shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 1.8 : 1)
                 }
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .background(
                 shape
                     .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
-                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1))
+                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1).allowsHitTesting(false))
                     .offset(y: isPressed ? 1 : 3.5)
             )
             .offset(y: isPressed ? 2.5 : 0)
@@ -154,10 +155,16 @@ public struct Knotas3DBoardModifier: ViewModifier {
         content
             .background {
                 ZStack {
-                    Image(theme.textureName)
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(highContrast ? 0.16 : (isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85))
+                    Color.clear
+                        .overlay {
+                            Image(theme.textureName)
+                                .resizable()
+                                .scaledToFill()
+                                .opacity(highContrast ? 0.16 : (isDark ? (theme == .jade ? 0.48 : 0.24) : 0.85))
+                                .allowsHitTesting(false)
+                        }
+                        .clipped()
+                        .allowsHitTesting(false)
                     shape.fill(LinearGradient(colors: [Color.white.opacity(isDark ? 0.06 : 0.14), tint.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
@@ -166,11 +173,12 @@ public struct Knotas3DBoardModifier: ViewModifier {
                     shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.clear], startPoint: .top, endPoint: .bottom), lineWidth: highContrast ? 2.5 : 1.5)
                     shape.strokeBorder(tint.opacity(highContrast ? 0.95 : 0.55), lineWidth: highContrast ? 2 : 1.5)
                 }
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .background(
                 shape.fill(tint.opacity(0.24))
-                    .overlay(shape.strokeBorder(tint.opacity(0.45), lineWidth: 1))
+                    .overlay(shape.strokeBorder(tint.opacity(0.45), lineWidth: 1).allowsHitTesting(false))
                     .offset(y: 4)
             )
             .padding(.bottom, 4)
@@ -235,12 +243,15 @@ public struct KnotasStripedCardChrome: ViewModifier {
             }
             .overlay(alignment: .leading) {
                 Rectangle().fill(LinearGradient(colors: [stripeColor, stripeColor.opacity(0.75)], startPoint: .top, endPoint: .bottom)).frame(width: 4.5)
+                .allowsHitTesting(false)
             }
             .overlay(alignment: .bottom) {
                 Rectangle().fill(stripeColor.opacity(0.22)).frame(height: 1.5)
+                .allowsHitTesting(false)
             }
             .overlay {
                 shape.strokeBorder(LinearGradient(colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                .allowsHitTesting(false)
             }
             .clipShape(shape)
             .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
@@ -258,7 +269,7 @@ public struct KnotasTabBanner: View {
         ZStack(alignment: .leading) {
             Image("KnotasHeroBanner")
                 .resizable()
-                .scaledToFill()
+                .scaledToFill().allowsHitTesting(false)
                 .frame(height: 54)
                 .clipped()
                 .overlay(
@@ -267,6 +278,7 @@ public struct KnotasTabBanner: View {
                         startPoint: .leading,
                         endPoint: .trailing
                     )
+                    .allowsHitTesting(false)
                 )
             HStack {
                 VStack(alignment: .leading, spacing: 1) {

@@ -36,16 +36,10 @@ public struct TactileGameHostView: View {
                         Text(lvl.displayName).tag(lvl)
                     }
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.menu)
 
-                Button("New") {
-                    advanceTask?.cancel()
-                    puzzleSeed = UInt64.random(in: 2...UInt64.max)
-                }
-                .buttonStyle(KnotasSecondaryButtonStyle())
-            }
-            .padding(.horizontal, 10)
-            HStack(spacing: 8) {
+                Spacer(minLength: 4)
+
                 HStack(spacing: 4) {
                     Button {
                         if stage > 1 { advanceTask?.cancel(); stage -= 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
@@ -63,9 +57,17 @@ public struct TactileGameHostView: View {
                     .buttonStyle(KnotasSecondaryButtonStyle())
                     .accessibilityLabel("Next stage")
                 }
-                .padding(.horizontal, 8).padding(.vertical, 5)
+                .padding(.horizontal, 4)
                 .background(KnotasDesignTokens.accentBrandLight.opacity(0.12))
-                .clipShape(Capsule())
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                Spacer(minLength: 4)
+
+                Button("New") {
+                    advanceTask?.cancel()
+                    puzzleSeed = UInt64.random(in: 2...UInt64.max)
+                }
+                .buttonStyle(KnotasSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
             .onChange(of: level) { _, _ in
@@ -115,6 +117,7 @@ public struct TactileGameHostView: View {
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         #endif
     }
 }
@@ -413,8 +416,9 @@ public struct TowerAndRingsBoardView: View {
                                         Spacer()
                                         ForEach(pegs[pIdx].reversed(), id: \.self) { disc in
                                             let width = CGFloat(28 + disc * (spec.pegCount == 4 ? 11 : 14))
-                                            Image(disc.isMultiple(of: 2) ? "InGame_HanoiBrickSapphire" : "InGame_HanoiBrickGold")
-                                                .resizable(capInsets: EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12), resizingMode: .stretch)
+                                            Capsule()
+                                                .fill(LinearGradient(colors: disc.isMultiple(of: 2) ? [Color(red: 0.36, green: 0.62, blue: 0.96), Color(red: 0.08, green: 0.24, blue: 0.56)] : [Color(red: 1.0, green: 0.84, blue: 0.42), Color(red: 0.70, green: 0.45, blue: 0.08)], startPoint: .top, endPoint: .bottom))
+                                                .overlay(Capsule().strokeBorder(Color.white.opacity(0.7), lineWidth: 1).allowsHitTesting(false))
                                                 .frame(width: width, height: 21)
                                                 .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
                                                 .shadow(color: .black.opacity(0.28), radius: 2, x: 0, y: 1.5)

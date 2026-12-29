@@ -74,6 +74,7 @@ public struct PasaCowrieGameplayStatPanel<Content: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .varga3DBoard(cornerRadius: 14)
+        .padding(.horizontal, 10)
         .vargaBoardWidth(maxWidth: 840)
     }
 }
@@ -168,13 +169,20 @@ public struct PasaCowrieGameplayActionRow<Content: View>: View {
     }
 
     public var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        ViewThatFits(in: .horizontal) {
             HStack(spacing: 8) {
                 content
             }
-            .fixedSize(horizontal: true, vertical: false)
+            .environment(\.pasaCowrieButtonFillsWidth, true)
+            .frame(maxWidth: 520)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    content
+                }
+                .fixedSize(horizontal: true, vertical: false)
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, 10)
         .contentShape(Rectangle())
         .zIndex(10)
@@ -276,8 +284,8 @@ public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
 #endif
         let boardWidth = availableBoardWidth > 0 ? min(maxWidth, availableBoardWidth) : min(maxWidth, fallbackWidth)
         content
-            .frame(width: boardWidth)
             .aspectRatio(aspectRatio, contentMode: .fit)
+            .frame(width: boardWidth)
             .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
             .frame(maxWidth: .infinity)
     }

@@ -88,10 +88,16 @@ public struct MazeBoardBackdropView: View {
         ZStack {
             #if canImport(UIKit)
             if UIImage(named: theme.textureAssetName) != nil {
-                Image(theme.textureAssetName)
-                    .resizable()
-                    .scaledToFill()
-                    .opacity(highContrast ? 0.18 : (isDark ? 0.85 : 0.72))
+                Color.clear
+                    .overlay {
+                        Image(theme.textureAssetName)
+                            .resizable()
+                            .scaledToFill()
+                            .opacity(highContrast ? 0.18 : (isDark ? 0.85 : 0.72))
+                            .allowsHitTesting(false)
+                    }
+                    .clipped()
+                    .allowsHitTesting(false)
                 Rectangle()
                     .fill(theme.boardSurface(isDark: isDark).opacity(highContrast ? 0.82 : (isDark ? 0.32 : 0.45)))
             } else {
@@ -123,9 +129,15 @@ public struct MazeWallBlockView: View {
         ZStack {
             #if canImport(UIKit)
             if UIImage(named: asset) != nil {
-                Image(asset)
-                    .resizable()
-                    .scaledToFill()
+                Color.clear
+                    .overlay {
+                        Image(asset)
+                            .resizable()
+                            .scaledToFill()
+                            .allowsHitTesting(false)
+                    }
+                    .clipped()
+                    .allowsHitTesting(false)
             } else {
                 Rectangle().fill(isGoldShift ? MazeDesignTokens.accentGold.opacity(0.72) : theme.wallColor(isDark: isDark))
             }
@@ -144,6 +156,7 @@ public struct MazeWallBlockView: View {
                     ),
                     lineWidth: highContrast ? 2 : 1
                 )
+                .allowsHitTesting(false)
         )
         .shadow(color: Color.black.opacity(0.32), radius: 1.5, x: 0, y: 1.5)
     }
@@ -176,6 +189,7 @@ public struct Maze3DBoardFrameModifier: ViewModifier {
                     ),
                     lineWidth: highContrast ? 3.2 : 2.2
                 )
+                .allowsHitTesting(false)
             )
             .padding(5)
             .background(
@@ -184,6 +198,7 @@ public struct Maze3DBoardFrameModifier: ViewModifier {
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius + 4, style: .continuous)
                             .strokeBorder(Color.white.opacity(isDark ? 0.14 : 0.55), lineWidth: 1)
+                            .allowsHitTesting(false)
                     )
             )
             .shadow(color: Color.black.opacity(isDark ? 0.45 : 0.22), radius: 10, x: 0, y: 6)
@@ -235,6 +250,7 @@ public struct MazeSecondaryButtonStyle: ButtonStyle {
                     .overlay(
                         RoundedRectangle(cornerRadius: 11, style: .continuous)
                             .strokeBorder(tint.opacity(0.55), lineWidth: 1.2)
+                            .allowsHitTesting(false)
                     )
             )
             .foregroundStyle(.primary)

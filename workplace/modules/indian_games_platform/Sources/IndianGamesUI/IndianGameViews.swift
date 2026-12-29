@@ -111,6 +111,7 @@ public struct PasaCowrieGameHostView: View {
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         #endif
     }
 
@@ -326,8 +327,8 @@ public struct GraphWarBoardView: View {
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 360)
                 .padding(8)
                 .varga3DBoard()
-                .padding(.horizontal, 6)
-
+                .padding(.horizontal, 10)
+                .vargaBoardWidth(maxWidth: 840)
                 PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
@@ -755,7 +756,7 @@ public struct ChaturangaBoardView: View {
                 }
                 .frame(width: boardSide, height: boardSide)
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)
-                .padding(4).varga3DBoard().padding(.horizontal, 6)
+                .padding(4).varga3DBoard().padding(.horizontal, 10).vargaBoardWidth(maxWidth: 840)
 
                 PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
@@ -1346,7 +1347,7 @@ public struct CowrieRaceBoardView: View {
         }
         .frame(maxWidth: .infinity)
         .vargaResponsiveBoard(maxWidth: 620)
-        .padding(4).varga3DBoard().padding(.horizontal, 6)
+        .padding(4).varga3DBoard().padding(.horizontal, 10).vargaBoardWidth(maxWidth: 840)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Gyan Chauper board")
         .accessibilityValue("Your furthest pawn is at square \(playerPos) of \(spec.trackLength); opponent's furthest pawn is at square \(aiPos).")
@@ -1667,8 +1668,8 @@ public struct MancalaCarromBoardView: View {
                                 .foregroundStyle(PasaCowrieDesignTokens.accentGold)
                         }
                     }
-                    .vargaResponsiveBoard(maxWidth: 620, aspectRatio: 1.55, minimumWidth: 370)
-                    .padding(8).varga3DBoard().padding(.horizontal, 6)
+                    .vargaResponsiveBoard(maxWidth: 620, aspectRatio: horizontalSizeClass == .regular ? 2.2 : 1.75, minimumWidth: 370)
+                    .padding(8).varga3DBoard().padding(.horizontal, 10).vargaBoardWidth(maxWidth: 840)
                 } else {
                     GeometryReader { geo in
                         let side = min(geo.size.width, geo.size.height)
@@ -1696,7 +1697,7 @@ public struct MancalaCarromBoardView: View {
                     .clipped()
                     .zIndex(0)
                     .vargaResponsiveBoard(maxWidth: 620)
-                    .padding(8).varga3DBoard().padding(.horizontal, 6)
+                    .padding(8).varga3DBoard().padding(.horizontal, 10).vargaBoardWidth(maxWidth: 840)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Carrom board")
                     .accessibilityValue("Your pocketed men: \(playerScore). Opponent's pocketed men: \(aiScore). Queen \(queenPotted ? "potted" : "on the board").")
@@ -2314,8 +2315,9 @@ public struct AshtapadaSpiralBoardView: View {
         .vargaResponsiveBoard(maxWidth: 640, minimumWidth: CGFloat(spec.gridSize) * 44)
         .padding(4)
         .varga3DBoard()
-        .padding(.horizontal, 6)
-    }
+        .padding(.horizontal, 10)
+        .vargaBoardWidth(maxWidth: 840)
+        }
 
     private func StyleWithGroove(_ base: StrokeStyle) -> StrokeStyle {
         StrokeStyle(lineWidth: base.lineWidth + 0.8, lineCap: base.lineCap, dash: base.dash)

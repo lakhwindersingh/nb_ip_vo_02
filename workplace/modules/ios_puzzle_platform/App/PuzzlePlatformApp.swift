@@ -700,6 +700,10 @@ struct RulesAndTutorialsView: View {
                 .listStyle(.plain)
             }
             .toolbar(.hidden, for: .navigationBar)
+            .onChange(of: access.activeGame?.id, initial: true) { _, activeID in
+                guard let activeID, catalog.entry(for: activeID) != nil else { return }
+                selectedID = activeID
+            }
         }
     }
 

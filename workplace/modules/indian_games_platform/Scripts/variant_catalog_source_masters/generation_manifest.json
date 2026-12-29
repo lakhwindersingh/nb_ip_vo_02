@@ -1,0 +1,32 @@
+{
+  "chaupar_team": {
+    "asset": "Game_chaupar_team",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium miniature Indian heritage board game catalog artwork, 3/4 isometric view. Show exactly one complete traditional four-arm Chaupar board: four equal cross arms, each arm three squares wide and eight squares long, meeting at a large central square ghar. Clearly visible four-color pawn groups at the arm starts in antique gold, ruby, sapphire, and emerald, plus three small ivory-and-gold four-sided long dice near the center. Deep indigo playing surface, warm carved sandalwood frame, fine antique-gold inlay, refined Indian craft, realistic polished materials. Board centered, fully visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, extra props, multiple boards, duplicate pieces, cropped board, warped geometry, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows",
+    "seed": 2812281021,
+    "source_master_sha256": "ff232ea3fb8d2d099d4a55d231001d93fb374a7932d1a963f6a455926d069194"
+  },
+  "siru_kattam": {
+    "asset": "Game_siru_kattam",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium miniature Indian heritage board game catalog artwork, 3/4 isometric view. Show exactly one compact square Siru Kattam board with a clearly legible 3-by-3 grid of nine intersections, every horizontal and vertical line, and both diagonal lines. Place three small antique-gold round counters and three deep-sapphire round counters on distinct intersections, leaving the remaining intersections empty. Deep indigo playing surface, warm carved sandalwood frame, fine antique-gold inlay, refined Indian craft, realistic polished materials. Board centered, fully visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, extra props, multiple boards, duplicate pieces, cropped board, warped geometry, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows",
+    "seed": 2812281022,
+    "source_master_sha256": "21ff8b7db04b054d96c6144dc7ed4106f3ace127b44e6e50a4760ba59345e252"
+  },
+  "panch_kone_solitaire": {
+    "asset": "Game_panch_kone_solitaire",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium miniature Indian heritage board game catalog artwork, 3/4 isometric view. Show exactly one five-point-star Panch Kone solitaire board with a clear pentagram and inner pentagon, ten distinct connected intersections, nine small antique-gold round counters and exactly one visibly empty intersection. Deep indigo board surface, warm carved sandalwood frame, fine antique-gold line inlay, refined Indian craft, realistic polished materials. Star board centered, fully visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, extra props, multiple boards, duplicate pieces, cropped board, warped geometry, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows",
+    "seed": 2812281023,
+    "source_master_sha256": "e94688858cd377ccede40dad160ed5f35ccb9a9f8748ee86349a7e61c9f6092a"
+  }
+}

@@ -31,6 +31,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Provide the four-arm 3-by-8 ghar/charkoni board for applicable named variants, with responsive sizing and accessible interactive regions.
 - Scale the named multiplayer variants' AI opponent strength using the selected difficulty and campaign stage; keep solo puzzles single-player and preserve each variant's legal rules.
 - Give Charkoni-family pawns a coherent, theme-aware visual identity and decorate the cross board while retaining legible playable cells.
+- Give every named PasaCowrie variant a distinct, correctly mapped catalog/list icon consistent with existing game artwork.
 
 # Technical Design
 
@@ -219,3 +220,10 @@ Charkoni-family games use a coordinated, seat-distinct pawn set and an ornamente
 - Replace borrowed pawn imagery on Pachisi, Chaupar, and Chaupar Team with a consistent four-seat token family; preserve piece identity, accessible names, and contrast.
 - Decorate the four-arm 3-by-8 board and central ghar using the existing board themes, without obscuring cells, marks, or tap targets.
 - Use Comfy Cloud for the requested pawn artwork; validate asset metadata, Indian-games tests, simulator build, and diff cleanliness.
+
+### ✓ Step 23: Add catalog icons for named PasaCowrie variants
+Chaupar Team, Siru Kattam, and Panch Kone Solitaire display distinct matching icons in the game list.
+
+- Generate three list icons consistent with existing PasaCowrie catalog artwork and each variant’s board/pieces.
+- Add the icons to the app asset catalog and map each game entry to its matching image without changing game behavior.
+- Validate asset metadata and catalog references, run Indian-games tests, and build the PasaCowrie Simulator app.

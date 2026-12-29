@@ -440,6 +440,8 @@ public struct LexiconRulesGuideSheet: View {
                     Text(entry.tagline).font(.headline).foregroundStyle(LexiconDesignTokens.accentGold)
                     Text(entry.summary).font(.body)
 
+                    infoBox(title: "Pieces & Components", text: entry.pieces.joined(separator: " • "), icon: "puzzlepiece.extension.fill")
+                    infoBox(title: "Board & Initial Setup", text: entry.boardSetup, icon: "square.grid.3x3.fill")
                     infoBox(title: "Touch & Comfort Controls", text: entry.touchMechanism, icon: "hand.tap.fill")
                     infoBox(title: "Senior & ADA Accessibility", text: entry.adaNote, icon: "accessibility")
                     infoBox(title: "Fair-Play Boundary Rule", text: entry.boundaryRule, icon: "checkmark.shield.fill")
@@ -462,7 +464,7 @@ public struct LexiconRulesGuideSheet: View {
                     .background(RoundedRectangle(cornerRadius: 12).fill(LexiconDesignTokens.accentBrandLight.opacity(0.10)))
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Label("How to Play", systemImage: "list.number").font(.headline)
+                        Label("How to Play (Step-by-Step)", systemImage: "list.number").font(.headline)
                         ForEach(Array(entry.howToPlay.enumerated()), id: \.offset) { idx, line in
                             Text("\(idx + 1). \(line)").font(.body)
                         }
@@ -472,7 +474,17 @@ public struct LexiconRulesGuideSheet: View {
                     .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Label("Strategies & Tips", systemImage: "lightbulb.fill").font(.headline)
+                        Label("Win & Loss Rules", systemImage: "trophy.fill").font(.headline)
+                        ForEach(entry.winAndLossRules, id: \.self) { rule in
+                            Text("• \(rule)").font(.body)
+                        }
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("Coach & Winning Strategies", systemImage: "lightbulb.fill").font(.headline)
                         ForEach(entry.strategies, id: \.self) { tip in
                             Text("• \(tip)").font(.body)
                         }

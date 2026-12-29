@@ -556,3 +556,29 @@ public final class MazeCatalog: Sendable {
         ]
     }
 }
+
+public extension MazeGameEntry {
+    var pieces: [String] {
+        switch pillar {
+        case .shiftingGeometry:
+            return ["Explorer token, solid/linked/sliding wall blocks, and the glowing Exit portal (plus Camera/Floor switches where applicable)."]
+        case .sensoryStealth:
+            return ["Explorer token, roving Guard cones / Acoustic Stalker, Torch/Echo pulse charges, and the hidden Exit."]
+        case .physicsFluid:
+            return ["Explorer marker, Ice blocks, Card-Labyrinth sentinels, Tilt Ball, or Swarm particles + Exit."]
+        case .builderBrawl:
+            return ["Wave creeps, buildable Wall/Turret towers, Mana/Gold chests, Tile Painter markers, or Node Intrusion links + Exit."]
+        }
+    }
+
+    var boardSetup: String {
+        "Procedural deterministic maze for Stage 1–\(maxCampaignLevels) (\(pillar.rawValue)). Explorer begins at the entry tile with a guaranteed BFS/A*-verified path to the Exit."
+    }
+
+    var winAndLossRules: [String] {
+        [
+            "Win: Reach the Exit portal (or clear all waves / paint all tiles / collect target chests) before hazards trigger.",
+            "Loss: Being spotted by a Guard cone, caught by the Stalker, letting creeps breach the Exit, or exhausting your trace/battery/step budget records a loss."
+        ]
+    }
+}

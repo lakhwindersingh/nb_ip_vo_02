@@ -666,3 +666,80 @@ public final class WordGameCatalog: Sendable {
         ]
     }
 }
+
+public extension LexiconGameEntry {
+    var pieces: [String] {
+        switch pillar {
+        case .crosswordGrids:
+            if id == "cipher_codeword" {
+                return [
+                    "A–Z letter tiles mapped 1-to-1 to cipher numbers 1–26.",
+                    "1–2 starter decoded cipher numbers to anchor your deduction."
+                ]
+            } else if id == "diagramless_grid" {
+                return [
+                    "A–Z letter tiles plus toggleable Black Barrier (#) blocks.",
+                    "Clue list with numbered Across/Down entries."
+                ]
+            } else if id == "criss_cross_fill_in" {
+                return [
+                    "Fixed Word Bank tiles grouped by exact slot length.",
+                    "Intersecting crossword frame with pre-cut barrier cells."
+                ]
+            }
+            return [
+                "A–Z letter tiles entered via the zero-autocorrect keyboard bar.",
+                "Clue Drawer with numbered Across & Down prompts and non-spoiler AI Coach nudges."
+            ]
+        case .wordHunts:
+            switch id {
+            case "perimeter_chain_box":
+                return ["12 unique perimeter letters arranged 3 per side around a square box."]
+            case "target_letter_wheel":
+                return ["7-letter wheel: 1 mandatory center Gold letter + 6 outer petal letters."]
+            case "boggle_adjacent_rush":
+                return ["4×4, 5×5, or 6×6 grid of weighted A–Z letter dice + optional countdown timer."]
+            case "echo_word_deduction":
+                return ["4-, 5-, or 6-letter secret target word + 6 guess rows with Gold (exact) and Sapphire (present) tiles."]
+            default:
+                return ["A–Z letter tiles, grid cells, or story word tokens depending on the hunt mode."]
+            }
+        case .familyWorkshop:
+            switch id {
+            case "picture_clue_rebus":
+                return ["Side-by-side emoji picture plaques + sculpted letter-pool tiles (with decoys on Expert)."]
+            case "syllable_bloom_garden":
+                return ["Multi-letter syllable petals arranged around a target word bloom."]
+            case "sound_twin_rhyme":
+                return ["Rhyming word tiles grouped by shared phonetic ending families."]
+            case "compass_letter_trail":
+                return ["Grid of letter tiles, wall obstacles, and a movable Explorer compass marker."]
+            default:
+                return ["Themed story word tiles and blank-slot sentence frames."]
+            }
+        }
+    }
+
+    var boardSetup: String {
+        switch pillar {
+        case .crosswordGrids:
+            return "Symmetric or themed crossword grid (Beginner 5×5 to Expert 9×9) with numbered Across/Down slots and black barrier cells."
+        case .wordHunts:
+            return "Deterministic seeded board, wheel, box, or story passage scaled to the active stage (1–\(maxStages)) and difficulty."
+        case .familyWorkshop:
+            return "Large-print accessible workspace with sculpted touch tiles, clear status banner, and optional VoiceOver/Speech readback."
+        }
+    }
+
+    var winAndLossRules: [String] {
+        var rules = ["Win: Complete the stage objective (\(howToPlay.last ?? summary))."]
+        if id == "echo_word_deduction" {
+            rules.append("Loss: Exhausting all 6 guess rows without matching the secret word records a loss.")
+        } else if id == "boggle_adjacent_rush" {
+            rules.append("Loss: In Timed mode, letting the countdown reach 0s before reaching the target word count records a loss (switch to Untimed Comfort to play stress-free).")
+        } else {
+            rules.append("No-Trap Guarantee: Undo, Clear, and Hint/Check tools remain available without arbitrary loss penalties.")
+        }
+        return rules
+    }
+}

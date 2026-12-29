@@ -87,12 +87,26 @@ public struct IndianGameEntry: Sendable, Identifiable, Hashable {
 public struct IndianGameGuide: Sendable, Hashable {
     public let id: String
     public let historyAndOrigin: String
+    public let pieces: [String]
+    public let boardSetup: String
     public let howToPlaySteps: [String]
+    public let winAndLossRules: [String]
     public let strategies: [String]
-    public init(id: String, historyAndOrigin: String, howToPlaySteps: [String], strategies: [String]) {
+    public init(
+        id: String,
+        historyAndOrigin: String,
+        pieces: [String] = [],
+        boardSetup: String = "",
+        howToPlaySteps: [String],
+        winAndLossRules: [String] = [],
+        strategies: [String]
+    ) {
         self.id = id
         self.historyAndOrigin = historyAndOrigin
+        self.pieces = pieces
+        self.boardSetup = boardSetup
         self.howToPlaySteps = howToPlaySteps
+        self.winAndLossRules = winAndLossRules
         self.strategies = strategies
     }
 }
@@ -110,7 +124,7 @@ public struct IndianCatalog: Sendable {
     public func entry(for id: String) -> IndianGameEntry? { byID[id] }
 
     public func guide(for entry: IndianGameEntry) -> IndianGameGuide {
-        Self.richGuides[entry.id] ?? IndianGameGuide(
+        let base = Self.richGuides[entry.id] ?? IndianGameGuide(
             id: entry.id,
             historyAndOrigin: "\(entry.historicalEvidence) Recorded across \(entry.region) in traditional tabletop and stone-carved folk lineages.",
             howToPlaySteps: [
@@ -125,6 +139,60 @@ public struct IndianCatalog: Sendable {
                 "Avoid leaving isolated single pieces vulnerable to leap-captures."
             ]
         )
+
+        let derived = Self.piecesAndSetup(for: entry)
+        return IndianGameGuide(
+            id: base.id,
+            historyAndOrigin: base.historyAndOrigin,
+            pieces: base.pieces.isEmpty ? derived.pieces : base.pieces,
+            boardSetup: base.boardSetup.isEmpty ? derived.setup : base.boardSetup,
+            howToPlaySteps: base.howToPlaySteps,
+            winAndLossRules: base.winAndLossRules.isEmpty ? derived.winLoss : base.winAndLossRules,
+            strategies: base.strategies
+        )
+    }
+
+    private static func piecesAndSetup(for entry: IndianGameEntry) -> (pieces: [String], setup: String, winLoss: [String]) {
+        switch entry.id {
+        case "lau_kata_kati":
+            return (["9 Gold pawns (Player) vs. 9 Sapphire pawns (AI)."], "19-node dual-triangle board meeting at a shared central apex. All 9 Gold and 9 Sapphire pawns start on their triangles, leaving only the center apex empty.", ["Win: Capture all 9 opposing pawns or immobilize the opponent.", "Loss: Lose all pawns, have zero legal moves, or commit 5 illegal moves / 5 hints."])
+        case "dash_guti":
+            return (["10 Gold pawns vs. 10 Sapphire pawns."], "21-node bow-tie dual-triangle board. Both sides fill their 10 nodes with only the center node vacant.", ["Win: Capture all 10 opposing pawns or leave opponent with no moves.", "Loss: Lose all pawns, get immobilized, or reach 5 mistakes / 5 hints."])
+        case "egara_guti":
+            return (["11 Gold pawns vs. 11 Sapphire pawns."], "23-node connected dual-triangle lattice with internal cross-chords; center node begins empty.", ["Win: Capture all 11 opposing pawns or immobilize opponent.", "Loss: All pawns captured, no legal moves, or 5 mistakes / 5 hints."])
+        case "pretwa":
+            return (["9 Gold pawns vs. 9 Sapphire pawns."], "19-node circular board (3 concentric rings × 3 diameters). Pieces fill the rings on opposing sides, center vacant.", ["Win: Capture all 9 opposing pawns or leave opponent with no moves.", "Loss: Lose all pawns, get blocked, or reach 5 mistakes / 5 hints."])
+        case "solah_seedhi":
+            return (["16 Gold pawns vs. 16 Sapphire pawns."], "37-node 5×5 Alquerque core with top and bottom triangular wings; center node starts empty.", ["Win: Capture all 16 opposing pawns or immobilize opponent.", "Loss: Lose all pawns, get immobilized, or reach 5 mistakes / 5 hints."])
+        case "terhuchu":
+            return (["12 Gold pawns vs. 12 Sapphire pawns."], "25-node 5×5 orthogonal + diagonal grid with only the center node empty.", ["Win: Capture all 12 opposing pawns or leave opponent with no moves.", "Loss: All pawns captured, blocked, or 5 mistakes / 5 hints."])
+        case "aadu_puli_aattam":
+            return (["3 Tigers (AI, on board) vs. 15 Goats (Player, dropped from reserve)."], "23-node triangular apex + 4×4 grid. 3 Tigers start at the top apex; Goats enter 1 per turn onto empty nodes.", ["Win (Goats): Surround all 3 Tigers so none can step or jump.", "Loss (Goats): Tigers leap-capture 5 Goats, or 5 mistakes / 5 hints."])
+        case "bagh_bandhi":
+            return (["2 Tigers (AI) vs. 20 Goats (Player, dropped from reserve)."], "5×5 intersecting Alquerque grid. 2 Tigers start on board while Goats drop from reserve before sliding.", ["Win (Goats): Trap both Tigers with zero legal moves.", "Loss (Goats): Tigers capture the target Goat count, or 5 mistakes / 5 hints."])
+        case "kaooa":
+            return (["1 Vulture (AI) vs. 7 Crows (Player, dropped from reserve)."], "10-node 5-pointed pentagram star board. All 10 nodes start empty; Vulture enters after Crow 1.", ["Win (Crows): Surround the Vulture so it has zero legal step or star-chord jump moves.", "Loss (Crows): Vulture leap-captures 4 Crows, or 5 mistakes / 5 hints."])
+        case "navakankari", "saat_gotiyan":
+            let count = entry.id == "navakankari" ? 9 : 7
+            return (["\(count) Gold pieces vs. \(count) Sapphire pieces."], "3-concentric-square 24-node board (or 2-ring variant) starting empty with \(count) pieces per player in reserve.", ["Win: Form 3-in-a-row mills to capture until opponent has 2 pieces or no moves.", "Loss: Reduced to 2 pieces, immobilized, or 5 mistakes / 5 hints."])
+        case "tant_fant":
+            return (["3 Gold pieces vs. 3 Sapphire pieces."], "3×3 grid with orthogonal and diagonal lines. Gold starts on bottom row, Sapphire on top row.", ["Win: First to align 3 pieces orthogonally or diagonally outside your starting home row.", "Loss: AI forms a non-home 3-in-a-row first, or 5 mistakes / 5 hints."])
+        case "chaturanga":
+            return (["16 Gold pieces vs. 16 Sapphire pieces (Raja, Mantri, 2 Ratha, 2 Gaja, 2 Ashwa, 8 Padati)."], "8×8 uncheckered Ashtapada grid with crossed safe castles; standard symmetrical Chaturanga back-rank + pawn setup.", ["Win: Capture the opposing Raja (King).", "Loss: Your Raja is captured or you commit 5 illegal moves / 5 hints."])
+        case "ashtapada", "dasapada", "chomal_ishto", "dayakattai":
+            let n = entry.id == "dasapada" ? 10 : (entry.id == "ashtapada" ? 8 : (entry.id == "dayakattai" ? 7 : 5))
+            let dice = entry.id == "dayakattai" ? "2 brass 4-sided stick dice (0..3; 0+0 = 12)" : "4 Cowrie shells (1..4 mouths up, 0 up = 8 Ashta)"
+            return (["\(entry.id == "dayakattai" ? 4 : 2) pieces per player (2–4 players).", dice], "\(n)×\(n) spiral track with crossed safe castle squares leading to the center sanctuary.", ["Win: First player to bring all pieces into the center sanctuary on exact throws.", "Loss: An opponent finishes all pieces first."])
+        case "pachisi", "chaupar":
+            let dice = entry.id == "pachisi" ? "6 Cowrie shells (0 up = 25, 1 up = 10, 6 up = 6)" : "3 four-sided Pasa stick dice (faces 1, 2, 5, 6)"
+            return (["\(entry.id == "pachisi" ? 4 : 2) pawns per side (Gold vs. Sapphire).", dice], "68-square cruciform Charkoni board with crossed safe squares; pawns start in Charkoni reserve.", ["Win: First side to move all pawns around the Charkoni track into the center home on exact throws.", "Loss: Opponent completes all pawns first."])
+        case "gyan_chauper":
+            return (["1 Gold token (Player) vs. 1 Sapphire token (AI).", "6 Cowrie shells (1–4 mouths up = 1–4; 0, 5, or 6 up = 6 Chakka with bonus roll)."], "10×10 boustrophedon Moksha Patamu board (1–100) with Virtue Ladders and Karma Snakes. Tokens start at 1.", ["Win: First to reach square 100 (Moksha) on an exact cowrie throw.", "Loss: AI reaches square 100 first."])
+        case "pallanguzhi":
+            return (["56–84 tamarind seeds (4 per pit on Beginner, 6 per pit on Intermediate/Expert)."], "14-pit wooden board (7 Gold pits on your side, 7 Sapphire pits opposite).", ["Win: Finish with as many or more captured seeds than AI when the board clears to <= 4 seeds or a side runs out.", "Loss: AI finishes with strictly more captured seeds."])
+        default: // carrom_strike
+            return (["5 or 9 White Carrom men (Player), 5 or 9 Black men (AI), 1 Red Queen (+3 cover bonus), and 1 Striker."], "4-pocket square Carrom board with center circle and baseline arcs.", ["Win: Pocket all your White Carrom men before AI clears all Black men.", "Loss: AI clears all Black men first."])
+        }
     }
 }
 

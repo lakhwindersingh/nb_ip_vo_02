@@ -340,9 +340,37 @@ struct KnotasRulesCoachView: View {
 
                     if let entry = catalog.entry(for: selectedID), let spec = catalog.rules(for: selectedID) {
                         Section {
+                            let piecesList = spec.pieces(for: entry)
+                            VStack(alignment: .leading, spacing: 6) {
+                                Label("Pieces & Mechanisms", systemImage: "puzzlepiece.extension.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(piecesList, id: \.self) { piece in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Image(systemName: "circle.fill")
+                                            .font(.system(size: 5))
+                                            .foregroundStyle(KnotasDesignTokens.accentGold)
+                                            .padding(.top, 5)
+                                        Text(piece).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(KnotasStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Label("Board & Initial Setup", systemImage: "square.grid.3x3.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text(spec.setup).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(KnotasStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
                             let steps = [spec.setup] + spec.winConditions + spec.forbiddenMoves.map { "Avoid: \($0)" }
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("How to Play (Step-by-Step)").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Label("How to Play (Step-by-Step)", systemImage: "list.number")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
                                 ForEach(Array(steps.enumerated()), id: \.offset) { sIdx, step in
                                     HStack(alignment: .top, spacing: 6) {
                                         Text("\(sIdx + 1)")
@@ -359,24 +387,26 @@ struct KnotasRulesCoachView: View {
                             .modifier(KnotasStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Puzzle Background & Par").font(.system(.subheadline, design: .rounded).weight(.bold))
-                                Text("\(entry.description) Benchmark: \(entry.parSummary) (\(entry.category.displayName)).").font(.caption).foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 6) {
+                                Label("Win, Loss & Par Rules", systemImage: "trophy.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(spec.lossAndParRules(for: entry), id: \.self) { rule in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Image(systemName: "flag.checkered")
+                                            .font(.caption2)
+                                            .foregroundStyle(KnotasDesignTokens.accentGold)
+                                            .padding(.top, 2)
+                                        Text(rule).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .modifier(KnotasStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Playable Rules & Conventions").font(.system(.subheadline, design: .rounded).weight(.bold))
-                                Text("Win: \(spec.winConditions.joined(separator: " • ")) Forbidden: \(spec.forbiddenMoves.joined(separator: " • "))").font(.caption).foregroundStyle(.secondary)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(KnotasStripedCardChrome(index: 0))
-                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Winning Strategies").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Label("Coach & Winning Strategies", systemImage: "lightbulb.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
                                 HStack(alignment: .top, spacing: 6) {
                                     Image(systemName: "lightbulb.fill")
                                         .font(.caption2)

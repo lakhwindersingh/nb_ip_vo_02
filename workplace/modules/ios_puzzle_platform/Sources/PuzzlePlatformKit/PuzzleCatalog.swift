@@ -223,3 +223,34 @@ public extension PuzzleCatalog {
         return Dictionary(uniqueKeysWithValues: specs.map { ($0.puzzleID, $0) })
     }()
 }
+
+public extension GameRulesSpec {
+    func pieces(for entry: PuzzleEntry) -> [String] {
+        switch entry.id {
+        case "nonograms":
+            return ["Shaded fill cells (■), Crossed empty markers (✕), and row/column run-length clues."]
+        case "slitherlink":
+            return ["Toggleable horizontal & vertical loop edges around numbered clue cells (0–3)."]
+        case "nurikabe":
+            return ["Shaded ocean cells (■), unshaded island dots (•), and numbered island-size clues."]
+        case "hashi":
+            return ["Numbered island nodes (1–8) and orthogonal single/double bridges."]
+        case "nyt_pips":
+            return ["Domino pip tiles (0–6) placed across sum/parity region cages."]
+        case "colorku":
+            return ["9 distinct color marbles mapped 1-to-1 to digits 1–9."]
+        default:
+            return [
+                "Digits 1–N matching the grid size (\(entry.typicalGridSizes.joined(separator: " / "))).",
+                "Fixed starter givens (locked) and optional pencil-mark candidate notes."
+            ]
+        }
+    }
+
+    var lossRules: [String] {
+        [
+            "Win: Satisfy every row, column, region, and constraint with zero empty cells (\(winConditions.joined(separator: " "))).",
+            "Loss / Mistake Limit: Exceeding the match mistake or hint limit (5 mistakes or 5 hints in strict mode) ends the attempt; use Undo and Notes freely."
+        ]
+    }
+}

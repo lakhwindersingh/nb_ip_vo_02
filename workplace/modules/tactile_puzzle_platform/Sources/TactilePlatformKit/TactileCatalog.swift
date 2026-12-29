@@ -122,3 +122,26 @@ public extension TactileCatalog {
         }
     }
 }
+
+public extension TactileRulesSpec {
+    func pieces(for entry: TactilePuzzleEntry) -> [String] {
+        switch entry.category {
+        case .knotsAndRopes:
+            return ["Interactive graph vertices, rope segments / linked rings, and crossing/gate markers."]
+        case .towersAndBlocks:
+            return ["Graduated discs & pegs, hero & blocker sliding blocks, or shuttle rings."]
+        case .sortingAndState:
+            return ["Layered color tubes, numbered tiles, frogs/river travelers, light switches, or Knight piece."]
+        case .gearsAndLocks:
+            return ["Coupled rotating dial rings (0..modulus-1), laser emitters, mirrors, and mechanical neighbor-offset gears."]
+        }
+    }
+
+    func lossAndParRules(for entry: TactilePuzzleEntry) -> [String] {
+        [
+            "Win: \(winConditions.joined(separator: " "))",
+            "Par Benchmark: Aim to solve within \(entry.parSummary) for optimal mastery.",
+            "Loss: Committing 5 illegal/mistake actions or exhausting all 5 AI Optimal Hints ends the match as a loss."
+        ]
+    }
+}

@@ -296,8 +296,36 @@ struct ChakraPatraRulesHistoryView: View {
                     if let entry = catalog.entry(for: selectedID) {
                         Section {
                             let guide = catalog.guide(for: entry)
+
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("How to Play (Step-by-Step)").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Label("Pieces & Deck", systemImage: "suit.spade.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(guide.pieces, id: \.self) { piece in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Image(systemName: "circle.fill")
+                                            .font(.system(size: 5))
+                                            .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                                            .padding(.top, 5)
+                                        Text(piece).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(ChakraPatraStripedCardChrome(index: 0))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Label("Table & Initial Setup", systemImage: "square.grid.3x3.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Text(guide.boardSetup).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(ChakraPatraStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Label("How to Play (Step-by-Step)", systemImage: "list.number")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
                                 ForEach(Array(guide.howToPlaySteps.enumerated()), id: \.offset) { sIdx, step in
                                     HStack(alignment: .top, spacing: 6) {
                                         Text("\(sIdx + 1)")
@@ -314,12 +342,29 @@ struct ChakraPatraRulesHistoryView: View {
                             .modifier(ChakraPatraStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
+                            VStack(alignment: .leading, spacing: 6) {
+                                Label("Win, Loss & Tie Rules", systemImage: "trophy.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                ForEach(guide.winAndLossRules, id: \.self) { rule in
+                                    HStack(alignment: .top, spacing: 6) {
+                                        Image(systemName: "flag.checkered")
+                                            .font(.caption2)
+                                            .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                                            .padding(.top, 2)
+                                        Text(rule).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .modifier(ChakraPatraStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Historical Evidence & Origin").font(.system(.subheadline, design: .rounded).weight(.bold))
                                 Text(guide.historyAndOrigin).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(ChakraPatraStripedCardChrome(index: 1))
+                            .modifier(ChakraPatraStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -327,11 +372,12 @@ struct ChakraPatraRulesHistoryView: View {
                                 Text(entry.playableRulesSummary).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(ChakraPatraStripedCardChrome(index: 0))
+                            .modifier(ChakraPatraStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Winning Strategies").font(.system(.subheadline, design: .rounded).weight(.bold))
+                                Label("Coach & Winning Strategies", systemImage: "lightbulb.fill")
+                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
                                 ForEach(Array(guide.strategies.enumerated()), id: \.offset) { _, strat in
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "lightbulb.fill")

@@ -90,14 +90,29 @@ public struct IndianCardSource: Sendable, Hashable, Identifiable {
 public struct IndianCardGuide: Sendable, Hashable {
     public let id: String
     public let historyAndOrigin: String
+    public let pieces: [String]
+    public let boardSetup: String
     public let howToPlaySteps: [String]
+    public let winAndLossRules: [String]
     public let strategies: [String]
     public let references: [IndianCardSource]
 
-    public init(id: String, historyAndOrigin: String, howToPlaySteps: [String], strategies: [String], references: [IndianCardSource] = []) {
+    public init(
+        id: String,
+        historyAndOrigin: String,
+        pieces: [String] = [],
+        boardSetup: String = "",
+        howToPlaySteps: [String],
+        winAndLossRules: [String] = [],
+        strategies: [String],
+        references: [IndianCardSource] = []
+    ) {
         self.id = id
         self.historyAndOrigin = historyAndOrigin
+        self.pieces = pieces
+        self.boardSetup = boardSetup
         self.howToPlaySteps = howToPlaySteps
+        self.winAndLossRules = winAndLossRules
         self.strategies = strategies
         self.references = references
     }
@@ -116,20 +131,92 @@ public struct IndianCardCatalog: Sendable {
     public func entry(for id: String) -> IndianCardGameEntry? { byID[id] }
 
     public func guide(for entry: IndianCardGameEntry) -> IndianCardGuide {
-        Self.richGuides[entry.id] ?? IndianCardGuide(
+        let base = Self.richGuides[entry.id] ?? IndianCardGuide(
             id: entry.id,
             historyAndOrigin: "A ChakraPatra digital deck/rules variant associated with \(entry.region). Historical card formats and local rules varied; this entry's playable conventions are stated separately.",
             howToPlaySteps: [
-                "Deal: Distribute cards evenly across \(entry.seatCount) seats.",
-                "Opening Lead: The designated Mir/Raja leads to open the round.",
-                "Follow Suit: Play counter-clockwise following the led suit and ▲/▼ pip polarity.",
-                "Victory: Capture the majority of tricks or trigger a Hukm Sweep."
+                "Deal: Distribute cards evenly across \(entry.seatCount) seats counter-clockwise.",
+                "Opening Lead: The designated Mir/Raja holder leads the opening card.",
+                "Follow Suit: Players must follow the led suit if holding one, respecting ▲ (Strong 10>1) and ▼ (Weak 1>10) polarity.",
+                "Winning Tricks: Highest-ranking card of the led suit wins the trick and leads next.",
+                "Hukm Sweep: Once all remaining cards in your hand are guaranteed top Hukm winners, claim a Hukm Sweep.",
+                "Round End: Total captured tricks are compared across all seats or partnerships."
             ],
             strategies: [
                 "Track played Mirs and Wazirs to identify surviving Hukm winners.",
                 "Slough low-ranking Weak-suit cards when void in the led suit.",
                 "Lead long suits only after drawing out rival court cards."
             ]
+        )
+
+        let derivedPieces: [String]
+        let derivedSetup: String
+        let derivedWinLoss: [String]
+
+        switch entry.mechanic {
+        case .teenPatti:
+            derivedPieces = [
+                "Standard 52-card Anglo-American deck (Ace high, 2 low).",
+                "Practice-only point chips (1 point Blind, 2 points Seen; no real-money stakes)."
+            ]
+            derivedSetup = "4 seats around the table. Each seat posts 1 ante point into the practice pot and receives 3 face-down cards."
+            derivedWinLoss = [
+                "Win: Hold the highest 3-card hand at Showdown (Trail > Pure Sequence > Sequence > Colour > Pair > High Card), or be the last active seat after rivals fold.",
+                "Loss: Folding forfeits your pot contribution; losing a Showdown awards the pot to the highest hand."
+            ]
+        case .indianRummy:
+            derivedPieces = [
+                "Two 52-card decks plus 2 printed Jokers (106 cards total).",
+                "1 randomly cut Wild Rank indicator card (all cards of that rank act as wilds)."
+            ]
+            derivedSetup = "4 seats dealt 13 cards each. Remaining cards form the face-down stock with 1 face-up card starting the discard pile."
+            derivedWinLoss = [
+                "Win: First player to declare all 13 cards grouped into valid runs/sets, including at least 2 sequences and 1 Pure Sequence (no printed jokers).",
+                "Loss: An opponent declares a valid 13-card hand first, or stock play resolves against your deadwood."
+            ]
+        case .courtPiece:
+            derivedPieces = [
+                "Standard 52-card deck (Ace high down to 2 low).",
+                "Trump Suit (Rang) token selected by Seat 1 from their opening 5 cards."
+            ]
+            derivedSetup = "4 seats in 2 fixed partnerships (Seats 1 & 3 vs. Seats 2 & 4). First batch of 5 cards is dealt so Seat 1 chooses Trump, then 8 more cards per seat (13 each)."
+            derivedWinLoss = [
+                "Win: Your partnership captures 7 or more of the 13 tricks.",
+                "Loss: The opposing partnership reaches 7 or more tricks first."
+            ]
+        case .mendikot:
+            derivedPieces = [
+                "Standard 52-card deck with special emphasis on the four 10s (Mendikot).",
+                "1 cut trump indicator card."
+            ]
+            derivedSetup = "4 seats in 2 partnerships (Seats 1 & 3 vs. Seats 2 & 4), dealt 13 cards each with trump determined by the cut indicator."
+            derivedWinLoss = [
+                "Win: Your partnership captures 3 or 4 Tens (or wins 7+ tricks if Tens split 2–2).",
+                "Loss: Opponents capture 3+ Tens, or take more tricks on a 2–2 Ten split."
+            ]
+        case .ganjifaTrickTaking:
+            let cardTotal = entry.suitCount * 12
+            let perSeat = cardTotal / max(1, entry.seatCount)
+            derivedPieces = [
+                "\(cardTotal) circular Ganjifa cards across \(entry.suitCount) suits (12 cards per suit: 10 pip cards 1–10 + Wazir + Mir/Raja).",
+                "Balanced ▲ Strong suits (rank 10>1) and ▼ Weak suits (rank 1>10)."
+            ]
+            derivedSetup = "\(entry.seatCount) seats around the circular mat, dealt \(perSeat) cards per seat counter-clockwise. \(entry.id == "chaukas_ganjifa" ? "Opposite seats play as 2v2 partners." : "Each seat plays individually.")"
+            derivedWinLoss = [
+                "Win: Capture strictly more tricks than any rival seat\(entry.id == "chaukas_ganjifa" ? " (or opposing partnership)" : ""), or claim a guaranteed Hukm Sweep.",
+                "Loss: Finish behind on tricks, commit 5 revoke mistakes under Strict Revoke Guard, or tie without outscoring opponents."
+            ]
+        }
+
+        return IndianCardGuide(
+            id: base.id,
+            historyAndOrigin: base.historyAndOrigin,
+            pieces: base.pieces.isEmpty ? derivedPieces : base.pieces,
+            boardSetup: base.boardSetup.isEmpty ? derivedSetup : base.boardSetup,
+            howToPlaySteps: base.howToPlaySteps,
+            winAndLossRules: base.winAndLossRules.isEmpty ? derivedWinLoss : base.winAndLossRules,
+            strategies: base.strategies,
+            references: base.references
         )
     }
 }

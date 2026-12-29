@@ -506,11 +506,13 @@ public struct MazeRulesCoachSheet: View {
                     Text(entry.summary)
                         .font(.body)
 
+                    sectionCard(title: "Pieces & Entities", text: entry.pieces.joined(separator: " • "), icon: "puzzlepiece.extension.fill")
+                    sectionCard(title: "Maze Board & Setup", text: entry.boardSetup, icon: "square.grid.3x3.fill")
                     sectionCard(title: "Touch & Screen Control", text: entry.touchMechanism, icon: "hand.tap.fill")
                     sectionCard(title: "Boundary & Fair-Play Rule", text: entry.boundaryRule, icon: "shield.checkered")
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Label("How to Play", systemImage: "list.number")
+                        Label("How to Play (Step-by-Step)", systemImage: "list.number")
                             .font(.headline)
                         ForEach(Array(entry.howToPlay.enumerated()), id: \.offset) { i, line in
                             Text("\(i + 1). \(line)")
@@ -522,7 +524,19 @@ public struct MazeRulesCoachSheet: View {
                     .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Label("Strategies & Tips", systemImage: "lightbulb.fill")
+                        Label("Win & Loss Rules", systemImage: "trophy.fill")
+                            .font(.headline)
+                        ForEach(entry.winAndLossRules, id: \.self) { rule in
+                            Text("• \(rule)")
+                                .font(.subheadline)
+                        }
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("Coach & Winning Strategies", systemImage: "lightbulb.fill")
                             .font(.headline)
                         ForEach(entry.strategies, id: \.self) { tip in
                             Text("• \(tip)")

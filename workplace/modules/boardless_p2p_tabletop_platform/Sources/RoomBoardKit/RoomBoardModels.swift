@@ -13,6 +13,16 @@ public enum RoomGameID: String, CaseIterable, Codable, Identifiable, Sendable {
     case checkers = "checkers"
     case backgammon = "backgammon"
     case foxAndGeese = "fox_and_geese"
+    case hnefatafl = "hnefatafl"
+    case royalGameOfUr = "royal_game_of_ur"
+    case senet = "senet"
+    case fanorona = "fanorona"
+    case surakarta = "surakarta"
+    case konane = "konane"
+    case seega = "seega"
+    case goNine = "go_nine"
+    case dominoes = "dominoes"
+    case yacht = "yacht"
 
     public var id: String { rawValue }
 }
@@ -549,6 +559,299 @@ public enum RoomGameCatalog {
                 "Geese Lose: Reduced to 3 or fewer Geese (insufficient to trap the Fox).",
                 "Fox Loses: Surrounded with zero legal step or jump moves.",
                 "Hint Forfeit: Exhausting all 5 Coach Hints ends the match as a loss."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .hnefatafl,
+            title: "Hnefatafl",
+            subtitle: "11×11 Viking King's Table",
+            origin: "Norse Tafl (400–1100 CE) — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_hnefatafl",
+            pieces: [
+                "Seat 1 (Attackers): 24 Crimson warriors arranged in 4 edge T-formations.",
+                "Seat 2 (Defenders): 12 Cobalt guards + 1 Golden Viking King."
+            ],
+            boardSetup: "11×11 grid with 4 corner Throne squares and 1 center Throne (5 restricted squares where only the King may stop). King starts at center surrounded by 12 Defenders.",
+            howToPlaySteps: [
+                "Attackers (Seat 1) move first; every piece slides orthogonally any number of empty squares without jumping.",
+                "Sandwich an opponent piece orthogonally between two of your pieces (or one piece + an empty Throne) to capture it.",
+                "The King is captured only when surrounded on all 4 orthogonal sides by Attackers (or 3 Attackers + Center Throne).",
+                "Defenders try to clear an unobstructed path for the King to reach any of the 4 corner Thrones."
+            ],
+            strategies: [
+                "Defenders: Open a flank corridor early and threaten two different corner escapes simultaneously.",
+                "Attackers: Build an unbroken outer cordon along rank/file 2 before tightening around the center.",
+                "Watch for corner-throne custodian traps where an Attacker uses the empty corner as an anvil."
+            ],
+            winCondition: "Defenders win if the King reaches any corner Throne; Attackers win by capturing the King.",
+            lossAndDrawRules: [
+                "Defenders Lose: King is captured on 4 sides or Defenders have zero legal moves.",
+                "Attackers Lose: King escapes to any of the 4 corner Thrones.",
+                "Hint Forfeit: Exhausting all 5 Coach Hints ends the match as a loss."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .royalGameOfUr,
+            title: "Royal Game of Ur",
+            subtitle: "20-Square Ancient Race",
+            origin: "Mesopotamia (c. 2600 BCE) — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_royal_game_of_ur",
+            pieces: [
+                "7 Crimson tokens (Seat 1) and 7 Cobalt tokens (Seat 2).",
+                "4 binary tetrahedral dice (scores 0 to 4)."
+            ],
+            boardSetup: "20-square asymmetric track: 4-square private entry lanes, 8-square shared central war spine, and 2-square private exit lanes with 5 Rosette safe/bonus squares.",
+            howToPlaySteps: [
+                "Tap Roll Dice to cast 4 tetrahedral dice (0–4). Rolling 0 passes your turn.",
+                "Tap one of your tokens (or Deploy from reserve) to advance by exact dice count.",
+                "Landing on an opponent token in the shared war lane sends it back to reserve—except on the central Rosette, which is safe.",
+                "Landing on any Rosette grants an immediate bonus roll; bear off all 7 tokens by exact count."
+            ],
+            strategies: [
+                "Camp on the central Rosette (square 8) to control the war lane safely.",
+                "Keep a reserve token ready to deploy on a 4 to hit the entry Rosette for a free reroll.",
+                "Avoid clustering tokens on consecutive war-lane squares where 2s and 3s are common."
+            ],
+            winCondition: "First player to bear off all 7 tokens past square 14 wins.",
+            lossAndDrawRules: [
+                "Loss: Your opponent bears off all 7 tokens first, or you exhaust all 5 Coach Hints.",
+                "Zero Roll / Blocked: Rolling 0 or having no exact move passes the turn."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .senet,
+            title: "Senet",
+            subtitle: "3×10 Egyptian Passage Race",
+            origin: "Ancient Egypt (c. 3100 BCE) — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_senet",
+            pieces: [
+                "5 Crimson tokens (Seat 1) and 5 Cobalt tokens (Seat 2).",
+                "4 binary throw-sticks (scores 1–5; 1, 4, 5 grant bonus roll)."
+            ],
+            boardSetup: "3×10 boustrophedon (zig-zag) track numbered 1–30. Tokens start alternating on squares 1–10. Square 15 is Rebirth, 26 is Happiness, and 27 is the House of Water.",
+            howToPlaySteps: [
+                "Tap Roll Dice to cast the 4 throw-sticks (1–5). Rolls of 1, 4, or 5 grant a bonus throw.",
+                "Tap one of your tokens to advance it along squares 1→30.",
+                "Landing on an unprotected single enemy token swaps its position with yours; 2+ adjacent friendly tokens are protected, and 3 form an impassable blockade.",
+                "Landing on Square 27 (House of Water) sends your token back to Square 15 (Rebirth)."
+            ],
+            strategies: [
+                "Pair your tokens on adjacent squares to protect them from swap-captures.",
+                "Build a 3-token blockade ahead of rival tokens to trap them.",
+                "Time your rolls near 26–30 so you leap cleanly over Square 27."
+            ],
+            winCondition: "First player to exit all 5 tokens past square 30 wins.",
+            lossAndDrawRules: [
+                "Loss: Opponent exits all 5 tokens first, or you exhaust all 5 Coach Hints.",
+                "Backward Rule: If no forward move is legal, a legal backward step must be played if available."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .fanorona,
+            title: "Fanorona",
+            subtitle: "9×5 Approach & Withdrawal",
+            origin: "Madagascar (17th Century) — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_fanorona",
+            pieces: [
+                "22 Crimson stones (Seat 1) and 22 Cobalt stones (Seat 2)."
+            ],
+            boardSetup: "9×5 intersecting lattice (45 nodes) with strong (orthogonal + diagonal) and weak (orthogonal only) intersections. All nodes filled except center (2,4).",
+            howToPlaySteps: [
+                "Slide 1 piece along a drawn line to an adjacent empty node.",
+                "Moving directly toward an enemy piece (Approach) or directly away from one (Withdrawal) captures that piece and all contiguous enemy pieces along that line.",
+                "Captures are mandatory when available.",
+                "Chain additional captures with the same piece by changing direction without revisiting a node."
+            ],
+            strategies: [
+                "Favor strong intersections (even row+col) where 8 movement rays are available.",
+                "Set up multi-direction zig-zag capture chains across the central ranks.",
+                "Break up long contiguous lines of your own pieces so one rival move cannot sweep 4+ stones."
+            ],
+            winCondition: "Capture all 22 opponent stones or leave your opponent with no legal moves.",
+            lossAndDrawRules: [
+                "Loss: All your stones are captured, you have no legal move, or 5 Coach Hints are used.",
+                "Draw: 40 consecutive non-capture plies resolve as a draw."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .surakarta,
+            title: "Surakarta",
+            subtitle: "6×6 Corner-Loop Capture",
+            origin: "Java, Indonesia — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_surakarta",
+            pieces: [
+                "12 Crimson pebbles (Seat 1) and 12 Cobalt pebbles (Seat 2)."
+            ],
+            boardSetup: "6×6 grid surrounded by 4 circular outer corner-loop tracks. Seat 1 occupies rows 1–2, Seat 2 occupies rows 5–6, center rows 3–4 empty.",
+            howToPlaySteps: [
+                "Non-Capturing Move: Select a piece and step 1 space in any of the 8 directions to an empty cell.",
+                "Loop Capture: Slide orthogonally into an outer corner loop, travel around at least one corner loop over empty cells, and land on the first enemy piece on that ray to capture it.",
+                "Highlighted green targets automatically show both 1-step moves and legal loop-capture targets."
+            ],
+            strategies: [
+                "Control the inner loop lanes (rows/columns 2, 3, 4, 5) to threaten long-range loop captures.",
+                "Keep edge pieces backed up so enemy loop attacks face immediate counter-captures.",
+                "Double-loop captures can strike deep behind opponent lines."
+            ],
+            winCondition: "Capture all 12 opponent pieces (or hold more pieces after 30 non-capture plies).",
+            lossAndDrawRules: [
+                "Loss: Lose all 12 pieces, trail in piece count at 30 non-capture plies, or use 5 Coach Hints.",
+                "Draw: Equal piece counts at 30 non-capture plies."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .konane,
+            title: "Konane",
+            subtitle: "Hawaiian Jump-Only Checkers",
+            origin: "Ancient Hawaii — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_konane",
+            pieces: [
+                "32 Black basalt stones (Seat 1) and 32 White coral stones (Seat 2)."
+            ],
+            boardSetup: "8×8 checkerboard filled with alternating Black and White stones. Two adjacent center stones are removed to open the board.",
+            howToPlaySteps: [
+                "Every turn must be an orthogonal jump over an adjacent enemy stone into an empty square immediately beyond it.",
+                "The jumped enemy stone is captured and removed.",
+                "After a jump, the same stone may continue chain-jumping orthogonally in a straight line if another enemy stone sits ahead.",
+                "No non-jumping step moves exist."
+            ],
+            strategies: [
+                "Create single-jump vs. double-jump parity traps where your opponent is forced to open a lane for you.",
+                "Preserve isolated pairs on the flanks as guaranteed late-game extra moves.",
+                "Avoid clearing all stones in your home quadrant early."
+            ],
+            winCondition: "Last player able to make a legal jump wins (opponent has zero legal jumps).",
+            lossAndDrawRules: [
+                "Loss: No legal orthogonal jump remains on your turn, or 5 Coach Hints are used."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .seega,
+            title: "Seega",
+            subtitle: "5×5 Drop & Custodian Capture",
+            origin: "Ancient Egypt & Nubia — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_seega",
+            pieces: [
+                "12 Crimson pieces (Seat 1) and 12 Cobalt pieces (Seat 2)."
+            ],
+            boardSetup: "5×5 grid starting empty with the center square (3,3) marked as a Safe Sanctuary. Players drop 24 pieces in Phase 1, leaving only the center empty.",
+            howToPlaySteps: [
+                "Phase 1 (Drop): Alternate placing 2 pieces per turn onto any empty non-center squares until 24 pieces are placed.",
+                "Phase 2 (Slide): Seat 2 opens movement. Slide 1 piece 1 square orthogonally into an empty cell.",
+                "Sandwiching an enemy piece orthogonally between two friendly pieces captures it (center square is immune).",
+                "Captures grant an immediate bonus move with the same piece if another capture is available."
+            ],
+            strategies: [
+                "In Phase 1, place flanking pairs around the center square to control opening slides.",
+                "Use the center Safe Sanctuary as a staging shield before striking.",
+                "Avoid stepping between two opposing pieces."
+            ],
+            winCondition: "Capture all opponent pieces or reduce your opponent to 1 piece.",
+            lossAndDrawRules: [
+                "Loss: Reduced to 1 or 0 pieces, or 5 Coach Hints are used.",
+                "Draw: 30 consecutive non-capture plies."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .goNine,
+            title: "Go (9×9 Weiqi)",
+            subtitle: "Territory & Liberty Capture",
+            origin: "Ancient China (Weiqi) — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 2,
+            tileAssetName: "Tile_go_nine",
+            pieces: [
+                "Black slate stones (Seat 1, plays first) and White clamshell stones (Seat 2, +6.5 komi)."
+            ],
+            boardSetup: "9×9 intersection board with 5 Star Points (hoshi), starting completely empty.",
+            howToPlaySteps: [
+                "Players alternate placing 1 stone on any empty intersection (or tapping Pass).",
+                "Connected orthogonal groups share liberties (adjacent empty points). Reducing an enemy group to 0 liberties captures it.",
+                "Suicide (placing with 0 liberties without capturing) and Simple Ko (immediately repeating the prior board) are illegal.",
+                "Two consecutive passes end the match and compute area score (stones + surrounded territory + 6.5 komi for White)."
+            ],
+            strategies: [
+                "Open near the 3rd or 4th line star points to balance corner territory and center influence.",
+                "Connect weak stones into single groups with two distinct eyes so they cannot be captured.",
+                "Watch Atari warnings (groups down to 1 liberty) before playing elsewhere."
+            ],
+            winCondition: "Higher Tromp-Taylor area score (stones + surrounded territory, +6.5 komi for White) after two consecutive passes wins.",
+            lossAndDrawRules: [
+                "Loss: Lower area score when both players pass, or 5 Coach Hints used."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .dominoes,
+            title: "Double-Six Dominoes",
+            subtitle: "Hidden-Hand Chain & All Fives",
+            origin: "Traditional Tabletop — Public Domain",
+            minPlayers: 2,
+            maxPlayers: 4,
+            tileAssetName: "Tile_dominoes",
+            pieces: [
+                "28 ivory Double-Six domino tiles (0–0 through 6–6).",
+                "Private handheld racks per player + shared Center-Table chain."
+            ],
+            boardSetup: "Each player is dealt 7 tiles (2P) or 5 tiles (3–4P) into their private rack; remaining tiles form the Boneyard.",
+            howToPlaySteps: [
+                "Seat 1 plays any opening tile (or highest double) to start the chain.",
+                "Match either open Left or Right end of the chain with a tile sharing that pip count.",
+                "If unable to play, tap Draw to pull from the Boneyard (or Pass if empty).",
+                "Whenever the sum of both open ends is a multiple of 5, you score those points immediately (All Fives bonus)."
+            ],
+            strategies: [
+                "Play high-pip doubles early so you aren't caught holding heavy pips if the board locks.",
+                "Track which pip numbers are scarce on the table to force opponent passes.",
+                "Aim open ends to sum to 5, 10, 15, or 20 for All Fives bonuses."
+            ],
+            winCondition: "First player to empty their rack ('Domino!') wins (or lowest remaining pip total if all players pass).",
+            lossAndDrawRules: [
+                "Loss: Another player empties their rack first, finishes with fewer pips on a blocked board, or 5 Coach Hints are used.",
+                "Draw: Identical lowest pip totals on a locked board."
+            ]
+        ),
+        RoomGameMetadata(
+            id: .yacht,
+            title: "Yacht (5-Dice Poker)",
+            subtitle: "12-Round Hold & Category Scorer",
+            origin: "Public Domain (1938 Precursor)",
+            minPlayers: 2,
+            maxPlayers: 6,
+            tileAssetName: "Tile_yacht",
+            pieces: [
+                "5 six-sided carved ivory dice with Hold/Unlock toggles.",
+                "12-category scorecard per player."
+            ],
+            boardSetup: "All 2–6 players start with 0 points and 12 open scoring categories (Ones–Sixes, Choice, 4-of-a-Kind, Full House, Little/Big Straight, Yacht).",
+            howToPlaySteps: [
+                "Tap Roll Dice to cast all 5 dice on your turn.",
+                "Tap any dice to Hold (lock) them, then Roll Dice up to 2 more times (3 rolls max per turn).",
+                "Tap any unused category on your scorecard to lock in its points and advance the turn.",
+                "After 12 rounds per seat, the match ends automatically."
+            ],
+            strategies: [
+                "Hold pairs/triples early for Full House, Four of a Kind, or 50-point Yacht.",
+                "Use Choice as a dump category only when a bad roll misses upper numbers.",
+                "Prioritize Little Straight (1–5) or Big Straight (2–6) when holding 4 sequential dice."
+            ],
+            winCondition: "Highest total score across all 12 categories after Round 12 wins.",
+            lossAndDrawRules: [
+                "Loss: Finish behind the top scorer after 12 rounds, or exhaust all 5 Coach Hints.",
+                "Draw: Tied highest final scores."
             ]
         )
     ]

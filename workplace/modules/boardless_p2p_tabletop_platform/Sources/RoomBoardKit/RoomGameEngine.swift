@@ -100,10 +100,24 @@ public enum RoomRulesEngine {
             }
             // Ensure exactly 13 geese on top rows + sides: y=0 (3), y=1 (3), y=2 (7) = 13 geese!
             return RoomStateSnapshot(gameID: gameID, seed: seed, seatCount: 2, currentSeat: 0, turnSequence: 0, winnerSeat: nil, statusMessage: "Seat 1 (Geese) — advance to surround the Fox.", lastDice: [], boardCells: cells, extraData: [:], edgeOwners: [:])
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return RoomWave2Engines.initialSnapshot(gameID: gameID, seatCount: seatCount, seed: seed)
+        }
+    }
+
+    private static func isWave2Game(_ id: RoomGameID) -> Bool {
+        switch id {
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return true
+        default:
+            return false
         }
     }
 
     public static func isValidSnapshot(_ snapshot: RoomStateSnapshot) -> Bool {
+        if isWave2Game(snapshot.gameID) {
+            return RoomWave2Engines.isValidSnapshot(snapshot)
+        }
         let metadata = RoomGameCatalog.metadata(for: snapshot.gameID)
         guard (metadata.minPlayers...metadata.maxPlayers).contains(snapshot.seatCount),
               (0..<snapshot.seatCount).contains(snapshot.currentSeat),
@@ -127,6 +141,8 @@ public enum RoomRulesEngine {
         }
         let expectedCells: Int
         switch snapshot.gameID {
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return RoomWave2Engines.isValidSnapshot(snapshot)
         case .chineseCheckers: expectedCells = RoomBoardLayouts.chineseCheckersCoords.count
         case .ludo: expectedCells = snapshot.seatCount * 4
         case .snakesAndLadders: expectedCells = snapshot.seatCount
@@ -158,6 +174,8 @@ public enum RoomRulesEngine {
             guard snapshot.boardCells.allSatisfy({ (-15...15).contains($0) }) else { return false }
         case .foxAndGeese:
             guard snapshot.boardCells.allSatisfy({ (-1...1).contains($0) }) else { return false }
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return RoomWave2Engines.isValidSnapshot(snapshot)
         }
         if snapshot.gameID == .dotsAndBoxes {
             guard snapshot.edgeOwners.count <= 40,
@@ -310,6 +328,8 @@ public enum RoomRulesEngine {
 
         case .snakesAndLadders, .dotsAndBoxes:
             return []
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return RoomWave2Engines.legalTargets(in: snapshot, from: from)
         }
     }
 
@@ -790,6 +810,8 @@ public enum RoomRulesEngine {
                 next.statusMessage = next.currentSeat == 0 ? "Geese's turn." : "Fox's turn."
             }
             return .success(next)
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return RoomWave2Engines.applyMove(move, to: next)
         }
     }
 
@@ -800,6 +822,8 @@ public enum RoomRulesEngine {
         let seq = snapshot.turnSequence + 1
 
         switch snapshot.gameID {
+        case .hnefatafl, .royalGameOfUr, .senet, .fanorona, .surakarta, .konane, .seega, .goNine, .dominoes, .yacht:
+            return RoomWave2Engines.pickAIMove(for: snapshot)
         case .snakesAndLadders:
             return RoomMove(seat: seat, diceRoll: Int.random(in: 1...6), sequence: seq)
 

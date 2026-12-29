@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: boardless_p2p_tabletop_platform
 plan_name: Boardless P2P Tabletop Platform (RoomBoard)
 name: Boardless P2P Tabletop Platform (RoomBoard)
-version: 1.2.0
+version: 1.3.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.2.0
-  detailed: 1.2.0
+  concise: 1.3.0
+  detailed: 1.3.0
   readme: 1.1.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
@@ -41,7 +41,8 @@ description: 'Percipience-compatible domain plan for RoomBoard (by Neutron Binar
   and Android (Nearby Connections) where multiple devices in the same room act as
   synchronized virtual boards for 22 copyright-safe, public-domain turn-by-turn games
   (the original 12 classics plus Hnefatafl, Royal Game of Ur, Senet, Fanorona, Surakarta,
-  Konane, Seega, Go 9x9/13x13, Double-Six Dominoes, and Yacht/Generala), complete
+  Konane, Seega, Go 9x9/13x13, Double-Six Dominoes, and Yacht; Generala is a distinct
+  variant and is not included), complete
   with Comfy Cloud 3D transparent assets, step-by-step rules, pieces & setup guides,
   win/loss scenarios, deduced strategies, AI bot fill-in, Pass & Play fallback, and
   comprehensive P2P privacy & liability disclaimers.

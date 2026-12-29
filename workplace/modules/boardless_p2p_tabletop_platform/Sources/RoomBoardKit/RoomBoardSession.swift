@@ -190,7 +190,7 @@ public final class RoomBoardSession: ObservableObject {
                 }
             }
 
-        case .chineseCheckers, .halma, .checkers, .foxAndGeese:
+        case .chineseCheckers, .halma, .checkers, .foxAndGeese, .hnefatafl, .fanorona, .surakarta, .konane:
             if let from = selectedCell {
                 if from == cell { selectedCell = nil; legalTargets = []; return }
                 if legalTargets.contains(cell) {
@@ -210,7 +210,37 @@ public final class RoomBoardSession: ObservableObject {
                 }
             }
 
-        case .snakesAndLadders, .dotsAndBoxes:
+        case .seega:
+            if (snapshot.extraData["placed"] ?? 0) < 24 {
+                submitMove(RoomMove(seat: snapshot.currentSeat, to: cell, sequence: snapshot.turnSequence + 1))
+            } else if let from = selectedCell {
+                if from == cell { selectedCell = nil; legalTargets = []; return }
+                if legalTargets.contains(cell) {
+                    submitMove(RoomMove(seat: snapshot.currentSeat, from: from, to: cell, sequence: snapshot.turnSequence + 1))
+                } else {
+                    let targets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                    if !targets.isEmpty {
+                        selectedCell = cell
+                        legalTargets = targets
+                    }
+                }
+            } else {
+                let targets = RoomRulesEngine.legalTargets(in: snapshot, from: cell)
+                if !targets.isEmpty {
+                    selectedCell = cell
+                    legalTargets = targets
+                }
+            }
+
+        case .royalGameOfUr, .senet:
+            if (snapshot.extraData["needsRoll"] ?? 1) == 0 {
+                submitMove(RoomMove(seat: snapshot.currentSeat, to: cell, sequence: snapshot.turnSequence + 1))
+            }
+
+        case .goNine:
+            submitMove(RoomMove(seat: snapshot.currentSeat, to: cell, sequence: snapshot.turnSequence + 1))
+
+        case .snakesAndLadders, .dotsAndBoxes, .dominoes, .yacht:
             break
         }
     }

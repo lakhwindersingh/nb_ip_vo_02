@@ -1,7 +1,7 @@
 ---
 plan_id: boardless_p2p_tabletop_platform
 name: Boardless P2P Tabletop Platform (RoomBoard)
-version: 1.2.0
+version: 1.3.0
 maturity:
   stage: SPECIFICATION
   implementation_status: in_progress
@@ -81,11 +81,11 @@ All 22 games are strictly **public-domain / traditional** mechanics with generic
 | 15 | **Senet** | 2P | 3×10 boustrophedon track (30 sq) | 5 pawns each, 4 throw-sticks (`1–5`), swap-captures, protected pairs, House of Water hazard |
 | 16 | **Fanorona** | 2P | 9×5 intersecting lattice (45 nodes) | 22 vs. 22 pieces; approach & withdrawal line captures with direction-change chains |
 | 17 | **Surakarta** | 2P | 6×6 grid + 4 corner circular loops | 12 vs. 12 pieces; 1-step movement, captures must traverse >= 1 corner loop |
-| 18 | **Konane (Hawaiian Checkers)** | 2P | 8×8 alternating stone grid | Remove 2 center stones to open; orthogonal chain-jumps; first with no jump loses |
-| 19 | **Seega** | 2P | 5×5 (or 7×7) grid | Phase 1: drop 2 pieces/turn (center vacant); Phase 2: orthogonal slide & custodian capture |
-| 20 | **Go (9×9 & 13×13 Weiqi)** | 2P | 9×9 / 13×13 intersections | Place stones, count group liberties, capture 0-liberty groups, Ko rule, area scoring |
+| 18 | **Konane (Hawaiian Checkers)** | 2P | 8×8 alternating stone grid | Black removes an eligible center/corner stone, White removes an adjacent stone; orthogonal straight jumps; no-jump player loses |
+| 19 | **Seega** | 2P | 5×5 grid | Phase 1: place 2 pieces/turn (center vacant); Phase 2: orthogonal slide and custodian captures |
+| 20 | **Go (9×9 & 13×13 Weiqi)** | 2P | 9×9 / 13×13 intersections | Tromp–Taylor-style area scoring, positional superko, legal suicide, and liberty capture |
 | 21 | **Double-Six Dominoes** | 2–4P | 28-tile Double-Six set + chain | Hidden handheld racks on phones + shared Center-Table chain; Block & All-Fives scoring |
-| 22 | **Yacht / Generala** | 2–6P | 5 dice + 12-category scorecard | 3 rolls/turn with hold toggles; fill 12 categories once each; highest total score wins |
+| 22 | **Yacht** (five-dice scorecard game) | 2–6P | 5 dice + 12-category scorecard | Up to 3 rolls/turn with hold toggles; fill 12 categories once each; highest total score wins. Generala is a distinct variant and is not included. |
 
 ## 4. Instructions to Play & Strategies (Per-Game Coach)
 Every game includes a structured **Rules & Coach** view matching Neutron Binary's standard layout:
@@ -129,160 +129,101 @@ Every build ships an in-app **Privacy Policy & Disclaimers** screen (and footer 
 4. **General Liability & Device Safety Disclaimer**:
    - Provided "as is" without warranties; Neutron Binary is not liable for interrupted local Wi-Fi/Bluetooth sessions, battery usage, or physical device handling during Pass & Play.
 
-## 7. Wave 2 Expansion Specifications (Games #13–#22): Boards, Pieces, Rules, Win/Loss & AI Engines
+## 7. Wave 2 Expansion Specifications (Games #13–#22): Boards, Pieces, Rules, Outcomes & AI
 
-### 7.1 Game #13 — Hnefatafl (Viking King's Table)
-- **Board & Setup**: 11×11 grid (`121` cells). The 4 corners `(0,0), (0,10), (10,0), (10,10)` and center `(5,5)` are **Restricted Throne Squares** (only the King may stop on them; any piece may pass over the empty center throne).
-- **Pieces**:
-  - **Seat 1 (Attackers, 24 pieces)**: Placed in T-formations on the 4 outer edges (`3,4,5,6,7` on rows/cols `0` and `10`, plus `(1,5), (5,1), (5,9), (9,5)`). Attackers move first.
-  - **Seat 2 (Defenders, 12 pieces + 1 King)**: King starts at `(5,5)` surrounded by 12 Defenders in a diamond (`dist <= 2` from center).
-- **Gameplay & Rules**:
-  - Every piece (including the King) slides orthogonally any number of empty squares (like a Chess Rook), without jumping.
-  - **Custodian Capture**: Moving orthogonally adjacent to an enemy piece such that the opposite orthogonal square holds a friendly piece (or an empty Restricted Corner/Center Throne) captures and removes that enemy piece.
-  - **King Capture**: In standard Copenhagen/Fetlar rules, the King is captured only when surrounded on all **4** orthogonal sides by Attackers (or 3 Attackers + the Center Throne); on an edge/corner-adjacent square, standard 2-side sandwich does *not* capture the King unless against the Throne.
-- **Win / Loss / Draw**:
-  - **Defenders Win**: King reaches any of the 4 corner Throne squares.
-  - **Attackers Win**: King is captured, or Defenders have zero legal moves.
-  - **Loss / Forfeit**: Exhausting 5 Coach Hints or repeating a 3-fold position as Attacker without progress.
-- **AI Opponent Engine (`HnefataflAI`)**:
-  - 2-ply alpha-beta search with side-aware evaluation: for Defenders, reward King Manhattan distance to nearest unobstructed corner + open escape corridors; for Attackers, reward King encirclement (number of adjacent orthogonals blocked) + material balance (`+10` per Defender, `+6` per Attacker).
+### 7.0 Shared contract and rule-profile status
+- **Scope**: Games #13–#22 are planned additions; they do not replace the original twelve games. The current `RoomGameID` and catalog still contain only those twelve, so do not describe Wave 2 as implemented until its catalog, engines, UI, and tests are shipped.
+- **Rule-profile language**: Implement the exact RoomBoard profile below. Traditional and ancient games often have multiple reconstructions or house-rule variants; the selected digital profile is not proof of a single historical ruleset. In particular, label Senet and the Royal Game of Ur as playable reconstructions. Do not call the Hnefatafl profile “the standard Copenhagen rules”: it borrows the 11×11 corner-escape setup but deliberately omits shieldwall capture, exit-fort victory, and encirclement victory.
+- **Coordinates and actions**: Grid coordinates are zero-based `(row, column)` unless a game explicitly numbers its track from `1`. A turn is one accepted player action; extra rolls/moves remain with that player and have their own action sequence. The rules engine is authoritative for legal actions, captures, phase changes, and terminal results. Invalid or stale actions must not mutate state.
+- **Randomness**: Dice and sticks are generated by the host from its system RNG, then the resulting face/count is broadcast with the accepted action sequence. Peers cannot submit their own authoritative roll. Inject a seeded RNG in tests so setups, rolls, and replay checks are reproducible.
+- **AI limits**: AI selects only from the same legal-action list exposed to players. Search/playout counts are fixed and bounded per move, tie-breaking is deterministic, and a legal fallback is used if a search budget expires. Describe these AIs as heuristics, not solved or optimal play; tests assert legality and budget bounds rather than strategy strength claims.
+- **Hint forfeit**: The five-hint limit is a RoomBoard product policy, not a traditional game rule. Count consumed hints per human seat; the fifth ends the match as a forfeit, with the remaining seat(s) or opposing side recorded as winner(s). It must not alter board contents or score, and the result model must represent multiple winners for free-for-all games.
+- **Research anchors**: The selected profiles are informed by [Copenhagen Hnefatafl rules](https://aagenielsen.dk/Copenhagen_Hnefatafl_11x11.pdf), a [modern Ur reconstruction](https://genjam.org/wp-content/uploads/2021/09/rules.pdf), the [Royal Albert Memorial Museum Senet guide](https://rammuseum.org.uk/wp-content/uploads/2022/05/Make-and-play-Senet.pdf), [Fanorona rules](https://www.edgepedia.org/fanorona), [Surakarta rules](https://www.mastersofgames.com/rules/surakarta-rules.htm), the [National Park Service Konane guide](https://www.nps.gov/puho/learn/historyculture/upload/Konane-Rules-508.pdf), [Seega rules](https://boardgamegeek.com/boardgame/11347/seega), [Tromp–Taylor Go rules](http://www-2.cs.cmu.edu/~wjh/go/tmp/rules/TrompTaylor.html), [All Fives rules](https://cookoutdominoes.com/learn/how-to-play-fives-dominoes), and [Yacht scoring](http://www.dice-play.com/Games/Yacht.htm). These references document rule choices; they do not establish that one modern profile is historically universal.
 
-### 7.2 Game #14 — Royal Game of Ur
-- **Board & Setup**: 20-square board arranged as a 3×4 entry block, 2-square central bridge, and 3×2 exit block:
-  - **Private Entry Lanes** (4 squares each, off-board start at `0`): Seat 1 & Seat 2 enter along separate outer lanes (`1–4`).
-  - **Shared Central War Lane** (8 squares, `5–12`): Both players advance down the shared middle spine.
-  - **Private Exit Lanes** (2 squares each, `13–14`, finish at `15`).
-  - **5 Rosette Squares**: Marked at positions `4` (private entry end), `8` (central war hub), and `14` (private exit end).
-- **Pieces & Randomizer**:
-  - **Pieces**: 7 distinct tokens per player (`boardCells` tracks `14` token positions `0..15`).
-  - **Dice**: 4 binary tetrahedral dice (each shows `0` or `1` marked tip; sum `0..4`, probabilities `1/16, 4/16, 6/16, 4/16, 1/16`).
-- **Gameplay & Rules**:
-  - Roll 4 dice. On `0`, turn passes immediately.
-  - Advance 1 token (from off-board `0` or on-board `1..14`) by exact dice value. Cannot land on own token.
-  - **Capture**: Landing on an opponent token in the shared war lane (`5–12`) sends that opponent token back to off-board `0`—**except** on the central Rosette (`8`), which is immune to capture.
-  - **Rosette Bonus**: Landing on any Rosette (`4, 8, 14`) grants an immediate bonus roll.
-  - **Exact Exit**: Reaching `15` requires an exact roll (`pos + roll == 15`).
-- **Win / Loss**:
-  - **Win**: First player to bear off all 7 tokens to `15`.
-  - **Loss**: Opponent bears off all 7 tokens first, or 5 Coach Hints used.
-- **AI Opponent Engine (`UrAI`)**:
-  - 1-ply expected-value + heuristic scorer: prioritize (1) landing on Rosette `8` or `4/14` (`+45`), (2) capturing an opponent in `5–12` (`+50 + opponentPos * 2`), (3) bearing off a token (`+40`), (4) deploying from reserve when war lane is clear, and penalize leaving a single token ahead of an enemy within `1..3` squares (`-18`).
+### 7.1 Game #13 — Hnefatafl (11×11 Corner-Escape Profile)
+- **Players & setup**: Two sides on an 11×11 board. Seat 1 has 24 attackers and moves first; Seat 2 has 12 defenders and one king. The king starts at `(5,5)`. Defenders occupy every other cell satisfying `abs(row - 5) + abs(column - 5) <= 2`. Attackers occupy `(0,c)` and `(10,c)` for `c = 3...7`, `(r,0)` and `(r,10)` for `r = 3...7`, plus `(1,5)`, `(5,1)`, `(5,9)`, and `(9,5)`.
+- **Board & movement**: The four corners and `(5,5)` are restricted squares: only the king may finish a move there. Every piece slides any positive number of unobstructed orthogonal cells and may not jump. Any piece may cross the empty throne; only the king may stop on it. The throne is hostile to attackers at all times and to defenders only while empty; corners are hostile to both sides.
+- **Captures**: A move captures each non-king enemy immediately sandwiched orthogonally between the moved side’s pieces or a hostile restricted square. A piece is not captured merely by moving between two enemies. The king may participate as a friendly capture partner. The king is captured on an interior cell when attackers occupy all four orthogonal neighbors; if it is adjacent to an empty throne, three attackers on its other neighbors suffice. The king cannot be captured on a board-edge cell.
+- **Outcome**: Defenders win when the king reaches a corner. A side with no legal move loses; attackers also win when the king is captured. Three repetitions of the same board plus side-to-move are a draw; a 200-ply no-capture limit is also a draw. This profile has no shieldwall, exit-fort, or encirclement rule.
+- **AI (`HnefataflAI`)**: Two-ply minimax under a fixed node-expansion budget; evaluate king escape routes, open lines, material, and immediate king-capture threats. Every candidate and reply must pass the shared legal-action validator.
+- **Coach tips**: Keep at least one escape corridor open for the king; use defender pieces to complete captures; attackers should contest corners before the king reaches the edge.
 
-### 7.3 Game #15 — Senet
-- **Board & Setup**: 3×10 grid (`30` squares numbered `1–30`) in a boustrophedon S-curve (Row 1: `1→10` L-to-R; Row 2: `20←11` R-to-L; Row 3: `21→30` L-to-R).
-  - Special squares: `15` (*House of Rebirth*), `26` (*House of Happiness* — mandatory stop or exact pass), `27` (*House of Water* — sends token back to `15` or nearest prior empty square), `28–30` (*Three Truths*, *Re-Atoum*, *Horus* — exact roll `3, 2, 1` to exit).
-- **Pieces & Randomizer**:
-  - **Pieces**: 5 tokens per player, placed alternating on squares `1–10` (Seat 1 on odd `1,3,5,7,9`, Seat 2 on even `2,4,6,8,10`).
-  - **Dice**: 4 flat binary throw-sticks (`1, 2, 3, 4` white sides up, or `0` white sides = `5`). Rolls of `1, 4, 5` grant a bonus roll.
-- **Gameplay & Rules**:
-  - Move 1 token forward by rolled count.
-  - **Protected Pairs & Blockades**: Two adjacent friendly tokens protect each other from swap-capture; three consecutive friendly tokens form an impassable blockade that opponents cannot jump over.
-  - **Swap Capture**: Landing on an unprotected single enemy token swaps its square with your token's origin square.
-  - **House of Water (`27`)**: Landing on `27` immediately returns the token to `15` (or the highest empty square below `15`).
-  - **No Legal Forward Move**: Must move backward if no forward move is legal; otherwise pass.
-- **Win / Loss**:
-  - **Win**: First player to exit all 5 tokens past square `30`.
-  - **Loss**: Opponent exits all 5 tokens first, or 5 Coach Hints used.
-- **AI Opponent Engine (`SenetAI`)**:
-  - Heuristic move evaluator: reward forming 2-piece pairs and 3-piece blockades (`+22`), swapping onto a forward enemy square (`+28`), landing on `26` safely (`+20`), exiting `28–30` (`+45`), and heavily penalize landing on `27` (`-60`) or breaking a blockade ahead of an enemy.
+### 7.2 Game #14 — Royal Game of Ur (Modern Playable Reconstruction)
+- **Players & setup**: Two players, seven tokens each. The physical board has 20 cells: a 3×4 block, a two-cell middle-row bridge, and a 3×2 block. Define and test mirrored per-player routes of 14 numbered spaces: private entry `1–4`, shared lane `5–12`, and private exit `13–14`; `0` means off-board and `15` means borne off. The shared space `8` and each player’s private spaces `4` and `14` are the five physical rosettes.
+- **Randomizer & move**: Roll four binary tetrahedral dice; count marked tips for `0–4` with probabilities `1/16, 4/16, 6/16, 4/16, 1/16`. A zero roll passes. Otherwise move one token by the exact count; entering from `0` lands on the route space equal to the roll. A token may not land on a friendly token. A move beyond `14` is legal only when it bears the token off exactly (`position + roll == 15`); overshoots and blocked moves are unavailable.
+- **Captures & bonus**: Only shared-lane spaces `5–12` can capture an opposing token, returning it to `0`; the shared rosette at `8` is safe and blocks an opposing token from landing there. Landing on any rosette grants another roll, including when a legal move lands on a private rosette. If no token can use a nonzero roll, the turn passes.
+- **Outcome & AI (`UrAI`)**: First player to bear off all seven tokens wins. Use a bounded one-ply heuristic for progress, safe rosettes, captures, and bearing off; deterministic tie-breaks are required. No AI score weights are contractual.
+- **Coach tips**: Plan moves toward safe rosettes; use the shared lane to capture only when it does not strand your own tokens; keep another token positioned to use the extra roll earned by a rosette.
 
-### 7.4 Game #16 — Fanorona
-- **Board & Setup**: 9×5 intersecting lattice (`45` nodes) with alternating strong intersections (orthogonal + diagonal lines) and weak intersections (orthogonal lines only).
-- **Pieces**: 22 Light pieces (Seat 1) and 22 Dark pieces (Seat 2) occupying all nodes except the exact center `(2,4)` which begins empty.
-- **Gameplay & Rules**:
-  - Slide 1 piece 1 step along any connected line to an adjacent empty node.
-  - **Approach & Withdrawal Captures**:
-    - *Approach*: Moving adjacent to an enemy piece in the same line direction captures that enemy piece **and all contiguous enemy pieces behind it** along that ray.
-    - *Withdrawal*: Moving directly away from an adjacent enemy piece along the same line captures that enemy piece **and all contiguous enemy pieces behind it** along that ray.
-    - If both Approach and Withdrawal are possible on the same move, the player chooses which ray to capture (never both).
-  - **Mandatory Capture & Chaining**: Captures are mandatory when available. After a capturing move, the same piece may continue chaining captures as long as each step changes direction and does not revisit a node used earlier in that turn.
-- **Win / Loss / Draw**:
-  - **Win**: Capture all 22 opponent pieces or leave opponent with no legal moves.
-  - **Loss**: All your pieces are captured, you are immobilized, or 5 Coach Hints used.
-  - **Draw**: 40 consecutive non-capture plies (or 1v1 mutual chase).
-- **AI Opponent Engine (`FanoronaAI`)**:
-  - Greedy + 2-ply minimax search over `(move, captureDirection)` pairs, prioritizing longest multi-capture chains, strong-intersection control (`(r+c)%2 == 0`), and avoiding self-setting multi-piece lines.
+### 7.3 Game #15 — Senet (Explicit Digital Reconstruction)
+- **Players & setup**: Two players with five tokens each on a 3×10 boustrophedon track numbered `1–30`: row 0 runs left-to-right `1–10`, row 1 right-to-left `11–20`, and row 2 left-to-right `21–30`. Seat 1 occupies `1,3,5,7,9`; Seat 2 occupies `2,4,6,8,10`. These are selected app rules, not a claim that the full ancient rules are known.
+- **Randomizer & movement**: Toss four binary sticks; the count of marked sides is `1–4`, and zero marked sides scores `5`. Rolls `1`, `4`, and `5` grant one bonus roll after a completed move. Move one token forward by the roll; a token may not land on a friendly token. An unprotected single opposing token is swapped to the mover’s origin. An opposing protected pair cannot be landed on or swapped, but may be passed; three consecutive opposing tokens form a blockade that cannot be crossed. No backward moves are allowed; if no move is legal, the turn passes.
+- **Special spaces & bearing off**: Space `15` is an ordinary track space and is the return target for the House of Water. Each token must land on `26` before it may pass beyond `26`; a move that jumps from below to above `26` before that token has visited it is illegal. The visit remains recorded if the token later returns to `15`. Landing on `27` sends the token to `15`, or to the highest vacant numbered space below `15` if `15` is occupied. From `28`, `29`, and `30`, only rolls `3`, `2`, and `1`, respectively, bear a token off; no overshoot is allowed. Other special-space naming is explanatory text, not an extra mechanic.
+- **Outcome & AI (`SenetAI`)**: First to bear off all five tokens wins. Three repetitions of board, active seat, and bonus-roll state are a draw; 200 plies without a token being borne off are also a draw. AI uses a bounded legal-move heuristic for progress, blocks, swaps, and the `27` penalty.
+- **Coach tips**: Build protected pairs without creating a blockade that traps your own pieces; plan to visit `26` before moving beyond it; avoid landing on `27` when a safe move is available.
+
+### 7.4 Game #16 — Fanorona (Fanoron-Tsivy)
+- **Players & setup**: Two players on 45 nodes arranged as five rows by nine columns. Every horizontal and vertical neighbor pair is connected; diagonal edges exist only at alternating strong intersections where `(row + column) % 2 == 0`. Seat 1 starts with rows `0–1` and row `2`, columns `0–3`; Seat 2 starts with rows `3–4` and row `2`, columns `5–8`. `(2,4)` is the only empty node. Each side has 22 pieces; Seat 1 moves first.
+- **Moves & captures**: Slide one piece along one graph edge to an empty node. If any capture is available, a capture is mandatory. An approach capture removes the contiguous enemy line immediately beyond the destination in the movement direction; a withdrawal capture removes the contiguous enemy line immediately behind the origin, opposite the movement direction. Stop each ray at the first empty node, friendly piece, or board edge. If both capture types are available, choose exactly one. After a capture, continuation with the same piece is optional; if continued, each step must capture, cannot revisit a landing node, and cannot use the same direction as the preceding capture step.
+- **Outcome & AI (`FanoronaAI`)**: Win by capturing all opposing pieces or leaving the opponent with no legal move. Three repeated board/side-to-move states or 100 non-capture plies draw. Use bounded search over legal move/capture-type pairs with a fixed node budget; do not describe a greedy heuristic as perfect play.
+- **Coach tips**: Compare approach and withdrawal before committing; keep a route for optional capture continuation; protect strong intersections that offer multiple escape edges.
 
 ### 7.5 Game #17 — Surakarta
-- **Board & Setup**: 6×6 grid (`36` intersections) augmented by **4 circular corner-loop tracks** connecting row/column `1` and row/column `2` around each corner (`8` outer loop arcs total).
-- **Pieces**: 12 Crimson pieces (rows `0–1`) and 12 Cobalt pieces (rows `4–5`), leaving center rows `2–3` empty.
-- **Gameplay & Rules**:
-  - **Non-Capturing Move**: Slide 1 piece 1 step in any of the 8 directions (orthogonal or diagonal) to an empty adjacent cell.
-  - **Loop Capture**: Slide a piece orthogonally along a row/column into one of the 4 corner circular loops, travel around **at least one** corner loop (can traverse multiple loops continuously over empty cells), and land directly on the first enemy piece encountered—removing it. Capturing pieces cannot jump over any piece before hitting the target.
-- **Win / Loss / Draw**:
-  - **Win**: Capture all 12 opponent pieces, or hold strictly more pieces if 30 non-capture plies elapse.
-  - **Loss**: Lose all 12 pieces, have fewer pieces at 30-ply timeout, or 5 Coach Hints used.
-  - **Draw**: Equal piece counts at 30 non-capture plies.
-- **AI Opponent Engine (`SurakartaAI`)**:
-  - Precomputed loop-ray table (`SurakartaLoopGeometry`) for O(1) capture-ray lookup + 2-ply alpha-beta search scoring material (`+100` per piece), inner-loop lane occupation (`r/c in {1,2,3,4}`), and immediate counter-capture exposure.
+- **Players & setup**: Two players on a 6×6 intersection grid with 12 pieces each. Seat 1 occupies rows `0–1`; Seat 2 occupies rows `4–5`; rows `2–3` start empty. Seat 1 moves first. The board graph must explicitly enumerate all orthogonal grid edges and the eight corner-loop arcs (two concentric loop arcs at each corner); prose descriptions alone are not a sufficient geometry contract.
+- **Moves & captures**: A quiet move goes to any adjacent empty intersection, including diagonals, and never captures. A capture follows only orthogonal grid edges and loop arcs; it must traverse at least one complete corner loop before landing on an enemy. Every visited intersection must be empty until the target; no piece may be jumped, and a friendly piece blocks the route. A capture may not end at an empty point or capture by a straight, non-loop route. Define the directed loop-edge table once and use it for drawing, legal-target generation, and move validation.
+- **Outcome & AI (`SurakartaAI`)**: Capture all opposing pieces to win; a player with no legal move loses. Three repeated board/side-to-move states or 100 non-capture plies draw; do not infer a material win from an arbitrary timeout. Use a bounded search with mobility, legal loop captures, and immediate exposure features; precompute loop rays only from the canonical edge table.
+- **Coach tips**: Keep more than one loop route open; use quiet diagonal moves to leave threatened capture lanes; check every loop path for an intervening piece before moving.
 
-### 7.6 Game #18 — Konane (Hawaiian Checkers)
-- **Board & Setup**: 8×8 grid (`64` cells; 6×6 optional) filled with alternating Black and White stones (`(r+c)%2 == 0` Black, `1` White).
-- **Gameplay & Rules**:
-  - **Opening Removal**: Seat 1 (Black) removes 1 Black stone from center `(3,3)/(4,4)` or a corner; Seat 2 (White) removes 1 orthogonally adjacent White stone.
-  - **Turn Flow**: Every turn **must** be an orthogonal jump over an adjacent enemy stone into an empty square beyond, removing the jumped stone.
-  - **Multi-Jump**: The jumping stone may continue jumping orthogonally in the same direction (or changing orthogonal direction in variant mode; standard Konane maintains straight-line orthogonal chain jumps).
-- **Win / Loss**:
-  - **Win**: Last player able to execute a legal jump wins (opponent has zero legal jumps).
-  - **Loss**: No legal jump available on your turn, or 5 Coach Hints used.
-- **AI Opponent Engine (`KonaneAI`)**:
-  - 3-ply minimax with mobility-difference heuristic (`myLegalJumps - opponentLegalJumps`), strongly favoring moves that preserve future jump pairs while isolating opponent stones.
+### 7.6 Game #18 — Kōnane (Konane)
+- **Players & setup**: Two players on an 8×8 board filled with alternating Black and White stones. Seat 1 (Black) removes one of its stones from a central cell or corner that actually contains a Black stone; Seat 2 removes one of its own stones from an orthogonally adjacent cell. Seat 1 then takes the first jump. These opening cells are the RoomBoard profile; a 6×6 board is out of Wave 2 scope until separately specified.
+- **Moves**: There are no quiet moves. A move jumps one piece orthogonally over an adjacent enemy stone into the empty cell immediately beyond and removes the jumped stone. In a multi-jump turn, the same piece may continue in the same straight direction; changing direction is illegal. The player may stop after any legal jump, so continuation is optional. Only the opening-removal phase may remove one of the mover’s own stones.
+- **Outcome & AI (`KonaneAI`)**: The player with no legal jump on their turn loses; otherwise the last player able to jump wins. The game is finite because every jump removes a stone. AI uses a fixed node-expansion budget and maximum depth with legal-move generation shared with the engine.
+- **Coach tips**: Preserve stones that can create future straight jumps; avoid leaving an opponent a long chain; use removals to create a jump lane without opening one for the other side.
 
-### 7.7 Game #19 — Seega
-- **Board & Setup**: 5×5 grid (`25` cells; 7×7 option) starting completely empty with the center square `(2,2)` marked as a **Safe Sanctuary**.
-- **Pieces**: 12 Gold pieces (Seat 1) and 12 Sapphire pieces (Seat 2) in reserve.
-- **Gameplay & Rules**:
-  - **Phase 1 (Placement)**: Players alternate placing **2 pieces per turn** onto any empty non-center squares until all 24 pieces are placed (leaving only `(2,2)` empty).
-  - **Phase 2 (Movement & Capture)**: Seat 2 moves first. Slide 1 piece 1 square orthogonally into an empty cell. Sandwiching an enemy piece orthogonally between two friendly pieces captures it (pieces on `(2,2)` are immune). Capturing grants a bonus move with the same piece if another capture exists.
-  - **Pass / Barrier Rule**: If a player has no legal move, their turn passes and the opponent must move to open a path if possible.
-- **Win / Loss / Draw**:
-  - **Win**: Reduce opponent to 1 piece (unable to form a sandwich) or capture all opponent pieces.
-  - **Loss**: Reduced to <= 1 piece, or 5 Coach Hints used.
-  - **Draw**: 30 consecutive non-capture plies.
-- **AI Opponent Engine (`SeegaAI`)**:
-  - Phase 1: prioritize symmetric flanking pairs around `(2,2)` and blocking opponent 2-way sandwich anchors; Phase 2: 2-ply alpha-beta favoring immediate captures, center-sanctuary access, and avoiding 1-step sandwich traps.
+### 7.7 Game #19 — Seega (5×5 Profile)
+- **Players & setup**: Two players, 12 pieces each, on an initially empty 5×5 board. The center `(2,2)` cannot receive a placement and remains empty through the placement phase. Players alternate placing exactly two pieces per turn on empty non-center cells; Seat 1 starts, so Seat 2 places the final pair and takes the first movement turn. A 7×7 board is not part of this release; it requires its own piece-count and setup specification.
+- **Movement & capture**: In the movement phase, slide one piece exactly one orthogonal cell into an empty cell. After the move, capture every enemy piece orthogonally sandwiched between the moved piece’s side and another friendly piece; all qualifying directions are resolved simultaneously. The center is immune as a target but may serve as a capturing friendly endpoint. If a move captures, the same piece must continue with another capturing move while one exists; it may not make a non-capturing continuation. If no legal move exists, the player passes; two consecutive passes end the game.
+- **Outcome & AI (`SeegaAI`)**: Capture all opposing pieces to win. If two consecutive passes occur, the side with more pieces wins and equal counts draw. Three repeated board/phase/side states or 100 non-capture movement plies draw. AI uses bounded placement-phase scoring and bounded legal-move search during movement; every capture chain has a strict cap no greater than the number of opposing pieces present at chain start.
+- **Coach tips**: Use placement to prepare multiple capture lines; occupy the center during movement when it improves access because it is safe; avoid exposing a piece between opposing anchors.
 
-### 7.8 Game #20 — Go (9×9 & 13×13 Weiqi)
-- **Board & Setup**: 9×9 intersection grid (`81` points; 13×13 option for iPad/Pro) with marked Star Points (*hoshi*), starting empty. Black (Seat 1) plays first; White (Seat 2) receives `6.5` komi points.
-- **Pieces**: Unlimited Black and White stones.
-- **Gameplay & Rules**:
-  - Place 1 stone on any empty intersection, or tap **Pass**.
-  - **Liberties & Capture**: Connected orthogonal groups share liberties (adjacent empty intersections). Playing a stone that reduces an adjacent opponent group to 0 liberties captures and removes that group.
-  - **Suicide & Ko Rules**: Self-capture (0 liberties without capturing an enemy group) is illegal. **Simple Ko** forbids immediately recreating the exact board state from 1 ply earlier.
-  - **Game End**: Two consecutive passes end the match.
-- **Win / Loss**:
-  - **Win**: Higher Tromp-Taylor **area score** (`stones on board + surrounded empty territory`, plus `6.5` komi for White).
-  - **Loss**: Lower area score at match end, resignation, or 5 Coach Hints used.
-- **AI Opponent Engine (`GoAI`)**:
-  - Fast Monte-Carlo Tree Search (MCTS with 120–250 lightweight random/atari-biased playouts) + tactical patterns (Atari escape/capture, 3rd/4th-line opening star points, eye preservation).
+### 7.8 Game #20 — Go (Tromp–Taylor Mechanics with Selected 7.5 Komi)
+- **Players & setup**: Two players; 9×9 is the default board and 13×13 is the larger option. Black (Seat 1) moves first; White receives `7.5` komi. Mark the standard star points appropriate to each size. This profile is Tromp–Taylor area scoring, not Japanese territory scoring.
+- **Moves & capture**: Place one stone on an empty intersection or pass. Groups connect orthogonally and share liberties. After placement, remove every adjacent opponent group with no liberties; then remove the played side’s group if it has no liberties (suicide is legal in this profile). Reject a stone placement if it recreates any prior board position (positional superko); passing is always legal. Two consecutive passes end the game.
+- **Scoring & outcome**: Score current stones plus empty regions bordered exclusively by one color; neutral regions touching both colors score neither side. White adds `7.5`. No dead-stone negotiation or post-game manual edit is required. Higher score wins; equal scores draw. The five-hint product forfeit remains separate from the Go score.
+- **AI (`GoAI`)**: Use bounded MCTS with a fixed maximum of 250 playouts per move and a rollout cap of twice the board-point count; evaluate a rollout at the cap. Add tactical capture/escape features. Seed simulations for reproducible tests; stop at fixed budgets, not an unbounded loop or platform-dependent “until stable” condition. This is a small-board opponent, not a Go-solving claim.
+- **Coach tips**: Connect groups to preserve liberties; capture adjacent groups only after checking all shared liberties; use passes only when no useful legal play remains.
 
-### 7.9 Game #21 — Double-Six Dominoes (Block & All Fives)
-- **Board & Setup**: 28-tile Double-Six domino set (`0–0` through `6–6`). For 2–4 players, each seat is dealt 7 tiles (2P) or 5 tiles (3–4P); remaining tiles form the face-down **Boneyard**.
-- **Center-Table + Handheld Privacy**:
-  - On P2P rooms, each player's iPhone displays **only their own private rack**; the Center-Table iPad (and shared canvas) displays only the open **Domino Chain** and remaining tile/boneyard counts. In Pass & Play, `passCurtainSeat` hides racks between turns.
-- **Gameplay & Rules**:
-  - Highest double (or `6–6`) opens. Players match either open end of the chain with a tile sharing that pip value (doubles sit perpendicular).
-  - **Draw / Pass**: If unable to play, draw from the Boneyard (in All Fives / Draw mode) until playable or Boneyard is empty, then pass.
-  - **All Fives Scoring**: Whenever the sum of the open chain ends is a multiple of `5`, the active player scores that sum immediately.
-- **Win / Loss / Draw**:
-  - **Win**: First player to empty their rack ("Domino!") collects remaining opponent pips (Block) or reaches target `100` points (All Fives); if all players are blocked, lowest remaining pip total wins.
-  - **Loss**: Opponent empties rack first or finishes with lower pip count / higher All-Fives score.
-  - **Draw**: Identical lowest pip totals on a blocked board.
-- **AI Opponent Engine (`DominoAI`)**:
-  - Expected-value heuristic: play high-pip doubles early to avoid getting stuck, maximize `sum % 5 == 0` in All Fives, and track played suits (`0..6`) to steer open ends toward pips held in the AI's own rack and away from opponent passes.
+### 7.9 Game #21 — Double-Six Dominoes (Separate Block and All Fives Modes)
+- **Players & deal**: Two to four players use the 28 distinct tiles `0–0` through `6–6`. Deal seven tiles each for two players and five each for three or four; the rest are out of play in Block mode and form the hidden boneyard in All Fives mode. On the first hand, the holder of the highest double opens; if no hand contains a double, the holder of the highest pip-sum tile opens. Ties resolve by the room’s fixed seat order. Later hands are led by the previous hand winner, or by the next seat after the prior leader when the hand tied; that leader may open with any tile. The first tile establishes a linear chain; no spinner branches are used in this profile.
+- **Common play**: The first tile of a hand has no matching-end requirement. Afterwards, in seat order, place a tile matching one open chain end and orient it so the matching value touches that end. A double is crosswise for presentation only and does not create extra branches. A player with no legal tile passes in Block mode. In All Fives mode, draw until a tile can be played or the boneyard is empty, then pass. The hand ends when a player empties their rack or every player passes with no drawable tiles.
+- **Block mode scoring**: A player who empties their rack wins the hand and scores the sum of all opponents’ remaining pips. If blocked, the player with the lowest pip total wins and scores `max(0, sum(opponents’ pips) - own pips)`; tied lowest totals score no points. Check the `100`-point target immediately after each hand payout; a tied hand starts another deal.
+- **All Fives mode scoring**: After each tile placement, sum the two exposed chain-end values; if the sum is a multiple of five, award that full sum to the active player. There is no separate end-of-hand pip bonus. A player reaching at least 100 cumulative points wins immediately. Otherwise, when a hand ends, retain all All Fives points already earned; a blocked hand adds no block-count score and starts another deal.
+- **Private information & network contract**: The host retains the complete tile allocation and draw order. A peer receives the public chain, current seat, score, and remaining-tile count plus only that peer’s separately addressed private-rack payload. Never broadcast other racks, the boneyard order, a full-state digest, or any hash of hidden values to every peer; a low-entropy hand hash is guessable. Use a host-only full-state digest and a peer-visible digest over public state only; keep private-rack payloads separately addressed and out of the public digest. Pass-and-Play must hide the previous rack before revealing the next seat’s rack.
+- **AI (`DominoAI`)**: Select only legal placements/draw/pass actions. Use bounded evaluation of pip exposure, endpoint flexibility, and immediate All Fives scoring; do not infer unseen opponent racks from public state.
+- **Coach tips**: Count high-pip tiles before choosing an end; steer the open ends toward values you can play; in All Fives, compare the immediate multiple-of-five score with the opponent’s likely reply.
 
-### 7.10 Game #22 — Yacht / Generala (5-Dice Category Scorer)
-- **Board & Setup**: Shared 12-category scorecard per seat (`Ones`–`Sixes`, `Choice`, `Four of a Kind`, `Full House`, `Little Straight 1–5`, `Big Straight 2–6`, `Yacht 5-of-a-kind`).
-- **Pieces & Randomizer**: 5 six-sided ivory dice (`InGame_RoomDice`) with per-die **Hold/Unlock** toggles.
-- **Gameplay & Rules**:
-  - On each of 12 rounds, roll all 5 dice, then take up to **2 optional rerolls** holding any subset of dice.
-  - After rolling (up to 3 rolls), tap 1 unused category on your scorecard to lock in its score (entering `0` if the dice do not qualify).
-- **Win / Loss / Draw**:
-  - **Win**: Highest total score across all 12 categories after Round 12.
-  - **Loss**: Lower total score than any rival seat, or 5 Coach Hints used.
-  - **Draw**: Equal highest total scores.
-- **AI Opponent Engine (`YachtAI`)**:
-  - Exact expected-value hold selector over all `2^5 = 32` hold masks: evaluates immediate category scores vs. 1-step/2-step reroll probabilities for remaining open categories (e.g., holding 4-to-a-Straight or 3-of-a-kind toward Full House / Yacht).
+### 7.10 Game #22 — Yacht (Five-Dice Scorecard; not Generala)
+- **Players & setup**: Two to six seats, each with a separate 12-category scorecard. This entry implements Yacht only; Generala has distinct scoring conventions and is not an alias or hidden mode. Each player takes one turn per category, in seat order, until all 12 categories are filled.
+- **Turn flow**: Roll five six-sided dice. The player may stop and score after any roll, or take at most two rerolls, holding any subset of dice between rolls. Each die can be toggled held/unheld; unheld dice are rerolled. Choose one unused category after the final roll and record its score, including zero when it does not qualify. No bonus-roll or Yacht-bonus rule applies.
+- **Exact category scoring**:
+
+| Category | Score |
+|---|---|
+| Ones–Sixes | Sum of dice showing that face |
+| Choice | Sum of all five dice |
+| Four of a Kind | Sum of four matching dice when at least four match |
+| Full House | Sum of all dice for exactly a three-of-a-kind plus a different pair |
+| Little Straight | `1,2,3,4,5` scores 30 |
+| Big Straight | `2,3,4,5,6` scores 30 |
+| Yacht | Five matching dice score 50 |
+
+- **Outcome & AI (`YachtAI`)**: After all seats fill all categories, highest total wins and tied highest totals are joint wins. The host generates and broadcasts dice results. AI evaluates all 32 hold masks using cached, bounded outcome distributions for the remaining rolls and open categories; tests verify scores, reroll limits, deterministic tie-breaking, and the fixed computation budget.
+- **Coach tips**: Match rerolls to categories that remain open; preserve useful pairs or runs rather than rerolling every die; take a zero in a low-value category when it protects a strong combination for a better one.
+
+### 7.11 Wave 2 Acceptance Tests
+- For every game, validate the exact initial piece/seat/phase counts, deterministic seeded setup, legal opening action, rejected malformed/out-of-range/wrong-seat actions, unchanged state after rejection, and terminal-state input blocking.
+- Add rule-specific positive and negative tests: Hnefatafl restricted-square passage/landing and king capture; Ur zero roll, safe shared rosette, capture, and exact bear-off; Senet protected pair, blockade, House of Water fallback, mandatory visit to `26`, and exact exits; Fanorona both capture rays, simultaneous-choice rule, optional chain, and no repeated node/direction; Surakarta diagonal quiet move, blocked loop path, and rejection of capture without a complete loop; Konane eligible-color center/corner opening, orthogonal-only jump, straight optional chain, and no-move loss; Seega placement count/center vacancy, simultaneous capture, center immunity, forced capture continuation, and two-pass result; Go capture, legal suicide, positional-superko rejection, two passes, and area/komi totals; Dominoes mode-separated deals/scoring, pass/draw/end conditions, and per-seat rack privacy; Yacht category truth table, zero score, hold/re-roll behavior, and final tie handling.
+- Validate AI against generated legal actions and fixed search budgets for every catalog entry. Use deterministic seeds and avoid wall-clock-only assertions; test public peer projections separately from host-only and seat-private state.
 
 ---
 
@@ -296,12 +237,12 @@ Every build ships an in-app **Privacy Policy & Disclaimers** screen (and footer 
    - Add `hnefataflThrones`, `urTrackCoords`/`urRosettes`, `senetSpecialSquares`, `fanoronaAdjacency` (45-node strong/weak edges), `surakartaCornerLoops`, `goHoshiCoords`, and `dominoDoubleSixSet`.
 3. **Deterministic Turn Engine & AI (`RoomBoardKit/RoomGameEngine.swift`)**:
    - Extend `initialSnapshot`, `legalTargets`, `applyMove`, `isValidSnapshot`, and `pickAIMove` for all 10 games.
-   - Ensure `RoomBoardSnapshot.stateHash` covers `extraData`, private hands (`dominoes` racks hashed on host, masked for non-owning peers on P2P wire), dice/hold masks (`yacht`), and Ko-hash (`goNine`).
+   - Maintain a host-only full-state digest over `extraData`, hidden Dominoes racks/draw order, dice/hold masks (`yacht`), and Go repetition history (`goNine`). Never transmit that digest or its hidden inputs to peers; compute a separate peer-visible digest over public state only and send each private rack in a separately addressed payload.
 4. **3D Tabletop Boards & Controls (`RoomBoardUI/RoomBoardBoardsView.swift`, `RoomBoardViews.swift`)**:
    - Implement SwiftUI board views for `#13–#22` using the shared `RoomBoardCanvasView` 3D beveled frame, Comfy Cloud textures (`BoardTex_Beechwood`, `BoardTex_SlateMarble`, `BoardTex_MidnightFelt`), carved inlaid lines, and `[safe: idx]` bounds guards.
    - Generate 10 uniform `Tile_<id>.imageset` icons + any specialized piece tokens (e.g., `InGame_VikingKing`, `InGame_UrRosette`, `InGame_DominoTile`) via Comfy Cloud into `App/Assets.xcassets/`.
 5. **Regression Tests (`Tests/RoomBoardTests/RoomBoardTests.swift`)**:
-   - Update catalog count assertions (`allGames.count == 22`), verify deterministic hashing, multi-turn AI play at `minPlayers` and `maxPlayers`, illegal-move rejection, and special-rule invariants (Hnefatafl corner win & 4-side King capture, Ur Rosette bonus & immunity, Senet House of Water, Fanorona approach/withdrawal, Surakarta loop capture, Go Ko & 0-liberty capture, Dominoes rack privacy, Yacht 12-round completion).
+   - Update catalog count assertions (`allGames.count == 22`), verify deterministic hashing, multi-turn AI play at `minPlayers` and `maxPlayers`, illegal-move rejection, and the rule-specific acceptance cases in §7.11 (including Hnefatafl restricted squares, Ur exact bear-off, Senet `26` visit state, Fanorona capture chains, Surakarta loop paths, Konane jump chains, Seega phases, Go positional superko/suicide/scoring, Dominoes private projections, and Yacht category scoring).
 
 ### 8.2 In-App Play Documentation Standard (Post-Implementation)
 Every newly implemented game **must** ship complete, user-facing documentation inside the **Rules & Coach** tab (`RoomBoardRulesView` in `RoomBoardViews.swift`) before being marked done:

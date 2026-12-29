@@ -304,7 +304,10 @@ public struct RoomBoardRootView: View {
     private var needsDiceRoll: Bool {
         session.gameID == .snakesAndLadders ||
             (session.gameID == .ludo && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
-            (session.gameID == .backgammon && (session.snapshot.extraData["needsRoll"] ?? 1) == 1)
+            (session.gameID == .backgammon && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
+            (session.gameID == .royalGameOfUr && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
+            (session.gameID == .senet && (session.snapshot.extraData["needsRoll"] ?? 1) == 1) ||
+            (session.gameID == .yacht && (session.snapshot.extraData["rollsUsed"] ?? 0) < 3)
     }
 
     private var actionBar: some View {

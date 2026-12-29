@@ -1,7 +1,7 @@
 ---
 plan_id: boardless_p2p_tabletop_platform
 name: Boardless P2P Tabletop Platform (RoomBoard)
-version: 1.2.0
+version: 1.3.0
 maturity:
   stage: SPECIFICATION
   implementation_status: in_progress
@@ -61,10 +61,10 @@ Deliver **RoomBoard** (by **Neutron Binary**), a zero-server, near-field peer-to
 16. **Fanorona** (Madagascar, 17th c.) — 2P 9×5 intersecting approach/withdrawal line-capture war game.
 17. **Surakarta** (Java, Indonesia) — 2P 6×6 board with 4 circular corner-loop capture tracks.
 18. **Konane (Hawaiian Checkers)** (Ancient Hawaii) — 2P 8×8 orthogonal chain-jump elimination.
-19. **Seega** (Ancient Egypt / Nubia) — 2P 5×5 / 7×7 two-phase drop-then-custodian-sandwich capture.
-20. **Go (9×9 & 13×13 Weiqi)** (Ancient China) — 2P territory, liberty capture, Ko rule & area scoring.
-21. **Double-Six Dominoes (Block & All Fives)** (Public Domain) — 2–4P hidden handheld tile racks + shared Center-Table chain.
-22. **Yacht / Generala** (Public Domain, 1938) — 2–6P 5-dice hold-and-reroll 12-category party scorer.
+19. **Seega** (Ancient Egypt / Nubia) — 2P 5×5 two-phase drop-then-custodian-sandwich capture.
+20. **Go (9×9 & 13×13 Weiqi)** (Ancient China) — 2P Tromp–Taylor-style area scoring, positional superko, and liberty capture.
+21. **Double-Six Dominoes** — 2–4P hidden handheld tile racks with separate Block and All Fives scoring modes.
+22. **Yacht** — 2–6P five-dice hold-and-reroll scorecard game; Generala is a distinct variant and is not included.
 
 ## Core Architecture
 - **Near P2P Transport (`RoomP2PService`)**: Host-authoritative turn ledger with deterministic state hash, automatic seat assignment, reconnect/resync snapshot, and zero backend servers.

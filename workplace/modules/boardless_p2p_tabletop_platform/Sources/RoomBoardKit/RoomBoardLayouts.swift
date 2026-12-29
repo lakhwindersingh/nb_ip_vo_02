@@ -163,4 +163,57 @@ public enum RoomBoardLayouts {
         }
         return res
     }
+
+    // MARK: - 7. Hnefatafl (11x11 Viking King's Table)
+    public static let hnefataflCorners: Set<Int> = [0, 10, 110, 120]
+    public static let hnefataflCenter: Int = 60
+    public static let hnefataflThrones: Set<Int> = [0, 10, 60, 110, 120]
+
+    // MARK: - 8. Royal Game of Ur (1..14 progress track; 5..12 shared war spine)
+    public static let urRosettes: Set<Int> = [4, 8, 14]
+
+    // MARK: - 9. Senet (1..30 track; special squares)
+    public static let senetRebirth = 15
+    public static let senetHappiness = 26
+    public static let senetWater = 27
+
+    // MARK: - 10. Fanorona (9x5 = 45 nodes)
+    public static func fanoronaNeighbors(of idx: Int) -> [Int] {
+        let r = idx / 9
+        let c = idx % 9
+        guard r >= 0 && r < 5 && c >= 0 && c < 9 else { return [] }
+        let allowDiag = ((r + c) % 2 == 0)
+        var res: [Int] = []
+        for dr in -1...1 {
+            for dc in -1...1 {
+                if dr == 0 && dc == 0 { continue }
+                if !allowDiag && dr != 0 && dc != 0 { continue }
+                let nr = r + dr, nc = c + dc
+                if nr >= 0 && nr < 5 && nc >= 0 && nc < 9 {
+                    res.append(nr * 9 + nc)
+                }
+            }
+        }
+        return res
+    }
+
+    // MARK: - 11. Go 9x9 Star Points (Hoshi)
+    public static let goNineHoshi: Set<Int> = [20, 24, 40, 56, 60]
+
+    // MARK: - 12. Double-Six Dominoes (28 tiles: 0-0 .. 6-6)
+    public static let dominoDoubleSixTiles: [(Int, Int)] = {
+        var tiles: [(Int, Int)] = []
+        for a in 0...6 {
+            for b in a...6 {
+                tiles.append((a, b))
+            }
+        }
+        return tiles
+    }()
+
+    // MARK: - 13. Yacht 12 Categories
+    public static let yachtCategoryNames: [String] = [
+        "Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
+        "Choice", "4 of a Kind", "Full House", "Little Straight", "Big Straight", "Yacht"
+    ]
 }

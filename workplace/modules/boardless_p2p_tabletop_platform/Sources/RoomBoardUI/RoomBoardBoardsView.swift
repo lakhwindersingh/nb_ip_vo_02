@@ -133,6 +133,26 @@ public struct RoomBoardCanvasView: View {
                 BackgammonBoardView(session: session)
             case .foxAndGeese:
                 FoxAndGeeseBoardView(session: session)
+            case .hnefatafl:
+                HnefataflBoardView(session: session)
+            case .royalGameOfUr:
+                RoyalGameOfUrBoardView(session: session)
+            case .senet:
+                SenetBoardView(session: session)
+            case .fanorona:
+                FanoronaBoardView(session: session)
+            case .surakarta:
+                SurakartaBoardView(session: session)
+            case .konane:
+                KonaneBoardView(session: session)
+            case .seega:
+                SeegaBoardView(session: session)
+            case .goNine:
+                GoNineBoardView(session: session)
+            case .dominoes:
+                DominoesBoardView(session: session)
+            case .yacht:
+                YachtBoardView(session: session)
             }
         }
         .id(session.snapshot.gameID)

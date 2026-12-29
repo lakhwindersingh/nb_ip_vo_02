@@ -1,0 +1,125 @@
+{
+  "provider": "Comfy Cloud",
+  "model": "FLUX.2 Klein 4B",
+  "workflow_url": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+  "resolution": {
+    "width": 1344,
+    "height": 768
+  },
+  "shared_style_prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark.",
+  "negative_prompt": "text, letters, numerals, labels, logos, watermark, people, hands, extra objects, duplicate boards, cropped subject, warped geometry, incorrect perspective, flat cartoon illustration, low resolution, blurry detail, bright white background, neon colors, magenta reflections, purple tint, harsh shadows",
+  "banners": {
+    "roomboard": {
+      "status": "integrated",
+      "job_id": "c7de9dcb-5a63-4092-91bd-aa0e3e4d513a",
+      "seed": 2812291001,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A refined wooden tabletop strategy board with clean gold grid lines and two distinct ivory and garnet playing tokens.",
+      "asset_path": "workplace/modules/boardless_p2p_tabletop_platform/App/Assets.xcassets/RoomBoardHeroBanner.imageset/RoomBoardHeroBanner.png",
+      "sha256": "48fb1e26c61f3771c6677e4a495c1c57a00ad2d0cc0515bdb64b03ffe11944e7",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    },
+    "lexiconforge": {
+      "status": "integrated",
+      "job_id": "f5931fdb-aeb8-453e-bbdf-852696d83b12",
+      "seed": 2812291002,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. An ivory crossword tile board with precise recessed squares, a few dark inlay blocks, and one small antique-gold letterless clue medallion.",
+      "asset_path": "workplace/modules/crossword_and_word_hunt_platform/App/Assets.xcassets/LexiconForgeHeroBanner.imageset/LexiconForgeHeroBanner.png",
+      "sha256": "672ac0782160244b362ba669a3979d0f231f94c0ea98d28f8e04a8c146ff2a40",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    },
+    "chakrapatra": {
+      "status": "integrated",
+      "job_id": "143198e7-7b2d-4f0b-b02f-040a8b5a276e",
+      "seed": 2812291003,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A small fan of circular Indian Ganjifa cards around an ornate navy-and-gold sun medallion; card faces carry only abstract ornamental motifs, no readable marks.",
+      "asset_path": "workplace/modules/indian_card_games_platform/App/Assets.xcassets/ChakraPatraHeroBanner.imageset/ChakraPatraHeroBanner.png",
+      "sha256": "6112df4640b18c89949e8b19d8ca9a3913dad4c3fa4d4252283a9ac920537f9c",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    },
+    "pasacowrie": {
+      "status": "integrated",
+      "job_id": "871927cd-c831-4e99-96b0-0c90936dfcce",
+      "seed": 2812291004,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A four-arm Indian race board meeting at a central square, engraved navy and gold pathways, with a few small cowrie shells and seat-distinct pawns.",
+      "asset_path": "workplace/modules/indian_games_platform/App/Assets.xcassets/PasaCowrieHeroBanner.imageset/PasaCowrieHeroBanner.png",
+      "sha256": "740c9fbf876ba1509a3e3189fa10bcc94034656c983964d89beb58d2c7a36c37",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    },
+    "dokus": {
+      "status": "integrated",
+      "job_id": "f44d1967-5f5e-4d09-9362-cefc70627b70",
+      "seed": 2812291005,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A precise ivory logic-puzzle grid mounted on a dark navy base, with a few raised gold markers and no written digits or symbols.",
+      "asset_path": "workplace/modules/ios_puzzle_platform/App/Assets.xcassets/DokusHeroBanner.imageset/DokusHeroBanner.png",
+      "sha256": "01a44c9c1cf8c6f6e78b48a94c221345382eb05203695008c1412baca6aa1536",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    },
+    "mazeshift": {
+      "status": "integrated",
+      "job_id": "69b81465-dd0e-4ace-bd97-c468521e409e",
+      "seed": 2812291006,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A layered dark-stone maze board with an elegant winding gold path leading toward one warm amber light at its center.",
+      "asset_path": "workplace/modules/progressive_maze_games_platform/App/Assets.xcassets/MazeShiftHeroBanner.imageset/MazeShiftHeroBanner.png",
+      "sha256": "7714e452a56ad8bdae3d6e22ca257e73347186593a4de23d2b8754fec87ce355",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    },
+    "knotas": {
+      "status": "integrated",
+      "job_id": "3d791590-5660-4852-ab57-39378ba52f99",
+      "seed": 2812291007,
+      "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A tactile puzzle of interwoven antique-gold cords and interlocking metal rings resting on a dark navy felt board, clearly separated loops and no hands.",
+      "asset_path": "workplace/modules/tactile_puzzle_platform/App/Assets.xcassets/KnotasHeroBanner.imageset/KnotasHeroBanner.png",
+      "sha256": "e2b1c8a444ef25b2b71472cb992696a96e28830f585781a490b17df9a317c611",
+      "dimensions": {
+        "width": 1344,
+        "height": 768
+      }
+    }
+  },
+  "icons": {
+    "udokus": {
+      "status": "integrated",
+      "job_id": "6d65fa96-813e-4449-af77-d416ef3a54f9",
+      "seed": 2812292001,
+      "prompt": "Premium minimalist mobile-game app icon artwork in a cohesive midnight-navy and antique-gold family. Square 1:1 composition, one iconic central game object, clear silhouette readable at small size, polished realistic materials, restrained warm gold highlights on a deep matte navy background, balanced studio lighting, full icon artwork extends to the square canvas edges, no frame, no text, no letters, no numbers, no logo, no watermark. A single precise three-by-three logic grid tile with thick antique-gold recessed lines, one luminous ivory square marker, elegant square navy base, no written digits or symbols.",
+      "kind": "icon",
+      "asset_path": "workplace/modules/ios_puzzle_platform/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "sha256": "24e04bc4ee0ab731be9b9109d0255c726471fbaab1bef8025cf38a8d2b354a54",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "mazeshift": {
+      "status": "integrated",
+      "job_id": "2f9aae3b-f79c-4f47-b11f-865de59b1236",
+      "seed": 2812292002,
+      "prompt": "Premium minimalist mobile-game app icon artwork in a cohesive midnight-navy and antique-gold family. Square 1:1 composition, one iconic central game object, clear silhouette readable at small size, polished realistic materials, restrained warm gold highlights on a deep matte navy background, balanced studio lighting, full icon artwork extends to the square canvas edges, no frame, no text, no letters, no numbers, no logo, no watermark. A compact top-down square maze tile made of bold antique-gold corridors on deep navy stone, one small amber goal medallion at the center, simple paths and strong contrast, no gray outer backdrop.",
+      "kind": "icon",
+      "asset_path": "workplace/modules/progressive_maze_games_platform/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "sha256": "fb38997a890714965c43136e1461c8c9284ea1e738162131601aad3321fcde53",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  }
+}

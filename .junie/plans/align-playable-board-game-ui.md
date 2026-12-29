@@ -240,7 +240,7 @@ Gameplay screens in every game app distribute header, status, board, and actions
 
 - Capture screenshots, correct oversized, stretched, or cramped widgets, and re-capture.
 
-### * Step 26: Unify app artwork with Comfy Cloud
+### ✓ Step 26: Unify app artwork with Comfy Cloud
 App artwork follows one coherent look and feel, generated with Comfy Cloud where existing assets are inconsistent.
 
 - Inventory all app assets, identify inconsistent families, and confirm generation scope before paid jobs.

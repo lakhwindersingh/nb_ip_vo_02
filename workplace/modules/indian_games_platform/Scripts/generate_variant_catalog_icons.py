@@ -63,6 +63,18 @@ GAMES = {
             "perfectly flat vivid magenta background for clean cutout, no cast shadow."
         ),
     },
+    "chaturanga": {
+        "seed": 2812292001,
+        "prompt": (
+            "Premium Indian heritage board-game catalog artwork, 3/4 isometric view. Show exactly one "
+            "complete square Chaturanga board with an eight-by-eight indigo playing surface, warm carved "
+            "sandalwood frame, precise antique-gold grid inlay, and a small balanced arrangement of "
+            "matching gold and sapphire round-piece medallions including one subtle elephant motif. "
+            "Refined Indian craft, polished realistic materials, rich midnight navy and gold palette, "
+            "board centered and fully visible, isolated on a perfectly flat vivid magenta background "
+            "for clean cutout, no cast shadow."
+        ),
+    },
 }
 
 
@@ -149,11 +161,12 @@ def generate_source(api_key, game_id, game):
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
-        "Idempotency-Key": str(uuid.uuid5(uuid.NAMESPACE_URL, f"pasacowrie-icon-{game_id}-{game['seed']}")),
+        "Idempotency-Key": str(uuid.uuid4()),
     }
     response = requests.post(f"{base_url}/api/v2/jobs", headers=headers, json={"workflow": workflow}, timeout=90)
     if response.status_code not in (200, 201, 202):
-        raise RuntimeError(f"Comfy Cloud rejected the {game_id} catalog icon job (HTTP {response.status_code})")
+        detail = response.text[:400].replace(api_key, "[redacted]")
+        raise RuntimeError(f"Comfy Cloud rejected the {game_id} catalog icon job (HTTP {response.status_code}): {detail}")
     body = response.json()
     job_id = body.get("id") or body.get("job", {}).get("id")
     if not job_id:
@@ -230,6 +243,8 @@ def repair_existing_mattes():
         asset_name = f"Game_{game_id}"
         source_path = SOURCE_ROOT / f"{asset_name}.png"
         asset_path = ASSET_ROOT / f"{asset_name}.imageset" / f"{asset_name}.png"
+        if not source_path.is_file():
+            continue
         if not source_path.is_file() or not asset_path.is_file():
             raise FileNotFoundError(f"Missing generated source or app asset for {game_id}")
         with Image.open(source_path) as source:
@@ -247,13 +262,16 @@ def main():
     parser = argparse.ArgumentParser(description="Generate PasaCowrie named-variant catalog icons with Comfy Cloud.")
     parser.add_argument("--force", action="store_true", help="Generate new masters even when source masters already exist.")
     parser.add_argument("--repair-matte", action="store_true", help="Remove background-color fringe from existing generated icons without new jobs.")
+    parser.add_argument("--only", choices=sorted(GAMES), help="Process one catalog icon without changing the others.")
     arguments = parser.parse_args()
     if arguments.repair_matte:
         repair_existing_mattes()
         return
     api_key = ""
-    manifests = {}
-    for game_id, game in GAMES.items():
+    manifest_path = SOURCE_ROOT / "generation_manifest.json"
+    manifests = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+    games = {arguments.only: GAMES[arguments.only]} if arguments.only else GAMES
+    for game_id, game in games.items():
         master_path = SOURCE_ROOT / f"Game_{game_id}.png"
         if master_path.is_file() and not arguments.force:
             with Image.open(master_path) as existing:
@@ -266,8 +284,8 @@ def main():
                 raise SystemExit("Configure COMFY_API_KEY in the ignored root .env or process environment")
             master = generate_source(api_key, game_id, game)
         manifests[game_id] = write_asset(game_id, game, master)
-    (SOURCE_ROOT / "generation_manifest.json").write_text(json.dumps(manifests, indent=2) + "\n")
-    print(f"Wrote catalog icons for {len(GAMES)} named PasaCowrie variants")
+    manifest_path.write_text(json.dumps(manifests, indent=2) + "\n")
+    print(f"Wrote catalog icons for {len(games)} PasaCowrie games")
 
 
 if __name__ == "__main__":

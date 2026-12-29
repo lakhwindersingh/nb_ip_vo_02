@@ -3,6 +3,26 @@
     {
       "filename": "KnotasHeroBanner.png",
       "idiom": "universal"
+    },
+    {
+      "filename": "KnotasHeroBanner_light.png",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "light"
+        }
+      ]
+    },
+    {
+      "filename": "KnotasHeroBanner_dark.png",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
   "info": {

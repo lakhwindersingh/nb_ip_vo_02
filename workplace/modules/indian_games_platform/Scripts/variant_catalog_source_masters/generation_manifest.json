@@ -28,5 +28,15 @@
     "negative_prompt": "text, letters, labels, numbers, watermark, extra props, multiple boards, duplicate pieces, cropped board, warped geometry, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows",
     "seed": 2812281023,
     "source_master_sha256": "e94688858cd377ccede40dad160ed5f35ccb9a9f8748ee86349a7e61c9f6092a"
+  },
+  "chaturanga": {
+    "asset": "Game_chaturanga",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium Indian heritage board-game catalog artwork, 3/4 isometric view. Show exactly one complete square Chaturanga board with an eight-by-eight indigo playing surface, warm carved sandalwood frame, precise antique-gold grid inlay, and a small balanced arrangement of matching gold and sapphire round-piece medallions including one subtle elephant motif. Refined Indian craft, polished realistic materials, rich midnight navy and gold palette, board centered and fully visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, extra props, multiple boards, duplicate pieces, cropped board, warped geometry, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows",
+    "seed": 2812292001,
+    "source_master_sha256": "447bc7ee55108866a8456649b272dfb8ec036a75a0374ab922449f8325aa60bd"
   }
 }

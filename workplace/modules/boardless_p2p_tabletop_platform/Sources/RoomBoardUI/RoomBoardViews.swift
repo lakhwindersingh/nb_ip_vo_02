@@ -131,7 +131,7 @@ public struct RoomBoardRootView: View {
                     .tabItem { Label("Games", systemImage: "square.grid.2x2.fill") }
                     .tag(1)
 
-                RoomBoardRulesView(metadata: RoomGameCatalog.metadata(for: session.gameID), boardTheme: $session.boardTheme)
+                RoomBoardRulesView(metadata: RoomGameCatalog.metadata(for: session.gameID), boardTheme: $session.boardTheme, boardZoom: $session.boardZoom)
                     .tabItem { Label("Rules & Coach", systemImage: "book.fill") }
                     .tag(2)
 
@@ -388,16 +388,6 @@ public struct RoomBoardRootView: View {
                 .disabled(!session.p2p.connectedPeers.isEmpty && !session.p2p.isHosting)
             }
 
-            pillMenu("Size", value: "\(Int((session.boardZoom * 100).rounded()))%") {
-                Picker("Size", selection: $session.boardZoom) {
-                    Text("80%").tag(0.8)
-                    Text("90%").tag(0.9)
-                    Text("100%").tag(1.0)
-                    Text("115%").tag(1.15)
-                    Text("130%").tag(1.3)
-                }
-            }
-
             if session.topology == .centerTable {
                 Toggle("Controller", isOn: $session.isControllerOnlyOnThisDevice)
                     .toggleStyle(.button)
@@ -571,11 +561,13 @@ public struct RoomBoardP2PLobbySheet: View {
 public struct RoomBoardRulesView: View {
     public let metadata: RoomGameMetadata
     @Binding public var boardTheme: RoomBoardTheme
+    @Binding public var boardZoom: Double
     @Environment(\.colorScheme) private var colorScheme
 
-    public init(metadata: RoomGameMetadata, boardTheme: Binding<RoomBoardTheme>) {
+    public init(metadata: RoomGameMetadata, boardTheme: Binding<RoomBoardTheme>, boardZoom: Binding<Double> = .constant(1.0)) {
         self.metadata = metadata
         self._boardTheme = boardTheme
+        self._boardZoom = boardZoom
     }
 
     public var body: some View {
@@ -599,13 +591,57 @@ public struct RoomBoardRulesView: View {
                     }
 
                     sectionCard(title: "Board Appearance", icon: "square.3.layers.3d") {
-                        Picker("Board", selection: $boardTheme) {
-                            ForEach(RoomBoardTheme.allCases) { theme in
-                                Text(theme.rawValue).tag(theme)
+                        HStack(alignment: .top, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Theme")
+                                    .font(.caption.weight(.semibold))
+                                Menu {
+                                    Picker("Board theme", selection: $boardTheme) {
+                                        ForEach(RoomBoardTheme.allCases) { theme in
+                                            Text(theme.rawValue).tag(theme)
+                                        }
+                                    }
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text(boardTheme.rawValue)
+                                            .lineLimit(1)
+                                            .minimumScaleFactor(0.85)
+                                        Spacer(minLength: 0)
+                                        Image(systemName: "chevron.down")
+                                            .accessibilityHidden(true)
+                                    }
+                                    .modifier(RoomBoardControlPillModifier())
+                                }
+                                .accessibilityLabel("Board theme")
+                                .accessibilityValue(boardTheme.rawValue)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Board size")
+                                    .font(.caption.weight(.semibold))
+                                Menu {
+                                    Picker("Board size", selection: $boardZoom) {
+                                        Text("80%").tag(0.8)
+                                        Text("90%").tag(0.9)
+                                        Text("100%").tag(1.0)
+                                        Text("115%").tag(1.15)
+                                        Text("130%").tag(1.3)
+                                    }
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text("\(Int((boardZoom * 100).rounded()))%")
+                                        Spacer(minLength: 0)
+                                        Image(systemName: "chevron.down")
+                                            .accessibilityHidden(true)
+                                    }
+                                    .modifier(RoomBoardControlPillModifier())
+                                }
+                                .accessibilityLabel("Board size")
+                                .accessibilityValue("\(Int((boardZoom * 100).rounded())) percent")
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .pickerStyle(.menu)
-                        .modifier(RoomBoardControlPillModifier())
                     }
 
                     if !metadata.pieces.isEmpty {

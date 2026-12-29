@@ -245,3 +245,10 @@ App artwork follows one coherent look and feel, generated with Comfy Cloud where
 
 - Inventory all app assets, identify inconsistent families, and confirm generation scope before paid jobs.
 - Generate, integrate, and validate assets with provenance, then build all apps.
+
+### ✓ Step 27: Relocate RoomBoard board-size controls
+RoomBoard players adjust board size from the game-specific Rules & Coach “Board Appearance” section instead of the active Play controls, with theme and size arranged in two columns for all catalog games.
+
+- Remove the percentage-size picker from the Play control grid while preserving the current zoom state and pinch-to-zoom interaction.
+- Add accessible theme and percentage-size controls side by side in Rules & Coach; retain the existing board-specific scaling behavior for all games.
+- Run the Boardless package tests, build RoomBoard for iOS Simulator, and check the diff for formatting errors.

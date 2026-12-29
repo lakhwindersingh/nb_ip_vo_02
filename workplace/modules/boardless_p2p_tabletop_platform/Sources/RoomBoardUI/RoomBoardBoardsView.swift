@@ -346,17 +346,17 @@ struct RoomBoardPieceToken: View {
                     .blendMode(.softLight)
                     .clipShape(Circle())
             case .standard, .disk:
-                Image("Piece_Minimalist_Token")
+                Image("Piece_Minimalist_Relief")
                     .resizable()
                     .scaledToFit()
-                    .opacity(0.32)
+                    .opacity(0.30)
                     .blendMode(.overlay)
                     .clipShape(Circle())
             case .pawn:
-                Image("Piece_Minimalist_Pawn")
+                Image("Piece_Minimalist_Relief")
                     .resizable()
                     .scaledToFit()
-                    .opacity(0.28)
+                    .opacity(0.34)
                     .blendMode(.overlay)
                     .clipShape(Circle())
                     .overlay(

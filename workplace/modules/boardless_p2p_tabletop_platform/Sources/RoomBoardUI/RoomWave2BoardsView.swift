@@ -91,6 +91,105 @@ private struct Wave2Token: View {
     }
 }
 
+private struct UrTetrahedralDiceTray: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let faces: [Int]
+    let rollSequence: Int
+    @State private var displayedFaces = [0, 0, 0, 0]
+    @State private var rotations = [Double](repeating: 0, count: 4)
+
+    var body: some View {
+        HStack(spacing: 7) {
+            ForEach(0..<4, id: \.self) { index in
+                UrTetrahedralDie(marked: displayedFaces[index] == 1, rotation: rotations[index])
+                    .frame(width: 34, height: 34)
+            }
+        }
+        .task(id: rollSequence) {
+            await animateRoll()
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Four tetrahedral dice")
+        .accessibilityValue(rollSequence > 0 ? "Roll total \(faces.reduce(0, +))" : "Ready to roll")
+    }
+
+    @MainActor
+    private func animateRoll() async {
+        guard rollSequence > 0, !reduceMotion else {
+            displayedFaces = faces
+            return
+        }
+
+        for _ in 0..<9 {
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeInOut(duration: 0.12)) {
+                displayedFaces = (0..<4).map { _ in Int.random(in: 0...1) }
+                rotations = rotations.map { $0 + Double(Int.random(in: 120...300)) }
+            }
+            try? await Task.sleep(nanoseconds: 90_000_000)
+        }
+
+        guard !Task.isCancelled else { return }
+        withAnimation(.spring(response: 0.32, dampingFraction: 0.58)) {
+            displayedFaces = faces
+            rotations = rotations.map { $0.truncatingRemainder(dividingBy: 360) }
+        }
+    }
+}
+
+private struct UrTetrahedralDie: View {
+    let marked: Bool
+    let rotation: Double
+
+    var body: some View {
+        Canvas { context, size in
+            let top = CGPoint(x: size.width * 0.5, y: size.height * 0.08)
+            let left = CGPoint(x: size.width * 0.08, y: size.height * 0.82)
+            let right = CGPoint(x: size.width * 0.92, y: size.height * 0.82)
+            let center = CGPoint(x: size.width * 0.5, y: size.height * 0.54)
+
+            var leftFacet = Path()
+            leftFacet.move(to: top)
+            leftFacet.addLine(to: left)
+            leftFacet.addLine(to: center)
+            leftFacet.closeSubpath()
+
+            var rightFacet = Path()
+            rightFacet.move(to: top)
+            rightFacet.addLine(to: center)
+            rightFacet.addLine(to: right)
+            rightFacet.closeSubpath()
+
+            var lowerFacet = Path()
+            lowerFacet.move(to: left)
+            lowerFacet.addLine(to: right)
+            lowerFacet.addLine(to: center)
+            lowerFacet.closeSubpath()
+
+            var outline = Path()
+            outline.move(to: top)
+            outline.addLine(to: right)
+            outline.addLine(to: left)
+            outline.closeSubpath()
+
+            let ivory = Color(red: 0.94, green: 0.88, blue: 0.72)
+            let gold = Color(red: 0.80, green: 0.59, blue: 0.22)
+            context.fill(leftFacet, with: .color(marked ? gold : ivory))
+            context.fill(rightFacet, with: .color(Color(red: 0.79, green: 0.68, blue: 0.48)))
+            context.fill(lowerFacet, with: .color(Color(red: 0.60, green: 0.46, blue: 0.27)))
+            context.stroke(outline, with: .color(Color(red: 0.30, green: 0.22, blue: 0.12)), lineWidth: 1.4)
+
+            if marked {
+                let pip = CGRect(x: size.width * 0.39, y: size.height * 0.31, width: size.width * 0.22, height: size.height * 0.22)
+                context.fill(Path(ellipseIn: pip), with: .color(.white.opacity(0.92)))
+            }
+        }
+        .rotation3DEffect(.degrees(rotation), axis: (x: 1, y: 0.62, z: 0.18))
+        .shadow(color: .black.opacity(0.24), radius: 2, x: 0, y: 1.5)
+        .accessibilityHidden(true)
+    }
+}
+
 // MARK: - 13. Hnefatafl (11x11 Viking King's Table)
 struct HnefataflBoardView: View {
     @ObservedObject var session: RoomBoardSession
@@ -222,6 +321,8 @@ struct RoyalGameOfUrBoardView: View {
             maximumCellSize: 76
         )
         let roll = session.snapshot.lastDice.first ?? 0
+        let rollSequence = session.snapshot.extraData["urRollSequence"] ?? 0
+        let diceFaces = (0..<4).map { session.snapshot.extraData["urDieFace\($0)"] ?? 0 }
         let needsRoll = (session.snapshot.extraData["needsRoll"] ?? 1) == 1
         let legal = RoomRulesEngine.legalTargets(in: session.snapshot, from: nil)
 
@@ -235,14 +336,16 @@ struct RoyalGameOfUrBoardView: View {
                 }
             }
 
-            if !needsRoll {
-                Text("Tetrahedral Dice Roll: \(roll)")
-                    .font(.headline)
+            HStack(spacing: 10) {
+                UrTetrahedralDiceTray(faces: diceFaces, rollSequence: rollSequence)
+                Text(rollSequence > 0 ? "Tetrahedral Roll: \(roll)" : "Ready to roll")
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
             }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
+            .accessibilityElement(children: .combine)
 
             VStack(spacing: 4) {
                 ForEach(0..<3, id: \.self) { r in
@@ -357,7 +460,7 @@ struct SenetBoardView: View {
             columnSpacing: 4,
             rowSpacing: 4,
             verticalInset: 78,
-            maximumCellSize: 64
+            maximumCellSize: 88
         )
         let roll = session.snapshot.lastDice.first ?? 0
         let needsRoll = (session.snapshot.extraData["needsRoll"] ?? 1) == 1
@@ -462,7 +565,7 @@ struct FanoronaBoardView: View {
             columns: 9,
             rows: 5,
             verticalInset: 40,
-            maximumCellSize: 80
+            maximumCellSize: 96
         )
         let pad = step * 0.5
         let width = step * 8
@@ -559,7 +662,7 @@ struct SurakartaBoardView: View {
             columns: 7,
             rows: 7,
             verticalInset: 42,
-            maximumCellSize: 76
+            maximumCellSize: 112
         )
         let gridSize = step * 5
         let pad = step
@@ -925,17 +1028,20 @@ struct DominoesBoardView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Wave2Palette.gold)
 
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(chainTiles, id: \.self) { idx in
-                            let t = RoomBoardLayouts.dominoDoubleSixTiles[idx]
-                            dominoTilePill(a: t.0, b: t.1, highlight: false)
+                GeometryReader { proxy in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(chainTiles, id: \.self) { idx in
+                                let t = RoomBoardLayouts.dominoDoubleSixTiles[idx]
+                                dominoTilePill(a: t.0, b: t.1, highlight: false)
+                            }
                         }
+                        .frame(minWidth: max(0, proxy.size.width - 24), alignment: .center)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
                 }
-                .frame(minHeight: 54)
+                .frame(height: 54)
                 .background(Wave2Palette.feltDark, in: RoundedRectangle(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Wave2Palette.gold.opacity(0.4), lineWidth: 1))
             }

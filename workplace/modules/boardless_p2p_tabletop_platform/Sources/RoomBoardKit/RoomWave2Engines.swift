@@ -24,7 +24,7 @@ public enum RoomWave2Engines {
         case .royalGameOfUr:
             // 14 cells: 0..6 Seat 0 tokens (0=reserve, 1..14=on board, 15=exited), 7..13 Seat 1 tokens
             let cells = Array(repeating: 0, count: 14)
-            return RoomStateSnapshot(gameID: gameID, seed: seed, seatCount: 2, currentSeat: 0, turnSequence: 0, winnerSeat: nil, statusMessage: "Seat 1's turn — roll the 4 tetrahedral dice.", lastDice: [], boardCells: cells, extraData: ["needsRoll": 1], edgeOwners: [:])
+            return RoomStateSnapshot(gameID: gameID, seed: seed, seatCount: 2, currentSeat: 0, turnSequence: 0, winnerSeat: nil, statusMessage: "Seat 1's turn — roll the 4 tetrahedral dice.", lastDice: [], boardCells: cells, extraData: ["needsRoll": 1, "urRollSequence": 0], edgeOwners: [:])
 
         case .senet:
             // 10 cells: 0..4 Seat 0 tokens (1,3,5,7,9), 5..9 Seat 1 tokens (2,4,6,8,10), 31=exited
@@ -120,7 +120,17 @@ public enum RoomWave2Engines {
         case .hnefatafl:
             return snapshot.seatCount == 2 && snapshot.boardCells.count == 121 && snapshot.boardCells.allSatisfy { (-1...2).contains($0) }
         case .royalGameOfUr:
-            return snapshot.seatCount == 2 && snapshot.boardCells.count == 14 && snapshot.boardCells.allSatisfy { (0...15).contains($0) }
+            guard snapshot.seatCount == 2,
+                  snapshot.boardCells.count == 14,
+                  snapshot.boardCells.allSatisfy({ (0...15).contains($0) }),
+                  (snapshot.extraData["urRollSequence"] ?? 0) >= 0 else { return false }
+            let faceKeys = (0..<4).map { "urDieFace\($0)" }
+            let faces = faceKeys.compactMap { snapshot.extraData[$0] }
+            guard faces.isEmpty || (faces.count == 4 && faces.allSatisfy({ (0...1).contains($0) })) else { return false }
+            if !faces.isEmpty {
+                guard let roll = snapshot.lastDice.first, faces.reduce(0, +) == roll else { return false }
+            }
+            return true
         case .senet:
             return snapshot.seatCount == 2 && snapshot.boardCells.count == 10 && snapshot.boardCells.allSatisfy { (1...31).contains($0) }
         case .fanorona:
@@ -350,9 +360,17 @@ public enum RoomWave2Engines {
         case .royalGameOfUr:
             var next = snapshot
             if (snapshot.extraData["needsRoll"] ?? 1) == 1 {
-                // Cast 4 binary tetrahedral dice (0..4)
-                let total = move.diceRoll ?? (0..<4).map { _ in Int.random(in: 0...1) }.reduce(0, +)
+                guard move.diceRoll == nil else {
+                    return .failure(.invalidMove("Ur dice are rolled by the game; do not submit a roll total."))
+                }
+                let faces = (0..<4).map { _ in Int.random(in: 0...1) }
+                let total = faces.reduce(0, +)
                 next.lastDice = [total]
+                for (index, face) in faces.enumerated() {
+                    next.extraData["urDieFace\(index)"] = face
+                }
+                let rollSequence = snapshot.extraData["urRollSequence"] ?? 0
+                next.extraData["urRollSequence"] = rollSequence == Int.max ? 1 : max(0, rollSequence) + 1
                 if total == 0 {
                     next.currentSeat = 1 - snapshot.currentSeat
                     next.extraData["needsRoll"] = 1
@@ -813,7 +831,7 @@ public enum RoomWave2Engines {
 
         case .royalGameOfUr:
             if (snapshot.extraData["needsRoll"] ?? 1) == 1 {
-                return RoomMove(seat: seat, diceRoll: 1, sequence: seq)
+                return RoomMove(seat: seat, sequence: seq)
             }
             let roll = snapshot.lastDice.first ?? 1
             let base = seat * 7

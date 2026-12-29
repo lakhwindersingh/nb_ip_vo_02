@@ -282,9 +282,11 @@ func wave2HnefataflKingEscapeAndCapture() throws {
 @Test
 func wave2UrRosetteAndSenetWater() throws {
     var ur = RoomRulesEngine.initialSnapshot(gameID: .royalGameOfUr, seatCount: 2, seed: 2)
-    ur = try RoomRulesEngine.applyMove(RoomMove(seat: 0, diceRoll: 4, sequence: 1), to: ur).get()
-    #expect(ur.extraData["needsRoll"] == 0)
-    ur = try RoomRulesEngine.applyMove(RoomMove(seat: 0, to: 0, sequence: 2), to: ur).get()
+    ur.lastDice = [4]
+    ur.extraData["needsRoll"] = 0
+    ur.extraData["urRollSequence"] = 1
+    for index in 0..<4 { ur.extraData["urDieFace\(index)"] = 1 }
+    ur = try RoomRulesEngine.applyMove(RoomMove(seat: 0, to: 0, sequence: 1), to: ur).get()
     // Step 4 is a rosette: Seat 0 keeps turn & gets needsRoll == 1
     #expect(ur.currentSeat == 0)
     #expect(ur.extraData["needsRoll"] == 1)
@@ -295,6 +297,26 @@ func wave2UrRosetteAndSenetWater() throws {
     senet = try RoomRulesEngine.applyMove(RoomMove(seat: 0, to: 0, sequence: 2), to: senet).get()
     // Landing on House of Water (27) returns token to House of Rebirth (15)
     #expect(senet.boardCells[0] == 15)
+}
+
+@Test
+func royalGameOfUrRollsFourBinaryDiceAndRejectsSubmittedTotals() throws {
+    for seed in 0..<64 {
+        var ur = RoomRulesEngine.initialSnapshot(gameID: .royalGameOfUr, seatCount: 2, seed: UInt64(seed))
+        ur = try RoomRulesEngine.applyMove(RoomMove(seat: 0, sequence: 1), to: ur).get()
+        let dieFaces = (0..<4).compactMap { ur.extraData["urDieFace\($0)"] }
+        #expect(dieFaces.count == 4)
+        #expect(dieFaces.allSatisfy { (0...1).contains($0) })
+        #expect(dieFaces.reduce(0, +) == ur.lastDice.first)
+        #expect((0...4).contains(ur.lastDice.first ?? -1))
+        #expect(ur.extraData["urRollSequence"] == 1)
+        #expect(RoomRulesEngine.isValidSnapshot(ur))
+    }
+
+    let ur = RoomRulesEngine.initialSnapshot(gameID: .royalGameOfUr, seatCount: 2, seed: 2)
+    if case .success = RoomRulesEngine.applyMove(RoomMove(seat: 0, diceRoll: 4, sequence: 1), to: ur) {
+        Issue.record("Royal Game of Ur accepted a client-supplied roll total.")
+    }
 }
 
 @Test

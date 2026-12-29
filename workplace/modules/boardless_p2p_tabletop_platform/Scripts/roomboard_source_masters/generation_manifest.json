@@ -1,0 +1,11 @@
+{
+  "asset": "Piece_Minimalist_Relief",
+  "provider": "Comfy Cloud",
+  "model": "FLUX.2 Klein 4B",
+  "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+  "job_id": "4699e2e1-df38-4489-8f44-aa3145d7db50",
+  "prompt": "One premium minimalist board-game token relief, exact straight-down top view, perfectly centered and circular, a flat ivory ceramic disk with a fine antique-gold engraved eight-petal rosette and two thin concentric rim lines, crisp understated craftsmanship, symmetrical, clean readable geometry at small size, even soft studio lighting, no perspective and no visible side wall. Isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow, no board, no additional pieces.",
+  "negative_prompt": "text, letters, numbers, watermark, extra props, multiple tokens, pawn shape, board, tabletop, isometric view, angled camera, perspective, side wall, deep cast shadow, blurry detail, asymmetrical ornament",
+  "seed": 2812293101,
+  "source_master_sha256": "e2ff130bd4af1eecfc99a9bd7a796b654d8daae12a3c84a2b767668294a7e879"
+}

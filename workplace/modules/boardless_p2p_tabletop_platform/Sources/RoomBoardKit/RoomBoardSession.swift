@@ -252,7 +252,14 @@ public final class RoomBoardSession: ObservableObject {
 
     public func rollDice() {
         guard isLocalTurnAllowed else { return }
-        if gameID == .backgammon {
+        if gameID == .royalGameOfUr {
+            let move = RoomMove(seat: snapshot.currentSeat, sequence: snapshot.turnSequence + 1)
+            if !p2p.connectedPeers.isEmpty && !p2p.isHosting {
+                p2p.sendToHost(RoomP2PMessage(kind: .turnAction, seat: move.seat, move: move))
+            } else {
+                submitMove(move)
+            }
+        } else if gameID == .backgammon {
             let d1 = Int.random(in: 1...6)
             let d2 = Int.random(in: 1...6)
             submitMove(RoomMove(seat: snapshot.currentSeat, diceRoll: d1 * 10 + d2, sequence: snapshot.turnSequence + 1))

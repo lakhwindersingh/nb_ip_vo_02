@@ -99,6 +99,8 @@ public struct NumberGridGameView: View {
     @State private var undoStack: [[[Int]]] = []
     @State private var notes: [[Set<Int>]]
     @State private var selectedCell: GridCoord?
+    @State private var digitInputDraft = ""
+    @FocusState private var digitInputFocused: Bool
     @State private var pencilMode = false
     @State private var highContrast = false
     @State private var statusBanner: String = "Tap any empty cell and enter a value, or tap Hint."
@@ -217,6 +219,14 @@ public struct NumberGridGameView: View {
         return spec.initialGrid[selectedCell.row][selectedCell.col] == 0
     }
 
+    private var usesNativeDigitInput: Bool {
+        spec.puzzleID != "colorku" && spec.puzzleID != "clues_by_sam"
+    }
+
+    private var maxInputDigit: Int {
+        spec.puzzleID == "kakuro" ? 9 : (spec.puzzleID == "clues_by_sam" ? 2 : spec.size)
+    }
+
     private func extraGap(after index: Int) -> CGFloat {
         if spec.size == 9 && (index == 2 || index == 5) { return 6 }
         if spec.size == 4 && index == 1 && (spec.puzzleID == "rondoku" || spec.puzzleID == "nyt_pips" || spec.puzzleID == "clues_by_sam") {
@@ -285,6 +295,8 @@ public struct NumberGridGameView: View {
                         grid = spec.initialGrid
                         undoStack.removeAll()
                         notes = Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size)
+                        digitInputDraft = ""
+                        digitInputFocused = false
                         isSolved = false
                         isLost = false
                         hasRecordedOutcome = false
@@ -350,33 +362,43 @@ public struct NumberGridGameView: View {
                     }
                 }
 
-                // Compact Single-Row Number / Color Pad
-                let maxDigit = spec.puzzleID == "kakuro" ? 9 : (spec.puzzleID == "clues_by_sam" ? 2 : spec.size)
-                HStack(spacing: 5) {
-                    ForEach(1...maxDigit, id: \.self) { num in
-                        Button {
-                            applyInput(num)
-                        } label: {
-                            if spec.puzzleID == "colorku" {
-                                colorkuMarble(color: Self.colorkuColors[num], size: 22)
-                            } else if spec.puzzleID == "clues_by_sam" {
-                                Text(num == 1 ? "Innocent" : "Guilty")
-                                    .font(.caption.weight(.semibold))
-                            } else {
-                                Text("\(num)")
+                if usesNativeDigitInput {
+                    TextField("Enter a digit", text: $digitInputDraft)
+                        #if os(iOS)
+                        .keyboardType(.numberPad)
+                        #endif
+                        .textFieldStyle(.roundedBorder)
+                        .focused($digitInputFocused)
+                        .disabled(!canEditSelectedCell)
+                        .accessibilityLabel("Enter a number for the selected puzzle cell")
+                        .accessibilityHint("Uses the standard Apple numeric keyboard.")
+                        .onChange(of: digitInputDraft) { _, value in handleNativeDigitInput(value) }
+                        .padding(.horizontal)
+                } else {
+                    HStack(spacing: 5) {
+                        ForEach(1...maxInputDigit, id: \.self) { num in
+                            Button {
+                                applyInput(num)
+                            } label: {
+                                if spec.puzzleID == "colorku" {
+                                    colorkuMarble(color: Self.colorkuColors[num], size: 22)
+                                } else {
+                                    Text(num == 1 ? "Innocent" : "Guilty")
+                                        .font(.caption.weight(.semibold))
+                                }
                             }
-                        }
-                        .buttonStyle(
-                            DokusKeypadButtonStyle(
-                                tint: spec.puzzleID == "colorku"
-                                    ? Color(red: 0.149, green: 0.196, blue: 0.275)
-                                    : PuzzleDesignTokens.accentBrandLight
+                            .buttonStyle(
+                                DokusKeypadButtonStyle(
+                                    tint: spec.puzzleID == "colorku"
+                                        ? Color(red: 0.149, green: 0.196, blue: 0.275)
+                                        : PuzzleDesignTokens.accentBrandLight
+                                )
                             )
-                        )
+                        }
                     }
+                    .padding(.horizontal)
+                    .disabled(isSolved || isLost)
                 }
-                .padding(.horizontal)
-                .disabled(isSolved || isLost)
 
                 // Action Row: Hint & Check
                 HStack(spacing: 10) {
@@ -457,6 +479,7 @@ public struct NumberGridGameView: View {
             Button {
                 if !isGiven {
                     selectedCell = coord
+                    if usesNativeDigitInput { digitInputFocused = true }
                 } else {
                     statusBanner = "Given clue cell (\(row),\(col)) is locked."
                 }
@@ -619,6 +642,16 @@ public struct NumberGridGameView: View {
         notes[cell.row][cell.col].removeAll()
         statusBanner = "Placed \(num) at Row \(cell.row + 1), Col \(cell.col + 1)."
         autoCheckIfFull()
+    }
+
+    private func handleNativeDigitInput(_ input: String) {
+        guard let digit = input.first(where: { $0 >= "1" && $0 <= "9" }), let value = Int(String(digit)) else {
+            digitInputDraft = ""
+            return
+        }
+        digitInputDraft = ""
+        guard value <= maxInputDigit else { return }
+        applyInput(value)
     }
 
     private func immediateMoveConflict(row: Int, col: Int, value: Int) -> String? {
@@ -1628,6 +1661,8 @@ public struct SamuraiSudokuGameView: View {
 
     @State private var grids: [String: [[Int]]]
     @State private var selected: (gridKey: String, row: Int, col: Int)? = nil
+    @State private var digitInputDraft = ""
+    @FocusState private var digitInputFocused: Bool
     @State private var statusBanner = "Tap any empty cell on the 21×21 Samurai grid."
     @State private var isSolved = false
     @State private var isLost = false
@@ -1686,7 +1721,10 @@ public struct SamuraiSudokuGameView: View {
                                     let isGiven = (spec.initialGrids[owner.key]?[owner.r][owner.c] ?? 0) != 0
                                     let isSel = selected?.gridKey == owner.key && selected?.row == owner.r && selected?.col == owner.c
                                     Button {
-                                        if !isGiven { selected = (owner.key, owner.r, owner.c) }
+                                        if !isGiven {
+                                            selected = (owner.key, owner.r, owner.c)
+                                            digitInputFocused = true
+                                        }
                                     } label: {
                                         Text(val == 0 ? "" : "\(val)")
                                             .font(.system(size: 11, weight: isGiven ? .bold : .medium, design: .monospaced))
@@ -1716,20 +1754,23 @@ public struct SamuraiSudokuGameView: View {
             .padding(.horizontal, 8)
             .disabled(isSolved || isLost)
 
-            HStack(spacing: 5) {
-                ForEach(1...9, id: \.self) { num in
-                    Button("\(num)") {
-                        applySamuraiDigit(num)
-                    }
-                    .buttonStyle(DokusKeypadButtonStyle())
-                }
-            }
-            .padding(.horizontal)
-            .disabled(selected == nil || isSolved || isLost)
+            TextField("Enter a digit", text: $digitInputDraft)
+                #if os(iOS)
+                .keyboardType(.numberPad)
+                #endif
+                .textFieldStyle(.roundedBorder)
+                .focused($digitInputFocused)
+                .disabled(selected == nil || isSolved || isLost)
+                .accessibilityLabel("Enter a number for the selected Samurai Sudoku cell")
+                .accessibilityHint("Uses the standard Apple numeric keyboard.")
+                .onChange(of: digitInputDraft) { _, value in handleNativeSamuraiDigitInput(value) }
+                .padding(.horizontal)
 
             HStack(spacing: 8) {
                 Button("Reset") {
                     grids = spec.initialGrids
+                    digitInputDraft = ""
+                    digitInputFocused = false
                     isSolved = false
                     isLost = false
                     hasRecordedOutcome = false
@@ -1861,6 +1902,15 @@ public struct SamuraiSudokuGameView: View {
         statusBanner = num == 0
             ? "Cleared \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
             : "Placed \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
+    }
+
+    private func handleNativeSamuraiDigitInput(_ input: String) {
+        guard let digit = input.first(where: { $0 >= "1" && $0 <= "9" }), let value = Int(String(digit)) else {
+            digitInputDraft = ""
+            return
+        }
+        digitInputDraft = ""
+        applySamuraiDigit(value)
     }
 
     private func applySamuraiHint() {

@@ -164,7 +164,7 @@ public struct LexiconLegalRegistry: Sendable {
             summary: "Built for senior comfort and accessible play, conforming to ADA, Section 508, and WCAG 2.1 AAA touch guidelines.",
             details: [
                 "High-Contrast Color Palettes: Curated board themes (Editorial Ivory, Midnight Ink, Sage Library, Espresso Linen) adhere to high contrast ratios exceeding 7:1 for text readability.",
-                "Large-Print Comfort Mode: An instant toggle enlarges grid tiles, clue fonts, and keyboard labels for seniors or visually impaired players.",
+                "Large-Print Comfort Mode: An instant toggle enlarges grid tiles, clue fonts, and in-game entry labels; the on-screen keyboard follows system settings.",
                 "VoiceOver & Dynamic Type: Full semantic VoiceOver labels on interactive tiles, with responsive text scaling matching system accessibility settings.",
                 "Ergonomic Touch Targets: Interactive grid cells and buttons meet or exceed the 44x44 pt minimum tap target standard to ensure effortless motor accessibility."
             ]

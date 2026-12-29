@@ -12,6 +12,8 @@ public struct CrosswordSuiteGameView: View {
     @State private var topic: LexiconTopicPack
     @State private var puzzle: CrosswordPuzzleState
     @State private var selectedCell: CellCoord = CellCoord(0, 0)
+    @State private var letterInput = ""
+    @FocusState private var letterInputFocused: Bool
     @State private var acrossDirection: Bool = true
     @State private var blockStampMode: Bool = false // For Diagramless Mystery Grid
     @State private var aiHintMessage: String?
@@ -91,6 +93,12 @@ public struct CrosswordSuiteGameView: View {
                     }
                     .pickerStyle(.segmented)
                     .padding(.horizontal)
+                    .onChange(of: blockStampMode) { _, isBlockMode in
+                        if isBlockMode {
+                            letterInputFocused = false
+                            letterInput = ""
+                        }
+                    }
                 }
 
                 if entry.id == "acrostic_quote" {
@@ -130,10 +138,30 @@ public struct CrosswordSuiteGameView: View {
                         .lineLimit(2)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 8)
-                    LexiconEditorialKeyboard(
-                        onLetter: { handleType($0) },
-                        onBackspace: { handleBackspace() }
-                    )
+                    HStack(spacing: 8) {
+                        TextField("Type a letter", text: $letterInput)
+                            #if os(iOS)
+                            .textInputAutocapitalization(.characters)
+                            .autocorrectionDisabled()
+                            .keyboardType(.asciiCapable)
+                            #endif
+                            .font(.title3.bold().monospaced())
+                            .textFieldStyle(.roundedBorder)
+                            .focused($letterInputFocused)
+                            .disabled(puzzle.won || (entry.id == "diagramless_grid" && blockStampMode))
+                            .accessibilityLabel("Enter a letter for the selected crossword square")
+                            .accessibilityHint("Uses the standard Apple keyboard.")
+                            .onChange(of: letterInput) { _, value in handleNativeLetterInput(value) }
+
+                        Button {
+                            handleBackspace()
+                        } label: {
+                            Label("Delete", systemImage: "delete.left.fill")
+                        }
+                        .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentHazard))
+                        .disabled(puzzle.won || (entry.id == "diagramless_grid" && blockStampMode))
+                    }
+                    .padding(.horizontal, 4)
                 }
                 .frame(maxWidth: 720)
                 .frame(maxWidth: .infinity)
@@ -220,6 +248,7 @@ public struct CrosswordSuiteGameView: View {
                                     } else {
                                         selectedCell = coord
                                     }
+                                    letterInputFocused = true
                                 }
                             } label: {
                                 ZStack {
@@ -336,6 +365,7 @@ public struct CrosswordSuiteGameView: View {
                             for rr in 0..<puzzle.rows {
                                 for cc in 0..<puzzle.cols where puzzle.cipherNumbers[rr][cc] == code {
                                     selectedCell = CellCoord(rr, cc)
+                                    letterInputFocused = true
                                     return
                                 }
                             }
@@ -382,6 +412,7 @@ public struct CrosswordSuiteGameView: View {
                         if let first = clue.coords.first {
                             selectedCell = first
                             acrossDirection = clue.isAcross
+                            letterInputFocused = true
                         }
                     } label: {
                         HStack(alignment: .top, spacing: 8) {
@@ -431,11 +462,22 @@ public struct CrosswordSuiteGameView: View {
         puzzle.clearCell(at: selectedCell.r, selectedCell.c)
     }
 
+    private func handleNativeLetterInput(_ input: String) {
+        guard !input.isEmpty else { return }
+        letterInput = ""
+        for character in input.uppercased() where character >= "A" && character <= "Z" {
+            guard !puzzle.won else { break }
+            handleType(String(character))
+        }
+    }
+
     private func reload(stage s: Int) {
         let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
         let nextPuzzle = CrosswordPuzzleState.make(variant: variant, stage: s, difficulty: difficulty, topic: topic)
         puzzle = nextPuzzle
         selectedCell = nextPuzzle.clues.first?.coords.first ?? CellCoord(0, 0)
+        letterInput = ""
+        letterInputFocused = false
         aiHintMessage = nil
         startDate = Date()
     }

@@ -87,11 +87,11 @@ public final class WordGameCatalog: Sendable {
                 summary: "Solve symmetrical black-and-white crossword grids where every white cell belongs to both an Across and Down entry.",
                 tier: .free,
                 touchMechanism: "Tap any white cell to select it; tap again to flip Across ↔ Down, or use the sticky Clue Banner arrows.",
-                adaNote: "Large-print zoom focus, high-contrast solid cell fill (≥ 7:1), ≥ 48 pt keyboard keys, and VoiceOver coordinate readouts.",
+                adaNote: "Large-print zoom focus, high-contrast solid cell fill (≥ 7:1), native Apple text entry, and VoiceOver coordinate readouts.",
                 boundaryRule: "Check Letter / Check Word never locks completed squares; black barrier squares cannot receive input.",
                 howToPlay: [
                     "Tap a white square or pick a clue from the Clue Drawer.",
-                    "Type letters on the large zero-autocorrect keyboard bar; cursor skips black blocks automatically.",
+                    "Tap a square and enter letters with the standard Apple keyboard; the cursor skips black blocks automatically.",
                     "Fill every white square accurately to clear the stage."
                 ],
                 strategies: [
@@ -211,7 +211,7 @@ public final class WordGameCatalog: Sendable {
                 boundaryRule: "Bijective 1–26 <-> A–Z mapping enforced strictly (cannot assign the same letter to two numbers).",
                 howToPlay: [
                     "Start from the 2 revealed starter cipher numbers.",
-                    "Tap any numbered tile and choose its candidate letter from the keyboard.",
+                    "Tap any numbered tile and type its candidate letter with the standard Apple keyboard.",
                     "Decode all active cipher numbers across the board to win."
                 ],
                 strategies: [
@@ -230,8 +230,8 @@ public final class WordGameCatalog: Sendable {
                 adaNote: "Includes single-step Undo + orphan 1-letter warning banner.",
                 boundaryRule: "Orphan warning flags isolated 1-cell white pockets; Undo restores exact block & letter state.",
                 howToPlay: [
-                    "Toggle between Letter Mode and Block Mode above the keyboard.",
-                    "Use symmetry and word lengths to stamp black blocks and enter Across/Down answers.",
+                    "Toggle between Letter Mode and Block Mode above the board.",
+                    "Use the standard Apple keyboard in Letter Mode; use Block Mode to stamp black squares.",
                     "Match all hidden words accurately."
                 ],
                 strategies: [
@@ -342,7 +342,7 @@ public final class WordGameCatalog: Sendable {
                 tagline: "Every row and column must form a clued word",
                 summary: "Fill the square so each row and each column is a valid, individually clued word; the column answers must match the row answers in order.",
                 tier: .paid,
-                touchMechanism: "Tap any square and use the large editorial A–Z keyboard; row and column clues remain visible beside the board when space permits.",
+                touchMechanism: "Tap any square and enter letters with the standard Apple keyboard; row and column clues remain visible beside the board when space permits.",
                 adaNote: "Cells expose row/column coordinates and clue context; board scales as a square without stretching.",
                 boundaryRule: "A stage is complete only when every row and column matches its authored answer and row-column symmetry holds.",
                 howToPlay: [
@@ -457,7 +457,7 @@ public final class WordGameCatalog: Sendable {
                 tagline: "Morph Start word to Goal word 1 letter per valid rung",
                 summary: "Transform the top word into the target word below by changing strictly one letter per rung through valid English words.",
                 tier: .free,
-                touchMechanism: "Tap the letter slot you want to swap, pick the new letter on the large keyboard bar, and press Next Rung.",
+                touchMechanism: "Tap the letter slot you want to swap, type its replacement with the standard Apple keyboard, and press Step Rung.",
                 adaNote: "Highlights the changed letter index automatically with Undo support.",
                 boundaryRule: "Every rung must differ by Hamming distance == 1 from prior rung and be a valid lexicon word.",
                 howToPlay: [
@@ -495,7 +495,7 @@ public final class WordGameCatalog: Sendable {
                 tagline: "Link each word to the final letter of the previous word",
                 summary: "Build an unbroken chain of valid words where every new entry starts with the last letter of the previous word.",
                 tier: .free,
-                touchMechanism: "Tap candidate letter chips or type on custom keyboard; starting letter is auto-locked Gold in the tray.",
+                touchMechanism: "Type the next word with the standard Apple keyboard; its required starting letter is kept in the entry field.",
                 adaNote: "Pre-fills the mandatory starting letter automatically so seniors never mistype it.",
                 boundaryRule: "Disallows duplicate words within a round and verifies starting-letter chaining strictly.",
                 howToPlay: [
@@ -552,11 +552,11 @@ public final class WordGameCatalog: Sendable {
                 tagline: "Classic 5-letter logic deduction with Gold ✓ & Sapphire ≈ feedback",
                 summary: "Deduce the secret 5-letter lexicon word in 6 attempts using strict Gold (exact position) and Sapphire (wrong position) feedback.",
                 tier: .free,
-                touchMechanism: "Custom ≥ 48 pt A–Z keyboard bar dynamically badge-marked Gold (✓), Sapphire (≈), or Grey (✕).",
+                touchMechanism: "Enter guesses with the standard Apple keyboard; evaluated letters receive Gold (✓), Sapphire (≈), or Grey (✕) feedback.",
                 adaNote: "Every evaluated tile renders ✓ / ≈ / ✕ symbols alongside high-contrast color + ReduceMotion crossfade.",
                 boundaryRule: "Strict multiset frequency bag scoring: duplicate guess letters never over-award Gold/Sapphire.",
                 howToPlay: [
-                    "Type a valid 5-letter word on the custom keyboard and tap Enter.",
+                    "Type a valid 5-letter word with the standard Apple keyboard and tap Guess.",
                     "Gold (✓) = right letter in exact spot; Sapphire (≈) = in the word elsewhere; Grey (✕) = not in word.",
                     "Solve the secret word within 6 rows."
                 ],
@@ -688,7 +688,7 @@ public extension LexiconGameEntry {
                 ]
             }
             return [
-                "A–Z letter tiles entered via the zero-autocorrect keyboard bar.",
+                "A–Z letters entered through the standard Apple text field.",
                 "Clue Drawer with numbered Across & Down prompts and non-spoiler AI Coach nudges."
             ]
         case .wordHunts:

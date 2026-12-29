@@ -22,7 +22,9 @@ public struct WordHuntSuiteGameView: View {
     @State private var wheelDraft: String = ""
     @State private var ladder: WordLadderState
     @State private var ladderDraft: String = ""
+    @State private var ladderLetterInput = ""
     @State private var selectedLadderSlot: Int = 0
+    @FocusState private var ladderInputFocused: Bool
     @State private var anagram: AnagramTwistState
     @State private var anagramPickedIndices: [Int] = []
     @State private var chain: EndLinkChainState
@@ -433,6 +435,7 @@ public struct WordHuntSuiteGameView: View {
                     let isSel = idx == selectedLadderSlot
                     Button {
                         selectedLadderSlot = idx
+                        ladderInputFocused = true
                     } label: {
                         Text(ch)
                             .font(.title2.monospaced().bold())
@@ -447,29 +450,32 @@ public struct WordHuntSuiteGameView: View {
                     .buttonStyle(.plain)
                 }
             }
-            Text("Tap a letter slot above, then pick the new letter to swap")
+            Text("Tap a letter slot above, then type its replacement")
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
-            LexiconEditorialKeyboard(
-                onLetter: { ch in
-                    var chars = Array(ladder.rungs.last ?? ladder.startWord).map(String.init)
-                    if selectedLadderSlot >= 0 && selectedLadderSlot < chars.count {
-                        chars[selectedLadderSlot] = ch
-                        ladderDraft = chars.joined()
-                    }
-                },
-                onBackspace: {
+            HStack(spacing: 8) {
+                TextField("Replacement letter", text: $ladderLetterInput)
+                    #if os(iOS)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .keyboardType(.asciiCapable)
+                    #endif
+                    .font(.title3.bold().monospaced())
+                    .textFieldStyle(.roundedBorder)
+                    .focused($ladderInputFocused)
+                    .accessibilityLabel("Replacement letter for slot \(selectedLadderSlot + 1)")
+                    .accessibilityHint("Changes stay in the draft until you submit the rung.")
+                    .onChange(of: ladderLetterInput) { _, value in handleLadderLetterInput(value) }
+                    .onSubmit(submitLadderDraft)
+
+                Button("Step Rung", action: submitLadderDraft)
+                    .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+                Button("Reset") {
                     ladderDraft = ladder.rungs.last ?? ladder.startWord
-                },
-                onSubmit: {
-                    if ladder.pushRung(ladderDraft) {
-                        hintMessage = nil
-                        if ladder.won { finish(won: true) }
-                    }
-                },
-                submitLabel: "Step Rung"
-            )
+                }
+                .buttonStyle(LexiconSecondaryButtonStyle())
+            }
         }
     }
 
@@ -549,17 +555,28 @@ public struct WordHuntSuiteGameView: View {
             }
             Text("Draft: \(chainDraft)")
                 .font(.title2.bold().monospaced())
-            LexiconEditorialKeyboard(
-                onLetter: { chainDraft.append($0) },
-                onBackspace: { if chainDraft.count > 1 { chainDraft.removeLast() } },
-                onSubmit: {
-                    if chain.submitNext(chainDraft) {
-                        chainDraft = chain.requiredFirstLetter
-                        if chain.won { finish(won: true) }
+            HStack(spacing: 8) {
+                TextField("Type a word", text: $chainDraft)
+                    #if os(iOS)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .keyboardType(.asciiCapable)
+                    #endif
+                    .font(.title3.bold().monospaced())
+                    .textFieldStyle(.roundedBorder)
+                    .accessibilityLabel("Next word, beginning with \(chain.requiredFirstLetter)")
+                    .accessibilityHint("The first letter is fixed; enter the remaining letters.")
+                    .onChange(of: chainDraft) { _, value in
+                        let letters = normalizedLetters(value)
+                        let required = chain.requiredFirstLetter
+                        let normalized = required + String(letters.dropFirst())
+                        if normalized != chainDraft { chainDraft = normalized }
                     }
-                },
-                submitLabel: "Link Word"
-            )
+                    .onSubmit(submitChainWord)
+
+                Button("Link Word", action: submitChainWord)
+                    .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
         }
     }
 
@@ -583,18 +600,25 @@ public struct WordHuntSuiteGameView: View {
                 }
             }
 
-            Text("Type word spotted in passage: \(passageDraft)")
-                .font(.subheadline.bold().monospaced())
+            HStack(spacing: 8) {
+                TextField("Type word spotted in passage", text: $passageDraft)
+                    #if os(iOS)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .keyboardType(.asciiCapable)
+                    #endif
+                    .font(.title3.bold().monospaced())
+                    .textFieldStyle(.roundedBorder)
+                    .accessibilityLabel("Word found in the passage")
+                    .onChange(of: passageDraft) { _, value in
+                        let normalized = normalizedLetters(value)
+                        if normalized != passageDraft { passageDraft = normalized }
+                    }
+                    .onSubmit(claimPassageWord)
 
-            LexiconEditorialKeyboard(
-                onLetter: { passageDraft.append($0) },
-                onBackspace: { if !passageDraft.isEmpty { passageDraft.removeLast() } },
-                onSubmit: {
-                    if passage.claimSpan(passageDraft) != nil && passage.won { finish(won: true) }
-                    passageDraft = ""
-                },
-                submitLabel: "Claim Word"
-            )
+                Button("Claim Word", action: claimPassageWord)
+                    .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+            }
         }
     }
 
@@ -660,13 +684,6 @@ public struct WordHuntSuiteGameView: View {
 
     // MARK: 20. EchoWord Deduction Grid
     private var echoWordView: some View {
-        var badges: [String: EchoMark] = [:]
-        for row in echo.rows {
-            for (ch, m) in zip(row.letters, row.marks) {
-                if badges[ch] == nil || m == .exactGold { badges[ch] = m }
-            }
-        }
-
         return VStack(spacing: 12) {
             VStack(spacing: 6) {
                 ForEach(0..<echo.maxAttempts, id: \.self) { rowIdx in
@@ -711,18 +728,27 @@ public struct WordHuntSuiteGameView: View {
                 }
             }
 
-            LexiconEditorialKeyboard(
-                badgeByLetter: badges,
-                onLetter: { if echoDraft.count < echo.wordLength { echoDraft.append($0) } },
-                onBackspace: { if !echoDraft.isEmpty { echoDraft.removeLast() } },
-                onSubmit: {
-                    if echo.submitGuess(echoDraft) {
-                        echoDraft = ""
-                        if echo.won || echo.lost { finish(won: echo.won) }
+            HStack(spacing: 8) {
+                TextField("Enter \(echo.wordLength)-letter guess", text: $echoDraft)
+                    #if os(iOS)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .keyboardType(.asciiCapable)
+                    #endif
+                    .font(.title3.bold().monospaced())
+                    .textFieldStyle(.roundedBorder)
+                    .disabled(echo.won || echo.lost)
+                    .accessibilityLabel("Guess the secret word")
+                    .onChange(of: echoDraft) { _, value in
+                        let normalized = String(normalizedLetters(value).prefix(echo.wordLength))
+                        if normalized != echoDraft { echoDraft = normalized }
                     }
-                },
-                submitLabel: "Guess"
-            )
+                    .onSubmit(submitEchoGuess)
+
+                Button("Guess", action: submitEchoGuess)
+                    .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
+                    .disabled(echoDraft.count != echo.wordLength || echo.won || echo.lost)
+            }
         }
     }
 
@@ -745,6 +771,47 @@ public struct WordHuntSuiteGameView: View {
         }
     }
 
+    private func normalizedLetters(_ input: String) -> String {
+        String(input.uppercased().filter { $0 >= "A" && $0 <= "Z" })
+    }
+
+    private func handleLadderLetterInput(_ input: String) {
+        guard let letter = normalizedLetters(input).first else {
+            ladderLetterInput = ""
+            return
+        }
+        ladderLetterInput = ""
+        let currentDraft = ladderDraft.isEmpty ? (ladder.rungs.last ?? ladder.startWord) : ladderDraft
+        var characters = Array(currentDraft).map(String.init)
+        guard characters.indices.contains(selectedLadderSlot) else { return }
+        characters[selectedLadderSlot] = String(letter)
+        ladderDraft = characters.joined()
+    }
+
+    private func submitLadderDraft() {
+        guard ladder.pushRung(ladderDraft) else { return }
+        hintMessage = nil
+        ladderDraft = ladder.rungs.last ?? ladder.startWord
+        if ladder.won { finish(won: true) }
+    }
+
+    private func submitChainWord() {
+        guard chain.submitNext(chainDraft) else { return }
+        chainDraft = chain.requiredFirstLetter
+        if chain.won { finish(won: true) }
+    }
+
+    private func claimPassageWord() {
+        if passage.claimSpan(passageDraft) != nil && passage.won { finish(won: true) }
+        passageDraft = ""
+    }
+
+    private func submitEchoGuess() {
+        guard echo.submitGuess(echoDraft) else { return }
+        echoDraft = ""
+        if echo.won || echo.lost { finish(won: echo.won) }
+    }
+
     private func finish(won: Bool) {
         onResult(currentStage, won, max(1, Int(Date().timeIntervalSince(startDate))))
     }
@@ -757,7 +824,7 @@ public struct WordHuntSuiteGameView: View {
         case "theme_path_weave": themeWeave = ThemePathWeaveState.make(stage: s, topic: topic); weavePath = []
         case "boggle_adjacent_rush": rush = AdjacentRushState.make(stage: s, difficulty: difficulty); rushPath = []; rushSecondsLeft = 90
         case "target_letter_wheel": wheel = TargetWheelState.make(stage: s, topic: topic); wheelDraft = ""
-        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord; selectedLadderSlot = 0
+        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord; ladderLetterInput = ""; selectedLadderSlot = 0; ladderInputFocused = false
         case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s, topic: topic); anagramPickedIndices = []
         case "shiritori_word_chain": chain = EndLinkChainState.make(stage: s); chainDraft = chain.requiredFirstLetter
         case "hidden_passage_hunt": passage = HiddenPassageState.make(stage: s, difficulty: difficulty, topic: topic); passageDraft = ""

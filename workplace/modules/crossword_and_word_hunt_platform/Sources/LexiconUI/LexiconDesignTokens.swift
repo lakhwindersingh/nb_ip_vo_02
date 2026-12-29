@@ -140,7 +140,8 @@ public struct LexiconSecondaryButtonStyle: ButtonStyle {
     }
 }
 
-/// Senior-friendly zero-autocorrect custom A-Z editorial keyboard with optional EchoMark status badges.
+/// Legacy custom letter keypad retained for source compatibility; game entry should use native text fields.
+@available(*, deprecated, message: "Use a SwiftUI TextField to present the native on-screen keyboard.")
 public struct LexiconEditorialKeyboard: View {
     public let badgeByLetter: [String: EchoMark]
     public let disabledLetters: Set<String>

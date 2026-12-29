@@ -15,6 +15,8 @@ public struct CognitiveCrosswordSuiteGameView: View {
     @State private var generationSeed: UInt64
     @State private var selectedBoard = 0
     @State private var selectedCell = 4
+    @State private var letterInput = ""
+    @FocusState private var letterInputFocused: Bool
     @State private var answerDrafts: [String: String] = [:]
     @State private var finalMetaDraft = ""
     @State private var rebusDraft = ""
@@ -113,12 +115,29 @@ public struct CognitiveCrosswordSuiteGameView: View {
                     if variant == .rebusRelay && selectedCell == rebusPuzzle.rebusIndex {
                         rebusInput
                     } else {
-                        LexiconEditorialKeyboard(
-                            onLetter: enterLetter,
-                            onBackspace: clearSelectedCell,
-                            onSubmit: checkPuzzle,
-                            submitLabel: "Check"
-                        )
+                        HStack(spacing: 8) {
+                            TextField("Type a letter", text: $letterInput)
+                                #if os(iOS)
+                                .textInputAutocapitalization(.characters)
+                                .autocorrectionDisabled()
+                                .keyboardType(.asciiCapable)
+                                #endif
+                                .font(.title3.bold().monospaced())
+                                .textFieldStyle(.roundedBorder)
+                                .focused($letterInputFocused)
+                                .disabled(isComplete)
+                                .accessibilityLabel("Enter a letter for the selected square")
+                                .accessibilityHint("Uses the standard Apple keyboard.")
+                                .onChange(of: letterInput) { _, value in handleNativeLetterInput(value) }
+
+                            Button {
+                                clearSelectedCell()
+                            } label: {
+                                Label("Delete", systemImage: "delete.left.fill")
+                            }
+                            .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentHazard))
+                            .disabled(isComplete)
+                        }
                         .padding(.horizontal, 4)
                     }
                 }
@@ -193,6 +212,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
                         selectedBoard = boardIndex
                         selectedCell = index
                         transientNotice = nil
+                        letterInputFocused = true
                     } label: {
                         ZStack(alignment: .topTrailing) {
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -285,11 +305,13 @@ public struct CognitiveCrosswordSuiteGameView: View {
                 #if os(iOS)
                 .textInputAutocapitalization(.characters)
                 .autocorrectionDisabled()
+                .keyboardType(.asciiCapable)
                 #endif
                 .font(.title3.bold().monospaced())
                 .padding(.horizontal, 12)
                 .frame(minHeight: LexiconDesignTokens.minTapTarget)
                 .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+                .focused($letterInputFocused)
                 .accessibilityLabel("Rebus token input")
                 .accessibilityHint("Enter the exact shared two-letter sequence for the marked square.")
             Button("Set Rebus", action: setRebusToken)
@@ -321,6 +343,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
                         #if os(iOS)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
+                        .keyboardType(.asciiCapable)
                         #endif
                         .font(.title3.bold().monospaced())
                         .padding(.horizontal, 12)
@@ -402,6 +425,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
                     #if os(iOS)
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
+                    .keyboardType(.asciiCapable)
                     #endif
                     .font(.title3.bold().monospaced())
                     .padding(.horizontal, 12)
@@ -453,6 +477,15 @@ public struct CognitiveCrosswordSuiteGameView: View {
         }
         transientNotice = accepted ? nil : "Select an open letter square before typing."
         reportCompletionIfNeeded()
+    }
+
+    private func handleNativeLetterInput(_ input: String) {
+        guard !input.isEmpty else { return }
+        letterInput = ""
+        for character in input.uppercased() where character >= "A" && character <= "Z" {
+            guard !isComplete else { break }
+            enterLetter(String(character))
+        }
     }
 
     private func clearSelectedCell() {
@@ -557,6 +590,8 @@ public struct CognitiveCrosswordSuiteGameView: View {
         chainPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed)
         selectedBoard = 0
         selectedCell = variant == .rebusRelay ? rebusPuzzle.rebusIndex : 0
+        letterInput = ""
+        letterInputFocused = false
         answerDrafts = [:]
         finalMetaDraft = ""
         rebusDraft = ""

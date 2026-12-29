@@ -55,6 +55,8 @@ import Testing
     #expect(deck.count == 52)
     #expect(Set(deck.map(\.id)).count == 52)
     #expect(ChakraPatraStandardDeck.make(deckCount: 2, jokersPerDeck: 1).count == 106)
+    #expect(ChakraPatraStandardDeck.make(deckCount: Int.max).isEmpty)
+    #expect(ChakraPatraStandardDeck.make(jokersPerDeck: Int.max).isEmpty)
     #expect(ChakraPatraStandardDeck.deal(seed: 42).map { $0.map(\.id) } == ChakraPatraStandardDeck.deal(seed: 42).map { $0.map(\.id) })
     #expect(ChakraPatraStandardDeck.deal(seed: 42, seats: Int.max, cardsPerSeat: 13).isEmpty)
     let partnershipDeal = try #require(ChakraPatraTrickEngine.partnershipDeal(seed: 77, revealedTrumpIndicator: true))

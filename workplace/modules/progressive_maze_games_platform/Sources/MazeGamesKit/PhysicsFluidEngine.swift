@@ -372,7 +372,13 @@ public struct TiltBallMazeState: Codable, Sendable {
     /// 4x sub-stepped integration prevents tunneling; 0.65 * radius pit-edge forgiveness.
     public mutating func stepPhysics(tiltX: Double, tiltY: Double, dt: Double = 1.0 / 60.0) {
         guard !won, !lost else { return }
-        let subDt = dt / 4.0
+        guard dt.isFinite, dt > 0, tiltX.isFinite, tiltY.isFinite,
+              gridSize > 0, walls.count == gridSize, walls.allSatisfy({ $0.count == gridSize }),
+              ballX.isFinite, ballY.isFinite, velX.isFinite, velY.isFinite,
+              ballRadius.isFinite, ballRadius > 0, ballRadius < Double(gridSize) / 2,
+              ballX >= ballRadius, ballX <= Double(gridSize) - ballRadius,
+              ballY >= ballRadius, ballY <= Double(gridSize) - ballRadius else { return }
+        let subDt = min(dt, 0.1) / 4.0
         let accel = 18.0
         for _ in 0..<4 {
             velX = (velX + max(-1.0, min(1.0, tiltX)) * accel * subDt) * 0.985
@@ -420,6 +426,7 @@ public struct TiltBallMazeState: Codable, Sendable {
     }
 
     private func collidesWall(x: Double, y: Double) -> Bool {
+        guard x.isFinite, y.isFinite, ballRadius.isFinite, gridSize > 0 else { return true }
         let bound = Double(gridSize) - ballRadius
         if x < ballRadius || x > bound || y < ballRadius || y > bound { return true }
         let checks = [
@@ -429,9 +436,9 @@ public struct TiltBallMazeState: Codable, Sendable {
             (x + ballRadius, y + ballRadius)
         ]
         for (px, py) in checks {
-            let r = Int(floor(py))
-            let c = Int(floor(px))
-            if r < 0 || r >= gridSize || c < 0 || c >= gridSize || walls[r][c] { return true }
+            guard let r = Int(exactly: floor(py)), let c = Int(exactly: floor(px)),
+                  walls.indices.contains(r), walls[r].indices.contains(c) else { return true }
+            if walls[r][c] { return true }
         }
         return false
     }
@@ -486,13 +493,22 @@ public struct IceBlockPushState: Codable, Sendable {
     }
 
     private func isSolid(_ c: GridCoord) -> Bool {
-        c.r < 0 || c.r >= gridSize || c.c < 0 || c.c >= gridSize || walls[c.r][c.c]
+        guard c.r >= 0, c.r < gridSize, c.c >= 0, c.c < gridSize,
+              walls.indices.contains(c.r), walls[c.r].indices.contains(c.c) else { return true }
+        return walls[c.r][c.c]
+    }
+
+    private func isWithinBoard(_ c: GridCoord) -> Bool {
+        c.r >= 0 && c.r < gridSize && c.c >= 0 && c.c < gridSize
     }
 
     /// Slides player across ice; if adjacent tile is an Ice Block, launches block until wall/edge (crushing pinned foes).
     @discardableResult
     public mutating func glide(_ dir: MazeDirection) -> Bool {
-        guard !won else { return false }
+        guard !won, gridSize > 0, walls.count == gridSize,
+              walls.allSatisfy({ $0.count == gridSize }),
+              isWithinBoard(player), isWithinBoard(exit),
+              blocks.allSatisfy(isWithinBoard), enemies.allSatisfy(isWithinBoard) else { return false }
         let adj = GridCoord(player.r + dir.dr, player.c + dir.dc)
         if blocks.contains(adj) {
             // Slide the ice block across the corridor!

@@ -39,7 +39,7 @@ public enum MazeDifficulty: String, CaseIterable, Codable, Sendable, Identifiabl
     }
 
     public func gameplayStage(forCampaignStage campaignStage: Int) -> Int {
-        let safeStage = max(1, campaignStage)
+        let safeStage = min(100, max(1, campaignStage))
         switch self {
         case .beginner:
             return max(1, (safeStage + 1) / 2)

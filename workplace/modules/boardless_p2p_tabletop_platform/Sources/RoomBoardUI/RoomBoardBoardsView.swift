@@ -11,18 +11,49 @@ public struct RoomBoardCanvasView: View {
     }
 
     public var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let highContrast = accessibilityContrast == .increased
         ZStack {
             boardBackground
-                .overlay(Color.black.opacity(colorScheme == .dark ? 0.20 : 0).allowsHitTesting(false))
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(colorScheme == .dark ? Color.white.opacity(accessibilityContrast == .increased ? 0.9 : 0.48) : Color.black.opacity(accessibilityContrast == .increased ? 0.82 : 0.38), lineWidth: accessibilityContrast == .increased ? 3 : 1.8)
+                .overlay(Color.black.opacity(colorScheme == .dark ? 0.16 : 0).allowsHitTesting(false))
+                .overlay {
+                    RadialGradient(
+                        colors: [Color.white.opacity(highContrast ? 0.04 : (colorScheme == .dark ? 0.07 : 0.22)), Color.clear],
+                        center: .topLeading,
+                        startRadius: 10,
+                        endRadius: 420
+                    )
+                    .allowsHitTesting(false)
+                }
+                .clipShape(shape)
+                .overlay {
+                    ZStack {
+                        shape.strokeBorder(
+                            LinearGradient(
+                                colors: [Color.white.opacity(colorScheme == .dark ? 0.42 : 0.72), Color.white.opacity(0.08)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ),
+                            lineWidth: highContrast ? 2.4 : 1.6
+                        )
+                        shape.strokeBorder(
+                            session.boardTheme.primaryTrim.opacity(highContrast ? 0.95 : 0.65),
+                            lineWidth: highContrast ? 2 : 1.4
+                        )
+                    }
+                    .allowsHitTesting(false)
+                }
+                .background(
+                    shape
+                        .fill(session.boardTheme.frameBackground)
+                        .overlay(shape.strokeBorder(Color.black.opacity(0.35), lineWidth: 1).allowsHitTesting(false))
+                        .offset(y: 4)
                 )
-                .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 4)
+                .padding(.bottom, 4)
+                .shadow(color: .black.opacity(0.24), radius: 10, x: 0, y: 5)
 
             boardContent
-                .padding(10)
+                .padding(12)
                 .scaleEffect(session.snapshot.gameID == .chineseCheckers ? 1.0 : CGFloat(session.boardZoom))
                 .simultaneousGesture(
                     MagnificationGesture()
@@ -32,7 +63,6 @@ public struct RoomBoardCanvasView: View {
                         }
                 )
         }
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .aspectRatio(session.snapshot.gameID == .mancala ? 2.0 : 1.0, contentMode: .fit)
     }
 
@@ -41,18 +71,36 @@ public struct RoomBoardCanvasView: View {
         switch session.boardTheme {
         case .beechwood:
             ZStack {
-                LinearGradient(colors: [Color(red: 0.92, green: 0.83, blue: 0.69), Color(red: 0.83, green: 0.71, blue: 0.54)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear.overlay { Image("BoardTex_Sandalwood").resizable().scaledToFill().opacity(0.24) }.clipped().allowsHitTesting(false)
+                LinearGradient(colors: [Color(red: 0.91, green: 0.80, blue: 0.63), Color(red: 0.80, green: 0.66, blue: 0.47)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Color.clear.overlay {
+                    Image("BoardTex_Beechwood")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.52)
+                        .blendMode(.softLight)
+                }.clipped().allowsHitTesting(false)
             }
         case .slateMarble:
             ZStack {
-                LinearGradient(colors: [Color(red: 0.88, green: 0.90, blue: 0.93), Color(red: 0.76, green: 0.80, blue: 0.85)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear.overlay { Image("BoardTex_Marble").resizable().scaledToFill().opacity(0.28) }.clipped().allowsHitTesting(false)
+                LinearGradient(colors: [Color(red: 0.86, green: 0.89, blue: 0.93), Color(red: 0.72, green: 0.77, blue: 0.83)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Color.clear.overlay {
+                    Image("BoardTex_SlateMarble")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.55)
+                        .blendMode(.softLight)
+                }.clipped().allowsHitTesting(false)
             }
         case .midnightFelt:
             ZStack {
-                LinearGradient(colors: [Color(red: 0.14, green: 0.22, blue: 0.26), Color(red: 0.09, green: 0.14, blue: 0.18)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear.overlay { Image("BoardTex_Jade").resizable().scaledToFill().opacity(0.22) }.clipped().allowsHitTesting(false)
+                LinearGradient(colors: [Color(red: 0.08, green: 0.21, blue: 0.20), Color(red: 0.04, green: 0.13, blue: 0.13)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Color.clear.overlay {
+                    Image("BoardTex_MidnightFelt")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.56)
+                        .blendMode(.softLight)
+                }.clipped().allowsHitTesting(false)
             }
         }
     }
@@ -250,14 +298,14 @@ struct RoomBoardPieceToken: View {
                         )
                 )
 
-            // Modern minimalist asset texture overlays
+            // Modern minimalist & Comfy Cloud asset texture overlays
             switch style {
-            case .peg:
-                Image("Piece_Minimalist_Peg")
+            case .peg, .stone:
+                Image("InGame_RoomMarble")
                     .resizable()
                     .scaledToFit()
-                    .opacity(0.40)
-                    .blendMode(.overlay)
+                    .opacity(0.45)
+                    .blendMode(.softLight)
                     .clipShape(Circle())
             case .standard, .disk:
                 Image("Piece_Minimalist_Token")
@@ -267,18 +315,16 @@ struct RoomBoardPieceToken: View {
                     .blendMode(.overlay)
                     .clipShape(Circle())
             case .pawn:
-                Circle()
-                    .strokeBorder(themeAccent.opacity(0.45), lineWidth: 1)
-                    .padding(size * 0.22)
-            case .stone:
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [Color.white.opacity(0.32), Color.clear],
-                            center: .topLeading,
-                            startRadius: 0,
-                            endRadius: size * 0.45
-                        )
+                Image("Piece_Minimalist_Pawn")
+                    .resizable()
+                    .scaledToFit()
+                    .opacity(0.28)
+                    .blendMode(.overlay)
+                    .clipShape(Circle())
+                    .overlay(
+                        Circle()
+                            .strokeBorder(themeAccent.opacity(0.55), lineWidth: 1)
+                            .padding(size * 0.20)
                     )
             case .fox:
                 Image(systemName: "flame.fill")
@@ -347,6 +393,32 @@ private struct ChineseCheckersBoardView: View {
             let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
             let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
+                // Carved inlaid hex lattice lines connecting adjacent star cells
+                Path { path in
+                    let coords = RoomBoardLayouts.chineseCheckersCoords
+                    for i in 0..<coords.count {
+                        let c1 = coords[i]
+                        let p1 = CGPoint(
+                            x: cx + (CGFloat(c1.q) + CGFloat(c1.r) * 0.5) * scale * 1.12,
+                            y: cy + CGFloat(c1.r) * scale * 0.96
+                        )
+                        for j in (i + 1)..<coords.count {
+                            let c2 = coords[j]
+                            let dq = c1.q - c2.q
+                            let dr = c1.r - c2.r
+                            if abs(dq) <= 1 && abs(dr) <= 1 && abs(dq + dr) <= 1 {
+                                let p2 = CGPoint(
+                                    x: cx + (CGFloat(c2.q) + CGFloat(c2.r) * 0.5) * scale * 1.12,
+                                    y: cy + CGFloat(c2.r) * scale * 0.96
+                                )
+                                path.move(to: p1)
+                                path.addLine(to: p2)
+                            }
+                        }
+                    }
+                }
+                .stroke(markingColor.opacity(0.42), style: StrokeStyle(lineWidth: highContrast ? 2 : 1.4, lineCap: .round))
+
                 ForEach(0..<RoomBoardLayouts.chineseCheckersCoords.count, id: \.self) { idx in
                     let coord = RoomBoardLayouts.chineseCheckersCoords[idx]
                     let x = cx + (CGFloat(coord.q) + CGFloat(coord.r) * 0.5) * scale * 1.12
@@ -439,15 +511,33 @@ private struct LudoBoardView: View {
             let highContrast = accessibilityContrast == .increased
             let markingColor = session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
-                // 4 corner yards
+                // 4 corner yards with inlaid piece pedestals
                 ForEach(0..<4, id: \.self) { s in
                     let xOff: CGFloat = (s == 1 || s == 2) ? 9 * cell : 0
                     let yOff: CGFloat = (s == 2 || s == 3) ? 9 * cell : 0
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(seatColor(s).opacity(0.18))
-                        .frame(width: 6 * cell, height: 6 * cell)
-                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(seatColor(s).opacity(0.65), lineWidth: 1.5))
-                        .position(x: xOff + 3 * cell, y: yOff + 3 * cell)
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(seatColor(s).opacity(0.22))
+                            .frame(width: 6 * cell, height: 6 * cell)
+                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(seatColor(s).opacity(0.75), lineWidth: 1.8))
+                        RoundedRectangle(cornerRadius: 9)
+                            .fill(session.boardTheme.lightCell.opacity(0.88))
+                            .frame(width: 4.3 * cell, height: 4.3 * cell)
+                            .overlay(RoundedRectangle(cornerRadius: 9).stroke(markingColor.opacity(0.4), lineWidth: 1))
+                    }
+                    .position(x: xOff + 3 * cell, y: yOff + 3 * cell)
+                }
+
+                // 4 colored home columns (steps 51..56)
+                ForEach(0..<4, id: \.self) { s in
+                    ForEach(1...5, id: \.self) { step in
+                        let pos = gridCoord(seat: s, relPos: 50 + step, tokenIdx: 0)
+                        Rectangle()
+                            .fill(seatColor(s).opacity(0.32))
+                            .frame(width: cell - 1, height: cell - 1)
+                            .overlay(Rectangle().stroke(markingColor.opacity(0.68), lineWidth: highContrast ? 1.25 : 0.9))
+                            .position(x: pos.0 * cell, y: pos.1 * cell)
+                    }
                 }
 
                 // 52 outer track squares
@@ -598,17 +688,20 @@ private struct NineMensMorrisBoardView: View {
             let targetFill = session.boardTheme.moveTargetFill(highContrast: highContrast)
             let targetOutline = session.boardTheme.moveTargetOutline(isDark: colorScheme == .dark, highContrast: highContrast)
             ZStack {
-                // Lines
+                // Carved inlaid groove + top lines
                 ForEach(0..<RoomBoardLayouts.morrisAdjacency.count, id: \.self) { i in
                     let p1 = RoomBoardLayouts.morrisPoints[i]
                     ForEach(RoomBoardLayouts.morrisAdjacency[i], id: \.self) { j in
                         if i < j {
                             let p2 = RoomBoardLayouts.morrisPoints[j]
-                            Path { path in
+                            let linePath = Path { path in
                                 path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
                                 path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
                             }
-                            .stroke(markingColor, style: StrokeStyle(lineWidth: highContrast ? 3 : 2.6, lineCap: .round))
+                            linePath
+                                .stroke(Color.black.opacity(0.32), style: StrokeStyle(lineWidth: highContrast ? 4.5 : 4.0, lineCap: .round))
+                            linePath
+                                .stroke(markingColor, style: StrokeStyle(lineWidth: highContrast ? 3 : 2.5, lineCap: .round))
                         }
                     }
                 }
@@ -736,20 +829,41 @@ private struct MancalaBoardView: View {
     }
 
     private func storeView(count: Int, label: String, color: Color, pitTarget: CGFloat) -> some View {
-        VStack(spacing: 4) {
+        let visibleSeeds = min(count, 5)
+        let seedSize = max(10, pitTarget * 0.24)
+        return VStack(spacing: 4) {
             Text(label).font(.system(size: max(10, pitTarget * 0.16), weight: .bold)).foregroundStyle(color)
-            RoundedRectangle(cornerRadius: 16)
-                .fill(session.boardTheme.darkCell.opacity(0.45))
-                .frame(width: pitTarget * 0.68, height: pitTarget * 2.8)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .strokeBorder(markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
-                )
-                .overlay(
-                    Text("\(count)")
-                        .font(.system(size: max(16, pitTarget * 0.30), weight: .bold))
-                        .foregroundStyle(.white)
-                )
+            ZStack {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(
+                        LinearGradient(
+                            colors: [session.boardTheme.darkCell.opacity(0.68), session.boardTheme.darkCell.opacity(0.42)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: pitTarget * 0.72, height: pitTarget * 2.8)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .strokeBorder(markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
+                    )
+                    .shadow(color: .black.opacity(0.28), radius: 2, x: 0, y: 2)
+                if visibleSeeds > 0 {
+                    VStack(spacing: 2) {
+                        ForEach(0..<visibleSeeds, id: \.self) { _ in
+                            Image("InGame_RoomSeed")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: seedSize, height: seedSize)
+                        }
+                    }
+                    .opacity(0.75)
+                }
+                Text("\(count)")
+                    .font(.system(size: max(16, pitTarget * 0.30), weight: .heavy, design: .rounded))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.85), radius: 2)
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Seat \(label == "S1" ? "1" : "2") store")
@@ -759,14 +873,44 @@ private struct MancalaBoardView: View {
     private func pitButton(pit: Int, seat: Int, targetSize: CGFloat) -> some View {
         let count = session.snapshot.boardCells[safe: pit] ?? 0
         let isActive = (session.snapshot.currentSeat == seat) && count > 0
+        let visibleSeeds = min(count, 5)
+        let seedSize = max(9, targetSize * 0.24)
+        let ringRadius = targetSize * 0.20
         return Button {
             if isActive { session.handleTap(cell: pit) }
         } label: {
-            Circle()
-                .fill(isActive ? seatColor(seat).opacity(0.32) : session.boardTheme.darkCell.opacity(0.35))
-                .frame(width: targetSize * 0.8, height: targetSize * 0.8)
-                .overlay(Circle().stroke(isActive ? seatColor(seat) : markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2))
-                .overlay(Text("\(count)").font(.system(size: max(14, targetSize * 0.24), weight: .bold)).foregroundStyle(.white).shadow(color: .black.opacity(0.7), radius: 1))
+            ZStack {
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [
+                                (isActive ? seatColor(seat).opacity(0.38) : session.boardTheme.darkCell.opacity(0.55)),
+                                session.boardTheme.darkCell.opacity(0.25)
+                            ],
+                            center: .center,
+                            startRadius: 2,
+                            endRadius: targetSize * 0.42
+                        )
+                    )
+                    .frame(width: targetSize * 0.82, height: targetSize * 0.82)
+                    .overlay(Circle().stroke(isActive ? seatColor(seat) : markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2))
+                if visibleSeeds > 0 {
+                    ForEach(0..<visibleSeeds, id: \.self) { sIdx in
+                        let angle = Double(sIdx) * (2.0 * Double.pi / Double(max(1, visibleSeeds)))
+                        let rad: CGFloat = visibleSeeds == 1 ? 0 : ringRadius
+                        Image("InGame_RoomSeed")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: seedSize, height: seedSize)
+                            .offset(x: cos(angle) * rad, y: sin(angle) * rad)
+                            .opacity(0.82)
+                    }
+                }
+                Text("\(count)")
+                    .font(.system(size: max(13, targetSize * 0.24), weight: .heavy, design: .rounded))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.85), radius: 2)
+            }
         }
         .buttonStyle(.plain)
         .disabled(!isActive)
@@ -1098,12 +1242,12 @@ private struct BackgammonBoardView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(isTarget ? targetFill : (pt % 2 == 0 ? session.boardTheme.darkCell.opacity(0.45) : session.boardTheme.lightCell.opacity(0.35)))
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(markingColor.opacity(0.75), lineWidth: accessibilityContrast == .increased ? 1.4 : 0.9))
+                BackgammonPointTriangle(pointsDown: top)
+                    .fill(isTarget ? targetFill : (pt % 2 == 0 ? session.boardTheme.darkCell.opacity(0.68) : session.boardTheme.lightCell.opacity(0.56)))
+                    .overlay(BackgammonPointTriangle(pointsDown: top).stroke(markingColor.opacity(0.8), lineWidth: accessibilityContrast == .increased ? 1.5 : 1.0))
                     .overlay {
                         if isTarget {
-                            RoundedRectangle(cornerRadius: 4).stroke(targetOutline, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
+                            BackgammonPointTriangle(pointsDown: top).stroke(targetOutline, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
                         }
                     }
             )
@@ -1136,18 +1280,21 @@ private struct FoxAndGeeseBoardView: View {
                     ForEach(RoomBoardLayouts.foxCrossNeighbors(of: i), id: \.self) { j in
                         if i < j {
                             let p2 = RoomBoardLayouts.foxCrossPoints[j]
-                            Path { path in
+                            let linePath = Path { path in
                                 path.move(to: CGPoint(x: (CGFloat(p1.x) + 0.5) * step, y: (CGFloat(p1.y) + 0.5) * step))
                                 path.addLine(to: CGPoint(x: (CGFloat(p2.x) + 0.5) * step, y: (CGFloat(p2.y) + 0.5) * step))
                             }
-                            .stroke(markingColor, style: StrokeStyle(lineWidth: highContrast ? 3 : 2.6, lineCap: .round))
+                            linePath
+                                .stroke(Color.black.opacity(0.32), style: StrokeStyle(lineWidth: highContrast ? 4.5 : 4.0, lineCap: .round))
+                            linePath
+                                .stroke(markingColor, style: StrokeStyle(lineWidth: highContrast ? 3 : 2.5, lineCap: .round))
                         }
                     }
                 }
 
                 ForEach(0..<33, id: \.self) { idx in
                     let pt = RoomBoardLayouts.foxCrossPoints[idx]
-                    let val = session.snapshot.boardCells[idx]
+                    let val = session.snapshot.boardCells[safe: idx] ?? -1
                     let isTarget = session.legalTargets.contains(idx) || session.hintTargetCell == idx
                     let isSelected = session.selectedCell == idx
                     Button {
@@ -1177,5 +1324,24 @@ private struct FoxAndGeeseBoardView: View {
                 }
             }
         }
+    }
+}
+
+private struct BackgammonPointTriangle: Shape {
+    let pointsDown: Bool
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        if pointsDown {
+            path.move(to: CGPoint(x: rect.minX + 1, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX - 1, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY - 2))
+        } else {
+            path.move(to: CGPoint(x: rect.minX + 1, y: rect.maxY))
+            path.addLine(to: CGPoint(x: rect.maxX - 1, y: rect.maxY))
+            path.addLine(to: CGPoint(x: rect.midX, y: rect.minY + 2))
+        }
+        path.closeSubpath()
+        return path
     }
 }

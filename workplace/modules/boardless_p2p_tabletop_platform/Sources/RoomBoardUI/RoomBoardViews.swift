@@ -321,8 +321,14 @@ public struct RoomBoardRootView: View {
                 Button {
                     session.rollDice()
                 } label: {
-                    Label("Roll Dice", systemImage: "die.face.5.fill")
-                        .frame(maxWidth: .infinity)
+                    HStack(spacing: 6) {
+                        Image("InGame_RoomDice")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 22, height: 22)
+                        Text("Roll Dice")
+                    }
+                    .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(RoomBoardGlassyButtonStyle(tint: seatColor(session.snapshot.currentSeat)))
                 .disabled(!session.isLocalTurnAllowed)

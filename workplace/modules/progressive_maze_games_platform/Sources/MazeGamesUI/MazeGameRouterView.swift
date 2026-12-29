@@ -14,9 +14,11 @@ public struct MazeGameRouterView: View {
 
     public init(entry: MazeGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
         self.entry = entry
-        self.initialStage = initialStage
+        let safeMaximum = min(100, max(1, entry.maxCampaignLevels))
+        let safeInitialStage = min(safeMaximum, max(1, initialStage))
+        self.initialStage = safeInitialStage
         self.onResult = onResult
-        _activeStage = State(initialValue: initialStage)
+        _activeStage = State(initialValue: safeInitialStage)
     }
 
     @ViewBuilder
@@ -70,11 +72,13 @@ public struct MazeGameRouterView: View {
     }
 
     private func handleResult(_ completedStage: Int, _ won: Bool, _ elapsedSeconds: Int) {
-        onResult(completedStage, won, elapsedSeconds)
+        let maximumStage = min(100, max(1, entry.maxCampaignLevels))
+        let safeCompletedStage = min(maximumStage, max(1, completedStage))
+        onResult(safeCompletedStage, won, elapsedSeconds)
         guard won else { return }
 
-        let nextStage = min(entry.maxCampaignLevels, completedStage + 1)
-        if nextStage > completedStage {
+        if safeCompletedStage < maximumStage {
+            let nextStage = safeCompletedStage + 1
             activeStage = nextStage
             presentBanner("Level \(nextStage) Starting")
         } else {

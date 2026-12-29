@@ -86,8 +86,9 @@ public struct MazeAggregateRecord: Sendable, Codable {
     public var losses: Int = 0
     public var highestStage: Int = 1
     public var winRatePercent: Int {
-        let total = wins + losses
-        return total == 0 ? 0 : Int((Double(wins) / Double(total) * 100).rounded())
+        let safeWins = Double(max(0, wins))
+        let total = safeWins + Double(max(0, losses))
+        return total == 0 ? 0 : Int((safeWins / total * 100).rounded())
     }
 }
 
@@ -98,20 +99,29 @@ public struct MazeStatsStore: Sendable, Codable {
     public var history: [MazeMatchRecord] = []
 
     public var summaryRatio: String { "\(totalWins)W : \(totalLosses)L" }
-    public var totalPlayed: Int { totalWins + totalLosses }
+    public var totalPlayed: Int {
+        let (total, overflow) = max(0, totalWins).addingReportingOverflow(max(0, totalLosses))
+        return overflow ? Int.max : total
+    }
 
     public mutating func recordMatch(gameID: String, gameName: String, stage: Int, won: Bool, elapsedSeconds: Int) {
-        if won { totalWins += 1 } else { totalLosses += 1 }
+        let safeStage = min(100, max(1, stage))
+        if won { totalWins = Self.incremented(totalWins) } else { totalLosses = Self.incremented(totalLosses) }
         var agg = byGame[gameID, default: MazeAggregateRecord()]
         if won {
-            agg.wins += 1
-            agg.highestStage = max(agg.highestStage, stage + 1)
+            agg.wins = Self.incremented(agg.wins)
+            agg.highestStage = max(agg.highestStage, min(100, safeStage + 1))
         } else {
-            agg.losses += 1
+            agg.losses = Self.incremented(agg.losses)
         }
         byGame[gameID] = agg
-        history.insert(MazeMatchRecord(id: UUID(), gameID: gameID, gameName: gameName, stage: stage, won: won, elapsedSeconds: elapsedSeconds, date: Date()), at: 0)
+        history.insert(MazeMatchRecord(id: UUID(), gameID: gameID, gameName: gameName, stage: safeStage, won: won, elapsedSeconds: elapsedSeconds, date: Date()), at: 0)
         if history.count > 120 { history = Array(history.prefix(120)) }
+    }
+
+    private static func incremented(_ value: Int) -> Int {
+        let safeValue = max(0, value)
+        return safeValue == Int.max ? Int.max : safeValue + 1
     }
 
     private static let storageKey = "com.neutronbinary.mazeshift.playerStats.v1"
@@ -148,7 +158,7 @@ public struct MazeCampaignProgress: Sendable, Codable {
         gameID: String,
         difficulty: MazeDifficulty
     ) -> Int {
-        max(1, stageByTrack[Self.trackKey(gameID: gameID, difficulty: difficulty), default: 1])
+        min(100, max(1, stageByTrack[Self.trackKey(gameID: gameID, difficulty: difficulty), default: 1]))
     }
 
     public func currentGameplayStage(
@@ -158,7 +168,8 @@ public struct MazeCampaignProgress: Sendable, Codable {
     ) -> Int {
         let key = Self.trackKey(gameID: gameID, difficulty: difficulty)
         let fallbackStage = difficulty.gameplayStage(forCampaignStage: currentStage(gameID: gameID, difficulty: difficulty))
-        return min(max(1, maximumStage), max(1, gameplayStageByTrack?[key] ?? fallbackStage))
+        let safeMaximum = min(100, max(1, maximumStage))
+        return min(safeMaximum, max(1, gameplayStageByTrack?[key] ?? fallbackStage))
     }
 
     public mutating func recordWin(
@@ -169,13 +180,19 @@ public struct MazeCampaignProgress: Sendable, Codable {
         maximumStage: Int
     ) {
         let key = Self.trackKey(gameID: gameID, difficulty: difficulty)
-        let nextStage = min(max(1, maximumStage), max(1, completedStage + 1))
+        let safeMaximum = min(100, max(1, maximumStage))
+        let nextStage = Self.nextStage(after: completedStage, maximumStage: safeMaximum)
         stageByTrack[key] = max(stageByTrack[key, default: 1], nextStage)
         var gameplayStages = gameplayStageByTrack ?? [:]
         let completedGameplayStage = completedGameplayStage ?? difficulty.gameplayStage(forCampaignStage: completedStage)
-        let nextGameplayStage = min(max(1, maximumStage), max(1, completedGameplayStage + 1))
+        let nextGameplayStage = Self.nextStage(after: completedGameplayStage, maximumStage: safeMaximum)
         gameplayStages[key] = max(gameplayStages[key, default: 1], nextGameplayStage)
         gameplayStageByTrack = gameplayStages
+    }
+
+    private static func nextStage(after completedStage: Int, maximumStage: Int) -> Int {
+        let safeCompletedStage = max(1, completedStage)
+        return safeCompletedStage >= maximumStage ? maximumStage : safeCompletedStage + 1
     }
 
     public static func load(

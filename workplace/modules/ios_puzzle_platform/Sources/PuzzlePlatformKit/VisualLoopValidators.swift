@@ -102,8 +102,10 @@ public enum VisualLoopValidators {
         if let start = adj.keys.first {
             var visited: Set<GridCoord> = [start]
             var queue: [GridCoord] = [start]
-            while !queue.isEmpty {
-                let cur = queue.removeFirst()
+            var queueIndex = 0
+            while queueIndex < queue.count {
+                let cur = queue[queueIndex]
+                queueIndex += 1
                 for nxt in adj[cur, default: []] where !visited.contains(nxt) {
                     visited.insert(nxt)
                     queue.append(nxt)
@@ -177,8 +179,10 @@ public enum VisualLoopValidators {
         if let start = sea.first {
             var seen: Set<GridCoord> = [start]
             var q = [start]
-            while !q.isEmpty {
-                let cur = q.removeFirst()
+            var queueIndex = 0
+            while queueIndex < q.count {
+                let cur = q[queueIndex]
+                queueIndex += 1
                 for nb in neighbors(cur) where sea.contains(nb) && !seen.contains(nb) {
                     seen.insert(nb)
                     q.append(nb)
@@ -192,9 +196,11 @@ public enum VisualLoopValidators {
         for cell in unshaded where !visited.contains(cell) {
             var comp: [GridCoord] = []
             var q = [cell]
+            var queueIndex = 0
             visited.insert(cell)
-            while !q.isEmpty {
-                let cur = q.removeFirst()
+            while queueIndex < q.count {
+                let cur = q[queueIndex]
+                queueIndex += 1
                 comp.append(cur)
                 for nb in neighbors(cur) where unshaded.contains(nb) && !visited.contains(nb) {
                     visited.insert(nb)
@@ -275,8 +281,10 @@ public enum VisualLoopValidators {
         if let start = islands.keys.first {
             var seen: Set<GridCoord> = [start]
             var q = [start]
-            while !q.isEmpty {
-                let cur = q.removeFirst()
+            var queueIndex = 0
+            while queueIndex < q.count {
+                let cur = q[queueIndex]
+                queueIndex += 1
                 for nb in adj[cur, default: []] where !seen.contains(nb) {
                     seen.insert(nb)
                     q.append(nb)

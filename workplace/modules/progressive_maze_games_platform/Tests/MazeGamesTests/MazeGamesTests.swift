@@ -24,6 +24,9 @@ struct MazeGamesTests {
         #expect(MazeDifficulty.expert.gameplayStage(forCampaignStage: 1) == 4)
         #expect(MazeDifficulty.expert.gameplayStage(forCampaignStage: 8) == 11)
         #expect(MazeDifficulty.beginner.gameplayStage(forCampaignStage: -4) == 1)
+        #expect(MazeDifficulty.beginner.gameplayStage(forCampaignStage: Int.max) == 50)
+        #expect(MazeDifficulty.expert.gameplayStage(forCampaignStage: Int.max) == 100)
+        #expect(MazeDifficulty.expert.gameplayStage(forCampaignStage: Int.min) == 4)
     }
 
     @Test("Campaign progress is independent by game and difficulty and migrates legacy progress to Intermediate")
@@ -50,6 +53,16 @@ struct MazeGamesTests {
         progress.recordWin(gameID: "hyperbolic_maze", difficulty: .beginner, completedStage: 20, maximumStage: 20)
         #expect(progress.currentStage(gameID: "hyperbolic_maze", difficulty: .beginner) == 20)
 
+        progress.recordWin(
+            gameID: "hyperbolic_maze",
+            difficulty: .expert,
+            completedStage: Int.max,
+            completedGameplayStage: Int.max,
+            maximumStage: 20
+        )
+        #expect(progress.currentStage(gameID: "hyperbolic_maze", difficulty: .expert) == 20)
+        #expect(progress.currentGameplayStage(gameID: "hyperbolic_maze", difficulty: .expert, maximumStage: 20) == 20)
+
         let migrationDefaults = UserDefaults(suiteName: "\(suiteName).migration")!
         defer { migrationDefaults.removePersistentDomain(forName: "\(suiteName).migration") }
         let migrated = MazeCampaignProgress.load(
@@ -69,6 +82,26 @@ struct MazeGamesTests {
         #expect(reloaded.currentStage(gameID: "hyperbolic_maze", difficulty: .intermediate) == 6)
         #expect(reloaded.currentStage(gameID: "hyperbolic_maze", difficulty: .beginner) == 2)
         #expect(reloaded.currentStage(gameID: "camera_shift", difficulty: .intermediate) == 1)
+    }
+
+    @Test("Maze statistics saturate counters instead of overflowing")
+    func mazeStatsCounterOverflow() {
+        var stats = MazeStatsStore()
+        stats.totalWins = Int.max
+        stats.totalLosses = Int.max
+        var aggregate = MazeAggregateRecord()
+        aggregate.wins = Int.max
+        aggregate.losses = Int.max
+        stats.byGame["hyperbolic_maze"] = aggregate
+
+        stats.recordMatch(gameID: "hyperbolic_maze", gameName: "Hyperbolic Maze", stage: Int.max, won: true, elapsedSeconds: 10)
+
+        #expect(stats.totalWins == Int.max)
+        #expect(stats.totalLosses == Int.max)
+        #expect(stats.totalPlayed == Int.max)
+        #expect(stats.byGame["hyperbolic_maze"]?.wins == Int.max)
+        #expect(stats.byGame["hyperbolic_maze"]?.winRatePercent == 50)
+        #expect(stats.history.first?.stage == 100)
     }
 
     @Test("Winning a level advances and persists both campaign and gameplay stages")
@@ -270,6 +303,24 @@ struct MazeGamesTests {
         var ice = IceBlockPushState.make(stage: 1)
         #expect(!ice.enemies.isEmpty)
         _ = ice.glide(.down)
+    }
+
+    @Test("Physics engines reject non-finite inputs and malformed board geometry")
+    func physicsRejectsMalformedInputs() {
+        var tilt = TiltBallMazeState.make(stage: 1)
+        tilt.stepPhysics(tiltX: .nan, tiltY: 0)
+        #expect(tilt.ballX == 0.5)
+        #expect(tilt.ballY == 0.5)
+
+        tilt.stepPhysics(tiltX: 0, tiltY: 0, dt: .infinity)
+        #expect(tilt.ballX == 0.5)
+        #expect(tilt.ballY == 0.5)
+
+        var malformedIce = IceBlockPushState.make(stage: 1)
+        malformedIce.gridSize = Int.max
+        malformedIce.walls = []
+        let acceptedMalformedMove = malformedIce.glide(.down)
+        #expect(!acceptedMalformedMove)
     }
 
     @Test("Maze Forge TD rejects path-blocking walls via A*/BFS guard")

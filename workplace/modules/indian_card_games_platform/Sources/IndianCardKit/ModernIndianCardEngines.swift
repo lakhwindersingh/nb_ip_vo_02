@@ -54,10 +54,15 @@ public struct ChakraPatraStandardCard: Sendable, Hashable, Identifiable {
 
 public enum ChakraPatraStandardDeck {
     public static let suits: [ChakraPatraStandardSuit] = [.clubs, .diamonds, .hearts, .spades]
+    private static let maximumGeneratedCards = 4_096
 
     public static func make(deckCount: Int = 1, jokersPerDeck: Int = 0) -> [ChakraPatraStandardCard] {
-        guard deckCount > 0, jokersPerDeck >= 0 else { return [] }
+        guard deckCount > 0, jokersPerDeck >= 0,
+              jokersPerDeck <= maximumGeneratedCards - 52 else { return [] }
+        let cardsPerDeck = 52 + jokersPerDeck
+        guard deckCount <= maximumGeneratedCards / cardsPerDeck else { return [] }
         var cards: [ChakraPatraStandardCard] = []
+        cards.reserveCapacity(deckCount * cardsPerDeck)
         for deckIndex in 0..<deckCount {
             for suit in suits {
                 for rank in 2...14 {

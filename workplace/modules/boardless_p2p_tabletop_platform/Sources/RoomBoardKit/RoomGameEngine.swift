@@ -893,8 +893,10 @@ public enum RoomRulesEngine {
         }
         var visited = Set<Int>([from])
         var queue = [from]
-        while !queue.isEmpty {
-            let cur = queue.removeFirst()
+        var queueIndex = 0
+        while queueIndex < queue.count {
+            let cur = queue[queueIndex]
+            queueIndex += 1
             let curC = RoomBoardLayouts.chineseCheckersCoords[cur]
             for (dq, dr) in dirs {
                 if let mid = RoomBoardLayouts.chineseCheckersIndex[HexCoord(curC.q + dq, curC.r + dr)], cells[mid] != -1,
@@ -922,8 +924,10 @@ public enum RoomRulesEngine {
         }
         var visited = Set<Int>([from])
         var queue = [from]
-        while !queue.isEmpty {
-            let cur = queue.removeFirst()
+        var queueIndex = 0
+        while queueIndex < queue.count {
+            let cur = queue[queueIndex]
+            queueIndex += 1
             let cr = cur / 10, cc = cur % 10
             for dr in -1...1 {
                 for dc in -1...1 where !(dr == 0 && dc == 0) {

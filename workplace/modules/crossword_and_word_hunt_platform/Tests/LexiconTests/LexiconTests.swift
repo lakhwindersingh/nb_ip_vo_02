@@ -766,4 +766,44 @@ struct LexiconTests {
         #expect(RebusRelayCrosswordState.make(stage: 99, difficulty: .expert, seed: seed).stage == 10)
         #expect(WordSquareCrossState.make(stage: 99, difficulty: .expert, seed: seed).stage == 10)
     }
+
+    @Test("Cipher Codeword undo & check keep bijection synchronized, PictureRebus clue switch rebuilds pool, and negative stages clamp safely")
+    func boundaryAndBijectionRegressionTests() {
+        var cipher = CrosswordPuzzleState.make(variant: .cipher_codeword, stage: 1, difficulty: .beginner, seed: 1234)
+        var targetCoord: CellCoord?
+        var targetCode = 0
+        for r in 0..<cipher.rows where targetCoord == nil {
+            for c in 0..<cipher.cols {
+                let code = cipher.cipherNumbers[r][c]
+                if code > 0 && cipher.cipherAssignments[code] == nil {
+                    targetCoord = CellCoord(r, c)
+                    targetCode = code
+                    break
+                }
+            }
+        }
+        if let coord = targetCoord {
+            let unusedLetter = (65...90).map { String(UnicodeScalar($0)!) }.first { !cipher.cipherAssignments.values.contains($0) }!
+            let setAccepted = cipher.setLetter(unusedLetter, at: coord.r, coord.c)
+            #expect(setAccepted)
+            #expect(cipher.cipherAssignments[targetCode] == unusedLetter)
+            let undoAccepted = cipher.undo()
+            #expect(undoAccepted)
+            #expect(cipher.cipherAssignments[targetCode] == nil)
+        }
+
+        var rebus = PictureRebusState.make(stage: 0, difficulty: .beginner, seed: 77)
+        #expect(rebus.stage == 1)
+        rebus.selectItem(at: 1)
+        #expect(rebus.currentIndex == 1)
+        if let item = rebus.currentItem {
+            #expect(rebus.letterPool.count >= item.answer.count)
+            #expect(Set(item.answer.map(String.init)).isSubset(of: Set(rebus.letterPool)))
+        }
+
+        let ws = WordSearchState.make(stage: -5, difficulty: .beginner, seed: 10)
+        #expect(ws.grid.count == 7)
+        let rush = AdjacentRushState.make(stage: -2, difficulty: .beginner, seed: 10)
+        #expect(rush.gridSize == 4)
+    }
 }

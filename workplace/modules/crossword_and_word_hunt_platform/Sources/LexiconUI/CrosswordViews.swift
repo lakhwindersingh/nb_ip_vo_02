@@ -329,7 +329,9 @@ public struct CrosswordSuiteGameView: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 74), spacing: 6)], spacing: 6) {
                     ForEach(1...max(1, maxCode), id: \.self) { code in
                         let assigned = puzzle.cipherAssignments[code] ?? "?"
-                        let isSelectedCode = puzzle.cipherNumbers[selectedCell.r][selectedCell.c] == code
+                        let isSelectedCode = puzzle.isValidCoord(selectedCell.r, selectedCell.c)
+                            ? puzzle.cipherNumbers[selectedCell.r][selectedCell.c] == code
+                            : false
                         Button {
                             for rr in 0..<puzzle.rows {
                                 for cc in 0..<puzzle.cols where puzzle.cipherNumbers[rr][cc] == code {

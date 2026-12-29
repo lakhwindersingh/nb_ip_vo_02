@@ -556,12 +556,13 @@ public struct PictureRebusState: Codable, Sendable {
         topic: LexiconTopicPack = .all,
         seed: UInt64 = 7505
     ) -> PictureRebusState {
+        let safeStage = max(1, stage)
         let count = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)
         let fallback = LexiconRebusData(leftEmoji: "☀️", leftLabel: "SUN", rightEmoji: "🌸", rightLabel: "FLOWER", answer: "SUNFLOWER", category: "Nature", riddleHint: "Golden bloom")
         let allRiddles = CleanRoomLexicon.shared.content.rebusRiddles.isEmpty ? [fallback] : CleanRoomLexicon.shared.content.rebusRiddles
         let scoped = topic == .all ? allRiddles : allRiddles.filter { $0.category.lowercased() == topic.rawValue.lowercased() }
         var pool = scoped.count >= 2 ? scoped : allRiddles
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 521 &+ UInt64(count * 31))
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 521 &+ UInt64(count * 31))
         rng.shuffle(&pool)
 
         var chosen = Array(pool.prefix(count))
@@ -584,8 +585,8 @@ public struct PictureRebusState: Codable, Sendable {
                 riddleHint: row.riddleHint
             )
         }
-        var state = PictureRebusState(stage: stage, topicLabel: topic.rawValue, items: items)
-        state.rebuildLetterPool(seed: seed &+ UInt64(stage) &* 97, decoyCount: difficulty == .expert ? 2 : 0)
+        var state = PictureRebusState(stage: safeStage, topicLabel: topic.rawValue, items: items)
+        state.rebuildLetterPool(seed: seed &+ UInt64(safeStage) &* 97, decoyCount: difficulty == .expert ? 2 : 0)
         return state
     }
 
@@ -609,6 +610,15 @@ public struct PictureRebusState: Codable, Sendable {
         var rng = LexiconSeedRNG(seed: seed &+ UInt64(currentIndex * 73 + 11))
         rng.shuffle(&chars)
         letterPool = chars
+    }
+
+    public mutating func selectItem(at index: Int) {
+        guard !won, items.indices.contains(index), !items[index].solved, index != currentIndex else { return }
+        let prevTargetCount = currentItem?.answer.count ?? 0
+        let decoys = letterPool.count > prevTargetCount ? (letterPool.count - prevTargetCount) : 0
+        currentIndex = index
+        rebuildLetterPool(seed: UInt64(max(1, stage) * 991 + index * 43), decoyCount: decoys)
+        lastNotice = nil
     }
 
     public mutating func togglePoolLetter(at index: Int) {
@@ -643,7 +653,7 @@ public struct PictureRebusState: Codable, Sendable {
             if let nextIdx = nextUnsolved {
                 currentIndex = nextIdx
                 let decoys = letterPool.count > target.count ? (letterPool.count - target.count) : 0
-                rebuildLetterPool(seed: UInt64(stage * 991 + nextIdx * 43), decoyCount: decoys)
+                rebuildLetterPool(seed: UInt64(max(1, stage) * 991 + nextIdx * 43), decoyCount: decoys)
                 lastNotice = "Cracked '\(target)'! Next picture clue awaits."
             } else {
                 won = true

@@ -33,7 +33,7 @@ public struct RoomBoardCanvasView: View {
                 )
         }
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .aspectRatio(1, contentMode: .fit)
+        .aspectRatio(session.snapshot.gameID == .mancala ? 2.0 : 1.0, contentMode: .fit)
     }
 
     @ViewBuilder
@@ -705,46 +705,49 @@ private struct MancalaBoardView: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 4) {
+        GeometryReader { geometry in
+            let pitTarget = min(96, max(44, (geometry.size.width - 80) / 8.5))
+            let spacing = max(2, pitTarget * 0.045)
+            HStack(spacing: spacing) {
                 // Seat 2 Store (13)
-                storeView(count: session.snapshot.boardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1))
+                storeView(count: session.snapshot.boardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1), pitTarget: pitTarget)
 
-                VStack(spacing: 6) {
+                VStack(spacing: spacing) {
                     // Top row: Seat 2 pits (12 down to 7)
-                    HStack(spacing: 4) {
+                    HStack(spacing: spacing) {
                         ForEach((7...12).reversed(), id: \.self) { pit in
-                            pitButton(pit: pit, seat: 1)
+                            pitButton(pit: pit, seat: 1, targetSize: pitTarget)
                         }
                     }
                     // Bottom row: Seat 1 pits (0 up to 5)
-                    HStack(spacing: 4) {
+                    HStack(spacing: spacing) {
                         ForEach(0..<6, id: \.self) { pit in
-                            pitButton(pit: pit, seat: 0)
+                            pitButton(pit: pit, seat: 0, targetSize: pitTarget)
                         }
                     }
                 }
 
                 // Seat 1 Store (6)
-                storeView(count: session.snapshot.boardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0))
+                storeView(count: session.snapshot.boardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0), pitTarget: pitTarget)
             }
             .padding(8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
-    private func storeView(count: Int, label: String, color: Color) -> some View {
+    private func storeView(count: Int, label: String, color: Color, pitTarget: CGFloat) -> some View {
         VStack(spacing: 4) {
-            Text(label).font(.caption2.bold()).foregroundStyle(color)
+            Text(label).font(.system(size: max(10, pitTarget * 0.16), weight: .bold)).foregroundStyle(color)
             RoundedRectangle(cornerRadius: 16)
                 .fill(session.boardTheme.darkCell.opacity(0.45))
-                .frame(width: 36, height: 150)
+                .frame(width: pitTarget * 0.68, height: pitTarget * 2.8)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
                         .strokeBorder(markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
                 )
                 .overlay(
                     Text("\(count)")
-                        .font(.title2.bold())
+                        .font(.system(size: max(16, pitTarget * 0.30), weight: .bold))
                         .foregroundStyle(.white)
                 )
         }
@@ -753,7 +756,7 @@ private struct MancalaBoardView: View {
         .accessibilityValue("\(count) seeds")
     }
 
-    private func pitButton(pit: Int, seat: Int) -> some View {
+    private func pitButton(pit: Int, seat: Int, targetSize: CGFloat) -> some View {
         let count = session.snapshot.boardCells[safe: pit] ?? 0
         let isActive = (session.snapshot.currentSeat == seat) && count > 0
         return Button {
@@ -761,13 +764,14 @@ private struct MancalaBoardView: View {
         } label: {
             Circle()
                 .fill(isActive ? seatColor(seat).opacity(0.32) : session.boardTheme.darkCell.opacity(0.35))
-                .frame(width: 36, height: 36)
+                .frame(width: targetSize * 0.8, height: targetSize * 0.8)
                 .overlay(Circle().stroke(isActive ? seatColor(seat) : markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2))
-                .overlay(Text("\(count)").font(.headline.bold()).foregroundStyle(.white).shadow(color: .black.opacity(0.7), radius: 1))
+                .overlay(Text("\(count)").font(.system(size: max(14, targetSize * 0.24), weight: .bold)).foregroundStyle(.white).shadow(color: .black.opacity(0.7), radius: 1))
         }
         .buttonStyle(.plain)
         .disabled(!isActive)
-        .frame(minWidth: 48, minHeight: 48)
+        .frame(minWidth: targetSize, minHeight: targetSize)
+        .contentShape(Rectangle())
         .accessibilityLabel("Seat \(seat + 1) pit \(pit - (seat == 1 ? 6 : -1))")
         .accessibilityValue("\(count) seeds\(isActive ? ", playable this turn" : "")")
         .accessibilityHint(isActive ? "Sow the seeds in this pit." : "This pit cannot be played now.")

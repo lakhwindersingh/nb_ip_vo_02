@@ -389,7 +389,8 @@ public struct GraphWarBoardView: View {
             return
         }
 
-        if let jmp = spec.jumps.first(where: { $0.from == src && $0.to == id && owners[$0.over] == 2 }) {
+        if !spec.isHuntGame,
+           let jmp = spec.jumps.first(where: { $0.from == src && $0.to == id && owners[$0.over] == 2 }) {
             owners[src] = 0; owners[jmp.over] = 0; owners[id] = 1
             selectedNode = nil
             forcedCaptureNode = nil
@@ -495,7 +496,7 @@ public struct GraphWarBoardView: View {
     }
 
     private func hasPlayerGraphMove() -> Bool {
-        if owners.indices.contains(where: { idx in spec.jumps.contains { $0.from == idx && owners[idx] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 } }) {
+        if !spec.isHuntGame && owners.indices.contains(where: { idx in spec.jumps.contains { $0.from == idx && owners[idx] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 } }) {
             return true
         }
         for u in owners.indices where owners[u] == 1 {
@@ -527,7 +528,8 @@ public struct GraphWarBoardView: View {
             status = "Hint: continue the capture chain from point \(forcedCaptureNode + 1) to \(jump.to + 1)."
             return
         }
-        if let jmp = spec.jumps.first(where: { owners[$0.from] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 }) {
+        if !spec.isHuntGame,
+           let jmp = spec.jumps.first(where: { owners[$0.from] == 1 && owners[$0.over] == 2 && owners[$0.to] == 0 }) {
             selectedNode = jmp.from
             hintFromNode = jmp.from
             hintToNode = jmp.to
@@ -1451,9 +1453,12 @@ public struct CowrieRaceBoardView: View {
             } else if let down = spec.snakes[rawDestination] {
                 status = "Karma Snake! Slid to \(down)."
             } else if (entry.id == "pachisi" || entry.id == "chaupar"),
-                      let capturedIndex = aiPositions.firstIndex(of: destination),
                       destination > 0,
-                      !spec.safeSquares.contains(destination) {
+                      !spec.safeSquares.contains(destination),
+                      let destCell = CharkoniBoardGeometry.trackCell(position: destination, seat: 0),
+                      let capturedIndex = aiPositions.firstIndex(where: { aiPos in
+                          aiPos > 0 && !spec.safeSquares.contains(aiPos) && CharkoniBoardGeometry.trackCell(position: aiPos, seat: 2) == destCell
+                      }) {
                 aiPositions[capturedIndex] = 0
                 earnedBonus = true
                 status = "Captured Sapphire pawn \(capturedIndex + 1) at \(destination)! Bonus roll!"
@@ -1501,9 +1506,12 @@ public struct CowrieRaceBoardView: View {
                 let rawDestination = aiPositions[aiPieceIndex] + aiStep
                 aiPositions[aiPieceIndex] = destination
                 if (entry.id == "pachisi" || entry.id == "chaupar"),
-                   let capturedIndex = playerPositions.firstIndex(of: destination),
                    destination > 0,
-                   !spec.safeSquares.contains(destination) {
+                   !spec.safeSquares.contains(destination),
+                   let destCell = CharkoniBoardGeometry.trackCell(position: destination, seat: 2),
+                   let capturedIndex = playerPositions.firstIndex(where: { pPos in
+                       pPos > 0 && !spec.safeSquares.contains(pPos) && CharkoniBoardGeometry.trackCell(position: pPos, seat: 0) == destCell
+                   }) {
                     playerPositions[capturedIndex] = 0
                     aiContinue = true
                     status = "Sapphire captured your pawn \(capturedIndex + 1) back to Charkoni!"
@@ -1548,9 +1556,12 @@ public struct CowrieRaceBoardView: View {
         var score = destination
         if aiStrategyTier >= 2,
            (entry.id == "pachisi" || entry.id == "chaupar"),
-           playerPositions.contains(destination),
            destination > 0,
-           !spec.safeSquares.contains(destination) {
+           !spec.safeSquares.contains(destination),
+           let destCell = CharkoniBoardGeometry.trackCell(position: destination, seat: 2),
+           playerPositions.contains(where: { pPos in
+               pPos > 0 && !spec.safeSquares.contains(pPos) && CharkoniBoardGeometry.trackCell(position: pPos, seat: 0) == destCell
+           }) {
             score += spec.trackLength
         }
         if aiStrategyTier >= 3, spec.safeSquares.contains(destination) {
@@ -1573,6 +1584,7 @@ public struct MancalaCarromBoardView: View {
 
     @State private var pits: [Int]
     @State private var playerScore = 0
+    @State private var playerMenCleared = 0
     @State private var aiScore = 0
     @State private var activePit: Int? = nil
     @State private var isSowing = false
@@ -1625,7 +1637,7 @@ public struct MancalaCarromBoardView: View {
                         }
                         .font(.subheadline.monospacedDigit().bold())
                         if entry.id == "carrom_strike" {
-                            Text("Remaining Men: \(max(0, spec.carromDiscCount - playerScore)) • Queen: \(queenPotted ? "Potted" : "On Board")")
+                            Text("Remaining Men: \(max(0, spec.carromDiscCount - playerMenCleared)) • Queen: \(queenPotted ? "Potted" : "On Board")")
                                 .font(.caption.bold())
                         }
                     }
@@ -1706,7 +1718,7 @@ public struct MancalaCarromBoardView: View {
                 PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
                     Button("Reset") {
                         turnTask?.cancel(); turnTask = nil
-                        pits = spec.initialPits; playerScore = 0; aiScore = 0
+                        pits = spec.initialPits; playerScore = 0; playerMenCleared = 0; aiScore = 0
                         activePit = nil; isSowing = false; queenPotted = false; queenPendingCover = false
                         solved = false; isLost = false; hasRecorded = false
                         startDate = Date(); frozenSecs = nil
@@ -1821,7 +1833,7 @@ public struct MancalaCarromBoardView: View {
             }
             // Multi-lap Pallanguzhi continuation: if next pit has seeds, pick them up and continue sowing
             let next = (cur + 1) % 14
-            if pits[next] > 0 && pits.reduce(0, +) > 4 {
+            if laps < 3 && pits[next] > 0 && pits.reduce(0, +) > 4 {
                 seeds = pits[next]
                 pits[next] = 0
                 cur = next
@@ -1901,7 +1913,7 @@ public struct MancalaCarromBoardView: View {
                 }
             }
             let nextPit = (currentPit + 1) % 14
-            if simulatedPits[nextPit] > 0 && simulatedPits.reduce(0, +) > 4 {
+            if laps < 3 && simulatedPits[nextPit] > 0 && simulatedPits.reduce(0, +) > 4 {
                 seeds = simulatedPits[nextPit]
                 simulatedPits[nextPit] = 0
                 currentPit = nextPit
@@ -1930,14 +1942,15 @@ public struct MancalaCarromBoardView: View {
             return
         }
         playerScore += 1
+        playerMenCleared += 1
         if queenPendingCover {
             queenPendingCover = false
             playerScore += 3
-            status = "Queen covered (+3)! \(max(0, spec.carromDiscCount - playerScore)) left."
+            status = "Queen covered (+3)! \(max(0, spec.carromDiscCount - playerMenCleared)) left."
         } else {
-            status = "Pocketed White! \(max(0, spec.carromDiscCount - playerScore)) left."
+            status = "Pocketed White! \(max(0, spec.carromDiscCount - playerMenCleared)) left."
         }
-        if playerScore >= spec.carromDiscCount {
+        if playerMenCleared >= spec.carromDiscCount {
             solved = true
             if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
             status = "Board cleared! Victory recorded."
@@ -2060,7 +2073,7 @@ public struct AshtapadaSpiralBoardView: View {
                                             let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
                                             HStack(spacing: 4) {
                                                 Circle().fill(playerColor(p)).frame(width: 8, height: 8)
-                                                Text("\(playerName(p)): \(homeCount)/2")
+                                                Text("\(playerName(p)): \(homeCount)/\(positions[p].count)")
                                                     .font(.caption.monospacedDigit().weight(.bold))
                                             }
                                         }
@@ -2445,17 +2458,22 @@ public struct AshtapadaSpiralBoardView: View {
 
     private func autoMovePlayer() {
         guard !canRoll && !isAITurn && !pendingThrows.isEmpty else { return }
-        let tIdx = selectedThrowIdx < pendingThrows.count ? selectedThrowIdx : 0
-        let val = pendingThrows[tIdx]
-        if let pIdx = positions[0].firstIndex(where: { $0 >= 0 && $0 + val <= finishIndex }) {
-            applyMove(player: 0, pieceIdx: pIdx, throwIdx: tIdx)
-        } else if val == 1, let resIdx = positions[0].firstIndex(of: -1) {
-            applyMove(player: 0, pieceIdx: resIdx, throwIdx: tIdx)
-        } else {
-            pendingThrows.remove(at: tIdx)
-            selectedThrowIdx = 0
-            if pendingThrows.isEmpty || !hasAnyLegalPlayerMove() { endPlayerTurn() }
+        let orderedIndices = [selectedThrowIdx < pendingThrows.count ? selectedThrowIdx : 0]
+            + pendingThrows.indices.filter { $0 != selectedThrowIdx }
+        for tIdx in orderedIndices {
+            let val = pendingThrows[tIdx]
+            if let pIdx = positions[0].firstIndex(where: { $0 >= 0 && $0 + val <= finishIndex }) {
+                applyMove(player: 0, pieceIdx: pIdx, throwIdx: tIdx)
+                return
+            } else if val == 1, let resIdx = positions[0].firstIndex(of: -1) {
+                applyMove(player: 0, pieceIdx: resIdx, throwIdx: tIdx)
+                return
+            }
         }
+        let dropIdx = selectedThrowIdx < pendingThrows.count ? selectedThrowIdx : 0
+        pendingThrows.remove(at: dropIdx)
+        selectedThrowIdx = 0
+        if pendingThrows.isEmpty || !hasAnyLegalPlayerMove() { endPlayerTurn() }
     }
 
     private func applyMove(player: Int, pieceIdx: Int, throwIdx: Int) {

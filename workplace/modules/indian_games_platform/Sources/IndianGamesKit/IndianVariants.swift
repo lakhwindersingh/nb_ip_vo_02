@@ -185,7 +185,13 @@ public struct ChauparTeamState: Sendable, Equatable {
 
     private func diceSubset(for steps: Int) -> Set<Int>? {
         guard !remainingDice.isEmpty else { return nil }
-        for mask in 1..<(1 << remainingDice.count) {
+        let masks = (1..<(1 << remainingDice.count)).sorted { lhs, rhs in
+            if lhs.nonzeroBitCount != rhs.nonzeroBitCount {
+                return lhs.nonzeroBitCount < rhs.nonzeroBitCount
+            }
+            return lhs < rhs
+        }
+        for mask in masks {
             let sum = remainingDice.indices.reduce(0) { partial, index in
                 partial + (mask & (1 << index) == 0 ? 0 : remainingDice[index])
             }

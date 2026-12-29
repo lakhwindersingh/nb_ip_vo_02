@@ -116,7 +116,8 @@ public enum GraphWarAI {
     }
 
     private static func captureMoves(spec: GraphWarSpec, owners: [Int], side: Int, forcedFrom: Int?) -> [GraphWarAIMove] {
-        spec.jumps.compactMap { jump in
+        if spec.isHuntGame && side == 1 { return [] }
+        return spec.jumps.compactMap { jump in
             guard (forcedFrom == nil || jump.from == forcedFrom),
                   owners[jump.from] == side,
                   owners[jump.over] == (side == 1 ? 2 : 1),
@@ -560,6 +561,7 @@ public enum IndianGamesLibrary {
                 let bPrev = 5 + (i + 4) % 5
                 edges.append((a, bPrev))
                 jumps.append(JumpTriple(a, bPrev, 5 + (i + 3) % 5))
+                jumps.append(JumpTriple(5 + (i + 3) % 5, bPrev, a))
                 _ = d
             }
             var owners = Array(repeating: 0, count: 10)

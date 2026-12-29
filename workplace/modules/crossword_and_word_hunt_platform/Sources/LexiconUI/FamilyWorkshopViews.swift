@@ -598,7 +598,7 @@ public struct FamilyWorkshopSuiteGameView: View {
                     ForEach(rebus.items) { item in
                         let active = item.id == rebus.currentIndex
                         Button {
-                            if !item.solved { rebus.currentIndex = item.id; rebus.clearDraft() }
+                            rebus.selectItem(at: item.id)
                         } label: {
                             HStack(spacing: 4) {
                                 Text("Clue \(item.id + 1)")

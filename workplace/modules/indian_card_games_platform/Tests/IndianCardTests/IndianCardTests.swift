@@ -236,3 +236,42 @@ import Testing
     #expect(!allLegalText.contains("quad-space"))
     #expect(!allLegalText.contains("certified"))
 }
+
+@Test func rummyPureSequenceWithWildRankAndDiscardHeuristics() {
+    // Pure sequence 6♠-7♠-8♠ when 7 is the wildRank must be accepted as a pure sequence!
+    let hand = [
+        ChakraPatraStandardCard(suit: .spades, rank: 6, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .spades, rank: 7, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .spades, rank: 8, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .hearts, rank: 10, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .hearts, rank: 11, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .hearts, rank: 12, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .clubs, rank: 2, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .diamonds, rank: 2, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .hearts, rank: 2, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .clubs, rank: 9, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .diamonds, rank: 9, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .hearts, rank: 9, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .spades, rank: 9, deckIndex: 0),
+    ]
+    #expect(IndianRummyEngine.isValidDeclaration(hand, wildRank: 7))
+
+    // shouldTakeDiscard accepts Ace-low (A♠-2♠) and rejects duplicate identical card (4♣ into hand with 4♣ only)
+    let aceLowHand = [
+        ChakraPatraStandardCard(suit: .spades, rank: 2, deckIndex: 0),
+        ChakraPatraStandardCard(suit: .clubs, rank: 4, deckIndex: 0),
+    ]
+    let aceSpades = ChakraPatraStandardCard(suit: .spades, rank: 14, deckIndex: 0)
+    #expect(IndianRummyEngine.shouldTakeDiscard(aceSpades, into: aceLowHand, wildRank: 13))
+
+    let dupHand = [ChakraPatraStandardCard(suit: .clubs, rank: 4, deckIndex: 0)]
+    let dupFourClubs = ChakraPatraStandardCard(suit: .clubs, rank: 4, deckIndex: 1)
+    #expect(!IndianRummyEngine.shouldTakeDiscard(dupFourClubs, into: dupHand, wildRank: 13))
+}
+
+@Test func krishnalilaGanjapaOpensWithKrishnaLead() {
+    if let entry = IndianCardCatalog.shared.entry(for: "krishnalila_ganjapa") {
+        let spec = ChakraPatraLibrary.matchSpec(for: entry, level: .beginner, seed: 42)
+        #expect(spec.openingLeadNote.lowercased().contains("krishna"))
+    }
+}

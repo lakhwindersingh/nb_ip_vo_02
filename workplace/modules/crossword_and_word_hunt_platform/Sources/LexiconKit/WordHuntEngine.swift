@@ -25,8 +25,9 @@ public struct WordSearchState: Codable, Sendable {
             case .expert: return 11
             }
         }()
+        let safeStage = max(1, stage)
         let targetGoal = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 4219 &+ UInt64(n * 13))
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 4219 &+ UInt64(n * 13))
         var pool = LexiconAppleAICoach.shared.relatedTopicWords(topic: topic, maxCount: 28)
             .filter { $0.count >= 4 && $0.count <= n - 1 }
         if pool.count < targetGoal {
@@ -146,6 +147,9 @@ public struct ThemePathWeaveState: Codable, Sendable {
     @discardableResult
     public mutating func submitPath(_ path: [CellCoord]) -> String? {
         guard !won, path.count >= 3, Set(path).count == path.count else { return nil }
+        let rows = grid.count
+        let cols = grid.first?.count ?? 0
+        guard path.allSatisfy({ $0.r >= 0 && $0.r < rows && $0.c >= 0 && $0.c < cols }) else { return nil }
         for i in 1..<path.count {
             guard abs(path[i].r - path[i - 1].r) <= 1 && abs(path[i].c - path[i - 1].c) <= 1 else { return nil }
         }
@@ -184,10 +188,11 @@ public struct AdjacentRushState: Codable, Sendable {
             case .expert: return 6
             }
         }()
+        let safeStage = max(1, stage)
         let goal = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 5 : 7)
         let curatedRows = ["STAR", "TONE", "LATE", "MIND", "GOLD", "BEAR"]
         var g = Array(repeating: Array(repeating: "E", count: n), count: n)
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 1319 &+ UInt64(n * 7))
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 1319 &+ UInt64(n * 7))
         let weighted = Array("EEEEAAAARRRRSSSSTTTTLLLLNNNNIIIIOOOODDDDCCCCMMMMPPPPBBGGHHFFWW")
         for r in 0..<n {
             let base = Array(curatedRows[r % curatedRows.count])
@@ -502,6 +507,7 @@ public struct PerimeterBoxState: Codable, Sendable {
 
     @discardableResult
     public mutating func submitWord(_ raw: String) -> Bool {
+        guard !won else { return false }
         let up = raw.uppercased()
         guard up.count >= 3 else { lastNotice = "Need >= 3 letters."; return false }
         if let carry = words.last?.last, up.first != carry {

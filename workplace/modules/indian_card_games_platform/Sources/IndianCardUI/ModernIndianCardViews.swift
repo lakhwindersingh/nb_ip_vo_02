@@ -587,17 +587,8 @@ private struct ModernTrickGameView: View {
         guard hintsUsed < 5, currentTurnSeat == 0, !isAITurn, !isFinished, !isLost,
               let card = preferredPlay(from: legalHumanCards) else { return }
         hintsUsed += 1
-        if hintsUsed == 5 {
-            isLost = true
-            status = "Game over — 5 of 5 hints used. Loss recorded."
-            if !hasRecorded {
-                hasRecorded = true
-                onComplete?(level, false, elapsedSeconds)
-            }
-        } else {
-            hintedCardID = card.id
-            status = "Coach suggestion: play \(card.displayName)."
-        }
+        hintedCardID = card.id
+        status = "Coach suggestion: play \(card.displayName). (\(5 - hintsUsed) left)"
     }
 }
 
@@ -641,7 +632,7 @@ private struct TeenPattiGameView: View {
             .padding(.horizontal, 12)
 
             HStack(spacing: 8) {
-                ForEach(1..<4, id: \.self) { seat in
+                ForEach(0..<4, id: \.self) { seat in
                     playerBadge(seat)
                 }
             }
@@ -824,7 +815,7 @@ private struct TeenPattiGameView: View {
             while currentSeat != 0 && !isFinished {
                 try? await Task.sleep(nanoseconds: 420_000_000)
                 guard !Task.isCancelled, !isFinished else { return }
-                if activeCount <= 2 {
+                if activeCount <= 1 {
                     finishShowdown()
                     break
                 }
@@ -833,14 +824,16 @@ private struct TeenPattiGameView: View {
                     fold(seat: seat)
                     continue
                 }
-                if shouldAIFold(handRank) {
+                if !seenSeats[seat] && (bettingRound >= 1 || Double.random(in: 0...1) < 0.6) {
+                    seenSeats[seat] = true
+                }
+                if seenSeats[seat] && shouldAIFold(handRank) {
                     fold(seat: seat)
                 } else {
-                    let amount = handRank.category >= .sequence ? 2 : 1
-                    if handRank.category >= .sequence { seenSeats[seat] = true }
+                    let amount = seenSeats[seat] ? 2 : 1
                     contributions[seat] += amount
                     practicePot += amount
-                    status = "Seat \(seat + 1) continued for \(amount) practice point\(amount == 1 ? "" : "s")."
+                    status = "Seat \(seat + 1) continued \(seenSeats[seat] ? "seen" : "blind") for \(amount) practice point\(amount == 1 ? "" : "s")."
                     finishTurn(seat: seat)
                 }
             }
@@ -1213,18 +1206,14 @@ private struct IndianRummyGameView: View {
     private func applyHint() {
         guard !isFinished, !isAITurn, hintsUsed < 5 else { return }
         hintsUsed += 1
-        if hintsUsed == 5 {
-            isFinished = true
-            status = "Game over — 5 of 5 hints used. Loss recorded."
-            recordOutcome(won: false)
-        } else if hasDrawn {
+        if hasDrawn {
             let excludedIDs = forbiddenDiscardID.map { Set([$0]) } ?? []
             selectedCardID = IndianRummyEngine.recommendedDiscardIndex(in: humanHand, wildRank: wildRank, excluding: excludedIDs).map { humanHand[$0].id }
-            status = "Coach selected a suggested discard. Keep the drawn discard if you took it from the face-up pile."
+            status = "Coach selected a suggested discard. Keep the drawn discard if you took it from the face-up pile. (\(5 - hintsUsed) left)"
         } else if let top = discardPile.last, IndianRummyEngine.shouldTakeDiscard(top, into: humanHand, wildRank: wildRank) {
-            status = "Coach suggests drawing the face-up \(top.displayName)."
+            status = "Coach suggests drawing the face-up \(top.displayName). (\(5 - hintsUsed) left)"
         } else {
-            status = "Coach suggests drawing from the stock and keeping cards that can form runs or sets."
+            status = "Coach suggests drawing from the stock and keeping cards that can form runs or sets. (\(5 - hintsUsed) left)"
         }
     }
 }

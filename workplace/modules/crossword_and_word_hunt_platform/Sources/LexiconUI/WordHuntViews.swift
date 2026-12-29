@@ -145,6 +145,9 @@ public struct WordHuntSuiteGameView: View {
         .onReceive(secondTimer) { _ in
             if entry.id == "boggle_adjacent_rush" && !untimedComfort && !rush.won && rushSecondsLeft > 0 {
                 rushSecondsLeft -= 1
+                if rushSecondsLeft == 0 {
+                    onResult(rush.stage, false, max(1, Int(Date().timeIntervalSince(startDate))))
+                }
             }
         }
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }

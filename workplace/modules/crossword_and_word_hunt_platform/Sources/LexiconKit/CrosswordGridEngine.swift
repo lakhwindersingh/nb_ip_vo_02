@@ -276,6 +276,26 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         r >= 0 && r < rows && c >= 0 && c < cols
     }
 
+    private mutating func pushHistory() {
+        history.append(userEntries)
+        if history.count > 30 { history.removeFirst() }
+    }
+
+    private mutating func rebuildCipherAssignments() {
+        guard variant == .cipher_codeword else { return }
+        var rebuilt: [Int: String] = [:]
+        for r in 0..<rows {
+            for c in 0..<cols {
+                let code = cipherNumbers[r][c]
+                let letter = userEntries[r][c]
+                if code > 0 && !letter.isEmpty && letter != "#" {
+                    rebuilt[code] = letter
+                }
+            }
+        }
+        cipherAssignments = rebuilt
+    }
+
     /// Sets a letter safely while guarding ragged coordinates and enforcing 1–26 cipher bijection.
     @discardableResult
     public mutating func setLetter(_ raw: String, at r: Int, _ c: Int) -> Bool {
@@ -285,19 +305,15 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         if variant != .diagramless_grid && solution[r][c] == "#" { return false }
         if variant == .diagramless_grid && userBlocks[r][c] { return false }
 
-        lastNotice = nil
-        history.append(userEntries)
-        if history.count > 30 { history.removeFirst() }
-
         if variant == .cipher_codeword {
             let code = cipherNumbers[r][c]
             guard code > 0 else { return false }
             // Boundary invariant: reject duplicate letter mapped to a different cipher code!
             if let existingCode = cipherAssignments.first(where: { $0.value == letter && $0.key != code })?.key {
                 lastNotice = "Letter \(letter) is already assigned to Cipher #\(existingCode)."
-                _ = history.popLast()
                 return false
             }
+            pushHistory()
             cipherAssignments[code] = letter
             for rr in 0..<rows {
                 for cc in 0..<cols where cipherNumbers[rr][cc] == code {
@@ -305,8 +321,10 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                 }
             }
         } else {
+            pushHistory()
             userEntries[r][c] = letter
         }
+        lastNotice = nil
         moves += 1
         evaluateVictory()
         return true
@@ -315,7 +333,8 @@ public struct CrosswordPuzzleState: Codable, Sendable {
     public mutating func clearCell(at r: Int, _ c: Int) {
         guard !won, isValidCoord(r, c) else { return }
         if variant != .diagramless_grid && solution[r][c] == "#" { return }
-        history.append(userEntries)
+        if variant == .diagramless_grid && userBlocks[r][c] { return }
+        pushHistory()
         if variant == .cipher_codeword {
             let code = cipherNumbers[r][c]
             cipherAssignments.removeValue(forKey: code)
@@ -334,7 +353,7 @@ public struct CrosswordPuzzleState: Codable, Sendable {
     @discardableResult
     public mutating func toggleDiagramlessBlock(at r: Int, _ c: Int) -> Bool {
         guard variant == .diagramless_grid, !won, isValidCoord(r, c) else { return false }
-        history.append(userEntries)
+        pushHistory()
         userBlocks[r][c].toggle()
         userEntries[r][c] = userBlocks[r][c] ? "#" : ""
         // Boundary check: warn if an adjacent open white cell has zero open neighbors (orphan 1-letter pocket)
@@ -372,7 +391,7 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                 return false
             }
         }
-        history.append(userEntries)
+        pushHistory()
         for (idx, coord) in clue.coords.enumerated() {
             userEntries[coord.r][coord.c] = String(chars[idx])
         }
@@ -391,6 +410,7 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                 for c in 0..<cols { userBlocks[r][c] = (userEntries[r][c] == "#") }
             }
         }
+        rebuildCipherAssignments()
         won = false
         lastNotice = nil
         return true
@@ -417,12 +437,17 @@ public struct CrosswordPuzzleState: Codable, Sendable {
             for c in 0..<cols {
                 let expected = solution[r][c]
                 let cur = userEntries[r][c]
-                if expected != "#" && !cur.isEmpty && cur != expected {
+                if variant == .diagramless_grid && cur == "#" && expected != "#" {
+                    userEntries[r][c] = ""
+                    userBlocks[r][c] = false
+                    wrong += 1
+                } else if expected != "#" && !cur.isEmpty && cur != expected {
                     userEntries[r][c] = ""
                     wrong += 1
                 }
             }
         }
+        rebuildCipherAssignments()
         lastNotice = wrong == 0 ? "All filled letters look accurate!" : "Cleared \(wrong) mismatched letter(s)."
         return wrong
     }

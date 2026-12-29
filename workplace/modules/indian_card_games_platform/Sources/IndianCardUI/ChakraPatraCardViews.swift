@@ -168,6 +168,7 @@ public struct ChakraPatraTableView: View {
         _hands = State(initialValue: spec.hands)
         _trickWins = State(initialValue: Array(repeating: 0, count: spec.seatCount))
         _currentTurnSeat = State(initialValue: spec.openingSeat)
+        _passCurtainSeat = State(initialValue: settings.playMode == .passAndPlay ? spec.openingSeat : nil)
         let openerName = spec.openingSeat == 0 ? "You" : "Seat \(spec.openingSeat + 1)"
         _status = State(initialValue: "\(spec.openingLeadNote) \(openerName) lead\(spec.openingSeat == 0 ? "" : "s").")
     }
@@ -466,7 +467,7 @@ public struct ChakraPatraTableView: View {
             kind: .matchStart,
             seat: 0,
             seed: spec.seed,
-            protocolVersion: 1,
+            protocolVersion: 2,
             gameID: entry.id,
             level: spec.level.rawValue,
             settings: wireSettings,
@@ -550,11 +551,7 @@ public struct ChakraPatraTableView: View {
         if settings.playMode == .vsAI && spec.openingSeat != 0 {
             runAITurns(startingAt: spec.openingSeat)
         } else if settings.playMode == .p2pNearby && p2p.isHosting {
-            let connectedHumanSeats = p2p.connectedPeers.count + 1
-            if spec.openingSeat >= connectedHumanSeats {
-                runAITurns(startingAt: spec.openingSeat, humanLimit: connectedHumanSeats)
-            }
-            p2p.send(ChakraPatraP2PMessage(kind: .resetRound, seat: 0, seed: spec.seed))
+            onNewGame()
         }
     }
 
@@ -771,9 +768,15 @@ public struct ChakraPatraTableView: View {
     private func claimHukmSweep() {
         guard canHukmSweep else { return }
         let seat = activeViewingSeat
+        let sweptIDs = hands.flatMap { $0 }.map(\.id)
+        playedIDs.formUnion(sweptIDs)
+        turnSequence = UInt64(playedIDs.count)
         trickWins[seat] += hands[seat].count
         hands = Array(repeating: [], count: spec.seatCount)
         finishRound()
+        if settings.playMode == .p2pNearby && p2p.isHosting {
+            sendMatchStart()
+        }
     }
 
     private func finishRound() {
@@ -787,7 +790,7 @@ public struct ChakraPatraTableView: View {
         }
         let won = playerTotal > bestOpponent
         let tied = playerTotal == bestOpponent
-        if won || tied { solved = true } else { isLost = true }
+        if won { solved = true } else { isLost = true }
         if !hasRecorded {
             hasRecorded = true
             let s = elapsedNow()
@@ -795,7 +798,7 @@ public struct ChakraPatraTableView: View {
             onComplete?(won, s)
         }
         if tied {
-            status = "Round tied (\(playerTotal)–\(bestOpponent) tricks)!"
+            status = "Round tied (\(playerTotal)–\(bestOpponent) tricks). Win strictly by outscoring opponents."
         } else {
             status = won ? "Round won (\(playerTotal) vs \(bestOpponent) tricks)! Victory recorded." : "Round lost (\(playerTotal) vs \(bestOpponent) tricks)."
         }
@@ -807,18 +810,6 @@ public struct ChakraPatraTableView: View {
         let winPow = currentTrick.filter { $0.card.suit.id == ledSuit?.id }.map(\.card.power).max()
         if let rec = HukmCommandEngine.bestPlay(hand: hands[seat], ledSuit: ledSuit, currentWinningPower: winPow, playedIDs: playedIDs, allCards: spec.allCards) {
             hintsUsed += 1
-            if hintsUsed >= maxHints {
-                isLost = true
-                if !hasRecorded {
-                    hasRecorded = true
-                    let s = elapsedNow()
-                    frozenSecs = s
-                    onComplete?(false, s)
-                }
-                status = "Game Over — 5/5 hints used. Loss recorded."
-                sendMatchStart()
-                return
-            }
             hintedCardID = rec.id
             status = "Coach Hint: Play \(rec.suit.name) \(rec.rank.shortLabel) (\(rec.suit.polarity.label)). (\(maxHints - hintsUsed) left)"
         }

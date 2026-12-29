@@ -285,7 +285,8 @@ public enum IndianRummyEngine {
             let group = hand.indices.compactMap { index in mask & (1 << index) == 0 ? nil : hand[index] }
             let wildCount = group.filter { isWild($0, wildRank: wildRank) }.count
             let natural = group.filter { !isWild($0, wildRank: wildRank) }
-            let pureSequence = isSequence(natural, wildCount: 0, totalCount: count)
+            let nonJoker = group.filter { !$0.isJoker }
+            let pureSequence = nonJoker.count == count && isSequence(nonJoker, wildCount: 0, totalCount: count)
             let sequence = pureSequence || isSequence(natural, wildCount: wildCount, totalCount: count)
             let set = isSet(natural, totalCount: count)
             guard sequence || set else { continue }
@@ -319,7 +320,16 @@ public enum IndianRummyEngine {
     public static func shouldTakeDiscard(_ card: ChakraPatraStandardCard, into hand: [ChakraPatraStandardCard], wildRank: Int) -> Bool {
         if isWild(card, wildRank: wildRank) { return true }
         return hand.contains { other in
-            !other.isJoker && (other.rank == card.rank || (other.suit == card.suit && abs(other.rank - card.rank) <= 2))
+            guard !other.isJoker else { return false }
+            if other.rank == card.rank && other.suit != card.suit { return true }
+            if other.suit == card.suit {
+                let cardRanks = card.rank == 14 ? [1, 14] : [card.rank]
+                let otherRanks = other.rank == 14 ? [1, 14] : [other.rank]
+                return cardRanks.contains { cr in
+                    otherRanks.contains { or in cr != or && abs(cr - or) <= 2 }
+                }
+            }
+            return false
         }
     }
 

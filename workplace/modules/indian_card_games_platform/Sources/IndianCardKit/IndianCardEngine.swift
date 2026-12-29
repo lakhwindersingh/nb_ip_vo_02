@@ -212,7 +212,24 @@ public enum ChakraPatraLibrary {
             fullSuits = Array(dashabatarSuits.prefix(9))
             preferredLeadSuitID = "matsya"
             openingNote = "Navaratna (9 Suits): Matsya Raja opens."
-        case "bararangi_ganjapa", "mysore_chad_ganjifa", "krishnalila_ganjapa":
+        case "dashabatar_time_lead":
+            fullSuits = dashabatarSuits
+            let hour = Calendar.current.component(.hour, from: Date())
+            if hour >= 6 && hour < 12 {
+                preferredLeadSuitID = "rama"
+                openingNote = "Morning Time Lead: Rama Raja opens."
+            } else if hour >= 12 && hour < 18 {
+                preferredLeadSuitID = "narasimha"
+                openingNote = "Afternoon Time Lead: Narasimha Raja opens."
+            } else {
+                preferredLeadSuitID = "matsya"
+                openingNote = "Evening/Night Time Lead: Matsya Raja opens."
+            }
+        case "krishnalila_ganjapa":
+            fullSuits = dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
+            preferredLeadSuitID = "krishna"
+            openingNote = "Krishnalila (12 Suits): Krishna Raja opens."
+        case "bararangi_ganjapa", "mysore_chad_ganjifa":
             fullSuits = dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
             preferredLeadSuitID = "ganesha"
             openingNote = "12-Suit Royal Deal: Ganesha Raja opens."

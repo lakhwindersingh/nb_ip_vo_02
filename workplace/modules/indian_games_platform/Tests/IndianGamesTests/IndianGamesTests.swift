@@ -498,3 +498,29 @@ import Testing
         #expect(roll.step >= 3 && roll.step <= 18)
     }
 }
+
+@Test func kaooaReverseJumpsAndHuntSideImmunity() {
+    let kaooa = IndianGamesLibrary.graphWarSpec(for: "kaooa", level: .beginner, seed: 42)
+    #expect(kaooa.isHuntGame)
+    // Both outer->inner and inner->outer star-chord jumps must exist (10 total)
+    #expect(kaooa.jumps.count == 20) // 10 outer/inner ring + 10 star-chord jumps
+
+    // Side 1 (Crows) must never be given jump-captures in hunt games
+    var owners = Array(repeating: 0, count: 10)
+    owners[0] = 1
+    owners[5] = 2
+    owners[6] = 0
+    if let aiMove = GraphWarAI.chooseMove(spec: kaooa, owners: owners, level: .beginner, stage: 1) {
+        #expect(aiMove.capturedNode == nil || owners[aiMove.from] == 2)
+    }
+}
+
+@Test func chauparTeamPrefersSingleDieMatchOverMultiDieSum() {
+    var state = ChauparTeamState()
+    state.remainingDice = [1, 5, 6]
+    state.hasRolled = true
+    state.positions[0] = [5, 0, 0, 0]
+    let moved = state.move(pieceIndex: 0, using: 6)
+    #expect(moved)
+    #expect(state.remainingDice.sorted() == [1, 5])
+}

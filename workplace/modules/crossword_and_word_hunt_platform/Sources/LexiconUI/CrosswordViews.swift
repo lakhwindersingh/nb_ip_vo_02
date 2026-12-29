@@ -254,6 +254,7 @@ public struct CrosswordSuiteGameView: View {
                                     }
                                 }
                                 .frame(width: cell - 2, height: cell - 2)
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(isBlock ? "Row \(r + 1), Column \(c + 1), blocked" : "Row \(r + 1), Column \(c + 1), \(val.isEmpty ? "blank" : val)")

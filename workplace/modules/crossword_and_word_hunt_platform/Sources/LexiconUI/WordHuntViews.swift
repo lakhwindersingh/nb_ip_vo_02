@@ -201,6 +201,7 @@ public struct WordHuntSuiteGameView: View {
                                             .font(.system(size: max(14, cell * (largePrint ? 0.56 : 0.46)), weight: .bold, design: .rounded))
                                     }
                                     .frame(width: cell - 2, height: cell - 2)
+                                    .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -254,6 +255,7 @@ public struct WordHuntSuiteGameView: View {
                                     .font(.title2.bold())
                                     .frame(maxWidth: 64, minHeight: 54)
                                     .background(RoundedRectangle(cornerRadius: 10).fill(locked ? LexiconDesignTokens.accentEmerald.opacity(0.35) : (picked ? LexiconDesignTokens.accentGold.opacity(0.4) : Color.secondary.opacity(0.14))))
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
@@ -309,6 +311,7 @@ public struct WordHuntSuiteGameView: View {
                                     .font(.title2.bold())
                                     .frame(maxWidth: 64, minHeight: 54)
                                     .background(RoundedRectangle(cornerRadius: 10).fill(picked ? LexiconDesignTokens.accentGold.opacity(0.45) : Color.secondary.opacity(0.14)))
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
@@ -357,6 +360,7 @@ public struct WordHuntSuiteGameView: View {
                         .font(.title.bold())
                         .frame(width: 66, height: 66)
                         .background(Circle().fill(LexiconDesignTokens.accentGold))
+                        .contentShape(Circle())
                         .foregroundStyle(.white)
                 }
                 .buttonStyle(.plain)
@@ -371,6 +375,7 @@ public struct WordHuntSuiteGameView: View {
                             .font(.title2.bold())
                             .frame(width: 54, height: 54)
                             .background(Circle().fill(LexiconDesignTokens.accentBrandLight))
+                            .contentShape(Circle())
                             .foregroundStyle(.white)
                     }
                     .buttonStyle(.plain)

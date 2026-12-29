@@ -370,7 +370,7 @@ public struct NumberGridGameView: View {
                     }
                 }
                 .padding(.horizontal)
-                .disabled(!canEditSelectedCell)
+                .disabled(isSolved || isLost)
 
                 // Action Row: Hint & Check
                 HStack(spacing: 10) {
@@ -573,7 +573,20 @@ public struct NumberGridGameView: View {
     private func applyInput(_ num: Int) {
         guard !isSolved && !isLost else { return }
         guard let cell = selectedCell else {
-            statusBanner = "Select an empty cell first."
+            for r in 0..<spec.size {
+                for c in 0..<spec.size {
+                    if spec.initialGrid[r][c] == 0 && grid[r][c] == 0 {
+                        selectedCell = GridCoord(r, c)
+                        statusBanner = "Selected Row \(r + 1), Col \(c + 1). Tap \(num) again to place."
+                        return
+                    }
+                }
+            }
+            statusBanner = "Tap any empty grid cell first."
+            return
+        }
+        guard spec.initialGrid[cell.row][cell.col] == 0 else {
+            statusBanner = "Given clue cell (\(cell.row + 1), \(cell.col + 1)) is locked. Tap an empty cell."
             return
         }
         if pencilMode {
@@ -1005,7 +1018,7 @@ public struct SlitherlinkGameView: View {
                                                 .foregroundStyle(.red)
                                         }
                                     }
-                                    .frame(width: 56, height: 32)
+                                    .frame(width: 56, height: 44)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
@@ -1036,7 +1049,7 @@ public struct SlitherlinkGameView: View {
                                                 .foregroundStyle(.red)
                                         }
                                     }
-                                    .frame(width: 32, height: 52)
+                                    .frame(width: 44, height: 52)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)

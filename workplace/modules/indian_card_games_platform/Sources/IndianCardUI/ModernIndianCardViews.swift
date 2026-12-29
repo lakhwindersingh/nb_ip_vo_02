@@ -360,7 +360,7 @@ private struct ModernTrickGameView: View {
                             .font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                     }
                 }
-                ScrollView(.horizontal, showsIndicators: true) {
+                ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 7) {
                         ForEach(visibleHand) { card in
                             let legal = isChoosingTrump || legalHumanCards.contains(where: { $0.id == card.id })
@@ -374,8 +374,10 @@ private struct ModernTrickGameView: View {
                                     playHumanCard(card)
                                 } label: {
                                     ChakraPatraStandardCardFaceView(card: card, size: cardSize, isSelected: hintedCardID == card.id)
+                                        .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
+                                .contentShape(Rectangle())
                                 .disabled(!legal || currentTurnSeat != 0 || isAITurn || isFinished || isLost)
                                 .accessibilityLabel(card.displayName)
                                 .accessibilityValue("\(legal ? "Legal to play" : "Must follow suit")\(hintedCardID == card.id ? ", coach suggestion" : "")")
@@ -386,6 +388,7 @@ private struct ModernTrickGameView: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                 }
+                .scrollBounceBehavior(.basedOnSize)
                 .frame(minHeight: cardSize * 1.32 + 8)
             }
             .padding(.horizontal, 8)

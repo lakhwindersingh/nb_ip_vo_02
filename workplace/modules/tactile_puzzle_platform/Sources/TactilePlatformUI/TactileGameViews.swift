@@ -206,14 +206,18 @@ public struct UntangleBoardView: View {
                             let horizontalPosition = Int((pt.x * 100).rounded())
                             let verticalPosition = Int((pt.y * 100).rounded())
                             let positionDescription = "Position \(horizontalPosition) percent across and \(verticalPosition) percent down"
-                            Image("InGame_KnotNode")
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 30, height: 30)
-                                .clipShape(Circle())
-                                .overlay(Circle().stroke(Color.white.opacity(0.65), lineWidth: 1.5))
-                                .shadow(color: Color.black.opacity(0.35), radius: 2.5, x: 0, y: 1.5)
-                                .position(x: pt.x * w, y: pt.y * h)
+                            ZStack {
+                                Image("InGame_KnotNode")
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 32, height: 32)
+                                    .clipShape(Circle())
+                                    .overlay(Circle().stroke(Color.white.opacity(0.65), lineWidth: 1.5))
+                                    .shadow(color: Color.black.opacity(0.35), radius: 2.5, x: 0, y: 1.5)
+                            }
+                            .frame(width: 44, height: 44)
+                            .contentShape(Circle())
+                            .position(x: pt.x * w, y: pt.y * h)
                                 .gesture(
                                     DragGesture()
                                         .onChanged { val in

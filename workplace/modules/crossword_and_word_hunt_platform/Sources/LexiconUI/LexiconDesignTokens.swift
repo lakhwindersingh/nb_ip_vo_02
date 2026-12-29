@@ -195,6 +195,7 @@ public struct LexiconEditorialKeyboard: View {
                             }
                             .frame(maxWidth: 46, minHeight: LexiconDesignTokens.minTapTarget)
                             .background(RoundedRectangle(cornerRadius: 8).fill(bgColor))
+                            .contentShape(Rectangle())
                             .foregroundStyle(mark == .exactGold || mark == .presentBlue ? Color.white : Color.primary)
                         }
                         .buttonStyle(.plain)

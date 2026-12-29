@@ -24,7 +24,7 @@ public struct RoomBoardCanvasView: View {
             boardContent
                 .padding(10)
                 .scaleEffect(session.snapshot.gameID == .chineseCheckers ? 1.0 : CGFloat(session.boardZoom))
-                .gesture(
+                .simultaneousGesture(
                     MagnificationGesture()
                         .onChanged { value in
                             let clamped = min(max(Double(value), 0.75), 1.45)
@@ -374,6 +374,8 @@ private struct ChineseCheckersBoardView: View {
                                     .frame(width: scale * 0.76, height: scale * 0.76)
                             }
                         }
+                        .frame(minWidth: max(scale * 0.84, 28), minHeight: max(scale * 0.84, 28))
+                        .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
                     .disabled(!isTarget && cell != session.snapshot.currentSeat)

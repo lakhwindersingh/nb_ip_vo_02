@@ -3,9 +3,9 @@ project:
   name: "nb_fairyfly"
   tier: "Enterprise"
 active_recovery_point: "RP_GENESIS_000"
-merkle_block_height: 5
+merkle_block_height: 6
 overall_maturity_score: 0.990
 quarantined_tests_count: 0
 active_poisoning_incidents: 0
-last_audit_timestamp: '2026-12-28T15:46:42.667631+00:00'
+last_audit_timestamp: '2026-12-29T00:56:30.590053+00:00'
 continuity_verified: true

@@ -228,35 +228,16 @@ public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
 
     public func body(content: Content) -> some View {
 #if canImport(UIKit)
-        let fallbackWidth = UIDevice.current.userInterfaceIdiom == .pad ? min(maxWidth, 600) : minimumWidth
+        let fallbackWidth = UIDevice.current.userInterfaceIdiom == .pad ? min(maxWidth, 600) : (minimumWidth > 0 ? minimumWidth : 360)
 #else
-        let fallbackWidth = minimumWidth
+        let fallbackWidth = minimumWidth > 0 ? minimumWidth : 360
 #endif
-        let proposedWidth = availableBoardWidth > 0 ? availableBoardWidth : fallbackWidth
-        let boardWidth = min(maxWidth, max(minimumWidth, proposedWidth))
-        Group {
-            if minimumWidth > 0 {
-                if availableBoardWidth >= minimumWidth {
-                    content
-                        .frame(width: boardWidth)
-                        .aspectRatio(aspectRatio, contentMode: .fit)
-                        .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
-                } else {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        content
-                            .frame(width: boardWidth)
-                            .aspectRatio(aspectRatio, contentMode: .fit)
-                            .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
-                    }
-                    .frame(height: boardWidth / aspectRatio)
-                }
-            } else {
-                content
-                    .frame(maxWidth: maxWidth)
-                    .aspectRatio(aspectRatio, contentMode: .fit)
-            }
-        }
-        .frame(maxWidth: .infinity)
+        let boardWidth = availableBoardWidth > 0 ? min(maxWidth, availableBoardWidth) : min(maxWidth, fallbackWidth)
+        content
+            .frame(width: boardWidth)
+            .aspectRatio(aspectRatio, contentMode: .fit)
+            .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
+            .frame(maxWidth: .infinity)
     }
 }
 

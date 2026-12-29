@@ -461,3 +461,40 @@ import Testing
     #expect(!allLegalText.contains("quad-space"))
     #expect(!allLegalText.contains("certified"))
 }
+
+@Test func cowrieRaceDiceConsistencyAcrossGames() {
+    // Gyan Chauper: 6 cowries cast, returning 6 faces and steps in [1, 2, 3, 4, 6]
+    for _ in 0..<100 {
+        let roll = CowrieRaceBoardView.throwRaceDice(gameID: "gyan_chauper", diceLabels: ["1", "2", "3", "4", "6"])
+        guard let faces = roll.cowrieFaces else {
+            Issue.record("Gyan Chauper must return 6 cowrie faces")
+            return
+        }
+        #expect(faces.count == 6)
+        #expect([1, 2, 3, 4, 6].contains(roll.step))
+        if roll.bonus {
+            #expect(roll.step == 6)
+        }
+    }
+
+    // Pachisi: 6 cowries cast, returning 6 faces and steps in [2, 3, 4, 5, 6, 10, 25]
+    for _ in 0..<100 {
+        let roll = CowrieRaceBoardView.throwRaceDice(gameID: "pachisi", diceLabels: ["2", "3", "4", "5", "6", "10", "25"])
+        guard let faces = roll.cowrieFaces else {
+            Issue.record("Pachisi must return 6 cowrie faces")
+            return
+        }
+        #expect(faces.count == 6)
+        #expect([2, 3, 4, 5, 6, 10, 25].contains(roll.step))
+        if [6, 10, 25].contains(roll.step) {
+            #expect(roll.bonus == true)
+        }
+    }
+
+    // Chaupar: 3 stick dice, nil cowrie faces, valid totals
+    for _ in 0..<50 {
+        let roll = CowrieRaceBoardView.throwRaceDice(gameID: "chaupar", diceLabels: ["1", "2", "5", "6"])
+        #expect(roll.cowrieFaces == nil)
+        #expect(roll.step >= 3 && roll.step <= 18)
+    }
+}

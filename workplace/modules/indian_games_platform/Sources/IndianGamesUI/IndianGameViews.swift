@@ -1039,7 +1039,9 @@ public struct CowrieRaceBoardView: View {
         _aiPositions = State(initialValue: startingPositions)
         _status = State(initialValue: entry.id == "pachisi"
             ? "Throw 6, 10, or 25 to leave Charkoni."
-            : "Throw cowries/dice to advance toward Moksha/Charkoni.")
+            : (entry.id == "gyan_chauper"
+                ? "Throw cowries to advance toward Moksha (square 100)."
+                : "Throw cowries/dice to advance."))
     }
 
     @Environment(\.colorScheme) private var colorScheme
@@ -1052,6 +1054,11 @@ public struct CowrieRaceBoardView: View {
     private var aiStrategyTier: Int { stageProfile.strategyTier(for: level) }
     private var playerPos: Int { playerPositions.max() ?? startingPosition }
     private var aiPos: Int { aiPositions.max() ?? startingPosition }
+    private var statCowrieSize: CGSize {
+        horizontalSizeClass == .regular
+            ? CGSize(width: 30, height: 38)
+            : CGSize(width: 24, height: 31)
+    }
 
     static func startingPosition(for gameID: String) -> Int {
         gameID == "pachisi" ? 0 : 1
@@ -1070,24 +1077,22 @@ public struct CowrieRaceBoardView: View {
                 PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
 
                 PasaCowrieGameplayStatPanel {
-                    HStack(spacing: 12) {
+                    HStack(alignment: .center, spacing: 10) {
                         Image("InGame_Cowrie")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 60, height: 60)
+                            .frame(width: 48, height: 48)
                             .vargaAssetTheme(isPlayer: true)
-                            .shadow(color: .black.opacity(0.28), radius: 3, x: 0, y: 2)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("You: \(playerPos)/\(spec.trackLength) • AI: \(aiPos)/\(spec.trackLength)").font(.caption.bold())
-                            if let lastCowrieFaces {
-                                PasaCowrieThrowResultView(faces: lastCowrieFaces, result: lastRoll)
-                            } else {
-                                Text("Last Throw: \(lastRoll)").font(.caption2).foregroundStyle(.secondary)
-                            }
+                            .shadow(color: .black.opacity(0.25), radius: 2.5, x: 0, y: 1.5)
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("You: \(playerPos)/\(spec.trackLength) • AI: \(aiPos)/\(spec.trackLength)")
+                                .font(.caption.bold())
+
                             if playerPositions.count > 1 {
-                                Menu("Pawn \(selectedPlayerPiece + 1) · \(playerPositions[selectedPlayerPiece])") {
+                                Menu("Pawn \(selectedPlayerPiece + 1) · sq \(playerPositions[selectedPlayerPiece])") {
                                     ForEach(playerPositions.indices, id: \.self) { pieceIndex in
-                                        Button("Pawn \(pieceIndex + 1) · \(playerPositions[pieceIndex])") {
+                                        Button("Pawn \(pieceIndex + 1) · sq \(playerPositions[pieceIndex])") {
                                             selectedPlayerPiece = pieceIndex
                                         }
                                     }
@@ -1096,9 +1101,57 @@ public struct CowrieRaceBoardView: View {
                                 .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
                                 .accessibilityLabel("Select your race pawn")
                                 .accessibilityValue("Pawn \(selectedPlayerPiece + 1), square \(playerPositions[selectedPlayerPiece])")
+                            } else {
+                                Text(entry.id == "gyan_chauper" ? "Square \(playerPos) of 100 (Moksha)" : "Square \(playerPos)")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
                             }
                         }
-                        Spacer()
+
+                        Spacer(minLength: 8)
+
+                        // Right side: Prominently sized cowrie combination & result badge
+                        if let lastCowrieFaces {
+                            PasaCowrieThrowResultView(
+                                faces: lastCowrieFaces,
+                                result: lastRoll,
+                                cowrieSize: statCowrieSize,
+                                stacked: true
+                            )
+                        } else if entry.id == "pachisi" || entry.id == "gyan_chauper" {
+                            // Initial placeholder state before first roll: show 6 ready cowries
+                            VStack(alignment: .trailing, spacing: 3) {
+                                Text("Ready to Roll")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 2)
+                                    .background(Color.secondary.opacity(0.12), in: Capsule())
+
+                                HStack(spacing: 2) {
+                                    ForEach(0..<6, id: \.self) { _ in
+                                        Image("InGame_Cowrie")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: statCowrieSize.width, height: statCowrieSize.height)
+                                            .opacity(0.38)
+                                    }
+                                }
+                            }
+                            .accessibilityLabel("Cowries ready to roll")
+                        } else {
+                            VStack(alignment: .trailing, spacing: 2) {
+                                Text("Last Throw")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 2)
+                                    .background(Color.secondary.opacity(0.12), in: Capsule())
+                                Text(lastRoll)
+                                    .font(.subheadline.monospacedDigit().weight(.bold))
+                                    .foregroundStyle(.primary)
+                            }
+                        }
                     }
                 }
 
@@ -1119,7 +1172,9 @@ public struct CowrieRaceBoardView: View {
                         startDate = Date(); frozenSecs = nil
                         status = entry.id == "pachisi"
                             ? "Board reset. Throw 6, 10, or 25 to leave Charkoni."
-                            : "Board reset. Throw cowries to begin."
+                            : (entry.id == "gyan_chauper"
+                                ? "Board reset. Throw cowries to advance toward Moksha."
+                                : "Board reset. Throw cowries/dice to begin.")
                     }.buttonStyle(PasaCowrieSecondaryButtonStyle())
                     Button("Roll") { rollTurn() }
                         .buttonStyle(PasaCowriePrimaryButtonStyle())
@@ -1327,8 +1382,8 @@ public struct CowrieRaceBoardView: View {
         )
     }
 
-    private func throwRaceDice() -> (step: Int, label: String, bonus: Bool, cowrieFaces: [Bool]?) {
-        if entry.id == "pachisi" {
+    nonisolated public static func throwRaceDice(gameID: String, diceLabels: [String] = []) -> (step: Int, label: String, bonus: Bool, cowrieFaces: [Bool]?) {
+        if gameID == "pachisi" {
             // 6 cowries: 0 up = 25 (bonus), 1 up = 10 (bonus), 2..5 up = 2..5, 6 up = 6 (bonus)
             let cowrieFaces = (0..<6).map { _ in Bool.random() }
             let up = cowrieFaces.filter { $0 }.count
@@ -1339,7 +1394,21 @@ public struct CowrieRaceBoardView: View {
             default: return (up, "\(up)", false, cowrieFaces)
             }
         }
-        if entry.id == "chaupar" {
+        if gameID == "gyan_chauper" {
+            // 6 cowries: 1..4 mouths up = 1..4, 5 mouths up = 6 (Chakka), 6 or 0 mouths up = 6 (Chakka! bonus)
+            let cowrieFaces = (0..<6).map { _ in Bool.random() }
+            let up = cowrieFaces.filter { $0 }.count
+            switch up {
+            case 1: return (1, "1", false, cowrieFaces)
+            case 2: return (2, "2", false, cowrieFaces)
+            case 3: return (3, "3", false, cowrieFaces)
+            case 4: return (4, "4", false, cowrieFaces)
+            case 5: return (6, "6 (Chakka)", true, cowrieFaces)
+            case 6: return (6, "6 (Chakka!)", true, cowrieFaces)
+            default: return (6, "6 (Chakka!)", true, cowrieFaces) // 0 up
+            }
+        }
+        if gameID == "chaupar" {
             // Three 4-sided stick dice (Pasa) with faces {1, 2, 5, 6}
             let faces = [1, 2, 5, 6]
             let d1 = faces.randomElement() ?? 1
@@ -1348,9 +1417,13 @@ public struct CowrieRaceBoardView: View {
             let total = d1 + d2 + d3
             return (total, "\(d1)+\(d2)+\(d3) = \(total)", d1 == d2 && d2 == d3, nil)
         }
-        let label = spec.diceLabels.randomElement() ?? "1"
+        let label = diceLabels.randomElement() ?? "1"
         let step = Int(label.components(separatedBy: " ").first ?? "1") ?? 1
         return (step, label, false, nil)
+    }
+
+    private func throwRaceDice() -> (step: Int, label: String, bonus: Bool, cowrieFaces: [Bool]?) {
+        Self.throwRaceDice(gameID: entry.id, diceLabels: spec.diceLabels)
     }
 
     private func rollTurn() {
@@ -1395,11 +1468,18 @@ public struct CowrieRaceBoardView: View {
         if playerPositions.allSatisfy({ $0 >= spec.trackLength }) {
             solved = true
             if !hasRecorded { hasRecorded = true; let s = elapsedNow(); frozenSecs = s; onComplete?(true, s) }
-            status = "All your pawns reached \(spec.trackLength) (Charkoni)! Victory recorded."
+            status = entry.id == "gyan_chauper"
+                ? "Reached Moksha (square 100)! Spiritual liberation achieved."
+                : "All your pawns reached \(spec.trackLength) (Charkoni)! Victory recorded."
             return
         }
 
-        if earnedBonus { return }
+        if earnedBonus {
+            if entry.id == "gyan_chauper" {
+                status += " Chakka bonus roll!"
+            }
+            return
+        }
 
         // AI turn (loops on bonus throws)
         var aiContinue = true

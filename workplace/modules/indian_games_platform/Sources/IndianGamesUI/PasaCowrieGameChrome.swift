@@ -81,40 +81,82 @@ public struct PasaCowrieGameplayStatPanel<Content: View>: View {
 public struct PasaCowrieThrowResultView: View {
     public let faces: [Bool]
     public let result: String
+    public let cowrieSize: CGSize
+    public let stacked: Bool
 
-    public init(faces: [Bool], result: String) {
+    public init(
+        faces: [Bool],
+        result: String,
+        cowrieSize: CGSize = CGSize(width: 22, height: 26),
+        stacked: Bool = false
+    ) {
         self.faces = faces
         self.result = result
+        self.cowrieSize = cowrieSize
+        self.stacked = stacked
     }
 
     private var mouthUpCount: Int { faces.filter { $0 }.count }
 
     public var body: some View {
-        HStack(spacing: 5) {
-            Text("Throw")
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+        if stacked {
+            VStack(alignment: .trailing, spacing: 3) {
+                HStack(spacing: 4) {
+                    Text("Throw")
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    Text(result)
+                        .font(.caption.monospacedDigit().weight(.bold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
+                .background(Color.secondary.opacity(0.12), in: Capsule())
 
-            HStack(spacing: 1) {
-                ForEach(Array(faces.enumerated()), id: \.offset) { _, mouthUp in
-                    Image("InGame_Cowrie")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 19, height: 22)
-                        .rotationEffect(.degrees(mouthUp ? 0 : 180))
-                        .accessibilityHidden(true)
+                HStack(spacing: 2) {
+                    ForEach(Array(faces.enumerated()), id: \.offset) { _, mouthUp in
+                        Image("InGame_Cowrie")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: cowrieSize.width, height: cowrieSize.height)
+                            .rotationEffect(.degrees(mouthUp ? 0 : 180))
+                            .shadow(color: .black.opacity(0.18), radius: 1.5, x: 0, y: 1)
+                            .accessibilityHidden(true)
+                    }
                 }
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Cowrie throw")
+            .accessibilityValue("\(mouthUpCount) mouth up, \(faces.count - mouthUpCount) mouth down. Result \(result).")
+        } else {
+            HStack(spacing: 5) {
+                Text("Throw")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
 
-            Text(result)
-                .font(.caption2.monospacedDigit().weight(.bold))
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
+                HStack(spacing: 2) {
+                    ForEach(Array(faces.enumerated()), id: \.offset) { _, mouthUp in
+                        Image("InGame_Cowrie")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: cowrieSize.width, height: cowrieSize.height)
+                            .rotationEffect(.degrees(mouthUp ? 0 : 180))
+                            .shadow(color: .black.opacity(0.12), radius: 1, x: 0, y: 0.5)
+                            .accessibilityHidden(true)
+                    }
+                }
+
+                Text(result)
+                    .font(.caption2.monospacedDigit().weight(.bold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Cowrie throw")
+            .accessibilityValue("\(mouthUpCount) mouth up, \(faces.count - mouthUpCount) mouth down. Result \(result).")
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Cowrie throw")
-        .accessibilityValue("\(mouthUpCount) mouth up, \(faces.count - mouthUpCount) mouth down. Result \(result).")
     }
 }
 

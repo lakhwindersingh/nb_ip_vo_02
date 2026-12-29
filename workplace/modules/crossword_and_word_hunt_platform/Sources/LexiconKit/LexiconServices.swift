@@ -258,7 +258,7 @@ public final class LexiconAppleAICoach: @unchecked Sendable {
         #endif
     }
 
-    /// Indexes all 25 games in CoreSpotlight for quick Spotlight search launch on iOS/iPadOS.
+    /// Indexes all 30 games in CoreSpotlight for quick Spotlight search launch on iOS/iPadOS.
     public func indexGamesInSpotlight() {
         #if canImport(CoreSpotlight) && !os(macOS)
         let items = WordGameCatalog.shared.allGames.map { entry -> CSSearchableItem in

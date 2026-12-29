@@ -1,7 +1,7 @@
 ---
 plan_id: crossword_and_word_hunt_platform
 name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -33,7 +33,7 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_crossword_grid_variants_engine, ten_word_hunt_and_letter_path_engine]
+    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, advanced_constraint_crossword_variants_engine, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, fifteen_crossword_grid_variants_engine, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_word_hunt_and_letter_path_engine]
     specs: []
 ---
 
@@ -41,21 +41,22 @@ plan_dag:
 
 ## 1. Copyright-Safe IP & Clean-Room Lexicon Policy
 - **Unprotected Mechanics Only**: Grids, crossword numbering conventions, cipher substitution, word ladders, adjacent grid searches, and positional letter-feedback deduction are long-standing public-domain mechanics.
-- **Zero Trademark / Third-Party Content**: No use of *Scrabble*, *Boggle*, *Wordle*, *Strands*, *NYT*, or published puzzle archives. All 20 titles use original Neutron Binary names, in-house clue copy, public-domain literary quotes (for `Quote Acrostic`), and clean-room offline lexicons (`LexiconStore`).
+- **Zero Trademark / Third-Party Content**: No use of *Scrabble*, *Boggle*, *Wordle*, *Strands*, *NYT*, or published puzzle archives. All 30 titles use original Neutron Binary names, in-house clue copy, public-domain literary quotes (for `Quote Acrostic`), and clean-room offline lexicons (`LexiconStore`).
 
 ## 2. Shared Module Architecture (`workplace/modules/crossword_and_word_hunt_platform/`)
 - **`LexiconKit`** (Pure Swift Engine):
-  - `WordGameCatalog`: All 20 entries grouped into `CrosswordGrids` (10) and `WordHunts` (10), with stage counts, touch guides, boundary rules, and solve strategies.
+  - `WordGameCatalog`: All 30 entries grouped into `CrosswordGrids` (15), `WordHunts` (10), and `FamilyWorkshop` (5), with stage counts, touch guides, boundary rules, and solve strategies.
   - `CleanRoomLexicon`: Deterministic bundled dictionary (3-to-9 letter English words, categorized clue records, cryptic wordplay templates, public-domain quotes, ladder graphs, and passage generators).
-  - `CrosswordGridEngine`: Unified solver & validator supporting symmetrical grids, lattice grids, acrostic quote mapping, in-cell arrowword clues, fill-in length matching, 1–26 cipher bijections, diagramless black-cell toggles, unnumbered skeleton assignment, and spiral indexing.
+  - `CrosswordGridEngine`: Existing unified solver & validator for the original 10 crossword modes; keep its single-character cell contract stable.
+  - `CognitiveCrosswordEngine`: Deterministic, bounds-checked challenge models and validators for rebus-token crossings, extraction metas, linked twin grids, word squares, and transformation chains; every generated seed must have a verified solution.
   - `WordHuntEngine`: 8-way word-search placement & vector-snap matcher, 100%-coverage twisting theme-path generator, DFS adjacent-word solver for timed letter rush, mandatory-center wheel validator, BFS shortest-path word ladder generator, anagram pangram solver, end-link Shiritori validator, boundary-spanning hidden-passage indexer, 4-side perimeter hop validator, and Jotto/EchoWord 5-letter logic scorer.
 - **`LexiconUI`** (SwiftUI Multi-Device Views):
   - Shared `EditorialDesignTokens` + `LexiconBoardTheme` (*Editorial Newsprint Ivory*, *Midnight Ink Obsidian*, *Espresso Linen*, *Sage Library*) with ≥ 4.5:1 text/tile contrast in both Light and Dark modes.
   - Responsive iPhone & 13-inch iPad layout (`LexiconResponsiveFrame`): side-by-side `Grid + Clue List` on iPad regular width, compact `Grid + Pinned Active Clue Ribbon + Custom A–Z Keyboard` on iPhone.
 
-## 3. Detailed 20-Game Specification
+## 3. Detailed 30-Game Specification
 
-### Pillar A — Crossword-Style Grid Games (10)
+### Pillar A — Crossword-Style Grid Games (15)
 | # | ID & Original Title | Mechanic & Touch/Logic Invariant |
 |---|---|---|
 | 1 | `american_crossword` (**American Symmetrical Crossword**) | 180° rotational black-square symmetry; 100% checked cells; auto-advance cursor skips already-filled cells & flips Across/Down cleanly. |
@@ -68,20 +69,32 @@ plan_dag:
 | 8 | `diagramless_grid` (**Diagramless Mystery Grid**) | Given grid size & unpositioned Across/Down clues; dedicated `Block / Letter` mode toggle lets players stamp/clear black squares freely. |
 | 9 | `skeleton_crossword` (**Skeleton Numberless Grid**) | Blank wall/white grid + unnumbered clue deck; players match word lengths and intersections to assign clue slots. |
 | 10 | `spiral_crossword` (**Spiral & Cross Lattice**) | Continuous numbered spiral cells spiraling inward while intersecting horizontal/vertical cross words; clear directional breadcrumb ribbon. |
+| 11 | `rebus_relay_crossword` (**Rebus Relay Crossword**) | A marked board cell stores one explicit 2–3 letter token; across and down answers concatenate that token at the shared coordinate. Ordinary cells accept one A–Z character; rebus entry accepts only a bounded alphabetic token. A puzzle wins only when all cells and both crossing entries validate. |
+| 12 | `meta_key_crossword` (**Meta-Key Crossword**) | Four uniquely clued theme entries are solved first. Each clue gives a 1-based extraction position; extracted letters form a deterministic key for a final meta clue. Reject out-of-range extraction indices and do not accept the meta answer before all source entries are correct. |
+| 13 | `twin_grid_interlock` (**Twin-Grid Interlock**) | Two independently editable mini-crossword boards each contain two marked bridge entries. Bridge answers are identical strings and share the same coordinates within each board; completing a crossing in either grid immediately narrows the other grid, while state remains independently undoable. |
+| 14 | `word_square_cross` (**Word-Square Cross**) | An N×N letter grid has N clued row words and N clued column words; the column strings must exactly equal the row-word set in order. Use bundled, solver-verified word-square seeds with a unique accepted solution, deterministic stage selection, and no fabricated dictionary answers. |
+| 15 | `chain_link_crossword` (**Chain-Link Crossword**) | Three clued theme entries cross ordinary crossword entries and appear in a displayed order. Every neighboring pair must obey its stated single-letter insertion, deletion, or substitution operation; validate operation and clue answer independently, and ensure the authored answer chain is unique. |
 
 ### Pillar B — Word Hunt & Letter-Connection Games (10)
 | # | ID & Original Title | Mechanic & Touch/Logic Invariant |
 |---|---|---|
-| 11 | `classic_word_search` (**Classic 8-Way Word Search**) | Rect grids (8×8 to 12×12) with 8-direction words; magnetic angle-snapping drag snaps strictly to 45°/90° vectors so shaky fingers never veer off diagonal. |
-| 12 | `theme_path_weave` (**Theme Path Weave**) | 100% board-filling twisting theme words + 1 Gold Anchor Span word; backtracking finger drag smoothly pops the last letter if traced backward. |
-| 13 | `boggle_adjacent_rush` (**Adjacent Letter Rush**) | 4×4 / 5×5 letter dice grid + countdown timer; 8-way adjacent drag-chain with duplicate-cell lock & live word score badge. |
-| 14 | `target_letter_wheel` (**Target Letter Wheel**) | 7–9 letter ring + mandatory Gold Center Letter; generous circular touch pads (`≥ 48 pt`) with both tap-to-append and swipe-connect across spokes. |
-| 15 | `word_ladder` (**One-Step Word Ladder**) | Guaranteed BFS-solvable start → end word chains (4–7 steps); highlights the 1 changed letter per rung and rejects invalid edits cleanly. |
-| 16 | `anagram_pangram_hunt` (**Anagram Twist Hunt**) | 6–8 letter tile rack with Shuffle + Twist animations; discover sub-words sorted by length while chasing the full pangram. |
-| 17 | `shiritori_word_chain` (**End-Link Word Chain**) | Sequential word-building against target chain length; highlights required starting letter(s) and prevents already-used words. |
-| 18 | `hidden_passage_hunt` (**Hidden Passage Scan**) | Short story paragraph where target words hide *across* adjacent word boundaries (case/punctuation stripped); drag-select or tap character spans smoothly. |
-| 19 | `perimeter_chain_box` (**Perimeter Side-Hop**) | 12 letters across 4 box sides; disallows same-side consecutive hops (locked visually in red); next word begins with previous word's final letter; clear all 12 letters in ≤ Par words. |
-| 20 | `logic_word_deduction` (**EchoWord Deduction Grid**) | 6-row × 5-letter logic grid with custom on-screen keyboard dynamically tinted Gold (exact), Sapphire (present), or Charcoal (absent). |
+| 16 | `classic_word_search` (**Classic 8-Way Word Search**) | Rect grids (8×8 to 12×12) with 8-direction words; magnetic angle-snapping drag snaps strictly to 45°/90° vectors so shaky fingers never veer off diagonal. |
+| 17 | `theme_path_weave` (**Theme Path Weave**) | 100% board-filling twisting theme words + 1 Gold Anchor Span word; backtracking finger drag smoothly pops the last letter if traced backward. |
+| 18 | `boggle_adjacent_rush` (**Adjacent Letter Rush**) | 4×4 / 5×5 letter dice grid + countdown timer; 8-way adjacent drag-chain with duplicate-cell lock & live word score badge. |
+| 19 | `target_letter_wheel` (**Target Letter Wheel**) | 7–9 letter ring + mandatory Gold Center Letter; generous circular touch pads (`≥ 48 pt`) with both tap-to-append and swipe-connect across spokes. |
+| 20 | `word_ladder` (**One-Step Word Ladder**) | Guaranteed BFS-solvable start → end word chains (4–7 steps); highlights the 1 changed letter per rung and rejects invalid edits cleanly. |
+| 21 | `anagram_pangram_hunt` (**Anagram Twist Hunt**) | 6–8 letter tile rack with Shuffle + Twist animations; discover sub-words sorted by length while chasing the full pangram. |
+| 22 | `shiritori_word_chain` (**End-Link Word Chain**) | Sequential word-building against target chain length; highlights required starting letter(s) and prevents already-used words. |
+| 23 | `hidden_passage_hunt` (**Hidden Passage Scan**) | Short story paragraph where target words hide *across* adjacent word boundaries (case/punctuation stripped); drag-select or tap character spans smoothly. |
+| 24 | `perimeter_chain_box` (**Perimeter Side-Hop**) | 12 letters across 4 box sides; disallows same-side consecutive hops (locked visually in red); next word begins with previous word's final letter; clear all 12 letters in ≤ Par words. |
+| 25 | `logic_word_deduction` (**EchoWord Deduction Grid**) | 6-row × 5-letter logic grid with custom on-screen keyboard dynamically tinted Gold (exact), Sapphire (present), or Charcoal (absent). |
+
+### Pillar C — Family & Intergenerational Workshop (5)
+26. `story_loom_blanks` (**Story Loom**) — Fill story blanks from a clean-room word bank and optionally narrate the completed passage.
+27. `syllable_bloom_builder` (**Syllable Bloom**) — Assemble themed words from syllable tiles.
+28. `sound_twin_echo` (**Rhyme & Sound Twins**) — Match curated words with unambiguous shared ending sounds.
+29. `compass_word_maze` (**Compass Word Trail**) — Navigate a letter-gem maze with accessible direct taps and directional controls.
+30. `picture_rebus_forge` (**Picture Clue Rebus**) — Combine two pictographs into a compound answer using the visible letter rack.
 
 ## 4. Minimalist Comfy Cloud Boards, ADA Asset Standards & Animated Interactions
 ### 4.1 ADA / Senior-Tuned Comfy Cloud Assets (`flux1-dev-fp8.safetensors`)
@@ -101,8 +114,10 @@ plan_dag:
 ## 5. Free vs. Pro Tier Model (Feature-Deduced)
 | Tier | Included Games & Limits | Features & Tools |
 |---|---|---|
-| **Free Tier** | **14 Core Games** (*American Crossword, British Lattice, Arrowword, Fill-In Criss-Cross, Cipher Codeword, Classic Word Search, Adjacent Rush, Target Wheel, Word Ladder, Anagram Twist, End-Link Chain, Hidden Passage, Perimeter Side-Hop, EchoWord*), **3 daily plays/game** | Beginner & Intermediate stages, basic `Check Letter` & `Reset`, `LexiconDailyWidget` preview, basic stats. |
-| **Pro Tier (`LexiconForge Pro`)** | **All 20 Games** (unlocks **6 Specialist Games**: *Cryptic Wordplay, Quote Acrostic, Diagramless Grid, Skeleton Grid, Spiral & Cross, Theme Path Weave*) + **unlimited plays** | Master/Expert grid tiers, unlimited `Check Word`, `Reveal`, & `Cryptic Breakdown`, Apple Intelligence clue nudges, streak archives, and full `WidgetKit` suites. |
+| **Free Tier** | Preserve the shipped **17 free games** and their existing per-game daily-play limit. | No existing access or quota changes. |
+| **Pro Tier (`LexiconForge Pro`)** | Preserve the shipped **8 Pro games** and add all five new advanced crossword IDs, for **17 free + 13 Pro** across the 30-entry catalog. | Existing entitlements and tools remain unchanged; new specialist entries use the current Pro gate. |
+
+Pro gating is enforced by the existing entitlement service and must be tested for each new ID. Do not silently change existing catalog access or daily limits as part of this extension.
 
 ## 6. Device-Adaptive Layouts & WidgetKit (`iPhone`, `iPad Mini`, `13-inch iPad`)
 - **Responsive Split Engine**:
@@ -127,5 +142,5 @@ plan_dag:
 - **System Integration (`AppIntents` + `CoreSpotlight`)**: Indexes daily puzzles and game types for Spotlight search & Siri voice launch.
 
 ## 9. Verification & Gatekeeping Plan
-- **Unit, Memory & Invariant Tests**: `swift test` verifying 20-game catalog completeness, multiset duplicate-letter `EchoWord` accuracy, `1–26` cipher bijection, bidirectional BFS `Word Ladder` bounds, `Perimeter Side-Hop` distinct-side constraint, trie prefix latency, and boundary/ragged-grid rejection.
-- **UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify Free/Pro tier gating, animations, responsive 2-column iPad split vs. iPhone compact layout, dark/light contrast, and widget timeline rendering.
+- **Unit, Memory & Invariant Tests**: `swift test` verifies the 30-entry catalog and current entitlement counts; for each new crossword test deterministic seed/stage output, valid clues, solvable/unique authored solutions, bounds-safe input, rejection of wrong submissions, and exactly-once completion. Specifically test shared rebus token crossings, extraction bounds/final meta answer, bridge equality and isolated twin undo, word-square row/column equality, and each chain transformation including invalid neighbors.
+- **UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify five new game routes, stage/topic/difficulty regeneration, accessible cell/token and clue labels, ≥48 pt controls, compact and split layouts, light/dark contrast, Pro gating, and completion result callbacks. Rebuild and reload LexiconForge after implementation.

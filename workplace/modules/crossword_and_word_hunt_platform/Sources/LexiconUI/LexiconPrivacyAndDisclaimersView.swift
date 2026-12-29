@@ -245,7 +245,7 @@ public struct LexiconPrivacyAndDisclaimersView: View {
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
 
-            Text("All 25 game rules, puzzle algorithms, and grid layouts are original clean-room creations of \(registry.organizationName).")
+            Text("All 30 game rules, puzzle algorithms, and grid layouts are original clean-room creations of \(registry.organizationName).")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)

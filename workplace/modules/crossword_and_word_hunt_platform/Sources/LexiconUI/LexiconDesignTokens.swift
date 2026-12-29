@@ -414,7 +414,7 @@ public struct LexiconRulesGuideSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Label("Tier Testing Mode (QA)", systemImage: "slider.horizontal.3")
                             .font(.subheadline.bold())
-                        Text("Switch between StoreKit, Free (3/day + locked Pro), and Pro (all 25 unlocked) to test tier behavior.")
+                        Text("Switch between StoreKit, Free (3/day + locked Pro), and Pro (all 30 unlocked) to test tier behavior.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Picker("Test Tier Mode", selection: $testTierRaw) {

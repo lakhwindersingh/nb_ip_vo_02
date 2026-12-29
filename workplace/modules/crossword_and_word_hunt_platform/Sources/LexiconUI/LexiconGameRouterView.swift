@@ -26,7 +26,11 @@ public struct LexiconGameRouterView: View {
     public var body: some View {
         switch entry.pillar {
         case .crosswordGrids:
-            CrosswordSuiteGameView(entry: entry, initialStage: initialStage, difficulty: difficulty, topic: topic, onResult: onResult)
+            if CognitiveCrosswordVariant(rawValue: entry.id) != nil {
+                CognitiveCrosswordSuiteGameView(entry: entry, initialStage: initialStage, difficulty: difficulty, onResult: onResult)
+            } else {
+                CrosswordSuiteGameView(entry: entry, initialStage: initialStage, difficulty: difficulty, topic: topic, onResult: onResult)
+            }
         case .wordHunts:
             WordHuntSuiteGameView(entry: entry, initialStage: initialStage, difficulty: difficulty, topic: topic, onResult: onResult)
         case .familyWorkshop:

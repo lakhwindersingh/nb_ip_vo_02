@@ -43,7 +43,7 @@ final class LexiconAccessState: ObservableObject {
         if quota.recordPlay(for: entry, entitlement: effectiveEntitlement) {
             activeGame = entry
         } else if entry.tier == .paid {
-            paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all 25 games and unlimited daily plays."
+            paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all 30 games and unlimited daily plays."
         } else {
             paywallReason = "All 3 free daily plays used for \(entry.name) today. Upgrade to LexiconForge Pro for unlimited sessions."
         }
@@ -131,7 +131,7 @@ struct LexiconSplashView: View {
                 Text("LexiconForge")
                     .font(.largeTitle.bold())
                     .foregroundStyle(.white)
-                Text("25 Copyright-Safe Crosswords, Word Hunts & Family Games")
+                Text("30 Copyright-Safe Crosswords, Word Hunts & Family Games")
                     .font(.subheadline)
                     .foregroundStyle(LexiconDesignTokens.accentGoldBright)
                 Image("NeutronBinaryLogoHorizontal")
@@ -222,9 +222,9 @@ struct LexiconMainTabView: View {
                                 access.selectedPillar = nil
                             } label: {
                                 if access.selectedPillar == nil {
-                                    Label("All 25", systemImage: "checkmark")
+                                    Label("All 30", systemImage: "checkmark")
                                 } else {
-                                    Text("All 25")
+                                    Text("All 30")
                                 }
                             }
                             ForEach(LexiconPillar.allCases, id: \.self) { p in
@@ -241,7 +241,7 @@ struct LexiconMainTabView: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "square.grid.2x2.fill")
-                                Text(access.selectedPillar?.rawValue ?? "All 25")
+                                Text(access.selectedPillar?.rawValue ?? "All 30")
                                 Spacer(minLength: 4)
                                 Image(systemName: "chevron.down")
                                     .font(.caption.weight(.bold))
@@ -256,7 +256,7 @@ struct LexiconMainTabView: View {
                             )
                             .foregroundStyle(.primary)
                         }
-                        .accessibilityLabel("Category filter: \(access.selectedPillar?.rawValue ?? "All 25")")
+                        .accessibilityLabel("Category filter: \(access.selectedPillar?.rawValue ?? "All 30")")
                     }
                     .padding(.horizontal)
 
@@ -268,10 +268,7 @@ struct LexiconMainTabView: View {
                             } label: {
                                 VStack(alignment: .leading, spacing: 8) {
                                     HStack {
-                                        Image(entry.iconAssetName)
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(width: 64, height: 64)
+                                        gameIcon(for: entry)
                                         Spacer()
                                         if entry.tier == .paid && access.effectiveEntitlement == .free {
                                             Label("Pro", systemImage: "lock.fill")
@@ -334,6 +331,15 @@ struct LexiconMainTabView: View {
         }
     }
 
+    @ViewBuilder
+    private func gameIcon(for entry: LexiconGameEntry) -> some View {
+        Image(entry.iconAssetName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 64, height: 64)
+            .accessibilityHidden(true)
+    }
+
     private var settingsTab: some View {
         NavigationStack {
             Form {
@@ -394,7 +400,7 @@ struct LexiconMainTabView: View {
                 }
                 Section("About LexiconForge") {
                     LabeledContent("Version", value: "2.1.0")
-                    LabeledContent("Game Catalog", value: "25 Original Word Games")
+                    LabeledContent("Game Catalog", value: "30 Original Word Games")
                     LabeledContent("Developer", value: "Neutron Binary")
                     LabeledContent("Standards", value: "ADA WCAG 2.1 AAA • COPPA Safe")
                 }
@@ -421,7 +427,7 @@ struct LexiconPaywallSheet: View {
                     .multilineTextAlignment(.center)
                     .font(.body)
                     .foregroundStyle(.secondary)
-                Button("Unlock All 25 Games") { access.upgradeToPro() }
+                Button("Unlock All 30 Games") { access.upgradeToPro() }
                     .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentGold))
                 Button("Restore Purchases") { access.restorePurchases() }
                     .buttonStyle(LexiconSecondaryButtonStyle())

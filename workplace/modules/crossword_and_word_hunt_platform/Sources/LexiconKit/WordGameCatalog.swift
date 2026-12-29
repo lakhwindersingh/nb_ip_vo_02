@@ -7,7 +7,7 @@ public enum LexiconPillar: String, CaseIterable, Codable, Sendable {
 
     public var subtitle: String {
         switch self {
-        case .crosswordGrids: "10 classic grid variants with original clean-room clues"
+        case .crosswordGrids: "15 classic and constraint-based grid variants with original clean-room clues"
         case .wordHunts: "10 letter-connection, search & deduction challenges"
         case .familyWorkshop: "5 interactive story, syllable, rhyme, maze & picture games for kids and seniors"
         }
@@ -78,7 +78,7 @@ public final class WordGameCatalog: Sendable {
 
     private init() {
         self.allGames = [
-            // MARK: Pillar 1 — Crossword-Style Grid Games (10 Games: 6 Free + 4 Pro)
+            // MARK: Pillar 1 — Crossword-Style Grid Games (15 Games: 5 Free + 10 Pro)
             LexiconGameEntry(
                 id: "american_crossword",
                 name: "American Symmetrical Crossword",
@@ -278,8 +278,103 @@ public final class WordGameCatalog: Sendable {
                     "Remember words in the spiral end right where the next spiral word begins — use crossings to spot word seams!"
                 ]
             ),
+            LexiconGameEntry(
+                id: "rebus_relay_crossword",
+                name: "Rebus Relay Crossword",
+                pillar: .crosswordGrids,
+                tagline: "One multi-letter square unlocks two crossing words",
+                summary: "Solve two crossing entries that share a single rebus square containing a two-letter token; ordinary squares remain one letter each.",
+                tier: .paid,
+                touchMechanism: "Tap a square and enter one letter; the marked rebus square accepts a short alphabetic token.",
+                adaNote: "The shared rebus is identified by a double border and VoiceOver explains its token length.",
+                boundaryRule: "Only the marked square accepts 2–3 letters; the crossing answers must agree on the same token.",
+                howToPlay: [
+                    "Read the Across and Down clues and fill their crossing squares.",
+                    "Enter the shared multi-letter rebus token in the marked center square.",
+                    "Complete both entries using the same token to finish the puzzle."
+                ],
+                strategies: [
+                    "Try a short letter sequence that fits both clue answers at the crossing."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "meta_key_crossword",
+                name: "Meta-Key Crossword",
+                pillar: .crosswordGrids,
+                tagline: "Extract a final answer from four solved theme entries",
+                summary: "Solve four clued entries, take the explicitly numbered letter from each in order, and use the resulting key to answer a final meta clue.",
+                tier: .paid,
+                touchMechanism: "Enter each answer in its labeled clue row; extraction indices are visible and selectable by VoiceOver.",
+                adaNote: "Each source answer and extraction index is separately labeled; the final answer stays locked until all four entries are correct.",
+                boundaryRule: "Extraction positions are 1-based and validated against answer length before the meta key is formed.",
+                howToPlay: [
+                    "Solve the four theme clues in any order.",
+                    "Read the numbered extraction position on each solved clue to reveal the ordered key.",
+                    "Answer the final clue with the key to complete the stage."
+                ],
+                strategies: [
+                    "Use the extraction positions as a second check on every source answer."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "twin_grid_interlock",
+                name: "Twin-Grid Interlock",
+                pillar: .crosswordGrids,
+                tagline: "Two mini crosswords share marked bridge entries",
+                summary: "Complete two independent word-square crosswords; matching bridge entries synchronize letter-by-letter and constrain both grids.",
+                tier: .paid,
+                touchMechanism: "Tap a cell on either compact grid and enter a letter; bridge-row letters are mirrored to the matching cell in its twin.",
+                adaNote: "Grid A and Grid B have explicit VoiceOver names, bridge squares use a paired-rings symbol, and both layouts adapt on iPad.",
+                boundaryRule: "Only designated bridge rows synchronize; undo restores both grids to the exact prior state.",
+                howToPlay: [
+                    "Solve the Across and Down clues on either grid.",
+                    "Use the paired bridge entries to transfer confirmed letters between the two grids.",
+                    "Complete both grids and keep the shared entries identical."
+                ],
+                strategies: [
+                    "Start with a bridge row to give both grids useful crossing letters."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "word_square_cross",
+                name: "Word-Square Cross",
+                pillar: .crosswordGrids,
+                tagline: "Every row and column must form a clued word",
+                summary: "Fill the square so each row and each column is a valid, individually clued word; the column answers must match the row answers in order.",
+                tier: .paid,
+                touchMechanism: "Tap any square and use the large editorial A–Z keyboard; row and column clues remain visible beside the board when space permits.",
+                adaNote: "Cells expose row/column coordinates and clue context; board scales as a square without stretching.",
+                boundaryRule: "A stage is complete only when every row and column matches its authored answer and row-column symmetry holds.",
+                howToPlay: [
+                    "Read the clues for each row and column.",
+                    "Fill the square and use crossings to test candidate letters.",
+                    "Complete all rows and columns; each down answer must equal the corresponding across word."
+                ],
+                strategies: [
+                    "Begin with the most distinctive clue and reuse its letters in both directions."
+                ]
+            ),
+            LexiconGameEntry(
+                id: "chain_link_crossword",
+                name: "Chain-Link Crossword",
+                pillar: .crosswordGrids,
+                tagline: "Clued entries form a rule-governed word chain",
+                summary: "Solve three ordered theme entries and their crossing clues; adjacent theme answers must obey the displayed one-letter insertion, deletion, or substitution rule.",
+                tier: .paid,
+                touchMechanism: "Enter answers in labeled clue rows; common crossing fragments are shown as separate clued entries.",
+                adaNote: "The transformation rule is spoken with each linked clue, and correct/incorrect status uses symbols as well as color.",
+                boundaryRule: "Every clue answer is checked independently and every neighboring pair must satisfy exactly its declared edit operation.",
+                howToPlay: [
+                    "Solve the three theme clues in their displayed order.",
+                    "Solve the crossing-fragment clues shared by adjacent entries.",
+                    "Confirm each one-letter transformation to finish the chain."
+                ],
+                strategies: [
+                    "Compare adjacent answer lengths first to distinguish an insertion or deletion from a substitution."
+                ]
+            ),
 
-            // MARK: Pillar 2 — Word Hunt & Letter-Connection Games (10 Games: 8 Free + 2 Pro)
+            // MARK: Pillar 2 — Word Hunt & Letter-Connection Games (10 Games: 9 Free + 1 Pro)
             LexiconGameEntry(
                 id: "classic_word_search",
                 name: "Classic 8-Way Word Search",

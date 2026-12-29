@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: crossword_and_word_hunt_platform
 plan_name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
 name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
-version: 1.0.0
+version: 1.1.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,9 +23,9 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
-  readme: 1.0.0
+  concise: 1.1.0
+  detailed: 1.1.0
+  readme: 1.1.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
 - plan_id: master_neutron_binary_look_and_feel_standard
@@ -36,20 +36,17 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
-description: 'Percipience-compatible domain plan for LexiconForge (by Neutron Binary),
-  a copyright-safe 20-game crossword and word-hunt platform for iOS and Android built
-  strictly on public-domain word mechanics, original clue banks, and clean-room bundled
-  lexicons (zero trademarked brand names such as Scrabble, Boggle, Wordle, or Strands).
-  Spans 10 Crossword Grid variants (American Symmetrical, Cryptic Wordplay, British
-  Lattice, Quote Acrostic, Scandinavian Arrowword, Fill-In Criss-Cross, Cipher Codeword,
-  Diagramless Grid, Skeleton Numberless Grid, Spiral & Cross) and 10 Word-Hunt & Connection
-  games (8-Way Word Search, Theme Path Weave, Adjacent Letter Rush, Target Letter
-  Wheel, Word Ladder, Anagram Twist Hunt, End-Link Word Chain, Hidden Passage Scan,
-  Perimeter Side-Hop, EchoWord Deduction Grid), featuring Comfy Cloud 3D tabletop
-  board/tile assets, glitch-free touch tracing & smart keyboard/pencil controls, and
-  deterministic seed puzzle validation.
-
-  '
+description: Percipience-compatible domain plan for LexiconForge (by Neutron Binary),
+  a copyright-safe 30-game crossword, word-hunt, and family-workshop platform for
+  iOS and Android built on public-domain mechanics, original clue banks, and clean-room
+  bundled lexicons. It includes 15 crossword grids (the original ten plus Rebus Relay,
+  Meta-Key, Twin-Grid Interlock, Word-Square Cross, and Chain-Link Crossword), 10
+  Word-Hunt games, and the five existing Family Workshop games. The new crossword
+  constraints use deterministic, solver-verified puzzle data, accessible input, and
+  explicit answer validation. Preserve the shipped 17-free / 8-Pro split and add the
+  five new specialist games to Pro, for 17 free and 13 Pro entries total. No new generated
+  artwork is required for these text-and-grid mechanics; retain existing editorial
+  board and tile standards.
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
   tier_1: System Invariants & Schemas (.nb/context/)
@@ -58,7 +55,8 @@ tier_mapping:
   tier_4: Workspace Execution, iOS/Android Modules, Docs & Tests (workplace/modules/crossword_and_word_hunt_platform/)
 key_capabilities:
 - clean_room_public_domain_lexicon_and_clue_engine
-- ten_crossword_grid_variants_engine
+- fifteen_crossword_grid_variants_engine
+- advanced_constraint_crossword_variants_engine
 - ten_word_hunt_and_letter_path_engine
 - comfy_cloud_minimalist_editorial_boards_and_tiles
 - spring_and_canvas_animated_interactions
@@ -85,15 +83,16 @@ plan_dag:
   emits:
     capabilities:
     - ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls
+    - advanced_constraint_crossword_variants_engine
     - clean_room_public_domain_lexicon_and_clue_engine
     - comfy_cloud_minimalist_editorial_boards_and_tiles
     - device_adaptive_ipad_iphone_layouts_and_widgets
+    - fifteen_crossword_grid_variants_engine
     - free_and_pro_storekit_tier_entitlements
     - haptics_accessibility_and_voice_intents
     - memory_mapped_trie_performance_and_boundary_invariants
     - on_device_apple_ai_nl_and_foundation_models_coaching
     - spring_and_canvas_animated_interactions
-    - ten_crossword_grid_variants_engine
     - ten_word_hunt_and_letter_path_engine
     specs: []
 autonomous_execution:

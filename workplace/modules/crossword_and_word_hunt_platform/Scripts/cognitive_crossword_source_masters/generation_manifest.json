@@ -1,0 +1,52 @@
+{
+  "rebus_relay_crossword": {
+    "asset": "Tile_rebus_relay_crossword",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium LexiconForge editorial puzzle catalog artwork, miniature ivory crossword tile with a softly beveled near-black frame, restrained antique-gold inlay, matte parchment surface, precise recessed grid lines, polished realistic materials, refined craftsmanship, soft studio lighting, three-quarter tabletop perspective, centered square composition, entire object visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow, no magenta light on the object. Show a compact crossword with one central square outlined by a distinctive double gold border, bridging one horizontal and one vertical word path; use a small pair of abstract inset glyph tiles to suggest a shared rebus token without readable text.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, logo, extra props, duplicate boards, cropped puzzle, warped grid, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows, magenta reflections, purple tint, colored bounce light",
+    "seed": 2812281024,
+    "source_master_sha256": "806cf7b52296aade1875d894c1340fa6f2d3afb8503eca61e4ec991989482f2a"
+  },
+  "meta_key_crossword": {
+    "asset": "Tile_meta_key_crossword",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium LexiconForge editorial puzzle catalog artwork, miniature ivory crossword tile with a softly beveled near-black frame, restrained antique-gold inlay, matte parchment surface, precise recessed grid lines, polished realistic materials, refined craftsmanship, soft studio lighting, three-quarter tabletop perspective, centered square composition, entire object visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow, no magenta light on the object. Show four small crossword answer strips converging on one elegant antique-gold key medallion; mark one square on each strip with a tiny gold inset to suggest ordered letter extraction, with no readable writing.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, logo, extra props, duplicate boards, cropped puzzle, warped grid, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows, magenta reflections, purple tint, colored bounce light",
+    "seed": 2812281025,
+    "source_master_sha256": "296ad2190a9b21cb04d4249242f226a8f16c28da035b184190d96b274496b7ea"
+  },
+  "twin_grid_interlock": {
+    "asset": "Tile_twin_grid_interlock",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium LexiconForge editorial puzzle catalog artwork, miniature ivory crossword tile with a softly beveled near-black frame, restrained antique-gold inlay, matte parchment surface, precise recessed grid lines, polished realistic materials, refined craftsmanship, soft studio lighting, three-quarter tabletop perspective, centered square composition, entire object visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow, no magenta light on the object. Show two small ivory crossword grids side by side, joined by a pair of aligned gold bridge tiles between their inner edges; clearly communicate two linked boards as one coherent puzzle object.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, logo, extra props, duplicate boards, cropped puzzle, warped grid, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows, magenta reflections, purple tint, colored bounce light",
+    "seed": 2812281026,
+    "source_master_sha256": "0b41b5ecfbc2a254f371909af20d367a83426805ba0bb25ba9e06d9043d56c8a"
+  },
+  "word_square_cross": {
+    "asset": "Tile_word_square_cross",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium LexiconForge editorial puzzle catalog artwork, miniature ivory crossword tile with a softly beveled near-black frame, restrained antique-gold inlay, matte parchment surface, precise recessed grid lines, polished realistic materials, refined craftsmanship, soft studio lighting, three-quarter tabletop perspective, centered square composition, entire object visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow, no magenta light on the object. Show one precise square crossword grid with equal rows and columns, elegant gold corner markings, and a subtle mirrored center detail suggesting that every row and column forms a word; no readable writing.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, logo, extra props, duplicate boards, cropped puzzle, warped grid, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows, magenta reflections, purple tint, colored bounce light",
+    "seed": 2812281027,
+    "source_master_sha256": "f2aed084d9be708fdb2876df63856dad485f212f9761a29212a6c06a80ef297b"
+  },
+  "chain_link_crossword": {
+    "asset": "Tile_chain_link_crossword",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "workflow": "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239",
+    "prompt": "Premium LexiconForge editorial puzzle catalog artwork, miniature ivory crossword tile with a softly beveled near-black frame, restrained antique-gold inlay, matte parchment surface, precise recessed grid lines, polished realistic materials, refined craftsmanship, soft studio lighting, three-quarter tabletop perspective, centered square composition, entire object visible, isolated on a perfectly flat vivid magenta background for clean cutout, no cast shadow, no magenta light on the object. Show three short ivory crossword answer strips arranged in a clear progression and connected by two small antique-gold links; use a few repeated dark grid squares to suggest one-letter transformations, with no readable writing.",
+    "negative_prompt": "text, letters, labels, numbers, watermark, logo, extra props, duplicate boards, cropped puzzle, warped grid, incorrect perspective, flat illustration, cartoon, busy background, gradients, blurry detail, harsh shadows, magenta reflections, purple tint, colored bounce light",
+    "seed": 2812281028,
+    "source_master_sha256": "80c5cff4f2fc7d205757cebfbbea1ff1b5dd0fd41757a91741ffb0fe79572377"
+  }
+}

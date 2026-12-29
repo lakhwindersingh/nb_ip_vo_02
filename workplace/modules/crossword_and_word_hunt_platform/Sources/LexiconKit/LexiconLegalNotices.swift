@@ -51,7 +51,7 @@ public struct LexiconLegalRegistry: Sendable {
             summary: "LexiconForge processes all gameplay, dictionary lookups, and puzzle generation strictly on your device without transmitting data to external servers.",
             details: [
                 "Zero Server Telemetry: LexiconForge does not maintain remote servers, remote telemetry collectors, or analytics beacons. All gameplay interactions happen locally.",
-                "Offline-First Architecture: All 25 crossword and word hunt games, dictionaries, anagram algorithms, and solvers function completely without an active internet connection.",
+                "Offline-First Architecture: All 30 crossword, word hunt, and family workshop games, dictionaries, anagram algorithms, and solvers function completely without an active internet connection.",
                 "No Crash Log Exfiltration: Diagnostic crash reports and session logs are never uploaded to proprietary or third-party servers.",
                 "No Advertising Identifiers: LexiconForge does not access IDFA, advertiser IDs, MAC addresses, or device fingerprints."
             ]
@@ -113,7 +113,7 @@ public struct LexiconLegalRegistry: Sendable {
             iconName: "checkmark.seal.fill",
             summary: "LexiconForge is an independent clean-room software creation with no affiliation with legacy trademarked puzzle or board game brands.",
             details: [
-                "Independent Original Creation: All 25 games, crossword grids, word searches, letter wheels, and family puzzles were independently designed and created from first principles by Neutron Binary.",
+                "Independent Original Creation: All 30 games, crossword grids, word searches, letter wheels, and family puzzles were independently designed and created from first principles by Neutron Binary.",
                 "Trademark Disclaimers: LexiconForge is NOT affiliated with, sponsored by, or endorsed by The New York Times, Hasbro, Mattel, Scrabble, Wordle, Boggle, Strands, Bananagrams, or any trademarked puzzle platforms.",
                 "Copyright Compliance: Original grid templates, cryptic clue databases, story loom passages, and phonetic rhyme banks were authored cleanly without infringing proprietary databases."
             ]

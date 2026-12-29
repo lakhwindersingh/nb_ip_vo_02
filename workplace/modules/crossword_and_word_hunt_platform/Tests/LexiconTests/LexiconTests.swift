@@ -5,13 +5,14 @@ import Testing
 
 @Suite("LexiconForge Core & ADA Invariants", .serialized)
 struct LexiconTests {
-    @Test("Catalog includes 25 distinct copyright-safe games (17 Free + 8 Pro) without trademarked brands")
+    @Test("Catalog includes 30 distinct copyright-safe games (17 Free + 13 Pro) without trademarked brands")
     func catalogIntegrity() {
         let games = WordGameCatalog.shared.allGames
-        #expect(games.count == 25)
-        #expect(Set(games.map(\.id)).count == 25)
+        #expect(games.count == 30)
+        #expect(Set(games.map(\.id)).count == 30)
         #expect(games.filter { $0.tier == .free }.count == 17)
-        #expect(games.filter { $0.tier == .paid }.count == 8)
+        #expect(games.filter { $0.tier == .paid }.count == 13)
+        #expect(WordGameCatalog.shared.games(in: .crosswordGrids).count == 15)
         #expect(WordGameCatalog.shared.games(in: .familyWorkshop).count == 5)
         let banned = ["scrabble", "boggle", "wordle", "strands"]
         for g in games {
@@ -528,5 +529,241 @@ struct LexiconTests {
                 #expect(!clue.prompt.hasPrefix("Classic "), "Fallback clue in \(topic.rawValue): \(clue.answer)")
             }
         }
+    }
+
+    @Test("The five specialist crossword variants are distinct Pro catalog entries")
+    func advancedCrosswordCatalogEntries() {
+        let variants = CognitiveCrosswordVariant.allCases
+        #expect(variants.count == 5)
+        let entries = Dictionary(uniqueKeysWithValues: WordGameCatalog.shared.allGames.map { ($0.id, $0) })
+        #expect(entries.count == 30)
+        for variant in variants {
+            #expect(entries[variant.rawValue]?.tier == .paid)
+            #expect(entries[variant.rawValue]?.pillar == .crosswordGrids)
+        }
+    }
+
+    @Test("Puzzle result callbacks are claimable once per completed stage")
+    func cognitiveCompletionIsExactlyOnce() {
+        var gate = CognitiveCrosswordCompletionGate()
+        let incompleteClaimed = gate.claimIfSolved(false)
+        let firstCompletionClaimed = gate.claimIfSolved(true)
+        let duplicateCompletionClaimed = gate.claimIfSolved(true)
+        #expect(!incompleteClaimed)
+        #expect(firstCompletionClaimed)
+        #expect(!duplicateCompletionClaimed)
+        gate = CognitiveCrosswordCompletionGate()
+        let nextStageCompletionClaimed = gate.claimIfSolved(true)
+        #expect(nextStageCompletionClaimed)
+    }
+
+    @Test("Rebus Relay validates a shared multi-letter crossing token and guards coordinates")
+    func rebusRelayCrossingAndBounds() {
+        var puzzle = RebusRelayCrosswordState.make(stage: 1, difficulty: .expert, seed: 0xC0FFEE)
+        let outOfBoundsRejected = puzzle.setCellValue("IN", at: -1)
+        let longRebusRejected = puzzle.setCellValue("TOO", at: puzzle.rebusIndex)
+        let longLetterRejected = puzzle.setCellValue("SP", at: 0)
+        #expect(!outOfBoundsRejected)
+        #expect(!longRebusRejected)
+        #expect(!longLetterRejected)
+        var allCellsAccepted = true
+        for index in puzzle.solutionTokens.indices where puzzle.solutionTokens[index] != "#" {
+            allCellsAccepted = puzzle.setCellValue(puzzle.solutionTokens[index], at: index) && allCellsAccepted
+        }
+        #expect(allCellsAccepted)
+        #expect(puzzle.isComplete)
+        #expect(puzzle.acrossAnswer == puzzle.acrossClue.answer)
+        #expect(puzzle.downAnswer == puzzle.downClue.answer)
+        let undone = puzzle.undo()
+        #expect(undone)
+        #expect(!puzzle.isComplete)
+    }
+
+    @Test("Meta-Key gates the final answer on source clues and exact extraction")
+    func metaKeyExtractionAndCompletion() {
+        var puzzle = MetaKeyCrosswordState.make(stage: 2, difficulty: .intermediate, seed: 2026)
+        #expect(CognitiveCrosswordClue(id: "bad_low", prompt: "", answer: "WORD", extractionIndex: 0).extractedCharacter == nil)
+        #expect(CognitiveCrosswordClue(id: "bad_high", prompt: "", answer: "WORD", extractionIndex: 5).extractedCharacter == nil)
+        let earlyFinalRejected = puzzle.submitMetaAnswer("ECHO")
+        #expect(!earlyFinalRejected)
+        for clue in puzzle.themeClues {
+            let accepted = puzzle.submitThemeAnswer(clue.answer, for: clue.id)
+            #expect(accepted)
+        }
+        #expect(puzzle.extractedKey == "ECHO")
+        let wrongFinalRejected = puzzle.submitMetaAnswer("NOPE")
+        let correctFinalAccepted = puzzle.submitMetaAnswer("ECHO")
+        #expect(!wrongFinalRejected)
+        #expect(correctFinalAccepted)
+        #expect(puzzle.isComplete)
+        let postWinEntryRejected = puzzle.submitThemeAnswer("EAGLE", for: puzzle.themeClues[0].id)
+        #expect(!postWinEntryRejected)
+    }
+
+    @Test("Twin grids keep bridge rows synchronized and remain bounds-safe")
+    func twinGridBridgeSyncAndUndo() {
+        var puzzle = TwinGridInterlockState.make(stage: 1, difficulty: .expert, seed: 77)
+        let outOfBoundsRejected = puzzle.setCellValue("A", board: 0, row: 4, column: 0)
+        let bridgeAccepted = puzzle.setCellValue("A", board: 0, row: 1, column: 0)
+        #expect(!outOfBoundsRejected)
+        #expect(bridgeAccepted)
+        #expect(puzzle.entries[1][1][0] == "A")
+        let bridgeUndone = puzzle.undo()
+        #expect(bridgeUndone)
+        #expect(puzzle.entries[0][1][0].isEmpty)
+        #expect(puzzle.entries[1][1][0].isEmpty)
+
+        for board in 0..<2 {
+            for row in 0..<4 {
+                for column in 0..<4 {
+                    let letter = Array(puzzle.solutions[board][row])[column]
+                    let accepted = puzzle.setCellValue(String(letter), board: board, row: row, column: column)
+                    #expect(accepted)
+                }
+            }
+        }
+        #expect(puzzle.isComplete)
+        let solvedGridUndone = puzzle.undo()
+        #expect(solvedGridUndone)
+        #expect(!puzzle.isComplete)
+    }
+
+    @Test("Word squares enforce row-column symmetry and deterministic seeded layouts")
+    func wordSquareSymmetryAndDeterminism() {
+        var puzzle = WordSquareCrossState.make(stage: 3, difficulty: .expert, seed: 0xB411)
+        let repeated = WordSquareCrossState.make(stage: 3, difficulty: .expert, seed: 0xB411)
+        #expect(puzzle.solutionRows == repeated.solutionRows)
+        #expect(puzzle.solutionRows.count == 4)
+        #expect(puzzle.hasUniqueSolution)
+        let ambiguousRowChoices = WordSquareCrossState.solutionCount(
+            rowAnswerSets: [["BALL", "WALL"], ["AREA"], ["LEAD"], ["LADY"]],
+            candidates: ["BALL", "WALL", "AREA", "LEAD", "LADY"]
+        )
+        #expect(ambiguousRowChoices == 2)
+        let multipleLettersRejected = puzzle.setCellValue("AB", row: 0, column: 0)
+        let outOfBoundsRejected = puzzle.setCellValue("A", row: 4, column: 0)
+        #expect(!multipleLettersRejected)
+        #expect(!outOfBoundsRejected)
+        for row in 0..<puzzle.solutionRows.count {
+            for (column, letter) in puzzle.solutionRows[row].enumerated() {
+                let accepted = puzzle.setCellValue(String(letter), row: row, column: column)
+                #expect(accepted)
+            }
+        }
+        #expect(puzzle.isComplete)
+        #expect(puzzle.columnAnswers == puzzle.solutionRows)
+    }
+
+    @Test("Chain-Link checks clue answers and each declared word transformation")
+    func chainLinkTransformationsAndCompletion() {
+        var puzzle = ChainLinkCrosswordState.make(stage: 1, difficulty: .expert, seed: 404)
+        #expect(!CognitiveWordTransition(from: "CARE", to: "CART", change: .delete).isValid)
+        #expect(!CognitiveWordTransition(from: "STAR", to: "START", change: .substitute).isValid)
+        #expect(puzzle.transitions.count == 2)
+        let transitionsAreValid = puzzle.transitions.allSatisfy { $0.isValid }
+        let wrongAnswerRejected = puzzle.submitAnswer("WRONG", for: puzzle.themeClues[0].id)
+        #expect(transitionsAreValid)
+        #expect(!wrongAnswerRejected)
+        for clue in puzzle.themeClues + puzzle.crossingClues {
+            let accepted = puzzle.submitAnswer(clue.answer, for: clue.id)
+            #expect(accepted)
+        }
+        #expect(puzzle.isComplete)
+        #expect(puzzle.transitions.allSatisfy { $0.isValid })
+    }
+
+    @Test("All cognitive crossword stages remain deterministic and valid at each difficulty")
+    func cognitiveCrosswordStageCoverage() {
+        let seed: UInt64 = 0xDADA
+        var stageWordSquares: Set<String> = []
+        var stageRebusPairs: Set<String> = []
+        var stageMetaSets: Set<String> = []
+        var stageChains: Set<String> = []
+        let lexicon = CleanRoomLexicon.shared
+        for difficulty in LexiconDifficultyLevel.allCases {
+            for stage in 1...10 {
+                var rebus = RebusRelayCrosswordState.make(stage: stage, difficulty: difficulty, seed: seed)
+                let repeatedRebus = RebusRelayCrosswordState.make(stage: stage, difficulty: difficulty, seed: seed)
+                #expect(rebus.stage == stage)
+                #expect(rebus.solutionTokens == repeatedRebus.solutionTokens)
+                #expect(rebus.solutionTokens.count == 9)
+                stageRebusPairs.insert("\(rebus.acrossClue.answer)/\(rebus.downClue.answer)")
+                for index in rebus.solutionTokens.indices where rebus.solutionTokens[index] != "#" {
+                    let accepted = rebus.setCellValue(rebus.solutionTokens[index], at: index)
+                    #expect(accepted)
+                }
+                #expect(rebus.isComplete)
+
+                var meta = MetaKeyCrosswordState.make(stage: stage, difficulty: difficulty, seed: seed)
+                stageMetaSets.insert(meta.themeClues.map(\.answer).joined(separator: "/"))
+                for clue in meta.themeClues {
+                    let accepted = meta.submitThemeAnswer(clue.answer, for: clue.id)
+                    #expect(accepted)
+                }
+                #expect(meta.extractedKey == "ECHO")
+                let metaAccepted = meta.submitMetaAnswer("ECHO")
+                #expect(metaAccepted)
+                #expect(meta.isComplete)
+
+                var twin = TwinGridInterlockState.make(stage: stage, difficulty: difficulty, seed: seed)
+                #expect(twin.solutions.count == 2)
+                #expect(twin.solutions[0][1] == twin.solutions[1][1])
+                #expect(twin.solutions[0][2] == twin.solutions[1][2])
+                #expect(twin.grids.allSatisfy { $0.cells.count == $0.rows * $0.columns })
+                for board in 0..<2 {
+                    for row in 0..<4 {
+                        for (column, letter) in twin.solutions[board][row].enumerated() {
+                            if twin.entries[board][row][column] == String(letter) { continue }
+                            let accepted = twin.setCellValue(String(letter), board: board, row: row, column: column)
+                            #expect(accepted)
+                        }
+                    }
+                }
+                #expect(twin.isComplete)
+
+                var wordSquare = WordSquareCrossState.make(stage: stage, difficulty: difficulty, seed: seed)
+                #expect(wordSquare.stage == stage)
+                #expect(wordSquare.hasUniqueSolution)
+                stageWordSquares.insert(wordSquare.solutionRows.joined(separator: "/"))
+                for row in 0..<wordSquare.solutionRows.count {
+                    for (column, letter) in wordSquare.solutionRows[row].enumerated() {
+                        if wordSquare.entries[row][column] == String(letter) { continue }
+                        let accepted = wordSquare.setCellValue(String(letter), row: row, column: column)
+                        #expect(accepted)
+                    }
+                }
+                #expect(wordSquare.isComplete)
+
+                let chain = ChainLinkCrosswordState.make(stage: stage, difficulty: difficulty, seed: seed)
+                #expect(chain.stage == stage)
+                #expect(chain.transitions.count == 2)
+                #expect(chain.transitions.allSatisfy { $0.isValid })
+                stageChains.insert(chain.themeClues.map(\.answer).joined(separator: "/"))
+                var completedChain = chain
+                for clue in completedChain.themeClues + completedChain.crossingClues {
+                    let accepted = completedChain.submitAnswer(clue.answer, for: clue.id)
+                    #expect(accepted)
+                }
+                #expect(completedChain.isComplete)
+
+                let authoredAnswers = [
+                    rebus.acrossClue.answer,
+                    rebus.downClue.answer,
+                    meta.themeClues.map(\.answer).joined(separator: " "),
+                    twin.solutions.flatMap { $0 }.joined(separator: " "),
+                    wordSquare.solutionRows.joined(separator: " "),
+                    chain.themeClues.map(\.answer).joined(separator: " "),
+                    chain.crossingClues.map(\.answer).joined(separator: " ")
+                ].flatMap { $0.split(separator: " ").map(String.init) }
+                let missingAnswers = authoredAnswers.filter { !lexicon.isValidWord($0) }
+                #expect(missingAnswers.isEmpty, "Unrecognized clean-room answers: \(missingAnswers)")
+            }
+        }
+        #expect(stageRebusPairs.count == 10)
+        #expect(stageMetaSets.count == 10)
+        #expect(stageChains.count == 10)
+        #expect(stageWordSquares.count == 4)
+        #expect(RebusRelayCrosswordState.make(stage: 99, difficulty: .expert, seed: seed).stage == 10)
+        #expect(WordSquareCrossState.make(stage: 99, difficulty: .expert, seed: seed).stage == 10)
     }
 }

@@ -1,533 +1,652 @@
 {
   "plan_id": "crossword_and_word_hunt_platform",
   "plan_dir": ".nb/plan/crossword_and_word_hunt_platform",
-  "total_items": 75,
-  "completed_items": 75,
+  "total_items": 92,
+  "completed_items": 9,
   "items": [
     {
       "id": "CHK-001",
       "source": "manifest.key_capabilities",
       "description": "clean_room_public_domain_lexicon_and_clue_engine",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconKit/CleanRoomLexicon.swift"
+      "evidence": "CognitiveCrosswordEngine.swift deterministic templates; LexiconTests.cognitiveCrosswordStageCoverage validates all generated answers against CleanRoomLexicon"
     },
     {
       "id": "CHK-002",
       "source": "manifest.key_capabilities",
-      "description": "ten_crossword_grid_variants_engine",
+      "description": "fifteen_crossword_grid_variants_engine",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconKit/CrosswordGridEngine.swift"
+      "evidence": "WordGameCatalog.swift and LexiconTests.catalogIntegrity assert 15 crossword entries"
     },
     {
       "id": "CHK-003",
       "source": "manifest.key_capabilities",
-      "description": "ten_word_hunt_and_letter_path_engine",
+      "description": "advanced_constraint_crossword_variants_engine",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconKit/WordHuntEngine.swift"
+      "evidence": "CognitiveCrosswordEngine.swift and LexiconTests cover five advanced cross-grid state models and deterministic stage invariants"
     },
     {
       "id": "CHK-004",
       "source": "manifest.key_capabilities",
-      "description": "comfy_cloud_minimalist_editorial_boards_and_tiles",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/App/Assets.xcassets"
+      "description": "ten_word_hunt_and_letter_path_engine",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-005",
       "source": "manifest.key_capabilities",
-      "description": "spring_and_canvas_animated_interactions",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/CrosswordViews.swift"
+      "description": "comfy_cloud_minimalist_editorial_boards_and_tiles",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-006",
       "source": "manifest.key_capabilities",
-      "description": "free_and_pro_storekit_tier_entitlements",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconKit/LexiconServices.swift"
+      "description": "spring_and_canvas_animated_interactions",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-007",
       "source": "manifest.key_capabilities",
-      "description": "device_adaptive_ipad_iphone_layouts_and_widgets",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/WordHuntViews.swift"
+      "description": "free_and_pro_storekit_tier_entitlements",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-008",
       "source": "manifest.key_capabilities",
-      "description": "memory_mapped_trie_performance_and_boundary_invariants",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Tests/LexiconTests/LexiconTests.swift"
+      "description": "device_adaptive_ipad_iphone_layouts_and_widgets",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-009",
       "source": "manifest.key_capabilities",
-      "description": "on_device_apple_ai_nl_and_foundation_models_coaching",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconKit/LexiconServices.swift"
+      "description": "memory_mapped_trie_performance_and_boundary_invariants",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-010",
       "source": "manifest.key_capabilities",
-      "description": "ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift"
+      "description": "on_device_apple_ai_nl_and_foundation_models_coaching",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-011",
       "source": "manifest.key_capabilities",
-      "description": "haptics_accessibility_and_voice_intents",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/App/LexiconForgeApp.swift"
+      "description": "ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-012",
-      "source": "concise.md",
-      "description": "**American Symmetrical Crossword** (`american_crossword`) — 180° rotational symmetry; every cell checked both Across & Down.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "manifest.key_capabilities",
+      "description": "haptics_accessibility_and_voice_intents",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-013",
       "source": "concise.md",
-      "description": "**Cryptic Wordplay Crossword** (`cryptic_crossword`) — Original clues pairing straight definition + clean wordplay indicator (anagram, hidden word, reversal).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**American Symmetrical Crossword** (`american_crossword`) — 180° rotational symmetry; every cell checked both Across & Down.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-014",
       "source": "concise.md",
-      "description": "**British-Style Lattice Crossword** (`lattice_crossword`) — Classic lattice geometry with fewer intersections (~50% checked letters) + rich clue solving.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Cryptic Wordplay Crossword** (`cryptic_crossword`) — Original clues pairing straight definition + clean wordplay indicator (anagram, hidden word, reversal).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-015",
       "source": "concise.md",
-      "description": "**Quote Acrostic Grid** (`acrostic_quote`) — Solved clue answers map by cell number into a public-domain quotation grid.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**British-Style Lattice Crossword** (`lattice_crossword`) — Classic lattice geometry with fewer intersections (~50% checked letters) + rich clue solving.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-016",
       "source": "concise.md",
-      "description": "**Scandinavian Arrowword** (`arrowword_scandi`) — Compact grid embedding short clues + directional arrows directly inside divider cells.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Quote Acrostic Grid** (`acrostic_quote`) — Solved clue answers map by cell number into a public-domain quotation grid.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-017",
       "source": "concise.md",
-      "description": "**Fill-In Criss-Cross** (`criss_cross_fill_in`) — Blank interlocking grid paired with a length-sorted word bank and zero clues.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Scandinavian Arrowword** (`arrowword_scandi`) — Compact grid embedding short clues + directional arrows directly inside divider cells.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-018",
       "source": "concise.md",
-      "description": "**Cipher Codeword 1–26** (`cipher_codeword`) — Clueless grid mapping numbers `1–26` uniquely to A–Z with starter seed letters.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Fill-In Criss-Cross** (`criss_cross_fill_in`) — Blank interlocking grid paired with a length-sorted word bank and zero clues.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-019",
       "source": "concise.md",
-      "description": "**Diagramless Mystery Grid** (`diagramless_grid`) — Fixed grid bounds where players toggle black block squares themselves as answers emerge.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Cipher Codeword 1–26** (`cipher_codeword`) — Clueless grid mapping numbers `1–26` uniquely to A–Z with starter seed letters.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-020",
       "source": "concise.md",
-      "description": "**Skeleton Numberless Grid** (`skeleton_crossword`) — Given black/white grid + unnumbered clues; deduce starting coordinates and numbering.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Diagramless Mystery Grid** (`diagramless_grid`) — Fixed grid bounds where players toggle black block squares themselves as answers emerge.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-021",
       "source": "concise.md",
-      "description": "**Spiral & Cross Lattice** (`spiral_crossword`) — Continuous inward-winding spiral path intersecting standard Across/Down words.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Skeleton Numberless Grid** (`skeleton_crossword`) — Given black/white grid + unnumbered clues; deduce starting coordinates and numbering.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-022",
       "source": "concise.md",
-      "description": "**Classic 8-Way Word Search** (`classic_word_search`) — Horizontal, vertical, diagonal, forward/reverse word search with crisp snap-line tracing.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Spiral & Cross Lattice** (`spiral_crossword`) — Continuous inward-winding spiral path intersecting standard Across/Down words.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-023",
       "source": "concise.md",
-      "description": "**Theme Path Weave** (`theme_path_weave`) — Twisting non-overlapping theme paths consuming 100% of grid letters plus a spanning anchor word.",
+      "description": "**Rebus Relay Crossword** (`rebus_relay_crossword`) — One explicitly marked square stores a multi-letter token shared by crossing answers; token entry is separate from ordinary single-letter input.",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "evidence": "RebusRelayCrosswordState in CognitiveCrosswordEngine.swift; LexiconTests.rebusRelayCrossingAndBounds and cognitiveCrosswordStageCoverage"
     },
     {
       "id": "CHK-024",
       "source": "concise.md",
-      "description": "**Adjacent Letter Rush** (`boggle_adjacent_rush`) — 4×4 / 5×5 timed adjacent-letter trace rush with word-length scoring tiers.",
+      "description": "**Meta-Key Crossword** (`meta_key_crossword`) — Solve four clued theme answers, extract stated 1-based positions in order, then answer a final meta clue with the resulting key.",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "evidence": "MetaKeyCrosswordState in CognitiveCrosswordEngine.swift; LexiconTests.metaKeyExtractionAndCompletion and cognitiveCrosswordStageCoverage"
     },
     {
       "id": "CHK-025",
       "source": "concise.md",
-      "description": "**Target Letter Wheel** (`target_letter_wheel`) — Circular letter wheel requiring 1 mandatory center letter in every word + pangram bonus.",
+      "description": "**Twin-Grid Interlock** (`twin_grid_interlock`) — Solve two compact crosswords whose two named bridge answers are shared verbatim; either grid constrains the other through checked crossings.",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "evidence": "TwinGridInterlockState, synchronized bridge rows, and LexiconTests.twinGridBridgeSyncAndUndo"
     },
     {
       "id": "CHK-026",
       "source": "concise.md",
-      "description": "**One-Step Word Ladder** (`word_ladder`) — Transform Start word to Target word changing 1 letter per valid intermediate rung.",
+      "description": "**Word-Square Cross** (`word_square_cross`) — Fill a square so every row and column is a clued dictionary word; stage puzzles use solver-verified, deterministic word squares.",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "evidence": "WordSquareCrossState solutionCount and LexiconTests.wordSquareSymmetryAndDeterminism plus all-stage unique-solution coverage"
     },
     {
       "id": "CHK-027",
       "source": "concise.md",
-      "description": "**Anagram Twist Hunt** (`anagram_pangram_hunt`) — 6–8 scrambled letter tiles; uncover 3+ letter sub-words and the full-length pangram.",
+      "description": "**Chain-Link Crossword** (`chain_link_crossword`) — Solve three linked theme entries crossing ordinary clues; each adjacent pair obeys its explicitly stated single-letter insertion, deletion, or substitution rule.",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "evidence": "ChainLinkCrosswordState and CognitiveWordTransition; LexiconTests.chainLinkTransformationsAndCompletion plus 10-stage completion coverage"
     },
     {
       "id": "CHK-028",
       "source": "concise.md",
-      "description": "**End-Link Word Chain** (`shiritori_word_chain`) — Sequential chain where each entry starts with the previous word's final letter(s).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Classic 8-Way Word Search** (`classic_word_search`) — Horizontal, vertical, diagonal, forward/reverse word search with crisp snap-line tracing.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-029",
       "source": "concise.md",
-      "description": "**Hidden Passage Scan** (`hidden_passage_hunt`) — Clean micro-prose paragraph concealing target words spanning word boundaries.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Theme Path Weave** (`theme_path_weave`) — Twisting non-overlapping theme paths consuming 100% of grid letters plus a spanning anchor word.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-030",
       "source": "concise.md",
-      "description": "**Perimeter Side-Hop** (`perimeter_chain_box`) — Four-sided letter square chaining consecutive letters across *different* sides to exhaust all perimeter letters.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Adjacent Letter Rush** (`boggle_adjacent_rush`) — 4×4 / 5×5 timed adjacent-letter trace rush with word-length scoring tiers.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-031",
       "source": "concise.md",
-      "description": "**EchoWord Deduction Grid** (`logic_word_deduction`) — Classic 5-letter logic deduction with exact-position (Gold) vs. present-misplaced (Sapphire) peg feedback.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Target Letter Wheel** (`target_letter_wheel`) — Circular letter wheel requiring 1 mandatory center letter in every word + pangram bonus.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-032",
       "source": "concise.md",
-      "description": "**Copyright-Safe IP & Original Content**: Public-domain grids/rules only; curated offline word list + original Neutron Binary clue authoring + historical public-domain quotes.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**One-Step Word Ladder** (`word_ladder`) — Transform Start word to Target word changing 1 letter per valid intermediate rung.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-033",
       "source": "concise.md",
-      "description": "**Minimalist Comfy Cloud Boards (ADA / Senior-Tuned)**: Matte, low-noise paper/stone surfaces (`BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary`) with zero texture clutter behind letters, AAA (`≥ 7:1`) letter-tile contrast, distinct embossed colorblind-safe tile shapes (`✓` Gold, `≈` Sapphire, `✕` Crimson), and large legible clue numbers.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Anagram Twist Hunt** (`anagram_pangram_hunt`) — 6–8 scrambled letter tiles; uncover 3+ letter sub-words and the full-length pangram.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-034",
       "source": "concise.md",
-      "description": "**ADA & Senior Citizen Ergonomics (WCAG 2.2 AA)**: **`≥ 48 × 48 pt`** tap targets, **Dynamic Type (up to AX3)** + dedicated **Large Print Mode**, **Tap-or-Drag** fallback (no mandatory finger-dragging for tremors), **Untimed Comfort Mode** toggle on timed hunts, labeled buttons (never icon-only), full **VoiceOver + Rotor** cell announcements, and `@Environment(\\.accessibilityReduceMotion)` calm transitions.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**End-Link Word Chain** (`shiritori_word_chain`) — Sequential chain where each entry starts with the previous word's final letter(s).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-035",
       "source": "concise.md",
-      "description": "**Animated Interactions (`ReduceMotion`-Aware)**: Spring tile pops, row-by-row 3D card-flip reveals (`EchoWord`), smooth `Canvas` trace ribbons, shuffle rearrangements, and gentle invalid-word shakes.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Hidden Passage Scan** (`hidden_passage_hunt`) — Clean micro-prose paragraph concealing target words spanning word boundaries.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-036",
       "source": "concise.md",
-      "description": "**Free & Pro Tiering (StoreKit 2)**: **14 core games free** (up to 3 daily plays/game + Beginner/Intermediate grids); **Pro** unlocks unlimited plays, **6 specialist games** (*Cryptic, Quote Acrostic, Diagramless, Skeleton, Spiral & Cross, Theme Path Weave*), Master tiers, unlimited hints, and AI coaching.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Perimeter Side-Hop** (`perimeter_chain_box`) — Four-sided letter square chaining consecutive letters across *different* sides to exhaust all perimeter letters.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-037",
       "source": "concise.md",
-      "description": "**Device-Adaptive Boards & Widgets**: iPhone vertical grid + sticky clue ribbon + custom zero-autocorrect keyboard; 13-inch iPad balanced 2-column `Grid + Clue Drawer`; `WidgetKit` (`LexiconDailyWidget`) in Small/Medium/Large families.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**EchoWord Deduction Grid** (`logic_word_deduction`) — Classic 5-letter logic deduction with exact-position (Gold) vs. present-misplaced (Sapphire) peg feedback.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-038",
       "source": "concise.md",
-      "description": "**Memory, Performance & Boundary Invariants**: Memory-mapped `.mappedIfSafe` lexicon (`< 4 MB` trie, `< 55 MB` RSS), O(1) prefix-pruned DFS, duplicate-letter multiset bag validation in `EchoWord`, 1–26 cipher bijection enforcement, and diagramless Undo/island guards.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Story Loom** (`story_loom_blanks`) — Fill story blanks from a clean-room word bank and listen to the completed passage.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-039",
       "source": "concise.md",
-      "description": "**Implicit On-Device Apple AI**: `NaturalLanguage` (`NLLagger` / `NLEmbedding`) semantic theme grouping & non-spoiler synonym nudges, `#if canImport(FoundationModels)` on-device cryptic hint phrasing (with deterministic offline fallback), and `AppIntents` + `CoreSpotlight` deep-linking.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Syllable Bloom** (`syllable_bloom_builder`) — Assemble themed words from syllable tiles.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-040",
-      "source": "detailed.md",
-      "description": "**Unprotected Mechanics Only**: Grids, crossword numbering conventions, cipher substitution, word ladders, adjacent grid searches, and positional letter-feedback deduction are long-standing public-domain mechanics.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Rhyme & Sound Twins** (`sound_twin_echo`) — Match unambiguous phonetic rhyme pairs.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-041",
-      "source": "detailed.md",
-      "description": "**Zero Trademark / Third-Party Content**: No use of *Scrabble*, *Boggle*, *Wordle*, *Strands*, *NYT*, or published puzzle archives. All 20 titles use original Neutron Binary names, in-house clue copy, public-domain literary quotes (for `Quote Acrostic`), and clean-room offline lexicons (`LexiconStore`).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Compass Word Trail** (`compass_word_maze`) — Navigate a letter-gem maze with direct neighbor taps or directional controls.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-042",
-      "source": "detailed.md",
-      "description": "**`LexiconKit`** (Pure Swift Engine):",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Picture Clue Rebus** (`picture_rebus_forge`) — Combine two pictographs into a compound word using a letter rack.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-043",
-      "source": "detailed.md",
-      "description": "`WordGameCatalog`: All 20 entries grouped into `CrosswordGrids` (10) and `WordHunts` (10), with stage counts, touch guides, boundary rules, and solve strategies.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Copyright-Safe IP & Original Content**: Public-domain grids/rules only; curated offline word list + original Neutron Binary clue authoring + historical public-domain quotes.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-044",
-      "source": "detailed.md",
-      "description": "`CleanRoomLexicon`: Deterministic bundled dictionary (3-to-9 letter English words, categorized clue records, cryptic wordplay templates, public-domain quotes, ladder graphs, and passage generators).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Minimalist Comfy Cloud Boards (ADA / Senior-Tuned)**: Matte, low-noise paper/stone surfaces (`BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary`) with zero texture clutter behind letters, AAA (`≥ 7:1`) letter-tile contrast, distinct embossed colorblind-safe tile shapes (`✓` Gold, `≈` Sapphire, `✕` Crimson), and large legible clue numbers.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-045",
-      "source": "detailed.md",
-      "description": "`CrosswordGridEngine`: Unified solver & validator supporting symmetrical grids, lattice grids, acrostic quote mapping, in-cell arrowword clues, fill-in length matching, 1–26 cipher bijections, diagramless black-cell toggles, unnumbered skeleton assignment, and spiral indexing.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**ADA & Senior Citizen Ergonomics (WCAG 2.2 AA)**: **`≥ 48 × 48 pt`** tap targets, **Dynamic Type (up to AX3)** + dedicated **Large Print Mode**, **Tap-or-Drag** fallback (no mandatory finger-dragging for tremors), **Untimed Comfort Mode** toggle on timed hunts, labeled buttons (never icon-only), full **VoiceOver + Rotor** cell announcements, and `@Environment(\\.accessibilityReduceMotion)` calm transitions.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-046",
-      "source": "detailed.md",
-      "description": "`WordHuntEngine`: 8-way word-search placement & vector-snap matcher, 100%-coverage twisting theme-path generator, DFS adjacent-word solver for timed letter rush, mandatory-center wheel validator, BFS shortest-path word ladder generator, anagram pangram solver, end-link Shiritori validator, boundary-spanning hidden-passage indexer, 4-side perimeter hop validator, and Jotto/EchoWord 5-letter logic scorer.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Animated Interactions (`ReduceMotion`-Aware)**: Spring tile pops, row-by-row 3D card-flip reveals (`EchoWord`), smooth `Canvas` trace ribbons, shuffle rearrangements, and gentle invalid-word shakes.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-047",
-      "source": "detailed.md",
-      "description": "**`LexiconUI`** (SwiftUI Multi-Device Views):",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Free & Pro Tiering (StoreKit 2)**: Preserve the original **17 free + 8 Pro** access; the five new specialist crosswords are Pro, yielding **17 free + 13 Pro** across 30 entries. Preserve existing per-game daily-play and entitlement behavior; Pro unlocks its specialist games, higher tiers, and entitled tools.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-048",
-      "source": "detailed.md",
-      "description": "Shared `EditorialDesignTokens` + `LexiconBoardTheme` (*Editorial Newsprint Ivory*, *Midnight Ink Obsidian*, *Espresso Linen*, *Sage Library*) with ≥ 4.5:1 text/tile contrast in both Light and Dark modes.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Device-Adaptive Boards & Widgets**: iPhone vertical grid + sticky clue ribbon + custom zero-autocorrect keyboard; 13-inch iPad balanced 2-column `Grid + Clue Drawer`; `WidgetKit` (`LexiconDailyWidget`) in Small/Medium/Large families.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-049",
-      "source": "detailed.md",
-      "description": "Responsive iPhone & 13-inch iPad layout (`LexiconResponsiveFrame`): side-by-side `Grid + Clue List` on iPad regular width, compact `Grid + Pinned Active Clue Ribbon + Custom A–Z Keyboard` on iPhone.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Memory, Performance & Boundary Invariants**: Memory-mapped `.mappedIfSafe` lexicon (`< 4 MB` trie, `< 55 MB` RSS), O(1) prefix-pruned DFS, duplicate-letter multiset bag validation in `EchoWord`, 1–26 cipher bijection enforcement, diagramless Undo/island guards, and bounded deterministic solvers for the five added crossword constraints.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-050",
-      "source": "detailed.md",
-      "description": "**Zero-Clutter Matte Centers**: `BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary` and tile plaques (`LexTile_Ivory`, `LexTile_Obsidian`, `LexTile_GoldExact`, `LexTile_SapphirePresent`, `LexTile_EmeraldSolved`, `LexTile_ConflictCrimson`) are prompted with **flat matte solid centers** and subtle outer bevels—eliminating interior marbling/noise behind letters or crossword cell numbers so seniors with low vision or cataracts enjoy **`≥ 7:1` (AAA preferred, `≥ 4.5:1` minimum)** text contrast in Light & Dark modes.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "source": "concise.md",
+      "description": "**Implicit On-Device Apple AI**: `NaturalLanguage` (`NLLagger` / `NLEmbedding`) semantic theme grouping & non-spoiler synonym nudges, `#if canImport(FoundationModels)` on-device cryptic hint phrasing (with deterministic offline fallback), and `AppIntents` + `CoreSpotlight` deep-linking.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-051",
       "source": "detailed.md",
-      "description": "**Colorblind-Safe Dual Encoding (WCAG 1.4.1)**: Every Comfy Cloud status tile embeds a distinct silhouette/corner mark alongside color: Exact Match (**Gold + Checkmark / Double Rim `✓`**), Present (**Sapphire + Dashed Rim `≈`**), Solved (**Emerald + Seal**), Conflict/Locked (**Crimson + Diagonal Slash `✕`**).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Unprotected Mechanics Only**: Grids, crossword numbering conventions, cipher substitution, word ladders, adjacent grid searches, and positional letter-feedback deduction are long-standing public-domain mechanics.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-052",
       "source": "detailed.md",
-      "description": "**Sculpted Specialty Boards**: Minimalist high-contrast circular/frame boards (`LexBoard_WheelRing`, `LexBoard_SpiralDisc`, `LexBoard_PerimeterFrame`) with wide letter separation (`≥ 10 pt` spacing).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Zero Trademark / Third-Party Content**: No use of *Scrabble*, *Boggle*, *Wordle*, *Strands*, *NYT*, or published puzzle archives. All 30 titles use original Neutron Binary names, in-house clue copy, public-domain literary quotes (for `Quote Acrostic`), and clean-room offline lexicons (`LexiconStore`).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-053",
       "source": "detailed.md",
-      "description": "**Touch & Motor Accessibility**: All buttons, letter-wheel spokes, keyboard caps, and clue rows enforce **`≥ 48 × 48 pt`** hit areas. Every drag/trace puzzle (*Word Search*, *Theme Path Weave*, *Adjacent Rush*, *Target Wheel*) also supports **Tap-Start → Tap-End** or **Tap-Each-Tile + Submit** so users with hand tremors never have to hold continuous drags.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**`LexiconKit`** (Pure Swift Engine):",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-054",
       "source": "detailed.md",
-      "description": "**Large Print, Zoom & Untimed Comfort**: Full `DynamicTypeSize` scaling (`xSmall` through `accessibility3` via `@ScaledMetric`), a 1-tap **Large Print / Zoom Active Word** mode for dense crosswords, **text-labeled action buttons** (`New`, `Undo`, `Check`, `Hint`, `Clear`), and an **Untimed / Zen Mode** default toggle on timed games (*Adjacent Letter Rush*).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`WordGameCatalog`: All 30 entries grouped into `CrosswordGrids` (15), `WordHunts` (10), and `FamilyWorkshop` (5), with stage counts, touch guides, boundary rules, and solve strategies.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-055",
       "source": "detailed.md",
-      "description": "**Assistive Technology & Sensory Options**: Every cell exposes full VoiceOver labels (`\"Row 2, Column 3, Across 4: letter E\"` or `\"blank\"`), VoiceOver Rotor actions (`Next Clue`, `Next Empty Cell`), full **Switch Control / Keyboard Navigation**, and **High-Contrast Mode** override.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`CleanRoomLexicon`: Deterministic bundled dictionary (3-to-9 letter English words, categorized clue records, cryptic wordplay templates, public-domain quotes, ladder graphs, and passage generators).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-056",
       "source": "detailed.md",
-      "description": "**Tile & Key Micro-Physics**: Gentle `.spring(response: 0.22, dampingFraction: 0.75)` pop on entry and staggered 3D card-flip reveal in *EchoWord*; when `accessibilityReduceMotion` is enabled, automatically replaces 3D flips, shakes, and radial shuffles with calm crossfades (`0.18s`).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`CrosswordGridEngine`: Existing unified solver & validator for the original 10 crossword modes; keep its single-character cell contract stable.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-057",
       "source": "detailed.md",
-      "description": "**Smooth Trace Ribbons & Focus Continuity**: High-FPS `Canvas` capsule trails on path games and `matchedGeometryEffect` active-clue rings.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`CognitiveCrosswordEngine`: Deterministic, bounds-checked challenge models and validators for rebus-token crossings, extraction metas, linked twin grids, word squares, and transformation chains; every generated seed must have a verified solution.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-058",
       "source": "detailed.md",
-      "description": "**Responsive Split Engine**:",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`WordHuntEngine`: 8-way word-search placement & vector-snap matcher, 100%-coverage twisting theme-path generator, DFS adjacent-word solver for timed letter rush, mandatory-center wheel validator, BFS shortest-path word ladder generator, anagram pangram solver, end-link Shiritori validator, boundary-spanning hidden-passage indexer, 4-side perimeter hop validator, and Jotto/EchoWord 5-letter logic scorer.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-059",
       "source": "detailed.md",
-      "description": "**iPhone (Compact)**: Vertical stack (`Board` capped cleanly + **Sticky Active Clue Bar** + custom zero-autocorrect A–Z keyboard bar); grids `>= 11×11` auto-wrap in pinch/pan scroll frame keeping `cell >= 36 pt`.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**`LexiconUI`** (SwiftUI Multi-Device Views):",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-060",
       "source": "detailed.md",
-      "description": "**13-inch iPad (Regular)**: Balanced **2-column split canvas** — sculpted board centered left (`maxWidth: 620`), synchronized **Across/Down Clue Drawer + Word Bank + Hint Strip** pinned cleanly right without scrolling the board off-screen.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "Shared `EditorialDesignTokens` + `LexiconBoardTheme` (*Editorial Newsprint Ivory*, *Midnight Ink Obsidian*, *Espresso Linen*, *Sage Library*) with ≥ 4.5:1 text/tile contrast in both Light and Dark modes.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-061",
       "source": "detailed.md",
-      "description": "**Glitch-Free Touch Mechanics**: Magnetic `0°/45°/90°` angle-snap on Word Search, backtrack-pop drag (`path[count - 2]`) on `Theme Path Weave` / `Adjacent Rush` / `Target Wheel`, and `≥ 48 pt` wheel buttons.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "Responsive iPhone & 13-inch iPad layout (`LexiconResponsiveFrame`): side-by-side `Grid + Clue List` on iPad regular width, compact `Grid + Pinned Active Clue Ribbon + Custom A–Z Keyboard` on iPhone.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-062",
       "source": "detailed.md",
-      "description": "**Widgets (`LexiconDailyWidget`)**: Adapts cleanly across `systemSmall` (Daily Riddle / Mini Progress), `systemMedium` (Daily Clue + 5-tile Preview), and `systemLarge` (Daily Target Wheel / EchoWord Status) with `AppIntent` tap-to-open deep links.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`story_loom_blanks` (**Story Loom**) — Fill story blanks from a clean-room word bank and optionally narrate the completed passage.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-063",
       "source": "detailed.md",
-      "description": "**Memory Budget (`< 55 MB` RSS)**: Clean-room dictionary compiled to a compact prefix trie (`< 4 MB`), loaded lazily with `Data(contentsOf:url, options: .mappedIfSafe)`. Weak caches evict on `UIApplication.didReceiveMemoryWarningNotification`.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`syllable_bloom_builder` (**Syllable Bloom**) — Assemble themed words from syllable tiles.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-064",
       "source": "detailed.md",
-      "description": "**Execution Speed**: Trie prefix pruning bounds `Adjacent Rush` and `Theme Path Weave` DFS to `< 2 ms`; `Word Ladder` runs bidirectional BFS capped at depth 8; `Canvas` renders drag trails without SwiftUI view hierarchy thrashing.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`sound_twin_echo` (**Rhyme & Sound Twins**) — Match curated words with unambiguous shared ending sounds.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-065",
       "source": "detailed.md",
-      "description": "**Boundary Invariants**:",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`compass_word_maze` (**Compass Word Trail**) — Navigate a letter-gem maze with accessible direct taps and directional controls.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-066",
       "source": "detailed.md",
-      "description": "`EchoWord`: Strict multiset remaining-frequency scoring (duplicate letters never double-count Gold/Sapphire).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "`picture_rebus_forge` (**Picture Clue Rebus**) — Combine two pictographs into a compound answer using the visible letter rack.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-067",
       "source": "detailed.md",
-      "description": "`Cipher Codeword`: Enforces bijective `1–26 <-> A–Z` mapping with duplicate-assignment rejection.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Zero-Clutter Matte Centers**: `BoardTex_EditorialIvory`, `BoardTex_MidnightInk`, `BoardTex_EspressoLinen`, `BoardTex_SageLibrary` and tile plaques (`LexTile_Ivory`, `LexTile_Obsidian`, `LexTile_GoldExact`, `LexTile_SapphirePresent`, `LexTile_EmeraldSolved`, `LexTile_ConflictCrimson`) are prompted with **flat matte solid centers** and subtle outer bevels—eliminating interior marbling/noise behind letters or crossword cell numbers so seniors with low vision or cataracts enjoy **`≥ 7:1` (AAA preferred, `≥ 4.5:1` minimum)** text contrast in Light & Dark modes.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-068",
       "source": "detailed.md",
-      "description": "`Diagramless` & `Fill-In`: Undo stack + orphan 1-cell check (`Diagramless`) and non-conflicting crossing validation (`Fill-In`).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Colorblind-Safe Dual Encoding (WCAG 1.4.1)**: Every Comfy Cloud status tile embeds a distinct silhouette/corner mark alongside color: Exact Match (**Gold + Checkmark / Double Rim `✓`**), Present (**Sapphire + Dashed Rim `≈`**), Solved (**Emerald + Seal**), Conflict/Locked (**Crimson + Diagonal Slash `✕`**).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-069",
       "source": "detailed.md",
-      "description": "Ragged-grid guards, empty-selection no-ops, and safe text truncation (`lineLimit` / `minimumScaleFactor`).",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Sculpted Specialty Boards**: Minimalist high-contrast circular/frame boards (`LexBoard_WheelRing`, `LexBoard_SpiralDisc`, `LexBoard_PerimeterFrame`) with wide letter separation (`≥ 10 pt` spacing).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-070",
       "source": "detailed.md",
-      "description": "**`NaturalLanguage` (`NLLagger` + `NLEmbedding`)**: Automatic part-of-speech validation for clues and semantic cosine-similarity clustering for `Theme Path Weave` categories and non-spoiler **Semantic Nudge Hints** (\"Consider a warm-climate 5-letter verb\").",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Touch & Motor Accessibility**: All buttons, letter-wheel spokes, keyboard caps, and clue rows enforce **`≥ 48 × 48 pt`** hit areas. Every drag/trace puzzle (*Word Search*, *Theme Path Weave*, *Adjacent Rush*, *Target Wheel*) also supports **Tap-Start → Tap-End** or **Tap-Each-Tile + Submit** so users with hand tremors never have to hold continuous drags.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-071",
       "source": "detailed.md",
-      "description": "**On-Device Generative Clue Coach (`#if canImport(FoundationModels)` + Deterministic Fallback)**: Generates plain-language cryptic wordplay explanations and beginner-friendly rewrites completely offline on Apple Intelligence devices, falling back cleanly on older hardware.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Large Print, Zoom & Untimed Comfort**: Full `DynamicTypeSize` scaling (`xSmall` through `accessibility3` via `@ScaledMetric`), a 1-tap **Large Print / Zoom Active Word** mode for dense crosswords, **text-labeled action buttons** (`New`, `Undo`, `Check`, `Hint`, `Clear`), and an **Untimed / Zen Mode** default toggle on timed games (*Adjacent Letter Rush*).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-072",
       "source": "detailed.md",
-      "description": "**Implicit Difficulty & Typo Assist**: Tracks local latency and backspace cadence to tune stage progression and surface gentle near-miss typo warnings without network telemetry.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Assistive Technology & Sensory Options**: Every cell exposes full VoiceOver labels (`\"Row 2, Column 3, Across 4: letter E\"` or `\"blank\"`), VoiceOver Rotor actions (`Next Clue`, `Next Empty Cell`), full **Switch Control / Keyboard Navigation**, and **High-Contrast Mode** override.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-073",
       "source": "detailed.md",
-      "description": "**System Integration (`AppIntents` + `CoreSpotlight`)**: Indexes daily puzzles and game types for Spotlight search & Siri voice launch.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Tile & Key Micro-Physics**: Gentle `.spring(response: 0.22, dampingFraction: 0.75)` pop on entry and staggered 3D card-flip reveal in *EchoWord*; when `accessibilityReduceMotion` is enabled, automatically replaces 3D flips, shakes, and radial shuffles with calm crossfades (`0.18s`).",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-074",
       "source": "detailed.md",
-      "description": "**Unit, Memory & Invariant Tests**: `swift test` verifying 20-game catalog completeness, multiset duplicate-letter `EchoWord` accuracy, `1–26` cipher bijection, bidirectional BFS `Word Ladder` bounds, `Perimeter Side-Hop` distinct-side constraint, trie prefix latency, and boundary/ragged-grid rejection.",
-      "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "description": "**Smooth Trace Ribbons & Focus Continuity**: High-FPS `Canvas` capsule trails on path games and `matchedGeometryEffect` active-clue rings.",
+      "completed": false,
+      "evidence": null
     },
     {
       "id": "CHK-075",
       "source": "detailed.md",
-      "description": "**UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify Free/Pro tier gating, animations, responsive 2-column iPad split vs. iPhone compact layout, dark/light contrast, and widget timeline rendering.",
+      "description": "**Responsive Split Engine**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-076",
+      "source": "detailed.md",
+      "description": "**iPhone (Compact)**: Vertical stack (`Board` capped cleanly + **Sticky Active Clue Bar** + custom zero-autocorrect A–Z keyboard bar); grids `>= 11×11` auto-wrap in pinch/pan scroll frame keeping `cell >= 36 pt`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-077",
+      "source": "detailed.md",
+      "description": "**13-inch iPad (Regular)**: Balanced **2-column split canvas** — sculpted board centered left (`maxWidth: 620`), synchronized **Across/Down Clue Drawer + Word Bank + Hint Strip** pinned cleanly right without scrolling the board off-screen.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-078",
+      "source": "detailed.md",
+      "description": "**Glitch-Free Touch Mechanics**: Magnetic `0°/45°/90°` angle-snap on Word Search, backtrack-pop drag (`path[count - 2]`) on `Theme Path Weave` / `Adjacent Rush` / `Target Wheel`, and `≥ 48 pt` wheel buttons.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-079",
+      "source": "detailed.md",
+      "description": "**Widgets (`LexiconDailyWidget`)**: Adapts cleanly across `systemSmall` (Daily Riddle / Mini Progress), `systemMedium` (Daily Clue + 5-tile Preview), and `systemLarge` (Daily Target Wheel / EchoWord Status) with `AppIntent` tap-to-open deep links.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-080",
+      "source": "detailed.md",
+      "description": "**Memory Budget (`< 55 MB` RSS)**: Clean-room dictionary compiled to a compact prefix trie (`< 4 MB`), loaded lazily with `Data(contentsOf:url, options: .mappedIfSafe)`. Weak caches evict on `UIApplication.didReceiveMemoryWarningNotification`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-081",
+      "source": "detailed.md",
+      "description": "**Execution Speed**: Trie prefix pruning bounds `Adjacent Rush` and `Theme Path Weave` DFS to `< 2 ms`; `Word Ladder` runs bidirectional BFS capped at depth 8; `Canvas` renders drag trails without SwiftUI view hierarchy thrashing.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-082",
+      "source": "detailed.md",
+      "description": "**Boundary Invariants**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-083",
+      "source": "detailed.md",
+      "description": "`EchoWord`: Strict multiset remaining-frequency scoring (duplicate letters never double-count Gold/Sapphire).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-084",
+      "source": "detailed.md",
+      "description": "`Cipher Codeword`: Enforces bijective `1–26 <-> A–Z` mapping with duplicate-assignment rejection.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-085",
+      "source": "detailed.md",
+      "description": "`Diagramless` & `Fill-In`: Undo stack + orphan 1-cell check (`Diagramless`) and non-conflicting crossing validation (`Fill-In`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-086",
+      "source": "detailed.md",
+      "description": "Ragged-grid guards, empty-selection no-ops, and safe text truncation (`lineLimit` / `minimumScaleFactor`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-087",
+      "source": "detailed.md",
+      "description": "**`NaturalLanguage` (`NLLagger` + `NLEmbedding`)**: Automatic part-of-speech validation for clues and semantic cosine-similarity clustering for `Theme Path Weave` categories and non-spoiler **Semantic Nudge Hints** (\"Consider a warm-climate 5-letter verb\").",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-088",
+      "source": "detailed.md",
+      "description": "**On-Device Generative Clue Coach (`#if canImport(FoundationModels)` + Deterministic Fallback)**: Generates plain-language cryptic wordplay explanations and beginner-friendly rewrites completely offline on Apple Intelligence devices, falling back cleanly on older hardware.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-089",
+      "source": "detailed.md",
+      "description": "**Implicit Difficulty & Typo Assist**: Tracks local latency and backspace cadence to tune stage progression and surface gentle near-miss typo warnings without network telemetry.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-090",
+      "source": "detailed.md",
+      "description": "**System Integration (`AppIntents` + `CoreSpotlight`)**: Indexes daily puzzles and game types for Spotlight search & Siri voice launch.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-091",
+      "source": "detailed.md",
+      "description": "**Unit, Memory & Invariant Tests**: `swift test` verifies the 30-entry catalog and current entitlement counts; for each new crossword test deterministic seed/stage output, valid clues, solvable/unique authored solutions, bounds-safe input, rejection of wrong submissions, and exactly-once completion. Specifically test shared rebus token crossings, extraction bounds/final meta answer, bridge equality and isolated twin undo, word-square row/column equality, and each chain transformation including invalid neighbors.",
       "completed": true,
-      "evidence": "workplace/modules/crossword_and_word_hunt_platform/Sources/LexiconUI/LexiconDesignTokens.swift + Tests/LexiconTests/LexiconTests.swift"
+      "evidence": "swift test --package-path workplace/modules/crossword_and_word_hunt_platform; new tests cover generated stages, clean-room answers, boundaries, wrong submissions, unique word-square solutions, bridge undo, transitions, and completion gate"
+    },
+    {
+      "id": "CHK-092",
+      "source": "detailed.md",
+      "description": "**UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify five new game routes, stage/topic/difficulty regeneration, accessible cell/token and clue labels, ≥48 pt controls, compact and split layouts, light/dark contrast, Pro gating, and completion result callbacks. Rebuild and reload LexiconForge after implementation.",
+      "completed": false,
+      "evidence": null
     }
   ]
 }

@@ -349,3 +349,24 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(!allLegalText.contains("quad-space"))
     #expect(!allLegalText.contains("certified"))
 }
+
+@Test func hintEngineCompletesPartialGridAndRejectsInvalidValues() {
+    let spec = PlayableLibrary.numberSpec(for: "classic_sudoku", level: .beginner, seed: 42)!
+    // Already-solved grid has no further hint needed
+    #expect(PuzzleDeductionEngine.nextNumberHint(spec: spec, current: spec.solution) == nil)
+    // Partial grid yields a valid hint matching the solution
+    if let hint = PuzzleDeductionEngine.nextNumberHint(spec: spec, current: spec.initialGrid),
+       let coord = hint.coord,
+       let value = hint.suggestedValue {
+        #expect(spec.solution[coord.row][coord.col] == value)
+    } else {
+        Issue.record("Expected non-nil hint with coord and suggestedValue on initial beginner Sudoku grid")
+    }
+
+    // Out-of-bounds value (0 or 99) or wrong value must fail validation cleanly
+    var corrupted = spec.solution
+    corrupted[0][0] = 99
+    let res = PuzzleDeductionEngine.validateNumberBoard(spec: spec, current: corrupted)
+    #expect(!res.valid)
+    #expect(!res.errors.isEmpty)
+}

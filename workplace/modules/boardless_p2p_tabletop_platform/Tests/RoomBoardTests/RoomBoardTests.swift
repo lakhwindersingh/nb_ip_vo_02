@@ -205,3 +205,31 @@ func privacyAndDisclaimersInvariants() {
     #expect(!allLegalText.contains("quad-space"))
     #expect(!allLegalText.contains("certified"))
 }
+
+@Test
+func all12BoardlessGamesSupportMaxPlayerSeatsAndMultiTurnAIPlay() throws {
+    for meta in RoomGameCatalog.allGames {
+        #expect(meta.minPlayers >= 2 && meta.minPlayers <= meta.maxPlayers)
+        #expect(!meta.winCondition.isEmpty)
+        var snap = RoomRulesEngine.initialSnapshot(gameID: meta.id, seatCount: meta.maxPlayers, seed: 77)
+        #expect(RoomRulesEngine.isValidSnapshot(snap))
+        for _ in 0..<8 {
+            if snap.winnerSeat != nil || snap.isDraw { break }
+            guard let move = RoomRulesEngine.pickAIMove(for: snap) else { break }
+            let next = try RoomRulesEngine.applyMove(move, to: snap).get()
+            #expect(RoomRulesEngine.isValidSnapshot(next))
+            #expect(next.turnSequence == snap.turnSequence + 1)
+            snap = next
+        }
+    }
+}
+
+@Test
+func roomBoardCatalogHasUniqueIDsAndValidSeatBounds() {
+    let ids = RoomGameCatalog.allGames.map(\.id)
+    #expect(Set(ids).count == RoomGameCatalog.allGames.count)
+    for meta in RoomGameCatalog.allGames {
+        let tooFew = RoomRulesEngine.initialSnapshot(gameID: meta.id, seatCount: meta.minPlayers, seed: 1)
+        #expect(tooFew.seatCount == meta.minPlayers)
+    }
+}

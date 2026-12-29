@@ -314,3 +314,40 @@ private func laserReachesSensor(_ grid: [[Int]]) -> Bool {
     #expect(!allLegalText.contains("quad-space"))
     #expect(!allLegalText.contains("certified"))
 }
+
+@Test func all20TactileGamesGenerateValidBoundsAcrossMultipleSeeds() {
+    for entry in TactileCatalog.shared.entries {
+        #expect(!entry.id.isEmpty)
+        for seed in [UInt64(17), UInt64(99)] {
+            switch entry.id {
+            case "untangle_planarity", "knot_rope_unlink", "wire_loop_maze", "cats_cradle_weave":
+                let spec = TactileLibrary.untangleSpec(for: entry.id, level: .intermediate, seed: seed)
+                #expect(spec.solvedPositions.count == spec.initialPositions.count)
+                #expect(TactileLibrary.countCrossings(positions: spec.solvedPositions, edges: spec.edges) == 0)
+            case "tower_of_hanoi", "reves_puzzle_4peg", "chinese_rings":
+                let spec = TactileLibrary.towerSpec(for: entry.id, level: .intermediate, seed: seed)
+                #expect(spec.discCount >= 3)
+            case "water_sort_tubes", "river_crossing_logic", "frog_leap_swap":
+                let spec = TactileLibrary.transferSpec(for: entry.id, level: .intermediate, seed: seed)
+                #expect(!spec.puzzleID.isEmpty)
+            case "gear_train_lock", "cryptex_dial_lock":
+                let spec = TactileLibrary.dialLockSpec(for: entry.id, level: .intermediate, seed: seed)
+                #expect(spec.dialCount >= 3 && spec.modulus >= 3)
+                #expect(spec.initialDials.count == spec.dialCount)
+            default:
+                let spec = TactileLibrary.gridSpec(for: entry.id, level: .intermediate, seed: seed)
+                #expect(spec.rows >= 3 && spec.cols >= 3)
+                if !spec.initialGrid.isEmpty {
+                    #expect(spec.initialGrid.count == spec.rows)
+                }
+                if !spec.targetGrid.isEmpty {
+                    #expect(spec.targetGrid.count == spec.rows)
+                }
+                if !spec.blocks.isEmpty {
+                    let hasHero = spec.blocks.contains { $0.isHero }
+                    #expect(hasHero)
+                }
+            }
+        }
+    }
+}

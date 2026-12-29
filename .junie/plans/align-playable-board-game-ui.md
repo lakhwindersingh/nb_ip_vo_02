@@ -235,12 +235,12 @@ All game apps respond to real taps, verified by automated simulator interaction 
 - Fix root causes in shared chrome and game views without changing game rules.
 - Re-run the same interaction checks to confirm the fixes.
 
-### * Step 25: Balance widget sizing and distribution
+### ✓ Step 25: Balance widget sizing and distribution
 Gameplay screens in every game app distribute header, status, board, and actions proportionately on iPhone and iPad.
 
 - Capture screenshots, correct oversized, stretched, or cramped widgets, and re-capture.
 
-###   Step 26: Unify app artwork with Comfy Cloud
+### * Step 26: Unify app artwork with Comfy Cloud
 App artwork follows one coherent look and feel, generated with Comfy Cloud where existing assets are inconsistent.
 
 - Inventory all app assets, identify inconsistent families, and confirm generation scope before paid jobs.

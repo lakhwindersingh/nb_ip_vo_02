@@ -35,12 +35,12 @@ public struct WordSearchState: Codable, Sendable {
         }
         pool = Array(Set(pool))
         rng.shuffle(&pool)
-        let chosen = Array(pool.prefix(targetGoal))
         var g = Array(repeating: Array(repeating: "", count: n), count: n)
         let dirs = [(0, 1), (1, 0), (1, 1), (-1, 1), (0, -1), (-1, 0), (-1, -1), (1, -1)]
         var placed: [String] = []
 
-        for word in chosen {
+        for word in pool {
+            if placed.count >= targetGoal { break }
             let chars = Array(word).map(String.init)
             var ok = false
             for _ in 0..<80 {
@@ -62,7 +62,27 @@ public struct WordSearchState: Codable, Sendable {
                     break
                 }
             }
-            if !ok { continue }
+            if !ok {
+                outer: for sr in 0..<n {
+                    for sc in 0..<n {
+                        for d in dirs {
+                            let er = sr + d.0 * (chars.count - 1)
+                            let ec = sc + d.1 * (chars.count - 1)
+                            guard er >= 0, er < n, ec >= 0, ec < n else { continue }
+                            var fits = true
+                            for i in 0..<chars.count {
+                                let cur = g[sr + d.0 * i][sc + d.1 * i]
+                                if !cur.isEmpty && cur != chars[i] { fits = false; break }
+                            }
+                            if fits {
+                                for i in 0..<chars.count { g[sr + d.0 * i][sc + d.1 * i] = chars[i] }
+                                placed.append(word)
+                                break outer
+                            }
+                        }
+                    }
+                }
+            }
         }
         let alphabet = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ").map(String.init)
         for r in 0..<n {

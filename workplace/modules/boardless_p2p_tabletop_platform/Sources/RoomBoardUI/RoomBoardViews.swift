@@ -599,7 +599,31 @@ public struct RoomBoardRulesView: View {
                         .modifier(RoomBoardControlPillModifier())
                     }
 
-                    sectionCard(title: "How to Play", icon: "list.number") {
+                    if !metadata.pieces.isEmpty {
+                        sectionCard(title: "Pieces & Components", icon: "puzzlepiece.extension.fill") {
+                            ForEach(metadata.pieces, id: \.self) { piece in
+                                HStack(alignment: .top, spacing: 8) {
+                                    Image(systemName: "circle.fill")
+                                        .font(.system(size: 6))
+                                        .foregroundStyle(Color(red: 0.24, green: 0.34, blue: 0.68))
+                                        .padding(.top, 6)
+                                    Text(piece)
+                                        .font(.system(.subheadline, design: .rounded))
+                                        .lineSpacing(2)
+                                }
+                            }
+                        }
+                    }
+
+                    if !metadata.boardSetup.isEmpty {
+                        sectionCard(title: "Board & Initial Setup", icon: "square.grid.3x3.fill") {
+                            Text(metadata.boardSetup)
+                                .font(.system(.subheadline, design: .rounded))
+                                .lineSpacing(2)
+                        }
+                    }
+
+                    sectionCard(title: "How to Play (Step-by-Step)", icon: "list.number") {
                         ForEach(Array(metadata.howToPlaySteps.enumerated()), id: \.offset) { idx, step in
                             HStack(alignment: .top, spacing: 10) {
                                 Text("\(idx + 1)")
@@ -615,13 +639,25 @@ public struct RoomBoardRulesView: View {
                         }
                     }
 
-                    sectionCard(title: "Win Condition", icon: "trophy.fill") {
-                        Text(metadata.winCondition)
+                    sectionCard(title: "Win, Loss & Draw Rules", icon: "trophy.fill") {
+                        Text("Win: \(metadata.winCondition)")
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
                             .lineSpacing(2)
+                        ForEach(metadata.lossAndDrawRules, id: \.self) { rule in
+                            HStack(alignment: .top, spacing: 8) {
+                                Image(systemName: "flag.checkered")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .padding(.top, 3)
+                                Text(rule)
+                                    .font(.system(.subheadline, design: .rounded))
+                                    .foregroundStyle(.secondary)
+                                    .lineSpacing(2)
+                            }
+                        }
                     }
 
-                    sectionCard(title: "Strategies & Tips", icon: "lightbulb.fill") {
+                    sectionCard(title: "Coach & Winning Strategies", icon: "lightbulb.fill") {
                         ForEach(metadata.strategies, id: \.self) { tip in
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "sparkle")

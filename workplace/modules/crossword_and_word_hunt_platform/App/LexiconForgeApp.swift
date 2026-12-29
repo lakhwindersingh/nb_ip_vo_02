@@ -261,35 +261,20 @@ struct LexiconMainTabView: View {
                     .padding(.horizontal)
 
                     let filtered = access.selectedPillar.map { WordGameCatalog.shared.games(in: $0) } ?? WordGameCatalog.shared.allGames
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: largePrint ? 240 : 180), spacing: 12)], spacing: 12) {
+                    LazyVStack(spacing: 8) {
                         ForEach(filtered) { entry in
                             Button {
                                 access.launch(entry)
                             } label: {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    HStack {
-                                        gameIcon(for: entry)
-                                        Spacer()
-                                        if entry.tier == .paid && access.effectiveEntitlement == .free {
-                                            Label("Pro", systemImage: "lock.fill")
-                                                .font(.caption.bold())
-                                                .foregroundStyle(LexiconDesignTokens.accentGold)
-                                        }
-                                    }
-                                    Text(entry.name)
-                                        .font(largePrint ? .title3.bold() : .headline)
-                                        .foregroundStyle(.primary)
-                                        .lineLimit(2)
-                                    Text(entry.tagline)
-                                        .font(largePrint ? .subheadline : .caption)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(2)
-                                }
-                                .padding(14)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(RoundedRectangle(cornerRadius: 14).fill(Color.secondary.opacity(0.10)))
+                                LexiconCatalogRow(
+                                    entry: entry,
+                                    largePrint: largePrint,
+                                    isLocked: entry.tier == .paid && access.effectiveEntitlement == .free
+                                )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("\(entry.name), \(entry.tier == .paid ? "Pro game" : "Free game")\(entry.tier == .paid && access.effectiveEntitlement == .free ? ", locked" : ""). \(entry.tagline)")
+                            .accessibilityHint(entry.tier == .paid && access.effectiveEntitlement == .free ? "Opens the LexiconForge Pro upgrade sheet." : "Starts this game.")
                         }
                     }
                     .padding(.horizontal)
@@ -329,15 +314,6 @@ struct LexiconMainTabView: View {
             }
             .navigationTitle("Daily & Stats")
         }
-    }
-
-    @ViewBuilder
-    private func gameIcon(for entry: LexiconGameEntry) -> some View {
-        Image(entry.iconAssetName)
-            .resizable()
-            .scaledToFit()
-            .frame(width: 64, height: 64)
-            .accessibilityHidden(true)
     }
 
     private var settingsTab: some View {
@@ -407,6 +383,76 @@ struct LexiconMainTabView: View {
             }
             .navigationTitle("Settings & ADA")
         }
+    }
+}
+
+private struct LexiconCatalogRow: View {
+    let entry: LexiconGameEntry
+    let largePrint: Bool
+    let isLocked: Bool
+
+    private var tierColor: Color {
+        entry.tier == .paid ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentEmerald
+    }
+
+    private var tierSymbol: String {
+        if entry.tier == .free { return "checkmark.circle.fill" }
+        return isLocked ? "lock.fill" : "crown.fill"
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(entry.iconAssetName)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 52, height: 52)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.10), lineWidth: 1)
+                }
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(entry.name)
+                    .font(largePrint ? .title3.bold() : .headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(largePrint ? nil : 2)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Label(entry.tier == .paid ? "PRO" : "FREE", systemImage: tierSymbol)
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(tierColor)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(tierColor.opacity(0.12))
+                    .clipShape(Capsule())
+
+                Text(entry.tagline)
+                    .font(largePrint ? .subheadline : .caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(largePrint ? nil : 2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 2)
+
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Color.secondary.opacity(0.08))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.07), lineWidth: 1)
+                }
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 

@@ -792,6 +792,16 @@ private struct MancalaBoardView: View {
     @ObservedObject var session: RoomBoardSession
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
+    @State private var sowingBoardCells: [Int]?
+    @State private var activeSowingCell: Int?
+    @State private var sowingSeat: Int?
+    @State private var sowingTask: Task<Void, Never>?
+
+    private var displayedBoardCells: [Int] {
+        sowingBoardCells ?? session.snapshot.boardCells
+    }
+
+    private var isAnimatingSowing: Bool { sowingBoardCells != nil }
 
     private var markingColor: Color {
         session.boardTheme.markingColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
@@ -803,7 +813,7 @@ private struct MancalaBoardView: View {
             let spacing = max(2, pitTarget * 0.045)
             HStack(spacing: spacing) {
                 // Seat 2 Store (13)
-                storeView(count: session.snapshot.boardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1), pitTarget: pitTarget)
+                storeView(count: displayedBoardCells[safe: 13] ?? 0, label: "S2", color: seatColor(1), pitTarget: pitTarget, cell: 13)
 
                 VStack(spacing: spacing) {
                     // Top row: Seat 2 pits (12 down to 7)
@@ -821,16 +831,22 @@ private struct MancalaBoardView: View {
                 }
 
                 // Seat 1 Store (6)
-                storeView(count: session.snapshot.boardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0), pitTarget: pitTarget)
+                storeView(count: displayedBoardCells[safe: 6] ?? 0, label: "S1", color: seatColor(0), pitTarget: pitTarget, cell: 6)
             }
             .padding(8)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .onChange(of: session.snapshot) { oldSnapshot, newSnapshot in
+            animateSowing(from: oldSnapshot, to: newSnapshot)
+        }
+        .onDisappear(perform: cancelSowingAnimation)
     }
 
-    private func storeView(count: Int, label: String, color: Color, pitTarget: CGFloat) -> some View {
+    private func storeView(count: Int, label: String, color: Color, pitTarget: CGFloat, cell: Int) -> some View {
         let visibleSeeds = min(count, 5)
         let seedSize = max(10, pitTarget * 0.24)
+        let isSowingHere = activeSowingCell == cell
+        let activeColor = sowingSeat.map { seatColor($0) } ?? color
         return VStack(spacing: 4) {
             Text(label).font(.system(size: max(10, pitTarget * 0.16), weight: .bold)).foregroundStyle(color)
             ZStack {
@@ -845,9 +861,9 @@ private struct MancalaBoardView: View {
                     .frame(width: pitTarget * 0.72, height: pitTarget * 2.8)
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
-                            .strokeBorder(markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2)
+                            .strokeBorder(isSowingHere ? activeColor : markingColor, lineWidth: isSowingHere || accessibilityContrast == .increased ? 2.5 : 2)
                     )
-                    .shadow(color: .black.opacity(0.28), radius: 2, x: 0, y: 2)
+                    .shadow(color: isSowingHere ? activeColor.opacity(0.45) : .black.opacity(0.28), radius: isSowingHere ? 7 : 2, x: 0, y: 2)
                 if visibleSeeds > 0 {
                     VStack(spacing: 2) {
                         ForEach(0..<visibleSeeds, id: \.self) { _ in
@@ -864,6 +880,7 @@ private struct MancalaBoardView: View {
                     .foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.85), radius: 2)
             }
+            .animation(.easeInOut(duration: 0.14), value: isSowingHere)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Seat \(label == "S1" ? "1" : "2") store")
@@ -871,20 +888,22 @@ private struct MancalaBoardView: View {
     }
 
     private func pitButton(pit: Int, seat: Int, targetSize: CGFloat) -> some View {
-        let count = session.snapshot.boardCells[safe: pit] ?? 0
-        let isActive = (session.snapshot.currentSeat == seat) && count > 0
+        let count = displayedBoardCells[safe: pit] ?? 0
+        let isPlayable = (session.snapshot.currentSeat == seat) && count > 0 && !isAnimatingSowing
+        let isSowingHere = activeSowingCell == pit
+        let sowingColor = sowingSeat.map { seatColor($0) } ?? seatColor(seat)
         let visibleSeeds = min(count, 5)
         let seedSize = max(9, targetSize * 0.24)
         let ringRadius = targetSize * 0.20
         return Button {
-            if isActive { session.handleTap(cell: pit) }
+            if isPlayable { session.handleTap(cell: pit) }
         } label: {
             ZStack {
                 Circle()
                     .fill(
                         RadialGradient(
                             colors: [
-                                (isActive ? seatColor(seat).opacity(0.38) : session.boardTheme.darkCell.opacity(0.55)),
+                                (isSowingHere ? sowingColor.opacity(0.62) : (isPlayable ? seatColor(seat).opacity(0.38) : session.boardTheme.darkCell.opacity(0.55))),
                                 session.boardTheme.darkCell.opacity(0.25)
                             ],
                             center: .center,
@@ -893,7 +912,7 @@ private struct MancalaBoardView: View {
                         )
                     )
                     .frame(width: targetSize * 0.82, height: targetSize * 0.82)
-                    .overlay(Circle().stroke(isActive ? seatColor(seat) : markingColor, lineWidth: accessibilityContrast == .increased ? 2.5 : 2))
+                    .overlay(Circle().stroke(isSowingHere ? sowingColor : (isPlayable ? seatColor(seat) : markingColor), lineWidth: isSowingHere || accessibilityContrast == .increased ? 2.5 : 2))
                 if visibleSeeds > 0 {
                     ForEach(0..<visibleSeeds, id: \.self) { sIdx in
                         let angle = Double(sIdx) * (2.0 * Double.pi / Double(max(1, visibleSeeds)))
@@ -911,14 +930,74 @@ private struct MancalaBoardView: View {
                     .foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.85), radius: 2)
             }
+            .shadow(color: isSowingHere ? sowingColor.opacity(0.5) : .clear, radius: isSowingHere ? 7 : 0)
+            .animation(.easeInOut(duration: 0.14), value: isSowingHere)
         }
         .buttonStyle(.plain)
-        .disabled(!isActive)
+        .disabled(!isPlayable)
         .frame(minWidth: targetSize, minHeight: targetSize)
         .contentShape(Rectangle())
         .accessibilityLabel("Seat \(seat + 1) pit \(pit - (seat == 1 ? 6 : -1))")
-        .accessibilityValue("\(count) seeds\(isActive ? ", playable this turn" : "")")
-        .accessibilityHint(isActive ? "Sow the seeds in this pit." : "This pit cannot be played now.")
+        .accessibilityValue("\(count) seeds\(isSowingHere ? ", seed just landed" : (isPlayable ? ", playable this turn" : ""))")
+        .accessibilityHint(isPlayable ? "Sow the seeds in this pit." : "This pit cannot be played now.")
+    }
+
+    private func animateSowing(from oldSnapshot: RoomStateSnapshot, to newSnapshot: RoomStateSnapshot) {
+        guard oldSnapshot.turnSequence != newSnapshot.turnSequence else { return }
+        cancelSowingAnimation()
+        guard oldSnapshot.gameID == .mancala,
+              newSnapshot.gameID == .mancala,
+              oldSnapshot.turnSequence < UInt64.max,
+              newSnapshot.turnSequence == oldSnapshot.turnSequence + 1 else { return }
+
+        let sourcePit = (oldSnapshot.currentSeat == 0 ? 0..<6 : 7..<13).first { pit in
+            let move = RoomMove(seat: oldSnapshot.currentSeat, from: pit, sequence: newSnapshot.turnSequence)
+            guard case .success(let expectedSnapshot) = RoomRulesEngine.applyMove(move, to: oldSnapshot) else { return false }
+            return expectedSnapshot == newSnapshot
+        }
+        guard let sourcePit else { return }
+        let sowSteps = RoomRulesEngine.mancalaSowSteps(from: sourcePit, in: oldSnapshot)
+        guard !sowSteps.isEmpty else { return }
+        var initialCells = oldSnapshot.boardCells
+        initialCells[sourcePit] = 0
+        sowingBoardCells = initialCells
+        activeSowingCell = sourcePit
+        sowingSeat = oldSnapshot.currentSeat
+
+        sowingTask = Task { @MainActor in
+            for step in sowSteps {
+                do {
+                    try await Task.sleep(nanoseconds: 45_000_000)
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeInOut(duration: 0.14)) {
+                    sowingBoardCells = step.boardCells
+                    activeSowingCell = step.pit
+                }
+            }
+            do {
+                try await Task.sleep(nanoseconds: 90_000_000)
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.16)) {
+                sowingBoardCells = nil
+                activeSowingCell = nil
+                sowingSeat = nil
+            }
+            sowingTask = nil
+        }
+    }
+
+    private func cancelSowingAnimation() {
+        sowingTask?.cancel()
+        sowingTask = nil
+        sowingBoardCells = nil
+        activeSowingCell = nil
+        sowingSeat = nil
     }
 }
 

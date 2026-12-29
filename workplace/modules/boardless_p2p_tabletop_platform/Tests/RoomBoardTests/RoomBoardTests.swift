@@ -142,6 +142,25 @@ func scoringGamesRepresentTiesAsDraws() {
     }
 }
 
+@Test
+func mancalaSowingStepsFollowTheBoardCycleAndSkipOpponentStore() {
+    var mancala = RoomRulesEngine.initialSnapshot(gameID: .mancala, seatCount: 2, seed: 1)
+    mancala.boardCells[5] = 10
+    mancala.boardCells[2] = 2
+    mancala.boardCells[3] = 2
+    mancala.boardCells[4] = 2
+
+    let steps = RoomRulesEngine.mancalaSowSteps(from: 5, in: mancala)
+    #expect(steps.map(\.pit) == [6, 7, 8, 9, 10, 11, 12, 0, 1, 2])
+    #expect(steps.allSatisfy { $0.boardCells[13] == 0 })
+
+    if case .success(let next) = RoomRulesEngine.applyMove(RoomMove(seat: 0, from: 5, sequence: 1), to: mancala) {
+        #expect(steps.last?.boardCells == next.boardCells)
+    } else {
+        Issue.record("A legal Mancala sow could not be applied.")
+    }
+}
+
 @Test @MainActor
 func roomBoardSessionSwitchesAcrossAll12Games() async throws {
     let session = RoomBoardSession(gameID: .chineseCheckers, seatCount: 2)

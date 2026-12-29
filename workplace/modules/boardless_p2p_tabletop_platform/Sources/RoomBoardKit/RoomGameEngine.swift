@@ -1,5 +1,15 @@
 import Foundation
 
+public struct RoomMancalaSowStep: Equatable, Sendable {
+    public let pit: Int
+    public let boardCells: [Int]
+
+    public init(pit: Int, boardCells: [Int]) {
+        self.pit = pit
+        self.boardCells = boardCells
+    }
+}
+
 public enum RoomRulesEngine {
     public static func initialSnapshot(gameID: RoomGameID, seatCount: Int, seed: UInt64 = UInt64.random(in: 1...UInt64.max)) -> RoomStateSnapshot {
         let meta = RoomGameCatalog.metadata(for: gameID)
@@ -166,6 +176,32 @@ public enum RoomRulesEngine {
         case "v": return (0..<4).contains(row) && (0...4).contains(col)
         default: return false
         }
+    }
+
+    public static func mancalaSowSteps(from pit: Int, in snapshot: RoomStateSnapshot) -> [RoomMancalaSowStep] {
+        guard snapshot.gameID == .mancala,
+              !snapshot.isFinished,
+              isValidSnapshot(snapshot),
+              (0..<2).contains(snapshot.currentSeat) else { return [] }
+        let ownRange = snapshot.currentSeat == 0 ? (0..<6) : (7..<13)
+        guard ownRange.contains(pit), snapshot.boardCells[pit] > 0 else { return [] }
+
+        var cells = snapshot.boardCells
+        var seeds = cells[pit]
+        cells[pit] = 0
+        let opponentStore = snapshot.currentSeat == 0 ? 13 : 6
+        var currentPit = pit
+        var steps: [RoomMancalaSowStep] = []
+        steps.reserveCapacity(seeds)
+
+        while seeds > 0 {
+            currentPit = (currentPit + 1) % 14
+            if currentPit == opponentStore { continue }
+            cells[currentPit] += 1
+            seeds -= 1
+            steps.append(RoomMancalaSowStep(pit: currentPit, boardCells: cells))
+        }
+        return steps
     }
 
     // MARK: - Legal Targets Query
@@ -474,17 +510,12 @@ public enum RoomRulesEngine {
             guard let pit = move.from, (seat == 0 ? (0..<6) : (7..<13)).contains(pit), next.boardCells[pit] > 0 else {
                 return .failure(.invalidMove("Select one of your non-empty pits."))
             }
-            var seeds = next.boardCells[pit]
-            next.boardCells[pit] = 0
-            var idx = pit
-            let ownStore = seat == 0 ? 6 : 13
-            let oppStore = seat == 0 ? 13 : 6
-            while seeds > 0 {
-                idx = (idx + 1) % 14
-                if idx == oppStore { continue }
-                next.boardCells[idx] += 1
-                seeds -= 1
+            guard let finalSowStep = mancalaSowSteps(from: pit, in: snapshot).last else {
+                return .failure(.invalidMove("Select one of your non-empty pits."))
             }
+            next.boardCells = finalSowStep.boardCells
+            let idx = finalSowStep.pit
+            let ownStore = seat == 0 ? 6 : 13
             let ownRange = seat == 0 ? (0..<6) : (7..<13)
             if idx != ownStore && ownRange.contains(idx) && next.boardCells[idx] == 1 {
                 let opposite = 12 - idx

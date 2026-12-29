@@ -7,8 +7,6 @@ import UIKit
 private enum Wave2Palette {
     static let gold = Color(red: 0.88, green: 0.72, blue: 0.34)
     static let feltDark = Color(red: 0.08, green: 0.14, blue: 0.13)
-    static let woodMid = Color(red: 0.48, green: 0.34, blue: 0.20)
-    static let woodDark = Color(red: 0.24, green: 0.16, blue: 0.10)
 
     static func seatColor(_ seat: Int) -> Color {
         switch seat {
@@ -19,12 +17,30 @@ private enum Wave2Palette {
         }
     }
 
-    static var isPad: Bool {
-        #if canImport(UIKit)
-        return UIDevice.current.userInterfaceIdiom == .pad
-        #else
-        return false
-        #endif
+    static func cellColor(theme: RoomBoardTheme, row: Int, column: Int) -> Color {
+        (row + column).isMultiple(of: 2) ? theme.lightCell : theme.darkCell
+    }
+
+    static func boardTextColor(theme: RoomBoardTheme) -> Color {
+        theme == .midnightFelt ? .white : theme.darkCell
+    }
+}
+
+private enum Wave2BoardSizing {
+    static func cellSize(
+        in size: CGSize,
+        columns: Int,
+        rows: Int,
+        columnSpacing: CGFloat = 0,
+        rowSpacing: CGFloat = 0,
+        verticalInset: CGFloat = 0,
+        maximumCellSize: CGFloat = 88
+    ) -> CGFloat {
+        guard columns > 0, rows > 0, size.width.isFinite, size.height.isFinite else { return 1 }
+
+        let usableWidth = max(1, size.width - CGFloat(columns - 1) * columnSpacing)
+        let usableHeight = max(1, size.height - verticalInset - CGFloat(rows - 1) * rowSpacing)
+        return max(1, min(maximumCellSize, usableWidth / CGFloat(columns), usableHeight / CGFloat(rows)))
     }
 }
 
@@ -78,11 +94,17 @@ private struct Wave2Token: View {
 // MARK: - 13. Hnefatafl (11x11 Viking King's Table)
 struct HnefataflBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let boardSize: CGFloat = Wave2Palette.isPad ? 460 : 326
-        let tile = boardSize / 11
+        let tile = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 11,
+            rows: 11,
+            verticalInset: 42,
+            maximumCellSize: 64
+        )
 
         VStack(spacing: 10) {
             HStack(spacing: 16) {
@@ -94,12 +116,11 @@ struct HnefataflBoardView: View {
                     .foregroundStyle(.yellow)
             }
             .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Wave2Palette.feltDark)
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Wave2Palette.gold.opacity(0.6), lineWidth: 2))
-
                 VStack(spacing: 0) {
                     ForEach(0..<11, id: \.self) { r in
                         HStack(spacing: 0) {
@@ -117,16 +138,16 @@ struct HnefataflBoardView: View {
                                     ZStack {
                                         Rectangle()
                                             .fill(
-                                                isCorner ? Wave2Palette.gold.opacity(0.28) :
-                                                isCenter ? Wave2Palette.gold.opacity(0.20) :
-                                                ((r + c) % 2 == 0 ? Wave2Palette.woodMid.opacity(0.45) : Wave2Palette.woodDark.opacity(0.6))
+                                                isCorner ? session.boardTheme.primaryTrim.opacity(0.44) :
+                                                isCenter ? session.boardTheme.primaryTrim.opacity(0.30) :
+                                                Wave2Palette.cellColor(theme: session.boardTheme, row: r, column: c)
                                             )
-                                            .overlay(Rectangle().stroke(Color.white.opacity(0.14), lineWidth: 0.5))
+                                            .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 0.5))
 
                                         if isCorner || isCenter {
                                             Image(systemName: isCenter ? "crown" : "xmark")
                                                 .font(.system(size: tile * 0.36, weight: .bold))
-                                                .foregroundStyle(Wave2Palette.gold.opacity(0.55))
+                                                .foregroundStyle(session.boardTheme.primaryTrim)
                                         }
 
                                         if val == 0 {
@@ -155,14 +176,25 @@ struct HnefataflBoardView: View {
                                     .frame(width: tile, height: tile)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel("Row \(r + 1), column \(c + 1), \(hnefataflOccupantName(val))")
+                                .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : ""))
+                                .accessibilityHint(isTarget ? "Moves the selected piece to this square." : "Select a piece or a legal destination.")
                             }
                         }
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-                .padding(6)
             }
-            .frame(width: boardSize + 12, height: boardSize + 12)
+            .frame(width: tile * 11, height: tile * 11)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func hnefataflOccupantName(_ value: Int) -> String {
+        switch value {
+        case 0: return "attacker"
+        case 1: return "defender"
+        case 2: return "king"
+        default: return "empty"
         }
     }
 }
@@ -170,6 +202,7 @@ struct HnefataflBoardView: View {
 // MARK: - 14. Royal Game of Ur (20-Square Mesopotamian Race)
 struct RoyalGameOfUrBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     private let layout: [[Int?]] = [
         [4, 3, 2, 1, nil, nil, 14, 13],
@@ -179,7 +212,15 @@ struct RoyalGameOfUrBoardView: View {
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let cellSize: CGFloat = Wave2Palette.isPad ? 56 : 36
+        let cellSize = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 8,
+            rows: 3,
+            columnSpacing: 4,
+            rowSpacing: 4,
+            verticalInset: 120,
+            maximumCellSize: 76
+        )
         let roll = session.snapshot.lastDice.first ?? 0
         let needsRoll = (session.snapshot.extraData["needsRoll"] ?? 1) == 1
         let legal = RoomRulesEngine.legalTargets(in: session.snapshot, from: nil)
@@ -197,7 +238,10 @@ struct RoyalGameOfUrBoardView: View {
             if !needsRoll {
                 Text("Tetrahedral Dice Roll: \(roll)")
                     .font(.headline)
-                    .foregroundStyle(Wave2Palette.gold)
+                    .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
             }
 
             VStack(spacing: 4) {
@@ -226,10 +270,10 @@ struct RoyalGameOfUrBoardView: View {
                                 } label: {
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 8)
-                                            .fill(isRosette ? Wave2Palette.gold.opacity(0.28) : Wave2Palette.woodMid.opacity(0.85))
+                                            .fill(isRosette ? session.boardTheme.primaryTrim.opacity(0.55) : session.boardTheme.lightCell)
                                             .overlay(
                                                 RoundedRectangle(cornerRadius: 8)
-                                                    .stroke(isClickable ? Color.green : Wave2Palette.gold.opacity(0.45), lineWidth: isClickable ? 2.5 : 1)
+                                                    .stroke(isClickable ? Color.green : session.boardTheme.primaryTrim.opacity(0.7), lineWidth: isClickable ? 2.5 : 1)
                                             )
 
                                         if isRosette {
@@ -242,7 +286,7 @@ struct RoyalGameOfUrBoardView: View {
                                         } else {
                                             Text("\(step)")
                                                 .font(.caption2.monospacedDigit())
-                                                .foregroundStyle(.white.opacity(0.35))
+                                                .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme).opacity(0.72))
                                         }
 
                                         if let occ = occupantToken?.seat {
@@ -252,6 +296,8 @@ struct RoyalGameOfUrBoardView: View {
                                     .frame(width: cellSize, height: cellSize)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel("Track square \(step), \(occupantToken.map { "Seat \($0.seat + 1) piece" } ?? "empty")")
+                                .accessibilityValue(isClickable ? "Legal move" : "")
                             } else {
                                 Color.clear.frame(width: cellSize, height: cellSize)
                             }
@@ -259,10 +305,9 @@ struct RoyalGameOfUrBoardView: View {
                     }
                 }
             }
-            .padding(10)
-            .background(Wave2Palette.feltDark, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Wave2Palette.gold.opacity(0.55), lineWidth: 1.5))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     @ViewBuilder
@@ -293,6 +338,7 @@ struct RoyalGameOfUrBoardView: View {
 // MARK: - 15. Senet (3x10 Egyptian Passing Race)
 struct SenetBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     private func squareFor(row: Int, col: Int) -> Int {
         switch row {
@@ -304,7 +350,15 @@ struct SenetBoardView: View {
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let cellSize: CGFloat = Wave2Palette.isPad ? 50 : 31
+        let cellSize = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 10,
+            rows: 3,
+            columnSpacing: 4,
+            rowSpacing: 4,
+            verticalInset: 78,
+            maximumCellSize: 64
+        )
         let roll = session.snapshot.lastDice.first ?? 0
         let needsRoll = (session.snapshot.extraData["needsRoll"] ?? 1) == 1
         let legal = RoomRulesEngine.legalTargets(in: session.snapshot, from: nil)
@@ -319,11 +373,17 @@ struct SenetBoardView: View {
                     .foregroundStyle(.cyan)
             }
             .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             if !needsRoll {
                 Text("Throw-Sticks Roll: \(roll)")
                     .font(.headline)
-                    .foregroundStyle(Wave2Palette.gold)
+                    .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
             }
 
             VStack(spacing: 4) {
@@ -353,22 +413,22 @@ struct SenetBoardView: View {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 6)
                                         .fill(
-                                            sq == RoomBoardLayouts.senetWater ? Color.blue.opacity(0.38) :
-                                            (sq >= 26 ? Wave2Palette.gold.opacity(0.24) : Wave2Palette.woodMid.opacity(0.85))
+                                            sq == RoomBoardLayouts.senetWater ? session.boardTheme.primaryTrim.opacity(0.55) :
+                                            (sq >= 26 ? session.boardTheme.primaryTrim.opacity(0.38) : Wave2Palette.cellColor(theme: session.boardTheme, row: r, column: c))
                                         )
                                         .overlay(
                                             RoundedRectangle(cornerRadius: 6)
-                                                .stroke(isClickable ? Color.green : Wave2Palette.gold.opacity(0.45), lineWidth: isClickable ? 2.5 : 1)
+                                                .stroke(isClickable ? Color.green : session.boardTheme.primaryTrim.opacity(0.7), lineWidth: isClickable ? 2.5 : 1)
                                         )
 
                                     if let glyph {
                                         Text(glyph)
                                             .font(.caption.bold())
-                                            .foregroundStyle(Wave2Palette.gold)
+                                            .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme))
                                     } else {
                                         Text("\(sq)")
-                                            .font(.system(size: 9).monospacedDigit())
-                                            .foregroundStyle(.white.opacity(0.35))
+                                            .font(.system(size: max(9, cellSize * 0.18)).monospacedDigit())
+                                            .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme).opacity(0.72))
                                     }
 
                                     if let occSeat = occToken?.seat {
@@ -378,24 +438,33 @@ struct SenetBoardView: View {
                                 .frame(width: cellSize, height: cellSize)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Square \(sq), \(occToken.map { "Seat \($0.seat + 1) piece" } ?? "empty")")
+                            .accessibilityValue(isClickable ? "Legal move" : "")
                         }
                     }
                 }
             }
-            .padding(10)
-            .background(Wave2Palette.feltDark, in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Wave2Palette.gold.opacity(0.5), lineWidth: 1.5))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 // MARK: - 16. Fanorona (9x5 Intersecting Line Board)
 struct FanoronaBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let step: CGFloat = Wave2Palette.isPad ? 52 : 35
+        let step = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 9,
+            rows: 5,
+            verticalInset: 40,
+            maximumCellSize: 80
+        )
+        let pad = step * 0.5
         let width = step * 8
         let height = step * 4
 
@@ -407,14 +476,12 @@ struct FanoronaBoardView: View {
                     .foregroundStyle(.gray)
             }
             .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             ZStack {
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(Wave2Palette.woodDark)
-                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(Wave2Palette.gold.opacity(0.55), lineWidth: 2))
-
                 Canvas { ctx, _ in
-                    let pad: CGFloat = 22
                     var path = Path()
                     for r in 0..<5 {
                         let y = pad + CGFloat(r) * step
@@ -439,7 +506,7 @@ struct FanoronaBoardView: View {
                             }
                         }
                     }
-                    ctx.stroke(path, with: .color(Wave2Palette.gold.opacity(0.55)), lineWidth: 1.5)
+                    ctx.stroke(path, with: .color(session.boardTheme.markingColor(isDark: false, highContrast: false)), lineWidth: 1.5)
                 }
 
                 ForEach(0..<45, id: \.self) { idx in
@@ -461,30 +528,41 @@ struct FanoronaBoardView: View {
                                 Wave2Token(seat: val, size: step * 0.68, theme: session.boardTheme, isSelected: isSelected)
                             } else {
                                 Circle()
-                                    .fill(Wave2Palette.gold.opacity(0.4))
-                                    .frame(width: 6, height: 6)
+                                    .fill(session.boardTheme.primaryTrim.opacity(0.75))
+                                    .frame(width: max(5, step * 0.12), height: max(5, step * 0.12))
                             }
                         }
                         .frame(width: step * 0.85, height: step * 0.85)
                     }
                     .buttonStyle(.plain)
-                    .position(x: 22 + CGFloat(c) * step, y: 22 + CGFloat(r) * step)
+                    .position(x: pad + CGFloat(c) * step, y: pad + CGFloat(r) * step)
+                    .accessibilityLabel("Row \(r + 1), column \(c + 1), \(val < 0 ? "empty" : (val == 0 ? "White piece" : "Black piece"))")
+                    .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : ""))
                 }
             }
-            .frame(width: width + 44, height: height + 44)
+            .frame(width: width + pad * 2, height: height + pad * 2)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 // MARK: - 17. Surakarta (6x6 Corner Loop Board)
 struct SurakartaBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let step: CGFloat = Wave2Palette.isPad ? 52 : 36
+        let step = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 7,
+            rows: 7,
+            verticalInset: 42,
+            maximumCellSize: 76
+        )
         let gridSize = step * 5
-        let pad: CGFloat = Wave2Palette.isPad ? 48 : 34
+        let pad = step
 
         VStack(spacing: 10) {
             HStack(spacing: 18) {
@@ -494,12 +572,11 @@ struct SurakartaBoardView: View {
                     .foregroundStyle(.red)
             }
             .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             ZStack {
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(Wave2Palette.feltDark)
-                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(Wave2Palette.gold.opacity(0.55), lineWidth: 2))
-
                 Canvas { ctx, _ in
                     var grid = Path()
                     for i in 0..<6 {
@@ -509,7 +586,7 @@ struct SurakartaBoardView: View {
                         grid.move(to: CGPoint(x: offset, y: pad))
                         grid.addLine(to: CGPoint(x: offset, y: pad + gridSize))
                     }
-                    ctx.stroke(grid, with: .color(.white.opacity(0.35)), lineWidth: 1.5)
+                    ctx.stroke(grid, with: .color(session.boardTheme.markingColor(isDark: false, highContrast: false)), lineWidth: 1.5)
 
                     var loops = Path()
                     let corners: [(CGPoint, Angle, Angle)] = [
@@ -522,7 +599,7 @@ struct SurakartaBoardView: View {
                         loops.addArc(center: center, radius: step, startAngle: start, endAngle: end, clockwise: false)
                         loops.addArc(center: center, radius: step * 2, startAngle: start, endAngle: end, clockwise: false)
                     }
-                    ctx.stroke(loops, with: .color(Wave2Palette.gold.opacity(0.7)), lineWidth: 2)
+                    ctx.stroke(loops, with: .color(session.boardTheme.primaryTrim), lineWidth: 2)
                 }
 
                 ForEach(0..<36, id: \.self) { idx in
@@ -545,29 +622,39 @@ struct SurakartaBoardView: View {
                                 Wave2Token(seat: val, size: step * 0.66, theme: session.boardTheme, isSelected: isSelected)
                             } else {
                                 Circle()
-                                    .fill(Color.white.opacity(0.3))
-                                    .frame(width: 6, height: 6)
+                                    .fill(session.boardTheme.primaryTrim.opacity(0.8))
+                                    .frame(width: max(5, step * 0.12), height: max(5, step * 0.12))
                             }
                         }
                         .frame(width: step * 0.85, height: step * 0.85)
                     }
                     .buttonStyle(.plain)
                     .position(x: pad + CGFloat(c) * step, y: pad + CGFloat(r) * step)
+                    .accessibilityLabel("Row \(r + 1), column \(c + 1), \(val < 0 ? "empty" : "Seat \(val + 1) piece")")
+                    .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal destination" : ""))
                 }
             }
             .frame(width: gridSize + pad * 2, height: gridSize + pad * 2)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 // MARK: - 18. Konane (8x8 Hawaiian Jump-Only)
 struct KonaneBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let boardSize: CGFloat = Wave2Palette.isPad ? 420 : 304
-        let tile = boardSize / 8
+        let tile = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 8,
+            rows: 8,
+            verticalInset: 42,
+            maximumCellSize: 72
+        )
 
         VStack(spacing: 10) {
             HStack(spacing: 18) {
@@ -577,6 +664,9 @@ struct KonaneBoardView: View {
                     .foregroundStyle(Wave2Palette.gold)
             }
             .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             VStack(spacing: 0) {
                 ForEach(0..<8, id: \.self) { r in
@@ -592,8 +682,8 @@ struct KonaneBoardView: View {
                             } label: {
                                 ZStack {
                                     Rectangle()
-                                        .fill((r + c) % 2 == 0 ? Wave2Palette.woodMid : Wave2Palette.woodDark)
-                                        .overlay(Rectangle().stroke(Color.black.opacity(0.25), lineWidth: 0.5))
+                                        .fill(Wave2Palette.cellColor(theme: session.boardTheme, row: r, column: c))
+                                        .overlay(Rectangle().stroke(session.boardTheme.primaryTrim.opacity(0.35), lineWidth: 0.5))
 
                                     if val >= 0 {
                                         Wave2Token(seat: val, size: tile * 0.72, theme: session.boardTheme, isSelected: isSelected)
@@ -608,30 +698,43 @@ struct KonaneBoardView: View {
                                 .frame(width: tile, height: tile)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Row \(r + 1), column \(c + 1), \(val == 0 ? "Black stone" : (val == 1 ? "White stone" : "empty"))")
+                            .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal jump destination" : ""))
                         }
                     }
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Wave2Palette.gold.opacity(0.6), lineWidth: 2))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 // MARK: - 19. Seega (5x5 Drop + Custodian Capture)
 struct SeegaBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     var body: some View {
         let cells = session.snapshot.boardCells
         let placed = session.snapshot.extraData["placed"] ?? 0
-        let boardSize: CGFloat = Wave2Palette.isPad ? 360 : 280
-        let tile = boardSize / 5
+        let tile = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 5,
+            rows: 5,
+            columnSpacing: 3,
+            rowSpacing: 3,
+            verticalInset: 42,
+            maximumCellSize: 96
+        )
 
         VStack(spacing: 12) {
             Text(placed < 24 ? "Phase 1: Drop (\(placed)/24 placed)" : "Phase 2: Slide & Sandwich")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Wave2Palette.gold)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             VStack(spacing: 3) {
                 ForEach(0..<5, id: \.self) { r in
@@ -648,12 +751,12 @@ struct SeegaBoardView: View {
                             } label: {
                                 ZStack {
                                     RoundedRectangle(cornerRadius: 8)
-                                        .fill(isCenter ? Wave2Palette.gold.opacity(0.25) : Wave2Palette.woodMid.opacity(0.85))
-                                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Wave2Palette.gold.opacity(0.45), lineWidth: 1))
+                                        .fill(isCenter ? session.boardTheme.primaryTrim.opacity(0.48) : Wave2Palette.cellColor(theme: session.boardTheme, row: r, column: c))
+                                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(session.boardTheme.primaryTrim.opacity(0.7), lineWidth: 1))
 
                                     if isCenter && val == -1 {
                                         Image(systemName: "star.fill")
-                                            .foregroundStyle(Wave2Palette.gold.opacity(0.55))
+                                            .foregroundStyle(Wave2Palette.boardTextColor(theme: session.boardTheme))
                                     }
 
                                     if val >= 0 {
@@ -669,26 +772,34 @@ struct SeegaBoardView: View {
                                 .frame(width: tile, height: tile)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Row \(r + 1), column \(c + 1), \(val < 0 ? "empty" : "Seat \(val + 1) piece")")
+                            .accessibilityValue(isSelected ? "Selected" : (isTarget ? "Legal move" : ""))
                         }
                     }
                 }
             }
-            .padding(10)
-            .background(Wave2Palette.feltDark, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Wave2Palette.gold.opacity(0.55), lineWidth: 1.5))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 // MARK: - 20. Go 9x9 (Weiqi)
 struct GoNineBoardView: View {
     @ObservedObject var session: RoomBoardSession
+    @Environment(\.roomBoardAvailableSize) private var availableSize
 
     var body: some View {
         let cells = session.snapshot.boardCells
-        let step: CGFloat = Wave2Palette.isPad ? 46 : 32
+        let step = Wave2BoardSizing.cellSize(
+            in: availableSize,
+            columns: 9,
+            rows: 9,
+            verticalInset: 88,
+            maximumCellSize: 74
+        )
         let gridSize = step * 8
-        let pad: CGFloat = 24
+        let pad = step * 0.5
         let cap0 = session.snapshot.extraData["cap0"] ?? 0
         let cap1 = session.snapshot.extraData["cap1"] ?? 0
         let koCell = session.snapshot.extraData["koCell"] ?? -1
@@ -701,12 +812,11 @@ struct GoNineBoardView: View {
                     .foregroundStyle(Wave2Palette.gold)
             }
             .font(.caption.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(session.boardTheme.boardFelt.opacity(0.88), in: Capsule())
 
             ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(red: 0.78, green: 0.61, blue: 0.35))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Wave2Palette.woodDark, lineWidth: 2))
-
                 Canvas { ctx, _ in
                     var path = Path()
                     for i in 0..<9 {
@@ -716,13 +826,14 @@ struct GoNineBoardView: View {
                         path.move(to: CGPoint(x: offset, y: pad))
                         path.addLine(to: CGPoint(x: offset, y: pad + gridSize))
                     }
-                    ctx.stroke(path, with: .color(.black.opacity(0.75)), lineWidth: 1.2)
+                    ctx.stroke(path, with: .color(session.boardTheme.markingColor(isDark: false, highContrast: false)), lineWidth: 1.2)
 
                     for hoshi in RoomBoardLayouts.goNineHoshi {
                         let r = hoshi / 9
                         let c = hoshi % 9
                         let center = CGPoint(x: pad + CGFloat(c) * step, y: pad + CGFloat(r) * step)
-                        ctx.fill(Path(ellipseIn: CGRect(x: center.x - 3, y: center.y - 3, width: 6, height: 6)), with: .color(.black))
+                        let pointSize = max(4, step * 0.1)
+                        ctx.fill(Path(ellipseIn: CGRect(x: center.x - pointSize / 2, y: center.y - pointSize / 2, width: pointSize, height: pointSize)), with: .color(session.boardTheme.primaryTrim))
                     }
                 }
 
@@ -755,9 +866,12 @@ struct GoNineBoardView: View {
                     }
                     .buttonStyle(.plain)
                     .position(x: pad + CGFloat(c) * step, y: pad + CGFloat(r) * step)
+                    .accessibilityLabel("Row \(r + 1), column \(c + 1), \(val == 0 ? "Black stone" : (val == 1 ? "White stone" : "empty"))")
+                    .accessibilityHint(val < 0 ? "Places a stone here if the move is legal." : "Occupied intersection.")
                 }
             }
             .frame(width: gridSize + pad * 2, height: gridSize + pad * 2)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             if !session.snapshot.isFinished {
                 Button {
@@ -766,9 +880,10 @@ struct GoNineBoardView: View {
                     Label("Pass Turn", systemImage: "forward.end.fill")
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(Wave2Palette.woodMid)
+                .tint(session.boardTheme.primaryTrim)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

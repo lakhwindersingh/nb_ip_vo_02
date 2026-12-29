@@ -501,7 +501,7 @@ public struct RoomBoardRootView: View {
                 .listRowBackground(RoomBoardAdaptiveColors.gameRow(idx, for: colorScheme))
             }
             .listStyle(.plain)
-            .navigationTitle("Boardless Games (12)")
+            .navigationTitle("Boardless Games (\(RoomGameCatalog.allGames.count))")
         }
     }
 }

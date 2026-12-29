@@ -1,6 +1,17 @@
 import SwiftUI
 import RoomBoardKit
 
+struct RoomBoardAvailableSizeKey: EnvironmentKey {
+    static let defaultValue = CGSize(width: 326, height: 326)
+}
+
+extension EnvironmentValues {
+    var roomBoardAvailableSize: CGSize {
+        get { self[RoomBoardAvailableSizeKey.self] }
+        set { self[RoomBoardAvailableSizeKey.self] = newValue }
+    }
+}
+
 public struct RoomBoardCanvasView: View {
     @ObservedObject public var session: RoomBoardSession
     @Environment(\.colorScheme) private var colorScheme
@@ -13,55 +24,62 @@ public struct RoomBoardCanvasView: View {
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         let highContrast = accessibilityContrast == .increased
-        ZStack {
-            boardBackground
-                .overlay(Color.black.opacity(colorScheme == .dark ? 0.16 : 0).allowsHitTesting(false))
-                .overlay {
-                    RadialGradient(
-                        colors: [Color.white.opacity(highContrast ? 0.04 : (colorScheme == .dark ? 0.07 : 0.22)), Color.clear],
-                        center: .topLeading,
-                        startRadius: 10,
-                        endRadius: 420
-                    )
-                    .allowsHitTesting(false)
-                }
-                .clipShape(shape)
-                .overlay {
-                    ZStack {
-                        shape.strokeBorder(
-                            LinearGradient(
-                                colors: [Color.white.opacity(colorScheme == .dark ? 0.42 : 0.72), Color.white.opacity(0.08)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: highContrast ? 2.4 : 1.6
+        GeometryReader { proxy in
+            ZStack {
+                boardBackground
+                    .overlay(Color.black.opacity(colorScheme == .dark ? 0.16 : 0).allowsHitTesting(false))
+                    .overlay {
+                        RadialGradient(
+                            colors: [Color.white.opacity(highContrast ? 0.04 : (colorScheme == .dark ? 0.07 : 0.22)), Color.clear],
+                            center: .topLeading,
+                            startRadius: 10,
+                            endRadius: 420
                         )
-                        shape.strokeBorder(
-                            session.boardTheme.primaryTrim.opacity(highContrast ? 0.95 : 0.65),
-                            lineWidth: highContrast ? 2 : 1.4
-                        )
+                        .allowsHitTesting(false)
                     }
-                    .allowsHitTesting(false)
-                }
-                .background(
-                    shape
-                        .fill(session.boardTheme.frameBackground)
-                        .overlay(shape.strokeBorder(Color.black.opacity(0.35), lineWidth: 1).allowsHitTesting(false))
-                        .offset(y: 4)
-                )
-                .padding(.bottom, 4)
-                .shadow(color: .black.opacity(0.24), radius: 10, x: 0, y: 5)
-
-            boardContent
-                .padding(12)
-                .scaleEffect(session.snapshot.gameID == .chineseCheckers ? 1.0 : CGFloat(session.boardZoom))
-                .simultaneousGesture(
-                    MagnificationGesture()
-                        .onChanged { value in
-                            let clamped = min(max(Double(value), 0.75), 1.45)
-                            session.boardZoom = clamped
+                    .clipShape(shape)
+                    .overlay {
+                        ZStack {
+                            shape.strokeBorder(
+                                LinearGradient(
+                                    colors: [Color.white.opacity(colorScheme == .dark ? 0.42 : 0.72), Color.white.opacity(0.08)],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                ),
+                                lineWidth: highContrast ? 2.4 : 1.6
+                            )
+                            shape.strokeBorder(
+                                session.boardTheme.primaryTrim.opacity(highContrast ? 0.95 : 0.65),
+                                lineWidth: highContrast ? 2 : 1.4
+                            )
                         }
-                )
+                        .allowsHitTesting(false)
+                    }
+                    .background(
+                        shape
+                            .fill(session.boardTheme.frameBackground)
+                            .overlay(shape.strokeBorder(Color.black.opacity(0.35), lineWidth: 1).allowsHitTesting(false))
+                            .offset(y: 4)
+                    )
+                    .padding(.bottom, 4)
+                    .shadow(color: .black.opacity(0.24), radius: 10, x: 0, y: 5)
+
+                boardContent
+                    .environment(
+                        \.roomBoardAvailableSize,
+                        CGSize(width: max(1, proxy.size.width - 24), height: max(1, proxy.size.height - 24))
+                    )
+                    .padding(12)
+                    .scaleEffect(session.snapshot.gameID == .chineseCheckers ? 1.0 : CGFloat(session.boardZoom))
+                    .simultaneousGesture(
+                        MagnificationGesture()
+                            .onChanged { value in
+                                let clamped = min(max(Double(value), 0.75), 1.45)
+                                session.boardZoom = clamped
+                            }
+                    )
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .aspectRatio(session.snapshot.gameID == .mancala ? 2.0 : 1.0, contentMode: .fit)
     }

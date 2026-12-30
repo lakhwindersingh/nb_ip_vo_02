@@ -1,6 +1,26 @@
 import SwiftUI
 import MazeGamesKit
 
+struct MazeStageCompletionSummary: Equatable {
+    let gameName: String
+    let stage: Int
+    let maximumStage: Int
+    let won: Bool
+    let elapsedSeconds: Int
+    let nextStage: Int?
+
+    var title: String {
+        stage >= maximumStage ? "Campaign Complete!" : "Stage \(stage) Complete"
+    }
+
+    var winner: String { won ? "Winner: You" : "Result: Not cleared" }
+
+    var time: String {
+        let seconds = max(0, elapsedSeconds)
+        return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+}
+
 public struct MazeGameRouterView: View {
     public let entry: MazeGameEntry
     public let initialStage: Int
@@ -8,9 +28,9 @@ public struct MazeGameRouterView: View {
 
     @State private var activeStage: Int
     @State private var showLevelBanner = false
-    @State private var bannerTitle = ""
+    @State private var bannerSummary: MazeStageCompletionSummary?
     @State private var bannerPulse = false
-    @State private var bannerID = UUID()
+    @State private var stageTransitionTask: Task<Void, Never>?
 
     public init(entry: MazeGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
         self.entry = entry
@@ -26,27 +46,18 @@ public struct MazeGameRouterView: View {
         ZStack(alignment: .top) {
             gameView
                 .id(activeStage)
+                .allowsHitTesting(!showLevelBanner)
 
-            if showLevelBanner {
-                MazeLevelAdvanceBanner(title: bannerTitle, isPulsing: bannerPulse)
+            if showLevelBanner, let bannerSummary {
+                MazeLevelAdvanceBanner(summary: bannerSummary, isPulsing: bannerPulse)
                     .padding(.top, 12)
                     .zIndex(1)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .allowsHitTesting(false)
-                    .task(id: bannerID) {
-                        withAnimation(.easeInOut(duration: 0.24).repeatCount(6, autoreverses: true)) {
-                            bannerPulse = true
-                        }
-                        try? await Task.sleep(for: .seconds(2))
-                        guard !Task.isCancelled else { return }
-                        withAnimation(.easeOut(duration: 0.2)) {
-                            showLevelBanner = false
-                            bannerPulse = false
-                        }
-                    }
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showLevelBanner)
+        .onDisappear { stageTransitionTask?.cancel() }
     }
 
     @ViewBuilder
@@ -74,47 +85,79 @@ public struct MazeGameRouterView: View {
     private func handleResult(_ completedStage: Int, _ won: Bool, _ elapsedSeconds: Int) {
         let maximumStage = min(100, max(1, entry.maxCampaignLevels))
         let safeCompletedStage = min(maximumStage, max(1, completedStage))
+        guard !won || !showLevelBanner else { return }
         onResult(safeCompletedStage, won, elapsedSeconds)
         guard won else { return }
 
-        if safeCompletedStage < maximumStage {
-            let nextStage = safeCompletedStage + 1
-            activeStage = nextStage
-            presentBanner("Level \(nextStage) Starting")
-        } else {
-            presentBanner("Campaign Complete!")
-        }
-    }
-
-    private func presentBanner(_ title: String) {
-        bannerTitle = title
+        let nextStage = safeCompletedStage < maximumStage ? safeCompletedStage + 1 : nil
+        bannerSummary = MazeStageCompletionSummary(
+            gameName: entry.name,
+            stage: safeCompletedStage,
+            maximumStage: maximumStage,
+            won: won,
+            elapsedSeconds: elapsedSeconds,
+            nextStage: nextStage
+        )
         bannerPulse = false
-        bannerID = UUID()
         withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
             showLevelBanner = true
+        }
+
+        stageTransitionTask?.cancel()
+        stageTransitionTask = Task { @MainActor in
+            withAnimation(.easeInOut(duration: 0.24).repeatCount(6, autoreverses: true)) {
+                bannerPulse = true
+            }
+            do {
+                try await Task.sleep(for: .seconds(2.5))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.2)) {
+                showLevelBanner = false
+                bannerPulse = false
+            }
+            if let nextStage {
+                activeStage = nextStage
+            }
         }
     }
 }
 
 private struct MazeLevelAdvanceBanner: View {
-    let title: String
+    let summary: MazeStageCompletionSummary
     let isPulsing: Bool
 
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "sparkles")
-                .foregroundStyle(MazeDesignTokens.accentGoldBright)
-            Text(title)
-                .font(.headline.weight(.bold))
+        VStack(spacing: 5) {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles")
+                    .foregroundStyle(MazeDesignTokens.accentGoldBright)
+                Text(summary.title)
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(.primary)
+            }
+            Text("\(summary.gameName) · Stage \(summary.stage)/\(summary.maximumStage)")
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
+            Text("\(summary.winner) · Time \(summary.time)")
+                .font(.caption.weight(.medium).monospacedDigit())
+                .foregroundStyle(.secondary)
+            if let nextStage = summary.nextStage {
+                Text("Next: Stage \(nextStage)")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(MazeDesignTokens.accentGoldBright)
+            }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(.regularMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(MazeDesignTokens.accentGoldBright.opacity(0.75), lineWidth: 1))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(MazeDesignTokens.accentGoldBright.opacity(0.75), lineWidth: 1))
         .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
         .scaleEffect(isPulsing ? 1.06 : 1)
         .opacity(isPulsing ? 0.62 : 1)
+        .padding(.horizontal, 18)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
     }

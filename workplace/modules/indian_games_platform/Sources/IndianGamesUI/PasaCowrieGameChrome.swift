@@ -14,6 +14,13 @@ extension EnvironmentValues {
     }
 }
 
+public enum PasaCowriePieceSizing {
+    public static func nodeTokenDiameter(boardSide: CGFloat) -> CGFloat {
+        guard boardSide.isFinite else { return 26 }
+        return min(74, max(26, boardSide * 0.115))
+    }
+}
+
 public struct PasaCowrieGameplayHeader: View {
     public let title: String
     public let startDate: Date

@@ -252,3 +252,10 @@ RoomBoard players adjust board size from the game-specific Rules & Coach “Boar
 - Remove the percentage-size picker from the Play control grid while preserving the current zoom state and pinch-to-zoom interaction.
 - Add accessible theme and percentage-size controls side by side in Rules & Coach; retain the existing board-specific scaling behavior for all games.
 - Run the Boardless package tests, build RoomBoard for iOS Simulator, and check the diff for formatting errors.
+
+### ✓ Step 28: Normalize PasaCowrie piece sizing
+PasaCowrie games use consistent, visually balanced piece sizes where board geometry permits, with intentionally smaller pieces only when required to preserve playable board layout.
+
+- Audit in-game piece rendering in Siru Kattam, Kaooa, and comparable graph, grid, race, and Charkoni board families to identify inconsistent size constants or scaling formulas.
+- Apply shared size guidance or board-relative sizing without changing piece identity, board coordinates, legal interactions, or accessibility targets.
+- Run Indian-games package tests, build PasaCowrie for iOS Simulator, and review the diff for accidental gameplay or asset changes.

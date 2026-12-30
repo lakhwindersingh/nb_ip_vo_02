@@ -8,3 +8,11 @@
 *.env
 /workplace/modules/progressive_maze_games_platform/.build/
 /workplace/modules/crossword_and_word_hunt_platform/.build/
+/workplace/modules/app_clip_experience/.build/
+/workplace/modules/boardless_p2p_tabletop_platform/.swiftpm/
+/workplace/modules/crossword_and_word_hunt_platform/.swiftpm/
+/workplace/modules/indian_card_games_platform/.swiftpm/
+/workplace/modules/indian_games_platform/.swiftpm/
+/workplace/modules/ios_puzzle_platform/.swiftpm/
+/workplace/modules/progressive_maze_games_platform/.swiftpm/
+/workplace/modules/tactile_puzzle_platform/.swiftpm/

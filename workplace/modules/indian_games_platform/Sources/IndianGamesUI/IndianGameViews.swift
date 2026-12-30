@@ -222,7 +222,7 @@ public struct GraphWarBoardView: View {
                     let w = geo.size.width
                     let h = geo.size.height
                     let boardSide = min(w, h)
-                    let pegSize = min(74, max(26, boardSide * 0.115))
+                    let pegSize = PasaCowriePieceSizing.nodeTokenDiameter(boardSide: boardSide)
                     let hitSize = min(96, max(64, boardSide * 0.16))
                     ZStack {
                         Canvas { ctx, size in

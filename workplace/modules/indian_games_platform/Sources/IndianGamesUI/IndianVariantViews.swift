@@ -210,6 +210,8 @@ public struct SiruKattamBoardView: View {
     private var board: some View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
+            let pegSize = PasaCowriePieceSizing.nodeTokenDiameter(boardSide: side)
+            let nodeHitSize = max(56, pegSize + 14)
             ZStack {
                 Canvas { context, size in
                     let line = activeTheme.inlayLineColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
@@ -230,14 +232,14 @@ public struct SiruKattamBoardView: View {
                         ZStack {
                             Circle()
                                 .fill(hintNode == node ? Color.green.opacity(0.28) : (owner == 0 ? activeTheme.inlayLineColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased).opacity(0.18) : .clear))
-                                .frame(width: 56, height: 56)
+                                .frame(width: nodeHitSize, height: nodeHitSize)
                             if owner > 0 {
-                                PasaCowrieTopDownPeg(label: owner == 1 ? "Y" : "A", tint: owner == 1 ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight, size: min(42, side * 0.12))
+                                PasaCowrieTopDownPeg(label: owner == 1 ? "Y" : "A", tint: owner == 1 ? PasaCowrieDesignTokens.accentGold : PasaCowrieDesignTokens.accentBrandLight, size: pegSize)
                             } else if selectedNode == node || hintNode == node {
-                                Circle().strokeBorder(hintNode == node ? Color.green : activeTheme.inlayAccentColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased), lineWidth: 2).frame(width: 42, height: 42)
+                                Circle().strokeBorder(hintNode == node ? Color.green : activeTheme.inlayAccentColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased), lineWidth: 2).frame(width: pegSize, height: pegSize)
                             }
                         }
-                        .frame(width: 56, height: 56)
+                        .frame(width: nodeHitSize, height: nodeHitSize)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -245,7 +247,7 @@ public struct SiruKattamBoardView: View {
                     .accessibilityLabel(owner == 0 ? "Empty intersection \(node + 1)" : "\(owner == 1 ? "Your" : "Opponent") piece at intersection \(node + 1)")
                     .accessibilityValue(hintNode == node ? "Suggested move" : (selectedNode == node ? "Selected" : ""))
                     .accessibilityHint(game.reserves[game.currentPlayer] > 0 ? "Tap to place a piece." : (owner == 1 ? "Select, then tap an adjacent empty intersection." : "Tap an empty intersection to move here."))
-                    .frame(minWidth: 56, minHeight: 56)
+                    .frame(minWidth: nodeHitSize, minHeight: nodeHitSize)
                     .position(nodePoint(node, in: CGSize(width: side, height: side)))
                 }
             }
@@ -411,6 +413,8 @@ public struct PanchKoneSolitaireBoardView: View {
     private var board: some View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
+            let pegSize = PasaCowriePieceSizing.nodeTokenDiameter(boardSide: side)
+            let nodeHitSize = max(56, pegSize + 14)
             ZStack {
                 Canvas { context, size in
                     let line = activeTheme.inlayLineColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased)
@@ -429,14 +433,14 @@ public struct PanchKoneSolitaireBoardView: View {
                         ZStack {
                             Circle()
                                 .fill(hintMove?.to == node ? Color.green.opacity(0.3) : (occupied ? .clear : activeTheme.inlayLineColor(isDark: colorScheme == .dark, highContrast: accessibilityContrast == .increased).opacity(0.18)))
-                                .frame(width: 56, height: 56)
+                                .frame(width: nodeHitSize, height: nodeHitSize)
                             if occupied {
-                                PasaCowrieTopDownPeg(label: "P", tint: PasaCowrieDesignTokens.accentGold, size: min(42, side * 0.12))
+                                PasaCowrieTopDownPeg(label: "P", tint: PasaCowrieDesignTokens.accentGold, size: pegSize)
                             } else if hintMove?.to == node {
-                                Circle().strokeBorder(Color.green, lineWidth: 2.5).frame(width: 42, height: 42)
+                                Circle().strokeBorder(Color.green, lineWidth: 2.5).frame(width: pegSize, height: pegSize)
                             }
                         }
-                        .frame(width: 56, height: 56)
+                        .frame(width: nodeHitSize, height: nodeHitSize)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -444,7 +448,7 @@ public struct PanchKoneSolitaireBoardView: View {
                     .accessibilityLabel(occupied ? "Peg at star point \(node + 1)" : "Empty star point \(node + 1)")
                     .accessibilityValue(hintMove?.to == node ? "Suggested destination" : (selectedNode == node ? "Selected" : ""))
                     .accessibilityHint(occupied ? "Select this peg, then tap a legal jump destination." : "Tap here after selecting a peg that can jump to this point.")
-                    .frame(minWidth: 56, minHeight: 56)
+                    .frame(minWidth: nodeHitSize, minHeight: nodeHitSize)
                     .position(nodePoint(node, in: CGSize(width: side, height: side)))
                 }
             }

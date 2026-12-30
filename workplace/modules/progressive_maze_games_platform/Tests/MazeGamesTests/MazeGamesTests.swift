@@ -84,6 +84,34 @@ struct MazeGamesTests {
         #expect(reloaded.currentStage(gameID: "camera_shift", difficulty: .intermediate) == 1)
     }
 
+    @Test("Stage completion summary reports winner, stage, and elapsed time")
+    func stageCompletionSummary() {
+        let nextLevel = MazeStageCompletionSummary(
+            gameName: "Hyperbolic Maze",
+            stage: 4,
+            maximumStage: 20,
+            won: true,
+            elapsedSeconds: 90,
+            nextStage: 5
+        )
+        #expect(nextLevel.title == "Stage 4 Complete")
+        #expect(nextLevel.winner == "Winner: You")
+        #expect(nextLevel.time == "1:30")
+        #expect(nextLevel.nextStage == 5)
+
+        let finalLevel = MazeStageCompletionSummary(
+            gameName: "Hyperbolic Maze",
+            stage: 20,
+            maximumStage: 20,
+            won: true,
+            elapsedSeconds: -2,
+            nextStage: nil
+        )
+        #expect(finalLevel.title == "Campaign Complete!")
+        #expect(finalLevel.time == "0:00")
+        #expect(finalLevel.nextStage == nil)
+    }
+
     @Test("Maze statistics saturate counters instead of overflowing")
     func mazeStatsCounterOverflow() {
         var stats = MazeStatsStore()

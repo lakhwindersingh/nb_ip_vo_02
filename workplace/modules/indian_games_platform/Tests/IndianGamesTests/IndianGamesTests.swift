@@ -49,6 +49,18 @@ import Testing
     }
 }
 
+@Test func nodePieceSizingScalesAcrossBoardWidths() {
+    let compact = PasaCowriePieceSizing.nodeTokenDiameter(boardSide: 280)
+    let regular = PasaCowriePieceSizing.nodeTokenDiameter(boardSide: 360)
+    let large = PasaCowriePieceSizing.nodeTokenDiameter(boardSide: 640)
+
+    #expect(abs(compact - 32.2) < 0.01)
+    #expect(abs(regular - 41.4) < 0.01)
+    #expect(large > regular)
+    #expect(PasaCowriePieceSizing.nodeTokenDiameter(boardSide: 800) == 74)
+    #expect(PasaCowriePieceSizing.nodeTokenDiameter(boardSide: .nan) == 26)
+}
+
 @Test func charkoniBoardHasFourThreeByEightArmsAndUniqueTrackCells() {
     #expect(CharkoniBoardGeometry.dimension == 19)
     #expect(CharkoniBoardGeometry.cells.count == 105)

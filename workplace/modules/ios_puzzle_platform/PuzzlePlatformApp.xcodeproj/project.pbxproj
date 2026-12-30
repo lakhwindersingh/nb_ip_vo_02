@@ -22,6 +22,7 @@
 		A20000040000000000000001 /* App/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = "<group>"; };
 		A20000050000000000000001 /* App/Udokus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App/Udokus.entitlements; sourceTree = "<group>"; };
 		AC297F7930E0B20400C76FA3 /* GameCenterResources.gamekit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = GameCenterResources.gamekit; sourceTree = "<group>"; };
+		D20000050000000000000001 /* App/UdokusApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App/UdokusApp.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,6 +45,7 @@
 				A20000020000000000000001 /* App/Info.plist */,
 				A20000040000000000000001 /* App/Assets.xcassets */,
 				A20000050000000000000001 /* App/Udokus.entitlements */,
+				D20000050000000000000001 /* App/UdokusApp.entitlements */,
 				A50000020000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -68,6 +70,8 @@
 				A80000020000000000000001 /* Resources */,
 			);
 			buildRules = (
+			);
+			dependencies = (
 			);
 			name = PuzzlePlatformApp;
 			packageProductDependencies = (
@@ -219,8 +223,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_ENTITLEMENTS = App/Udokus.entitlements;
-				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_ENTITLEMENTS = App/UdokusApp.entitlements;
 				DEVELOPMENT_TEAM = 9NNYVAWRJ7;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
@@ -237,8 +240,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_ENTITLEMENTS = App/Udokus.entitlements;
-				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_ENTITLEMENTS = App/UdokusApp.entitlements;
 				DEVELOPMENT_TEAM = 9NNYVAWRJ7;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;

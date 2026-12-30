@@ -277,12 +277,11 @@ struct LexiconMainTabView: View {
                             Button {
                                 access.launch(entry)
                             } label: {
-                                let currentStage = min(entry.maxStages, max(1, access.stats.byGame[entry.id]?.highestStage ?? 1))
                                 LexiconCatalogRow(
                                     entry: entry,
                                     largePrint: largePrint,
                                     isLocked: entry.tier == .paid && access.effectiveEntitlement == .free,
-                                    stageSummary: "Stage \(currentStage)/\(entry.maxStages) • \(access.selectedDifficulty.displayName)"
+                                    stageSummary: stageSummary(for: entry)
                                 )
                             }
                             .buttonStyle(.plain)
@@ -296,6 +295,12 @@ struct LexiconMainTabView: View {
             }
             .navigationTitle("LexiconForge")
         }
+    }
+
+    private func stageSummary(for entry: LexiconGameEntry) -> String {
+        let rawStage: Int = access.stats.byGame[entry.id]?.highestStage ?? 1
+        let clamped: Int = min(entry.maxStages, max(1, rawStage))
+        return "Stage \(clamped)/\(entry.maxStages) • \(access.selectedDifficulty.rawValue)"
     }
 
     private var dailyWidgetPreviewTab: some View {

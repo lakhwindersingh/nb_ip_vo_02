@@ -169,6 +169,16 @@ struct KnotasDiscoverView: View {
             VStack(spacing: 8) {
                 KnotasTabBanner(title: "Knotas", subtitle: "20 Tactile & Mechanical Puzzles • by Neutron Binary")
 
+                if access.entitlement == .free {
+                    let freeCount = catalog.entries.filter { $0.tier == .free }.count
+                    Text("Free Tier • \(freeCount) of \(catalog.entries.count) Free Games Available")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.green)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                        .background(Color.green.opacity(0.12), in: Capsule())
+                }
+
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         Button("All (20)") { selectedCategory = nil }
@@ -207,6 +217,10 @@ struct KnotasDiscoverView: View {
                                         .clipShape(Capsule())
                                 }
                                 Text(entry.description).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                let solvedCount = access.stats.history.filter { $0.puzzleID == entry.id && $0.won }.count
+                                Text("Level: \(access.selectedDifficulty.displayName) • \(solvedCount) Won")
+                                    .font(.caption2.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(KnotasDesignTokens.accentBrandLight)
                             }
                         }
                         .modifier(KnotasStripedCardChrome(index: idx))

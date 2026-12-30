@@ -347,6 +347,16 @@ struct DiscoverPuzzlesView: View {
             VStack(spacing: 10) {
                 DokusTabBanner(title: "Udokus", subtitle: "No-Guessing Logic • by Neutron Binary")
 
+                if access.entitlement == .free {
+                    let freeCount = results.filter { $0.puzzle.tier == .free }.count
+                    Text("Free Tier • \(freeCount) of \(results.count) Free Games Available")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.green)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                        .background(Color.green.opacity(0.12), in: Capsule())
+                }
+
                 List(results, id: \.puzzle.id) { item in
                     Button {
                         access.launchGame(item.puzzle)
@@ -862,6 +872,7 @@ struct PlayerHistoryView: View {
 }
 
 struct DokusGameCatalogCard: View {
+    @EnvironmentObject private var access: AppAccessState
     let title: String
     let subtitle: String?
     let entry: PuzzleEntry
@@ -917,7 +928,7 @@ struct DokusGameCatalogCard: View {
                 TierAndQuotaBadge(entry: entry)
 
                 if let pace = entry.paces.first {
-                    Label(pace.displayName, systemImage: "speedometer")
+                    Label("\(pace.displayName) • Level: \(access.selectedDifficulty.displayName)", systemImage: "speedometer")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
                 }

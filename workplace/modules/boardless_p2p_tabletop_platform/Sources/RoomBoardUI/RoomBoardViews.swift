@@ -459,6 +459,13 @@ public struct RoomBoardRootView: View {
                                 .font(.system(.subheadline, design: .rounded))
                                 .foregroundStyle(.secondary)
                             HStack(spacing: 6) {
+                                Text("FREE")
+                                    .font(.system(.caption2, design: .rounded).weight(.bold))
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Color.green.opacity(0.15))
+                                    .foregroundStyle(.green)
+                                    .clipShape(Capsule())
                                 Text("\(meta.minPlayers)–\(meta.maxPlayers)P")
                                     .font(.system(.caption2, design: .rounded).weight(.semibold))
                                     .padding(.horizontal, 6)
@@ -936,7 +943,7 @@ public struct RoomBoardPrivacyView: View {
                 .frame(height: 32)
                 .opacity(0.85)
 
-            Text("© 2026 Neutron Binary. All rights reserved.")
+            Text("© 2027 Neutron Binary. All rights reserved.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 

@@ -163,6 +163,16 @@ struct PasaCowrieDiscoverView: View {
             VStack(spacing: 8) {
                 PasaCowrieTabBanner(title: "PasaCowrie", subtitle: "18 Indian Board & War Games • by Neutron Binary")
 
+                if access.entitlement == .free {
+                    let freeCount = catalog.entries.filter { $0.tier == .free }.count
+                    Text("Free Tier • \(freeCount) of \(catalog.entries.count) Free Games Available")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.green)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                        .background(Color.green.opacity(0.12), in: Capsule())
+                }
+
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         Button("All (18)") { selectedCategory = nil }
@@ -199,6 +209,10 @@ struct PasaCowrieDiscoverView: View {
                                         .clipShape(Capsule())
                                 }
                                 Text(entry.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                let stage = IndianGameCampaignProgress.load().currentStage(gameID: entry.id, difficulty: access.selectedDifficulty)
+                                Text("Stage \(stage)/\(IndianGameCampaignProgress.maximumStage) • \(access.selectedDifficulty.displayName)")
+                                    .font(.caption2.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
                             }
                         }
                         .modifier(PasaCowrieStripedCardChrome(index: idx))

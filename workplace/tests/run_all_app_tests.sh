@@ -37,4 +37,11 @@ if [ "${FAILED}" -ne 0 ]; then
   exit 1
 fi
 
+if command -v swiftlint >/dev/null 2>&1 && [ -f "${ROOT_DIR}/.swiftlint.yml" ]; then
+  echo "🧹 Running SwiftLint auto-fix & strict lint across all ${#APPS[@]} app modules..."
+  swiftlint --fix --quiet --config "${ROOT_DIR}/.swiftlint.yml" "${ROOT_DIR}/workplace/modules"
+  swiftlint lint --strict --quiet --config "${ROOT_DIR}/.swiftlint.yml" "${ROOT_DIR}/workplace/modules"
+  echo "✅ SwiftLint passed (0 violations)."
+fi
+
 echo "🎉 All ${#APPS[@]} app test suites passed!"

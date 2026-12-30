@@ -206,6 +206,17 @@ struct MazeShiftMainTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    if access.entitlement == .free {
+                        let freeCount = MazeCatalog.shared.allGames.filter { $0.tier == .free }.count
+                        Text("Free Tier • \(freeCount) of \(MazeCatalog.shared.allGames.count) Free Games Available")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.green)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(Color.green.opacity(0.12), in: Capsule())
+                            .padding(.horizontal)
+                    }
+
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             pillarChip(nil, title: "All 20")

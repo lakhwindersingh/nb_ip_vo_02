@@ -152,6 +152,12 @@ struct ChakraPatraHomeView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Indian Card Traditions & Games").font(.headline.bold())
                                 Text("20 games: Ganjifa heritage, Court Piece, Mendikot, Teen Patti & Paplu").font(.caption).foregroundStyle(.secondary)
+                                if !access.isPro {
+                                    let freeCount = catalog.entries.filter { $0.tier == .free }.count
+                                    Text("Free Tier • \(freeCount) of \(catalog.entries.count) Free Games Available")
+                                        .font(.caption2.weight(.semibold))
+                                        .foregroundStyle(.green)
+                                }
                             }
                             Spacer()
                             NavigationLink {
@@ -177,6 +183,10 @@ struct ChakraPatraHomeView: View {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
                                             Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                            let wonCount = access.stats.history.filter { $0.puzzleID == entry.id && $0.won }.count
+                                            Text("Level: \(access.selectedDifficulty.displayName) • \(wonCount) Won")
+                                                .font(.caption2.weight(.semibold).monospacedDigit())
+                                                .foregroundStyle(ChakraPatraDesignTokens.accentBrandLight)
                                         }
                                         Spacer()
                                         ChakraPatraTierBadge(entry: entry)

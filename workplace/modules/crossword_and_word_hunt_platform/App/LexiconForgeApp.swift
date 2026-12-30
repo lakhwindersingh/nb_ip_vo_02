@@ -184,6 +184,17 @@ struct LexiconMainTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    if access.effectiveEntitlement == .free {
+                        let freeCount = WordGameCatalog.shared.allGames.filter { $0.tier == .free }.count
+                        Text("Free Tier • \(freeCount) of \(WordGameCatalog.shared.allGames.count) Free Games Available")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.green)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(Color.green.opacity(0.12), in: Capsule())
+                            .padding(.horizontal)
+                    }
+
                     HStack(spacing: 10) {
                         Menu {
                             ForEach(LexiconTopicPack.allCases) { t in
@@ -266,10 +277,12 @@ struct LexiconMainTabView: View {
                             Button {
                                 access.launch(entry)
                             } label: {
+                                let currentStage = min(entry.maxStages, max(1, access.stats.byGame[entry.id]?.highestStage ?? 1))
                                 LexiconCatalogRow(
                                     entry: entry,
                                     largePrint: largePrint,
-                                    isLocked: entry.tier == .paid && access.effectiveEntitlement == .free
+                                    isLocked: entry.tier == .paid && access.effectiveEntitlement == .free,
+                                    stageSummary: "Stage \(currentStage)/\(entry.maxStages) • \(access.selectedDifficulty.displayName)"
                                 )
                             }
                             .buttonStyle(.plain)
@@ -390,6 +403,7 @@ private struct LexiconCatalogRow: View {
     let entry: LexiconGameEntry
     let largePrint: Bool
     let isLocked: Bool
+    let stageSummary: String
 
     private var tierColor: Color {
         entry.tier == .paid ? LexiconDesignTokens.accentGold : LexiconDesignTokens.accentEmerald
@@ -420,13 +434,19 @@ private struct LexiconCatalogRow: View {
                     .lineLimit(largePrint ? nil : 2)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Label(entry.tier == .paid ? "PRO" : "FREE", systemImage: tierSymbol)
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(tierColor)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(tierColor.opacity(0.12))
-                    .clipShape(Capsule())
+                HStack(spacing: 6) {
+                    Label(entry.tier == .paid ? "PRO" : "FREE", systemImage: tierSymbol)
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(tierColor)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(tierColor.opacity(0.12))
+                        .clipShape(Capsule())
+
+                    Text(stageSummary)
+                        .font(.caption2.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
 
                 Text(entry.tagline)
                     .font(largePrint ? .subheadline : .caption)

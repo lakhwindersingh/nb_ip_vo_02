@@ -184,7 +184,7 @@ public struct KnotasPrivacyAndDisclaimersView: View {
                 .frame(height: 28)
                 .opacity(0.85)
 
-            Text("© 2026 Neutron Binary. All rights reserved.")
+            Text("© 2027 Neutron Binary. All rights reserved.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 

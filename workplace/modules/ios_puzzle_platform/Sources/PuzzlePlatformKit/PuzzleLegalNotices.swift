@@ -2,8 +2,7 @@ import Foundation
 
 public enum PuzzleLegalCategory: String, CaseIterable, Identifiable, Sendable {
     case privacy = "Privacy Policy"
-    case disclaimers = "Legal & Logic Solvers"
-    case compliance = "Accessibility & Standards"
+    case disclaimers = "Disclaimers & Accessibility"
 
     public var id: String { rawValue }
 }
@@ -39,120 +38,125 @@ public struct PuzzleLegalRegistry: Sendable {
     public let appVersion: String = "2.1.0"
     public let effectiveDate: String = "December 2026"
     public let organizationName: String = "Neutron Binary"
-    public let platformPolicy: String = "Clean-Room Quality & Standards Policy"
+    public let platformPolicy: String = "Puzzle Quality & Privacy Notice"
 
     public let sections: [PuzzleLegalSection] = [
         // MARK: - Privacy Policy
         PuzzleLegalSection(
-            id: "privacy_on_device",
-            title: "100% On-Device Processing & Zero Telemetry",
+            id: "privacy_local_progress",
+            title: "Local Data & Puzzle Progress",
             category: .privacy,
             iconName: "lock.shield.fill",
-            summary: "All constraint-satisfaction solvers, Sudoku generators, and Nonogram boards execute strictly on your device without transmitting data to external servers.",
+            summary: "Player progress is stored in the app on this device; the app does not provide an account or cross-device progress sync.",
             details: [
-                "Zero Server Telemetry: The puzzle platform maintains no remote tracking servers, analytics beacons, or telemetry collectors. All 18 puzzle modes run locally.",
-                "Offline-First Architecture: Laser Grid, Pipe Connect, Color Flood, Kakuro, Hashi, and Sliding Blocks function completely without an internet connection.",
-                "No Crash Log Exfiltration: Session logs and diagnostic crash reports remain strictly on-device and are never uploaded to remote tracking endpoints.",
-                "No Advertising Identifiers: We do not access IDFA, advertiser IDs, MAC addresses, or persistent device fingerprints."
+                "If you set a player display name, it is saved with local progress. Match history may include the puzzle name, difficulty, result, elapsed time, and date; up to 100 recent matches are retained by the app.",
+                "Progress is kept in the app's local storage. Device backup and restore are controlled by Apple and your device settings.",
+                "Many puzzle modes run locally. Internet access is needed for Apple App Store transactions and when you choose to visit an external puzzle website."
             ]
         ),
         PuzzleLegalSection(
-            id: "privacy_siri_shortcuts",
-            title: "Siri Intents & App Shortcuts Privacy",
+            id: "privacy_app_services",
+            title: "App Services & Diagnostics",
             category: .privacy,
-            iconName: "sparkles",
-            summary: "Siri Intents and CoreSpotlight puzzle indexing execute strictly on-device without cloud assistant logging.",
+            iconName: "iphone",
+            summary: "Udokus has no Neutron Binary account service or gameplay server; Apple platform services remain subject to Apple's privacy terms and your settings.",
             details: [
-                "On-Device App Intents: Launching puzzles via Siri voice commands or Shortcuts runs purely through iOS on-device intent handling.",
-                "CoreSpotlight Indexing: Daily puzzle titles and search keywords are indexed directly on your local device index.",
-                "Haptic & Voice Feedback: Audio chimes and CoreHaptics confirmations operate locally with zero streaming."
+                "The app does not send puzzle history to a Neutron Binary gameplay server. The current app code does not include an analytics or advertising service.",
+                "Apple may process purchase information and system diagnostics under Apple's policies and the choices you make in iOS settings. Udokus does not control Apple's system-level collection.",
+                "The app does not ask you to create an online account or provide contact details to play locally bundled puzzles."
             ]
         ),
         PuzzleLegalSection(
-            id: "privacy_family_coppa",
-            title: "Family & Senior Safety (COPPA & GDPR-K)",
-            category: .privacy,
-            iconName: "figure.2.and.child.holdinghands",
-            summary: "The puzzle platform adheres to the highest possible family safety standards, upholding full COPPA and GDPR-K compliance with zero data collection.",
-            details: [
-                "No Personal Information Collected: We do not request, collect, or store names, email addresses, phone numbers, or user contacts.",
-                "Zero Targeted Ads: Completely free from advertising SDKs, tracking pixels, or cross-app profiling.",
-                "Safe Mathematical Logic: Designed for students, parents, and seniors to enjoy logic and numeric puzzles safely."
-            ]
-        ),
-        PuzzleLegalSection(
-            id: "privacy_storekit",
-            title: "StoreKit & In-App Purchases Privacy",
+            id: "privacy_purchases",
+            title: "Apple App Store Purchases",
             category: .privacy,
             iconName: "creditcard.fill",
-            summary: "All transactions for Pro tier entitlements are handled securely by Apple StoreKit. We never receive or store your financial information.",
+            summary: "Apple processes in-app purchases; Udokus uses StoreKit entitlement information to enable purchased features.",
             details: [
-                "Apple Financial Handling: Purchases, renewals, and restorations are handled exclusively by Apple using your Apple Account.",
-                "No Financial Record Retention: We only inspect encrypted cryptographic receipts provided by StoreKit to verify entitlement tiers (.free or .pro).",
-                "Family Sharing: Where supported by your Apple Account, Pro entitlements respect Family Sharing without account creation."
+                "Payment methods, billing details, refunds, and purchase history are handled by Apple under the terms for your Apple Account.",
+                "The app receives StoreKit transaction and entitlement status needed to determine whether Pro features are available; it does not receive your payment card details.",
+                "Purchase availability, renewal, and restoration depend on the product and Apple's current App Store terms."
+            ]
+        ),
+        PuzzleLegalSection(
+            id: "privacy_external_sites",
+            title: "External Puzzle Websites",
+            category: .privacy,
+            iconName: "safari.fill",
+            summary: "Some puzzle entries link to third-party websites that are not operated by Neutron Binary.",
+            details: [
+                "If you open an external site, that service may collect or process information under its own privacy policy and terms.",
+                "Review the destination's privacy information before using it. Neutron Binary does not control third-party sites, their content, or their data practices."
+            ]
+        ),
+        PuzzleLegalSection(
+            id: "privacy_children",
+            title: "Children & Family Use",
+            category: .privacy,
+            iconName: "figure.2.and.child.holdinghands",
+            summary: "The app does not require an online profile, but local player names and progress can be stored on the device.",
+            details: [
+                "This notice describes the app's current features; it is not a statement of COPPA, GDPR-K, or other regulatory certification.",
+                "Parents and guardians should supervise children's use of external websites and any App Store purchases."
             ]
         ),
 
         // MARK: - Legal & Logic Solvers Disclaimers
         PuzzleLegalSection(
-            id: "disclaimer_clean_room",
-            title: "Clean-Room Mathematical Logic & Non-Affiliation",
+            id: "disclaimer_independent_app",
+            title: "Independent App & Third-Party Names",
             category: .disclaimers,
             iconName: "checkmark.seal.fill",
-            summary: "All 18 games implement classic public-domain mathematical logic and grid puzzle formats with original clean-room code by Neutron Binary.",
+            summary: "Udokus is independently developed by Neutron Binary and is not endorsed by third-party puzzle publishers or websites.",
             details: [
-                "Public Domain Logic: Sudoku, Nonogram, Kakuro, Hashi, and Sliding Block puzzles follow well-established mathematical conventions.",
-                "Independent Software: Algorithms for laser reflection, pipe flow, and flood fill were written cleanly from first principles.",
-                "Trademark Disclaimers: The platform is NOT affiliated with, sponsored by, or endorsed by Nikoli, Conceptis, or any commercial puzzle syndicate."
+                "Puzzle titles and third-party names are used to identify game formats or link destinations. Trademarks and service marks belong to their respective owners.",
+                "Unless a specific relationship is stated, references to a publisher or website do not imply sponsorship, affiliation, or endorsement."
             ]
         ),
         PuzzleLegalSection(
-            id: "disclaimer_unique_solution",
-            title: "Algorithmic Uniqueness & Fair Solvability",
+            id: "disclaimer_puzzle_limits",
+            title: "Puzzle Content & Solver Limitations",
             category: .disclaimers,
             iconName: "puzzlepiece.fill",
-            summary: "Generated logic puzzles are mathematically verified to possess a unique solution reachable without blind trial-and-error guessing.",
+            summary: "Rules, validation, and generation vary by puzzle mode; no universal uniqueness or guess-free-solution guarantee is made.",
             details: [
-                "Unique Solution Verification: Sudoku and Nonogram generation algorithms enforce unique solution existence via constraint satisfaction checks.",
-                "No Guesswork Required: Every level can be deduced through logical deduction techniques appropriate for the chosen difficulty level.",
-                "Unlimited Undo & Hints: Players can freely backtrack or consult on-device logic hints when learning advanced techniques."
+                "Puzzles are provided for recreation. A validator checks only the rules implemented for that mode and does not prove that every puzzle has exactly one solution.",
+                "Some puzzles may require trial and error, contain an error, or differ from the conventions used by another publisher. Hints are suggestions and are not a proof of uniqueness or solvability."
             ]
         ),
         PuzzleLegalSection(
-            id: "disclaimer_recreational_wellness",
-            title: "Cognitive Entertainment & Non-Medical Use",
+            id: "disclaimer_recreational_use",
+            title: "Recreational Use; Not Medical Advice",
             category: .disclaimers,
             iconName: "heart.text.square.fill",
-            summary: "Puzzles provide recreational cognitive exercise; they are not medical devices or neurological therapy instruments.",
+            summary: "Udokus is for entertainment and general recreation, not for medical, diagnostic, or therapeutic use.",
             details: [
-                "Not a Medical Device: The platform is not intended for clinical use, neurological diagnosis, or cognitive rehabilitation.",
-                "No Medical Claims: Logic grid puzzles do not claim to prevent, delay, or treat Alzheimer's disease, dementia, or cognitive decline."
+                "The app is not a medical device and does not provide medical advice, diagnosis, treatment, or cognitive rehabilitation.",
+                "Do not use puzzle results to assess or treat a health condition. Consult a qualified professional for medical concerns."
             ]
         ),
 
-        // MARK: - Accessibility & Standards
+        // MARK: - Accessibility & Quality
         PuzzleLegalSection(
-            id: "compliance_ada_accessibility",
-            title: "ADA Compliance & High-Contrast Visuals",
-            category: .compliance,
+            id: "disclaimer_accessibility",
+            title: "Accessibility Features",
+            category: .disclaimers,
             iconName: "accessibility",
-            summary: "Engineered for senior comfort, featuring high-contrast themes, color-blind friendly shapes, and large touch targets.",
+            summary: "Udokus includes accessibility features in selected screens; support and behavior can vary by puzzle and device.",
             details: [
-                "High-Contrast Logic Themes: Alabaster Vellum and Deep Obsidian palettes ensure crisp contrast exceeding WCAG 2.1 AAA standards.",
-                "Color-Blind Friendly Glyphs: Color Flood and Laser Grid employ distinct geometric symbols alongside colors to assist color-blind players.",
-                "Ergonomic Touch Targets: All puzzle grid cells, number pads, and tool buttons meet or exceed the 44x44 pt touch target standard."
+                "The app provides selected contrast options, VoiceOver descriptions, and enlarged interactive targets; availability differs across game screens.",
+                "Use the accessibility settings on your device to adjust text and visual presentation. No ADA or WCAG conformance certification is claimed."
             ]
         ),
         PuzzleLegalSection(
-            id: "compliance_quality_standards",
-            title: "Highest Quality Standards & Invariants",
-            category: .compliance,
+            id: "disclaimer_quality_practices",
+            title: "Testing & Quality Practices",
+            category: .disclaimers,
             iconName: "checkmark.seal.fill",
-            summary: "We adhere to the highest possible standards of software quality, data privacy, and continuous verification.",
+            summary: "Automated tests cover selected puzzle rules and app behavior; test coverage varies by feature.",
             details: [
-                "Comprehensive Test Verification: Supported by automated test suites validating board invariants, unique solvability, and undo/redo determinism.",
-                "Reliable Architecture: Clean separation between constraint solvers, puzzle generation, and user interface components.",
-                "Commitment to Excellence: Developed with enduring dedication to safety, privacy, and quality across all 18 puzzle modes."
+                "Tests check selected validators, generated board properties, and gameplay flows. Passing tests do not guarantee that all content is error-free.",
+                "The app's behavior and supported features may change as the software is updated."
             ]
         )
     ]

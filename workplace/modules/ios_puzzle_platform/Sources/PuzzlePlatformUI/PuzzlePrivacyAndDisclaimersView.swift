@@ -43,7 +43,7 @@ public struct PuzzlePrivacyAndDisclaimersView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("This platform is an independent clean-room logic puzzle platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, algorithmic fairness, and accessibility.")
+            Text("Udokus is an independently developed puzzle app by \(registry.organizationName). This notice explains local progress data, Apple App Store purchases, and links to external puzzle websites.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -64,12 +64,11 @@ public struct PuzzlePrivacyAndDisclaimersView: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    assurancePill(title: "100% On-Device", icon: "iphone")
-                    assurancePill(title: "Zero Telemetry", icon: "antenna.radiowaves.left.and.right.slash")
-                    assurancePill(title: "Unique Solutions", icon: "checkmark.circle.fill")
-                    assurancePill(title: "COPPA Safe", icon: "figure.2.and.child.holdinghands")
-                    assurancePill(title: "Siri Privacy", icon: "sparkles")
-                    assurancePill(title: "Clean-Room Logic", icon: "puzzlepiece.fill")
+                    assurancePill(title: "Local Progress", icon: "internaldrive")
+                    assurancePill(title: "No App Account", icon: "person.crop.circle.badge.xmark")
+                    assurancePill(title: "Apple Purchases", icon: "creditcard.fill")
+                    assurancePill(title: "External Sites", icon: "safari.fill")
+                    assurancePill(title: "Recreational Use", icon: "puzzlepiece.fill")
                 }
             }
         }
@@ -188,7 +187,7 @@ public struct PuzzlePrivacyAndDisclaimersView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Text("Clean-room logic puzzle software adhering to the highest possible standards.")
+            Text("Third-party names and marks belong to their respective owners.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }

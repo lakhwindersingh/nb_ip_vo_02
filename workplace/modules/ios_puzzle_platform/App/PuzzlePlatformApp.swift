@@ -262,7 +262,7 @@ struct MainTabView: View {
 
             PlayHubView()
                 .tabItem {
-                    Label("Play (18)", systemImage: "gamecontroller")
+                    Label("Play (\(PuzzleCatalog.shared.entries.count))", systemImage: "gamecontroller")
                 }
 
             RulesAndTutorialsView()
@@ -347,12 +347,11 @@ struct DiscoverPuzzlesView: View {
             VStack(spacing: 10) {
                 DokusTabBanner(title: "Udokus", subtitle: "No-Guessing Logic • by Neutron Binary")
 
-                List(Array(results.enumerated()), id: \.element.puzzle.id) { idx, item in
+                List(results, id: \.puzzle.id) { item in
                     Button {
                         access.launchGame(item.puzzle)
                     } label: {
-                        DokusStripedGameCard(
-                            index: idx,
+                        DokusGameCatalogCard(
                             title: item.puzzle.name,
                             subtitle: item.puzzle.description,
                             entry: item.puzzle,
@@ -421,12 +420,11 @@ struct PlayHubView: View {
                         let items = catalog.entries.filter { $0.category == category }
                         if !items.isEmpty {
                             Section {
-                                ForEach(Array(items.enumerated()), id: \.element.id) { idx, entry in
+                                ForEach(items, id: \.id) { entry in
                                     Button {
                                         access.launchGame(entry)
                                     } label: {
-                                        DokusStripedGameCard(
-                                            index: idx,
+                                        DokusGameCatalogCard(
                                             title: entry.name,
                                             subtitle: nil,
                                             entry: entry,
@@ -646,7 +644,7 @@ struct RulesAndTutorialsView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Privacy & Legal Disclaimers")
                                         .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                    Text("100% On-Device • Unique Solutions • COPPA Safe • Standards")
+                                    Text("Local Progress • Apple Purchases • External Links")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }
@@ -657,17 +655,7 @@ struct RulesAndTutorialsView: View {
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: {
-                        rulesSectionHeader("Privacy, Disclaimers & Standards")
-                    }
-                    NavigationLink("Compliance & Accessibility") {
-                        LegalDocumentView(
-                            title: "Compliance & Accessibility",
-                            sections: [
-                                ("WCAG AA & AAA Modes", "Udokus supports WCAG AA (>= 4.5:1) by default and a one-tap AAA High-Contrast mode (>= 7.0:1) on number grids, with 44pt–48pt interactive tap targets."),
-                                ("Voice & Silent Headset Policy", "Supports hands-free Siri discovery and silent AirPods/Bluetooth chime mode for distraction-free focus."),
-                                ("Publisher Attribution", "Udokus v1.0 • © 2026 Neutron Binary. All core documentation is maintained under workplace/docs/.")
-                            ]
-                        )
+                        rulesSectionHeader("Privacy, Disclaimers & Accessibility")
                     }
                     HStack {
                         Text("Udokus v1.0")
@@ -873,46 +861,118 @@ struct PlayerHistoryView: View {
     }
 }
 
-struct DokusStripedGameCard: View {
-    let index: Int
+struct DokusGameCatalogCard: View {
     let title: String
     let subtitle: String?
     let entry: PuzzleEntry
     let thumbnailName: String?
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var accentColor: Color {
+        colorScheme == .dark ? PuzzleDesignTokens.accentBrandDark : PuzzleDesignTokens.accentBrandLight
+    }
 
     var body: some View {
-        HStack(spacing: 10) {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+
+        HStack(spacing: 13) {
             if let thumbnailName {
-                Image(thumbnailName)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 36, height: 36)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(Color.white.opacity(0.45), lineWidth: 1)
-                    )
+                ZStack(alignment: .bottomTrailing) {
+                    RoundedRectangle(cornerRadius: 17, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [accentColor.opacity(0.22), PuzzleDesignTokens.accentGold.opacity(0.16)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+
+                    Image(thumbnailName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 56, height: 56)
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(Color.white.opacity(colorScheme == .dark ? 0.32 : 0.72), lineWidth: 1)
+                        }
+
+                    Circle()
+                        .fill(PuzzleDesignTokens.accentGold)
+                        .frame(width: 10, height: 10)
+                        .overlay(Circle().strokeBorder(colorScheme == .dark ? Color.black : Color.white, lineWidth: 2))
+                        .offset(x: 2, y: 2)
+                }
+                .frame(width: 60, height: 60)
+                .accessibilityHidden(true)
             }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 5) {
                 Text(title)
-                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                    .font(.system(.headline, design: .rounded).weight(.bold))
                     .foregroundStyle(.primary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+
                 TierAndQuotaBadge(entry: entry)
+
+                if let pace = entry.paces.first {
+                    Label(pace.displayName, systemImage: "speedometer")
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
+
                 if let subtitle {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Spacer()
-            if let pace = entry.paces.first {
-                Text(pace.displayName)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
+
+            Spacer(minLength: 4)
+
+            Image(systemName: "arrow.up.right")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(accentColor)
+                .frame(width: 34, height: 34)
+                .background(accentColor.opacity(colorScheme == .dark ? 0.20 : 0.10), in: Circle())
+                .overlay(Circle().strokeBorder(accentColor.opacity(0.24), lineWidth: 1))
+                .accessibilityHidden(true)
         }
-        .modifier(DokusStripedCardChrome(index: index))
+        .padding(12)
+        .frame(maxWidth: 640, minHeight: 84, alignment: .leading)
+        .background {
+            ZStack(alignment: .topTrailing) {
+                shape.fill(.regularMaterial)
+                shape.fill(
+                    LinearGradient(
+                        colors: [
+                            accentColor.opacity(colorScheme == .dark ? 0.12 : 0.055),
+                            PuzzleDesignTokens.accentGold.opacity(colorScheme == .dark ? 0.07 : 0.035),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                Circle()
+                    .strokeBorder(accentColor.opacity(0.10), lineWidth: 10)
+                    .frame(width: 58, height: 58)
+                    .offset(x: 22, y: -27)
+            }
+            .clipShape(shape)
+        }
+        .overlay {
+            shape.strokeBorder(
+                Color.primary.opacity(0.18),
+                lineWidth: 1.25
+            )
+        }
+        .clipShape(shape)
+        .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.20 : 0.07), radius: 8, x: 0, y: 4)
+        .contentShape(shape)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens \(title)")
     }
 }

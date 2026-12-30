@@ -167,24 +167,25 @@ struct ChakraPatraHomeView: View {
                         }
                         .modifier(ChakraPatraStripedCardChrome(index: 0))
 
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 340), spacing: 12)], spacing: 12) {
-                        ForEach(Array(catalog.entries.enumerated()), id: \.element.id) { idx, entry in
-                            Button {
-                                access.launchGame(entry)
-                            } label: {
-                                HStack(spacing: 10) {
-                                    ChakraPatraCatalogArtwork(entry: entry, size: 40)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
-                                        Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                        LazyVStack(spacing: 12) {
+                            ForEach(Array(catalog.entries.enumerated()), id: \.element.id) { idx, entry in
+                                Button {
+                                    access.launchGame(entry)
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        ChakraPatraCatalogArtwork(entry: entry, size: 40)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
+                                            Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                        }
+                                        Spacer()
+                                        ChakraPatraTierBadge(entry: entry)
                                     }
-                                    Spacer()
-                                    ChakraPatraTierBadge(entry: entry)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .modifier(ChakraPatraStripedCardChrome(index: idx + 1))
                                 }
-                                .modifier(ChakraPatraStripedCardChrome(index: idx + 1))
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
-                        }
                         }
                     }
                     .padding(.horizontal, 14)

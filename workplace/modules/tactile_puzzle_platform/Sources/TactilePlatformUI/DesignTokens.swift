@@ -232,6 +232,7 @@ public struct KnotasStripedCardChrome: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         content
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 14)
             .padding(.trailing, 12)
             .padding(.vertical, 10)

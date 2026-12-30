@@ -942,7 +942,7 @@ struct DokusGameCatalogCard: View {
                 .accessibilityHidden(true)
         }
         .padding(12)
-        .frame(maxWidth: 640, minHeight: 84, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
         .background {
             ZStack(alignment: .topTrailing) {
                 shape.fill(.regularMaterial)

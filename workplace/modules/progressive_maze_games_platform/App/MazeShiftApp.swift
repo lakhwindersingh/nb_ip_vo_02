@@ -217,7 +217,7 @@ struct MazeShiftMainTabView: View {
                     }
 
                     let filtered = access.selectedPillar.map { MazeCatalog.shared.games(in: $0) } ?? MazeCatalog.shared.allGames
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
+                    LazyVStack(spacing: 12) {
                         ForEach(filtered) { entry in
                             Button {
                                 access.launch(entry)

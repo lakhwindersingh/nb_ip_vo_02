@@ -1,6 +1,13 @@
 import SwiftUI
 import LexiconKit
 
+private enum WordHuntTextInput: Hashable {
+    case ladderLetter
+    case chainWord
+    case passageWord
+    case echoWord
+}
+
 /// Renders all 10 Word-Hunt & Letter-Connection games with Tap-or-Drag ADA parity,
 /// Untimed Comfort Mode, high-contrast color+symbol feedback, and AI nudges.
 public struct WordHuntSuiteGameView: View {
@@ -24,7 +31,7 @@ public struct WordHuntSuiteGameView: View {
     @State private var ladderDraft: String = ""
     @State private var ladderLetterInput = ""
     @State private var selectedLadderSlot: Int = 0
-    @FocusState private var ladderInputFocused: Bool
+    @FocusState private var focusedTextInput: WordHuntTextInput?
     @State private var anagram: AnagramTwistState
     @State private var anagramPickedIndices: [Int] = []
     @State private var chain: EndLinkChainState
@@ -435,7 +442,7 @@ public struct WordHuntSuiteGameView: View {
                     let isSel = idx == selectedLadderSlot
                     Button {
                         selectedLadderSlot = idx
-                        ladderInputFocused = true
+                        focusedTextInput = .ladderLetter
                     } label: {
                         Text(ch)
                             .font(.title2.monospaced().bold())
@@ -463,10 +470,11 @@ public struct WordHuntSuiteGameView: View {
                     #endif
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
-                    .focused($ladderInputFocused)
+                    .focused($focusedTextInput, equals: .ladderLetter)
                     .accessibilityLabel("Replacement letter for slot \(selectedLadderSlot + 1)")
                     .accessibilityHint("Changes stay in the draft until you submit the rung.")
                     .onChange(of: ladderLetterInput) { _, value in handleLadderLetterInput(value) }
+                    .submitLabel(.done)
                     .onSubmit(submitLadderDraft)
 
                 Button("Step Rung", action: submitLadderDraft)
@@ -564,6 +572,7 @@ public struct WordHuntSuiteGameView: View {
                     #endif
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
+                    .focused($focusedTextInput, equals: .chainWord)
                     .accessibilityLabel("Next word, beginning with \(chain.requiredFirstLetter)")
                     .accessibilityHint("The first letter is fixed; enter the remaining letters.")
                     .onChange(of: chainDraft) { _, value in
@@ -572,6 +581,7 @@ public struct WordHuntSuiteGameView: View {
                         let normalized = required + String(letters.dropFirst())
                         if normalized != chainDraft { chainDraft = normalized }
                     }
+                    .submitLabel(.done)
                     .onSubmit(submitChainWord)
 
                 Button("Link Word", action: submitChainWord)
@@ -609,11 +619,13 @@ public struct WordHuntSuiteGameView: View {
                     #endif
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
+                    .focused($focusedTextInput, equals: .passageWord)
                     .accessibilityLabel("Word found in the passage")
                     .onChange(of: passageDraft) { _, value in
                         let normalized = normalizedLetters(value)
                         if normalized != passageDraft { passageDraft = normalized }
                     }
+                    .submitLabel(.done)
                     .onSubmit(claimPassageWord)
 
                 Button("Claim Word", action: claimPassageWord)
@@ -737,12 +749,14 @@ public struct WordHuntSuiteGameView: View {
                     #endif
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
+                    .focused($focusedTextInput, equals: .echoWord)
                     .disabled(echo.won || echo.lost)
                     .accessibilityLabel("Guess the secret word")
                     .onChange(of: echoDraft) { _, value in
                         let normalized = String(normalizedLetters(value).prefix(echo.wordLength))
                         if normalized != echoDraft { echoDraft = normalized }
                     }
+                    .submitLabel(.done)
                     .onSubmit(submitEchoGuess)
 
                 Button("Guess", action: submitEchoGuess)
@@ -819,12 +833,13 @@ public struct WordHuntSuiteGameView: View {
     private func reload(stage s: Int) {
         hintMessage = nil
         startDate = Date()
+        focusedTextInput = nil
         switch entry.id {
         case "classic_word_search": wordSearch = WordSearchState.make(stage: s, difficulty: difficulty, topic: topic); searchStartTap = nil
         case "theme_path_weave": themeWeave = ThemePathWeaveState.make(stage: s, topic: topic); weavePath = []
         case "boggle_adjacent_rush": rush = AdjacentRushState.make(stage: s, difficulty: difficulty); rushPath = []; rushSecondsLeft = 90
         case "target_letter_wheel": wheel = TargetWheelState.make(stage: s, topic: topic); wheelDraft = ""
-        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord; ladderLetterInput = ""; selectedLadderSlot = 0; ladderInputFocused = false
+        case "word_ladder": ladder = WordLadderState.make(stage: s); ladderDraft = ladder.startWord; ladderLetterInput = ""; selectedLadderSlot = 0
         case "anagram_pangram_hunt": anagram = AnagramTwistState.make(stage: s, topic: topic); anagramPickedIndices = []
         case "shiritori_word_chain": chain = EndLinkChainState.make(stage: s); chainDraft = chain.requiredFirstLetter
         case "hidden_passage_hunt": passage = HiddenPassageState.make(stage: s, difficulty: difficulty, topic: topic); passageDraft = ""

@@ -1,6 +1,13 @@
 import SwiftUI
 import LexiconKit
 
+private enum CognitiveCrosswordInput: Hashable {
+    case gridLetter
+    case rebus
+    case answer(String)
+    case finalMeta
+}
+
 public struct CognitiveCrosswordSuiteGameView: View {
     public let entry: LexiconGameEntry
     public let initialStage: Int
@@ -16,7 +23,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
     @State private var selectedBoard = 0
     @State private var selectedCell = 4
     @State private var letterInput = ""
-    @FocusState private var letterInputFocused: Bool
+    @FocusState private var focusedInput: CognitiveCrosswordInput?
     @State private var answerDrafts: [String: String] = [:]
     @State private var finalMetaDraft = ""
     @State private var rebusDraft = ""
@@ -124,7 +131,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
                                 #endif
                                 .font(.title3.bold().monospaced())
                                 .textFieldStyle(.roundedBorder)
-                                .focused($letterInputFocused)
+                                .focused($focusedInput, equals: .gridLetter)
                                 .disabled(isComplete)
                                 .accessibilityLabel("Enter a letter for the selected square")
                                 .accessibilityHint("Uses the standard Apple keyboard.")
@@ -212,7 +219,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
                         selectedBoard = boardIndex
                         selectedCell = index
                         transientNotice = nil
-                        letterInputFocused = true
+                        focusedInput = variant == .rebusRelay && isRebus ? .rebus : .gridLetter
                     } label: {
                         ZStack(alignment: .topTrailing) {
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -311,9 +318,11 @@ public struct CognitiveCrosswordSuiteGameView: View {
                 .padding(.horizontal, 12)
                 .frame(minHeight: LexiconDesignTokens.minTapTarget)
                 .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
-                .focused($letterInputFocused)
+                .focused($focusedInput, equals: .rebus)
                 .accessibilityLabel("Rebus token input")
                 .accessibilityHint("Enter the exact shared two-letter sequence for the marked square.")
+                .submitLabel(.done)
+                .onSubmit(setRebusToken)
             Button("Set Rebus", action: setRebusToken)
                 .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
         }
@@ -349,12 +358,14 @@ public struct CognitiveCrosswordSuiteGameView: View {
                         .padding(.horizontal, 12)
                         .frame(minHeight: LexiconDesignTokens.minTapTarget)
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+                        .focused($focusedInput, equals: .finalMeta)
                         .disabled(metaPuzzle.extractedKey == nil || metaPuzzle.isComplete)
                         .accessibilityLabel("Final meta answer")
+                        .accessibilityHint(metaPuzzle.extractedKey == nil ? "Solve all theme entries to unlock this answer field." : "Enter the answer to the final meta clue.")
+                        .submitLabel(.done)
+                        .onSubmit(submitFinalMetaAnswer)
                     Button("Solve Meta") {
-                        let accepted = metaPuzzle.submitMetaAnswer(finalMetaDraft)
-                        if accepted { transientNotice = nil } else { transientNotice = metaPuzzle.notice }
-                        reportCompletionIfNeeded()
+                        submitFinalMetaAnswer()
                     }
                     .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentGold))
                     .disabled(metaPuzzle.extractedKey == nil || metaPuzzle.isComplete)
@@ -431,8 +442,12 @@ public struct CognitiveCrosswordSuiteGameView: View {
                     .padding(.horizontal, 12)
                     .frame(minHeight: LexiconDesignTokens.minTapTarget)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+                    .focused($focusedInput, equals: .answer(clue.id))
                     .disabled(solved || isComplete)
                     .accessibilityLabel("Answer for clue: \(clue.prompt)")
+                    .accessibilityHint("Enter the answer, then submit it with the Check button or keyboard action.")
+                    .submitLabel(.done)
+                    .onSubmit { onSubmit(binding.wrappedValue) }
                 Button(solved ? "Solved" : "Check") {
                     onSubmit(binding.wrappedValue)
                 }
@@ -564,8 +579,20 @@ public struct CognitiveCrosswordSuiteGameView: View {
         if accepted {
             answerDrafts[clueID] = answer.uppercased()
             transientNotice = nil
+            focusedInput = nil
         } else {
             transientNotice = notice
+        }
+        reportCompletionIfNeeded()
+    }
+
+    private func submitFinalMetaAnswer() {
+        let accepted = metaPuzzle.submitMetaAnswer(finalMetaDraft)
+        if accepted {
+            transientNotice = nil
+            focusedInput = nil
+        } else {
+            transientNotice = metaPuzzle.notice
         }
         reportCompletionIfNeeded()
     }
@@ -591,7 +618,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
         selectedBoard = 0
         selectedCell = variant == .rebusRelay ? rebusPuzzle.rebusIndex : 0
         letterInput = ""
-        letterInputFocused = false
+        focusedInput = nil
         answerDrafts = [:]
         finalMetaDraft = ""
         rebusDraft = ""

@@ -1,0 +1,35 @@
+settings:
+  maxRetry: 1
+
+scenarios:
+  - id: pasacowrie_chomal_ishto_3p
+    goal: >
+      Open the PasaCowrie app, find 'Chomal Istho' in the main game list, tap it to start,
+      change the Players picker from '2 Players' to '3 Players', verify the board updates
+      to 3 players without crashing, and tap 'Throw Cowries' once.
+    initializationMethods:
+      - type: LaunchApp
+        packageName: com.neutronbinary.pasacowrie
+    maxStep: 10
+    tags:
+      - name: PasaCowrie
+      - name: Regression
+    imageAssertions:
+      - assertionPrompt: "The Chomal Istho board is visible with 3 players (You, AI-2, AI-3) and no crash or error alert."
+        requiredFulfillmentPercent: 80
+
+  - id: pasacowrie_main_list_2027_and_free_count
+    goal: >
+      On the PasaCowrie main game list, verify that the Free Tier free games count pill and
+      per-game Stage/Level text are visible, then open Privacy/Disclaimers and confirm
+      the 2027 Neutron Binary copyright notice is displayed.
+    initializationMethods:
+      - type: LaunchApp
+        packageName: com.neutronbinary.pasacowrie
+    maxStep: 8
+    tags:
+      - name: PasaCowrie
+      - name: Smoke
+    imageAssertions:
+      - assertionPrompt: "The 2027 Neutron Binary copyright notice is visible."
+        requiredFulfillmentPercent: 80

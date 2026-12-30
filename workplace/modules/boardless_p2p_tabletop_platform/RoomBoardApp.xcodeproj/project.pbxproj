@@ -191,7 +191,7 @@
 				AB0000020000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		A70000020000000000000001 /* Build configuration list for PBXNativeTarget "RoomBoardApp" */ = {
 			isa = XCConfigurationList;
@@ -200,7 +200,7 @@
 				AB0000040000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 

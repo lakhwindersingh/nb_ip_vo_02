@@ -121,7 +121,7 @@ All Indian game boards fit compact and regular device containers without stretch
 - Preserve square/aspect-locked boards and asset `scaledToFit` behavior; keep interactive targets usable.
 - Validate phone/tablet layout calculations and package compilation.
 
-### ! Step 9: Validate campaign and responsive layouts
+### * Step 9: Validate campaign and responsive layouts
 The ten-stage campaign and adaptive board sizing pass package-level regression checks.
 
 - Run `swift test --package-path workplace/modules/indian_games_platform` and the PasaCowrie iOS Simulator build.

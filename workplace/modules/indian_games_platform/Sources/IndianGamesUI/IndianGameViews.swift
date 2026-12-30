@@ -2045,16 +2045,20 @@ public struct AshtapadaSpiralBoardView: View {
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 280, maximum: 420), spacing: 10)], spacing: 8) {
                     PasaCowrieGameplayStatPanel(title: "Players") {
-                        Picker("Players", selection: $playerCount) {
+                        Picker("Players", selection: Binding(
+                            get: { playerCount },
+                            set: { newCount in
+                                guard newCount != playerCount else { return }
+                                playerCount = newCount
+                                resetBoard(count: newCount)
+                            }
+                        )) {
                             Text("2 Players").tag(2)
                             Text("3 Players").tag(3)
                             Text("4 Players").tag(4)
                         }
                         .pickerStyle(.menu)
                         .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-                        .onChange(of: playerCount) { _, newCount in
-                            resetBoard(count: newCount)
-                        }
                     }
 
                     PasaCowrieGameplayStatPanel {
@@ -2070,10 +2074,11 @@ public struct AshtapadaSpiralBoardView: View {
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 8) {
                                         ForEach(0..<playerCount, id: \.self) { p in
-                                            let homeCount = positions.indices.contains(p) ? positions[p].filter { $0 >= pathCount }.count : 0
+                                            let playerPieces = positions.indices.contains(p) ? positions[p] : []
+                                            let homeCount = playerPieces.filter { $0 >= pathCount }.count
                                             HStack(spacing: 4) {
                                                 Circle().fill(playerColor(p)).frame(width: 8, height: 8)
-                                                Text("\(playerName(p)): \(homeCount)/\(positions[p].count)")
+                                                Text("\(playerName(p)): \(homeCount)/\(playerPieces.count)")
                                                     .font(.caption.monospacedDigit().weight(.bold))
                                             }
                                         }
@@ -2287,8 +2292,8 @@ public struct AshtapadaSpiralBoardView: View {
 
                 // Render all players' active pieces on the board
                 ForEach(0..<playerCount, id: \.self) { p in
-                    if positions.indices.contains(p) {
-                        let grouped = Dictionary(grouping: positions[p].enumerated().filter { $0.element >= 0 && $0.element < pathCount }, by: { $0.element })
+                    if positions.indices.contains(p), spec.playerPaths.indices.contains(p) {
+                        let grouped = Dictionary(grouping: positions[p].enumerated().filter { $0.element >= 0 && $0.element < spec.playerPaths[p].count }, by: { $0.element })
                         ForEach(Array(grouped.keys.sorted()), id: \.self) { stepIdx in
                             let coord = spec.playerPaths[p][stepIdx]
                             let stackCount = grouped[stepIdx]?.count ?? 1
@@ -2518,14 +2523,15 @@ public struct AshtapadaSpiralBoardView: View {
     }
 
     private func resolveCaptures(player: Int, target: Int) {
-        guard target < pathCount else { return }
+        guard spec.playerPaths.indices.contains(player),
+              target >= 0, target < spec.playerPaths[player].count else { return }
         let coord = spec.playerPaths[player][target]
         let key = "\(coord.0),\(coord.1)"
         guard !spec.safeCoords.contains(key) else { return }
-        for opp in 0..<playerCount where opp != player {
+        for opp in 0..<playerCount where opp != player && positions.indices.contains(opp) && spec.playerPaths.indices.contains(opp) {
             let oppMatches = positions[opp].indices.filter {
                 let opPos = positions[opp][$0]
-                return opPos >= 0 && opPos < pathCount && spec.playerPaths[opp][opPos] == coord
+                return opPos >= 0 && opPos < spec.playerPaths[opp].count && spec.playerPaths[opp][opPos] == coord
             }
             if oppMatches.count == 1 {
                 positions[opp][oppMatches[0]] = -1
@@ -2552,7 +2558,7 @@ public struct AshtapadaSpiralBoardView: View {
                     if !isBonusRoll(r) { break }
                 }
                 for r in aiRolls {
-                    guard !solved && !isLost else { break }
+                    guard !solved && !isLost && !Task.isCancelled && positions.indices.contains(ai) else { break }
                     let reserveIndex = positions[ai].firstIndex(of: -1)
                     let moveIndex = chooseSpiralAIPiece(player: ai, roll: r)
                     if r == 1, let reserveIndex, aiStrategyTier < 2 || moveIndex == nil {
@@ -2595,15 +2601,21 @@ public struct AshtapadaSpiralBoardView: View {
     }
 
     private func spiralAIMoveScore(player: Int, pieceIndex: Int, roll: Int) -> Int {
+        guard positions.indices.contains(player),
+              positions[player].indices.contains(pieceIndex),
+              spec.playerPaths.indices.contains(player) else { return 0 }
         let target = positions[player][pieceIndex] + roll
-        guard target < pathCount else { return target }
+        guard target < spec.playerPaths[player].count else { return target }
         let coordinate = spec.playerPaths[player][target]
         let key = "\(coordinate.0),\(coordinate.1)"
         var score = target
         if !spec.safeCoords.contains(key) {
             let opponentsAtTarget = (0..<playerCount).filter { opponent in
-                opponent != player && positions[opponent].contains { position in
-                    position >= 0 && position < pathCount && spec.playerPaths[opponent][position] == coordinate
+                opponent != player &&
+                positions.indices.contains(opponent) &&
+                spec.playerPaths.indices.contains(opponent) &&
+                positions[opponent].contains { position in
+                    position >= 0 && position < spec.playerPaths[opponent].count && spec.playerPaths[opponent][position] == coordinate
                 }
             }
             if opponentsAtTarget.count == 1 {

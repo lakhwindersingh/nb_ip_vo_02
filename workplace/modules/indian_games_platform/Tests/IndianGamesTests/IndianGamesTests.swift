@@ -536,3 +536,19 @@ import Testing
     #expect(moved)
     #expect(state.remainingDice.sorted() == [1, 5])
 }
+
+@MainActor
+@Test func spiralRaceGamesSupport2To4PlayersSafely() {
+    for gameID in ["ashtapada", "dasapada", "chomal_ishto", "dayakattai"] {
+        let spec = IndianGamesLibrary.spiralRaceSpec(for: gameID, level: .beginner, seed: 42)
+        #expect(spec.playerPaths.count == 4)
+        for count in 2...4 {
+            let pos = AshtapadaSpiralBoardView.initialPositions(for: gameID, piecesPerPlayer: spec.piecesPerPlayer, playerCount: count)
+            #expect(pos.count == count)
+            for p in 0..<count {
+                #expect(spec.playerPaths.indices.contains(p))
+                #expect(!pos[p].isEmpty)
+            }
+        }
+    }
+}

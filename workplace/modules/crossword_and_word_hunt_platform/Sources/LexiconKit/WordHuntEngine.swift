@@ -101,7 +101,7 @@ public struct WordSearchState: Codable, Sendable {
         let dr = end.r - start.r
         let dc = end.c - start.c
         let steps = max(abs(dr), abs(dc))
-        guard steps > 0, (dr == 0 || dc == 0 || abs(dr) == abs(dc)) else { return nil }
+        guard steps > 0, dr == 0 || dc == 0 || abs(dr) == abs(dc) else { return nil }
         let sr = dr == 0 ? 0 : (dr > 0 ? 1 : -1)
         let sc = dc == 0 ? 0 : (dc > 0 ? 1 : -1)
 
@@ -521,7 +521,8 @@ public struct PerimeterBoxState: Codable, Sendable {
             }
             return true
         }
-        guard let prevSide = sideIndex(of: String(currentDraft.last!)) else { return false }
+        guard let lastChar = currentDraft.last,
+              let prevSide = sideIndex(of: String(lastChar)) else { return false }
         return nextSide != prevSide // Boundary invariant: no consecutive same-side hops!
     }
 

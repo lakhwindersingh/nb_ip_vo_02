@@ -204,7 +204,7 @@ import Testing
     #expect(PanchKoneSolitaireEngine.applying(move, to: next) == nil)
 }
 
-@Test func freePlayQuotaPersistsPerGameAndDate() {
+@Test func freePlayQuotaPersistsPerGameAndDate() throws {
     let suiteName = "varga.quota.tests.\(UUID().uuidString)"
     let defaults = UserDefaults(suiteName: suiteName)!
     defer { defaults.removePersistentDomain(forName: suiteName) }
@@ -223,7 +223,8 @@ import Testing
     let nextDate = date.addingTimeInterval(86_400)
     #expect(quota.remainingPlays(for: freeEntry, entitlement: .free, on: nextDate) == 3)
     #expect(quota.consumePlay(for: freeEntry, entitlement: .free, on: nextDate))
-    let storedCounts = try! JSONDecoder().decode([String: Int].self, from: defaults.data(forKey: "com.neutronbinary.varga.dailyPlayQuota.v1")!)
+    let rawData = try #require(defaults.data(forKey: "com.neutronbinary.varga.dailyPlayQuota.v1"))
+    let storedCounts = try JSONDecoder().decode([String: Int].self, from: rawData)
     #expect(storedCounts.count == 1)
     #expect(storedCounts.values.first == 1)
     #expect(quota.consumePlay(for: freeEntry, entitlement: .pro, on: date))
@@ -352,7 +353,7 @@ import Testing
     }
 
     for kind in [ChaturangaPiece.Kind.raja, .mantri, .gaja, .ashva, .ratha, .padati] {
-        var board = Array(repeating: Array<ChaturangaPiece?>(repeating: nil, count: 8), count: 8)
+        var board = Array(repeating: [ChaturangaPiece?](repeating: nil, count: 8), count: 8)
         board[3][3] = ChaturangaPiece(kind: kind, isGold: true)
         guard let move = ChaturangaEngine.hintMove(on: board, forGold: true, preferredFrom: (3, 3)) else {
             Issue.record("Expected a legal \(kind.rawValue) hint.")

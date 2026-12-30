@@ -74,8 +74,7 @@ public enum RoomRulesEngine {
             var cells = Array(repeating: 0, count: 64)
             for r in 0..<8 {
                 for c in 0..<8 where (r + c) % 2 == 1 {
-                    if r < 3 { cells[r * 8 + c] = -1 }
-                    else if r > 4 { cells[r * 8 + c] = 1 }
+                    if r < 3 { cells[r * 8 + c] = -1 } else if r > 4 { cells[r * 8 + c] = 1 }
                 }
             }
             return RoomStateSnapshot(gameID: gameID, seed: seed, seatCount: 2, currentSeat: 0, turnSequence: 0, winnerSeat: nil, statusMessage: "Seat 1's turn — select a piece to advance diagonally.", lastDice: [], boardCells: cells, extraData: [:], edgeOwners: [:])
@@ -321,8 +320,7 @@ public enum RoomRulesEngine {
             let base = seat * 4
             for t in 0..<4 {
                 let pos = snapshot.boardCells[base + t]
-                if pos == -1 && d == 6 { movable.insert(t) }
-                else if pos >= 0 && pos + d <= 56 { movable.insert(t) }
+                if pos == -1 && d == 6 { movable.insert(t) } else if pos >= 0 && pos + d <= 56 { movable.insert(t) }
             }
             return movable
 
@@ -606,11 +604,9 @@ public enum RoomRulesEngine {
         case .fourInARow:
             guard let col = move.to, col >= 0, col < 7 else { return .failure(.invalidMove("Tap a column 1–7.")) }
             var landingRow: Int?
-            for r in stride(from: 5, through: 0, by: -1) {
-                if next.boardCells[r * 7 + col] == -1 {
-                    landingRow = r
-                    break
-                }
+            for r in stride(from: 5, through: 0, by: -1) where next.boardCells[r * 7 + col] == -1 {
+                landingRow = r
+                break
             }
             guard let r = landingRow else { return .failure(.invalidMove("Column is full.")) }
             next.boardCells[r * 7 + col] = seat
@@ -679,9 +675,7 @@ public enum RoomRulesEngine {
             next.boardCells[from] = 0
             if let cap = chosen.captured { next.boardCells[cap] = 0 }
             let destRow = to / 8
-            if seat == 0 && destRow == 0 { next.boardCells[to] = 2 }
-            else if seat == 1 && destRow == 7 { next.boardCells[to] = -2 }
-            else { next.boardCells[to] = piece }
+            if seat == 0 && destRow == 0 { next.boardCells[to] = 2 } else if seat == 1 && destRow == 7 { next.boardCells[to] = -2 } else { next.boardCells[to] = piece }
             let opp = 1 - seat
             let oppHasPieces = next.boardCells.contains { opp == 0 ? $0 > 0 : $0 < 0 }
             let oppCanMove = oppHasPieces && (0..<64).contains { idx in
@@ -744,10 +738,8 @@ public enum RoomRulesEngine {
                     guard canBackgammonBearOff(cells: next.boardCells, bar: next.extraData[barKey] ?? 0, seat: seat) else {
                         return .failure(.invalidMove("Move all checkers to home quadrant before bearing off."))
                     }
-                    if let exact = next.lastDice.firstIndex(of: diff) { usedDie = exact }
-                    else if !hasHigherBackgammonChecker(cells: next.boardCells, from: from, seat: seat),
-                            let higher = next.lastDice.firstIndex(where: { $0 >= diff }) { usedDie = higher }
-                    else { return .failure(.invalidMove("No legal die available to bear off from this point.")) }
+                    if let exact = next.lastDice.firstIndex(of: diff) { usedDie = exact } else if !hasHigherBackgammonChecker(cells: next.boardCells, from: from, seat: seat),
+                            let higher = next.lastDice.firstIndex(where: { $0 >= diff }) { usedDie = higher } else { return .failure(.invalidMove("No legal die available to bear off from this point.")) }
                     next.boardCells[from] -= dir
                     next.extraData[offKey] = (next.extraData[offKey] ?? 0) + 1
                     next.lastDice.remove(at: usedDie)

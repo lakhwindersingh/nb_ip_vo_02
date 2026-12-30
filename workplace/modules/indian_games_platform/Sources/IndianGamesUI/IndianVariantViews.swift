@@ -642,8 +642,7 @@ public struct ChauparTeamBoardView: View {
             return
         }
         if checkOutcome() { return }
-        if game.remainingDice.isEmpty || !game.hasLegalMove() { advanceTurn() }
-        else {
+        if game.remainingDice.isEmpty || !game.hasLegalMove() { advanceTurn() } else {
             if game.legalSteps(for: selectedPiece).isEmpty,
                let playable = game.positions[0].indices.first(where: { !game.legalSteps(for: $0).isEmpty }) {
                 selectedPiece = playable

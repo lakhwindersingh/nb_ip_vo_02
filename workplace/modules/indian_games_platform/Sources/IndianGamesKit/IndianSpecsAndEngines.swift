@@ -118,7 +118,7 @@ public enum GraphWarAI {
     private static func captureMoves(spec: GraphWarSpec, owners: [Int], side: Int, forcedFrom: Int?) -> [GraphWarAIMove] {
         if spec.isHuntGame && side == 1 { return [] }
         return spec.jumps.compactMap { jump in
-            guard (forcedFrom == nil || jump.from == forcedFrom),
+            guard forcedFrom == nil || jump.from == forcedFrom,
                   owners[jump.from] == side,
                   owners[jump.over] == (side == 1 ? 2 : 1),
                   owners[jump.to] == 0 else { return nil }
@@ -153,10 +153,8 @@ public enum GraphWarAI {
             for line in alignmentLines {
                 let aiCount = line.filter { owners.indices.contains($0) && owners[$0] == 2 }.count
                 let playerCount = line.filter { owners.indices.contains($0) && owners[$0] == 1 }.count
-                if aiCount == 3 && line != [0, 1, 2] { score += 1_000 }
-                else if aiCount == 2 && playerCount == 0 { score += 25 }
-                if playerCount == 3 && line != [6, 7, 8] { score -= 1_000 }
-                else if playerCount == 2 && aiCount == 0 { score -= 40 }
+                if aiCount == 3 && line != [0, 1, 2] { score += 1_000 } else if aiCount == 2 && playerCount == 0 { score += 25 }
+                if playerCount == 3 && line != [6, 7, 8] { score -= 1_000 } else if playerCount == 2 && aiCount == 0 { score -= 40 }
             }
         }
         return score
@@ -575,14 +573,14 @@ public enum IndianGamesLibrary {
                     nodes.append(BoardNode(id: r * 3 + c, x: 0.18 + Double(c) * 0.32, y: 0.18 + Double(r) * 0.32))
                 }
             }
-            let edges = [(0,1),(1,2),(3,4),(4,5),(6,7),(7,8),(0,3),(3,6),(1,4),(4,7),(2,5),(5,8),(0,4),(4,8),(2,4),(4,6)]
+            let edges = [(0, 1), (1, 2), (3, 4), (4, 5), (6, 7), (7, 8), (0, 3), (3, 6), (1, 4), (4, 7), (2, 5), (5, 8), (0, 4), (4, 8), (2, 4), (4, 6)]
             let owners = [2, 2, 2, 0, 0, 0, 1, 1, 1]
             return GraphWarSpec(puzzleID: id, nodes: nodes, edges: edges, jumps: [], initialOwners: owners, initialDropReserve: 0, isHuntGame: false, captureTargetToWin: 0, isConcentricCircle: false, ringCount: 0)
         }
     }
 
     public static func board8x8Spec(for id: String, level: DifficultyLevel, seed: UInt64) -> Board8x8Spec {
-        let castles = [(0,0),(0,7),(3,3),(3,4),(4,3),(4,4),(7,0),(7,7)]
+        let castles = [(0, 0), (0, 7), (3, 3), (3, 4), (4, 3), (4, 4), (7, 0), (7, 7)]
         var board: [[ChaturangaPiece?]] = Array(repeating: Array(repeating: nil, count: 8), count: 8)
         if id == "chaturanga" {
             let back: [ChaturangaPiece.Kind] = [.ratha, .ashva, .gaja, .mantri, .raja, .gaja, .ashva, .ratha]

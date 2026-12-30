@@ -331,8 +331,8 @@ public struct SlidingRoomsView: View {
                     onNew: { reset(state.stage) },
                     onHint: {
                         // Auto-slide a random room beside empty gap if needed
-                        for c in state.emptyCoord.neighbors(rows: state.gridSize, cols: state.gridSize) {
-                            if state.slideRoom(at: c) { break }
+                        for c in state.emptyCoord.neighbors(rows: state.gridSize, cols: state.gridSize) where state.slideRoom(at: c) {
+                            break
                         }
                     },
                     onShowRules: { showRules = true }

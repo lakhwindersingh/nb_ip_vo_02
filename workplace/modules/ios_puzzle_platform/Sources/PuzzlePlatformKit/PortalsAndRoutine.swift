@@ -54,7 +54,7 @@ public struct DailyPlayQuotaManager: Sendable {
 public struct GameWinLossRecord: Codable, Sendable, Equatable {
     public var wins: Int = 0
     public var losses: Int = 0
-    public var bestSeconds: Int? = nil
+    public var bestSeconds: Int?
 
     public var totalPlayed: Int { wins + losses }
     public var winRatePercent: Int {

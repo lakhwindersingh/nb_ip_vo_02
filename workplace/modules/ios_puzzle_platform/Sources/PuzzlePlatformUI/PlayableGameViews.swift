@@ -110,7 +110,7 @@ public struct NumberGridGameView: View {
     private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
-    @State private var frozenElapsedSeconds: Int? = nil
+    @State private var frozenElapsedSeconds: Int?
 
     private let killerColorByCoord: [GridCoord: Int]
     private let killerTargetByStart: [GridCoord: String]
@@ -803,7 +803,7 @@ public struct NonogramGameView: View {
     private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
-    @State private var frozenElapsedSeconds: Int? = nil
+    @State private var frozenElapsedSeconds: Int?
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -985,7 +985,7 @@ public struct SlitherlinkGameView: View {
     private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
-    @State private var frozenElapsedSeconds: Int? = nil
+    @State private var frozenElapsedSeconds: Int?
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -1210,7 +1210,7 @@ public struct NurikabeGameView: View {
     private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
-    @State private var frozenElapsedSeconds: Int? = nil
+    @State private var frozenElapsedSeconds: Int?
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -1377,7 +1377,7 @@ public struct HashiGameView: View {
     private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
-    @State private var frozenElapsedSeconds: Int? = nil
+    @State private var frozenElapsedSeconds: Int?
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -1392,14 +1392,14 @@ public struct HashiGameView: View {
         // Enumerate ALL orthogonal adjacent island pairs (including non-solution 0-bridge pairs)
         var pairs: [(GridCoord, GridCoord)] = []
         for r in 0..<spec.rows {
-            var lastCol: Int? = nil
+            var lastCol: Int?
             for c in 0..<spec.cols where spec.islands[GridCoord(r, c)] != nil {
                 if let prev = lastCol { pairs.append((GridCoord(r, prev), GridCoord(r, c))) }
                 lastCol = c
             }
         }
         for c in 0..<spec.cols {
-            var lastRow: Int? = nil
+            var lastRow: Int?
             for r in 0..<spec.rows where spec.islands[GridCoord(r, c)] != nil {
                 if let prev = lastRow { pairs.append((GridCoord(prev, c), GridCoord(r, c))) }
                 lastRow = r
@@ -1643,7 +1643,7 @@ public struct SamuraiSudokuGameView: View {
     public let onComplete: ((Bool, Int) -> Void)?
 
     @State private var grids: [String: [[Int]]]
-    @State private var selected: (gridKey: String, row: Int, col: Int)? = nil
+    @State private var selected: (gridKey: String, row: Int, col: Int)?
     @State private var statusBanner = "Tap any empty cell on the 21×21 Samurai grid."
     @State private var isSolved = false
     @State private var isLost = false
@@ -1653,7 +1653,7 @@ public struct SamuraiSudokuGameView: View {
     private let maxHints = 5
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
-    @State private var frozenElapsedSeconds: Int? = nil
+    @State private var frozenElapsedSeconds: Int?
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))

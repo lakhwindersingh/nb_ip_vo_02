@@ -54,14 +54,14 @@ public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
 
     public func boardSurface(isDark: Bool) -> Color {
         switch self {
-        case .editorialIvory: isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
-        case .midnightInk: isDark ? Color(red: 0.09, green: 0.11, blue: 0.15) : Color(red: 0.88, green: 0.90, blue: 0.93)
-        case .espressoLinen: isDark ? Color(red: 0.17, green: 0.14, blue: 0.11) : Color(red: 0.94, green: 0.89, blue: 0.81)
-        case .sageLibrary: isDark ? Color(red: 0.11, green: 0.15, blue: 0.13) : Color(red: 0.89, green: 0.93, blue: 0.88)
-        case .kyotoCeladon: isDark ? Color(red: 0.09, green: 0.15, blue: 0.14) : Color(red: 0.86, green: 0.93, blue: 0.89)
-        case .saharaTerracotta: isDark ? Color(red: 0.18, green: 0.12, blue: 0.10) : Color(red: 0.95, green: 0.87, blue: 0.80)
-        case .andeanIndigo: isDark ? Color(red: 0.10, green: 0.11, blue: 0.19) : Color(red: 0.88, green: 0.89, blue: 0.96)
-        case .nordicFjord: isDark ? Color(red: 0.09, green: 0.13, blue: 0.17) : Color(red: 0.86, green: 0.91, blue: 0.95)
+        case .editorialIvory: return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
+        case .midnightInk: return isDark ? Color(red: 0.09, green: 0.11, blue: 0.15) : Color(red: 0.88, green: 0.90, blue: 0.93)
+        case .espressoLinen: return isDark ? Color(red: 0.17, green: 0.14, blue: 0.11) : Color(red: 0.94, green: 0.89, blue: 0.81)
+        case .sageLibrary: return isDark ? Color(red: 0.11, green: 0.15, blue: 0.13) : Color(red: 0.89, green: 0.93, blue: 0.88)
+        case .kyotoCeladon: return isDark ? Color(red: 0.09, green: 0.15, blue: 0.14) : Color(red: 0.86, green: 0.93, blue: 0.89)
+        case .saharaTerracotta: return isDark ? Color(red: 0.18, green: 0.12, blue: 0.10) : Color(red: 0.95, green: 0.87, blue: 0.80)
+        case .andeanIndigo: return isDark ? Color(red: 0.10, green: 0.11, blue: 0.19) : Color(red: 0.88, green: 0.89, blue: 0.96)
+        case .nordicFjord: return isDark ? Color(red: 0.09, green: 0.13, blue: 0.17) : Color(red: 0.86, green: 0.91, blue: 0.95)
         }
     }
 }

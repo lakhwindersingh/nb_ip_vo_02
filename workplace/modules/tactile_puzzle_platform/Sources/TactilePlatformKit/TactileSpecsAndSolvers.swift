@@ -263,7 +263,7 @@ public enum TactileLibrary {
                 let code = r * size + c
                 if used.insert(code).inserted {
                     seq.append((r, c))
-                    for (dr, dc) in [(0,0),(-1,0),(1,0),(0,-1),(0,1)] {
+                    for (dr, dc) in [(0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)] {
                         let nr = r + dr, nc = c + dc
                         if (0..<size).contains(nr) && (0..<size).contains(nc) {
                             grid[nr][nc] ^= 1
@@ -273,7 +273,7 @@ public enum TactileLibrary {
             }
             if !grid.contains(where: { $0.contains(1) }) {
                 seq.append((0, 0))
-                for (dr, dc) in [(0,0),(1,0),(0,1)] { grid[dr][dc] ^= 1 }
+                for (dr, dc) in [(0, 0), (1, 0), (0, 1)] { grid[dr][dc] ^= 1 }
             }
             return TactileGridSpec(puzzleID: id, rows: size, cols: size, initialGrid: grid, targetGrid: empty, hintSequence: seq, blocks: [], exitRow: 0, exitCol: 0)
 
@@ -281,27 +281,27 @@ public enum TactileLibrary {
             // 5x5 Cross (-1 = invalid corner, 1 = peg, 0 = empty)
             var g = [
                 [-1, 1, 1, 1, -1],
-                [1,  1, 1, 1,  1],
-                [1,  1, 0, 1,  1],
-                [1,  1, 1, 1,  1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 0, 1, 1],
+                [1, 1, 1, 1, 1],
                 [-1, 1, 1, 1, -1],
             ]
             if level == .beginner {
                 // Compact solvable cross with 6 pegs remaining
                 g = [
                     [-1, 0, 0, 0, -1],
-                    [0,  0, 1, 0,  0],
-                    [0,  1, 0, 1,  0],
-                    [0,  0, 1, 1,  0],
+                    [0, 0, 1, 0, 0],
+                    [0, 1, 0, 1, 0],
+                    [0, 0, 1, 1, 0],
                     [-1, 0, 0, 0, -1],
                 ]
                 if Bool.random(using: &rng) { g = g.reversed() }
             } else if level == .intermediate {
                 g = [
                     [-1, 0, 1, 0, -1],
-                    [0,  1, 1, 1,  0],
-                    [1,  1, 0, 1,  1],
-                    [0,  1, 1, 1,  0],
+                    [0, 1, 1, 1, 0],
+                    [1, 1, 0, 1, 1],
+                    [0, 1, 1, 1, 0],
                     [-1, 0, 1, 0, -1],
                 ]
             }

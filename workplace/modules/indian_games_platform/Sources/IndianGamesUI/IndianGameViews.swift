@@ -143,13 +143,13 @@ public struct GraphWarBoardView: View {
 
     @State private var owners: [Int]
     @State private var dropReserve: Int
-    @State private var selectedNode: Int? = nil
-    @State private var forcedCaptureNode: Int? = nil
+    @State private var selectedNode: Int?
+    @State private var forcedCaptureNode: Int?
     @State private var playerCaptures = 0
     @State private var aiCaptures = 0
     @State private var nonCapturePlies = 0
-    @State private var hintFromNode: Int? = nil
-    @State private var hintToNode: Int? = nil
+    @State private var hintFromNode: Int?
+    @State private var hintToNode: Int?
     @State private var mistakes = 0
     @State private var hintsUsed = 0
     @State private var solved = false
@@ -157,7 +157,7 @@ public struct GraphWarBoardView: View {
     @State private var hasRecorded = false
     @State private var status: String
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 
@@ -375,8 +375,7 @@ public struct GraphWarBoardView: View {
 
         if let forcedCaptureNode, selectedNode == nil { selectedNode = forcedCaptureNode }
         guard let src = selectedNode else {
-            if owners[id] == 1 { selectedNode = id; status = "Selected piece at point \(id + 1)." }
-            else { recordMistake("Select one of your Gold pieces first.") }
+            if owners[id] == 1 { selectedNode = id; status = "Selected piece at point \(id + 1)." } else { recordMistake("Select one of your Gold pieces first.") }
             return
         }
         if src == id {
@@ -425,8 +424,8 @@ public struct GraphWarBoardView: View {
 
     private func checkWinOrLossAfterPlayer() -> Bool {
         if entry.id == "tant_fant" {
-            let lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
-            if lines.contains(where: { $0 != [6,7,8] && $0.allSatisfy { owners[$0] == 1 } }) {
+            let lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
+            if lines.contains(where: { $0 != [6, 7, 8] && $0.allSatisfy { owners[$0] == 1 } }) {
                 markOutcome(won: true, msg: "3-in-a-row alignment! Win recorded.")
                 return true
             }
@@ -486,8 +485,8 @@ public struct GraphWarBoardView: View {
             return true
         }
         if entry.id == "tant_fant" {
-            let lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
-            if lines.contains(where: { $0 != [0,1,2] && $0.allSatisfy { owners[$0] == 2 } }) {
+            let lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
+            if lines.contains(where: { $0 != [0, 1, 2] && $0.allSatisfy { owners[$0] == 2 } }) {
                 markOutcome(won: false, msg: "AI formed 3-in-a-row! Loss recorded.")
                 return true
             }
@@ -576,8 +575,8 @@ public struct ChaturangaBoardView: View {
     public let onNewGame: (() -> Void)?
 
     @State private var board: [[ChaturangaPiece?]]
-    @State private var selected: (Int, Int)? = nil
-    @State private var hintTarget: (Int, Int)? = nil
+    @State private var selected: (Int, Int)?
+    @State private var hintTarget: (Int, Int)?
     @State private var playerPos = 0
     @State private var aiPos = 0
     @State private var lastCowrie = 0
@@ -588,7 +587,7 @@ public struct ChaturangaBoardView: View {
     @State private var hasRecorded = false
     @State private var status = "Play classical 8×8 Ashtapada rules."
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 
@@ -881,7 +880,7 @@ public struct ChaturangaBoardView: View {
     }
 
     private func performChaturangaAI() {
-        var bestMove: (from: (Int, Int), to: (Int, Int), score: Int)? = nil
+        var bestMove: (from: (Int, Int), to: (Int, Int), score: Int)?
         for ar in 0..<8 {
             for ac in 0..<8 {
                 guard let ap = board[ar][ac], !ap.isGold else { continue }
@@ -937,8 +936,8 @@ public struct ChaturangaBoardView: View {
             for c in 0..<8 {
                 guard let p = board[r][c], p.isGold == isGold else { continue }
                 for tr in 0..<8 {
-                    for tc in 0..<8 {
-                        if ChaturangaEngine.isLegalMove(on: board, from: (r, c), to: (tr, tc)) { return true }
+                    for tc in 0..<8 where ChaturangaEngine.isLegalMove(on: board, from: (r, c), to: (tr, tc)) {
+                        return true
                     }
                 }
             }
@@ -969,7 +968,6 @@ public struct ChaturangaBoardView: View {
         hintTarget = move.to
         status = "Hint: move your \(piece.kind.rawValue) from (\(move.from.0 + 1), \(move.from.1 + 1)) to the green marker (\(move.to.0 + 1), \(move.to.1 + 1)). (\(maxHints - hintsUsed) left)"
     }
-
 
     private func chaturangaSquareAccessibilityLabel(piece: ChaturangaPiece?, row: Int, column: Int) -> String {
         guard let piece else { return "Empty square \(row + 1), \(column + 1)" }
@@ -1031,7 +1029,7 @@ public struct CowrieRaceBoardView: View {
     @State private var hasRecorded = false
     @State private var status: String
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
 
     public init(entry: IndianGameEntry, spec: RaceBoardSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry; self.spec = spec; self.onNewGame = onNewGame; self.onComplete = onComplete
@@ -1452,7 +1450,7 @@ public struct CowrieRaceBoardView: View {
                 status = "Virtue Ladder! Climbed to \(up)."
             } else if let down = spec.snakes[rawDestination] {
                 status = "Karma Snake! Slid to \(down)."
-            } else if (entry.id == "pachisi" || entry.id == "chaupar"),
+            } else if entry.id == "pachisi" || entry.id == "chaupar",
                       destination > 0,
                       !spec.safeSquares.contains(destination),
                       let destCell = CharkoniBoardGeometry.trackCell(position: destination, seat: 0),
@@ -1505,7 +1503,7 @@ public struct CowrieRaceBoardView: View {
                       let destination = raceDestination(from: aiPositions[aiPieceIndex], roll: aiStep) {
                 let rawDestination = aiPositions[aiPieceIndex] + aiStep
                 aiPositions[aiPieceIndex] = destination
-                if (entry.id == "pachisi" || entry.id == "chaupar"),
+                if entry.id == "pachisi" || entry.id == "chaupar",
                    destination > 0,
                    !spec.safeSquares.contains(destination),
                    let destCell = CharkoniBoardGeometry.trackCell(position: destination, seat: 2),
@@ -1555,7 +1553,7 @@ public struct CowrieRaceBoardView: View {
         let rawDestination = position + roll
         var score = destination
         if aiStrategyTier >= 2,
-           (entry.id == "pachisi" || entry.id == "chaupar"),
+           entry.id == "pachisi" || entry.id == "chaupar",
            destination > 0,
            !spec.safeSquares.contains(destination),
            let destCell = CharkoniBoardGeometry.trackCell(position: destination, seat: 2),
@@ -1586,17 +1584,17 @@ public struct MancalaCarromBoardView: View {
     @State private var playerScore = 0
     @State private var playerMenCleared = 0
     @State private var aiScore = 0
-    @State private var activePit: Int? = nil
+    @State private var activePit: Int?
     @State private var isSowing = false
     @State private var queenPotted = false
     @State private var queenPendingCover = false
-    @State private var turnTask: Task<Void, Never>? = nil
+    @State private var turnTask: Task<Void, Never>?
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
     @State private var status = "Tap any Gold pit on your side to sow seeds counter-clockwise."
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
 
     public init(entry: IndianGameEntry, spec: MancalaCarromSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry; self.spec = spec; self.onNewGame = onNewGame; self.onComplete = onComplete
@@ -1993,13 +1991,13 @@ public struct AshtapadaSpiralBoardView: View {
     @State private var isAITurn: Bool = false
     @State private var lastRollText: String = "-"
     @State private var lastCowrieFaces: [Bool]?
-    @State private var turnTask: Task<Void, Never>? = nil
+    @State private var turnTask: Task<Void, Never>?
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
     @State private var status = "Throw 4 cowries! Roll 1 to enter; 1/4/8 grant bonus rolls."
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
 
     public init(entry: IndianGameEntry, spec: SpiralRaceSpec, level: DifficultyLevel = .beginner, stage: Int = 1, onNewGame: (() -> Void)? = nil, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
@@ -2233,10 +2231,10 @@ public struct AshtapadaSpiralBoardView: View {
                         let x = canvasSize.width * CGFloat(i) / CGFloat(n)
                         let y = canvasSize.height * CGFloat(i) / CGFloat(n)
                         var vp = Path(); vp.move(to: CGPoint(x: x, y: 0)); vp.addLine(to: CGPoint(x: x, y: canvasSize.height))
-                        ctx.stroke(vp, with: .color(groove), style: StyleWithGroove(dash))
+                        ctx.stroke(vp, with: .color(groove), style: styleWithGroove(dash))
                         ctx.stroke(vp, with: .color(lineColor), style: dash)
                         var hp = Path(); hp.move(to: CGPoint(x: 0, y: y)); hp.addLine(to: CGPoint(x: canvasSize.width, y: y))
-                        ctx.stroke(hp, with: .color(groove), style: StyleWithGroove(dash))
+                        ctx.stroke(hp, with: .color(groove), style: styleWithGroove(dash))
                         ctx.stroke(hp, with: .color(lineColor), style: dash)
                     }
                     // Prominent carved-groove + brass-inlay counterclockwise spiral path
@@ -2337,7 +2335,7 @@ public struct AshtapadaSpiralBoardView: View {
         .vargaBoardWidth(maxWidth: 840)
         }
 
-    private func StyleWithGroove(_ base: StrokeStyle) -> StrokeStyle {
+    private func styleWithGroove(_ base: StrokeStyle) -> StrokeStyle {
         StrokeStyle(lineWidth: base.lineWidth + 0.8, lineCap: base.lineCap, dash: base.dash)
     }
 

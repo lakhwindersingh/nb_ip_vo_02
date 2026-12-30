@@ -112,9 +112,7 @@ private func slidingBlocksCanReachExit(_ spec: TactileGridSpec) -> Bool {
         for index in spec.blocks.indices {
             let block = spec.blocks[index]
             let directions: [(Int, Int)]
-            if block.horizontalOnly { directions = [(0, -1), (0, 1)] }
-            else if block.verticalOnly { directions = [(-1, 0), (1, 0)] }
-            else { directions = [(-1, 0), (1, 0), (0, -1), (0, 1)] }
+            if block.horizontalOnly { directions = [(0, -1), (0, 1)] } else if block.verticalOnly { directions = [(-1, 0), (1, 0)] } else { directions = [(-1, 0), (1, 0), (0, -1), (0, 1)] }
             for (dr, dc) in directions {
                 let row = state[index * 2] + dr
                 let col = state[index * 2 + 1] + dc

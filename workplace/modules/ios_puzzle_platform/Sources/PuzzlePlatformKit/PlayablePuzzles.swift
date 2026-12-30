@@ -895,8 +895,7 @@ public enum PlayableLibrary {
         var runs: [Int] = []
         var cur = 0
         for v in line {
-            if v == 1 { cur += 1 }
-            else if cur > 0 { runs.append(cur); cur = 0 }
+            if v == 1 { cur += 1 } else if cur > 0 { runs.append(cur); cur = 0 }
         }
         if cur > 0 { runs.append(cur) }
         return runs.isEmpty ? [0] : runs

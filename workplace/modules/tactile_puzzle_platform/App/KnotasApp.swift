@@ -7,11 +7,11 @@ final class KnotasAccessState: ObservableObject {
     @Published var entitlement: EntitlementTier = .pro
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
-    @Published var paywallReason: String? = nil
-    @Published var activeGame: TactilePuzzleEntry? = nil
+    @Published var paywallReason: String?
+    @Published var activeGame: TactilePuzzleEntry?
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
     @Published var isProcessingPurchase = false
-    @Published var purchaseStatusMessage: String? = nil
+    @Published var purchaseStatusMessage: String?
 
     private let storeKit = StoreKit2EntitlementService(initialTier: .free)
 
@@ -156,7 +156,7 @@ struct KnotasMainTabView: View {
 
 struct KnotasDiscoverView: View {
     @EnvironmentObject private var access: KnotasAccessState
-    @State private var selectedCategory: TactileCategory? = nil
+    @State private var selectedCategory: TactileCategory?
     private let catalog = TactileCatalog.shared
 
     var filtered: [TactilePuzzleEntry] {
@@ -559,8 +559,7 @@ struct KnotasPaywallSheet: View {
             Button {
                 access.upgradeToPro()
             } label: {
-                if access.isProcessingPurchase { ProgressView().tint(.white).frame(maxWidth: .infinity) }
-                else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
+                if access.isProcessingPurchase { ProgressView().tint(.white).frame(maxWidth: .infinity) } else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
             }
             .disabled(access.isProcessingPurchase)
             .buttonStyle(KnotasPrimaryButtonStyle())

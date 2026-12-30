@@ -3,7 +3,7 @@ import LexiconKit
 
 public struct LexiconPrivacyAndDisclaimersView: View {
     public let registry: LexiconLegalRegistry
-    @State private var selectedCategory: LexiconLegalCategory? = nil
+    @State private var selectedCategory: LexiconLegalCategory?
     @State private var expandedSectionIDs: Set<String> = []
     @State private var showCopiedNotice: Bool = false
     @Environment(\.dismiss) private var dismiss

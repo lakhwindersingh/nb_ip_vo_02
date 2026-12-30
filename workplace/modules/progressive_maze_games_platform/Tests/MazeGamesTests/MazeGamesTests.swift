@@ -413,7 +413,7 @@ struct MazeGamesTests {
     }
 
     @Test("Daily quota storage drops expired day buckets")
-    func dailyQuotaStorageRemainsBounded() {
+    func dailyQuotaStorageRemainsBounded() throws {
         let suiteName = "mazeshift.quota.tests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer { defaults.removePersistentDomain(forName: suiteName) }
@@ -424,7 +424,8 @@ struct MazeGamesTests {
 
         #expect(quota.recordPlay(for: entry, entitlement: .free, on: previousDay))
         #expect(quota.recordPlay(for: entry, entitlement: .free, on: nextDay))
-        let storedCounts = try! JSONDecoder().decode([String: Int].self, from: defaults.data(forKey: "com.neutronbinary.mazeshift.dailyPlayQuota.v1")!)
+        let rawData = try #require(defaults.data(forKey: "com.neutronbinary.mazeshift.dailyPlayQuota.v1"))
+        let storedCounts = try JSONDecoder().decode([String: Int].self, from: rawData)
         #expect(storedCounts.count == 1)
         #expect(storedCounts.values.first == 1)
     }

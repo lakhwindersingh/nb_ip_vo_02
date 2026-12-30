@@ -422,10 +422,8 @@ public struct CompassTrailState: Codable, Sendable {
             pathCursor += 1
         }
         var wallSet: Set<CellCoord> = []
-        for idx in (pathCursor + 1)..<snakePath.count {
-            if rng.nextInt(upperBound: 100) < 42 {
-                wallSet.insert(snakePath[idx])
-            }
+        for idx in (pathCursor + 1)..<snakePath.count where rng.nextInt(upperBound: 100) < 42 {
+            wallSet.insert(snakePath[idx])
         }
 
         let start = snakePath[0]

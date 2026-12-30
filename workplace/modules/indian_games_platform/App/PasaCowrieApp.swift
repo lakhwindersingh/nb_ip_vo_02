@@ -7,11 +7,11 @@ final class PasaCowrieAccessState: ObservableObject {
     @Published var entitlement: EntitlementTier = .free
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
-    @Published var paywallReason: String? = nil
-    @Published var activeGame: IndianGameEntry? = nil
+    @Published var paywallReason: String?
+    @Published var activeGame: IndianGameEntry?
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
     @Published var isProcessingPurchase = false
-    @Published var purchaseStatusMessage: String? = nil
+    @Published var purchaseStatusMessage: String?
 
     private let storeKit = StoreKit2EntitlementService()
 
@@ -150,7 +150,7 @@ struct PasaCowrieMainTabView: View {
 
 struct PasaCowrieDiscoverView: View {
     @EnvironmentObject private var access: PasaCowrieAccessState
-    @State private var selectedCategory: IndianGameCategory? = nil
+    @State private var selectedCategory: IndianGameCategory?
     private let catalog = IndianCatalog.shared
 
     var filtered: [IndianGameEntry] {
@@ -402,7 +402,7 @@ struct PasaCowrieRulesHistoryView: View {
                             VStack(alignment: .leading, spacing: 6) {
                                 Label("Coach & Winning Strategies", systemImage: "lightbulb.fill")
                                     .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                ForEach(Array(guide.strategies.enumerated()), id: \.offset) { tIdx, strat in
+                                ForEach(Array(guide.strategies.enumerated()), id: \.offset) { _, strat in
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "lightbulb.fill")
                                             .font(.caption2)
@@ -565,8 +565,7 @@ struct PasaCowriePaywallSheet: View {
             Button {
                 access.upgradeToPro()
             } label: {
-                if access.isProcessingPurchase { ProgressView().tint(.white).frame(maxWidth: .infinity) }
-                else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
+                if access.isProcessingPurchase { ProgressView().tint(.white).frame(maxWidth: .infinity) } else { Text("Upgrade to Pro (StoreKit 2)").frame(maxWidth: .infinity) }
             }
             .disabled(access.isProcessingPurchase)
             .buttonStyle(PasaCowriePrimaryButtonStyle())

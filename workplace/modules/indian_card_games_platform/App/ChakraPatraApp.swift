@@ -6,12 +6,12 @@ import IndianCardUI
 final class ChakraPatraAccessState: ObservableObject {
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
-    @Published var activeGame: IndianCardGameEntry? = nil
-    @Published var paywallGame: IndianCardGameEntry? = nil
+    @Published var activeGame: IndianCardGameEntry?
+    @Published var paywallGame: IndianCardGameEntry?
     @Published var quota = DailyPlayQuotaManager()
     @Published var isPro: Bool = false
     @Published var isProcessingPurchase: Bool = false
-    @Published var purchaseStatus: String? = nil
+    @Published var purchaseStatus: String?
     private let storeKit = StoreKit2EntitlementService()
 
     init() {

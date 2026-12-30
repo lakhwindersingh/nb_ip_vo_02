@@ -6,7 +6,7 @@ public struct TactileGameHostView: View {
     @State private var level: DifficultyLevel
     @State private var stage: Int = 1
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
-    @State private var advanceTask: Task<Void, Never>? = nil
+    @State private var advanceTask: Task<Void, Never>?
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: TactilePuzzleEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -136,7 +136,7 @@ public struct UntangleBoardView: View {
     @State private var hasRecorded = false
     @State private var status = "Drag nodes until zero rope segments cross."
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 
@@ -328,7 +328,7 @@ public struct TowerAndRingsBoardView: View {
 
     @State private var pegs: [[Int]]
     @State private var rings: [Int]
-    @State private var selectedPeg: Int? = nil
+    @State private var selectedPeg: Int?
     @State private var moves = 0
     @State private var mistakes = 0
     @State private var hintsUsed = 0
@@ -337,7 +337,7 @@ public struct TowerAndRingsBoardView: View {
     @State private var hasRecorded = false
     @State private var status: String
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 
@@ -542,7 +542,7 @@ public struct TowerAndRingsBoardView: View {
             for s in 0..<spec.pegCount {
                 guard let d = pegs[s].last else { continue }
                 for t in stride(from: spec.pegCount - 1, through: 0, by: -1) where t != s {
-                    if pegs[t].last == nil || d < pegs[t].last! {
+                    if (pegs[t].last ?? Int.max) > d {
                         pegs[s].removeLast()
                         pegs[t].append(d)
                         moves += 1
@@ -589,8 +589,8 @@ public struct TactileGridBoardView: View {
 
     @State private var grid: [[Int]]
     @State private var blocks: [SlidingBlock]
-    @State private var selectedBlockID: String? = nil
-    @State private var selectedCell: (Int, Int)? = nil
+    @State private var selectedBlockID: String?
+    @State private var selectedCell: (Int, Int)?
     @State private var knightPos: (Int, Int)
     @State private var stepCount = 1
     @State private var mistakes = 0
@@ -600,7 +600,7 @@ public struct TactileGridBoardView: View {
     @State private var hasRecorded = false
     @State private var status: String
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 
@@ -884,7 +884,7 @@ public struct TactileGridBoardView: View {
             if grid == spec.targetGrid { winGrid("15-Puzzle sorted! Win recorded.") }
 
         case "lights_out_matrix":
-            for (dr, dc) in [(0,0),(-1,0),(1,0),(0,-1),(0,1)] {
+            for (dr, dc) in [(0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)] {
                 let nr = r + dr, nc = c + dc
                 if (0..<spec.rows).contains(nr) && (0..<spec.cols).contains(nc) { grid[nr][nc] ^= 1 }
             }
@@ -978,7 +978,7 @@ public struct TactileGridBoardView: View {
             return
         }
         if spec.puzzleID == "knights_tour_board" {
-            let jumps = [(-2,-1),(-2,1),(-1,-2),(-1,2),(1,-2),(1,2),(2,-1),(2,1)]
+            let jumps = [(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)]
             let valid = jumps.compactMap { dr, dc -> (Int, Int)? in
                 let nr = knightPos.0 + dr, nc = knightPos.1 + dc
                 return (0..<spec.rows).contains(nr) && (0..<spec.cols).contains(nc) && grid[nr][nc] == 0 ? (nr, nc) : nil
@@ -1029,7 +1029,7 @@ public struct TransferBoardView: View {
     public let onComplete: ((Bool, Int) -> Void)?
 
     @State private var tubes: [[Int]]
-    @State private var selectedTube: Int? = nil
+    @State private var selectedTube: Int?
     @State private var leftBank: Set<Int>
     @State private var rightBank: Set<Int> = []
     @State private var boatOnLeft = true
@@ -1041,7 +1041,7 @@ public struct TransferBoardView: View {
     @State private var hasRecorded = false
     @State private var status = "Tap tubes/passengers/frogs to solve."
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 
@@ -1343,7 +1343,7 @@ public struct DialLockBoardView: View {
     @State private var hasRecorded = false
     @State private var status = "Rotate coupled dials until all read 0."
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     private let maxHints = 5
     private let maxMistakes = 5
 

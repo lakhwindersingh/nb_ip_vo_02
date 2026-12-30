@@ -61,10 +61,8 @@ public enum SudokuVariantValidators {
             ]
             for (g1, r1, c1, g2, r2, c2) in overlaps {
                 for dr in 0..<3 {
-                    for dc in 0..<3 {
-                        if grids[g1]![r1 + dr][c1 + dc] != grids[g2]![r2 + dr][c2 + dc] {
-                            errors.append("overlap mismatch between \(g1) and \(g2) at (\(dr),\(dc))")
-                        }
+                    for dc in 0..<3 where grids[g1]![r1 + dr][c1 + dc] != grids[g2]![r2 + dr][c2 + dc] {
+                        errors.append("overlap mismatch between \(g1) and \(g2) at (\(dr),\(dc))")
                     }
                 }
             }

@@ -286,13 +286,11 @@ public enum ChakraPatraLibrary {
         // Assign openingSeat dynamically to whichever seat actually holds the opening Mir/Raja
         let targetOpeningID = "\(preferredLeadSuitID)_R"
         var resolvedOpeningSeat = 0
-        var resolvedCardID: String? = nil
-        for s in 0..<seats {
-            if hands[s].contains(where: { $0.id == targetOpeningID }) {
-                resolvedOpeningSeat = s
-                resolvedCardID = targetOpeningID
-                break
-            }
+        var resolvedCardID: String?
+        for s in 0..<seats where hands[s].contains(where: { $0.id == targetOpeningID }) {
+            resolvedOpeningSeat = s
+            resolvedCardID = targetOpeningID
+            break
         }
 
         let finalNote = resolvedCardID == nil

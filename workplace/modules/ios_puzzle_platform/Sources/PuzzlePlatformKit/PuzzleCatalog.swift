@@ -2,14 +2,14 @@ import Foundation
 import SiriFoundationKit
 
 public enum AccessTier: String, Sendable, Codable, CaseIterable {
-    case free = "free"
-    case paid = "paid"
+    case free
+    case paid
 }
 
 public enum DifficultyLevel: String, Sendable, Codable, CaseIterable, Identifiable {
-    case beginner = "beginner"
-    case intermediate = "intermediate"
-    case expert = "expert"
+    case beginner
+    case intermediate
+    case expert
 
     public var id: String { rawValue }
     public var displayName: String { rawValue.capitalized }

@@ -13,7 +13,6 @@ from urllib.parse import urljoin, urlsplit
 import requests
 from PIL import Image, ImageChops, ImageOps
 
-
 SIZE = 512
 ASSET_ROOT = Path(__file__).resolve().parents[1] / "App" / "Assets.xcassets"
 MASTER_ROOT = Path(__file__).resolve().parent / "chaturanga_source_masters"
@@ -118,7 +117,7 @@ def submit_and_download(kind, base_url, api_key, template):
     try:
         image = Image.open(BytesIO(asset_response.content))
         image.load()
-    except Exception as error:
+    except (OSError, ValueError) as error:
         raise RuntimeError(f"Comfy output for {kind} was not a readable image ({type(error).__name__})") from None
     return image.convert("RGB")
 

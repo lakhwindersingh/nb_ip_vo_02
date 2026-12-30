@@ -11,7 +11,6 @@ from urllib.parse import urljoin, urlsplit
 import requests
 from PIL import Image
 
-
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW_URL = "https://comfy.org/catalog-media/c2a72b72-75ed-404c-8f7c-79fe651883b9/6ddf506c-9429-4a2b-8384-84a9756b1239"
 BASE_URL = "https://cloud.comfy.org"

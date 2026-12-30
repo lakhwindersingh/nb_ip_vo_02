@@ -38,12 +38,9 @@ public enum RoomWave2Engines {
                 for c in 0..<9 {
                     let idx = r * 9 + c
                     if idx == 22 { continue }
-                    if r < 2 { cells[idx] = 1 }
-                    else if r > 2 { cells[idx] = 0 }
-                    else {
+                    if r < 2 { cells[idx] = 1 } else if r > 2 { cells[idx] = 0 } else {
                         // Row 2 alternates: 1, 0, 1, 0, empty, 1, 0, 1, 0
-                        if c < 4 { cells[idx] = (c % 2 == 0) ? 1 : 0 }
-                        else if c > 4 { cells[idx] = ((c - 5) % 2 == 0) ? 1 : 0 }
+                        if c < 4 { cells[idx] = (c % 2 == 0) ? 1 : 0 } else if c > 4 { cells[idx] = ((c - 5) % 2 == 0) ? 1 : 0 }
                     }
                 }
             }
@@ -704,13 +701,9 @@ public enum RoomWave2Engines {
             if chainCount == 0 {
                 left = tile.0; right = tile.1
             } else if parts[0] == "L" {
-                if tile.0 == left { left = tile.1 }
-                else if tile.1 == left { left = tile.0 }
-                else { return .failure(.invalidMove("Tile does not match left open end \(left).")) }
+                if tile.0 == left { left = tile.1 } else if tile.1 == left { left = tile.0 } else { return .failure(.invalidMove("Tile does not match left open end \(left).")) }
             } else {
-                if tile.0 == right { right = tile.1 }
-                else if tile.1 == right { right = tile.0 }
-                else { return .failure(.invalidMove("Tile does not match right open end \(right).")) }
+                if tile.0 == right { right = tile.1 } else if tile.1 == right { right = tile.0 } else { return .failure(.invalidMove("Tile does not match right open end \(right).")) }
             }
 
             next.boardCells[tileIdx] = 100 + chainCount
@@ -816,7 +809,7 @@ public enum RoomWave2Engines {
                         score += (20 - dist) * 6
                     } else if seat == 0, let k = sim.boardCells.firstIndex(of: 2) {
                         let kr = k / 11, kc = k % 11
-                        let adjAtk = [(-1,0),(1,0),(0,-1),(0,1)].filter {
+                        let adjAtk = [(-1, 0), (1, 0), (0, -1), (0, 1)].filter {
                             let nr = kr + $0.0, nc = kc + $0.1
                             return nr >= 0 && nr < 11 && nc >= 0 && nc < 11 && sim.boardCells[nr * 11 + nc] == 0
                         }.count
@@ -1113,8 +1106,7 @@ public enum RoomWave2Engines {
                 let nr = r + dr, nc = c + dc
                 guard nr >= 0 && nr < 9 && nc >= 0 && nc < 9 else { continue }
                 let n = nr * 9 + nc
-                if cells[n] == -1 { liberties.insert(n) }
-                else if cells[n] == color && group.insert(n).inserted { stack.append(n) }
+                if cells[n] == -1 { liberties.insert(n) } else if cells[n] == color && group.insert(n).inserted { stack.append(n) }
             }
         }
         return (group, liberties)
@@ -1177,8 +1169,7 @@ public enum RoomWave2Engines {
                     }
                 }
             }
-            if borders == [0] { black += region.count }
-            else if borders == [1] { white += region.count }
+            if borders == [0] { black += region.count } else if borders == [1] { white += region.count }
         }
         return (black, white)
     }

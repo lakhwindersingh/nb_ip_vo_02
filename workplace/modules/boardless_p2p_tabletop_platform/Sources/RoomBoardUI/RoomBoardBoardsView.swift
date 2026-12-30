@@ -293,7 +293,7 @@ struct RoomBoardPieceToken: View {
     var style: RoomBoardPieceStyle = .standard
     var isSelected: Bool = false
     var isKing: Bool = false
-    var label: String? = nil
+    var label: String?
     var isLightPiece: Bool = false
 
     private var themeAccent: Color {

@@ -398,7 +398,7 @@ public struct CrosswordSuiteGameView: View {
                         .font(.subheadline.bold())
                     Spacer()
                     #if canImport(UIKit)
-                    if let cur = activeClue, (puzzle.isClueSolved(cur) || puzzle.won) {
+                    if let cur = activeClue, puzzle.isClueSolved(cur) || puzzle.won {
                         Button("Define Solved") {
                             lookupTerm = cur.answer
                         }

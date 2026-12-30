@@ -8,12 +8,12 @@ final class AppAccessState: ObservableObject {
     @Published var entitlement: EntitlementTier = .free
     @Published var quota = DailyPlayQuotaManager()
     @Published var selectedDifficulty: DifficultyLevel = .beginner
-    @Published var paywallReason: String? = nil
-    @Published var activeGame: PuzzleEntry? = nil
+    @Published var paywallReason: String?
+    @Published var activeGame: PuzzleEntry?
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
 
     @Published var isProcessingPurchase = false
-    @Published var purchaseStatusMessage: String? = nil
+    @Published var purchaseStatusMessage: String?
 
     private let storeKit = StoreKit2EntitlementService(initialTier: .free)
 

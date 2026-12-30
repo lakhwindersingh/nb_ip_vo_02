@@ -148,11 +148,9 @@ public struct TilePainterState: Codable, Sendable {
         walls[0][0] = false
         for r in 0..<n {
             let cols = r.isMultiple(of: 2) ? Array(0..<n) : Array((0..<n).reversed())
-            for c in cols {
-                if (r, c) != (0, 0) {
-                    walls[r][c] = false
-                    route.append(GridCoord(r, c))
-                }
+            for c in cols where (r, c) != (0, 0) {
+                walls[r][c] = false
+                route.append(GridCoord(r, c))
             }
         }
         // Add small stage-specific wall corners while keeping the serpentine cover valid!

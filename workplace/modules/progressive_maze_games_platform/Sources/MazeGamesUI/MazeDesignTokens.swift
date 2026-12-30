@@ -28,26 +28,26 @@ public enum MazeBoardTheme: String, CaseIterable, Identifiable {
     public func boardSurface(isDark: Bool) -> Color {
         switch self {
         case .obsidianSlate:
-            isDark ? Color(red: 0.10, green: 0.12, blue: 0.16) : Color(red: 0.89, green: 0.87, blue: 0.83)
+            return isDark ? Color(red: 0.10, green: 0.12, blue: 0.16) : Color(red: 0.89, green: 0.87, blue: 0.83)
         case .warmParchment:
-            isDark ? Color(red: 0.16, green: 0.13, blue: 0.10) : Color(red: 0.95, green: 0.91, blue: 0.82)
+            return isDark ? Color(red: 0.16, green: 0.13, blue: 0.10) : Color(red: 0.95, green: 0.91, blue: 0.82)
         case .cyberGrid:
-            isDark ? Color(red: 0.05, green: 0.09, blue: 0.13) : Color(red: 0.85, green: 0.91, blue: 0.95)
+            return isDark ? Color(red: 0.05, green: 0.09, blue: 0.13) : Color(red: 0.85, green: 0.91, blue: 0.95)
         case .frostedIce:
-            isDark ? Color(red: 0.09, green: 0.15, blue: 0.21) : Color(red: 0.87, green: 0.94, blue: 0.98)
+            return isDark ? Color(red: 0.09, green: 0.15, blue: 0.21) : Color(red: 0.87, green: 0.94, blue: 0.98)
         }
     }
 
     public func wallColor(isDark: Bool) -> Color {
         switch self {
         case .obsidianSlate:
-            isDark ? Color(red: 0.28, green: 0.33, blue: 0.42) : Color(red: 0.22, green: 0.24, blue: 0.29)
+            return isDark ? Color(red: 0.28, green: 0.33, blue: 0.42) : Color(red: 0.22, green: 0.24, blue: 0.29)
         case .warmParchment:
-            isDark ? Color(red: 0.42, green: 0.34, blue: 0.24) : Color(red: 0.36, green: 0.26, blue: 0.16)
+            return isDark ? Color(red: 0.42, green: 0.34, blue: 0.24) : Color(red: 0.36, green: 0.26, blue: 0.16)
         case .cyberGrid:
-            isDark ? Color(red: 0.15, green: 0.32, blue: 0.44) : Color(red: 0.12, green: 0.26, blue: 0.38)
+            return isDark ? Color(red: 0.15, green: 0.32, blue: 0.44) : Color(red: 0.12, green: 0.26, blue: 0.38)
         case .frostedIce:
-            isDark ? Color(red: 0.26, green: 0.44, blue: 0.58) : Color(red: 0.22, green: 0.40, blue: 0.56)
+            return isDark ? Color(red: 0.26, green: 0.44, blue: 0.58) : Color(red: 0.22, green: 0.40, blue: 0.56)
         }
     }
 

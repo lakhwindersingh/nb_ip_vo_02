@@ -277,7 +277,7 @@ public struct TimingSteps3DView: View {
                                 ForEach(0..<n, id: \.self) { c in
                                     let coord = GridCoord(r, c)
                                     Button {
-                                        if let dir = gridStepDir(state.player, to: coord), state.step(dir), (state.won || state.lost) {
+                                        if let dir = gridStepDir(state.player, to: coord), state.step(dir), state.won || state.lost {
                                             onResult(state.stage, state.won, max(1, Int(Date().timeIntervalSince(startDate))))
                                         }
                                     } label: {
@@ -688,8 +688,8 @@ public struct TilePainterView: View {
                     onNew: { reset(state.stage) },
                     onUndo: { _ = state.undo() },
                     onHint: {
-                        for dir in MazeDirection.allCases {
-                            if state.step(dir) { break }
+                        for dir in MazeDirection.allCases where state.step(dir) {
+                            break
                         }
                     },
                     onShowRules: { showRules = true }

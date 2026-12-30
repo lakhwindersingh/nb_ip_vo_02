@@ -103,10 +103,11 @@ public struct ChakraPatraGameHostView: View {
                         p2p.send(ChakraPatraP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
                     }
                 },
-                onShowSettings: { showSettings = true }
-            ) { won, secs in
-                onMatchComplete?(level, won, secs)
-            }
+                onShowSettings: { showSettings = true },
+                onComplete: { won, secs in
+                    onMatchComplete?(level, won, secs)
+                }
+            )
             .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)-\(settings.showHukmBadges)-\(settings.dimIllegalCards)-\(settings.strictRevokeGuard)-\(pendingSnapshot?.sequence ?? 0)")
         }
     }
@@ -137,18 +138,18 @@ public struct ChakraPatraTableView: View {
     @State private var currentTrick: [(seat: Int, card: GanjifaCard)] = []
     @State private var playedIDs: Set<String> = []
     @State private var currentTurnSeat: Int
-    @State private var passCurtainSeat: Int? = nil
+    @State private var passCurtainSeat: Int?
     @State private var mistakes = 0
     @State private var hintsUsed = 0
-    @State private var hintedCardID: String? = nil
+    @State private var hintedCardID: String?
     @State private var isAITurn = false
-    @State private var turnTask: Task<Void, Never>? = nil
+    @State private var turnTask: Task<Void, Never>?
     @State private var solved = false
     @State private var isLost = false
     @State private var hasRecorded = false
     @State private var status: String
     @State private var startDate = Date()
-    @State private var frozenSecs: Int? = nil
+    @State private var frozenSecs: Int?
     @State private var turnSequence: UInt64 = 0
     @State private var didApplyInitialSnapshot = false
 

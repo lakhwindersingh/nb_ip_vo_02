@@ -9,14 +9,14 @@ import AppIntents
 final class LexiconAccessState: ObservableObject {
     @Published var storeKitEntitlement: LexiconEntitlementTier = .free
     @Published var quota = LexiconDailyQuotaManager()
-    @Published var activeGame: LexiconGameEntry? = nil
-    @Published var selectedPillar: LexiconPillar? = nil
+    @Published var activeGame: LexiconGameEntry?
+    @Published var selectedPillar: LexiconPillar?
     @Published var selectedDifficulty: LexiconDifficultyLevel = .intermediate
     @Published var selectedTopic: LexiconTopicPack = .all
-    @Published var paywallReason: String? = nil
+    @Published var paywallReason: String?
     @Published var stats: LexiconStatsStore = LexiconStatsStore.load()
     @Published var isProcessingPurchase = false
-    @Published var purchaseMessage: String? = nil
+    @Published var purchaseMessage: String?
     @AppStorage(LexiconTestTierMode.storageKey) var testTierRaw = LexiconTestTierMode.live.rawValue {
         didSet { objectWillChange.send() }
     }

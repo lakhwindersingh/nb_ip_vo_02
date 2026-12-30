@@ -9,13 +9,13 @@ import AppIntents
 final class MazeShiftAccessState: ObservableObject {
     @Published var entitlement: MazeEntitlementTier = .free
     @Published var quota = MazeDailyPlayQuotaManager()
-    @Published var activeGame: MazeGameEntry? = nil
-    @Published var selectedPillar: MazePillar? = nil
-    @Published var paywallReason: String? = nil
+    @Published var activeGame: MazeGameEntry?
+    @Published var selectedPillar: MazePillar?
+    @Published var paywallReason: String?
     @Published var stats: MazeStatsStore
     @Published var campaignProgress: MazeCampaignProgress
     @Published var isProcessingPurchase = false
-    @Published var purchaseMessage: String? = nil
+    @Published var purchaseMessage: String?
 
     private let storeKit = MazeStoreKitEntitlementService()
 

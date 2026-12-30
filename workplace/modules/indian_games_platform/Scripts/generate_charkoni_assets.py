@@ -12,7 +12,6 @@ from urllib.parse import urljoin, urlsplit
 import requests
 from PIL import Image, ImageChops, ImageOps
 
-
 SIZE = 512
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_ROOT = ROOT / "App" / "Assets.xcassets"

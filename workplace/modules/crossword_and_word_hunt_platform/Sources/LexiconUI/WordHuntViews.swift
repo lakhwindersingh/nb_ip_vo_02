@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import LexiconKit
 
@@ -471,6 +472,8 @@ public struct WordHuntSuiteGameView: View {
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
                     .focused($focusedTextInput, equals: .ladderLetter)
+                    .contentShape(Rectangle())
+                    .onTapGesture { focusedTextInput = .ladderLetter }
                     .accessibilityLabel("Replacement letter for slot \(selectedLadderSlot + 1)")
                     .accessibilityHint("Changes stay in the draft until you submit the rung.")
                     .onChange(of: ladderLetterInput) { _, value in handleLadderLetterInput(value) }
@@ -573,6 +576,8 @@ public struct WordHuntSuiteGameView: View {
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
                     .focused($focusedTextInput, equals: .chainWord)
+                    .contentShape(Rectangle())
+                    .onTapGesture { focusedTextInput = .chainWord }
                     .accessibilityLabel("Next word, beginning with \(chain.requiredFirstLetter)")
                     .accessibilityHint("The first letter is fixed; enter the remaining letters.")
                     .onChange(of: chainDraft) { _, value in
@@ -620,6 +625,8 @@ public struct WordHuntSuiteGameView: View {
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
                     .focused($focusedTextInput, equals: .passageWord)
+                    .contentShape(Rectangle())
+                    .onTapGesture { focusedTextInput = .passageWord }
                     .accessibilityLabel("Word found in the passage")
                     .onChange(of: passageDraft) { _, value in
                         let normalized = normalizedLetters(value)
@@ -750,6 +757,8 @@ public struct WordHuntSuiteGameView: View {
                     .font(.title3.bold().monospaced())
                     .textFieldStyle(.roundedBorder)
                     .focused($focusedTextInput, equals: .echoWord)
+                    .contentShape(Rectangle())
+                    .onTapGesture { focusedTextInput = .echoWord }
                     .disabled(echo.won || echo.lost)
                     .accessibilityLabel("Guess the secret word")
                     .onChange(of: echoDraft) { _, value in

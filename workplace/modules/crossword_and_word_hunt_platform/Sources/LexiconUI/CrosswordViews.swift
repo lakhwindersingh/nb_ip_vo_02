@@ -148,6 +148,8 @@ public struct CrosswordSuiteGameView: View {
                             .font(.title3.bold().monospaced())
                             .textFieldStyle(.roundedBorder)
                             .focused($letterInputFocused)
+                            .contentShape(Rectangle())
+                            .onTapGesture { letterInputFocused = true }
                             .disabled(puzzle.won || (entry.id == "diagramless_grid" && blockStampMode))
                             .accessibilityLabel("Enter a letter for the selected crossword square")
                             .accessibilityHint("Uses the standard Apple keyboard.")
@@ -167,6 +169,11 @@ public struct CrosswordSuiteGameView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
                 .background(.bar)
+            }
+        }
+        .onAppear {
+            if entry.id != "criss_cross_fill_in" && !puzzle.won {
+                requestKeyboardFocus()
             }
         }
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
@@ -248,7 +255,7 @@ public struct CrosswordSuiteGameView: View {
                                     } else {
                                         selectedCell = coord
                                     }
-                                    letterInputFocused = true
+                                    requestKeyboardFocus()
                                 }
                             } label: {
                                 ZStack {
@@ -365,7 +372,7 @@ public struct CrosswordSuiteGameView: View {
                             for rr in 0..<puzzle.rows {
                                 for cc in 0..<puzzle.cols where puzzle.cipherNumbers[rr][cc] == code {
                                     selectedCell = CellCoord(rr, cc)
-                                    letterInputFocused = true
+                                    requestKeyboardFocus()
                                     return
                                 }
                             }
@@ -412,7 +419,7 @@ public struct CrosswordSuiteGameView: View {
                         if let first = clue.coords.first {
                             selectedCell = first
                             acrossDirection = clue.isAcross
-                            letterInputFocused = true
+                            requestKeyboardFocus()
                         }
                     } label: {
                         HStack(alignment: .top, spacing: 8) {
@@ -460,6 +467,12 @@ public struct CrosswordSuiteGameView: View {
             }
         }
         puzzle.clearCell(at: selectedCell.r, selectedCell.c)
+    }
+
+    private func requestKeyboardFocus() {
+        DispatchQueue.main.async {
+            letterInputFocused = true
+        }
     }
 
     private func handleNativeLetterInput(_ input: String) {

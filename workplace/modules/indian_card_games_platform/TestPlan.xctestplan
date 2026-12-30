@@ -1,0 +1,49 @@
+{
+  "configurations" : [
+    {
+      "id" : "C4A1B001-1000-4000-8000-000000000001",
+      "name" : "Core & Card Rules",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "CHAKRAPATRA_TEST_MODE",
+            "value" : "core"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    },
+    {
+      "id" : "C4A1B001-1000-4000-8000-000000000002",
+      "name" : "Dark Mode & Accessibility",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "CHAKRAPATRA_TEST_MODE",
+            "value" : "accessibility"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : true,
+    "maximumTestExecutionTimeAllowance" : 120,
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "IndianCardTests",
+        "name" : "IndianCardTests"
+      }
+    }
+  ],
+  "version" : 1
+}

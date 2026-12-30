@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		ACB4A6AA30E5AFC400819A5D /* TestPlan.xctestplan in Resources */ = {isa = PBXBuildFile; fileRef = ACB4A6A930E5AFC400819A5D /* TestPlan.xctestplan */; };
 		C10000010000000000000001 /* App/LexiconForgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000010000000000000001 /* App/LexiconForgeApp.swift */; };
 		C10000020000000000000001 /* LexiconKit in Frameworks */ = {isa = PBXBuildFile; productRef = C30000010000000000000001 /* LexiconKit */; };
 		C10000030000000000000001 /* LexiconUI in Frameworks */ = {isa = PBXBuildFile; productRef = C30000020000000000000001 /* LexiconUI */; };
@@ -14,6 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		ACB4A6A930E5AFC400819A5D /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 		C20000010000000000000001 /* App/LexiconForgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/LexiconForgeApp.swift; sourceTree = "<group>"; };
 		C20000020000000000000001 /* App/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
 		C20000030000000000000001 /* LexiconForge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LexiconForge.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -36,6 +38,7 @@
 		C50000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				ACB4A6A930E5AFC400819A5D /* TestPlan.xctestplan */,
 				C20000010000000000000001 /* App/LexiconForgeApp.swift */,
 				C20000020000000000000001 /* App/Info.plist */,
 				C20000040000000000000001 /* App/Assets.xcassets */,
@@ -111,6 +114,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ACB4A6AA30E5AFC400819A5D /* TestPlan.xctestplan in Resources */,
 				C10000050000000000000001 /* App/Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -226,9 +230,9 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Lexikatha;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.word-games";
 				MARKETING_VERSION = 1.1;
-				SDKROOT = iphoneos;
 				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.lexiconforge;
 				PRODUCT_NAME = LexiconForge;
+				SDKROOT = iphoneos;
 				STRIP_INSTALLED_PRODUCT = YES;
 				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
 				SWIFT_VERSION = 6.0;
@@ -248,9 +252,9 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Lexikatha;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.word-games";
 				MARKETING_VERSION = 1.1;
-				SDKROOT = iphoneos;
 				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.lexiconforge;
 				PRODUCT_NAME = LexiconForge;
+				SDKROOT = iphoneos;
 				STRIP_INSTALLED_PRODUCT = YES;
 				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
 				SWIFT_VERSION = 6.0;

@@ -553,3 +553,28 @@ import Testing
         }
     }
 }
+
+@Test func testPlanCatalogFreeCountAndCampaignStageBounds() throws {
+    let entries = IndianCatalog.shared.entries
+    let freeCount = entries.filter { $0.tier == .free }.count
+    #expect(entries.count == 23)
+    #expect(freeCount > 0 && freeCount < entries.count)
+    let progress = IndianGameCampaignProgress()
+    for entry in entries {
+        for diff in DifficultyLevel.allCases {
+            let st = progress.currentStage(gameID: entry.id, difficulty: diff)
+            #expect((1...IndianGameCampaignProgress.maximumStage).contains(st))
+        }
+    }
+    let planURL = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .appendingPathComponent("TestPlan.xctestplan")
+    let planData = try Data(contentsOf: planURL)
+    let planJSON = try JSONSerialization.jsonObject(with: planData) as? [String: Any]
+    let configs = planJSON?["configurations"] as? [[String: Any]]
+    let targets = planJSON?["testTargets"] as? [[String: Any]]
+    #expect((configs?.count ?? 0) >= 2)
+    #expect((targets?.count ?? 0) == 1)
+}

@@ -1,0 +1,49 @@
+{
+  "configurations" : [
+    {
+      "id" : "D5A2C001-1000-4000-8000-000000000001",
+      "name" : "Core & Heritage Board Rules",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "PASACOWRIE_TEST_MODE",
+            "value" : "core"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    },
+    {
+      "id" : "D5A2C001-1000-4000-8000-000000000002",
+      "name" : "Dark Mode & Accessibility",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "PASACOWRIE_TEST_MODE",
+            "value" : "accessibility"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : true,
+    "maximumTestExecutionTimeAllowance" : 120,
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "IndianGamesTests",
+        "name" : "IndianGamesTests"
+      }
+    }
+  ],
+  "version" : 1
+}

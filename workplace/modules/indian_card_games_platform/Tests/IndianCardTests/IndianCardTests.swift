@@ -277,3 +277,27 @@ import Testing
         #expect(spec.openingLeadNote.lowercased().contains("krishna"))
     }
 }
+
+@Test func testPlanCatalogFreeCountAndAllCardGamesMultiSeatInvariants() throws {
+    let entries = IndianCardCatalog.shared.entries
+    let freeCount = entries.filter { $0.tier == .free }.count
+    #expect(entries.count == 20)
+    #expect(freeCount > 0 && freeCount < entries.count)
+    for entry in entries {
+        #expect(!entry.summary.isEmpty)
+        let spec = ChakraPatraLibrary.matchSpec(for: entry, level: .beginner, seed: 42)
+        #expect(spec.hands.count == spec.seatCount)
+        #expect(spec.hands.allSatisfy { !$0.isEmpty })
+    }
+    let planURL = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .appendingPathComponent("TestPlan.xctestplan")
+    let planData = try Data(contentsOf: planURL)
+    let planJSON = try JSONSerialization.jsonObject(with: planData) as? [String: Any]
+    let configs = planJSON?["configurations"] as? [[String: Any]]
+    let targets = planJSON?["testTargets"] as? [[String: Any]]
+    #expect((configs?.count ?? 0) >= 2)
+    #expect((targets?.count ?? 0) == 1)
+}

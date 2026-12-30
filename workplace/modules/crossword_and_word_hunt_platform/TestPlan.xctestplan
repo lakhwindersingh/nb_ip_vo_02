@@ -1,0 +1,53 @@
+{
+  "configurations" : [
+    {
+      "id" : "016FB522-6AC3-4276-96C3-E8EECFB2539B",
+      "name" : "Core & Invariants (Light)",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "LEXICON_TEST_MODE",
+            "value" : "core"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    },
+    {
+      "id" : "A4C72E11-8B4D-4F92-9E15-100000000002",
+      "name" : "Dark Mode & Accessibility",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "LEXICON_TEST_MODE",
+            "value" : "accessibility"
+          },
+          {
+            "key" : "LEXICON_LARGE_PRINT",
+            "value" : "1"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : true,
+    "maximumTestExecutionTimeAllowance" : 120,
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "LexiconTests",
+        "name" : "LexiconTests"
+      }
+    }
+  ],
+  "version" : 1
+}

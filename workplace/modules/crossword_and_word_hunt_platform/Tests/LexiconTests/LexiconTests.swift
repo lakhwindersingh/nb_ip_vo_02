@@ -806,4 +806,29 @@ struct LexiconTests {
         let rush = AdjacentRushState.make(stage: -2, difficulty: .beginner, seed: 10)
         #expect(rush.gridSize == 4)
     }
+
+    @Test("TestPlan configurations cover free-tier catalog, stage bounds, and rules completeness")
+    func testPlanFreeCountStagesAndRulesCompleteness() throws {
+        let catalog = WordGameCatalog.shared
+        let freeCount = catalog.allGames.filter { $0.tier == .free }.count
+        #expect(freeCount == 17)
+        #expect(catalog.allGames.count == 30)
+        for entry in catalog.allGames {
+            #expect(entry.maxStages >= 1)
+            #expect(!entry.tagline.isEmpty)
+            #expect(!entry.howToPlay.isEmpty)
+            #expect(!entry.strategies.isEmpty)
+        }
+        let planURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("TestPlan.xctestplan")
+        let planData = try Data(contentsOf: planURL)
+        let planJSON = try JSONSerialization.jsonObject(with: planData) as? [String: Any]
+        let configs = planJSON?["configurations"] as? [[String: Any]]
+        let targets = planJSON?["testTargets"] as? [[String: Any]]
+        #expect((configs?.count ?? 0) >= 2)
+        #expect((targets?.count ?? 0) == 1)
+    }
 }

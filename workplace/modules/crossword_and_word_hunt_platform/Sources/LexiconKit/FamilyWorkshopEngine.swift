@@ -18,8 +18,8 @@ public struct StoryLoomBlank: Identifiable, Hashable, Codable, Sendable {
 
 public struct StoryLoomState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let topicLabel: String
     public let title: String
     public let segments: [String]
@@ -169,8 +169,8 @@ public struct SyllablePetal: Identifiable, Hashable, Codable, Sendable {
 
 public struct SyllableBloomState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let topicLabel: String
     public let targetWords: [String]
     public var petals: [SyllablePetal]
@@ -291,8 +291,8 @@ public struct SoundTwinTile: Identifiable, Hashable, Codable, Sendable {
 
 public struct SoundTwinState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let topicLabel: String
     public var tiles: [SoundTwinTile]
     public let totalPairs: Int
@@ -371,8 +371,8 @@ public struct SoundTwinState: Codable, LexiconChallengeReporting {
 
 public struct CompassTrailState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let gridSize: Int
     public let topicLabel: String
     public let walls: Set<CellCoord>
@@ -577,8 +577,8 @@ public struct PictureRebusItem: Identifiable, Hashable, Codable, Sendable {
 
 public struct PictureRebusState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let topicLabel: String
     public var items: [PictureRebusItem]
     public var currentIndex: Int = 0

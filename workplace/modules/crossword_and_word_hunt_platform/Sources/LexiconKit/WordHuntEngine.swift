@@ -4,8 +4,8 @@ import Foundation
 
 public struct WordSearchState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let gridSize: Int
     public var grid: [[String]]
     public let targets: [String]
@@ -137,8 +137,8 @@ public struct WordSearchState: Codable, LexiconChallengeReporting {
 
 public struct ThemePathWeaveState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public var rows: Int = 4
     public var cols: Int = 5
     public let themeName: String
@@ -214,8 +214,8 @@ public struct ThemePathWeaveState: Codable, LexiconChallengeReporting {
 
 public struct AdjacentRushState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let gridSize: Int
     public let grid: [[String]]
     public var foundWords: [String] = []
@@ -314,8 +314,8 @@ public struct AdjacentRushState: Codable, LexiconChallengeReporting {
 
 public struct TargetWheelState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let centerLetter: String
     public let outerLetters: [String]
     public var foundWords: [String] = []
@@ -369,8 +369,8 @@ public struct TargetWheelState: Codable, LexiconChallengeReporting {
 
 public struct WordLadderState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let startWord: String
     public let targetWord: String
     public var rungs: [String]
@@ -440,8 +440,8 @@ public struct WordLadderState: Codable, LexiconChallengeReporting {
 
 public struct AnagramTwistState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public var rackLetters: [String]
     public let pangramWord: String
     public var foundWords: [String] = []
@@ -508,8 +508,8 @@ public struct AnagramTwistState: Codable, LexiconChallengeReporting {
 
 public struct EndLinkChainState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public var chain: [String]
     public let targetLength: Int
     public var won: Bool = false
@@ -553,8 +553,8 @@ public struct EndLinkChainState: Codable, LexiconChallengeReporting {
 
 public struct HiddenPassageState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let passage: String
     public let targets: [String]
     public var foundTargets: Set<String> = []
@@ -593,8 +593,8 @@ public struct HiddenPassageState: Codable, LexiconChallengeReporting {
 
 public struct PerimeterBoxState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let sides: [[String]] // 4 sides x 3 letters = 12 letters
     public var usedLetters: Set<String> = []
     public var words: [String] = []
@@ -690,8 +690,8 @@ public struct EchoGuessRow: Codable, Hashable, Sendable {
 
 public struct EchoWordState: Codable, LexiconChallengeReporting {
     public let stage: Int
-    public var configuredDifficulty: LexiconDifficultyLevel? = nil
-    public var configuredMaxStages: Int? = nil
+    public var configuredDifficulty: LexiconDifficultyLevel?
+    public var configuredMaxStages: Int?
     public let secretWord: String
     public let wordLength: Int
     public var rows: [EchoGuessRow] = []

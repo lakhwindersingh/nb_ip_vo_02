@@ -160,6 +160,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ChakraPatra;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.chakrapatra;
 				PRODUCT_NAME = ChakraPatra;
 				SWIFT_VERSION = 6.0;
@@ -176,6 +177,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ChakraPatra;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.chakrapatra;
 				PRODUCT_NAME = ChakraPatra;
 				SWIFT_VERSION = 6.0;

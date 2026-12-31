@@ -1,12 +1,12 @@
 import SwiftUI
 import IndianCardKit
 
-public struct ChakraPatraPrivacyAndDisclaimersView: View {
-    @State private var selectedCategory: ChakraPatraLegalCategory = .privacy
+public struct PatraChakraPrivacyAndDisclaimersView: View {
+    @State private var selectedCategory: PatraChakraLegalCategory = .privacy
     @State private var expandedSectionIDs: Set<String> = []
     @Environment(\.colorScheme) private var colorScheme
 
-    private let registry = ChakraPatraLegalRegistry.shared
+    private let registry = PatraChakraLegalRegistry.shared
 
     public init() {}
 
@@ -22,7 +22,7 @@ public struct ChakraPatraPrivacyAndDisclaimersView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
         }
-        .background(colorScheme == .dark ? ChakraPatraDesignTokens.surfacePrimaryDark : ChakraPatraDesignTokens.surfacePrimaryLight)
+        .background(colorScheme == .dark ? PatraChakraDesignTokens.surfacePrimaryDark : PatraChakraDesignTokens.surfacePrimaryLight)
         .navigationTitle("Privacy & Disclaimers")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -34,16 +34,16 @@ public struct ChakraPatraPrivacyAndDisclaimersView: View {
             HStack(spacing: 10) {
                 Image(systemName: "lock.shield.fill")
                     .font(.title2)
-                    .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                    .foregroundStyle(PatraChakraDesignTokens.accentGold)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("ChakraPatra Privacy & Legal Notice")
+                    Text("PatraChakra Privacy & Legal Notice")
                         .font(.headline.weight(.bold))
                     Text("Version \(registry.appVersion) • Effective \(registry.effectiveDate)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("ChakraPatra is an independent clean-room card game platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, simulated gaming compliance, and accessibility.")
+            Text("PatraChakra is an independent clean-room card game platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, simulated gaming compliance, and accessibility.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -84,14 +84,14 @@ public struct ChakraPatraPrivacyAndDisclaimersView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(ChakraPatraDesignTokens.accentBrandLight.opacity(0.12))
-        .foregroundStyle(ChakraPatraDesignTokens.accentBrandLight)
+        .background(PatraChakraDesignTokens.accentBrandLight.opacity(0.12))
+        .foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
         .clipShape(Capsule())
     }
 
     private var categorySegmentedPicker: some View {
         Picker("Category", selection: $selectedCategory) {
-            ForEach(ChakraPatraLegalCategory.allCases) { category in
+            ForEach(PatraChakraLegalCategory.allCases) { category in
                 Text(category.rawValue).tag(category)
             }
         }
@@ -108,7 +108,7 @@ public struct ChakraPatraPrivacyAndDisclaimersView: View {
         }
     }
 
-    private func sectionCard(_ section: ChakraPatraLegalSection) -> some View {
+    private func sectionCard(_ section: PatraChakraLegalSection) -> some View {
         let isExpanded = expandedSectionIDs.contains(section.id)
 
         return VStack(alignment: .leading, spacing: 10) {
@@ -124,7 +124,7 @@ public struct ChakraPatraPrivacyAndDisclaimersView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: section.iconName)
                         .font(.title3)
-                        .foregroundStyle(ChakraPatraDesignTokens.accentGold)
+                        .foregroundStyle(PatraChakraDesignTokens.accentGold)
                         .frame(width: 28, height: 28)
 
                     VStack(alignment: .leading, spacing: 4) {
@@ -156,7 +156,7 @@ public struct ChakraPatraPrivacyAndDisclaimersView: View {
                     ForEach(section.details, id: \.self) { bullet in
                         HStack(alignment: .top, spacing: 8) {
                             Circle()
-                                .fill(ChakraPatraDesignTokens.accentBrandLight)
+                                .fill(PatraChakraDesignTokens.accentBrandLight)
                                 .frame(width: 5, height: 5)
                                 .padding(.top, 6)
                             Text(bullet)

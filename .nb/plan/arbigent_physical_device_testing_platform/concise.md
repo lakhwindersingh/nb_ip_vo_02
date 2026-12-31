@@ -43,7 +43,7 @@ Establish an autonomous, resilient, AI-driven E2E black-box UI testing pipeline 
 
 ## 2. Target Applications Under Test
 1. **Udokus** (`com.neutronbinary.udokus`) — 21 Logic Grid Puzzles (Sudoku, Killer, Samurai, Kakuro).
-2. **ChakraPatra** (`com.neutronbinary.chakrapatra`) — 16 Ganjifa Circular Card Games (Dashavatara, Mughal, Chhad).
+2. **PatraChakra** (`com.neutronbinary.patrachakra`) — 16 Ganjifa Circular Card Games (Dashavatara, Mughal, Chhad).
 3. **Knotas** (`com.neutronbinary.knotas`) — 20 Tactile & Mechanical Puzzles (Planar Untangle, Rope Loops, Intersections).
 4. **LexiconForge** (`com.neutronbinary.lexiconforge`) — 25 Crossword & Word-Hunt Construction Games.
 5. **PasaCowrie** (`com.neutronbinary.pasacowrie`) — 20 Indian Heritage Board Games (Pachisi, Chaturanga, Aadu Puli Aattam).
@@ -54,7 +54,7 @@ Establish an autonomous, resilient, AI-driven E2E black-box UI testing pipeline 
 | Application | iPhone (Handheld Testbed) | iPad (Tablet Testbed) | Dual-Device Synergy |
 | :--- | :--- | :--- | :--- |
 | **Udokus** | 9x9 grid thumb ergonomics, keypad reach, Dynamic Island clearance. | 21x21 Samurai Sudoku, candidate notes split panel. | Solo testing. |
-| **ChakraPatra** | Circular 12-card hand fanning, trick discard pile visibility. | Multi-hand trick table, historical text sidebar, 10/12-suit decks. | Solo testing vs AI. |
+| **PatraChakra** | Circular 12-card hand fanning, trick discard pile visibility. | Multi-hand trick table, historical text sidebar, 10/12-suit decks. | Solo testing vs AI. |
 | **Knotas** | Vertex drag precision on 4.7"–6.7" screens, haptic triggers. | High-vertex graph puzzles (30+ nodes), two-hand pinch-zoom. | Solo testing. |
 | **LexiconForge** | Keyboard avoidance, on-screen clue scrolling, quick anagram tap. | Side-by-side Crossword grid & clue lists, Anagram wheel split. | Solo testing. |
 | **PasaCowrie** | Cowrie shell throw tap target, board track auto-scrolling. | Full 2D/3D board rendering, multi-token piles. | Pass-and-play validation. |
@@ -63,7 +63,7 @@ Establish an autonomous, resilient, AI-driven E2E black-box UI testing pipeline 
 ## 4. Scenario Catalog (`user/plans/arbigent_scenarios/`)
 - `udokus_gameplay_and_notes.yaml`: Killer Sudoku dotted cages, candidate notes mode, number input, undo verification.
 - `roomboard_p2p_dual_device.yaml`: Dual-device Near-Field P2P matchmaking, room advertising, turn handover sync.
-- `chakrapatra_ganjifa_trick_play.yaml`: Dashavatara Ganjifa 10-suit deal, Raja/Pradhan lead, Day/Night trick resolution.
+- `patrachakra_ganjifa_trick_play.yaml`: Dashavatara Ganjifa 10-suit deal, Raja/Pradhan lead, Day/Night trick resolution.
 - `lexiconforge_crossword_and_paywall.yaml`: Crossword clue navigation, letter entry, StoreKit 2 paywall & legal links.
 - `knotas_mechanical_untangle.yaml`: Planar graph vertex dragging, touch physics, red-to-gold untangle transition.
 - `pasacowrie_board_mechanics.yaml`: Cowrie shell roll animation, score calculation, pawn selection, legal track moves.

@@ -7,16 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000010000000000000001 /* App/PatraChakraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* App/PatraChakraApp.swift */; };
+		A10000010000000000000001 /* App/GanjifaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* App/GanjifaApp.swift */; };
 		A10000020000000000000001 /* IndianCardKit in Frameworks */ = {isa = PBXBuildFile; productRef = A30000010000000000000001 /* IndianCardKit */; };
 		A10000030000000000000001 /* IndianCardUI in Frameworks */ = {isa = PBXBuildFile; productRef = A30000020000000000000001 /* IndianCardUI */; };
 		A10000050000000000000001 /* App/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* App/Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A20000010000000000000001 /* App/PatraChakraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/PatraChakraApp.swift; sourceTree = "<group>"; };
+		A20000010000000000000001 /* App/GanjifaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/GanjifaApp.swift; sourceTree = "<group>"; };
 		A20000020000000000000001 /* App/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
-		A20000030000000000000001 /* PatraChakra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PatraChakra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000030000000000000001 /* Ganjifa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ganjifa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000040000000000000001 /* App/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -36,7 +36,7 @@
 		A50000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				A20000010000000000000001 /* App/PatraChakraApp.swift */,
+				A20000010000000000000001 /* App/GanjifaApp.swift */,
 				A20000020000000000000001 /* App/Info.plist */,
 				A20000040000000000000001 /* App/Assets.xcassets */,
 				A50000020000000000000001 /* Products */,
@@ -46,7 +46,7 @@
 		A50000020000000000000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A20000030000000000000001 /* PatraChakra.app */,
+				A20000030000000000000001 /* Ganjifa.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -54,9 +54,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A60000010000000000000001 /* PatraChakraApp */ = {
+		A60000010000000000000001 /* GanjifaApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A70000020000000000000001 /* Build configuration list for PBXNativeTarget "PatraChakraApp" */;
+			buildConfigurationList = A70000020000000000000001 /* Build configuration list for PBXNativeTarget "GanjifaApp" */;
 			buildPhases = (
 				A80000010000000000000001 /* Sources */,
 				A40000010000000000000001 /* Frameworks */,
@@ -66,13 +66,13 @@
 			);
 			dependencies = (
 			);
-			name = PatraChakraApp;
+			name = GanjifaApp;
 			packageProductDependencies = (
 				A30000010000000000000001 /* IndianCardKit */,
 				A30000020000000000000001 /* IndianCardUI */,
 			);
-			productName = PatraChakraApp;
-			productReference = A20000030000000000000001 /* PatraChakra.app */;
+			productName = GanjifaApp;
+			productReference = A20000030000000000000001 /* Ganjifa.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +85,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = A70000010000000000000001 /* Build configuration list for PBXProject "PatraChakraApp" */;
+			buildConfigurationList = A70000010000000000000001 /* Build configuration list for PBXProject "GanjifaApp" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -101,7 +101,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A60000010000000000000001 /* PatraChakraApp */,
+				A60000010000000000000001 /* GanjifaApp */,
 			);
 		};
 /* End PBXProject section */
@@ -122,7 +122,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000010000000000000001 /* App/PatraChakraApp.swift in Sources */,
+				A10000010000000000000001 /* App/GanjifaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -134,6 +134,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_NAME = Ganjifa;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
 				SWIFT_VERSION = 6.0;
@@ -145,6 +146,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_NAME = Ganjifa;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
 				SWIFT_VERSION = 6.0;
@@ -159,10 +161,10 @@
 				DEVELOPMENT_TEAM = 9NNYVAWRJ7;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = PatraChakra;
+				INFOPLIST_KEY_CFBundleDisplayName = Ganjifa;
 				MARKETING_VERSION = 1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.patrachakra;
-				PRODUCT_NAME = PatraChakra;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.ios.games.ganjifa;
+				PRODUCT_NAME = Ganjifa;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -176,10 +178,10 @@
 				DEVELOPMENT_TEAM = 9NNYVAWRJ7;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = PatraChakra;
+				INFOPLIST_KEY_CFBundleDisplayName = Ganjifa;
 				MARKETING_VERSION = 1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.patrachakra;
-				PRODUCT_NAME = PatraChakra;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neutronbinary.ios.games.ganjifa;
+				PRODUCT_NAME = Ganjifa;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -188,7 +190,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A70000010000000000000001 /* Build configuration list for PBXProject "PatraChakraApp" */ = {
+		A70000010000000000000001 /* Build configuration list for PBXProject "GanjifaApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AB0000010000000000000001 /* Debug */,
@@ -197,7 +199,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		A70000020000000000000001 /* Build configuration list for PBXNativeTarget "PatraChakraApp" */ = {
+		A70000020000000000000001 /* Build configuration list for PBXNativeTarget "GanjifaApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AB0000030000000000000001 /* Debug */,

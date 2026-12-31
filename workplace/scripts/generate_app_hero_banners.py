@@ -71,9 +71,9 @@ APPS = {
         "seed": 2812291002,
         "motif": "An ivory crossword tile board with precise recessed squares, a few dark inlay blocks, and one small antique-gold letterless clue medallion.",
     },
-    "patrachakra": {
-        "asset_dir": "workplace/modules/indian_card_games_platform/App/Assets.xcassets/PatraChakraHeroBanner.imageset",
-        "filename": "PatraChakraHeroBanner.png",
+    "ganjifa": {
+        "asset_dir": "workplace/modules/indian_card_games_platform/App/Assets.xcassets/GanjifaHeroBanner.imageset",
+        "filename": "GanjifaHeroBanner.png",
         "seed": 2812291003,
         "motif": "A small fan of circular Indian Ganjifa cards around an ornate navy-and-gold sun medallion; card faces carry only abstract ornamental motifs, no readable marks.",
     },

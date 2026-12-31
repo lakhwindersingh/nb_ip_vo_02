@@ -2,8 +2,10 @@ import Foundation
 
 // MARK: - 11. Classic 8-Way Word Search
 
-public struct WordSearchState: Codable, Sendable {
+public struct WordSearchState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let gridSize: Int
     public var grid: [[String]]
     public let targets: [String]
@@ -16,8 +18,10 @@ public struct WordSearchState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .beginner,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = 3101
+        seed: UInt64 = 3101,
+        maxStages: Int = 10
     ) -> WordSearchState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let n: Int = {
             switch difficulty {
             case .beginner: return 7
@@ -25,8 +29,9 @@ public struct WordSearchState: Codable, Sendable {
             case .expert: return 11
             }
         }()
-        let safeStage = max(1, stage)
-        let targetGoal = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
+        let safeStage = profile.stage
+        let baseTargetGoal = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
+        let targetGoal = baseTargetGoal + Int((profile.normalizedStageProgress * 2).rounded())
         var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 4219 &+ UInt64(n * 13))
         var pool = LexiconAppleAICoach.shared.relatedTopicWords(topic: topic, maxCount: 28)
             .filter { $0.count >= 4 && $0.count <= n - 1 }
@@ -90,7 +95,10 @@ public struct WordSearchState: Codable, Sendable {
                 g[r][c] = alphabet[rng.nextInt(upperBound: alphabet.count)]
             }
         }
-        return WordSearchState(stage: stage, gridSize: n, grid: g, targets: placed)
+        var state = WordSearchState(stage: safeStage, gridSize: n, grid: g, targets: placed)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     /// Validates an 8-way straight ray from `start` to `end` cleanly (for Tap-Start -> Tap-End or magnetic snap drag).
@@ -127,8 +135,10 @@ public struct WordSearchState: Codable, Sendable {
 
 // MARK: - 12. Theme Path Weave (100% Coverage Category Paths + Anchor Span)
 
-public struct ThemePathWeaveState: Codable, Sendable {
+public struct ThemePathWeaveState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public var rows: Int = 4
     public var cols: Int = 5
     public let themeName: String
@@ -140,13 +150,25 @@ public struct ThemePathWeaveState: Codable, Sendable {
     public var moves: Int = 0
     public var won: Bool = false
 
-    public static func make(stage: Int, topic: LexiconTopicPack = .all) -> ThemePathWeaveState {
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        topic: LexiconTopicPack = .all,
+        maxStages: Int = 10
+    ) -> ThemePathWeaveState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         // 4x5 = 20 cells tiled completely by 4 thematic 5-letter words sourced from `games/word_hunt_presets.json`.
         let weaveMap = CleanRoomLexicon.shared.content.themeWeaves
         let list = weaveMap[topic.rawValue] ?? weaveMap[LexiconTopicPack.all.rawValue] ?? []
+        let safeStage = profile.stage
+        let difficultyOffset = switch difficulty {
+        case .beginner: 0
+        case .intermediate: list.count / 3
+        case .expert: (list.count * 2) / 3
+        }
         let pick = list.isEmpty
             ? LexiconThemeWeaveData(themeName: "Nature Walk", words: ["STONE", "HEART", "LIGHT", "PLANT"], anchorWord: "NATURE")
-            : list[abs(stage - 1) % list.count]
+            : list[(safeStage - 1 + difficultyOffset) % list.count]
         var g = Array(repeating: Array(repeating: "", count: 5), count: 4)
         for (r, word) in pick.words.prefix(4).enumerated() {
             let chars = Array(word).map(String.init)
@@ -155,13 +177,16 @@ public struct ThemePathWeaveState: Codable, Sendable {
                 g[r][col] = chars[c]
             }
         }
-        return ThemePathWeaveState(
-            stage: stage,
+        var state = ThemePathWeaveState(
+            stage: safeStage,
             themeName: pick.themeName,
             grid: g,
             targetWords: Array(pick.words.prefix(4)),
             anchorWord: pick.anchorWord
         )
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     @discardableResult
@@ -187,8 +212,10 @@ public struct ThemePathWeaveState: Codable, Sendable {
 
 // MARK: - 13. Adjacent Letter Rush (4x4 / 5x5 + Trie-Pruned DFS)
 
-public struct AdjacentRushState: Codable, Sendable {
+public struct AdjacentRushState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let gridSize: Int
     public let grid: [[String]]
     public var foundWords: [String] = []
@@ -199,8 +226,10 @@ public struct AdjacentRushState: Codable, Sendable {
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .beginner,
-        seed: UInt64 = 4102
+        seed: UInt64 = 4102,
+        maxStages: Int = 10
     ) -> AdjacentRushState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let n: Int = {
             switch difficulty {
             case .beginner: return 4
@@ -208,7 +237,7 @@ public struct AdjacentRushState: Codable, Sendable {
             case .expert: return 6
             }
         }()
-        let safeStage = max(1, stage)
+        let safeStage = profile.stage
         let goal = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 5 : 7)
         let curatedRows = ["STAR", "TONE", "LATE", "MIND", "GOLD", "BEAR"]
         var g = Array(repeating: Array(repeating: "E", count: n), count: n)
@@ -224,7 +253,15 @@ public struct AdjacentRushState: Codable, Sendable {
                 }
             }
         }
-        return AdjacentRushState(stage: stage, gridSize: n, grid: g, targetScore: goal + min(3, stage - 1))
+        var state = AdjacentRushState(
+            stage: safeStage,
+            gridSize: n,
+            grid: g,
+            targetScore: goal + min(3, Int((profile.normalizedStageProgress * 3).rounded()))
+        )
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     @discardableResult
@@ -275,27 +312,40 @@ public struct AdjacentRushState: Codable, Sendable {
 
 // MARK: - 14. Target Letter Wheel (Mandatory Center Letter)
 
-public struct TargetWheelState: Codable, Sendable {
+public struct TargetWheelState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let centerLetter: String
     public let outerLetters: [String]
     public var foundWords: [String] = []
     public let targetWordCount: Int
     public var won: Bool = false
 
-    public static func make(stage: Int, topic: LexiconTopicPack = .all) -> TargetWheelState {
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        topic: LexiconTopicPack = .all,
+        maxStages: Int = 10
+    ) -> TargetWheelState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let wheelMap = CleanRoomLexicon.shared.content.targetWheels
         let wheels = wheelMap[topic.rawValue] ?? wheelMap[LexiconTopicPack.all.rawValue] ?? []
+        let safeStage = profile.stage
         let pick = wheels.isEmpty
             ? LexiconTargetWheelData(center: "E", outer: ["G", "A", "R", "D", "N", "S"])
-            : wheels[abs(stage - 1) % wheels.count]
+            : wheels[(safeStage - 1) % wheels.count]
         let allowed = Set([pick.center] + pick.outer)
         let available = CleanRoomLexicon.shared.dictionaryWords.filter { w in
             w.count >= 4 && w.contains(pick.center) && w.allSatisfy { allowed.contains(String($0)) }
         }.count
-        let desired = 4 + min(4, stage / 2)
+        let difficultyLift = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let desired = 4 + Int((profile.normalizedStageProgress * 4).rounded()) + difficultyLift
         let target = max(1, min(desired, available))
-        return TargetWheelState(stage: stage, centerLetter: pick.center, outerLetters: pick.outer, targetWordCount: target)
+        var state = TargetWheelState(stage: safeStage, centerLetter: pick.center, outerLetters: pick.outer, targetWordCount: target)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     @discardableResult
@@ -317,20 +367,36 @@ public struct TargetWheelState: Codable, Sendable {
 
 // MARK: - 15. One-Step Word Ladder (Bidirectional BFS-Verified)
 
-public struct WordLadderState: Codable, Sendable {
+public struct WordLadderState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let startWord: String
     public let targetWord: String
     public var rungs: [String]
     public var won: Bool = false
     public var lastNotice: String?
 
-    public static func make(stage: Int) -> WordLadderState {
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        maxStages: Int = 10
+    ) -> WordLadderState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let external = CleanRoomLexicon.shared.content.wordLadders
+        let difficultyOffset = switch difficulty {
+        case .beginner: 0
+        case .intermediate: external.count / 3
+        case .expert: (external.count * 2) / 3
+        }
+        let safeStage = profile.stage
         let pick = external.isEmpty
             ? LexiconWordLadderPairData(start: "COLD", target: "WARM")
-            : external[abs(stage - 1) % external.count]
-        return WordLadderState(stage: stage, startWord: pick.start, targetWord: pick.target, rungs: [pick.start])
+            : external[(safeStage - 1 + difficultyOffset) % external.count]
+        var state = WordLadderState(stage: safeStage, startWord: pick.start, targetWord: pick.target, rungs: [pick.start])
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     @discardableResult
@@ -372,20 +438,29 @@ public struct WordLadderState: Codable, Sendable {
 
 // MARK: - 16. Anagram Twist Hunt + 17. End-Link Word Chain + 18. Hidden Passage Scan
 
-public struct AnagramTwistState: Codable, Sendable {
+public struct AnagramTwistState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public var rackLetters: [String]
     public let pangramWord: String
     public var foundWords: [String] = []
     public var targetCount: Int = 4
     public var won: Bool = false
 
-    public static func make(stage: Int, topic: LexiconTopicPack = .all) -> AnagramTwistState {
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        topic: LexiconTopicPack = .all,
+        maxStages: Int = 10
+    ) -> AnagramTwistState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let rackMap = CleanRoomLexicon.shared.content.anagramRacks
         let racks = rackMap[topic.rawValue] ?? rackMap[LexiconTopicPack.all.rawValue] ?? ["GARDEN"]
-        let word = racks.isEmpty ? "GARDEN" : racks[abs(stage - 1) % racks.count]
+        let safeStage = profile.stage
+        let word = racks.isEmpty ? "GARDEN" : racks[(safeStage - 1) % racks.count]
         var letters = Array(word).map(String.init)
-        var rng = LexiconSeedRNG(seed: UInt64(stage * 97 + 13))
+        var rng = LexiconSeedRNG(seed: UInt64(safeStage * 97 + 13 + difficulty.rawValue.count))
         rng.shuffle(&letters)
         var rackBag: [Character: Int] = [:]
         for ch in word { rackBag[ch, default: 0] += 1 }
@@ -398,8 +473,13 @@ public struct AnagramTwistState: Codable, Sendable {
             }
             return true
         }.count
-        let goal = max(1, min(4, availableSubs))
-        return AnagramTwistState(stage: stage, rackLetters: letters, pangramWord: word, targetCount: goal)
+        let difficultyLift = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let desiredGoal = 4 + Int((profile.normalizedStageProgress * 2).rounded()) + difficultyLift
+        let goal = max(1, min(desiredGoal, availableSubs))
+        var state = AnagramTwistState(stage: safeStage, rackLetters: letters, pangramWord: word, targetCount: goal)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     public mutating func twist() {
@@ -426,17 +506,30 @@ public struct AnagramTwistState: Codable, Sendable {
     }
 }
 
-public struct EndLinkChainState: Codable, Sendable {
+public struct EndLinkChainState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public var chain: [String]
     public let targetLength: Int
     public var won: Bool = false
     public var lastNotice: String?
 
-    public static func make(stage: Int) -> EndLinkChainState {
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        maxStages: Int = 10
+    ) -> EndLinkChainState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let starters = CleanRoomLexicon.shared.content.endLinkStarters
-        let chosen = starters.isEmpty ? "STAR" : starters[abs(stage - 1) % starters.count]
-        return EndLinkChainState(stage: stage, chain: [chosen], targetLength: 5 + min(4, stage / 2))
+        let safeStage = profile.stage
+        let chosen = starters.isEmpty ? "STAR" : starters[(safeStage - 1) % starters.count]
+        let difficultyLift = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let targetLength = 5 + Int((profile.normalizedStageProgress * 4).rounded()) + difficultyLift
+        var state = EndLinkChainState(stage: safeStage, chain: [chosen], targetLength: min(11, targetLength))
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     public var requiredFirstLetter: String {
@@ -458,8 +551,10 @@ public struct EndLinkChainState: Codable, Sendable {
     }
 }
 
-public struct HiddenPassageState: Codable, Sendable {
+public struct HiddenPassageState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let passage: String
     public let targets: [String]
     public var foundTargets: Set<String> = []
@@ -468,11 +563,17 @@ public struct HiddenPassageState: Codable, Sendable {
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .beginner,
-        topic: LexiconTopicPack = .all
+        topic: LexiconTopicPack = .all,
+        maxStages: Int = 10
     ) -> HiddenPassageState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let stories = CleanRoomLexicon.shared.themedPassages(topic: topic, difficulty: difficulty)
-        let pick = stories[abs(stage - 1) % stories.count]
-        return HiddenPassageState(stage: stage, passage: "[\(pick.topic)] \(pick.text)", targets: pick.targets)
+        let safeStage = profile.stage
+        let pick = stories[(safeStage - 1) % stories.count]
+        var state = HiddenPassageState(stage: safeStage, passage: "[\(pick.topic)] \(pick.text)", targets: pick.targets)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     @discardableResult
@@ -490,8 +591,10 @@ public struct HiddenPassageState: Codable, Sendable {
 
 // MARK: - 19. Perimeter Side-Hop (Letter Boxed-Inspired 4-Side Constraint)
 
-public struct PerimeterBoxState: Codable, Sendable {
+public struct PerimeterBoxState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let sides: [[String]] // 4 sides x 3 letters = 12 letters
     public var usedLetters: Set<String> = []
     public var words: [String] = []
@@ -499,12 +602,24 @@ public struct PerimeterBoxState: Codable, Sendable {
     public var won: Bool = false
     public var lastNotice: String?
 
-    public static func make(stage: Int) -> PerimeterBoxState {
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel = .beginner,
+        maxStages: Int = 10
+    ) -> PerimeterBoxState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let presets = CleanRoomLexicon.shared.content.perimeterBoxes
+        let safeStage = profile.stage
+        let difficultyOffset = difficulty == .beginner ? 0 : (difficulty == .intermediate ? presets.count / 3 : (presets.count * 2) / 3)
         let chosen = presets.isEmpty
             ? [["S", "M", "L"], ["T", "P", "N"], ["A", "E", "O"], ["R", "D", "K"]]
-            : presets[abs(stage - 1) % presets.count]
-        return PerimeterBoxState(stage: stage, sides: chosen)
+            : presets[(safeStage - 1 + difficultyOffset) % presets.count]
+        let difficultyReduction = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let stageReduction = Int((profile.normalizedStageProgress * 2).rounded())
+        var state = PerimeterBoxState(stage: safeStage, sides: chosen, parWords: max(2, 4 - difficultyReduction - stageReduction))
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     public func sideIndex(of letter: String) -> Int? {
@@ -573,8 +688,10 @@ public struct EchoGuessRow: Codable, Hashable, Sendable {
     public let marks: [EchoMark]
 }
 
-public struct EchoWordState: Codable, Sendable {
+public struct EchoWordState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let secretWord: String
     public let wordLength: Int
     public var rows: [EchoGuessRow] = []
@@ -586,13 +703,22 @@ public struct EchoWordState: Codable, Sendable {
     public static func make(
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
-        topic: LexiconTopicPack = .all
+        topic: LexiconTopicPack = .all,
+        maxStages: Int = 10
     ) -> EchoWordState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let targets = CleanRoomLexicon.shared.echoTargets(difficulty: difficulty, topic: topic)
         let fallback = difficulty == .beginner ? ["STAR", "PINE", "LION", "BOOK"] : (difficulty == .expert ? ["GALAXY", "FOSSIL", "FALCON", "CASTLE"] : ["ORBIT", "PRISM", "OTTER", "HEART"])
         let pool = targets.isEmpty ? fallback : targets
-        let pick = pool[abs(stage - 1) % pool.count]
-        return EchoWordState(stage: stage, secretWord: pick, wordLength: pick.count)
+        let safeStage = profile.stage
+        let pick = pool[(safeStage - 1) % pool.count]
+        let difficultyReduction = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let stageReduction = Int((profile.normalizedStageProgress * 2).rounded())
+        var state = EchoWordState(stage: safeStage, secretWord: pick, wordLength: pick.count)
+        state.maxAttempts = max(4, 6 - difficultyReduction - stageReduction)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     /// Evaluates a guess of arbitrary length (4, 5, or 6) using exact 2-pass multiset remaining-frequency scoring.

@@ -2,7 +2,7 @@
   "plan_id": "crossword_and_word_hunt_platform",
   "plan_dir": ".nb/plan/crossword_and_word_hunt_platform",
   "total_items": 92,
-  "completed_items": 9,
+  "completed_items": 10,
   "items": [
     {
       "id": "CHK-001",
@@ -29,8 +29,8 @@
       "id": "CHK-004",
       "source": "manifest.key_capabilities",
       "description": "ten_word_hunt_and_letter_path_engine",
-      "completed": false,
-      "evidence": null
+      "completed": true,
+      "evidence": "WordHuntEngine.swift and FamilyWorkshopEngine.swift; LexiconTests.wordHuntAndFamilyChallengeCalibrationAcrossCatalog validates 15 generators, all 10 stages, three difficulties, deterministic seeded states, and legal content"
     },
     {
       "id": "CHK-005",

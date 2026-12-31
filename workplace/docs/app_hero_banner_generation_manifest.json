@@ -33,12 +33,12 @@
         "height": 768
       }
     },
-    "patrachakra": {
+    "ganjifa": {
       "status": "integrated",
       "job_id": "143198e7-7b2d-4f0b-b02f-040a8b5a276e",
       "seed": 2812291003,
       "prompt": "Premium editorial mobile-game hero artwork in a cohesive midnight-navy and antique-gold family. Wide horizontal 16:9 composition, matte near-black navy studio background, restrained engraved gold inlay, realistic crafted game object, three-quarter tabletop perspective, refined materials, soft warm key light, controlled highlights, crisp silhouette, elegant and uncluttered. Place the main object at the right-center and leave the left third dark and quiet for optional title overlays. Keep the full object visible with generous margins; no text, no lettering, no logo, no watermark. A small fan of circular Indian Ganjifa cards around an ornate navy-and-gold sun medallion; card faces carry only abstract ornamental motifs, no readable marks.",
-      "asset_path": "workplace/modules/indian_card_games_platform/App/Assets.xcassets/PatraChakraHeroBanner.imageset/PatraChakraHeroBanner.png",
+      "asset_path": "workplace/modules/indian_card_games_platform/App/Assets.xcassets/GanjifaHeroBanner.imageset/GanjifaHeroBanner.png",
       "sha256": "6112df4640b18c89949e8b19d8ca9a3913dad4c3fa4d4252283a9ac920537f9c",
       "dimensions": {
         "width": 1344,

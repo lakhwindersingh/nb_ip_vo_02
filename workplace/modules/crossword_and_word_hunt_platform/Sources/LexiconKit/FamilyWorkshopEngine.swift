@@ -16,8 +16,10 @@ public struct StoryLoomBlank: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
-public struct StoryLoomState: Codable, Sendable {
+public struct StoryLoomState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let topicLabel: String
     public let title: String
     public let segments: [String]
@@ -31,8 +33,10 @@ public struct StoryLoomState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = 7101
+        seed: UInt64 = 7101,
+        maxStages: Int = 10
     ) -> StoryLoomState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let allTemplates = CleanRoomLexicon.shared.content.stories
         let filtered = topic == .all ? allTemplates : allTemplates.filter { $0.topic.lowercased() == topic.rawValue.lowercased() }
         let fallback = LexiconStoryTemplateData(
@@ -47,9 +51,11 @@ public struct StoryLoomState: Codable, Sendable {
             decoys: ["SAND", "WAVE"]
         )
         let pool = filtered.isEmpty ? (allTemplates.isEmpty ? [fallback] : allTemplates) : filtered
-        let chosen = pool[abs(stage - 1) % pool.count]
+        let safeStage = profile.stage
+        let chosen = pool[(safeStage - 1) % pool.count]
 
-        let blankLimit = min(chosen.answers.count, difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5))
+        let baseBlankLimit = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)
+        let blankLimit = min(chosen.answers.count, baseBlankLimit + Int((profile.normalizedStageProgress * 2).rounded()))
         var builtSegments: [String] = []
         var builtBlanks: [StoryLoomBlank] = []
         for idx in 0..<blankLimit {
@@ -68,19 +74,23 @@ public struct StoryLoomState: Codable, Sendable {
         }
         builtSegments.append(tail)
 
-        let decoyCount = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let baseDecoyCount = difficulty == .beginner ? 0 : (difficulty == .intermediate ? 1 : 2)
+        let decoyCount = min(chosen.decoys.count, baseDecoyCount + Int((profile.normalizedStageProgress * 2).rounded()))
         var bank = builtBlanks.map(\.answer) + Array(chosen.decoys.prefix(decoyCount))
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 131 &+ UInt64(blankLimit * 19))
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 131 &+ UInt64(blankLimit * 19))
         rng.shuffle(&bank)
 
-        return StoryLoomState(
-            stage: stage,
+        var state = StoryLoomState(
+            stage: safeStage,
             topicLabel: chosen.topic,
             title: chosen.title,
             segments: builtSegments,
             blanks: builtBlanks,
             wordBank: bank
         )
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     public var completedStoryText: String {
@@ -157,8 +167,10 @@ public struct SyllablePetal: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
-public struct SyllableBloomState: Codable, Sendable {
+public struct SyllableBloomState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let topicLabel: String
     public let targetWords: [String]
     public var petals: [SyllablePetal]
@@ -171,8 +183,10 @@ public struct SyllableBloomState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = 7202
+        seed: UInt64 = 7202,
+        maxStages: Int = 10
     ) -> SyllableBloomState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let allPresets = CleanRoomLexicon.shared.content.syllablePresets
         let filtered = topic == .all ? allPresets : allPresets.filter { $0.topic.lowercased() == topic.rawValue.lowercased() }
         let fallback = LexiconSyllablePresetData(topic: "Nature", words: [
@@ -182,24 +196,29 @@ public struct SyllableBloomState: Codable, Sendable {
             LexiconSyllableWordData(word: "CANOPY", parts: ["CA", "NO", "PY"])
         ])
         let pool = filtered.isEmpty ? (allPresets.isEmpty ? [fallback] : allPresets) : filtered
-        let chosen = pool[abs(stage - 1) % pool.count]
+        let safeStage = profile.stage
+        let chosen = pool[(safeStage - 1) % pool.count]
 
-        let wordCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 5 : 6)
+        let baseWordCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 5 : 6)
+        let wordCount = min(chosen.words.count, baseWordCount + Int((profile.normalizedStageProgress * 2).rounded()))
         let activeEntries = chosen.words.prefix(wordCount).filter { $0.parts.count >= 2 }
         let selected = activeEntries.count >= 3 ? Array(activeEntries) : Array(chosen.words.prefix(wordCount))
 
         var rawParts: [String] = []
         for entry in selected { rawParts.append(contentsOf: entry.parts) }
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 251 &+ UInt64(wordCount * 17))
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 251 &+ UInt64(wordCount * 17))
         rng.shuffle(&rawParts)
 
         let petals = rawParts.enumerated().map { SyllablePetal(id: $0.offset, text: $0.element) }
-        return SyllableBloomState(
-            stage: stage,
+        var state = SyllableBloomState(
+            stage: safeStage,
             topicLabel: chosen.topic,
             targetWords: selected.map(\.word),
             petals: petals
         )
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     public var draftWord: String {
@@ -270,8 +289,10 @@ public struct SoundTwinTile: Identifiable, Hashable, Codable, Sendable {
     public var matched: Bool = false
 }
 
-public struct SoundTwinState: Codable, Sendable {
+public struct SoundTwinState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let topicLabel: String
     public var tiles: [SoundTwinTile]
     public let totalPairs: Int
@@ -286,9 +307,10 @@ public struct SoundTwinState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = 7303
+        seed: UInt64 = 7303,
+        maxStages: Int = 10
     ) -> SoundTwinState {
-        let pairCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let banks = CleanRoomLexicon.shared.content.rhymeBanksByTopic
         let resolvedTopic: LexiconTopicPack = {
             if topic != .all { return topic }
@@ -298,8 +320,11 @@ public struct SoundTwinState: Codable, Sendable {
         let source = banks[resolvedTopic.rawValue]
             ?? banks[LexiconTopicPack.nature.rawValue]
             ?? [LexiconSoundTwinPairData(first: "STAR", second: "JAR", family: "-AR")]
+        let basePairCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 6 : 8)
+        let pairCount = min(source.count, basePairCount + Int((profile.normalizedStageProgress * 2).rounded()))
         var list = source
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 313 &+ UInt64(pairCount * 23))
+        let safeStage = profile.stage
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 313 &+ UInt64(pairCount * 23))
         rng.shuffle(&list)
         let chosenPairs = Array(list.prefix(pairCount))
 
@@ -313,7 +338,10 @@ public struct SoundTwinState: Codable, Sendable {
             nextID += 1
         }
         rng.shuffle(&rawTiles)
-        return SoundTwinState(stage: stage, topicLabel: resolvedTopic.rawValue, tiles: rawTiles, totalPairs: chosenPairs.count)
+        var state = SoundTwinState(stage: safeStage, topicLabel: resolvedTopic.rawValue, tiles: rawTiles, totalPairs: chosenPairs.count)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     @discardableResult
@@ -341,8 +369,10 @@ public struct SoundTwinState: Codable, Sendable {
 
 // MARK: - 24. Compass Word Trail (Spatial Direction + Letter-Gem Maze)
 
-public struct CompassTrailState: Codable, Sendable {
+public struct CompassTrailState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let gridSize: Int
     public let topicLabel: String
     public let walls: Set<CellCoord>
@@ -370,13 +400,17 @@ public struct CompassTrailState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = 7404
+        seed: UInt64 = 7404,
+        maxStages: Int = 10
     ) -> CompassTrailState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let n = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 5 : 6)
-        let wordGoalCount = difficulty == .beginner ? 2 : (difficulty == .intermediate ? 2 : 3)
+        let baseWordGoalCount = difficulty == .beginner ? 2 : (difficulty == .intermediate ? 2 : 3)
+        let wordGoalCount = baseWordGoalCount + Int((profile.normalizedStageProgress * 1).rounded())
         let maxWordLen = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 5 : 5)
 
-        var rng = LexiconSeedRNG(seed: seed &+ UInt64(stage) &* 419 &+ UInt64(n * 29))
+        var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 419 &+ UInt64(n * 29))
         var candidates = CleanRoomLexicon.shared.clues(for: topic).map(\.answer)
             .filter { $0.count >= 3 && $0.count <= maxWordLen }
         if candidates.count < wordGoalCount {
@@ -397,7 +431,7 @@ public struct CompassTrailState: Codable, Sendable {
         if picked.isEmpty { picked = ["STAR", "OAK"] }
 
         var snakePath: [CellCoord] = []
-        if stage % 2 == 1 {
+        if safeStage % 2 == 1 {
             for r in 0..<n {
                 if r % 2 == 0 {
                     for c in 0..<n { snakePath.append(CellCoord(r, c)) }
@@ -427,8 +461,8 @@ public struct CompassTrailState: Codable, Sendable {
         }
 
         let start = snakePath[0]
-        return CompassTrailState(
-            stage: stage,
+        var state = CompassTrailState(
+            stage: safeStage,
             gridSize: n,
             topicLabel: topic.rawValue,
             walls: wallSet,
@@ -437,6 +471,9 @@ public struct CompassTrailState: Codable, Sendable {
             currentPos: start,
             trail: [start]
         )
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
+        return state
     }
 
     public var currentTargetWord: String? {
@@ -538,8 +575,10 @@ public struct PictureRebusItem: Identifiable, Hashable, Codable, Sendable {
     public var solved: Bool = false
 }
 
-public struct PictureRebusState: Codable, Sendable {
+public struct PictureRebusState: Codable, LexiconChallengeReporting {
     public let stage: Int
+    public var configuredDifficulty: LexiconDifficultyLevel? = nil
+    public var configuredMaxStages: Int? = nil
     public let topicLabel: String
     public var items: [PictureRebusItem]
     public var currentIndex: Int = 0
@@ -552,14 +591,17 @@ public struct PictureRebusState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .intermediate,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = 7505
+        seed: UInt64 = 7505,
+        maxStages: Int = 10
     ) -> PictureRebusState {
-        let safeStage = max(1, stage)
-        let count = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let fallback = LexiconRebusData(leftEmoji: "☀️", leftLabel: "SUN", rightEmoji: "🌸", rightLabel: "FLOWER", answer: "SUNFLOWER", category: "Nature", riddleHint: "Golden bloom")
         let allRiddles = CleanRoomLexicon.shared.content.rebusRiddles.isEmpty ? [fallback] : CleanRoomLexicon.shared.content.rebusRiddles
         let scoped = topic == .all ? allRiddles : allRiddles.filter { $0.category.lowercased() == topic.rawValue.lowercased() }
         var pool = scoped.count >= 2 ? scoped : allRiddles
+        let baseCount = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 4 : 5)
+        let count = min(allRiddles.count, baseCount + Int((profile.normalizedStageProgress * 2).rounded()))
         var rng = LexiconSeedRNG(seed: seed &+ UInt64(safeStage) &* 521 &+ UInt64(count * 31))
         rng.shuffle(&pool)
 
@@ -584,7 +626,11 @@ public struct PictureRebusState: Codable, Sendable {
             )
         }
         var state = PictureRebusState(stage: safeStage, topicLabel: topic.rawValue, items: items)
-        state.rebuildLetterPool(seed: seed &+ UInt64(safeStage) &* 97, decoyCount: difficulty == .expert ? 2 : 0)
+        let baseDecoyCount = difficulty == .expert ? 2 : 0
+        let decoyCount = min(5, baseDecoyCount + Int((profile.normalizedStageProgress * 2).rounded()))
+        state.rebuildLetterPool(seed: seed &+ UInt64(safeStage) &* 97, decoyCount: decoyCount)
+        state.configuredDifficulty = difficulty
+        state.configuredMaxStages = profile.maxStages
         return state
     }
 

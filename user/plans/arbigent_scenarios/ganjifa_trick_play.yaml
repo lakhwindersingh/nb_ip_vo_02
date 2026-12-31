@@ -5,13 +5,13 @@ config:
   device:
     platform: "ios"
     deviceId: "${TARGET_DEVICE_UDID}"
-    appId: "com.neutronbinary.patrachakra"
+    appId: "com.neutronbinary.ios.games.ganjifa"
 
 scenario:
-  name: "PatraChakra - Dashavatara Ganjifa Trick Evaluation"
+  name: "Ganjifa - Dashavatara Ganjifa Trick Evaluation"
   description: "Tests dealing a 120-card Dashavatara Ganjifa game and leading with high card."
   initialGoal: >
-    Launch PatraChakra. Select 'Dashavatara Ganjifa (10 Suits)'.
+    Launch Ganjifa. Select 'Dashavatara Ganjifa (10 Suits)'.
     Tap 'Start Solo Match vs Computer'.
 
   steps:

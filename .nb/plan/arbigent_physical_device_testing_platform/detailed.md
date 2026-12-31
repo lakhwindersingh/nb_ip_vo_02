@@ -124,7 +124,7 @@ export PATH="$PATH:/tmp/arbigent/cli/build/install/cli/bin"
 
 ### 3.2 Suite 2: Core Gameplay & Rule Validation
 - **Udokus**: Dotted cage sums, candidate pencil marks, duplicate conflict alerts, undo rollback.
-- **PatraChakra**: 10-suit Dashavatara Ganjifa deal, Raja/Pradhan trick lead, Day/Night suit rank evaluation.
+- **Ganjifa**: 10-suit Dashavatara Ganjifa deal, Raja/Pradhan trick lead, Day/Night suit rank evaluation.
 - **Knotas**: Vertex dragging physics, planar graph untangling, red-to-gold intersection resolution.
 - **LexiconForge**: American Crossword clue selection, letter entry, active word highlight, StoreKit 2 paywall links.
 - **PasaCowrie**: Cowrie shell physics roll, Chaupar/Pachisi pawn advancement, safe sanctuary immunity.

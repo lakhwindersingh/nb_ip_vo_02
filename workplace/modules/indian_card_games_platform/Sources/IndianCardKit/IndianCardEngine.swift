@@ -80,41 +80,41 @@ public struct GanjifaCard: Sendable, Hashable, Identifiable {
     public var power: Int { rank.effectivePower(polarity: suit.polarity) }
 }
 
-public enum PatraChakraRoundLength: String, CaseIterable, Identifiable, Sendable, Codable {
+public enum GanjifaRoundLength: String, CaseIterable, Identifiable, Sendable, Codable {
     case quick12 = "Quick (12)"
     case standard24 = "Standard (24)"
     case fullDeck = "Full Deck"
     public var id: String { rawValue }
 }
 
-public enum PatraChakraDayNightMode: String, CaseIterable, Identifiable, Sendable, Codable {
+public enum GanjifaDayNightMode: String, CaseIterable, Identifiable, Sendable, Codable {
     case auto = "Auto"
     case daytime = "Day (Surkh)"
     case nighttime = "Night (Safed)"
     public var id: String { rawValue }
 }
 
-public enum PatraChakraPlayMode: String, CaseIterable, Identifiable, Sendable, Codable {
+public enum GanjifaPlayMode: String, CaseIterable, Identifiable, Sendable, Codable {
     case vsAI = "Vs AI"
     case passAndPlay = "Pass & Play"
     case p2pNearby = "P2P Nearby"
     public var id: String { rawValue }
 }
 
-public struct PatraChakraGameSettings: Sendable, Equatable, Codable {
+public struct GanjifaGameSettings: Sendable, Equatable, Codable {
     public var customSeatCount: Int?
-    public var roundLength: PatraChakraRoundLength
-    public var dayNightMode: PatraChakraDayNightMode
-    public var playMode: PatraChakraPlayMode
+    public var roundLength: GanjifaRoundLength
+    public var dayNightMode: GanjifaDayNightMode
+    public var playMode: GanjifaPlayMode
     public var showHukmBadges: Bool
     public var dimIllegalCards: Bool
     public var strictRevokeGuard: Bool
 
     public init(
         customSeatCount: Int? = nil,
-        roundLength: PatraChakraRoundLength = .quick12,
-        dayNightMode: PatraChakraDayNightMode = .auto,
-        playMode: PatraChakraPlayMode = .vsAI,
+        roundLength: GanjifaRoundLength = .quick12,
+        dayNightMode: GanjifaDayNightMode = .auto,
+        playMode: GanjifaPlayMode = .vsAI,
         showHukmBadges: Bool = true,
         dimIllegalCards: Bool = true,
         strictRevokeGuard: Bool = true
@@ -129,7 +129,7 @@ public struct PatraChakraGameSettings: Sendable, Equatable, Codable {
     }
 }
 
-public struct PatraChakraMatchSpec: Sendable {
+public struct GanjifaMatchSpec: Sendable {
     public let puzzleID: String
     public let level: DifficultyLevel
     public let seed: UInt64
@@ -143,7 +143,7 @@ public struct PatraChakraMatchSpec: Sendable {
     public let openingCardID: String?
 }
 
-public enum PatraChakraLibrary {
+public enum GanjifaLibrary {
     private static let mughalSuits: [GanjifaSuit] = [
         GanjifaSuit(id: "taj", name: "Taj", emblemAsset: "InGame_Suit_Taj", polarity: .strongHigh10, accentIndex: 0),
         GanjifaSuit(id: "safed", name: "Safed", emblemAsset: "InGame_Suit_Safed", polarity: .strongHigh10, accentIndex: 1),
@@ -177,7 +177,7 @@ public enum PatraChakraLibrary {
         GanjifaSuit(id: "budha", name: "Budha", emblemAsset: "InGame_Suit_Navagraha", polarity: .weakHigh1, accentIndex: 15),
     ]
 
-    public static func matchSpec(for entry: IndianCardGameEntry, level: DifficultyLevel, seed: UInt64, settings: PatraChakraGameSettings = PatraChakraGameSettings()) -> PatraChakraMatchSpec {
+    public static func matchSpec(for entry: IndianCardGameEntry, level: DifficultyLevel, seed: UInt64, settings: GanjifaGameSettings = GanjifaGameSettings()) -> GanjifaMatchSpec {
         let salt: UInt64 = level == .beginner ? 0x1357_9BDF_2468_ACE0 : (level == .intermediate ? 0x2468_ACE0_1357_9BDF : 0x9E37_79B9_7F4A_7C15)
         var rng = SeededRandomGenerator(seed: seed ^ salt)
 
@@ -297,7 +297,7 @@ public enum PatraChakraLibrary {
             ? "\(openingNote) (Short deal — Seat 1 leads.)"
             : openingNote
 
-        return PatraChakraMatchSpec(
+        return GanjifaMatchSpec(
             puzzleID: entry.id,
             level: level,
             seed: seed,

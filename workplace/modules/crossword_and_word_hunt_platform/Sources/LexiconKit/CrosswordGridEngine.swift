@@ -60,6 +60,12 @@ public struct CrosswordPuzzleState: Codable, Sendable {
     public let difficulty: LexiconDifficultyLevel
     public let topic: LexiconTopicPack
     public let stage: Int
+    public var challengeProfile: LexiconChallengeProfile {
+        .make(stage: stage, difficulty: difficulty, maxStages: 10)
+    }
+    public var realizedChallengeSignature: LexiconChallengeSignature {
+        challengeProfile.targetSignature
+    }
     public let rows: Int
     public let cols: Int
     public var solution: [[String]]      // "#" = black block, else uppercase single letter
@@ -88,10 +94,12 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         stage: Int,
         difficulty: LexiconDifficultyLevel = .beginner,
         topic: LexiconTopicPack = .all,
-        seed: UInt64 = UInt64.random(in: 0...UInt64.max)
+        seed: UInt64 = UInt64.random(in: 0...UInt64.max),
+        maxStages: Int = 10
     ) -> CrosswordPuzzleState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
         let bank = puzzleTemplates(for: difficulty, topic: topic)
-        let safeStage = max(1, stage)
+        let safeStage = profile.stage
         var selectionRNG = LexiconSeedRNG(seed: generationSeed(seed: seed, stage: 0, difficulty: difficulty, topic: topic))
         let stageOffset = (safeStage - 1) % bank.count
         let templateIndex = (selectionRNG.nextInt(upperBound: bank.count) + stageOffset) % bank.count
@@ -108,6 +116,11 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         var sol: [[String]] = []
         var entries: [[String]] = []
         var blocks: [[Bool]] = []
+        let expectedBlockCount = generatedGrid.joined().filter { $0 == "#" }.count
+        let diagramlessBlockHintLimit = variant == .diagramless_grid
+            ? Int((Double(expectedBlockCount) * profile.targetSignature.scaffolding * 0.18).rounded(.down))
+            : 0
+        var diagramlessHintsAdded = 0
         for r in 0..<rows {
             var sRow: [String] = []
             var eRow: [String] = []
@@ -117,8 +130,10 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                 let ch = String(rowChars[c])
                 sRow.append(ch)
                 if variant == .diagramless_grid {
-                    eRow.append("")
-                    bRow.append(false)
+                    let isHintedBlock = ch == "#" && diagramlessHintsAdded < diagramlessBlockHintLimit
+                    eRow.append(isHintedBlock ? "#" : "")
+                    bRow.append(isHintedBlock)
+                    if isHintedBlock { diagramlessHintsAdded += 1 }
                 } else {
                     eRow.append(ch == "#" ? "#" : "")
                     bRow.append(ch == "#")
@@ -169,8 +184,8 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                             isAcross: true,
                             coords: coords,
                             answer: ans,
-                            prompt: variant == .skeleton_crossword ? "\(ans.count) letters — \(meta?.straightClue ?? promptText)" : promptText,
-                            crypticBreakdown: "Category: \(meta?.category ?? "General") • Length: \(ans.count)",
+                            prompt: skeletonPrompt(variant: variant, profile: profile, answerLength: ans.count, clue: meta?.straightClue ?? promptText),
+                            crypticBreakdown: crypticSupport(variant: variant, profile: profile, category: meta?.category ?? "General", answerLength: ans.count),
                             arrowSource: arrow
                         ))
                     }
@@ -195,8 +210,8 @@ public struct CrosswordPuzzleState: Codable, Sendable {
                             isAcross: false,
                             coords: coords,
                             answer: ans,
-                            prompt: variant == .skeleton_crossword ? "\(ans.count) letters — \(meta?.straightClue ?? promptText)" : promptText,
-                            crypticBreakdown: "Category: \(meta?.category ?? "General") • Length: \(ans.count)",
+                            prompt: skeletonPrompt(variant: variant, profile: profile, answerLength: ans.count, clue: meta?.straightClue ?? promptText),
+                            crypticBreakdown: crypticSupport(variant: variant, profile: profile, category: meta?.category ?? "General", answerLength: ans.count),
                             arrowSource: arrow
                         ))
                     }
@@ -222,7 +237,9 @@ public struct CrosswordPuzzleState: Codable, Sendable {
         }
         var starterAssignments: [Int: String] = [:]
         if variant == .cipher_codeword {
-            let starterLimit = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 2 : 1)
+            let baseStarterLimit = difficulty == .beginner ? 3 : (difficulty == .intermediate ? 2 : 1)
+            let stageReduction = Int((profile.normalizedStageProgress * Double(baseStarterLimit)).rounded())
+            let starterLimit = max(0, baseStarterLimit - stageReduction)
             for (ch, code) in letterToCode where code <= starterLimit {
                 starterAssignments[code] = ch
             }
@@ -252,6 +269,12 @@ public struct CrosswordPuzzleState: Codable, Sendable {
 
         let quotes = CleanRoomLexicon.shared.content.quotesByTopic
         let quote = quotes[topic.rawValue] ?? quotes[LexiconTopicPack.all.rawValue] ?? "CURIOUS MINDS EXPLORE NATURE AND STARS"
+        var quoteRevealMask = Array(repeating: false, count: quote.count)
+        let quoteLetterIndices = quote.indices.filter { quote[$0].isLetter }
+        let initiallyRevealedLetters = Int((Double(quoteLetterIndices.count) * profile.targetSignature.scaffolding * 0.12).rounded(.down))
+        for index in quoteLetterIndices.prefix(initiallyRevealedLetters) {
+            quoteRevealMask[quote.distance(from: quote.startIndex, to: index)] = true
+        }
         return CrosswordPuzzleState(
             variant: variant,
             difficulty: difficulty,
@@ -268,8 +291,34 @@ public struct CrosswordPuzzleState: Codable, Sendable {
             cipherNumbers: cipherGrid,
             cipherAssignments: starterAssignments,
             acrosticQuote: quote,
-            quoteRevealMask: Array(repeating: false, count: quote.count)
+            quoteRevealMask: quoteRevealMask
         )
+    }
+
+    private static func skeletonPrompt(
+        variant: CrosswordVariant,
+        profile: LexiconChallengeProfile,
+        answerLength: Int,
+        clue: String
+    ) -> String {
+        guard variant == .skeleton_crossword else { return clue }
+        return profile.normalizedStageProgress < 0.5 ? "\(answerLength) letters — \(clue)" : clue
+    }
+
+    private static func crypticSupport(
+        variant: CrosswordVariant,
+        profile: LexiconChallengeProfile,
+        category: String,
+        answerLength: Int
+    ) -> String {
+        guard variant == .cryptic_crossword else { return "" }
+        if profile.normalizedStageProgress < 0.35 {
+            return "Category: \(category) • Length: \(answerLength)"
+        }
+        if profile.normalizedStageProgress < 0.70 {
+            return "Length: \(answerLength)"
+        }
+        return ""
     }
 
     public func isValidCoord(_ r: Int, _ c: Int) -> Bool {

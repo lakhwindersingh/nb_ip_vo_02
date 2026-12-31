@@ -1,12 +1,12 @@
 import SwiftUI
 import IndianCardKit
 
-public struct PatraChakraPrivacyAndDisclaimersView: View {
-    @State private var selectedCategory: PatraChakraLegalCategory = .privacy
+public struct GanjifaPrivacyAndDisclaimersView: View {
+    @State private var selectedCategory: GanjifaLegalCategory = .privacy
     @State private var expandedSectionIDs: Set<String> = []
     @Environment(\.colorScheme) private var colorScheme
 
-    private let registry = PatraChakraLegalRegistry.shared
+    private let registry = GanjifaLegalRegistry.shared
 
     public init() {}
 
@@ -22,7 +22,7 @@ public struct PatraChakraPrivacyAndDisclaimersView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
         }
-        .background(colorScheme == .dark ? PatraChakraDesignTokens.surfacePrimaryDark : PatraChakraDesignTokens.surfacePrimaryLight)
+        .background(colorScheme == .dark ? GanjifaDesignTokens.surfacePrimaryDark : GanjifaDesignTokens.surfacePrimaryLight)
         .navigationTitle("Privacy & Disclaimers")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -34,16 +34,16 @@ public struct PatraChakraPrivacyAndDisclaimersView: View {
             HStack(spacing: 10) {
                 Image(systemName: "lock.shield.fill")
                     .font(.title2)
-                    .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                    .foregroundStyle(GanjifaDesignTokens.accentGold)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("PatraChakra Privacy & Legal Notice")
+                    Text("Ganjifa Privacy & Legal Notice")
                         .font(.headline.weight(.bold))
                     Text("Version \(registry.appVersion) • Effective \(registry.effectiveDate)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("PatraChakra is an independent clean-room card game platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, simulated gaming compliance, and accessibility.")
+            Text("Ganjifa is an independent clean-room card game platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, simulated gaming compliance, and accessibility.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -84,14 +84,14 @@ public struct PatraChakraPrivacyAndDisclaimersView: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(PatraChakraDesignTokens.accentBrandLight.opacity(0.12))
-        .foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
+        .background(GanjifaDesignTokens.accentBrandLight.opacity(0.12))
+        .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
         .clipShape(Capsule())
     }
 
     private var categorySegmentedPicker: some View {
         Picker("Category", selection: $selectedCategory) {
-            ForEach(PatraChakraLegalCategory.allCases) { category in
+            ForEach(GanjifaLegalCategory.allCases) { category in
                 Text(category.rawValue).tag(category)
             }
         }
@@ -108,7 +108,7 @@ public struct PatraChakraPrivacyAndDisclaimersView: View {
         }
     }
 
-    private func sectionCard(_ section: PatraChakraLegalSection) -> some View {
+    private func sectionCard(_ section: GanjifaLegalSection) -> some View {
         let isExpanded = expandedSectionIDs.contains(section.id)
 
         return VStack(alignment: .leading, spacing: 10) {
@@ -124,7 +124,7 @@ public struct PatraChakraPrivacyAndDisclaimersView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: section.iconName)
                         .font(.title3)
-                        .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                        .foregroundStyle(GanjifaDesignTokens.accentGold)
                         .frame(width: 28, height: 28)
 
                     VStack(alignment: .leading, spacing: 4) {
@@ -156,7 +156,7 @@ public struct PatraChakraPrivacyAndDisclaimersView: View {
                     ForEach(section.details, id: \.self) { bullet in
                         HStack(alignment: .top, spacing: 8) {
                             Circle()
-                                .fill(PatraChakraDesignTokens.accentBrandLight)
+                                .fill(GanjifaDesignTokens.accentBrandLight)
                                 .frame(width: 5, height: 5)
                                 .padding(.top, 6)
                             Text(bullet)

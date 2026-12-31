@@ -1,7 +1,7 @@
 import SwiftUI
 import IndianCardKit
 
-public struct PatraChakraCatalogArtwork: View {
+public struct GanjifaCatalogArtwork: View {
     public let entry: IndianCardGameEntry
     public let size: CGFloat
 
@@ -29,12 +29,12 @@ public struct PatraChakraCatalogArtwork: View {
             } else {
                 ZStack {
                     Circle()
-                        .fill(RadialGradient(colors: [PatraChakraDesignTokens.accentGoldBright.opacity(0.65), Color(red: 0.08, green: 0.11, blue: 0.18)], center: .center, startRadius: 2, endRadius: size * 0.58))
-                    Circle().strokeBorder(PatraChakraDesignTokens.accentGold.opacity(0.95), lineWidth: max(1.5, size * 0.045)).padding(size * 0.08)
-                    Circle().strokeBorder(PatraChakraDesignTokens.accentGoldBright.opacity(0.75), lineWidth: max(1, size * 0.018)).padding(size * 0.17)
+                        .fill(RadialGradient(colors: [GanjifaDesignTokens.accentGoldBright.opacity(0.65), Color(red: 0.08, green: 0.11, blue: 0.18)], center: .center, startRadius: 2, endRadius: size * 0.58))
+                    Circle().strokeBorder(GanjifaDesignTokens.accentGold.opacity(0.95), lineWidth: max(1.5, size * 0.045)).padding(size * 0.08)
+                    Circle().strokeBorder(GanjifaDesignTokens.accentGoldBright.opacity(0.75), lineWidth: max(1, size * 0.018)).padding(size * 0.17)
                     Image(systemName: symbolName)
                         .font(.system(size: size * 0.38, weight: .semibold))
-                        .foregroundStyle(PatraChakraDesignTokens.accentGoldBright)
+                        .foregroundStyle(GanjifaDesignTokens.accentGoldBright)
                         .shadow(color: .black.opacity(0.6), radius: 3, y: 2)
                 }
                 .background(Color(red: 0.04, green: 0.06, blue: 0.10))
@@ -42,21 +42,21 @@ public struct PatraChakraCatalogArtwork: View {
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: size * 0.18, style: .continuous).strokeBorder(PatraChakraDesignTokens.accentGold.opacity(0.48), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: size * 0.18, style: .continuous).strokeBorder(GanjifaDesignTokens.accentGold.opacity(0.48), lineWidth: 1))
         .accessibilityHidden(true)
     }
 }
 
-public struct PatraChakraStandardCardFaceView: View {
-    public let card: PatraChakraStandardCard
+public struct GanjifaStandardCardFaceView: View {
+    public let card: GanjifaStandardCard
     public let size: CGFloat
     public let isFaceUp: Bool
     public let isSelected: Bool
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-    @AppStorage("patrachakra_board_theme") private var themeRaw: String = PatraChakraBoardTheme.marble.rawValue
+    @AppStorage("ganjifa_board_theme") private var themeRaw: String = GanjifaBoardTheme.marble.rawValue
 
-    public init(card: PatraChakraStandardCard, size: CGFloat, isFaceUp: Bool = true, isSelected: Bool = false) {
+    public init(card: GanjifaStandardCard, size: CGFloat, isFaceUp: Bool = true, isSelected: Bool = false) {
         self.card = card
         self.size = size
         self.isFaceUp = isFaceUp
@@ -64,7 +64,7 @@ public struct PatraChakraStandardCardFaceView: View {
     }
 
     private var ink: Color { card.suit.isRed ? Color(red: 0.62, green: 0.13, blue: 0.16) : Color(red: 0.10, green: 0.14, blue: 0.24) }
-    private var activeTheme: PatraChakraBoardTheme { PatraChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var activeTheme: GanjifaBoardTheme { GanjifaBoardTheme(rawValue: themeRaw) ?? .marble }
     private var facePaperColor: Color {
         switch activeTheme {
         case .marble: Color(red: 0.97, green: 0.95, blue: 0.89)
@@ -77,7 +77,7 @@ public struct PatraChakraStandardCardFaceView: View {
     }
     private var cardShape: RoundedRectangle { RoundedRectangle(cornerRadius: size * 0.13, style: .continuous) }
     private var borderColor: Color {
-        if isSelected { return PatraChakraDesignTokens.accentGoldBright }
+        if isSelected { return GanjifaDesignTokens.accentGoldBright }
         if !isFaceUp { return inlayColor }
         return colorSchemeContrast == .increased ? ink : inlayColor
     }
@@ -123,7 +123,7 @@ public struct PatraChakraStandardCardFaceView: View {
                     RoundedRectangle(cornerRadius: size * 0.15, style: .continuous)
                         .fill(ink.opacity(colorSchemeContrast == .increased ? 0.08 : 0.035))
                     RoundedRectangle(cornerRadius: size * 0.15, style: .continuous)
-                        .strokeBorder(PatraChakraDesignTokens.accentGold.opacity(0.74), lineWidth: max(0.8, size * 0.012))
+                        .strokeBorder(GanjifaDesignTokens.accentGold.opacity(0.74), lineWidth: max(0.8, size * 0.012))
                         .padding(size * 0.025)
                     RoundedRectangle(cornerRadius: size * 0.13, style: .continuous)
                         .strokeBorder(ink.opacity(0.32), style: StrokeStyle(lineWidth: max(0.7, size * 0.009), dash: [max(1, size * 0.025), max(1, size * 0.02)]))
@@ -147,7 +147,7 @@ public struct PatraChakraStandardCardFaceView: View {
             ZStack {
                 Circle().fill(ink.opacity(colorSchemeContrast == .increased ? 0.10 : 0.045))
                 Circle()
-                    .strokeBorder(PatraChakraDesignTokens.accentGold.opacity(0.88), lineWidth: max(1, size * 0.018))
+                    .strokeBorder(GanjifaDesignTokens.accentGold.opacity(0.88), lineWidth: max(1, size * 0.018))
                     .padding(size * 0.035)
                 Circle()
                     .strokeBorder(ink.opacity(0.38), style: StrokeStyle(lineWidth: max(0.8, size * 0.012), dash: [max(1, size * 0.035), max(1, size * 0.022)]))
@@ -155,7 +155,7 @@ public struct PatraChakraStandardCardFaceView: View {
                 VStack(spacing: size * 0.025) {
                     Image(systemName: emblem)
                         .font(.system(size: size * 0.16, weight: .medium))
-                        .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                        .foregroundStyle(GanjifaDesignTokens.accentGold)
                     Text(card.isJoker ? card.suit.symbol : (card.rank == 14 ? card.suit.symbol : card.rankLabel))
                         .font(.system(size: size * 0.26, weight: .bold, design: .serif))
                         .minimumScaleFactor(0.65)
@@ -169,7 +169,7 @@ public struct PatraChakraStandardCardFaceView: View {
         ZStack {
             cardShape.fill(isFaceUp ? facePaperColor : Color(red: 0.07, green: 0.10, blue: 0.16))
             if isFaceUp {
-                Image("PatraChakraCardFaceFrame")
+                Image("GanjifaCardFaceFrame")
                     .resizable()
                     .scaledToFill()
                     .frame(width: size, height: size * 1.32)
@@ -183,7 +183,7 @@ public struct PatraChakraStandardCardFaceView: View {
                         Spacer(minLength: 0)
                         Image(systemName: "sparkle")
                             .font(.system(size: size * 0.085, weight: .medium))
-                            .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                            .foregroundStyle(GanjifaDesignTokens.accentGold)
                             .padding(.top, size * 0.025)
                     }
                     Spacer(minLength: 2)
@@ -192,7 +192,7 @@ public struct PatraChakraStandardCardFaceView: View {
                     HStack(alignment: .bottom, spacing: 1) {
                         Image(systemName: "sparkle")
                             .font(.system(size: size * 0.085, weight: .medium))
-                            .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                            .foregroundStyle(GanjifaDesignTokens.accentGold)
                             .padding(.bottom, size * 0.025)
                         Spacer(minLength: 0)
                         cornerIndex(upsideDown: true)
@@ -207,7 +207,7 @@ public struct PatraChakraStandardCardFaceView: View {
                         .allowsHitTesting(false)
                 }
             } else {
-                Image("PatraChakraCardBack")
+                Image("GanjifaCardBack")
                     .resizable()
                     .scaledToFit()
                     .frame(width: size, height: size * 1.32)
@@ -253,12 +253,12 @@ private struct ModernTrickGameView: View {
     let onComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var hands: [[PatraChakraStandardCard]] = []
-    @State private var currentTrick: [PatraChakraTrickPlay] = []
+    @State private var hands: [[GanjifaStandardCard]] = []
+    @State private var currentTrick: [GanjifaTrickPlay] = []
     @State private var trickCounts = Array(repeating: 0, count: 4)
     @State private var tensByTeam = [0, 0]
-    @State private var trumpSuit: PatraChakraStandardSuit?
-    @State private var trumpIndicatorCard: PatraChakraStandardCard?
+    @State private var trumpSuit: GanjifaStandardSuit?
+    @State private var trumpIndicatorCard: GanjifaStandardCard?
     @State private var isChoosingTrump = false
     @State private var currentTurnSeat = 0
     @State private var isAITurn = false
@@ -273,13 +273,13 @@ private struct ModernTrickGameView: View {
 
     private var isMendikot: Bool { entry.mechanic == .mendikot }
     private var cardSize: CGFloat { horizontalSizeClass == .regular ? 78 : 62 }
-    private var activeHand: [PatraChakraStandardCard] { hands.first ?? [] }
-    private var visibleHand: [PatraChakraStandardCard] {
+    private var activeHand: [GanjifaStandardCard] { hands.first ?? [] }
+    private var visibleHand: [GanjifaStandardCard] {
         isChoosingTrump ? Array(activeHand.prefix(5)) : activeHand
     }
-    private var ledSuit: PatraChakraStandardSuit? { currentTrick.first?.card.suit }
-    private var legalHumanCards: [PatraChakraStandardCard] {
-        PatraChakraTrickEngine.legalCards(in: activeHand, ledSuit: ledSuit)
+    private var ledSuit: GanjifaStandardSuit? { currentTrick.first?.card.suit }
+    private var legalHumanCards: [GanjifaStandardCard] {
+        GanjifaTrickEngine.legalCards(in: activeHand, ledSuit: ledSuit)
     }
 
     var body: some View {
@@ -305,7 +305,7 @@ private struct ModernTrickGameView: View {
                     Text("Choose trump from your first five cards")
                         .font(.subheadline.weight(.semibold))
                     HStack(spacing: 8) {
-                        ForEach(PatraChakraStandardDeck.suits, id: \.self) { suit in
+                        ForEach(GanjifaStandardDeck.suits, id: \.self) { suit in
                             Button {
                                 chooseTrump(suit)
                             } label: {
@@ -314,7 +314,7 @@ private struct ModernTrickGameView: View {
                                     Text(suit.rawValue.capitalized).font(.caption.weight(.semibold))
                                 }
                             }
-                            .buttonStyle(PatraChakraSecondaryButtonStyle(isActive: trumpSuit == suit))
+                            .buttonStyle(GanjifaSecondaryButtonStyle(isActive: trumpSuit == suit))
                             .accessibilityLabel("Choose \(suit.rawValue) as trump")
                         }
                     }
@@ -347,7 +347,7 @@ private struct ModernTrickGameView: View {
             .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
             .frame(height: 228)
-            .patrachakra3DBoard()
+            .ganjifa3DBoard()
             .padding(.horizontal, 8)
 
             VStack(alignment: .leading, spacing: 6) {
@@ -365,7 +365,7 @@ private struct ModernTrickGameView: View {
                         ForEach(visibleHand) { card in
                             let legal = isChoosingTrump || legalHumanCards.contains(where: { $0.id == card.id })
                             if isChoosingTrump {
-                                PatraChakraStandardCardFaceView(card: card, size: cardSize)
+                                GanjifaStandardCardFaceView(card: card, size: cardSize)
                                     .accessibilityElement(children: .ignore)
                                     .accessibilityLabel(card.displayName)
                                     .accessibilityHint("Choose a trump suit above using your first five cards")
@@ -373,7 +373,7 @@ private struct ModernTrickGameView: View {
                                 Button {
                                     playHumanCard(card)
                                 } label: {
-                                    PatraChakraStandardCardFaceView(card: card, size: cardSize, isSelected: hintedCardID == card.id)
+                                    GanjifaStandardCardFaceView(card: card, size: cardSize, isSelected: hintedCardID == card.id)
                                         .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
@@ -398,14 +398,14 @@ private struct ModernTrickGameView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 40)
                 .padding(.horizontal, 12)
-                .patrachakra3DBoard()
+                .ganjifa3DBoard()
                 .padding(.horizontal, 10)
 
             HStack(spacing: 8) {
                 Button("New Deal") { resetGame() }
-                    .buttonStyle(PatraChakraSecondaryButtonStyle())
+                    .buttonStyle(GanjifaSecondaryButtonStyle())
                 Button("Hint (\(max(0, 5 - hintsUsed)))") { applyHint() }
-                    .buttonStyle(PatraChakraSecondaryButtonStyle())
+                    .buttonStyle(GanjifaSecondaryButtonStyle())
                     .disabled(isChoosingTrump || currentTurnSeat != 0 || isAITurn || isFinished || isLost || hintsUsed >= 5)
                 Spacer(minLength: 0)
             }
@@ -423,7 +423,7 @@ private struct ModernTrickGameView: View {
         HStack(spacing: 3) {
             ForEach(currentTrick, id: \.seat) { play in
                 VStack(spacing: 1) {
-                    PatraChakraStandardCardFaceView(card: play.card, size: min(cardSize * 0.82, 60))
+                    GanjifaStandardCardFaceView(card: play.card, size: min(cardSize * 0.82, 60))
                     Text(play.seat == 0 ? "You" : "S\(play.seat + 1)")
                         .font(.system(size: 9, weight: .semibold))
                         .lineLimit(1)
@@ -441,7 +441,7 @@ private struct ModernTrickGameView: View {
         }
         .frame(maxWidth: .infinity, minHeight: 39)
         .padding(.horizontal, 4)
-        .background(PatraChakraDesignTokens.accentGold.opacity(0.10), in: RoundedRectangle(cornerRadius: 9))
+        .background(GanjifaDesignTokens.accentGold.opacity(0.10), in: RoundedRectangle(cornerRadius: 9))
         .accessibilityElement(children: .combine)
     }
 
@@ -451,7 +451,7 @@ private struct ModernTrickGameView: View {
         return VStack(spacing: 2) {
             Image(systemName: seat == 0 ? "person.fill" : "person.crop.circle.fill")
                 .font(.caption)
-                .foregroundStyle(currentTurnSeat == seat && !isFinished ? PatraChakraDesignTokens.accentGold : .secondary)
+                .foregroundStyle(currentTurnSeat == seat && !isFinished ? GanjifaDesignTokens.accentGold : .secondary)
             Text(name).font(.system(size: 10, weight: .semibold))
             Text(seat == 0 ? "\(count) cards" : "\(count) cards • \(trickCounts.indices.contains(seat) ? trickCounts[seat] : 0) tricks")
                 .font(.system(size: 9)).foregroundStyle(.secondary).lineLimit(1)
@@ -464,7 +464,7 @@ private struct ModernTrickGameView: View {
     private func resetGame() {
         turnTask?.cancel()
         let seed = UInt64.random(in: 1...UInt64.max)
-        guard let deal = PatraChakraTrickEngine.partnershipDeal(seed: seed, revealedTrumpIndicator: isMendikot) else { return }
+        guard let deal = GanjifaTrickEngine.partnershipDeal(seed: seed, revealedTrumpIndicator: isMendikot) else { return }
         hands = deal.hands
         currentTrick = []
         trickCounts = Array(repeating: 0, count: 4)
@@ -483,22 +483,22 @@ private struct ModernTrickGameView: View {
         status = isChoosingTrump ? "Your first five cards are ready. Choose a trump suit." : "Trump is \(trumpSuit?.rawValue.capitalized ?? "set"). You lead the first trick."
     }
 
-    private func chooseTrump(_ suit: PatraChakraStandardSuit) {
+    private func chooseTrump(_ suit: GanjifaStandardSuit) {
         guard isChoosingTrump else { return }
         trumpSuit = suit
         isChoosingTrump = false
         status = "\(suit.rawValue.capitalized) is trump. You lead."
     }
 
-    private func playHumanCard(_ card: PatraChakraStandardCard) {
+    private func playHumanCard(_ card: GanjifaStandardCard) {
         guard !isChoosingTrump, !isAITurn, !isFinished, !isLost, currentTurnSeat == 0,
               legalHumanCards.contains(where: { $0.id == card.id }) else { return }
         play(card, from: 0)
     }
 
-    private func play(_ card: PatraChakraStandardCard, from seat: Int) {
+    private func play(_ card: GanjifaStandardCard, from seat: Int) {
         hands[seat].removeAll { $0.id == card.id }
-        currentTrick.append(PatraChakraTrickPlay(seat: seat, card: card))
+        currentTrick.append(GanjifaTrickPlay(seat: seat, card: card))
         hintedCardID = nil
         status = "\(seat == 0 ? "You" : "Seat \(seat + 1)") played \(card.displayName)."
         if currentTrick.count == 4 {
@@ -518,7 +518,7 @@ private struct ModernTrickGameView: View {
                 try? await Task.sleep(nanoseconds: 360_000_000)
                 guard !Task.isCancelled else { return }
                 let seat = currentTurnSeat
-                let legal = PatraChakraTrickEngine.legalCards(in: hands[seat], ledSuit: ledSuit)
+                let legal = GanjifaTrickEngine.legalCards(in: hands[seat], ledSuit: ledSuit)
                 guard let card = preferredPlay(from: legal) else { break }
                 play(card, from: seat)
             }
@@ -526,23 +526,23 @@ private struct ModernTrickGameView: View {
         }
     }
 
-    private func preferredPlay(from legal: [PatraChakraStandardCard]) -> PatraChakraStandardCard? {
+    private func preferredPlay(from legal: [GanjifaStandardCard]) -> GanjifaStandardCard? {
         guard !legal.isEmpty else { return nil }
         if currentTrick.isEmpty {
             return level == .beginner ? legal.min { $0.rank < $1.rank } : legal.max { $0.rank < $1.rank }
         }
-        guard let current = PatraChakraTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else {
+        guard let current = GanjifaTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else {
             return legal.min { $0.rank < $1.rank }
         }
         let winning = legal.filter { card in
-            return PatraChakraTrickEngine.winningPlay(in: currentTrick + [PatraChakraTrickPlay(seat: currentTurnSeat, card: card)], trumpSuit: trumpSuit)?.seat == currentTurnSeat
+            return GanjifaTrickEngine.winningPlay(in: currentTrick + [GanjifaTrickPlay(seat: currentTurnSeat, card: card)], trumpSuit: trumpSuit)?.seat == currentTurnSeat
                 && current.seat % 2 != currentTurnSeat % 2
         }
         return winning.min { $0.rank < $1.rank } ?? legal.min { $0.rank < $1.rank }
     }
 
     private func resolveTrick() {
-        guard let winner = PatraChakraTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else { return }
+        guard let winner = GanjifaTrickEngine.winningPlay(in: currentTrick, trumpSuit: trumpSuit) else { return }
         trickCounts[winner.seat] += 1
         let team = winner.seat % 2
         if isMendikot {
@@ -561,12 +561,12 @@ private struct ModernTrickGameView: View {
     private func finishDeal() {
         let winner: Int?
         if isMendikot {
-            winner = PatraChakraTrickEngine.mendikotDealWinner(
+            winner = GanjifaTrickEngine.mendikotDealWinner(
                 tensByTeam: tensByTeam,
                 tricksByTeam: [trickCounts[0] + trickCounts[2], trickCounts[1] + trickCounts[3]]
             )
         } else {
-            winner = PatraChakraTrickEngine.courtPieceDealWinner(trickCounts: trickCounts)
+            winner = GanjifaTrickEngine.courtPieceDealWinner(trickCounts: trickCounts)
         }
         isFinished = true
         isAITurn = false
@@ -598,7 +598,7 @@ private struct TeenPattiGameView: View {
     let onComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var hands: [[PatraChakraStandardCard]] = []
+    @State private var hands: [[GanjifaStandardCard]] = []
     @State private var activeSeats = Array(repeating: true, count: 4)
     @State private var seenSeats = Array(repeating: false, count: 4)
     @State private var actedSeats: Set<Int> = []
@@ -649,7 +649,7 @@ private struct TeenPattiGameView: View {
             .frame(maxWidth: 620, minHeight: 225)
             .frame(maxWidth: .infinity)
             .padding(12)
-            .patrachakra3DBoard()
+            .ganjifa3DBoard()
             .padding(.horizontal, 10)
 
             Text(status)
@@ -657,7 +657,7 @@ private struct TeenPattiGameView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .padding(.horizontal, 12)
-                .patrachakra3DBoard()
+                .ganjifa3DBoard()
                 .padding(.horizontal, 10)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -665,27 +665,27 @@ private struct TeenPattiGameView: View {
                     if currentSeat == 0 && activeSeats[0] && !isFinished {
                         if !seenSeats[0] {
                             Button("Continue Blind") { continueHand(lookAtCards: false) }
-                                .buttonStyle(PatraChakraPrimaryButtonStyle())
+                                .buttonStyle(GanjifaPrimaryButtonStyle())
                                 .disabled(isAITurn)
                             Button("See & Continue") { continueHand(lookAtCards: true) }
-                                .buttonStyle(PatraChakraSecondaryButtonStyle(tint: PatraChakraDesignTokens.accentGold))
+                                .buttonStyle(GanjifaSecondaryButtonStyle(tint: GanjifaDesignTokens.accentGold))
                                 .disabled(isAITurn)
                         } else {
                             Button("Continue Seen") { continueHand(lookAtCards: false) }
-                                .buttonStyle(PatraChakraPrimaryButtonStyle())
+                                .buttonStyle(GanjifaPrimaryButtonStyle())
                                 .disabled(isAITurn)
                         }
                         Button("Fold", role: .destructive) { fold(seat: 0) }
-                            .buttonStyle(PatraChakraSecondaryButtonStyle())
+                            .buttonStyle(GanjifaSecondaryButtonStyle())
                             .disabled(isAITurn)
                         if activeCount == 2 {
                             Button("Showdown") { finishShowdown() }
-                                .buttonStyle(PatraChakraSecondaryButtonStyle(tint: PatraChakraDesignTokens.accentGold))
+                                .buttonStyle(GanjifaSecondaryButtonStyle(tint: GanjifaDesignTokens.accentGold))
                                 .disabled(isAITurn)
                         }
                     }
                     Button("New Hand") { resetGame() }
-                        .buttonStyle(PatraChakraSecondaryButtonStyle())
+                        .buttonStyle(GanjifaSecondaryButtonStyle())
                 }
                 .padding(.horizontal, 10)
             }
@@ -705,13 +705,13 @@ private struct TeenPattiGameView: View {
             Text(seat == 0 ? "You" : "Seat \(seat + 1)")
                 .font(.caption.weight(.bold))
             Text(folded ? "Folded" : (seenSeats[seat] ? "Seen" : "Blind"))
-                .font(.caption2).foregroundStyle(folded ? .secondary : PatraChakraDesignTokens.accentBrandLight)
+                .font(.caption2).foregroundStyle(folded ? .secondary : GanjifaDesignTokens.accentBrandLight)
             Text("\(contributions[seat]) \(contributions[seat] == 1 ? "point" : "points")")
                 .font(.system(size: 9, weight: .medium)).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 52)
         .padding(.horizontal, 4)
-        .background(currentSeat == seat && !folded ? PatraChakraDesignTokens.accentGold.opacity(0.13) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+        .background(currentSeat == seat && !folded ? GanjifaDesignTokens.accentGold.opacity(0.13) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Seat \(seat + 1), \(folded ? "folded" : (seenSeats[seat] ? "seen" : "blind")), \(contributions[seat]) practice points")
     }
@@ -732,10 +732,10 @@ private struct TeenPattiGameView: View {
         return VStack(spacing: 4) {
             Text(seat == 0 ? "You" : "Seat \(seat + 1)")
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(currentSeat == seat && !isFinished ? PatraChakraDesignTokens.accentGold : .secondary)
+                .foregroundStyle(currentSeat == seat && !isFinished ? GanjifaDesignTokens.accentGold : .secondary)
             HStack(spacing: 4) {
                 ForEach(hands.indices.contains(seat) ? hands[seat] : [], id: \.id) { card in
-                    PatraChakraStandardCardFaceView(
+                    GanjifaStandardCardFaceView(
                         card: card,
                         size: cardSize,
                         isFaceUp: isFinished || (seat == 0 && seenSeats[0])
@@ -750,9 +750,9 @@ private struct TeenPattiGameView: View {
     private func resetGame() {
         turnTask?.cancel()
         var rng = SeededRandomGenerator(seed: UInt64.random(in: 1...UInt64.max))
-        var deck = PatraChakraStandardDeck.make()
+        var deck = GanjifaStandardDeck.make()
         deck.shuffle(using: &rng)
-        var dealt = Array(repeating: [PatraChakraStandardCard](), count: 4)
+        var dealt = Array(repeating: [GanjifaStandardCard](), count: 4)
         for index in 0..<12 { dealt[index / 3].append(deck[index]) }
         hands = dealt
         activeSeats = Array(repeating: true, count: 4)
@@ -877,10 +877,10 @@ private struct IndianRummyGameView: View {
     let onComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var hands: [[PatraChakraStandardCard]] = []
-    @State private var stock: [PatraChakraStandardCard] = []
-    @State private var discardPile: [PatraChakraStandardCard] = []
-    @State private var indicatorCard: PatraChakraStandardCard?
+    @State private var hands: [[GanjifaStandardCard]] = []
+    @State private var stock: [GanjifaStandardCard] = []
+    @State private var discardPile: [GanjifaStandardCard] = []
+    @State private var indicatorCard: GanjifaStandardCard?
     @State private var wildRank = 14
     @State private var currentSeat = 0
     @State private var hasDrawn = false
@@ -899,7 +899,7 @@ private struct IndianRummyGameView: View {
     private var handColumns: [GridItem] {
         Array(repeating: GridItem(.fixed(cardSize), spacing: 5), count: horizontalSizeClass == .regular ? 8 : 5)
     }
-    private var humanHand: [PatraChakraStandardCard] { hands.first ?? [] }
+    private var humanHand: [GanjifaStandardCard] { hands.first ?? [] }
     private var canDiscardSelection: Bool {
         hasDrawn && humanHand.count == 14 && selectedCardID != nil && selectedCardID != forbiddenDiscardID && !isAITurn && !isFinished
     }
@@ -924,13 +924,13 @@ private struct IndianRummyGameView: View {
                     ForEach(1..<4, id: \.self) { seat in
                         VStack(spacing: 2) {
                             Image(systemName: "person.crop.circle.fill")
-                                .foregroundStyle(currentSeat == seat ? PatraChakraDesignTokens.accentGold : .secondary)
+                                .foregroundStyle(currentSeat == seat ? GanjifaDesignTokens.accentGold : .secondary)
                             Text("Seat \(seat + 1)").font(.caption2.weight(.semibold))
                             Text("\(hands.indices.contains(seat) ? hands[seat].count : 0) cards")
                                 .font(.system(size: 9)).foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(currentSeat == seat ? PatraChakraDesignTokens.accentGold.opacity(0.12) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
+                        .background(currentSeat == seat ? GanjifaDesignTokens.accentGold.opacity(0.12) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 9))
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Seat \(seat + 1), \(hands.indices.contains(seat) ? hands[seat].count : 0) cards")
                     }
@@ -940,7 +940,7 @@ private struct IndianRummyGameView: View {
                 HStack(spacing: 12) {
                     VStack(spacing: 4) {
                         if let indicatorCard {
-                            PatraChakraStandardCardFaceView(card: indicatorCard, size: cardSize)
+                            GanjifaStandardCardFaceView(card: indicatorCard, size: cardSize)
                         }
                         Text("Wild indicator").font(.caption2.weight(.semibold))
                     }
@@ -952,12 +952,12 @@ private struct IndianRummyGameView: View {
                     } label: {
                         VStack(spacing: 4) {
                             if let card = stock.last {
-                                PatraChakraStandardCardFaceView(card: card, size: cardSize, isFaceUp: false)
+                                GanjifaStandardCardFaceView(card: card, size: cardSize, isFaceUp: false)
                             } else {
                                 Image(systemName: "rectangle.stack.fill")
                                     .font(.system(size: cardSize * 0.56))
                                     .frame(width: cardSize, height: cardSize * 1.32)
-                                    .background(PatraChakraDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                                    .background(GanjifaDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
                             }
                             Text("Stock \(stock.count)").font(.caption2.weight(.semibold))
                         }
@@ -972,12 +972,12 @@ private struct IndianRummyGameView: View {
                     } label: {
                         VStack(spacing: 4) {
                             if let card = discardPile.last {
-                                PatraChakraStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
+                                GanjifaStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
                             } else {
                                 Image(systemName: "rectangle.stack")
                                     .font(.system(size: cardSize * 0.56))
                                     .frame(width: cardSize, height: cardSize * 1.32)
-                                    .background(PatraChakraDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                                    .background(GanjifaDesignTokens.accentGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
                             }
                             Text("Discard \(discardPile.count)").font(.caption2.weight(.semibold))
                         }
@@ -990,7 +990,7 @@ private struct IndianRummyGameView: View {
                 .padding(12)
                 .frame(maxWidth: 520)
                 .frame(maxWidth: .infinity)
-                .patrachakra3DBoard()
+                .ganjifa3DBoard()
                 .padding(.horizontal, 10)
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -1005,7 +1005,7 @@ private struct IndianRummyGameView: View {
                             Button {
                                 selectedCardID = selectedCardID == card.id ? nil : card.id
                             } label: {
-                                PatraChakraStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
+                                GanjifaStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(card.displayName)
@@ -1016,7 +1016,7 @@ private struct IndianRummyGameView: View {
                     .padding(8)
                     .frame(maxWidth: 720)
                     .frame(maxWidth: .infinity)
-                    .patrachakra3DBoard()
+                    .ganjifa3DBoard()
                 }
                 .padding(.horizontal, 8)
 
@@ -1025,26 +1025,26 @@ private struct IndianRummyGameView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .padding(.horizontal, 12)
-                    .patrachakra3DBoard()
+                    .ganjifa3DBoard()
                     .padding(.horizontal, 10)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                     if hasDrawn {
                         Button("Discard Selected") { discardSelectedCard() }
-                            .buttonStyle(PatraChakraPrimaryButtonStyle())
+                            .buttonStyle(GanjifaPrimaryButtonStyle())
                             .disabled(!canDiscardSelection)
                             .opacity(canDiscardSelection ? 1 : 0.55)
                     }
                     if canDeclare {
                         Button("Declare Rummy") { declareRummy(seat: 0) }
-                            .buttonStyle(PatraChakraPrimaryButtonStyle(tint: PatraChakraDesignTokens.accentGold))
+                            .buttonStyle(GanjifaPrimaryButtonStyle(tint: GanjifaDesignTokens.accentGold))
                     }
                     Button("Hint (\(max(0, 5 - hintsUsed)))") { applyHint() }
-                        .buttonStyle(PatraChakraSecondaryButtonStyle())
+                        .buttonStyle(GanjifaSecondaryButtonStyle())
                         .disabled(isFinished || isAITurn || canDeclare || hintsUsed >= 5)
                     Button("New Hand") { resetGame() }
-                        .buttonStyle(PatraChakraSecondaryButtonStyle())
+                        .buttonStyle(GanjifaSecondaryButtonStyle())
                     }
                     .padding(.horizontal, 8)
                 }
@@ -1088,7 +1088,7 @@ private struct IndianRummyGameView: View {
         status = canDeclare ? "Your opening hand qualifies for Hand Rummy; declare to win." : "Draw one card, then discard one. Build two runs, including one pure run."
     }
 
-    private func cardSort(_ lhs: PatraChakraStandardCard, _ rhs: PatraChakraStandardCard) -> Bool {
+    private func cardSort(_ lhs: GanjifaStandardCard, _ rhs: GanjifaStandardCard) -> Bool {
         if lhs.suit.rawValue != rhs.suit.rawValue { return lhs.suit.rawValue < rhs.suit.rawValue }
         return lhs.rank < rhs.rank
     }
@@ -1149,7 +1149,7 @@ private struct IndianRummyGameView: View {
                     finishWithoutDeclaration()
                     break
                 }
-                let draw: PatraChakraStandardCard
+                let draw: GanjifaStandardCard
                 let drewFromDiscard: Bool
                 if discardCanHelp, !discardPile.isEmpty {
                     draw = discardPile.removeLast()

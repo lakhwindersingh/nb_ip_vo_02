@@ -1,6 +1,6 @@
 import Foundation
 
-public enum PatraChakraStandardSuit: String, CaseIterable, Sendable, Codable, Hashable {
+public enum GanjifaStandardSuit: String, CaseIterable, Sendable, Codable, Hashable {
     case clubs
     case diamonds
     case hearts
@@ -20,13 +20,13 @@ public enum PatraChakraStandardSuit: String, CaseIterable, Sendable, Codable, Ha
     public var isRed: Bool { self == .diamonds || self == .hearts }
 }
 
-public struct PatraChakraStandardCard: Sendable, Hashable, Identifiable {
-    public let suit: PatraChakraStandardSuit
+public struct GanjifaStandardCard: Sendable, Hashable, Identifiable {
+    public let suit: GanjifaStandardSuit
     public let rank: Int
     public let deckIndex: Int
     public let copyIndex: Int
 
-    public init(suit: PatraChakraStandardSuit, rank: Int, deckIndex: Int = 0, copyIndex: Int = 0) {
+    public init(suit: GanjifaStandardSuit, rank: Int, deckIndex: Int = 0, copyIndex: Int = 0) {
         self.suit = suit
         self.rank = rank
         self.deckIndex = deckIndex
@@ -52,38 +52,38 @@ public struct PatraChakraStandardCard: Sendable, Hashable, Identifiable {
     }
 }
 
-public enum PatraChakraStandardDeck {
-    public static let suits: [PatraChakraStandardSuit] = [.clubs, .diamonds, .hearts, .spades]
+public enum GanjifaStandardDeck {
+    public static let suits: [GanjifaStandardSuit] = [.clubs, .diamonds, .hearts, .spades]
     private static let maximumGeneratedCards = 4_096
 
-    public static func make(deckCount: Int = 1, jokersPerDeck: Int = 0) -> [PatraChakraStandardCard] {
+    public static func make(deckCount: Int = 1, jokersPerDeck: Int = 0) -> [GanjifaStandardCard] {
         guard deckCount > 0, jokersPerDeck >= 0,
               jokersPerDeck <= maximumGeneratedCards - 52 else { return [] }
         let cardsPerDeck = 52 + jokersPerDeck
         guard deckCount <= maximumGeneratedCards / cardsPerDeck else { return [] }
-        var cards: [PatraChakraStandardCard] = []
+        var cards: [GanjifaStandardCard] = []
         cards.reserveCapacity(deckCount * cardsPerDeck)
         for deckIndex in 0..<deckCount {
             for suit in suits {
                 for rank in 2...14 {
-                    cards.append(PatraChakraStandardCard(suit: suit, rank: rank, deckIndex: deckIndex))
+                    cards.append(GanjifaStandardCard(suit: suit, rank: rank, deckIndex: deckIndex))
                 }
             }
             for copyIndex in 0..<jokersPerDeck {
-                cards.append(PatraChakraStandardCard(suit: .joker, rank: 0, deckIndex: deckIndex, copyIndex: copyIndex))
+                cards.append(GanjifaStandardCard(suit: .joker, rank: 0, deckIndex: deckIndex, copyIndex: copyIndex))
             }
         }
         return cards
     }
 
-    public static func deal(seed: UInt64, seats: Int = 4, cardsPerSeat: Int = 13) -> [[PatraChakraStandardCard]] {
+    public static func deal(seed: UInt64, seats: Int = 4, cardsPerSeat: Int = 13) -> [[GanjifaStandardCard]] {
         guard seats > 0, cardsPerSeat > 0 else { return [] }
         var deck = make()
         guard cardsPerSeat <= deck.count, seats <= deck.count / cardsPerSeat else { return [] }
         let cardsToDeal = seats * cardsPerSeat
         var rng = SeededRandomGenerator(seed: seed)
         deck.shuffle(using: &rng)
-        var hands = Array(repeating: [PatraChakraStandardCard](), count: seats)
+        var hands = Array(repeating: [GanjifaStandardCard](), count: seats)
         for index in 0..<cardsToDeal {
             hands[index % seats].append(deck[index])
         }
@@ -91,30 +91,30 @@ public enum PatraChakraStandardDeck {
     }
 }
 
-public struct PatraChakraTrickPlay: Sendable, Hashable {
+public struct GanjifaTrickPlay: Sendable, Hashable {
     public let seat: Int
-    public let card: PatraChakraStandardCard
+    public let card: GanjifaStandardCard
 
-    public init(seat: Int, card: PatraChakraStandardCard) {
+    public init(seat: Int, card: GanjifaStandardCard) {
         self.seat = seat
         self.card = card
     }
 }
 
-public struct PatraChakraPartnershipTrickDeal: Sendable, Hashable {
-    public let hands: [[PatraChakraStandardCard]]
-    public let trumpIndicatorCard: PatraChakraStandardCard?
+public struct GanjifaPartnershipTrickDeal: Sendable, Hashable {
+    public let hands: [[GanjifaStandardCard]]
+    public let trumpIndicatorCard: GanjifaStandardCard?
 
-    public init(hands: [[PatraChakraStandardCard]], trumpIndicatorCard: PatraChakraStandardCard?) {
+    public init(hands: [[GanjifaStandardCard]], trumpIndicatorCard: GanjifaStandardCard?) {
         self.hands = hands
         self.trumpIndicatorCard = trumpIndicatorCard
     }
 }
 
-public enum PatraChakraTrickEngine {
-    public static func partnershipDeal(seed: UInt64, revealedTrumpIndicator: Bool) -> PatraChakraPartnershipTrickDeal? {
+public enum GanjifaTrickEngine {
+    public static func partnershipDeal(seed: UInt64, revealedTrumpIndicator: Bool) -> GanjifaPartnershipTrickDeal? {
         var rng = SeededRandomGenerator(seed: seed)
-        var deck = PatraChakraStandardDeck.make()
+        var deck = GanjifaStandardDeck.make()
         deck.shuffle(using: &rng)
         let indicator = revealedTrumpIndicator ? deck.removeFirst() : nil
         if let indicator {
@@ -122,7 +122,7 @@ public enum PatraChakraTrickEngine {
             deck.shuffle(using: &rng)
         }
 
-        var hands = Array(repeating: [PatraChakraStandardCard](), count: 4)
+        var hands = Array(repeating: [GanjifaStandardCard](), count: 4)
         for batchSize in [5, 4, 4] {
             for _ in 0..<batchSize {
                 for seat in hands.indices {
@@ -130,16 +130,16 @@ public enum PatraChakraTrickEngine {
                 }
             }
         }
-        return PatraChakraPartnershipTrickDeal(hands: hands, trumpIndicatorCard: indicator)
+        return GanjifaPartnershipTrickDeal(hands: hands, trumpIndicatorCard: indicator)
     }
 
-    public static func legalCards(in hand: [PatraChakraStandardCard], ledSuit: PatraChakraStandardSuit?) -> [PatraChakraStandardCard] {
+    public static func legalCards(in hand: [GanjifaStandardCard], ledSuit: GanjifaStandardSuit?) -> [GanjifaStandardCard] {
         guard let ledSuit else { return hand }
         let following = hand.filter { $0.suit == ledSuit }
         return following.isEmpty ? hand : following
     }
 
-    public static func winningPlay(in plays: [PatraChakraTrickPlay], trumpSuit: PatraChakraStandardSuit?) -> PatraChakraTrickPlay? {
+    public static func winningPlay(in plays: [GanjifaTrickPlay], trumpSuit: GanjifaStandardSuit?) -> GanjifaTrickPlay? {
         guard let ledSuit = plays.first?.card.suit else { return nil }
         let trumps = trumpSuit.map { suit in plays.filter { $0.card.suit == suit } } ?? []
         let contenders = trumps.isEmpty ? plays.filter { $0.card.suit == ledSuit } : trumps
@@ -208,7 +208,7 @@ public struct TeenPattiHandRank: Sendable, Equatable, Comparable {
 }
 
 public enum TeenPattiEngine {
-    public static func rank(_ hand: [PatraChakraStandardCard]) -> TeenPattiHandRank? {
+    public static func rank(_ hand: [GanjifaStandardCard]) -> TeenPattiHandRank? {
         guard hand.count == 3, Set(hand.map(\.id)).count == 3, hand.allSatisfy({ !$0.isJoker }) else { return nil }
         let ranks = hand.map(\.rank).sorted()
         let isTrail = ranks[0] == ranks[2]
@@ -234,13 +234,13 @@ public enum TeenPattiEngine {
 }
 
 public struct IndianRummyDeal: Sendable {
-    public let hands: [[PatraChakraStandardCard]]
-    public let stock: [PatraChakraStandardCard]
-    public let discardPile: [PatraChakraStandardCard]
-    public let indicatorCard: PatraChakraStandardCard
+    public let hands: [[GanjifaStandardCard]]
+    public let stock: [GanjifaStandardCard]
+    public let discardPile: [GanjifaStandardCard]
+    public let indicatorCard: GanjifaStandardCard
     public let wildRank: Int
 
-    public init(hands: [[PatraChakraStandardCard]], stock: [PatraChakraStandardCard], discardPile: [PatraChakraStandardCard], indicatorCard: PatraChakraStandardCard, wildRank: Int) {
+    public init(hands: [[GanjifaStandardCard]], stock: [GanjifaStandardCard], discardPile: [GanjifaStandardCard], indicatorCard: GanjifaStandardCard, wildRank: Int) {
         self.hands = hands
         self.stock = stock
         self.discardPile = discardPile
@@ -259,12 +259,12 @@ public enum IndianRummyEngine {
     public static func deal(seed: UInt64, seats: Int = 4) -> IndianRummyDeal? {
         guard (2...6).contains(seats) else { return nil }
         var rng = SeededRandomGenerator(seed: seed)
-        var deck = PatraChakraStandardDeck.make(deckCount: 2, jokersPerDeck: 1)
+        var deck = GanjifaStandardDeck.make(deckCount: 2, jokersPerDeck: 1)
         deck.shuffle(using: &rng)
         guard let indicator = deck.first else { return nil }
         deck.removeFirst()
         let wildRank = indicator.isJoker ? 14 : indicator.rank
-        var hands = Array(repeating: [PatraChakraStandardCard](), count: seats)
+        var hands = Array(repeating: [GanjifaStandardCard](), count: seats)
         for index in 0..<(seats * 13) {
             hands[index % seats].append(deck[index])
         }
@@ -274,11 +274,11 @@ public enum IndianRummyEngine {
         return IndianRummyDeal(hands: hands, stock: deck, discardPile: [openingDiscard], indicatorCard: indicator, wildRank: wildRank)
     }
 
-    public static func isWild(_ card: PatraChakraStandardCard, wildRank: Int) -> Bool {
+    public static func isWild(_ card: GanjifaStandardCard, wildRank: Int) -> Bool {
         card.isJoker || card.rank == wildRank
     }
 
-    public static func isValidDeclaration(_ hand: [PatraChakraStandardCard], wildRank: Int) -> Bool {
+    public static func isValidDeclaration(_ hand: [GanjifaStandardCard], wildRank: Int) -> Bool {
         guard hand.count == 13, Set(hand.map(\.id)).count == hand.count else { return false }
         let fullMask = UInt16((1 << hand.count) - 1)
         var candidatesByCard = Array(repeating: [MeldCandidate](), count: hand.count)
@@ -322,7 +322,7 @@ public enum IndianRummyEngine {
         return partition(fullMask, sequenceCount: 0, hasPureSequence: false)
     }
 
-    public static func shouldTakeDiscard(_ card: PatraChakraStandardCard, into hand: [PatraChakraStandardCard], wildRank: Int) -> Bool {
+    public static func shouldTakeDiscard(_ card: GanjifaStandardCard, into hand: [GanjifaStandardCard], wildRank: Int) -> Bool {
         if isWild(card, wildRank: wildRank) { return true }
         return hand.contains { other in
             guard !other.isJoker else { return false }
@@ -338,7 +338,7 @@ public enum IndianRummyEngine {
         }
     }
 
-    public static func recommendedDiscardIndex(in hand: [PatraChakraStandardCard], wildRank: Int, excluding excludedIDs: Set<String> = []) -> Int? {
+    public static func recommendedDiscardIndex(in hand: [GanjifaStandardCard], wildRank: Int, excluding excludedIDs: Set<String> = []) -> Int? {
         let candidates = hand.indices.filter { !excludedIDs.contains(hand[$0].id) }
         guard !candidates.isEmpty else { return nil }
         return candidates.min { left, right in
@@ -349,7 +349,7 @@ public enum IndianRummyEngine {
         }
     }
 
-    private static func isSequence(_ natural: [PatraChakraStandardCard], wildCount: Int, totalCount: Int) -> Bool {
+    private static func isSequence(_ natural: [GanjifaStandardCard], wildCount: Int, totalCount: Int) -> Bool {
         guard totalCount >= 3, totalCount <= 14, natural.count + wildCount == totalCount,
               Set(natural.map(\.suit)).count <= 1 else { return false }
         for start in 1...14 {
@@ -370,14 +370,14 @@ public enum IndianRummyEngine {
         return false
     }
 
-    private static func isSet(_ natural: [PatraChakraStandardCard], totalCount: Int) -> Bool {
+    private static func isSet(_ natural: [GanjifaStandardCard], totalCount: Int) -> Bool {
         guard (3...4).contains(totalCount), natural.count <= totalCount else { return false }
         guard Set(natural.map(\.rank)).count <= 1,
               Set(natural.map(\.suit)).count == natural.count else { return false }
         return true
     }
 
-    private static func supportCount(for card: PatraChakraStandardCard, in hand: [PatraChakraStandardCard], wildRank: Int) -> Int {
+    private static func supportCount(for card: GanjifaStandardCard, in hand: [GanjifaStandardCard], wildRank: Int) -> Int {
         if isWild(card, wildRank: wildRank) { return 100 }
         return hand.filter { other in
             other.id != card.id && !isWild(other, wildRank: wildRank) &&
@@ -385,7 +385,7 @@ public enum IndianRummyEngine {
         }.count
     }
 
-    private static func deadwoodValue(_ card: PatraChakraStandardCard, wildRank: Int) -> Int {
+    private static func deadwoodValue(_ card: GanjifaStandardCard, wildRank: Int) -> Int {
         if isWild(card, wildRank: wildRank) { return 0 }
         return card.rank >= 10 ? 10 : card.rank
     }

@@ -41,7 +41,13 @@ public struct CrosswordSuiteGameView: View {
         _difficulty = State(initialValue: difficulty)
         _topic = State(initialValue: topic)
         let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
-        let initial = CrosswordPuzzleState.make(variant: variant, stage: initialStage, difficulty: difficulty, topic: topic)
+        let initial = CrosswordPuzzleState.make(
+            variant: variant,
+            stage: initialStage,
+            difficulty: difficulty,
+            topic: topic,
+            maxStages: entry.maxStages
+        )
         _puzzle = State(initialValue: initial)
         if let first = initial.clues.first?.coords.first {
             _selectedCell = State(initialValue: first)
@@ -486,7 +492,13 @@ public struct CrosswordSuiteGameView: View {
 
     private func reload(stage s: Int) {
         let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
-        let nextPuzzle = CrosswordPuzzleState.make(variant: variant, stage: s, difficulty: difficulty, topic: topic)
+        let nextPuzzle = CrosswordPuzzleState.make(
+            variant: variant,
+            stage: s,
+            difficulty: difficulty,
+            topic: topic,
+            maxStages: entry.maxStages
+        )
         puzzle = nextPuzzle
         selectedCell = nextPuzzle.clues.first?.coords.first ?? CellCoord(0, 0)
         letterInput = ""

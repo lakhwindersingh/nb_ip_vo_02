@@ -51,11 +51,11 @@ public struct CognitiveCrosswordSuiteGameView: View {
         let stage = min(max(initialStage, 1), entry.maxStages)
         _difficulty = State(initialValue: difficulty)
         _generationSeed = State(initialValue: seed)
-        _rebusPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed))
-        _metaPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed))
-        _twinPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed))
-        _wordSquarePuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed))
-        _chainPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed))
+        _rebusPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed, maxStages: entry.maxStages))
+        _metaPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed, maxStages: entry.maxStages))
+        _twinPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed, maxStages: entry.maxStages))
+        _wordSquarePuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed, maxStages: entry.maxStages))
+        _chainPuzzle = State(initialValue: .make(stage: stage, difficulty: difficulty, seed: seed, maxStages: entry.maxStages))
     }
 
     private var currentStage: Int {
@@ -621,11 +621,11 @@ public struct CognitiveCrosswordSuiteGameView: View {
     private func reload(stage: Int) {
         generationSeed &+= 1
         let safeStage = min(max(stage, 1), entry.maxStages)
-        rebusPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed)
-        metaPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed)
-        twinPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed)
-        wordSquarePuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed)
-        chainPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed)
+        rebusPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed, maxStages: entry.maxStages)
+        metaPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed, maxStages: entry.maxStages)
+        twinPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed, maxStages: entry.maxStages)
+        wordSquarePuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed, maxStages: entry.maxStages)
+        chainPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed, maxStages: entry.maxStages)
         selectedBoard = 0
         selectedCell = variant == .rebusRelay ? rebusPuzzle.rebusIndex : 0
         letterInput = ""

@@ -3,7 +3,7 @@
 **Author**: Neutron Binary Context Engineering  
 **Target Applications**:
 1. **Udokus** (`com.neutronbinary.udokus`) — 21 Logic Grid Puzzles
-2. **PatraChakra** (`com.neutronbinary.patrachakra`) — 16 Classical Ganjifa Card Games
+2. **Ganjifa** (`com.neutronbinary.ios.games.ganjifa`) — 16 Classical Ganjifa Card Games
 3. **Knotas** (`com.neutronbinary.knotas`) — 20 Tactile & Mechanical Puzzles
 4. **LexiconForge** (`com.neutronbinary.lexiconforge`) — 25 Word & Crossword Construction Games
 5. **PasaCowrie** (`com.neutronbinary.pasacowrie`) — 20 Indian Heritage Board Games
@@ -57,7 +57,7 @@ flowchart TD
 | Application | iPhone Focus Area | iPad Focus Area | Dual-Device Synergy |
 | :--- | :--- | :--- | :--- |
 | **Udokus** | 9x9 grid thumb ergonomics, number pad reachability, Dynamic Island clearance. | 21x21 Samurai Sudoku layout, candidate notes split panel, landscape orientation. | Individual solo testing. |
-| **PatraChakra** | Circular 12-card hand fanning, trick discard pile visibility, single-tap play. | Multi-hand trick table, historical text sidebar, 8/10/12 suit Ganjifa decks. | Individual solo testing vs AI opponent. |
+| **Ganjifa** | Circular 12-card hand fanning, trick discard pile visibility, single-tap play. | Multi-hand trick table, historical text sidebar, 8/10/12 suit Ganjifa decks. | Individual solo testing vs AI opponent. |
 | **Knotas** | Node dragging precision on 4.7"–6.7" screens, haptic feedback triggers. | Complex mechanical graph puzzles (30+ vertices), dual-hand pinch-to-zoom. | Individual solo testing. |
 | **LexiconForge** | Keyboard avoidance, on-screen clue scrolling, quick anagram tapping. | Side-by-side Crossword grid & clue lists, Anagram wheel split layout. | Individual solo testing. |
 | **PasaCowrie** | Cowrie shell throw tap target, board track auto-scrolling, pawn selection. | Full 2D/3D board rendering (Pachisi, Chaupar, Ashta Chamma), multi-token piles. | Pass-and-play validation on tablet. |
@@ -126,7 +126,7 @@ export ARBIGENT_MODEL="gemini-2.0-flash"
 
 ### 4.2 Suite 2: Core Gameplay & Rule Enforcement
 - **Udokus**: Select Classic / Killer / Samurai Sudoku -> Enter candidate numbers -> Test conflict highlight (red duplicate numbers) -> Tap "Undo" -> Verify state reverted.
-- **PatraChakra**: Start Dashavatara Ganjifa match -> Verify 10 suits deal -> Verify lead card follows Day (Surya/Raja) or Night (Chandra/Pradhan) rank inversion -> Play trick -> Verify trick won by highest card.
+- **Ganjifa**: Start Dashavatara Ganjifa match -> Verify 10 suits deal -> Verify lead card follows Day (Surya/Raja) or Night (Chandra/Pradhan) rank inversion -> Play trick -> Verify trick won by highest card.
 - **Knotas**: Select Planar Untangle puzzle -> Verify overlapping red edges -> Drag vertex until edges untangle -> Verify edges turn gold -> Tap "Reset".
 - **LexiconForge**: Start American Crossword -> Tap clue "1 Across" -> Verify grid highlights active word -> Type letters -> Tap intersecting "2 Down" -> Verify shared letter remains consistent.
 - **PasaCowrie**: Start Chaupar/Pachisi match -> Tap cowrie shell cup -> Verify roll result (1–6 or 25) -> Select pawn on Charkoni -> Verify legal movement along outer track.
@@ -243,7 +243,7 @@ scenario:
 
 ---
 
-### 5.3 Scenario 3: `patrachakra_ganjifa_trick_play.yaml`
+### 5.3 Scenario 3: `ganjifa_trick_play.yaml`
 ```yaml
 config:
   ai:
@@ -252,13 +252,13 @@ config:
   device:
     platform: "ios"
     deviceId: "${TARGET_DEVICE_UDID}"
-    appId: "com.neutronbinary.patrachakra"
+    appId: "com.neutronbinary.ios.games.ganjifa"
 
 scenario:
-  name: "PatraChakra - Dashavatara Ganjifa Trick Evaluation"
+  name: "Ganjifa - Dashavatara Ganjifa Trick Evaluation"
   description: "Tests dealing a 120-card Dashavatara Ganjifa game and leading with high card."
   initialGoal: >
-    Launch PatraChakra. Select 'Dashavatara Ganjifa (10 Suits)'.
+    Launch Ganjifa. Select 'Dashavatara Ganjifa (10 Suits)'.
     Tap 'Start Solo Match vs Computer'.
 
   steps:
@@ -424,6 +424,6 @@ These artifacts serve as empirical proof for App Store review disputes or QA val
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Host Toolchain Setup | Maestro, IDB, and Arbigent CLI verified on Mac; physical devices trusted. | Ready for Execution |
 | **Phase 2** | Scenario Definition | Create YAML files in `user/plans/arbigent_scenarios/` for all 6 apps. | Documented & Ready |
-| **Phase 3** | Single-Device Solo Runs | Execute Udokus, PatraChakra, Knotas, LexiconForge, PasaCowrie on iPhone & iPad. | Scheduled |
+| **Phase 3** | Single-Device Solo Runs | Execute Udokus, Ganjifa, Knotas, LexiconForge, PasaCowrie on iPhone & iPad. | Scheduled |
 | **Phase 4** | Dual-Device P2P Run | Execute RoomBoard multipeer session across iPhone (Client) and iPad (Host). | Scheduled |
 | **Phase 5** | Artifact Audit & Review | Compile run videos and screenshots for App Store Connect review archives. | Final Step |

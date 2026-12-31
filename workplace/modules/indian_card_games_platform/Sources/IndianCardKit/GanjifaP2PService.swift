@@ -1,7 +1,7 @@
 import Foundation
 import MultipeerConnectivity
 
-public struct PatraChakraPlayedCardSnapshot: Codable, Sendable {
+public struct GanjifaPlayedCardSnapshot: Codable, Sendable {
     public let seat: Int
     public let cardID: String
 
@@ -11,10 +11,10 @@ public struct PatraChakraPlayedCardSnapshot: Codable, Sendable {
     }
 }
 
-public struct PatraChakraMatchSnapshot: Codable, Sendable {
+public struct GanjifaMatchSnapshot: Codable, Sendable {
     public let hands: [[String]]
     public let trickWins: [Int]
-    public let currentTrick: [PatraChakraPlayedCardSnapshot]
+    public let currentTrick: [GanjifaPlayedCardSnapshot]
     public let playedCardIDs: [String]
     public let currentTurnSeat: Int
     public let sequence: UInt64
@@ -27,7 +27,7 @@ public struct PatraChakraMatchSnapshot: Codable, Sendable {
     public init(
         hands: [[String]],
         trickWins: [Int],
-        currentTrick: [PatraChakraPlayedCardSnapshot],
+        currentTrick: [GanjifaPlayedCardSnapshot],
         playedCardIDs: [String],
         currentTurnSeat: Int,
         sequence: UInt64,
@@ -51,7 +51,7 @@ public struct PatraChakraMatchSnapshot: Codable, Sendable {
     }
 }
 
-public struct PatraChakraP2PMessage: Codable, Sendable {
+public struct GanjifaP2PMessage: Codable, Sendable {
     public enum Kind: String, Codable, Sendable {
         case seatAssignment
         case matchStart
@@ -67,8 +67,8 @@ public struct PatraChakraP2PMessage: Codable, Sendable {
     public let protocolVersion: Int
     public let gameID: String?
     public let level: String?
-    public let settings: PatraChakraGameSettings?
-    public let snapshot: PatraChakraMatchSnapshot?
+    public let settings: GanjifaGameSettings?
+    public let snapshot: GanjifaMatchSnapshot?
     public let seatAssignments: [String: Int]?
     public init(
         kind: Kind,
@@ -79,8 +79,8 @@ public struct PatraChakraP2PMessage: Codable, Sendable {
         protocolVersion: Int = 2,
         gameID: String? = nil,
         level: String? = nil,
-        settings: PatraChakraGameSettings? = nil,
-        snapshot: PatraChakraMatchSnapshot? = nil,
+        settings: GanjifaGameSettings? = nil,
+        snapshot: GanjifaMatchSnapshot? = nil,
         seatAssignments: [String: Int]? = nil
     ) {
         self.kind = kind
@@ -98,8 +98,8 @@ public struct PatraChakraP2PMessage: Codable, Sendable {
 }
 
 @MainActor
-public final class PatraChakraP2PService: NSObject, ObservableObject {
-    private let serviceType = "patrachakra-cards"
+public final class GanjifaP2PService: NSObject, ObservableObject {
+    private let serviceType = "ganjifa-cards"
     private let peerID: MCPeerID
     nonisolated(unsafe) private var session: MCSession?
     private var advertiser: MCNearbyServiceAdvertiser?
@@ -119,15 +119,15 @@ public final class PatraChakraP2PService: NSObject, ObservableObject {
         return assignments
     }
 
-    public var onMessageReceived: ((PatraChakraP2PMessage, String, Int?) -> Void)?
-    public var onCardMessageReceived: ((PatraChakraP2PMessage, String, Int?) -> Void)?
+    public var onMessageReceived: ((GanjifaP2PMessage, String, Int?) -> Void)?
+    public var onCardMessageReceived: ((GanjifaP2PMessage, String, Int?) -> Void)?
     public var onPeerConnected: ((String, Int) -> Void)?
     private var hostPeerMap: [String: MCPeerID] = [:]
     private var seatByPeerName: [String: Int] = [:]
     private var hostPeerName: String?
 
     public init(displayName: String? = nil) {
-        let uniqueDisplayName = displayName ?? "PatraChakra-\(UUID().uuidString.prefix(8))"
+        let uniqueDisplayName = displayName ?? "Ganjifa-\(UUID().uuidString.prefix(8))"
         self.peerID = MCPeerID(displayName: uniqueDisplayName)
         super.init()
     }
@@ -160,7 +160,7 @@ public final class PatraChakraP2PService: NSObject, ObservableObject {
         br.startBrowsingForPeers()
         browser = br
         isBrowsing = true
-        statusText = "Searching for nearby PatraChakra hosts..."
+        statusText = "Searching for nearby Ganjifa hosts..."
     }
 
     public func joinHost(named name: String) {
@@ -170,13 +170,13 @@ public final class PatraChakraP2PService: NSObject, ObservableObject {
         statusText = "Requesting to join \(name)..."
     }
 
-    public func send(_ message: PatraChakraP2PMessage) {
+    public func send(_ message: GanjifaP2PMessage) {
         guard let s = session, !s.connectedPeers.isEmpty,
               let data = try? JSONEncoder().encode(message) else { return }
         try? s.send(data, toPeers: s.connectedPeers, with: .reliable)
     }
 
-    public func send(_ message: PatraChakraP2PMessage, toPeerNamed peerName: String) {
+    public func send(_ message: GanjifaP2PMessage, toPeerNamed peerName: String) {
         guard let s = session,
               let peer = s.connectedPeers.first(where: { $0.displayName == peerName }),
               let data = try? JSONEncoder().encode(message) else { return }
@@ -203,7 +203,7 @@ private struct PeerIDBox: @unchecked Sendable {
     let peerID: MCPeerID
 }
 
-extension PatraChakraP2PService: MCSessionDelegate {
+extension GanjifaP2PService: MCSessionDelegate {
     nonisolated public func session(_ session: MCSession, peer peerID: MCPeerID, didChange state: MCSessionState) {
         let peers = session.connectedPeers.map(\.displayName)
         let peerName = peerID.displayName
@@ -218,7 +218,7 @@ extension PatraChakraP2PService: MCSessionDelegate {
                 }
                 if let seat {
                     self.seatByPeerName[peerName] = seat
-                    self.send(PatraChakraP2PMessage(kind: .seatAssignment, seat: seat), toPeerNamed: peerName)
+                    self.send(GanjifaP2PMessage(kind: .seatAssignment, seat: seat), toPeerNamed: peerName)
                     self.onPeerConnected?(peerName, seat)
                 } else {
                     self.statusText = "Nearby table is full."
@@ -233,7 +233,7 @@ extension PatraChakraP2PService: MCSessionDelegate {
 
     nonisolated public func session(_ session: MCSession, didReceive data: Data, fromPeer peerID: MCPeerID) {
         guard data.count <= 1_000_000 else { return }
-        guard let msg = try? JSONDecoder().decode(PatraChakraP2PMessage.self, from: data) else { return }
+        guard let msg = try? JSONDecoder().decode(GanjifaP2PMessage.self, from: data) else { return }
         guard msg.protocolVersion == 2 else { return }
         let peerName = peerID.displayName
         Task { @MainActor [weak self] in
@@ -254,13 +254,13 @@ extension PatraChakraP2PService: MCSessionDelegate {
     nonisolated public func session(_ session: MCSession, didFinishReceivingResourceWithName resourceName: String, fromPeer peerID: MCPeerID, at localURL: URL?, withError error: Error?) {}
 }
 
-extension PatraChakraP2PService: MCNearbyServiceAdvertiserDelegate {
+extension GanjifaP2PService: MCNearbyServiceAdvertiserDelegate {
     nonisolated public func advertiser(_ advertiser: MCNearbyServiceAdvertiser, didReceiveInvitationFromPeer peerID: MCPeerID, withContext context: Data?, invitationHandler: @escaping (Bool, MCSession?) -> Void) {
         invitationHandler(true, session)
     }
 }
 
-extension PatraChakraP2PService: MCNearbyServiceBrowserDelegate {
+extension GanjifaP2PService: MCNearbyServiceBrowserDelegate {
     nonisolated public func browser(_ browser: MCNearbyServiceBrowser, foundPeer peerID: MCPeerID, withDiscoveryInfo info: [String: String]?) {
         let name = peerID.displayName
         let box = PeerIDBox(peerID: peerID)

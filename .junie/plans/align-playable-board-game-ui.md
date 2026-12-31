@@ -33,6 +33,10 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - Give Charkoni-family pawns a coherent, theme-aware visual identity and decorate the cross board while retaining legible playable cells.
 - Give every named PasaCowrie variant a distinct, correctly mapped catalog/list icon consistent with existing game artwork.
 
+### LexiconForge Challenge-Parity Extension
+- Bring all 30 LexiconForge games onto a shared stage challenge curve: difficulty increases monotonically within each game, and games at the same stage and selected difficulty fall within a calibrated, comparable challenge band.
+- Preserve each game’s distinct rules, content, topic selection, deterministic generation, and accessibility; do not make challenge parity depend on player telemetry.
+
 # Technical Design
 
 ### Current Implementation
@@ -49,8 +53,25 @@ graph TD
     Family --> Board[Game-specific board rendering and controls]
 ```
 
+### LexiconForge Stage-Challenge Design
+`WordGameCatalog.swift` describes 30 games across four engine families. Puzzle creation is distributed across `CrosswordGridEngine.swift`, `CognitiveCrosswordEngine.swift`, `WordHuntEngine.swift`, and `FamilyWorkshopEngine.swift`, with stage/difficulty routed by `CrosswordViews.swift`, `CognitiveCrosswordViews.swift`, `WordHuntViews.swift`, and `FamilyWorkshopViews.swift`. Stage currently rotates templates/content in multiple games, while other games add targets or constraints; several Word Hunt makers (including `TargetWheelState`, `WordLadderState`, `AnagramTwistState`, and `EndLinkChainState`) do not accept difficulty. `LexiconTests.swift` checks selected invariants and seeded variety but does not check stage monotonicity or parity across the full catalog.
+
+Use a shared, deterministic challenge profile per stage and selected difficulty, with a normalized feature signature and per-game adapters. Score observable challenge dimensions—reasoning/dependency depth, branching or search space, constraint/intersection density, memory or sequence load, and scaffolding (prefills/hints)—then let each engine translate its target band into mechanics-appropriate settings and report its realized signature. Preserve mechanics and content validity; do not force a common grid size or target count across unrelated games.
+
+Add `Sources/LexiconKit/LexiconChallengeCalibration.swift` for the shared profile, feature vector, and calibration registry. Update the four engine-family implementations and their existing UI state factories so every game receives the same stage/difficulty contract; do not add a separate player-model or telemetry pipeline.
+
+```mermaid
+graph LR
+    Stage[Stage and difficulty] --> Profile[Shared challenge band]
+    Profile --> Adapters[Per-game calibration adapters]
+    Adapters --> Engines[Four engine families]
+    Engines --> Signature[Normalized feature signature]
+    Signature --> Check[Band and monotonic checks]
+    Check --> Puzzle[Playable game state]
+```
+
 ### Risks
-Avoid over-generalizing unlike game controls into one API; keep shared chrome presentation-only and let each board view determine its own legal actions and state.
+Avoid over-generalizing unlike game controls into one API; keep shared chrome presentation-only and let each board view determine its own legal actions and state. For LexiconForge, normalized complexity is an estimate rather than a guarantee of equal human effort; calibrate explicit feature weights and tolerance bands, validate solver/content constraints, and treat empirical player studies as a later product validation rather than silently collecting telemetry.
 
 # Testing
 
@@ -62,6 +83,8 @@ Avoid over-generalizing unlike game controls into one API; keep shared chrome pr
 
 ### Test Changes
 Existing `IndianGamesTests` primarily cover kit behavior; add focused view/component coverage only where it can validate stable behavior without coupling tests to fragile layout implementation details.
+
+For LexiconForge, add table-driven `LexiconTests` that generate each of the 30 game states across the configured stage range, all three difficulty levels, and representative fixed seeds. Assert monotonic within-game challenge, same-stage/difficulty cross-game band tolerance, deterministic generation, and existing per-game legality/solvability invariants; run the package tests and a LexiconForge iOS Simulator build.
 
 # Delivery Steps
 
@@ -259,3 +282,25 @@ PasaCowrie games use consistent, visually balanced piece sizes where board geome
 - Audit in-game piece rendering in Siru Kattam, Kaooa, and comparable graph, grid, race, and Charkoni board families to identify inconsistent size constants or scaling formulas.
 - Apply shared size guidance or board-relative sizing without changing piece identity, board coordinates, legal interactions, or accessibility targets.
 - Run Indian-games package tests, build PasaCowrie for iOS Simulator, and review the diff for accidental gameplay or asset changes.
+
+### ✓ Step 29: Define shared LexiconForge challenge profiles and scoring
+A deterministic stage/difficulty profile and normalized cognitive-feature signature provide a common, testable target band without imposing shared game mechanics.
+
+- Add `LexiconChallengeCalibration.swift` in `Sources/LexiconKit` with a stage/difficulty target profile covering each catalog entry’s configured stage range (currently defaulting to 10), normalized dimensions for reasoning/dependency depth, branching/search, constraint density, memory/sequence load, and scaffolding, plus a bounded per-game calibration registry.
+- Define safe score/range and tolerance behavior for stages and difficulties; preserve deterministic seed handling and avoid runtime player telemetry.
+- Add focused tests for profile ordering, normalization, clamping, and deterministic signatures.
+
+### ✓ Step 30: Calibrate crossword and advanced crossword generators
+All 15 crossword-style grid games—including the five cognitive variants—use stage-aware settings that target the shared band while preserving their puzzle rules.
+
+- Adapt `CrosswordGridEngine.swift` and `CognitiveCrosswordEngine.swift` to consume the shared profile and expose realized feature signatures.
+- Tune grid dimensions, crossing density, clue ambiguity, prefilled cells, dependency depth, rebus/meta/bridge/link constraints through game-specific adapters rather than common numeric knobs.
+- Route stage and difficulty consistently through `CrosswordViews.swift` and `CognitiveCrosswordViews.swift`; add seeded generator, monotonicity, and puzzle-validity regressions.
+
+### ✓ Step 31: Calibrate Word Hunt and Family Workshop games; verify catalog parity
+Every LexiconForge catalog entry has a stage-responsive generator and passes the cross-game challenge-band checks.
+
+- Adapt `WordHuntEngine.swift` and `FamilyWorkshopEngine.swift` so all 10 Word Hunt and all five Family Workshop games consume stage/difficulty profiles, including makers that currently ignore difficulty.
+- Update `WordHuntViews.swift` and `FamilyWorkshopViews.swift` to route selected stage, difficulty, topic, and deterministic seed through the adjusted maker contracts without changing gameplay actions.
+- Expand `LexiconTests.swift` into a table-driven audit of all 30 games across stages and difficulty levels; check same-stage band tolerance, rising within-game challenge, deterministic output, and solvability/legal content.
+- Run `swift test --package-path workplace/modules/crossword_and_word_hunt_platform` and build LexiconForge for iOS Simulator; preserve existing interaction/accessibility behavior.

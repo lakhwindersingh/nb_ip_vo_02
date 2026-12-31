@@ -3,7 +3,7 @@ import IndianCardKit
 import IndianCardUI
 
 @MainActor
-final class PatraChakraAccessState: ObservableObject {
+final class GanjifaAccessState: ObservableObject {
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
     @Published var activeGame: IndianCardGameEntry?
@@ -36,7 +36,7 @@ final class PatraChakraAccessState: ObservableObject {
 
     func remainingText(for entry: IndianCardGameEntry) -> String {
         if isPro { return "Pro • Unlimited" }
-        if entry.tier == .paid { return "PatraChakra Pro" }
+        if entry.tier == .paid { return "Ganjifa Pro" }
         let rem = quota.remainingPlays(for: entry, isProUnlocked: false)
         return "Free • \(rem)/3 today"
     }
@@ -74,25 +74,25 @@ final class PatraChakraAccessState: ObservableObject {
 }
 
 @main
-struct PatraChakraApp: App {
-    @StateObject private var access = PatraChakraAccessState()
+struct GanjifaApp: App {
+    @StateObject private var access = GanjifaAccessState()
     @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
             ZStack {
                 TabView {
-                    PatraChakraHomeView()
-                        .tabItem { Label("PatraChakra", systemImage: "circle.hexagongrid.fill") }
-                    PatraChakraPlayView()
+                    GanjifaHomeView()
+                        .tabItem { Label("Ganjifa", systemImage: "circle.hexagongrid.fill") }
+                    GanjifaPlayView()
                         .tabItem { Label("Play", systemImage: "suit.club.fill") }
-                    PatraChakraRulesHistoryView()
+                    GanjifaRulesHistoryView()
                         .tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
                 }
                 .environmentObject(access)
 
                 if showSplash {
-                    PatraChakraSplashOverlay()
+                    GanjifaSplashOverlay()
                         .transition(.opacity)
                         .zIndex(1)
                 }
@@ -108,25 +108,25 @@ struct PatraChakraApp: App {
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
             }
             .sheet(item: $access.paywallGame) { entry in
-                PatraChakraPaywallSheet(entry: entry)
+                GanjifaPaywallSheet(entry: entry)
                     .environmentObject(access)
             }
         }
     }
 }
 
-struct PatraChakraSplashOverlay: View {
+struct GanjifaSplashOverlay: View {
     var body: some View {
         ZStack {
-            PatraChakraDesignTokens.surfacePrimaryDark.ignoresSafeArea()
+            GanjifaDesignTokens.surfacePrimaryDark.ignoresSafeArea()
             VStack(spacing: 16) {
-                Image("PatraChakraHeroBanner")
+                Image("GanjifaHeroBanner")
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: 320)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .shadow(color: PatraChakraDesignTokens.accentGold.opacity(0.30), radius: 14)
-                Text("PatraChakra")
+                    .shadow(color: GanjifaDesignTokens.accentGold.opacity(0.30), radius: 14)
+                Text("Ganjifa")
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
                 Text("Indian Circular Card Heritage • by Neutron Binary")
@@ -138,14 +138,14 @@ struct PatraChakraSplashOverlay: View {
     }
 }
 
-struct PatraChakraHomeView: View {
-    @EnvironmentObject private var access: PatraChakraAccessState
+struct GanjifaHomeView: View {
+    @EnvironmentObject private var access: GanjifaAccessState
     private let catalog = IndianCardCatalog.shared
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 10) {
-                PatraChakraTabBanner(title: "PatraChakra", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
+                GanjifaTabBanner(title: "Ganjifa", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
                 ScrollView {
                     VStack(spacing: 12) {
                         HStack {
@@ -161,17 +161,17 @@ struct PatraChakraHomeView: View {
                             }
                             Spacer()
                             NavigationLink {
-                                PatraChakraMatchHistoryView()
+                                GanjifaMatchHistoryView()
                             } label: {
                                 Text(access.stats.summaryRatio)
                                     .font(.caption.monospacedDigit().bold())
                                     .padding(.horizontal, 10).padding(.vertical, 6)
-                                    .background(PatraChakraDesignTokens.accentBrandLight.opacity(0.14))
-                                    .foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
+                                    .background(GanjifaDesignTokens.accentBrandLight.opacity(0.14))
+                                    .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
                                     .clipShape(Capsule())
                             }
                         }
-                        .modifier(PatraChakraStripedCardChrome(index: 0))
+                        .modifier(GanjifaStripedCardChrome(index: 0))
 
                         LazyVStack(spacing: 12) {
                             ForEach(Array(catalog.entries.enumerated()), id: \.element.id) { idx, entry in
@@ -179,20 +179,20 @@ struct PatraChakraHomeView: View {
                                     access.launchGame(entry)
                                 } label: {
                                     HStack(spacing: 10) {
-                                        PatraChakraCatalogArtwork(entry: entry, size: 40)
+                                        GanjifaCatalogArtwork(entry: entry, size: 40)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
                                             Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                                             let wonCount = access.stats.history.filter { $0.puzzleID == entry.id && $0.won }.count
                                             Text("Level: \(access.selectedDifficulty.displayName) • \(wonCount) Won")
                                                 .font(.caption2.weight(.semibold).monospacedDigit())
-                                                .foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
+                                                .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
                                         }
                                         Spacer()
-                                        PatraChakraTierBadge(entry: entry)
+                                        GanjifaTierBadge(entry: entry)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(PatraChakraStripedCardChrome(index: idx + 1))
+                                    .modifier(GanjifaStripedCardChrome(index: idx + 1))
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -204,7 +204,7 @@ struct PatraChakraHomeView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
-                PatraChakraGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                GanjifaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
                 }
             }
@@ -212,14 +212,14 @@ struct PatraChakraHomeView: View {
     }
 }
 
-struct PatraChakraPlayView: View {
-    @EnvironmentObject private var access: PatraChakraAccessState
+struct GanjifaPlayView: View {
+    @EnvironmentObject private var access: GanjifaAccessState
     private let catalog = IndianCardCatalog.shared
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                PatraChakraTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
+                GanjifaTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
 
                 HStack {
                     Text("Ganjifa • Trick-Taking • Hand Ranking • Rummy")
@@ -227,13 +227,13 @@ struct PatraChakraPlayView: View {
                         .foregroundStyle(.secondary)
                     Spacer()
                     NavigationLink {
-                        PatraChakraMatchHistoryView()
+                        GanjifaMatchHistoryView()
                     } label: {
                         Text(access.stats.summaryRatio)
                             .font(.caption.monospacedDigit().bold())
                             .padding(.horizontal, 8).padding(.vertical, 5)
-                            .background(PatraChakraDesignTokens.accentBrandLight.opacity(0.14))
-                            .foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
+                            .background(GanjifaDesignTokens.accentBrandLight.opacity(0.14))
+                            .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
                             .clipShape(Capsule())
                     }
                 }
@@ -248,23 +248,23 @@ struct PatraChakraPlayView: View {
                                     access.launchGame(entry)
                                 } label: {
                                     HStack(spacing: 10) {
-                                        PatraChakraCatalogArtwork(entry: entry, size: 36)
+                                        GanjifaCatalogArtwork(entry: entry, size: 36)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(entry.name)
                                                 .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            PatraChakraTierBadge(entry: entry)
+                                            GanjifaTierBadge(entry: entry)
                                         }
                                         Spacer()
                                         Text(entry.region).font(.caption2).foregroundStyle(.secondary)
                                     }
-                                    .modifier(PatraChakraStripedCardChrome(index: idx))
+                                    .modifier(GanjifaStripedCardChrome(index: idx))
                                 }
                                 .buttonStyle(.plain)
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: {
-                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
+                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(GanjifaDesignTokens.accentBrandLight)
                         }
                     }
                 }
@@ -272,7 +272,7 @@ struct PatraChakraPlayView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $access.activeGame) { entry in
-                PatraChakraGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                GanjifaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
                     access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
                 }
             }
@@ -280,28 +280,28 @@ struct PatraChakraPlayView: View {
     }
 }
 
-struct PatraChakraRulesHistoryView: View {
-    @EnvironmentObject private var access: PatraChakraAccessState
+struct GanjifaRulesHistoryView: View {
+    @EnvironmentObject private var access: GanjifaAccessState
     private let catalog = IndianCardCatalog.shared
     @State private var selectedID = "mughal_ganjifa_day_night"
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                PatraChakraTabBanner(title: "Rules & History", subtitle: "Suits, Strategies & Legal • by Neutron Binary")
+                GanjifaTabBanner(title: "Rules & History", subtitle: "Suits, Strategies & Legal • by Neutron Binary")
                 List {
                     Section {
                         Picker("Game", selection: $selectedID) {
                             ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
                         }
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                        .modifier(PatraChakraStripedCardChrome(index: 0))
+                        .modifier(GanjifaStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
 
                     Section {
-                        PatraChakraThemePicker()
-                            .modifier(PatraChakraStripedCardChrome(index: 1))
+                        GanjifaThemePicker()
+                            .modifier(GanjifaStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Board Appearance") }
 
@@ -316,14 +316,14 @@ struct PatraChakraRulesHistoryView: View {
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "circle.fill")
                                             .font(.system(size: 5))
-                                            .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                                            .foregroundStyle(GanjifaDesignTokens.accentGold)
                                             .padding(.top, 5)
                                         Text(piece).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 0))
+                            .modifier(GanjifaStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -332,7 +332,7 @@ struct PatraChakraRulesHistoryView: View {
                                 Text(guide.boardSetup).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 1))
+                            .modifier(GanjifaStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 6) {
@@ -344,14 +344,14 @@ struct PatraChakraRulesHistoryView: View {
                                             .font(.caption2.monospacedDigit().bold())
                                             .foregroundStyle(.white)
                                             .frame(width: 18, height: 18)
-                                            .background(PatraChakraDesignTokens.accentBrandLight)
+                                            .background(GanjifaDesignTokens.accentBrandLight)
                                             .clipShape(Circle())
                                         Text(step).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 0))
+                            .modifier(GanjifaStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 6) {
@@ -361,14 +361,14 @@ struct PatraChakraRulesHistoryView: View {
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "flag.checkered")
                                             .font(.caption2)
-                                            .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                                            .foregroundStyle(GanjifaDesignTokens.accentGold)
                                             .padding(.top, 2)
                                         Text(rule).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 1))
+                            .modifier(GanjifaStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -376,7 +376,7 @@ struct PatraChakraRulesHistoryView: View {
                                 Text(guide.historyAndOrigin).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 0))
+                            .modifier(GanjifaStripedCardChrome(index: 0))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 4) {
@@ -384,7 +384,7 @@ struct PatraChakraRulesHistoryView: View {
                                 Text(entry.playableRulesSummary).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 1))
+                            .modifier(GanjifaStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             VStack(alignment: .leading, spacing: 6) {
@@ -394,14 +394,14 @@ struct PatraChakraRulesHistoryView: View {
                                     HStack(alignment: .top, spacing: 6) {
                                         Image(systemName: "lightbulb.fill")
                                             .font(.caption2)
-                                            .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                                            .foregroundStyle(GanjifaDesignTokens.accentGold)
                                             .padding(.top, 2)
                                         Text(strat).font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .modifier(PatraChakraStripedCardChrome(index: 1))
+                            .modifier(GanjifaStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
 
                             if !guide.references.isEmpty {
@@ -416,7 +416,7 @@ struct PatraChakraRulesHistoryView: View {
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .modifier(PatraChakraStripedCardChrome(index: 0))
+                                .modifier(GanjifaStripedCardChrome(index: 0))
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: { headerText("Rules, History & Strategy") }
@@ -424,12 +424,12 @@ struct PatraChakraRulesHistoryView: View {
 
                     Section {
                         NavigationLink {
-                            PatraChakraPrivacyAndDisclaimersView()
+                            GanjifaPrivacyAndDisclaimersView()
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: "lock.shield.fill")
                                     .font(.title3)
-                                    .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                                    .foregroundStyle(GanjifaDesignTokens.accentGold)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Privacy & Legal Disclaimers")
                                         .font(.system(.subheadline, design: .rounded).weight(.bold))
@@ -439,7 +439,7 @@ struct PatraChakraRulesHistoryView: View {
                                 }
                             }
                         }
-                        .modifier(PatraChakraStripedCardChrome(index: 0))
+                        .modifier(GanjifaStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Privacy, Disclaimers & Standards") }
 
@@ -468,16 +468,16 @@ struct PatraChakraRulesHistoryView: View {
     }
 
     private func headerText(_ t: String) -> some View {
-        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(PatraChakraDesignTokens.accentBrandLight)
+        Text(t).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(GanjifaDesignTokens.accentBrandLight)
     }
 }
 
-struct PatraChakraLegalDocView: View {
+struct GanjifaLegalDocView: View {
     let title: String
     let sections: [(String, String)]
     var body: some View {
         VStack(spacing: 8) {
-            PatraChakraTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
+            GanjifaTabBanner(title: title, subtitle: "Documentation • by Neutron Binary")
             List {
                 ForEach(Array(sections.enumerated()), id: \.element.0) { idx, sec in
                     VStack(alignment: .leading, spacing: 6) {
@@ -485,7 +485,7 @@ struct PatraChakraLegalDocView: View {
                         Text(sec.1).font(.caption).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .modifier(PatraChakraStripedCardChrome(index: idx))
+                    .modifier(GanjifaStripedCardChrome(index: idx))
                     .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                 }
             }
@@ -498,8 +498,8 @@ struct PatraChakraLegalDocView: View {
     }
 }
 
-struct PatraChakraMatchHistoryView: View {
-    @EnvironmentObject private var access: PatraChakraAccessState
+struct GanjifaMatchHistoryView: View {
+    @EnvironmentObject private var access: GanjifaAccessState
     var body: some View {
         List {
             Section("Overall Record") {
@@ -524,30 +524,30 @@ struct PatraChakraMatchHistoryView: View {
     }
 }
 
-struct PatraChakraTierBadge: View {
-    @EnvironmentObject private var access: PatraChakraAccessState
+struct GanjifaTierBadge: View {
+    @EnvironmentObject private var access: GanjifaAccessState
     let entry: IndianCardGameEntry
     var body: some View {
         let unlocked = access.isPro || entry.tier == .free
         Text(access.remainingText(for: entry))
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 6).padding(.vertical, 2)
-            .background((unlocked ? PatraChakraDesignTokens.accentBrandLight : PatraChakraDesignTokens.accentGold).opacity(0.14))
-            .foregroundStyle(unlocked ? PatraChakraDesignTokens.accentBrandLight : PatraChakraDesignTokens.accentGold)
+            .background((unlocked ? GanjifaDesignTokens.accentBrandLight : GanjifaDesignTokens.accentGold).opacity(0.14))
+            .foregroundStyle(unlocked ? GanjifaDesignTokens.accentBrandLight : GanjifaDesignTokens.accentGold)
             .clipShape(Capsule())
     }
 }
 
-struct PatraChakraPaywallSheet: View {
-    @EnvironmentObject private var access: PatraChakraAccessState
+struct GanjifaPaywallSheet: View {
+    @EnvironmentObject private var access: GanjifaAccessState
     @Environment(\.dismiss) private var dismiss
     let entry: IndianCardGameEntry
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
                 Image("Game_\(entry.id)").resizable().scaledToFit().frame(width: 96, height: 96).clipShape(RoundedRectangle(cornerRadius: 18))
-                Text("Unlock PatraChakra Pro").font(.title2.bold())
-                Text("Free Tier allows 3 plays/day on free decks. Activate PatraChakra Pro to unlock all 16 Mughal Ganjifa, Dashabatar & Odishan Ganjapa decks with unlimited daily play.")
+                Text("Unlock Ganjifa Pro").font(.title2.bold())
+                Text("Free Tier allows 3 plays/day on free decks. Activate Ganjifa Pro to unlock all 16 Mughal Ganjifa, Dashabatar & Odishan Ganjapa decks with unlimited daily play.")
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.horizontal)
                 if let status = access.purchaseStatus {
                     Text(status)
@@ -561,19 +561,19 @@ struct PatraChakraPaywallSheet: View {
                     if access.isProcessingPurchase {
                         ProgressView().tint(.white).frame(maxWidth: .infinity)
                     } else {
-                        Text("Upgrade to PatraChakra Pro (StoreKit 2)").frame(maxWidth: .infinity)
+                        Text("Upgrade to Ganjifa Pro (StoreKit 2)").frame(maxWidth: .infinity)
                     }
                 }
                 .disabled(access.isProcessingPurchase)
-                .buttonStyle(PatraChakraPrimaryButtonStyle())
+                .buttonStyle(GanjifaPrimaryButtonStyle())
 
                 Button("Restore Purchases") {
                     Task { await access.restorePurchases() }
                 }
                 .disabled(access.isProcessingPurchase)
-                .buttonStyle(PatraChakraSecondaryButtonStyle())
+                .buttonStyle(GanjifaSecondaryButtonStyle())
 
-                Button("Not Now") { dismiss() }.buttonStyle(PatraChakraSecondaryButtonStyle())
+                Button("Not Now") { dismiss() }.buttonStyle(GanjifaSecondaryButtonStyle())
             }
             .padding()
         }

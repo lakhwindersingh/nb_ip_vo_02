@@ -1,15 +1,15 @@
 import SwiftUI
 import IndianCardKit
 
-public struct PatraChakraGameHostView: View {
+public struct GanjifaGameHostView: View {
     public let entry: IndianCardGameEntry
     @State private var level: DifficultyLevel
-    @State private var settings = PatraChakraGameSettings()
+    @State private var settings = GanjifaGameSettings()
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
-    @State private var pendingSnapshot: PatraChakraMatchSnapshot?
+    @State private var pendingSnapshot: GanjifaMatchSnapshot?
     @State private var showSettings = false
     @State private var showP2PLobby = false
-    @StateObject private var p2p = PatraChakraP2PService()
+    @StateObject private var p2p = GanjifaP2PService()
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: IndianCardGameEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -33,10 +33,10 @@ public struct PatraChakraGameHostView: View {
         .toolbar(.hidden, for: .tabBar)
         #endif
         .sheet(isPresented: $showSettings) {
-            PatraChakraSettingsSheet(entry: entry, settings: $settings)
+            GanjifaSettingsSheet(entry: entry, settings: $settings)
         }
         .sheet(isPresented: $showP2PLobby) {
-            PatraChakraP2PLobbySheet(p2p: p2p) { newSeed in
+            GanjifaP2PLobbySheet(p2p: p2p) { newSeed in
                 puzzleSeed = newSeed
             }
         }
@@ -85,13 +85,13 @@ public struct PatraChakraGameHostView: View {
                     } label: {
                         Label("\(p2p.connectedPeers.count + 1)P", systemImage: "antenna.radiowaves.left.and.right")
                     }
-                    .buttonStyle(PatraChakraSecondaryButtonStyle(isActive: !p2p.connectedPeers.isEmpty))
+                    .buttonStyle(GanjifaSecondaryButtonStyle(isActive: !p2p.connectedPeers.isEmpty))
                 }
                 .padding(.horizontal, 10)
             }
 
-            let spec = PatraChakraLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
-            PatraChakraTableView(
+            let spec = GanjifaLibrary.matchSpec(for: entry, level: level, seed: puzzleSeed, settings: settings)
+            GanjifaTableView(
                 entry: entry,
                 spec: spec,
                 settings: settings,
@@ -100,7 +100,7 @@ public struct PatraChakraGameHostView: View {
                 onNewGame: {
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                     if settings.playMode == .p2pNearby && p2p.isHosting {
-                        p2p.send(PatraChakraP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
+                        p2p.send(GanjifaP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
                     }
                 },
                 onShowSettings: { showSettings = true },
@@ -113,11 +113,11 @@ public struct PatraChakraGameHostView: View {
     }
 }
 
-public struct PatraChakraTableView: View {
+public struct GanjifaTableView: View {
     public let entry: IndianCardGameEntry
-    public let spec: PatraChakraMatchSpec
-    public let settings: PatraChakraGameSettings
-    @ObservedObject public var p2p: PatraChakraP2PService
+    public let spec: GanjifaMatchSpec
+    public let settings: GanjifaGameSettings
+    @ObservedObject public var p2p: GanjifaP2PService
     public let onComplete: ((Bool, Int) -> Void)?
     private let onNewGame: () -> Void
     private let onShowSettings: () -> Void
@@ -125,8 +125,8 @@ public struct PatraChakraTableView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @AppStorage("patrachakra_board_theme") private var themeRaw: String = PatraChakraBoardTheme.marble.rawValue
-    private var activeTheme: PatraChakraBoardTheme { PatraChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    @AppStorage("ganjifa_board_theme") private var themeRaw: String = GanjifaBoardTheme.marble.rawValue
+    private var activeTheme: GanjifaBoardTheme { GanjifaBoardTheme(rawValue: themeRaw) ?? .marble }
     private var isRegularWidth: Bool { horizontalSizeClass == .regular }
     private var tableHeight: CGFloat { isRegularWidth ? 252 : 190 }
     private var tableMaxWidth: CGFloat { isRegularWidth ? 760 : 640 }
@@ -155,9 +155,9 @@ public struct PatraChakraTableView: View {
 
     private let maxHints = 5
     private let maxMistakes = 5
-    public let initialSnapshot: PatraChakraMatchSnapshot?
+    public let initialSnapshot: GanjifaMatchSnapshot?
 
-    public init(entry: IndianCardGameEntry, spec: PatraChakraMatchSpec, settings: PatraChakraGameSettings = PatraChakraGameSettings(), p2p: PatraChakraP2PService, initialSnapshot: PatraChakraMatchSnapshot? = nil, onNewGame: @escaping () -> Void = {}, onShowSettings: @escaping () -> Void = {}, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: IndianCardGameEntry, spec: GanjifaMatchSpec, settings: GanjifaGameSettings = GanjifaGameSettings(), p2p: GanjifaP2PService, initialSnapshot: GanjifaMatchSnapshot? = nil, onNewGame: @escaping () -> Void = {}, onShowSettings: @escaping () -> Void = {}, onComplete: ((Bool, Int) -> Void)? = nil) {
         self.entry = entry
         self.spec = spec
         self.settings = settings
@@ -187,8 +187,8 @@ public struct PatraChakraTableView: View {
 
     private func suitColor(_ s: GanjifaSuit) -> Color {
         let palette: [Color] = [
-            PatraChakraDesignTokens.accentGold,
-            PatraChakraDesignTokens.accentBrandDark,
+            GanjifaDesignTokens.accentGold,
+            GanjifaDesignTokens.accentBrandDark,
             Color(red: 0.78, green: 0.22, blue: 0.28),
             Color(red: 0.16, green: 0.68, blue: 0.46),
             Color(red: 0.62, green: 0.36, blue: 0.82),
@@ -224,13 +224,13 @@ public struct PatraChakraTableView: View {
                             VStack(spacing: 2) {
                                 Text("\(seatName) (S\(seat + 1))")
                                     .font(.caption2.weight(.bold))
-                                    .foregroundStyle(currentTurnSeat == seat ? PatraChakraDesignTokens.accentGold : .secondary)
+                                    .foregroundStyle(currentTurnSeat == seat ? GanjifaDesignTokens.accentGold : .secondary)
                                 Text("\(trickWins[seat])T • \(hands[seat].count)C")
                                     .font(.caption2.monospacedDigit())
                             }
                             .frame(minWidth: 72)
                             .padding(.vertical, 5)
-                            .background(currentTurnSeat == seat ? PatraChakraDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
+                            .background(currentTurnSeat == seat ? GanjifaDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel("\(seatName), seat \(seat + 1)")
@@ -251,7 +251,7 @@ public struct PatraChakraTableView: View {
                         ctx.stroke(Path(ellipseIn: rect), with: .color(lineColor), style: StrokeStyle(lineWidth: highContrast ? 2.5 : 1.5, dash: [5, 4]))
                         let innerR = r * 0.58
                         let innerRect = CGRect(x: size.width * 0.5 - innerR, y: size.height * 0.5 - innerR, width: innerR * 2, height: innerR * 2)
-                        ctx.stroke(Path(ellipseIn: innerRect), with: .color(PatraChakraDesignTokens.accentGold.opacity(0.45)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
+                        ctx.stroke(Path(ellipseIn: innerRect), with: .color(GanjifaDesignTokens.accentGold.opacity(0.45)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
                     }
                     .drawingGroup(opaque: false)
                     .allowsHitTesting(false)
@@ -291,7 +291,7 @@ public struct PatraChakraTableView: View {
                 }
                 .frame(height: tableHeight)
                 .padding(8)
-                .patrachakra3DBoard()
+                .ganjifa3DBoard()
                 .padding(.horizontal, 6)
                 .frame(maxWidth: tableMaxWidth)
                 .frame(maxWidth: .infinity)
@@ -301,7 +301,7 @@ public struct PatraChakraTableView: View {
                     VStack(spacing: 12) {
                         Image(systemName: "hand.raised.fill")
                             .font(.title2)
-                            .foregroundStyle(PatraChakraDesignTokens.accentGold)
+                            .foregroundStyle(GanjifaDesignTokens.accentGold)
                         Text("Pass Device to Seat \(curtainSeat + 1)")
                             .font(.headline.bold())
                         Text("Other players look away before revealing Seat \(curtainSeat + 1)'s circular hand.")
@@ -309,11 +309,11 @@ public struct PatraChakraTableView: View {
                         Button("Reveal Seat \(curtainSeat + 1) Hand") {
                             passCurtainSeat = nil
                         }
-                        .buttonStyle(PatraChakraPrimaryButtonStyle())
+                        .buttonStyle(GanjifaPrimaryButtonStyle())
                     }
                     .frame(maxWidth: .infinity)
                     .padding(22)
-                    .patrachakra3DBoard()
+                    .ganjifa3DBoard()
                     .padding(.horizontal, 10)
                 } else {
                     let seat = activeViewingSeat
@@ -327,7 +327,7 @@ public struct PatraChakraTableView: View {
                                 Button("Hukm Sweep!") {
                                     claimHukmSweep()
                                 }
-                                .buttonStyle(PatraChakraPrimaryButtonStyle(tint: PatraChakraDesignTokens.accentGold))
+                                .buttonStyle(GanjifaPrimaryButtonStyle(tint: GanjifaDesignTokens.accentGold))
                                 .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
                             }
                         }
@@ -361,7 +361,7 @@ public struct PatraChakraTableView: View {
                         Text("Reset").frame(maxWidth: .infinity)
                     }
                     .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
-                    .buttonStyle(PatraChakraSecondaryButtonStyle())
+                    .buttonStyle(GanjifaSecondaryButtonStyle())
                     .frame(maxWidth: .infinity)
 
                     Button {
@@ -370,7 +370,7 @@ public struct PatraChakraTableView: View {
                         Text("Hint (\(maxHints - hintsUsed))").frame(maxWidth: .infinity)
                     }
                     .disabled(hintsUsed >= maxHints || isAITurn || currentTurnSeat != activeViewingSeat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))
-                    .buttonStyle(PatraChakraSecondaryButtonStyle())
+                    .buttonStyle(GanjifaSecondaryButtonStyle())
                     .frame(maxWidth: .infinity)
 
                     Button {
@@ -381,7 +381,7 @@ public struct PatraChakraTableView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .disabled(settings.playMode == .p2pNearby && (!p2p.isHosting || !p2p.connectedPeers.isEmpty))
-                    .buttonStyle(PatraChakraSecondaryButtonStyle())
+                    .buttonStyle(GanjifaSecondaryButtonStyle())
                     .frame(maxWidth: .infinity)
                     .accessibilityLabel("Table settings")
 
@@ -389,7 +389,7 @@ public struct PatraChakraTableView: View {
                         Text("New").frame(maxWidth: .infinity)
                     }
                         .disabled(settings.playMode == .p2pNearby && !p2p.isHosting)
-                        .buttonStyle(PatraChakraSecondaryButtonStyle())
+                        .buttonStyle(GanjifaSecondaryButtonStyle())
                         .frame(maxWidth: .infinity)
                 }
                 .frame(maxWidth: 560)
@@ -451,10 +451,10 @@ public struct PatraChakraTableView: View {
             let hour = Calendar.current.component(.hour, from: Date())
             wireSettings.dayNightMode = (6..<18).contains(hour) ? .daytime : .nighttime
         }
-        let snapshot = PatraChakraMatchSnapshot(
+        let snapshot = GanjifaMatchSnapshot(
             hands: hands.map { $0.map(\.id) },
             trickWins: trickWins,
-            currentTrick: currentTrick.map { PatraChakraPlayedCardSnapshot(seat: $0.seat, cardID: $0.card.id) },
+            currentTrick: currentTrick.map { GanjifaPlayedCardSnapshot(seat: $0.seat, cardID: $0.card.id) },
             playedCardIDs: playedIDs.sorted(),
             currentTurnSeat: currentTurnSeat,
             sequence: turnSequence,
@@ -464,7 +464,7 @@ public struct PatraChakraTableView: View {
             solved: solved,
             isLost: isLost
         )
-        let message = PatraChakraP2PMessage(
+        let message = GanjifaP2PMessage(
             kind: .matchStart,
             seat: 0,
             seed: spec.seed,
@@ -482,7 +482,7 @@ public struct PatraChakraTableView: View {
         }
     }
 
-    private func restoreSnapshot(_ snapshot: PatraChakraMatchSnapshot) -> Bool {
+    private func restoreSnapshot(_ snapshot: GanjifaMatchSnapshot) -> Bool {
         let seatCount = spec.seatCount
         let cardsByID = Dictionary(uniqueKeysWithValues: spec.allCards.map { ($0.id, $0) })
         let allCardIDs = Set(cardsByID.keys)
@@ -563,7 +563,7 @@ public struct PatraChakraTableView: View {
             Circle()
                 .fill(
                     RadialGradient(
-                        colors: [PatraChakraDesignTokens.surfacePrimaryDark.opacity(0.92), color.opacity(0.55)],
+                        colors: [GanjifaDesignTokens.surfacePrimaryDark.opacity(0.92), color.opacity(0.55)],
                         center: .center,
                         startRadius: 4,
                         endRadius: size * 0.55
@@ -584,7 +584,7 @@ public struct PatraChakraTableView: View {
                     if isHukm {
                         Image(systemName: "crown.fill")
                             .font(.system(size: max(8, size * 0.13)))
-                            .foregroundStyle(PatraChakraDesignTokens.accentGoldBright)
+                            .foregroundStyle(GanjifaDesignTokens.accentGoldBright)
                     }
                 }
                 .padding(.horizontal, size * 0.13).padding(.top, size * 0.08)
@@ -596,11 +596,11 @@ public struct PatraChakraTableView: View {
                     .padding(.bottom, size * 0.065)
             }
             Circle()
-                .strokeBorder(isHinted ? PatraChakraDesignTokens.accentGoldBright : color.opacity(0.90), lineWidth: isHinted ? 2.8 : 1.6)
+                .strokeBorder(isHinted ? GanjifaDesignTokens.accentGoldBright : color.opacity(0.90), lineWidth: isHinted ? 2.8 : 1.6)
         }
         .frame(width: size, height: size)
         .opacity(isDimmed ? 0.42 : 1.0)
-        .shadow(color: isHinted ? PatraChakraDesignTokens.accentGold.opacity(0.55) : .black.opacity(0.28), radius: isHinted ? 5 : 2.5, x: 0, y: 1.5)
+        .shadow(color: isHinted ? GanjifaDesignTokens.accentGold.opacity(0.55) : .black.opacity(0.28), radius: isHinted ? 5 : 2.5, x: 0, y: 1.5)
     }
 
     private func playHumanCard(_ card: GanjifaCard, seat: Int) {
@@ -623,12 +623,12 @@ public struct PatraChakraTableView: View {
         playedIDs.insert(card.id)
         currentTrick.append((seat: seat, card: card))
         if settings.playMode == .p2pNearby {
-            p2p.send(PatraChakraP2PMessage(kind: .playCard, seat: seat, cardID: card.id, sequence: turnSequence))
+            p2p.send(GanjifaP2PMessage(kind: .playCard, seat: seat, cardID: card.id, sequence: turnSequence))
         }
         advanceAfterPlay()
     }
 
-    private func handleP2PMessage(_ msg: PatraChakraP2PMessage, senderPeerName: String, senderSeat: Int?) {
+    private func handleP2PMessage(_ msg: GanjifaP2PMessage, senderPeerName: String, senderSeat: Int?) {
         guard msg.protocolVersion == 2 else { return }
         if msg.kind == .snapshotRequest, p2p.isHosting {
             guard let senderSeat, senderSeat > 0, msg.seat == senderSeat else { return }
@@ -652,7 +652,7 @@ public struct PatraChakraTableView: View {
             if p2p.isHosting, let senderSeat, senderSeat > 0 {
                 sendMatchStart(to: senderPeerName)
             } else if !p2p.isHosting {
-                p2p.send(PatraChakraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
+                p2p.send(GanjifaP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
             }
             return
         }
@@ -661,7 +661,7 @@ public struct PatraChakraTableView: View {
             if p2p.isHosting {
                 sendMatchStart(to: senderPeerName)
             } else {
-                p2p.send(PatraChakraP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
+                p2p.send(GanjifaP2PMessage(kind: .snapshotRequest, seat: p2p.localSeatIndex))
             }
             return
         }
@@ -671,7 +671,7 @@ public struct PatraChakraTableView: View {
         currentTrick.append((seat: msg.seat, card: card))
         status = "Seat \(msg.seat + 1) played \(card.suit.name) \(card.rank.shortLabel)."
         if p2p.isHosting {
-            p2p.send(PatraChakraP2PMessage(kind: .playCard, seat: msg.seat, cardID: cid, sequence: sequence))
+            p2p.send(GanjifaP2PMessage(kind: .playCard, seat: msg.seat, cardID: cid, sequence: sequence))
         }
         advanceAfterPlay()
     }
@@ -722,7 +722,7 @@ public struct PatraChakraTableView: View {
                     playedIDs.insert(pick.id)
                     currentTrick.append((seat: s, card: pick))
                     if settings.playMode == .p2pNearby {
-                        p2p.send(PatraChakraP2PMessage(kind: .playCard, seat: s, cardID: pick.id, sequence: turnSequence))
+                        p2p.send(GanjifaP2PMessage(kind: .playCard, seat: s, cardID: pick.id, sequence: turnSequence))
                     }
                     status = "Seat \(s + 1) played \(pick.suit.name) \(pick.rank.shortLabel)."
                 }
@@ -817,9 +817,9 @@ public struct PatraChakraTableView: View {
     }
 }
 
-public struct PatraChakraSettingsSheet: View {
+public struct GanjifaSettingsSheet: View {
     public let entry: IndianCardGameEntry
-    @Binding public var settings: PatraChakraGameSettings
+    @Binding public var settings: GanjifaGameSettings
     @Environment(\.dismiss) private var dismiss
 
     public var body: some View {
@@ -827,7 +827,7 @@ public struct PatraChakraSettingsSheet: View {
             Form {
                 Section("Multiplayer & Table Mode") {
                     Picker("Play Mode", selection: $settings.playMode) {
-                        ForEach(PatraChakraPlayMode.allCases) { m in Text(m.rawValue).tag(m) }
+                        ForEach(GanjifaPlayMode.allCases) { m in Text(m.rawValue).tag(m) }
                     }
                     .pickerStyle(.segmented)
 
@@ -844,10 +844,10 @@ public struct PatraChakraSettingsSheet: View {
 
                 Section("Deck & Opening Rules") {
                     Picker("Round Length", selection: $settings.roundLength) {
-                        ForEach(PatraChakraRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
+                        ForEach(GanjifaRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
                     }
                     Picker("Day / Night Lead", selection: $settings.dayNightMode) {
-                        ForEach(PatraChakraDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
+                        ForEach(GanjifaDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
                     }
                 }
 
@@ -867,8 +867,8 @@ public struct PatraChakraSettingsSheet: View {
     }
 }
 
-public struct PatraChakraP2PLobbySheet: View {
-    @ObservedObject public var p2p: PatraChakraP2PService
+public struct GanjifaP2PLobbySheet: View {
+    @ObservedObject public var p2p: GanjifaP2PService
     public let onSyncSeed: (UInt64) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -881,22 +881,22 @@ public struct PatraChakraP2PLobbySheet: View {
                         Button(p2p.isHosting ? "Hosting..." : "Host Table") {
                             p2p.startHosting()
                         }
-                        .buttonStyle(PatraChakraPrimaryButtonStyle())
+                        .buttonStyle(GanjifaPrimaryButtonStyle())
                         .disabled(p2p.isHosting || p2p.isBrowsing || !p2p.connectedPeers.isEmpty)
                         Button(p2p.isBrowsing ? "Browsing..." : "Join Nearby") {
                             p2p.startBrowsing()
                         }
-                        .buttonStyle(PatraChakraSecondaryButtonStyle())
+                        .buttonStyle(GanjifaSecondaryButtonStyle())
                         .disabled(p2p.isHosting || p2p.isBrowsing || !p2p.connectedPeers.isEmpty)
                     }
                     if p2p.isHosting || !p2p.connectedPeers.isEmpty {
                         Button("Deal Synced Round") {
                             let seed = UInt64.random(in: 2...UInt64.max)
-                            p2p.send(PatraChakraP2PMessage(kind: .resetRound, seat: 0, seed: seed))
+                            p2p.send(GanjifaP2PMessage(kind: .resetRound, seat: 0, seed: seed))
                             onSyncSeed(seed)
                             dismiss()
                         }
-                        .buttonStyle(PatraChakraPrimaryButtonStyle(tint: PatraChakraDesignTokens.accentGold))
+                        .buttonStyle(GanjifaPrimaryButtonStyle(tint: GanjifaDesignTokens.accentGold))
                         .disabled(!p2p.isHosting)
                     }
                 }

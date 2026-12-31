@@ -42,11 +42,11 @@ public struct FamilyWorkshopSuiteGameView: View {
         self.onResult = onResult
         _difficulty = State(initialValue: difficulty)
         _topic = State(initialValue: topic)
-        _story = State(initialValue: StoryLoomState.make(stage: initialStage, difficulty: difficulty, topic: topic))
-        _syllable = State(initialValue: SyllableBloomState.make(stage: initialStage, difficulty: difficulty, topic: topic))
-        _soundTwin = State(initialValue: SoundTwinState.make(stage: initialStage, difficulty: difficulty, topic: topic))
-        _compass = State(initialValue: CompassTrailState.make(stage: initialStage, difficulty: difficulty, topic: topic))
-        _rebus = State(initialValue: PictureRebusState.make(stage: initialStage, difficulty: difficulty, topic: topic))
+        _story = State(initialValue: StoryLoomState.make(stage: initialStage, difficulty: difficulty, topic: topic, maxStages: entry.maxStages))
+        _syllable = State(initialValue: SyllableBloomState.make(stage: initialStage, difficulty: difficulty, topic: topic, maxStages: entry.maxStages))
+        _soundTwin = State(initialValue: SoundTwinState.make(stage: initialStage, difficulty: difficulty, topic: topic, maxStages: entry.maxStages))
+        _compass = State(initialValue: CompassTrailState.make(stage: initialStage, difficulty: difficulty, topic: topic, maxStages: entry.maxStages))
+        _rebus = State(initialValue: PictureRebusState.make(stage: initialStage, difficulty: difficulty, topic: topic, maxStages: entry.maxStages))
     }
 
     private var currentStage: Int {
@@ -620,11 +620,12 @@ public struct FamilyWorkshopSuiteGameView: View {
             if let current = rebus.currentItem {
                 VStack(spacing: 12) {
                     HStack(spacing: 14) {
-                        rebusPlaque(emoji: current.leftEmoji, label: difficulty == .beginner ? current.leftLabel : "\(current.leftLabel.prefix(1))...")
+                        let showWordLabels = rebus.challengeProfile.targetSignature.scaffolding > 0.55
+                        rebusPlaque(emoji: current.leftEmoji, label: showWordLabels ? current.leftLabel : "\(current.leftLabel.prefix(1))...")
                         Image(systemName: "plus.circle.fill")
                             .font(.title)
                             .foregroundStyle(LexiconDesignTokens.accentGold)
-                        rebusPlaque(emoji: current.rightEmoji, label: difficulty == .beginner ? current.rightLabel : "\(current.rightLabel.prefix(1))...")
+                        rebusPlaque(emoji: current.rightEmoji, label: showWordLabels ? current.rightLabel : "\(current.rightLabel.prefix(1))...")
                     }
 
                     Text("\(current.riddleHint) (\(current.answer.count) letters)")
@@ -771,11 +772,11 @@ public struct FamilyWorkshopSuiteGameView: View {
         firstPickedTileID = nil
         selectedBlankIndex = 0
         switch entry.id {
-        case "story_loom_blanks": story = StoryLoomState.make(stage: s, difficulty: difficulty, topic: topic)
-        case "syllable_bloom_builder": syllable = SyllableBloomState.make(stage: s, difficulty: difficulty, topic: topic)
-        case "sound_twin_echo": soundTwin = SoundTwinState.make(stage: s, difficulty: difficulty, topic: topic)
-        case "compass_word_maze": compass = CompassTrailState.make(stage: s, difficulty: difficulty, topic: topic)
-        default: rebus = PictureRebusState.make(stage: s, difficulty: difficulty, topic: topic)
+        case "story_loom_blanks": story = StoryLoomState.make(stage: s, difficulty: difficulty, topic: topic, maxStages: entry.maxStages)
+        case "syllable_bloom_builder": syllable = SyllableBloomState.make(stage: s, difficulty: difficulty, topic: topic, maxStages: entry.maxStages)
+        case "sound_twin_echo": soundTwin = SoundTwinState.make(stage: s, difficulty: difficulty, topic: topic, maxStages: entry.maxStages)
+        case "compass_word_maze": compass = CompassTrailState.make(stage: s, difficulty: difficulty, topic: topic, maxStages: entry.maxStages)
+        default: rebus = PictureRebusState.make(stage: s, difficulty: difficulty, topic: topic, maxStages: entry.maxStages)
         }
     }
 }

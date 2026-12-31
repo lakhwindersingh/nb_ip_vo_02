@@ -15,24 +15,28 @@ public struct DailyPlayQuotaManager: @unchecked Sendable {
     private func key(for gameID: String, on date: Date) -> String {
         let cal = Calendar(identifier: .gregorian)
         let c = cal.dateComponents([.year, .month, .day], from: date)
-        return "patrachakra.quota.\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+        return "ganjifa.quota.\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
     }
-    private func legacyKey(for gameID: String, on date: Date) -> String {
+    private func legacyKeys(for gameID: String, on date: Date) -> [String] {
         let cal = Calendar(identifier: .gregorian)
         let c = cal.dateComponents([.year, .month, .day], from: date)
-        return "chakrapatra.quota.\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+        let suffix = "\(gameID).\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+        return ["patrachakra.quota.\(suffix)", "chakrapatra.quota.\(suffix)"]
     }
-    private func storedPlayCount(for key: String, legacyKey: String) -> Int {
+    private func storedPlayCount(for key: String, legacyKeys: [String]) -> Int {
         if let value = defaults.object(forKey: key) as? Int { return value }
-        guard let value = defaults.object(forKey: legacyKey) as? Int else { return 0 }
-        defaults.set(value, forKey: key)
-        defaults.removeObject(forKey: legacyKey)
-        return value
+        for legacyKey in legacyKeys {
+            guard let value = defaults.object(forKey: legacyKey) as? Int else { continue }
+            defaults.set(value, forKey: key)
+            defaults.removeObject(forKey: legacyKey)
+            return value
+        }
+        return 0
     }
     public func playsUsedToday(for gameID: String, on date: Date = Date()) -> Int {
         CardQuotaLock.shared.lock.lock()
         defer { CardQuotaLock.shared.lock.unlock() }
-        return storedPlayCount(for: key(for: gameID, on: date), legacyKey: legacyKey(for: gameID, on: date))
+        return storedPlayCount(for: key(for: gameID, on: date), legacyKeys: legacyKeys(for: gameID, on: date))
     }
     public func remainingPlays(for entry: IndianCardGameEntry, isProUnlocked: Bool, on date: Date = Date()) -> Int {
         if isProUnlocked || entry.tier == .paid { return isProUnlocked ? .max : 0 }
@@ -48,7 +52,7 @@ public struct DailyPlayQuotaManager: @unchecked Sendable {
         CardQuotaLock.shared.lock.lock()
         defer { CardQuotaLock.shared.lock.unlock() }
         let k = key(for: entry.id, on: date)
-        let used = storedPlayCount(for: k, legacyKey: legacyKey(for: entry.id, on: date))
+        let used = storedPlayCount(for: k, legacyKeys: legacyKeys(for: entry.id, on: date))
         guard used < Self.maxFreePlaysPerGamePerDay else { return false }
         defaults.set(used + 1, forKey: k)
         return true
@@ -58,7 +62,7 @@ public struct DailyPlayQuotaManager: @unchecked Sendable {
         CardQuotaLock.shared.lock.lock()
         defer { CardQuotaLock.shared.lock.unlock() }
         let k = key(for: gameID, on: date)
-        let used = storedPlayCount(for: k, legacyKey: legacyKey(for: gameID, on: date))
+        let used = storedPlayCount(for: k, legacyKeys: legacyKeys(for: gameID, on: date))
         guard used < Self.maxFreePlaysPerGamePerDay else { return }
         defaults.set(used + 1, forKey: k)
     }
@@ -90,21 +94,25 @@ public struct PlayerStatsStore: Sendable, Codable {
         if history.count > 100 { history.removeLast(history.count - 100) }
     }
     public static func load(from defaults: UserDefaults = .standard) -> PlayerStatsStore {
-        let currentKey = "patrachakra.player.stats.v1"
-        let legacyKey = "chakrapatra.player.stats.v1"
+        let currentKey = "ganjifa.player.stats.v1"
+        let legacyKeys = ["patrachakra.player.stats.v1", "chakrapatra.player.stats.v1"]
         if let data = defaults.data(forKey: currentKey),
            let decoded = try? JSONDecoder().decode(PlayerStatsStore.self, from: data) {
             return decoded
         }
-        guard let data = defaults.data(forKey: legacyKey),
-              let decoded = try? JSONDecoder().decode(PlayerStatsStore.self, from: data) else { return PlayerStatsStore() }
-        defaults.set(data, forKey: currentKey)
-        defaults.removeObject(forKey: legacyKey)
-        return decoded
+        for legacyKey in legacyKeys {
+            guard let data = defaults.data(forKey: legacyKey),
+                  let decoded = try? JSONDecoder().decode(PlayerStatsStore.self, from: data) else { continue }
+            defaults.set(data, forKey: currentKey)
+            defaults.removeObject(forKey: legacyKey)
+            return decoded
+        }
+        return PlayerStatsStore()
     }
     public func save(to defaults: UserDefaults = .standard) {
         if let data = try? JSONEncoder().encode(self) {
-            defaults.set(data, forKey: "patrachakra.player.stats.v1")
+            defaults.set(data, forKey: "ganjifa.player.stats.v1")
+            defaults.removeObject(forKey: "patrachakra.player.stats.v1")
             defaults.removeObject(forKey: "chakrapatra.player.stats.v1")
         }
     }
@@ -113,10 +121,13 @@ public struct PlayerStatsStore: Sendable, Codable {
 public enum EntitlementTier: String, Sendable, Codable { case free, pro }
 
 public enum StoreKit2ProductCatalog {
-    public static let proMonthlyID = "com.neutronbinary.patrachakra.pro.monthly"
-    public static let proAnnualID = "com.neutronbinary.patrachakra.pro.annual"
-    public static let proLifetimeID = "com.neutronbinary.patrachakra.pro.lifetime"
+    public static let proMonthlyID = "com.neutronbinary.ganjifa.pro.monthly"
+    public static let proAnnualID = "com.neutronbinary.ganjifa.pro.annual"
+    public static let proLifetimeID = "com.neutronbinary.ganjifa.pro.lifetime"
     public static let legacyProProductIDs = [
+        "com.neutronbinary.patrachakra.pro.monthly",
+        "com.neutronbinary.patrachakra.pro.annual",
+        "com.neutronbinary.patrachakra.pro.lifetime",
         "com.neutronbinary.chakrapatra.pro.monthly",
         "com.neutronbinary.chakrapatra.pro.annual",
         "com.neutronbinary.chakrapatra.pro.lifetime",
@@ -186,11 +197,11 @@ public actor StoreKit2EntitlementService {
                 }
                 guard Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil else {
                     await transaction.finish()
-                    return (await refreshEntitlements(), "Purchase is not an active PatraChakra Pro entitlement.")
+                    return (await refreshEntitlements(), "Purchase is not an active Ganjifa Pro entitlement.")
                 }
                 tier = .pro
                 await transaction.finish()
-                return (.pro, "Payment verified — PatraChakra Pro is now active!")
+                return (.pro, "Payment verified — Ganjifa Pro is now active!")
             case .pending:
                 return (tier, "Payment pending approval — Pro will activate automatically once approved.")
             case .userCancelled:
@@ -210,7 +221,7 @@ public actor StoreKit2EntitlementService {
         #if canImport(StoreKit)
         try? await AppStore.sync()
         let updated = await refreshEntitlements()
-        return (updated, updated == .pro ? "PatraChakra Pro purchases restored!" : "No active PatraChakra Pro purchases found.")
+        return (updated, updated == .pro ? "Ganjifa Pro purchases restored!" : "No active Ganjifa Pro purchases found.")
         #else
         return (tier, "StoreKit restore is unavailable on this platform.")
         #endif

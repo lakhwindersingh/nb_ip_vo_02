@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum PatraChakraDesignTokens {
+public enum GanjifaDesignTokens {
     public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
     public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941)
@@ -11,7 +11,7 @@ public enum PatraChakraDesignTokens {
     public static let accentGoldBright = Color(red: 0.984, green: 0.749, blue: 0.141)
 }
 
-public enum PatraChakraBoardTheme: String, CaseIterable, Identifiable, Sendable {
+public enum GanjifaBoardTheme: String, CaseIterable, Identifiable, Sendable {
     case marble = "Marble"
     case sandalwood = "Sandalwood"
     case jade = "Jade"
@@ -45,18 +45,18 @@ public enum PatraChakraBoardTheme: String, CaseIterable, Identifiable, Sendable 
     }
 }
 
-public struct PatraChakraThemePicker: View {
-    @AppStorage("patrachakra_board_theme") private var themeRaw: String = PatraChakraBoardTheme.marble.rawValue
+public struct GanjifaThemePicker: View {
+    @AppStorage("ganjifa_board_theme") private var themeRaw: String = GanjifaBoardTheme.marble.rawValue
     public init() {}
     public var body: some View {
         Picker("Theme", selection: $themeRaw) {
-            ForEach(PatraChakraBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+            ForEach(GanjifaBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
         }
         .pickerStyle(.segmented)
     }
 }
 
-private struct PatraChakraGlassSurface: ViewModifier {
+private struct GanjifaGlassSurface: ViewModifier {
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
     let tint: Color; let cornerRadius: CGFloat; let isFilled: Bool; let isPressed: Bool
     func body(content: Content) -> some View {
@@ -79,35 +79,35 @@ private struct PatraChakraGlassSurface: ViewModifier {
     }
 }
 
-public struct PatraChakraPrimaryButtonStyle: ButtonStyle {
+public struct GanjifaPrimaryButtonStyle: ButtonStyle {
     public var tint: Color
-    public init(tint: Color = PatraChakraDesignTokens.accentBrandLight) { self.tint = tint }
+    public init(tint: Color = GanjifaDesignTokens.accentBrandLight) { self.tint = tint }
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.footnote.weight(.semibold))
             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 12).padding(.vertical, 6).frame(minWidth: PatraChakraDesignTokens.minTapTarget, minHeight: PatraChakraDesignTokens.minTapTarget).foregroundStyle(.white)
-            .modifier(PatraChakraGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
+            .padding(.horizontal, 12).padding(.vertical, 6).frame(minWidth: GanjifaDesignTokens.minTapTarget, minHeight: GanjifaDesignTokens.minTapTarget).foregroundStyle(.white)
+            .modifier(GanjifaGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
-public struct PatraChakraSecondaryButtonStyle: ButtonStyle {
+public struct GanjifaSecondaryButtonStyle: ButtonStyle {
     @Environment(\.colorScheme) private var colorScheme
     public var tint: Color; public var isActive: Bool
-    public init(tint: Color = PatraChakraDesignTokens.accentBrandLight, isActive: Bool = false) { self.tint = tint; self.isActive = isActive }
+    public init(tint: Color = GanjifaDesignTokens.accentBrandLight, isActive: Bool = false) { self.tint = tint; self.isActive = isActive }
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.caption.weight(.semibold))
             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 9).padding(.vertical, 5).frame(minWidth: PatraChakraDesignTokens.minTapTarget, minHeight: PatraChakraDesignTokens.minTapTarget).foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
-            .modifier(PatraChakraGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
+            .padding(.horizontal, 9).padding(.vertical, 5).frame(minWidth: GanjifaDesignTokens.minTapTarget, minHeight: GanjifaDesignTokens.minTapTarget).foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
+            .modifier(GanjifaGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
-public struct PatraChakraTableBoardModifier: ViewModifier {
+public struct GanjifaTableBoardModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
-    @AppStorage("patrachakra_board_theme") private var themeRaw: String = PatraChakraBoardTheme.marble.rawValue
+    @AppStorage("ganjifa_board_theme") private var themeRaw: String = GanjifaBoardTheme.marble.rawValue
     public var tint: Color; public var cornerRadius: CGFloat
-    private var theme: PatraChakraBoardTheme { PatraChakraBoardTheme(rawValue: themeRaw) ?? .marble }
+    private var theme: GanjifaBoardTheme { GanjifaBoardTheme(rawValue: themeRaw) ?? .marble }
 
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
@@ -138,12 +138,12 @@ public struct PatraChakraTableBoardModifier: ViewModifier {
 }
 
 public extension View {
-    func patrachakra3DBoard(tint: Color = PatraChakraDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
-        modifier(PatraChakraTableBoardModifier(tint: tint, cornerRadius: cornerRadius))
+    func ganjifa3DBoard(tint: Color = GanjifaDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) -> some View {
+        modifier(GanjifaTableBoardModifier(tint: tint, cornerRadius: cornerRadius))
     }
 }
 
-public struct PatraChakraStripedCardChrome: ViewModifier {
+public struct GanjifaStripedCardChrome: ViewModifier {
     public let index: Int
     public init(index: Int) { self.index = index }
     private var stripeColor: Color { index.isMultiple(of: 2) ? Color.white : Color(white: 0.56) }
@@ -169,13 +169,13 @@ public struct PatraChakraStripedCardChrome: ViewModifier {
     }
 }
 
-public struct PatraChakraTabBanner: View {
+public struct GanjifaTabBanner: View {
     public let title: String; public let subtitle: String
     public init(title: String, subtitle: String) { self.title = title; self.subtitle = subtitle }
     public var body: some View {
         ZStack(alignment: .leading) {
-            Image("PatraChakraHeroBanner").resizable().scaledToFill().allowsHitTesting(false).frame(height: 54).clipped()
-                .overlay(LinearGradient(colors: [PatraChakraDesignTokens.surfacePrimaryDark.opacity(0.86), PatraChakraDesignTokens.surfacePrimaryDark.opacity(0.45)], startPoint: .leading, endPoint: .trailing).allowsHitTesting(false))
+            Image("GanjifaHeroBanner").resizable().scaledToFill().allowsHitTesting(false).frame(height: 54).clipped()
+                .overlay(LinearGradient(colors: [GanjifaDesignTokens.surfacePrimaryDark.opacity(0.86), GanjifaDesignTokens.surfacePrimaryDark.opacity(0.45)], startPoint: .leading, endPoint: .trailing).allowsHitTesting(false))
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.headline.bold()).foregroundStyle(.white)
@@ -214,9 +214,9 @@ public struct LiveSolveTimerCard: View {
                     Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
                 }
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PatraChakraDesignTokens.accentGold : .secondary))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? GanjifaDesignTokens.accentGold : .secondary))
                 .padding(.horizontal, 7).padding(.vertical, 4)
-                .background((mistakes >= maxMistakes ? Color.red : PatraChakraDesignTokens.accentBrandLight).opacity(0.08))
+                .background((mistakes >= maxMistakes ? Color.red : GanjifaDesignTokens.accentBrandLight).opacity(0.08))
                 .clipShape(Capsule())
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
@@ -230,7 +230,7 @@ public struct LiveSolveTimerCard: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(PatraChakraDesignTokens.surfacePrimaryLight.opacity(0.15))
+        .background(GanjifaDesignTokens.surfacePrimaryLight.opacity(0.15))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
     private static func format(_ s: Int) -> String { String(format: "%02d:%02d", s / 60, s % 60) }
@@ -242,7 +242,7 @@ public struct MistakeCounterPill: View {
     public var body: some View {
         HStack(spacing: 6) {
             Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                .font(.caption).foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PatraChakraDesignTokens.accentGold : .secondary))
+                .font(.caption).foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? GanjifaDesignTokens.accentGold : .secondary))
             Text("Mistakes: \(mistakes) / \(maxMistakes)")
                 .font(.caption.monospacedDigit().weight(.semibold)).foregroundStyle(mistakes >= maxMistakes ? .red : .primary)
             Spacer()
@@ -252,7 +252,7 @@ public struct MistakeCounterPill: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 6)
-        .background((mistakes >= maxMistakes ? Color.red : PatraChakraDesignTokens.accentBrandLight).opacity(0.08))
+        .background((mistakes >= maxMistakes ? Color.red : GanjifaDesignTokens.accentBrandLight).opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .padding(.horizontal)
     }

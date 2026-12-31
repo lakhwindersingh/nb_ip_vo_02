@@ -331,7 +331,7 @@ struct LexiconTests {
         }
         #expect(!diag.won, "Diagramless must NOT win until all black barrier blocks are placed!")
         for r in 0..<diag.rows {
-            for c in 0..<diag.cols where diag.solution[r][c] == "#" {
+            for c in 0..<diag.cols where diag.solution[r][c] == "#" && !diag.userBlocks[r][c] {
                 _ = diag.toggleDiagramlessBlock(at: r, c)
             }
         }
@@ -805,6 +805,319 @@ struct LexiconTests {
         #expect(ws.grid.count == 7)
         let rush = AdjacentRushState.make(stage: -2, difficulty: .beginner, seed: 10)
         #expect(rush.gridSize == 4)
+    }
+
+    @Test("Challenge profiles rise by stage and difficulty and clamp unsafe ranges")
+    func challengeProfileOrderingAndBounds() {
+        let calibration = LexiconChallengeCalibrationRegistry.calibration(for: "american_crossword")!
+        for difficulty in LexiconDifficultyLevel.allCases {
+            let scores = (1...10).map { stage in
+                let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: 10)
+                #expect(profile.stage == stage)
+                #expect(profile.maxStages == 10)
+                return calibration.score(profile.targetSignature)
+            }
+            #expect(zip(scores, scores.dropFirst()).allSatisfy { $0.0 < $0.1 })
+        }
+
+        let sameStageScores = LexiconDifficultyLevel.allCases.map { difficulty in
+            calibration.score(LexiconChallengeProfile.make(stage: 5, difficulty: difficulty, maxStages: 10).targetSignature)
+        }
+        #expect(zip(sameStageScores, sameStageScores.dropFirst()).allSatisfy { $0.0 < $0.1 })
+
+        let belowRange = LexiconChallengeProfile.make(stage: Int.min, difficulty: .beginner, maxStages: 10)
+        #expect(belowRange.stage == 1)
+        #expect(belowRange.normalizedStageProgress == 0)
+        let aboveRange = LexiconChallengeProfile.make(stage: Int.max, difficulty: .expert, maxStages: Int.max)
+        #expect(aboveRange.stage == Int.max)
+        #expect(aboveRange.normalizedStageProgress == 1)
+        let singleStage = LexiconChallengeProfile.make(stage: 99, difficulty: .intermediate, maxStages: 0)
+        #expect(singleStage.stage == 1)
+        #expect(singleStage.maxStages == 1)
+        #expect(singleStage.normalizedStageProgress == 0)
+    }
+
+    @Test("Challenge signatures normalize features and registry scores all catalog games deterministically")
+    func challengeSignaturesAndCalibrationRegistry() {
+        let signature = LexiconChallengeSignature(
+            reasoningDepth: -0.5,
+            branchingSearch: 1.5,
+            constraintDensity: .nan,
+            memorySequenceLoad: .infinity,
+            scaffolding: 0.4
+        )
+        #expect(signature.reasoningDepth == 0)
+        #expect(signature.branchingSearch == 1)
+        #expect(signature.constraintDensity == 0)
+        #expect(signature.memorySequenceLoad == 0)
+        #expect(signature.scaffolding == 0.4)
+
+        let catalog = WordGameCatalog.shared.allGames
+        #expect(LexiconChallengeCalibrationRegistry.registeredGameIDs == Set(catalog.map(\.id)))
+        for entry in catalog {
+            guard let calibration = LexiconChallengeCalibrationRegistry.calibration(for: entry) else {
+                #expect(Bool(false), "Missing calibration for \(entry.id)")
+                continue
+            }
+            #expect((0.08...0.30).contains(calibration.tolerance))
+            let weights = calibration.weights
+            for weight in [weights.reasoningDepth, weights.branchingSearch, weights.constraintDensity,
+                           weights.memorySequenceLoad, weights.scaffolding] {
+                #expect(weight.isFinite && (0...1).contains(weight))
+            }
+
+            let first = LexiconChallengeProfile.make(stage: entry.maxStages, difficulty: .expert, maxStages: entry.maxStages)
+            let repeated = LexiconChallengeProfile.make(stage: entry.maxStages, difficulty: .expert, maxStages: entry.maxStages)
+            #expect(first == repeated)
+            #expect(first.normalizedStageProgress == 1)
+            #expect(first.targetBand(using: calibration).contains(calibration.score(first.targetSignature)))
+            #expect(first.contains(first.targetSignature, using: calibration))
+        }
+        #expect(LexiconChallengeCalibrationRegistry.calibration(for: "unknown_game") == nil)
+
+        let boundedWeights = LexiconChallengeFeatureWeights(
+            reasoningDepth: -1,
+            branchingSearch: 2,
+            constraintDensity: .nan,
+            memorySequenceLoad: .infinity,
+            scaffolding: 0
+        )
+        #expect(boundedWeights.reasoningDepth == 0)
+        #expect(boundedWeights.branchingSearch == 1)
+        #expect(boundedWeights.constraintDensity == 0)
+        #expect(boundedWeights.memorySequenceLoad == 0)
+        let zeroWeightCalibration = LexiconChallengeCalibration(
+            weights: LexiconChallengeFeatureWeights(
+                reasoningDepth: 0,
+                branchingSearch: 0,
+                constraintDensity: 0,
+                memorySequenceLoad: 0,
+                scaffolding: 0
+            ),
+            tolerance: .infinity
+        )
+        #expect(zeroWeightCalibration.tolerance == 0.16)
+        #expect(zeroWeightCalibration.score(signature) == signature.challengeIntensity)
+    }
+
+    @Test("All crossword variants calibrate monotonically across stages without invalid clue geometry")
+    func crosswordChallengeCalibrationAcrossVariants() {
+        let variants: [CrosswordVariant] = [
+            .american_crossword, .cryptic_crossword, .lattice_crossword, .acrostic_quote,
+            .arrowword_scandi, .criss_cross_fill_in, .cipher_codeword, .diagramless_grid,
+            .skeleton_crossword, .spiral_crossword
+        ]
+        for variant in variants {
+            guard let calibration = LexiconChallengeCalibrationRegistry.calibration(for: variant.rawValue) else {
+                #expect(Bool(false), "Missing calibration for \(variant.rawValue)")
+                continue
+            }
+            for difficulty in LexiconDifficultyLevel.allCases {
+                var scores: [Double] = []
+                for stage in 1...10 {
+                    let puzzle = CrosswordPuzzleState.make(
+                        variant: variant,
+                        stage: stage,
+                        difficulty: difficulty,
+                        seed: 0xC0FFEE
+                    )
+                    let repeated = CrosswordPuzzleState.make(
+                        variant: variant,
+                        stage: stage,
+                        difficulty: difficulty,
+                        seed: 0xC0FFEE
+                    )
+                    #expect(puzzle.stage == stage)
+                    #expect(puzzle.solution == repeated.solution)
+                    #expect(puzzle.realizedChallengeSignature == repeated.realizedChallengeSignature)
+                    scores.append(calibration.score(puzzle.realizedChallengeSignature))
+                    for clue in puzzle.clues {
+                        #expect(!clue.coords.isEmpty)
+                        #expect(clue.coords.count == clue.answer.count)
+                        #expect(clue.coords.allSatisfy { puzzle.isValidCoord($0.r, $0.c) })
+                        #expect(String(clue.coords.map { puzzle.solution[$0.r][$0.c] }.joined()) == clue.answer)
+                    }
+                }
+                #expect(zip(scores, scores.dropFirst()).allSatisfy { $0.0 <= $0.1 })
+                #expect(scores.last! > scores.first!)
+            }
+        }
+    }
+
+    @Test("Cognitive crossword variants consume the shared stage profile and preserve their rule constraints")
+    func cognitiveCrosswordChallengeCalibrationAcrossVariants() {
+        func stateProfile(
+            _ variant: CognitiveCrosswordVariant,
+            stage: Int,
+            difficulty: LexiconDifficultyLevel
+        ) -> (LexiconChallengeProfile, LexiconChallengeSignature, Bool, Int) {
+            switch variant {
+            case .rebusRelay:
+                let state = RebusRelayCrosswordState.make(stage: stage, difficulty: difficulty, seed: 0xC0FFEE)
+                let givens = state.entries.filter { !$0.isEmpty && $0 != "#" }.count
+                return (state.challengeProfile, state.realizedChallengeSignature, state.solutionTokens.count == 9, givens)
+            case .metaKey:
+                let state = MetaKeyCrosswordState.make(stage: stage, difficulty: difficulty, seed: 0xC0FFEE)
+                let valid = state.themeClues.count == 4 && state.themeClues.allSatisfy { $0.extractedCharacter != nil }
+                return (state.challengeProfile, state.realizedChallengeSignature, valid, state.themeClues.count)
+            case .twinGridInterlock:
+                let state = TwinGridInterlockState.make(stage: stage, difficulty: difficulty, seed: 0xC0FFEE)
+                let givens = state.entries.flatMap { board in board.flatMap { row in row } }.filter { !$0.isEmpty }.count
+                let valid = state.solutions.count == 2 && state.solutions.allSatisfy { $0.count == 4 && $0.allSatisfy { $0.count == 4 } }
+                return (state.challengeProfile, state.realizedChallengeSignature, valid, givens)
+            case .wordSquare:
+                let state = WordSquareCrossState.make(stage: stage, difficulty: difficulty, seed: 0xC0FFEE)
+                let givens = state.entries.flatMap { $0 }.filter { !$0.isEmpty }.count
+                return (state.challengeProfile, state.realizedChallengeSignature, state.hasUniqueSolution, givens)
+            case .chainLink:
+                let state = ChainLinkCrosswordState.make(stage: stage, difficulty: difficulty, seed: 0xC0FFEE)
+                let valid = state.transitions.count == 2 && state.transitions.allSatisfy(\.isValid)
+                return (state.challengeProfile, state.realizedChallengeSignature, valid, state.transitions.count)
+            }
+        }
+
+        for variant in CognitiveCrosswordVariant.allCases {
+            guard let calibration = LexiconChallengeCalibrationRegistry.calibration(for: variant.rawValue) else {
+                #expect(Bool(false), "Missing calibration for \(variant.rawValue)")
+                continue
+            }
+            for difficulty in LexiconDifficultyLevel.allCases {
+                var scores: [Double] = []
+                var supportCounts: [Int] = []
+                for stage in 1...10 {
+                    let (profile, signature, mechanicsValid, supportCount) = stateProfile(variant, stage: stage, difficulty: difficulty)
+                    #expect(profile.stage == stage)
+                    #expect(profile.maxStages == 10)
+                    #expect(mechanicsValid)
+                    #expect(signature == profile.targetSignature)
+                    scores.append(calibration.score(signature))
+                    supportCounts.append(supportCount)
+                }
+                #expect(zip(scores, scores.dropFirst()).allSatisfy { $0.0 < $0.1 })
+                if variant == .rebusRelay || variant == .twinGridInterlock || variant == .wordSquare {
+                    #expect(zip(supportCounts, supportCounts.dropFirst()).allSatisfy { $0.0 >= $0.1 })
+                }
+            }
+        }
+    }
+
+    @Test("Word Hunt and Family Workshop makers route every stage and difficulty through calibration")
+    func wordHuntAndFamilyChallengeCalibrationAcrossCatalog() {
+        func generate(
+            entry: LexiconGameEntry,
+            stage: Int,
+            difficulty: LexiconDifficultyLevel
+        ) -> (Int, LexiconChallengeProfile, LexiconChallengeSignature, Bool, String) {
+            switch entry.id {
+            case "classic_word_search":
+                let state = WordSearchState.make(stage: stage, difficulty: difficulty, topic: .nature, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                let fingerprint = state.grid.map { $0.joined() }.joined(separator: "/")
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.grid.count == state.gridSize && !state.targets.isEmpty, fingerprint)
+            case "theme_path_weave":
+                let state = ThemePathWeaveState.make(stage: stage, difficulty: difficulty, topic: .nature, maxStages: entry.maxStages)
+                let fingerprint = state.grid.map { $0.joined() }.joined(separator: "/")
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.targetWords.count == 4 && state.grid.flatMap { $0 }.count == 20, fingerprint)
+            case "boggle_adjacent_rush":
+                let state = AdjacentRushState.make(stage: stage, difficulty: difficulty, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                let fingerprint = state.grid.map { $0.joined() }.joined(separator: "/")
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.grid.count == state.gridSize && state.targetScore > 0, fingerprint)
+            case "target_letter_wheel":
+                let state = TargetWheelState.make(stage: stage, difficulty: difficulty, topic: .nature, maxStages: entry.maxStages)
+                let validWheel = state.centerLetter.count == 1 && !state.outerLetters.isEmpty && state.outerLetters.allSatisfy { $0.count == 1 }
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, validWheel && state.targetWordCount > 0, state.centerLetter + state.outerLetters.joined() + "\(state.targetWordCount)")
+            case "word_ladder":
+                let state = WordLadderState.make(stage: stage, difficulty: difficulty, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.startWord.count == state.targetWord.count, "\(state.startWord)>\(state.targetWord)")
+            case "anagram_pangram_hunt":
+                let state = AnagramTwistState.make(stage: stage, difficulty: difficulty, topic: .nature, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.targetCount > 0 && !state.rackLetters.isEmpty, state.rackLetters.joined() + "\(state.targetCount)")
+            case "shiritori_word_chain":
+                let state = EndLinkChainState.make(stage: stage, difficulty: difficulty, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.targetLength >= state.chain.count, "\(state.chain.joined())\(state.targetLength)")
+            case "hidden_passage_hunt":
+                let state = HiddenPassageState.make(stage: stage, difficulty: difficulty, topic: .nature, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, !state.passage.isEmpty && !state.targets.isEmpty, state.passage + state.targets.joined())
+            case "perimeter_chain_box":
+                let state = PerimeterBoxState.make(stage: stage, difficulty: difficulty, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.sides.count == 4 && state.sides.allSatisfy { $0.count == 3 }, state.sides.flatMap { $0 }.joined() + "\(state.parWords)")
+            case "logic_word_deduction":
+                let state = EchoWordState.make(stage: stage, difficulty: difficulty, topic: .nature, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.secretWord.count == state.wordLength && state.maxAttempts >= 4, state.secretWord + "\(state.maxAttempts)")
+            case "story_loom_blanks":
+                let state = StoryLoomState.make(stage: stage, difficulty: difficulty, topic: .nature, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, !state.blanks.isEmpty && state.wordBank.count >= state.blanks.count, state.title + state.blanks.map(\.answer).joined() + state.wordBank.joined())
+            case "syllable_bloom_builder":
+                let state = SyllableBloomState.make(stage: stage, difficulty: difficulty, topic: .nature, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, !state.targetWords.isEmpty && !state.petals.isEmpty, state.targetWords.joined() + state.petals.map(\.text).joined())
+            case "sound_twin_echo":
+                let state = SoundTwinState.make(stage: stage, difficulty: difficulty, topic: .nature, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                let fingerprint = state.tiles.sorted { $0.id < $1.id }.map(\.word).joined()
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, state.totalPairs > 0 && state.tiles.count == state.totalPairs * 2, fingerprint)
+            case "compass_word_maze":
+                let state = CompassTrailState.make(stage: stage, difficulty: difficulty, topic: .nature, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                let letters = state.letterAt.sorted { lhs, rhs in
+                    lhs.key.r == rhs.key.r ? lhs.key.c < rhs.key.c : lhs.key.r < rhs.key.r
+                }.map { "\($0.key.r),\($0.key.c):\($0.value)" }.joined()
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, !state.targetWords.isEmpty && !state.letterAt.isEmpty, state.targetWords.joined() + letters)
+            default:
+                let state = PictureRebusState.make(stage: stage, difficulty: difficulty, topic: .nature, seed: 0xC0FFEE, maxStages: entry.maxStages)
+                return (state.stage, state.challengeProfile, state.realizedChallengeSignature, !state.items.isEmpty && !state.letterPool.isEmpty, state.items.map(\.answer).joined() + state.letterPool.joined())
+            }
+        }
+
+        let entries = WordGameCatalog.shared.allGames.filter { $0.pillar == .wordHunts || $0.pillar == .familyWorkshop }
+        #expect(entries.count == 15)
+        for entry in entries {
+            guard let calibration = LexiconChallengeCalibrationRegistry.calibration(for: entry) else {
+                #expect(Bool(false), "Missing calibration for \(entry.id)")
+                continue
+            }
+            for difficulty in LexiconDifficultyLevel.allCases {
+                var scores: [Double] = []
+                for stage in 1...entry.maxStages {
+                    let generated = generate(entry: entry, stage: stage, difficulty: difficulty)
+                    #expect(generated.0 == stage)
+                    #expect(generated.1.difficulty == difficulty)
+                    #expect(generated.1.maxStages == entry.maxStages)
+                    #expect(generated.2 == generated.1.targetSignature)
+                    #expect(generated.3, "Invalid generated state for \(entry.id), stage \(stage), \(difficulty)")
+                    scores.append(calibration.score(generated.2))
+                    if stage == 1 {
+                        #expect(generated.4 == generate(entry: entry, stage: stage, difficulty: difficulty).4)
+                    }
+                }
+                #expect(zip(scores, scores.dropFirst()).allSatisfy { $0.0 < $0.1 })
+                #expect(scores.last! > scores.first!)
+            }
+        }
+
+        let allGames = WordGameCatalog.shared.allGames
+        for stage in 1...10 {
+            for difficulty in LexiconDifficultyLevel.allCases {
+                let scores = allGames.compactMap { entry -> Double? in
+                    guard let calibration = LexiconChallengeCalibrationRegistry.calibration(for: entry) else { return nil }
+                    let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: entry.maxStages)
+                    return calibration.score(profile.targetSignature)
+                }
+                #expect(scores.count == allGames.count)
+                #expect((scores.max() ?? 0) - (scores.min() ?? 0) <= 0.05)
+            }
+        }
+    }
+
+    @Test("Challenge-reporting state decodes saves without optional profile metadata")
+    func challengeReportingLegacyDecode() throws {
+        let current = WordSearchState.make(stage: 4, difficulty: .expert, topic: .nature, seed: 0xC0FFEE)
+        let encoded = try JSONEncoder().encode(current)
+        var legacyObject = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        legacyObject.removeValue(forKey: "configuredDifficulty")
+        legacyObject.removeValue(forKey: "configuredMaxStages")
+        let legacyData = try JSONSerialization.data(withJSONObject: legacyObject)
+        let restored = try JSONDecoder().decode(WordSearchState.self, from: legacyData)
+        #expect(restored.stage == current.stage)
+        #expect(restored.grid == current.grid)
+        #expect(restored.configuredDifficulty == nil)
+        #expect(restored.challengeProfile.difficulty == .intermediate)
     }
 
     @Test("TestPlan configurations cover free-tier catalog, stage bounds, and rules completeness")

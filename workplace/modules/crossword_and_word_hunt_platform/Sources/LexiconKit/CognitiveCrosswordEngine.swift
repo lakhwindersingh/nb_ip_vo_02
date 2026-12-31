@@ -96,6 +96,8 @@ private struct ChainLinkTemplate {
 
 public struct RebusRelayCrosswordState: Sendable {
     public let stage: Int
+    public let challengeProfile: LexiconChallengeProfile
+    public var realizedChallengeSignature: LexiconChallengeSignature { challengeProfile.targetSignature }
     public let rows = 3
     public let columns = 3
     public let rebusIndex = 4
@@ -111,27 +113,40 @@ public struct RebusRelayCrosswordState: Sendable {
     public var downAnswer: String { [entries[1], entries[4], entries[7]].joined() }
     public var isComplete: Bool { entries == solutionTokens }
 
-    public static func make(stage: Int, difficulty: LexiconDifficultyLevel, seed: UInt64) -> RebusRelayCrosswordState {
-        let safeStage = min(max(stage, 1), 10)
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel,
+        seed: UInt64,
+        maxStages: Int = 10
+    ) -> RebusRelayCrosswordState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let templateIndex = ((safeStage - 1) + Int(seed % UInt64(templatePool.count))) % templatePool.count
         let template = templatePool[templateIndex]
         let acrossClue = CognitiveCrosswordClue(
             id: "across",
-            prompt: difficulty == .expert ? "\(template.acrossClue) (four letters)" : template.acrossClue,
+            prompt: difficulty == .expert || profile.normalizedStageProgress >= 0.5
+                ? "\(template.acrossClue) (four letters)"
+                : template.acrossClue,
             answer: template.acrossAnswer
         )
         let downClue = CognitiveCrosswordClue(
             id: "down",
-            prompt: difficulty == .expert ? "\(template.downClue) (four letters)" : template.downClue,
+            prompt: difficulty == .expert || profile.normalizedStageProgress >= 0.5
+                ? "\(template.downClue) (four letters)"
+                : template.downClue,
             answer: template.downAnswer
         )
         let acrossLetters = Array(template.acrossAnswer)
         let downLetters = Array(template.downAnswer)
         let cells = ["#", String(downLetters[0]), "#", String(acrossLetters[0]), template.token, String(acrossLetters[3]), "#", String(downLetters[3]), "#"]
         var entries = cells.map { $0 == "#" ? "#" : "" }
-        if difficulty == .beginner { entries[3] = String(acrossLetters[0]) }
+        if difficulty == .beginner && profile.normalizedStageProgress < 0.35 {
+            entries[3] = String(acrossLetters[0])
+        }
         return RebusRelayCrosswordState(
             stage: safeStage,
+            challengeProfile: profile,
             solutionTokens: cells,
             acrossClue: acrossClue,
             downClue: downClue,
@@ -241,6 +256,8 @@ public struct RebusRelayCrosswordState: Sendable {
 
 public struct MetaKeyCrosswordState: Sendable {
     public let stage: Int
+    public let challengeProfile: LexiconChallengeProfile
+    public var realizedChallengeSignature: LexiconChallengeSignature { challengeProfile.targetSignature }
     public let themeClues: [CognitiveCrosswordClue]
     public let finalMetaPrompt: String
     public let finalMetaAnswer: String
@@ -257,8 +274,14 @@ public struct MetaKeyCrosswordState: Sendable {
 
     public var isComplete: Bool { didSolveMeta && extractedKey == finalMetaAnswer }
 
-    public static func make(stage: Int, difficulty: LexiconDifficultyLevel, seed: UInt64) -> MetaKeyCrosswordState {
-        let safeStage = min(max(stage, 1), 10)
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel,
+        seed: UInt64,
+        maxStages: Int = 10
+    ) -> MetaKeyCrosswordState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let templates: [[MetaKeyTemplateEntry]] = [
             [
                 .init(beginnerPrompt: "A large bird known for keen eyesight", expertPrompt: "A keen-eyed raptor", answer: "EAGLE", extractionIndex: 1),
@@ -325,13 +348,16 @@ public struct MetaKeyCrosswordState: Sendable {
         let clues = templates[templateIndex].enumerated().map { index, item in
             CognitiveCrosswordClue(
                 id: "theme_\(index + 1)",
-                prompt: difficulty == .expert ? item.expertPrompt : item.beginnerPrompt,
+                prompt: difficulty == .expert || profile.normalizedStageProgress >= 0.5
+                    ? item.expertPrompt
+                    : item.beginnerPrompt,
                 answer: item.answer,
                 extractionIndex: item.extractionIndex
             )
         }
         return MetaKeyCrosswordState(
             stage: safeStage,
+            challengeProfile: profile,
             themeClues: clues,
             finalMetaPrompt: "A sound that returns after reflecting from a surface",
             finalMetaAnswer: "ECHO"
@@ -390,6 +416,8 @@ public struct MetaKeyCrosswordState: Sendable {
 
 public struct TwinGridInterlockState: Sendable {
     public let stage: Int
+    public let challengeProfile: LexiconChallengeProfile
+    public var realizedChallengeSignature: LexiconChallengeSignature { challengeProfile.targetSignature }
     public let solutions: [[String]]
     public let bridgeRows: Set<Int> = [1, 2]
     public private(set) var entries: [[[String]]]
@@ -403,21 +431,27 @@ public struct TwinGridInterlockState: Sendable {
         }
     }
 
-    public static func make(stage: Int, difficulty: LexiconDifficultyLevel, seed: UInt64) -> TwinGridInterlockState {
-        let safeStage = min(max(stage, 1), 10)
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel,
+        seed: UInt64,
+        maxStages: Int = 10
+    ) -> TwinGridInterlockState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let first = [["BALL", "AREA", "LEAD", "LADY"], ["WALL", "AREA", "LEAD", "LADY"]]
         let second = [["HARD", "AREA", "REAR", "DARE"], ["WARD", "AREA", "REAR", "DARE"]]
         let solutions = ((safeStage - 1 + Int(seed & 1)) % 2 == 0) ? first : second
         var entries = Array(repeating: Array(repeating: Array(repeating: "", count: 4), count: 4), count: 2)
         let basePrefillCount = difficulty == .beginner ? 6 : (difficulty == .intermediate ? 3 : 0)
-        let prefillCount = max(0, basePrefillCount - (safeStage - 1) / 2)
+        let prefillCount = max(0, basePrefillCount - Int((profile.normalizedStageProgress * Double(basePrefillCount)).rounded()))
         let prefillCells = [(0, 0), (1, 0), (2, 0), (3, 3), (0, 1), (3, 2)]
         for board in 0..<2 {
             for (row, column) in prefillCells.prefix(prefillCount) {
                 entries[board][row][column] = String(Array(solutions[board][row])[column])
             }
         }
-        return TwinGridInterlockState(stage: safeStage, solutions: solutions, entries: entries)
+        return TwinGridInterlockState(stage: safeStage, challengeProfile: profile, solutions: solutions, entries: entries)
     }
 
     @discardableResult
@@ -482,6 +516,8 @@ public struct TwinGridInterlockState: Sendable {
 
 public struct WordSquareCrossState: Sendable {
     public let stage: Int
+    public let challengeProfile: LexiconChallengeProfile
+    public var realizedChallengeSignature: LexiconChallengeSignature { challengeProfile.targetSignature }
     public let solutionRows: [String]
     public let rowClues: [String]
     public let columnClues: [String]
@@ -533,8 +569,14 @@ public struct WordSquareCrossState: Sendable {
         return solutionCount
     }
 
-    public static func make(stage: Int, difficulty: LexiconDifficultyLevel, seed: UInt64) -> WordSquareCrossState {
-        let safeStage = min(max(stage, 1), 10)
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel,
+        seed: UInt64,
+        maxStages: Int = 10
+    ) -> WordSquareCrossState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let templates = [
             ["BALL", "AREA", "LEAD", "LADY"],
             ["WALL", "AREA", "LEAD", "LADY"],
@@ -545,12 +587,13 @@ public struct WordSquareCrossState: Sendable {
         let solutions = templates[templateIndex]
         var entries = Array(repeating: Array(repeating: "", count: 4), count: 4)
         let basePrefillCount = difficulty == .beginner ? 4 : (difficulty == .intermediate ? 2 : 0)
-        let prefillCount = max(0, basePrefillCount - (safeStage - 1) / 2)
+        let prefillCount = max(0, basePrefillCount - Int((profile.normalizedStageProgress * Double(basePrefillCount)).rounded()))
         for index in 0..<prefillCount {
             entries[index][index] = String(solutions[index][solutions[index].index(solutions[index].startIndex, offsetBy: index)])
         }
         return WordSquareCrossState(
             stage: safeStage,
+            challengeProfile: profile,
             solutionRows: solutions,
             rowClues: solutions.map(wordClue),
             columnClues: solutions.map(wordClue),
@@ -662,6 +705,8 @@ public struct CognitiveWordTransition: Sendable {
 
 public struct ChainLinkCrosswordState: Sendable {
     public let stage: Int
+    public let challengeProfile: LexiconChallengeProfile
+    public var realizedChallengeSignature: LexiconChallengeSignature { challengeProfile.targetSignature }
     public let themeClues: [CognitiveCrosswordClue]
     public let crossingClues: [CognitiveCrosswordClue]
     public let transitions: [CognitiveWordTransition]
@@ -682,8 +727,14 @@ public struct ChainLinkCrosswordState: Sendable {
         }
     }
 
-    public static func make(stage: Int, difficulty: LexiconDifficultyLevel, seed: UInt64) -> ChainLinkCrosswordState {
-        let safeStage = min(max(stage, 1), 10)
+    public static func make(
+        stage: Int,
+        difficulty: LexiconDifficultyLevel,
+        seed: UInt64,
+        maxStages: Int = 10
+    ) -> ChainLinkCrosswordState {
+        let profile = LexiconChallengeProfile.make(stage: stage, difficulty: difficulty, maxStages: maxStages)
+        let safeStage = profile.stage
         let templates: [ChainLinkTemplate] = [
             .init(
                 theme: [("Look after someone", "Attend to; provide for", "CARE"), ("A two-wheeled vehicle", "Two-wheeled carrier", "CART"), ("Creative expression", "Artistic expression", "ART")],
@@ -741,7 +792,9 @@ public struct ChainLinkCrosswordState: Sendable {
         let theme = template.theme.enumerated().map { index, clue in
             CognitiveCrosswordClue(
                 id: "theme_\(index + 1)",
-                prompt: difficulty == .expert ? clue.expertPrompt : clue.beginnerPrompt,
+                prompt: difficulty == .expert || profile.normalizedStageProgress >= 0.5
+                    ? clue.expertPrompt
+                    : clue.beginnerPrompt,
                 answer: clue.answer
             )
         }
@@ -754,6 +807,7 @@ public struct ChainLinkCrosswordState: Sendable {
         }
         return ChainLinkCrosswordState(
             stage: safeStage,
+            challengeProfile: profile,
             themeClues: theme,
             crossingClues: crossing,
             transitions: transitions,

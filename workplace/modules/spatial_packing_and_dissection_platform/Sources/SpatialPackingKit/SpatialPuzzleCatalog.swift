@@ -42,6 +42,38 @@ public enum SpatialPuzzleFamily: String, CaseIterable, Identifiable, Codable, Ha
         case .greekCrossToSquare: "Greek Cross to Square"
         }
     }
+
+    public var categoryAssetName: String {
+        switch self {
+        case .standardPentominoRectangles, .dudeneyEightByEightPentominoes, .oneSidedPentominoes,
+             .completePolyominoOrdersOneToFive, .freeHexominoes:
+            "CategoryPolyomino2D"
+        case .pentacubeBoxPacking, .twentyNinePentacubes, .conwayCubePacking,
+             .slothouberGraatsma, .hoffmanPackingCandidate:
+            "CategoryPolycube3D"
+        case .macmahonSquares:
+            "CategoryMacMahon"
+        case .tangram, .stomachion, .dudeneyHaberdasher, .samLoydFivePieceDissection,
+             .fourTsDissection, .greekCrossToSquare:
+            "CategoryDissections"
+        }
+    }
+
+    public var categoryTitle: String {
+        switch self {
+        case .standardPentominoRectangles, .dudeneyEightByEightPentominoes, .oneSidedPentominoes,
+             .completePolyominoOrdersOneToFive, .freeHexominoes:
+            "2D Packing"
+        case .pentacubeBoxPacking, .twentyNinePentacubes, .conwayCubePacking,
+             .slothouberGraatsma, .hoffmanPackingCandidate:
+            "3D Polycubes"
+        case .macmahonSquares:
+            "MacMahon"
+        case .tangram, .stomachion, .dudeneyHaberdasher, .samLoydFivePieceDissection,
+             .fourTsDissection, .greekCrossToSquare:
+            "Dissections"
+        }
+    }
 }
 
 public enum PuzzleFamilyAvailability: String, Codable, Hashable, Sendable {
@@ -83,14 +115,34 @@ public enum SpatialPuzzleCatalog {
             SpatialPuzzleFamilyDefinition(
                 family: family,
                 availability: .geometryQuarantined,
-                gateNote: "The commonly stated target volume differs from 27 unequal cuboids; no exact-volume frame is verified.",
+                gateNote: "The commonly stated side-(A+B+C) cube differs in volume from 27 unequal A×B×C cuboids; no exact-volume frame is verified.",
             )
-        default:
+        case .dudeneyHaberdasher:
             SpatialPuzzleFamilyDefinition(
                 family: family,
                 availability: .researchCandidate,
-                gateNote: "No solver-verified puzzle definition is currently included in this family.",
+                gateNote: "Continuous hinged triangle-to-square motion requires irrational coordinates; deferred until rational/hinge validators are promoted.",
             )
+        case .samLoydFivePieceDissection:
+            SpatialPuzzleFamilyDefinition(
+                family: family,
+                availability: .researchCandidate,
+                gateNote: "Multi-target irregular dissection requires non-convex polygon support beyond the current convex integer-grid validator.",
+            )
+        default:
+            if SpatialVerifiedCatalog.certifiedFamilies.contains(family) {
+                SpatialPuzzleFamilyDefinition(
+                    family: family,
+                    availability: .solverCertified,
+                    gateNote: "Verified certificate bundled and re-checked by SpatialPackingKit at load time.",
+                )
+            } else {
+                SpatialPuzzleFamilyDefinition(
+                    family: family,
+                    availability: .researchCandidate,
+                    gateNote: "No solver-verified puzzle definition is currently included in this family.",
+                )
+            }
         }
     }
 

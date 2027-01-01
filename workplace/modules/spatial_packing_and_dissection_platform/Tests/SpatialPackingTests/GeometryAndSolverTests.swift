@@ -39,13 +39,18 @@ struct GeometryAndSolverTests {
         #expect(cube.allSatisfy { $0.determinant == 1 })
     }
 
-    @Test("All 17 named families remain candidates until a solver certificate exists")
+    @Test("Only solver-certified families are playable; quarantined and deferred families remain gated")
     func catalogPlayabilityGate() {
         #expect(SpatialPuzzleCatalog.allFamilies.count == 17)
-        #expect(SpatialPuzzleCatalog.playableFamilies.isEmpty)
+        #expect(Set(SpatialPuzzleCatalog.playableFamilies.map(\.family)) == SpatialVerifiedCatalog.certifiedFamilies)
+        #expect(SpatialPuzzleCatalog.playableFamilies.count == 13)
         #expect(
             SpatialPuzzleCatalog.allFamilies.filter { $0.availability == .geometryQuarantined }.map(\.family)
                 == [.twentyNinePentacubes, .hoffmanPackingCandidate],
+        )
+        #expect(
+            SpatialPuzzleCatalog.allFamilies.filter { $0.availability == .researchCandidate }.map(\.family)
+                == [.dudeneyHaberdasher, .samLoydFivePieceDissection],
         )
     }
 

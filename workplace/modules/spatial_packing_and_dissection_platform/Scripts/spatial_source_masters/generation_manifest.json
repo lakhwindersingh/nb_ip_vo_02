@@ -1,0 +1,80 @@
+[
+  {
+    "asset": "AppIcon",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "0931187f-67c8-4c5c-ab18-9175a6012e72",
+    "size": [
+      1024,
+      1024
+    ],
+    "seed": 4100291001,
+    "prompt": "Minimalist luxury 3D app icon centerpiece, exact 45-degree isometric studio camera, centered object occupying 62% of canvas. Three interlocking beveled polyomino and polycube geometric blocks crafted from anodized Prussian sapphire blue metal (#0F4C81), brushed warm solar gold brass (#D97706), and frosted crystal glass forming a harmonious spatial packing cube cluster. Floating cleanly on a seamless deep obsidian (#0B0E14) matte background with subtle soft rim light, crisp precision edges, no text.",
+    "sha256": "8f77f4719323702684589e706a492f660f444eb99d53efa5a11e0d28deb4528b"
+  },
+  {
+    "asset": "SpatialHeroBanner",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "40eed613-5882-4a97-b857-d6d78c197f64",
+    "size": [
+      1344,
+      768
+    ],
+    "seed": 4100291002,
+    "prompt": "Editorial wide-angle 45-degree isometric studio photograph of precision-machined geometric spatial packing puzzles arranged elegantly on a matte deep obsidian (#0B0E14) slate surface: interlocking Prussian sapphire (#0F4C81) and brushed solar gold (#D97706) flat pentomino tiles, a translucent frosted-glass 3D polycube puzzle block, and beveled brass Tangram dissection triangles. Dramatic soft studio key light, subtle warm sapphire ambient glow at center, ultra-clean architectural minimalism, no text, no letters.",
+    "sha256": "e57630c43949c544c10e077776b331cc3222a8fac45235149391f38da46f1058"
+  },
+  {
+    "asset": "CategoryPolyomino2D",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "01d8d77b-ec71-4d3a-88d8-f546047c2085",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4100291003,
+    "prompt": "Single crisp 45-degree isometric studio icon illustration, centered at 62% frame size, showing flat beveled pentomino grid tiles interlocking tightly in anodized Prussian sapphire (#0F4C81), brushed solar gold (#D97706), and translucent frosted glass. Clean dark obsidian (#0B0E14) background, soft rim lighting, precision machined edges, no text.",
+    "sha256": "793681346773d50a8566eeb8eab27c43ddaa8bb3b078411dc096def0564ec475"
+  },
+  {
+    "asset": "CategoryPolycube3D",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "536800ed-cf86-43fe-85e3-d5a4800f128e",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4100291004,
+    "prompt": "Single crisp 45-degree isometric studio icon illustration, centered at 62% frame size, showing a 3x3x3 geometric polycube packing puzzle made of interlocking sapphire blue (#0F4C81) anodized aluminum L-blocks and warm solar gold (#D97706) unit cubes with one frosted glass block sliding into place. Clean dark obsidian (#0B0E14) background, soft studio rim light, no text.",
+    "sha256": "35aa1d98a52d61d5fffa6eadc6918fe4e050664a04fdb736ac11852c253d49cb"
+  },
+  {
+    "asset": "CategoryMacMahon",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "7af07021-6546-40c5-81dd-bf0de3229062",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4100291005,
+    "prompt": "Single crisp 45-degree isometric studio icon illustration, centered at 62% frame size, showing a neat 2x2 cluster of beveled square MacMahon edge-matching tiles divided diagonally into four triangular facets in Prussian sapphire (#0F4C81), solar gold (#D97706), crisp ivory enamel, and seafoam slate with fine brass inlay lines. Clean dark obsidian (#0B0E14) background, soft studio lighting, no text.",
+    "sha256": "d4c7bef003b94cdffcf682f8abb461c879465db014594abb0cc857d0fae20654"
+  },
+  {
+    "asset": "CategoryDissections",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "ca56bc5b-a075-4d08-b335-1a5d74fa50b9",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4100291006,
+    "prompt": "Single crisp 45-degree isometric studio icon illustration, centered at 62% frame size, showing a classic geometric square dissection Tangram puzzle with seven precision beveled polygon plates in brushed solar gold (#D97706), anodized Prussian sapphire (#0F4C81), frosted glass, and ivory ceramic gently separated into an exploded square. Clean dark obsidian (#0B0E14) background, soft rim lighting, no text.",
+    "sha256": "e07fc66c5154c21562ca42595c25010674d21d6037928169ce73b765743947a8"
+  }
+]

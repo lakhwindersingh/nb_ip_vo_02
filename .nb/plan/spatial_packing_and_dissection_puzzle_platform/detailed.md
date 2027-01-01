@@ -41,45 +41,78 @@ plan_dag:
     specs: []
 ---
 
-# Spatial Packing & Geometric Dissection Puzzle Platform (iOS) — Detailed Plan
+# Spatial Packing & Geometric Dissection Puzzle Platform (iOS — iPhone & iPad) — Detailed Plan
 
-## 1. Scope and package structure
-Implement an iOS-only Swift 6 package/app at `workplace/modules/spatial_packing_and_dissection_platform/`, with `SpatialPackingKit`, `SpatialPackingUI`, an iOS app target, and `SpatialPackingTests`. Use integer-cell geometry and a system 3D renderer only if a shipped puzzle needs depth. Android, web/CLI, PDF/SVG fabrication, and STL export are excluded.
+## 1. Scope and Universal iOS Package Structure
+Implement a universal **iPhone + iPad** Swift 6 package and app at `workplace/modules/spatial_packing_and_dissection_platform/`, with:
+- **`SpatialPackingKit`**: Pure Swift 6 geometry, transforms, placement generation, validation, deterministic Algorithm X exact-cover search, MacMahon/polygon validators, and `SolutionCertificate` serialization.
+- **`SpatialPackingUI`**: Adaptive SwiftUI + SceneKit/Canvas playable views (`SpatialPackingHomeView`, `SpatialPackingGameView`, `SpatialPackingRulesAndCoachView`, `SpatialPackingPrivacyAndDisclaimersView`), `PackingGameSession`, `SpatialTrainingCatalog`, `SpatialPracticeProgressStore`, and `SpatialPackingLegalRegistry`.
+- **`SpatialPackingApp` (`SpatialPackingApp.xcodeproj`)**: Universal iOS target (iPhone + iPad, Portrait/Landscape, iPad Split View & Stage Manager) with `SpatialPackingIntents` (Siri & App Intents).
+- **`SpatialPackingTests`**: Unit, solver-certificate, MacMahon/polygon, and adaptive UI verification suites.
+- *Exclusions*: Android, web/CLI, PDF/SVG fabrication, and STL export are excluded from this iOS deliverable.
 
-The named families are catalog taxonomy and research candidates, not a promise of 17 playable boards. The initial playable subset contains only problem definitions that pass exact-volume, legal-orientation, and solution-certificate validation. Imported diagrams, solution counts, wording, and artwork require provenance review; historical rules alone do not grant rights to third-party material.
+The 17 named families are catalog taxonomy and research candidates, not an automatic promise of 17 shipped boards. Every playable board must pass exact-volume, legal-orientation, and `SolutionCertificate` verification before appearing in the playable catalog. Imported diagrams, solution counts, wording, and artwork require provenance review; historical rules alone do not grant rights to third-party material.
 
-## 2. Model invariants
+## 2. Adaptive iPhone & iPad Playable UX
+### 2.1 iPhone Layout (Compact Width — Portrait & Landscape)
+- **Top Chrome**: `1.5s` startup splash → `54pt` `TabBanner` (`Discover`, `Play`, `Rules & Coach`, `Privacy & Terms`) with subtle `"by Neutron Binary"` attribution.
+- **Single-Column Playfield**: Aspect-locked board viewport (`<= 58%` of screen height in portrait) with live ghost-piece preview, recessed hole/obstacle wells, and a `TimelineView`-isolated solve timer + `Hints: X / 10` + `Mistakes: X / 5` status pills.
+- **Piece Tray Carousel**: Horizontal scrollable tray of `>= 48pt` piece cards showing piece ID, cell count, and remaining/placed badge.
+- **Single-Row Action Bar**: `36pt`/`32pt` 3D frosted-glass buttons (`Rotate`, `Flip` [hidden/disabled on `oneSided` sets], `Undo`, `Hint`, `Reset`) with `3.5pt` extruded bottom lip and `2.5pt` spring press.
+
+### 2.2 iPad Layout (Regular Width — Portrait, Landscape, Split View & Stage Manager)
+- **Two-Pane Adaptive Workspace (`NavigationSplitView` / adaptive `HStack`)**:
+  - **Primary Canvas (Left/Center)**: Expanded aspect-locked 2D/3D playfield with coordinate rulers (`Row 1..N`, `Col 1..M`), magnetic snap guides, and multi-touch/trackpad/Apple Pencil support.
+  - **Inspector & Piece Palette (Right Rail, `320–380pt`)**: Multi-column piece grid (all remaining pieces visible without excessive scrolling), explicit `Rotate 90°` / `X-Y-Z Axis` buttons, `Flip` toggle, 3D **Layer-Slice Scrubber** (`Z = 0..depth-1`), coordinate-step placement picker, and live AI Coach explanation card.
+- **Hardware Keyboard & Pointer Shortcuts (iPadOS)**: `R` (Rotate), `F` (Flip), `Z` / `⌘Z` (Undo), `H` (Hint), Arrow keys (step target cell), `Return`/`Space` (place/remove piece).
+
+### 2.3 Universal Input & Ergonomics
+- **Three Equivalent Ways to Play**:
+  1. **Tap-to-Select + Tap-to-Place** (primary, zero-fatigue on both iPhone and iPad).
+  2. **Drag-and-Snap** with live valid/invalid ghost highlight and optional haptic tick (`CoreHaptics` / `UIImpactFeedbackGenerator`, toggleable in settings).
+  3. **Coordinate-Step & VoiceOver Placement** (`Row / Col / Layer` steppers) so every puzzle is 100% playable without dragging.
+
+## 3. Playable Game Mechanics by Family
+### 3.1 2D Polyomino & Checkerboard Packing (`LatticeDimension.twoD`)
+- **Playable Candidates** (unlocked as each `SolutionCertificate` is verified):
+  - `pentomino_12_rectangles` (`6×10`, `5×12`, `4×15`, `3×20`), `pentomino_8x8_dudeney` (`8×8` with 4 designated holes), `pentomino_18_onesided` (`9×10` / `6×15`, `C4` rotations only, `Flip` disabled), `polyomino_order_1_5_complete` (21 pieces in `9×10` with 1 hole), and `hexomino_35_free` (symmetrical non-rectangular frames passing parity checks).
+- **Board Rendering**: `Dokus3DBoardModifier` extruded `4pt` tablet frame, `Dokus3DTileModifier` beveled unit cells on a 9-way high-contrast palette with subtle piece-ID glyph overlays, and recessed obsidian wells for `BoardMask` holes.
+
+### 3.2 3D Polycube & Cuboid Packing (`LatticeDimension.threeD`)
+- **Playable Candidates**: `pentacube_3d_box` (`6×5×2`, `5×4×3`), `slothouber_graatsma_3x3x3` (six `1×2×2` + three `1×1×1`), and `conway_cube_packing` (exact-volume verified cuboid sets).
+- **Dual 3D + Layer-Slice Playability**:
+  - **Interactive 3D Orbit Viewport (`SceneKit`)**: Drag to orbit, pinch to zoom, tap voxel to inspect; translucent wireframe bounds for unoccupied cells.
+  - **2D Layer-Slice Scrubber (`Z = 0..D-1`)**: Synchronized 2D cross-section grid for effortless interior voxel placement on iPhone and iPad, paired with `Rotate X`, `Rotate Y`, `Rotate Z` (`24` proper cube rotations; reflection excluded).
+
+### 3.3 MacMahon 24 Color-Matched Tiles (`MacMahonValidator`)
+- **Interactive `4×6` Tray**: Each tile displays 4 triangular edge quadrants.
+- **Non-Color Redundancy (Mandatory)**: Every `MacMahonEdgeColor` is paired with a distinct geometric emblem/pattern (e.g., circle, stripe, chevron, diamond) so edge matching and single-color outer-border rules are 100% legible in High-Contrast AAA and colorblind modes.
+- **Live Feedback**: Touching edges highlight green/gold on match or pulse warning on mismatch; outer border progress pill tracks border uniformity.
+
+### 3.4 Historical Polygon Dissections (`PolygonDissectionValidator`)
+- **Playable Candidates**: `tangram_7_piece`, `stomachion_archimedes`, `dudeney_haberdasher`, `sam_loyd_5_piece`, `four_ts_puzzle`, and `greek_cross_to_square` (scoped to verified `IntegerPolygon` definitions).
+- **Interactive Canvas**: `45°` / `90°` quantized rotation dial, vertex-snap grid highlights, real-time `PolygonDissectionValidator` non-overlap & exact doubled-area check, and silhouette target outline. Rational coordinates, concave pieces, and continuous hinges remain deferred until their geometry validators are promoted.
+
+## 4. Model Invariants & Exact-Cover Search
 - `LatticeDimension` is 2D or 3D. `GridCoordinate` contains bounded integer coordinates; a piece is a stable-ID set of unique cells normalized to an origin.
-- `BoardMask` is an explicit set of usable cells. A board can contain holes, but the mask is part of the puzzle definition and certificate.
-- `PackingProblem` validates unique piece IDs, positive versions, legal transforms, and overflow-safe `totalPieceCellCount == boardMask.cellCount` before placement generation.
-- 2D orientation generation returns unique D4 transforms for free pieces and rotation-only transforms for one-sided pieces. 3D orientation generation returns the 24 proper cube rotations; reflection is not implicitly allowed.
-- Placements bind exactly one piece ID, orientation, translation, and sorted occupied cells. Validation rejects cells outside the mask, overlap, duplicate piece use, and incomplete coverage.
-- The current polygon validator supports bounded integer-grid convex polygons, exact doubled-area totals, boundary checks, and non-overlap validation. Rational coordinates, concave pieces, continuous hinges, and unrestricted real-coordinate motion are deferred.
-- MacMahon tiles carry four named edge colors; each adjacency and optional border rule is checked independently. Do not expose a MacMahon board UI until edge colors also have a non-color symbol/pattern encoding.
+- `BoardMask` is an explicit set of usable cells. Holes are part of the puzzle definition and `SolutionCertificate`.
+- `PackingProblem` validates unique piece IDs, positive versions, legal transforms (`D4` for free 2D, `C4` rotation-only for one-sided 2D, `24` proper rotations for 3D), and overflow-safe `totalPieceCellCount == boardMask.cellCount` before placement generation.
+- Placements bind one piece ID, orientation, translation, and sorted occupied cells. Validation rejects out-of-mask cells, overlap, duplicate piece use, and incomplete coverage.
+- **Deterministic Algorithm X (`ExactCoverSolver`)**: Runs off the main actor with a node/placement budget and cooperative cancellation; returns `solution`, `unsatisfiable`, `budgetExceeded`, or `cancelled` distinctly.
+- **`SolutionCertificate`**: Stores puzzle ID/version, canonical problem digest, and verified placements. Cached certificates and campaign levels are always re-verified before trust.
+- **Solver-Backed Hints (`10`-hint cap)**: Computes the next valid placement from the player's *current* board state (or suggests removing a conflicting piece if the partial state has no completion) without remote AI calls.
 
-## 3. Exact-cover search and certificates
-Use deterministic Algorithm X over generated placement rows. Select the most constrained uncovered cell/piece column, iterate candidate rows in a stable order, and unwind state on every branch. The solver accepts a node/placement budget and cooperative cancellation; it returns `solution`, `unsatisfiable`, `budgetExceeded`, or `cancelled` distinctly.
+## 5. Puzzle Inventory & Quarantine Rules
+- **29 Pentacubes (`pentacube_29_all_3d`)**: 29 five-cube shapes total `145` cells (`5×5×5` has `125` and is impossible). A `6×5×5` frame with 5 blocked cells stays quarantined until the exact mask is documented and a reproducible 145-cell `SolutionCertificate` is verified.
+- **Hoffman Candidate (`hoffman_packing_puzzle`)**: Side-`A+B+C` cube does not match the volume of 27 unequal `A×B×C` cuboids; stays hidden until a historically grounded exact-volume frame and verified certificate exist.
 
-`SolutionCertificate` stores puzzle ID/version, a canonical problem digest, and placements (piece, orientation, translation, occupied cells). A verifier replays the certificate against the current definition, rechecks bounds/overlap/coverage/volume, and recomputes the digest. The UI and campaign must not trust a cached certificate that fails verification.
+## 6. Campaign, Look & Feel, Voice & Privacy Integration
+- **100-Level Progressive Campaign (`SpatialTrainingCatalog` + `SpatialPracticeProgressStore`)**: Stages unlock progressively (`Beginner`, `Intermediate`, `Expert`); every stage requires a versioned, verified `SolutionCertificate`.
+- **Look & Feel v2.0.0 (`master_neutron_binary_look_and_feel_standard`)**: Light (`#F7F5F0`), Dark (`#0B0E14`), and High-Contrast AAA (`>= 7.0:1`) palette tokens; `DokusStripedCardChrome` across Discover, Play, Rules & Coach, and Legal views; vector board/piece geometry (no Comfy Cloud dependency implied).
+- **Siri & App Intents (`SpatialPackingIntents`)**: Open puzzle families, resume campaign stage, or request spoken coordinate placement hints.
+- **Privacy & Disclaimers (`SpatialPackingPrivacyAndDisclaimersView` + `SpatialPackingLegalRegistry`)**: Capability-accurate offline-first legal cards disclosing local-only progress storage, StoreKit 2 entitlements (if enabled), App Intents, clean-room public-domain geometry warranty, exact solver solvability guarantee, and zero telemetry.
 
-## 4. Puzzle inventory and quarantine
-The 17 names in Track A/B are candidate families. Solver fixtures should start with small, known exact-cover cases (such as two dominoes covering a 2×2 board and eight monominoes covering a 2×2×2 cube), then add sourced larger fixtures.
-
-**29 pentacubes:** the 29 five-cube shapes contain `145` cells; `5×5×5` has only `125` and is impossible. A `6×5×5` frame with five blocked cells has exact usable volume, but it stays non-playable until the specific mask is documented and a reproducible 145-cell certificate is found. Do not add two monominoes silently, call volume equality a solution, or claim a one-cell-thick slab.
-
-**Hoffman candidate:** the commonly stated side-`A+B+C` cube does not match the volume of 27 unequal `A×B×C` cuboids. Keep the candidate hidden until a historically grounded exact-volume frame and verified certificate exist. Do not report literature solution counts unless a cited source and the solver agree.
-
-## 5. iOS package and campaign boundary
-- `SpatialPackingKit` owns geometry, transforms, placement generation, validation, exact-cover search, and certificate serialization. Solver work runs off the main actor and observes cancellation/bounds.
-- `SpatialPackingUI` and the app provide selection, rotate/flip where legal, tap-to-place, coordinate-based placement, undo/reset, and solver-backed hints. Dragging is optional.
-- Use at least `48pt` controls, VoiceOver labels/values, Dynamic Type, reduced-motion behavior, aspect-locked board sizing, and non-color encodings.
-- Campaign content may later reach 100 stages only when every start/solution has a versioned verified certificate. Steps 38–41 distinguish solver foundation, UI/campaign, integration, and final validation.
-- Reuse shared semantic appearance tokens. Prefer vector board/piece geometry and current assets; no Comfy Cloud request is implied.
-- Privacy notices follow the capability-accurate predecessor and disclose only actual storage, purchases, App Intents, and network behavior.
-
-## 6. Step 38 tests
-- Exact-volume acceptance and rejection, including `145` versus `125` for the pentacube candidate.
-- D4 and 24-rotation uniqueness; one-sided reflection exclusion; coordinate normalization and invalid-transform rejection.
-- Known 2D/3D exact-cover fixtures with reproducible certificates, certificate replay, malformed placements, overlap, holes, incomplete coverage, and unsatisfiable fixtures.
-- Search budget exhaustion and cancellation are distinguishable from an unsatisfiable result; repeated runs return the same deterministic certificate and hint.
-- MacMahon edge adjacency, polygon area/non-overlap, and safe invalid dimensions are independently tested before those families become playable.
+## 7. Verification Gates (iPhone, iPad & Solver)
+- **Solver & Certificate Tests (`SpatialPackingTests`)**: Exact-volume acceptance/rejection (`145` vs `125`), `D4` and `24`-rotation uniqueness, one-sided reflection exclusion, reproducible 2D/3D certificates, certificate replay/tamper rejection, budget exhaustion/cancellation vs unsatisfiable, MacMahon adjacency/border checks, and `IntegerPolygon` area/non-overlap checks.
+- **iPhone & iPad Layout & Accessibility Gate**: Verify `SpatialPackingHomeView` and `SpatialPackingGameView` across iPhone compact (portrait/landscape) and iPad regular (portrait/landscape/Split View) with `>= 48pt` controls, VoiceOver labels/values, Dynamic Type, reduced-motion fallbacks, Light/Dark/AAA contrast, and non-color MacMahon/piece encodings.
+- **60fps Interaction Gate**: Dragging, rotating, and 3D layer-slice scrubbing maintain `< 16ms` frame times with solver work off the main actor and `TimelineView`-isolated timers.

@@ -59,9 +59,9 @@ public struct SpatialPackingLegalRegistry: Sendable {
             id: "disclaimer_geometry",
             title: "Puzzle Geometry and Solver Limits",
             category: .disclaimers,
-            summary: "Only three small domino practice stages currently have solver-verified starts.",
+            summary: "All playable boards (17 2D/3D packings, 2 MacMahon puzzles, 4 convex dissections, and 100 campaign stages) carry verified solver certificates.",
             details: [
-                "The 17 named families are research candidates, not a claim that every family is playable.",
+                "Of the 17 named families, 13 are solver-certified and playable; 2 remain geometry-quarantined and 2 are deferred pending continuous/non-convex geometry validators.",
                 "Twenty-nine five-cubes occupy 145 cells and cannot fit in a 5×5×5 box of 125 cells. A revised frame remains unavailable until its exact mask and certificate are verified.",
                 "Solver certificates verify coverage and legality; they do not prove historical authenticity or uniqueness of every puzzle."
             ],

@@ -81,65 +81,21 @@ public struct SpatialGlassSurface: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         let highContrast = accessibilityContrast == .increased
+        let fill = tint.opacity(isFilled ? (isPressed ? 0.82 : 0.96) : (isPressed ? 0.20 : 0.12))
         content
-            .background {
-                ZStack {
-                    shape.fill(.ultraThinMaterial)
-                    shape.fill(
-                        LinearGradient(
-                            colors: isFilled
-                                ? [tint.opacity(isPressed ? 0.80 : 0.94), tint.opacity(isPressed ? 0.90 : 0.76)]
-                                : [
-                                    tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)),
-                                    tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06)),
-                                ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing,
-                        ),
-                    )
-                    shape.fill(
-                        LinearGradient(
-                            colors: [
-                                Color.white.opacity(isFilled ? 0.36 : 0.44),
-                                Color.white.opacity(0.06),
-                                Color.clear,
-                                Color.white.opacity(0.10),
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom,
-                        ),
-                    )
-                }
-            }
+            .background(shape.fill(fill))
             .overlay {
-                ZStack {
-                    shape.strokeBorder(
-                        LinearGradient(
-                            colors: [Color.white.opacity(isFilled ? 0.62 : 0.74), Color.white.opacity(0.14)],
-                            startPoint: .top,
-                            endPoint: .bottom,
-                        ),
-                        lineWidth: highContrast ? 2 : 1.5,
-                    )
-                    shape.strokeBorder(
-                        isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.50),
-                        lineWidth: highContrast ? 1.8 : 1,
-                    )
-                }
+                shape.strokeBorder(
+                    tint.opacity(highContrast ? 0.95 : (isFilled ? 0.72 : 0.55)),
+                    lineWidth: highContrast ? 1.8 : 1.2,
+                )
                 .allowsHitTesting(false)
             }
             .clipShape(shape)
-            .background(
-                shape
-                    .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
-                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1).allowsHitTesting(false))
-                    .offset(y: isPressed ? 1 : 3.5),
-            )
-            .offset(y: isPressed ? 2.5 : 0)
-            .padding(.bottom, 3.5)
-            .shadow(color: isFilled ? tint.opacity(0.28) : Color.black.opacity(0.12), radius: isPressed ? 2 : 6, x: 0, y: isPressed ? 1 : 4)
-            .scaleEffect(isPressed ? 0.97 : 1.0)
-            .animation(.spring(response: 0.20, dampingFraction: 0.76), value: isPressed)
+            .contentShape(shape)
+            .shadow(color: Color.black.opacity(isPressed ? 0.03 : 0.06), radius: isPressed ? 1 : 3, x: 0, y: isPressed ? 1 : 2)
+            .scaleEffect(isPressed ? 0.98 : 1.0)
+            .animation(.easeOut(duration: 0.12), value: isPressed)
     }
 }
 
@@ -149,11 +105,11 @@ public struct SpatialPrimaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.footnote.weight(.semibold))
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .font(.subheadline.weight(.bold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
             .frame(minWidth: SpatialDesignTokens.minTapTarget, minHeight: SpatialDesignTokens.minTapTarget)
             .foregroundStyle(.white)
             .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
@@ -161,7 +117,6 @@ public struct SpatialPrimaryButtonStyle: ButtonStyle {
 }
 
 public struct SpatialSecondaryButtonStyle: ButtonStyle {
-    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public var isActive: Bool
 
@@ -172,69 +127,118 @@ public struct SpatialSecondaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.caption.weight(.semibold))
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
+            .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .frame(minWidth: SpatialDesignTokens.minTapTarget, minHeight: SpatialDesignTokens.minTapTarget)
-            .foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
+            .foregroundStyle(isActive ? Color.white : Color.primary)
             .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
-/// Striped 3D card chrome alternating Prussian Sapphire and Solar Gold accent stripes.
-public struct SpatialStripedCardChrome: ViewModifier {
+/// Restrained, appearance-aware editorial card surface used across the spatial app.
+public struct SpatialEditorialCardChrome: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
-    public let index: Int
 
-    public init(index: Int) { self.index = index }
+    public init() {}
 
     public func body(content: Content) -> some View {
-        let isGold = index % 2 == 1
         let isDark = colorScheme == .dark
         let highContrast = accessibilityContrast == .increased
-        let stripe = isGold
-            ? (isDark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
-            : (isDark ? SpatialDesignTokens.accentBrandDark : SpatialDesignTokens.accentBrandLight)
         let shape = RoundedRectangle(cornerRadius: SpatialDesignTokens.cardCornerRadius, style: .continuous)
 
         content
-            .padding(.vertical, 10)
-            .padding(.leading, 14)
-            .padding(.trailing, 12)
+            .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
-                ZStack(alignment: .leading) {
-                    shape.fill(isDark ? SpatialDesignTokens.surfaceElevatedDark : Color.white)
-                    shape.fill(
-                        LinearGradient(
-                            colors: [stripe.opacity(isDark ? 0.14 : 0.08), Color.clear],
-                            startPoint: .leading,
-                            endPoint: .trailing,
-                        ),
-                    )
-                    Rectangle()
-                        .fill(stripe)
-                        .frame(width: 4.5)
-                        .clipShape(RoundedRectangle(cornerRadius: 2))
-                }
-            }
+            .background(shape.fill(Color.secondary.opacity(isDark ? 0.16 : 0.08)))
             .overlay {
                 shape.strokeBorder(
-                    stripe.opacity(highContrast ? 0.90 : (isDark ? 0.42 : 0.28)),
+                    Color.primary.opacity(highContrast ? 0.42 : 0.08),
                     lineWidth: highContrast ? 1.8 : 1,
                 )
                 .allowsHitTesting(false)
             }
             .clipShape(shape)
-            .background(
-                shape
-                    .fill(stripe.opacity(isDark ? 0.34 : 0.20))
-                    .offset(y: 1.5),
-            )
-            .padding(.bottom, 1.5)
+            .contentShape(shape)
+    }
+}
+
+@available(*, deprecated, message: "Use SpatialEditorialCardChrome.")
+public struct SpatialStripedCardChrome: ViewModifier {
+    public let index: Int
+
+    public init(index: Int) { self.index = index }
+
+    public func body(content: Content) -> some View {
+        content.modifier(SpatialEditorialCardChrome())
+    }
+}
+
+/// Flat, theme-aware board surface that preserves the user's existing board theme.
+public struct SpatialBoardSurfaceModifier: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
+    @AppStorage("dokus_board_theme") private var themeRaw = "Marble"
+    public let tint: Color
+    public let cornerRadius: CGFloat
+
+    public init(tint: Color = SpatialDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) {
+        self.tint = tint
+        self.cornerRadius = cornerRadius
+    }
+
+    private var textureName: String {
+        switch themeRaw {
+        case "Sandalwood": "BoardTex_Sandalwood"
+        case "Jade": "BoardTex_Jade"
+        default: "BoardTex_Marble"
+        }
+    }
+
+    private var baseSurface: Color {
+        let isDark = colorScheme == .dark
+        switch themeRaw {
+        case "Sandalwood":
+            return isDark ? Color(red: 0.20, green: 0.15, blue: 0.11) : Color(red: 0.93, green: 0.87, blue: 0.77)
+        case "Jade":
+            return isDark ? Color(red: 0.08, green: 0.18, blue: 0.15) : Color(red: 0.86, green: 0.93, blue: 0.89)
+        default:
+            return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
+        }
+    }
+
+    public func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let isDark = colorScheme == .dark
+        let highContrast = accessibilityContrast == .increased
+
+        content
+            .background {
+                ZStack {
+                    baseSurface
+                    Image(textureName)
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(isDark ? 0.18 : 0.34)
+                        .clipped()
+                    baseSurface.opacity(isDark ? 0.78 : 0.50)
+                    tint.opacity(highContrast ? 0.04 : 0.025)
+                }
+                .clipShape(shape)
+                .allowsHitTesting(false)
+            }
+            .overlay {
+                shape.strokeBorder(
+                    tint.opacity(highContrast ? 0.92 : (isDark ? 0.42 : 0.28)),
+                    lineWidth: highContrast ? 2 : 1,
+                )
+                .allowsHitTesting(false)
+            }
+            .clipShape(shape)
+            .shadow(color: Color.black.opacity(isDark ? 0.18 : 0.06), radius: 4, x: 0, y: 2)
     }
 }
 

@@ -215,8 +215,6 @@ private struct SpatialPackingDiscoverView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                SpatialTabBanner(title: "Spatial Form", subtitle: "23 Certified Puzzles • by Neutron Binary")
-
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(SpatialDiscoverFilter.allCases) { item in
@@ -228,15 +226,15 @@ private struct SpatialPackingDiscoverView: View {
                 }
 
                 List {
-                    ForEach(Array(packings.enumerated()), id: \.element.id) { idx, def in
+                    ForEach(Array(packings.enumerated()), id: \.element.id) { _, def in
                         Button { onLaunch(.packing(def.id)) } label: {
                             HStack(spacing: 12) {
                                 Image(def.family.categoryAssetName)
                                     .resizable()
                                     .scaledToFill()
-                                    .frame(width: 48, height: 48)
+                                    .frame(width: 52, height: 52)
                                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.10), lineWidth: 1))
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack(spacing: 6) {
                                         Text(def.title)
@@ -253,7 +251,7 @@ private struct SpatialPackingDiscoverView: View {
                                         .foregroundStyle(SpatialDesignTokens.accentGold)
                                 }
                             }
-                            .modifier(SpatialStripedCardChrome(index: idx))
+                            .modifier(SpatialEditorialCardChrome())
                         }
                         .buttonStyle(.plain)
                         .listRowSeparator(.hidden)
@@ -261,15 +259,15 @@ private struct SpatialPackingDiscoverView: View {
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     }
 
-                    ForEach(Array(macMahons.enumerated()), id: \.element.id) { idx, def in
+                    ForEach(Array(macMahons.enumerated()), id: \.element.id) { _, def in
                         Button { onLaunch(.macMahon(def.id)) } label: {
                             HStack(spacing: 12) {
                                 Image("CategoryMacMahon")
                                     .resizable()
                                     .scaledToFill()
-                                    .frame(width: 48, height: 48)
+                                    .frame(width: 52, height: 52)
                                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.10), lineWidth: 1))
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack {
                                         Text(def.title)
@@ -283,7 +281,7 @@ private struct SpatialPackingDiscoverView: View {
                                         .foregroundStyle(.secondary)
                                 }
                             }
-                            .modifier(SpatialStripedCardChrome(index: idx + packings.count))
+                            .modifier(SpatialEditorialCardChrome())
                         }
                         .buttonStyle(.plain)
                         .listRowSeparator(.hidden)
@@ -291,15 +289,15 @@ private struct SpatialPackingDiscoverView: View {
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     }
 
-                    ForEach(Array(dissections.enumerated()), id: \.element.id) { idx, def in
+                    ForEach(Array(dissections.enumerated()), id: \.element.id) { _, def in
                         Button { onLaunch(.dissection(def.id)) } label: {
                             HStack(spacing: 12) {
                                 Image("CategoryDissections")
                                     .resizable()
                                     .scaledToFill()
-                                    .frame(width: 48, height: 48)
+                                    .frame(width: 52, height: 52)
                                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.10), lineWidth: 1))
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack {
                                         Text(def.title)
@@ -313,7 +311,7 @@ private struct SpatialPackingDiscoverView: View {
                                         .foregroundStyle(.secondary)
                                 }
                             }
-                            .modifier(SpatialStripedCardChrome(index: idx + packings.count + macMahons.count))
+                            .modifier(SpatialEditorialCardChrome())
                         }
                         .buttonStyle(.plain)
                         .listRowSeparator(.hidden)
@@ -323,7 +321,7 @@ private struct SpatialPackingDiscoverView: View {
 
                     if !quarantinedAndResearch.isEmpty {
                         Section {
-                            ForEach(Array(quarantinedAndResearch.enumerated()), id: \.element.id) { idx, fam in
+                            ForEach(Array(quarantinedAndResearch.enumerated()), id: \.element.id) { _, fam in
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack {
                                         Text(fam.displayName)
@@ -335,7 +333,7 @@ private struct SpatialPackingDiscoverView: View {
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
-                                .modifier(SpatialStripedCardChrome(index: idx))
+                                .modifier(SpatialEditorialCardChrome())
                                 .listRowSeparator(.hidden)
                                 .listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
@@ -349,14 +347,12 @@ private struct SpatialPackingDiscoverView: View {
                 .listStyle(.plain)
             }
             .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
+            .navigationTitle("Spatial Form")
         }
     }
 }
 
-// MARK: - Play Hub Tab (Campaign 1..100 + Theme + History)
+// MARK: - Play Hub Tab (Campaign + Difficulty + History)
 
 private struct SpatialPackingPlayHubView: View {
     @ObservedObject var progress: SpatialPracticeProgressStore
@@ -373,8 +369,6 @@ private struct SpatialPackingPlayHubView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                SpatialTabBanner(title: "Play Campaign", subtitle: "100 Certified Stages • by Neutron Binary")
-
                 VStack(spacing: 8) {
                     HStack {
                         Picker("Difficulty", selection: $selectedDifficulty) {
@@ -396,11 +390,10 @@ private struct SpatialPackingPlayHubView: View {
                                 .frame(minHeight: 44)
                         }
                     }
-                    DokusThemePicker()
                 }
                 .padding(.horizontal, 14)
 
-                List(Array(filteredStages.enumerated()), id: \.element.id) { idx, level in
+                List(Array(filteredStages.enumerated()), id: \.element.id) { _, level in
                     let unlocked = level.stage <= max(progress.highestUnlockedStage, 3) || level.difficulty == selectedDifficulty
                     Button {
                         if unlocked { onLaunch(.campaign(level.stage)) }
@@ -426,7 +419,7 @@ private struct SpatialPackingPlayHubView: View {
                                     .foregroundStyle(.secondary)
                             }
                         }
-                        .modifier(SpatialStripedCardChrome(index: idx))
+                        .modifier(SpatialEditorialCardChrome())
                     }
                     .buttonStyle(.plain)
                     .disabled(!unlocked)
@@ -437,9 +430,7 @@ private struct SpatialPackingPlayHubView: View {
                 .listStyle(.plain)
             }
             .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
+            .navigationTitle("Play Campaign")
         }
     }
 }
@@ -454,7 +445,7 @@ private struct SpatialHistoryView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                ForEach(Array(progress.history.enumerated()), id: \.element.id) { idx, rec in
+                ForEach(Array(progress.history.enumerated()), id: \.element.id) { _, rec in
                     HStack {
                         Image(systemName: rec.won ? "trophy.fill" : "xmark.octagon.fill")
                             .foregroundStyle(rec.won ? SpatialDesignTokens.accentGold : .red)
@@ -467,7 +458,7 @@ private struct SpatialHistoryView: View {
                         Spacer()
                         SpatialBadgePill(rec.won ? "WIN" : "LOSS", tint: rec.won ? .green : .red)
                     }
-                    .modifier(SpatialStripedCardChrome(index: idx))
+                    .modifier(SpatialEditorialCardChrome())
                     .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
                 }
@@ -668,20 +659,16 @@ private struct SpatialPackingGameView: View {
     }
 
     private var statusCard: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack {
-                Text(session.level.title)
-                    .font(.system(.subheadline, design: .rounded).weight(.bold))
-                Spacer()
-                Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
-                    .font(.caption.monospacedDigit().bold())
-                    .foregroundStyle(SpatialDesignTokens.accentGold)
-            }
+        HStack(alignment: .top, spacing: 12) {
             Text(session.statusMessage)
                 .font(.caption)
                 .foregroundStyle(session.isComplete ? .green : (session.isGameOver ? .red : .secondary))
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
+                .font(.caption.monospacedDigit().bold())
+                .foregroundStyle(SpatialDesignTokens.accentGold)
         }
-        .modifier(SpatialStripedCardChrome(index: session.isComplete ? 1 : 0))
+        .modifier(SpatialEditorialCardChrome())
     }
 
     private var layerScrubber: some View {
@@ -737,7 +724,7 @@ private struct SpatialPackingGameView: View {
         .padding(8)
         .frame(maxWidth: maxSide)
         .frame(maxWidth: .infinity)
-        .modifier(Dokus3DBoardModifier(tint: SpatialDesignTokens.accentBrandLight))
+        .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentBrandLight))
     }
 
     private func boardCell(_ coord: GridCoordinate, owner: String?) -> some View {

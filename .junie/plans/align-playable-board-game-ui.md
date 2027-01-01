@@ -380,3 +380,10 @@ The implemented iOS scope passes solver/gameplay tests, package and simulator bu
 - Test exact-cover correctness, malformed-state safety, move/undo, hints, progression, persistence, accessibility-facing state, and catalog integrity.
 - Run package tests and an iOS Simulator build; inspect representative compact/regular and light/dark screens when tooling permits.
 - Update the target checklist with evidence, run strict completion for only the deliverables actually in scope, and report any canonical-plan requirements blocked by unresolved math or platform scope.
+
+### ✓ Step 42: Align Spatial Form look and feel with LexiconForge
+Spatial Form uses LexiconForge's restrained editorial card surfaces, flat controls, and responsive gameplay hierarchy while retaining spatial puzzle identity and accessibility.
+
+- Correct the spatial canonical plan so it specifies LexiconForge-style surfaces and controls rather than Dokus striped-card chrome and extruded glass buttons.
+- Replace alternating stripe cards across catalog, campaign, history, Rules & Coach, Privacy, and gameplay status with consistent appearance-aware editorial surfaces; align button treatment while preserving 48-point targets and contrast.
+- Verify compact/regular layouts, Light/Dark and increased-contrast modes, package tests, and the Spatial Form iOS Simulator build; leave solver and gameplay rules unchanged.

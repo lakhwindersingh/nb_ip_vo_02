@@ -1,7 +1,7 @@
 ---
 plan_id: spatial_packing_and_dissection_puzzle_platform
 name: Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
-version: 1.3.0
+version: 1.4.0
 status: active
 owner: percipience-domain-apps
 layer: 1
@@ -60,6 +60,7 @@ The 29 five-cube polycubes total `145` unit cubes; a `5×5×5` frame has only `1
 ## 4. iOS foundation and validation
 - Create `SpatialPackingKit` models, exact-cover placements/solver, cancellation and search budgets, and solver-verified test fixtures before UI/catalog gameplay.
 - Use solver-backed hints only; no remote AI or player-profile telemetry is part of the spatial app.
+- Match LexiconForge’s restrained editorial presentation: native navigation titles, non-striped cards, flat filled/outlined controls, and matte appearance-aware boards. Keep Spatial Form’s own category artwork and Marble/Sandalwood/Jade choices, with Board Theme under Rules & Coach → Board Appearance; do not use Dokus’ extruded board/button chrome.
 - Reuse the completed semantic appearance contract; use at least `48pt` interactive targets, VoiceOver values, large-text layouts, reduced-motion behavior, and coordinate-based placement alternatives to dragging.
 - Keep imported diagram/text/artwork provenance in catalog metadata. Prefer vector geometry and current assets; no Comfy Cloud job is implied without a demonstrated gap and scoped authorization.
 - Validate exact-cover fixtures, malformed geometry, orientation uniqueness, invalid-volume rejection, deterministic certificates, cancellation, and bounds. Only solver-certified starts may later enter a campaign.

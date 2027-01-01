@@ -1,7 +1,7 @@
 ---
 plan_id: spatial_packing_and_dissection_puzzle_platform
 name: Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
-version: 1.3.0
+version: 1.4.0
 status: active
 owner: percipience-domain-apps
 layer: 1
@@ -55,10 +55,10 @@ The 17 named families are catalog taxonomy and research candidates, not an autom
 
 ## 2. Adaptive iPhone & iPad Playable UX
 ### 2.1 iPhone Layout (Compact Width — Portrait & Landscape)
-- **Top Chrome**: `1.5s` startup splash → `54pt` `TabBanner` (`Discover`, `Play`, `Rules & Coach`, `Privacy & Terms`) with subtle `"by Neutron Binary"` attribution.
+- **Top Chrome**: `1.5s` startup splash → native navigation titles and the app tab bar (`Spatial Form`, `Play`, `Rules & Coach`, `Privacy & Terms`). Keep the hero artwork on the splash rather than repeating a large banner on every tab. Place Marble/Sandalwood/Jade selection in Rules & Coach → Board Appearance, not in the Play controls.
 - **Single-Column Playfield**: Aspect-locked board viewport (`<= 58%` of screen height in portrait) with live ghost-piece preview, recessed hole/obstacle wells, and a `TimelineView`-isolated solve timer + `Hints: X / 10` + `Mistakes: X / 5` status pills.
 - **Piece Tray Carousel**: Horizontal scrollable tray of `>= 48pt` piece cards showing piece ID, cell count, and remaining/placed badge.
-- **Single-Row Action Bar**: `36pt`/`32pt` 3D frosted-glass buttons (`Rotate`, `Flip` [hidden/disabled on `oneSided` sets], `Undo`, `Hint`, `Reset`) with `3.5pt` extruded bottom lip and `2.5pt` spring press.
+- **Action Bar**: flat, filled primary and outlined/tinted secondary controls in LexiconForge’s editorial style. All controls retain at least `48pt` hit targets, wrap or scroll without clipping at larger text sizes, and preserve the existing Rotate, Flip, Undo, Hint, and Reset availability rules.
 
 ### 2.2 iPad Layout (Regular Width — Portrait, Landscape, Split View & Stage Manager)
 - **Two-Pane Adaptive Workspace (`NavigationSplitView` / adaptive `HStack`)**:
@@ -76,7 +76,7 @@ The 17 named families are catalog taxonomy and research candidates, not an autom
 ### 3.1 2D Polyomino & Checkerboard Packing (`LatticeDimension.twoD`)
 - **Playable Candidates** (unlocked as each `SolutionCertificate` is verified):
   - `pentomino_12_rectangles` (`6×10`, `5×12`, `4×15`, `3×20`), `pentomino_8x8_dudeney` (`8×8` with 4 designated holes), `pentomino_18_onesided` (`9×10` / `6×15`, `C4` rotations only, `Flip` disabled), `polyomino_order_1_5_complete` (21 pieces in `9×10` with 1 hole), and `hexomino_35_free` (symmetrical non-rectangular frames passing parity checks).
-- **Board Rendering**: `Dokus3DBoardModifier` extruded `4pt` tablet frame, `Dokus3DTileModifier` beveled unit cells on a 9-way high-contrast palette with subtle piece-ID glyph overlays, and recessed obsidian wells for `BoardMask` holes.
+- **Board Rendering**: a matte, theme-aware surface with restrained border and shadow, inspired by LexiconForge’s `LexiconBoardBackdrop`; preserve Spatial Form’s Marble, Sandalwood, and Jade choices, its 9-way piece palette, piece-ID glyphs, and clearly marked `BoardMask` holes. Do not apply Dokus’ extruded board or beveled-tile chrome.
 
 ### 3.2 3D Polycube & Cuboid Packing (`LatticeDimension.threeD`)
 - **Playable Candidates**: `pentacube_3d_box` (`6×5×2`, `5×4×3`), `slothouber_graatsma_3x3x3` (six `1×2×2` + three `1×1×1`), and `conway_cube_packing` (exact-volume verified cuboid sets).
@@ -108,11 +108,11 @@ The 17 named families are catalog taxonomy and research candidates, not an autom
 
 ## 6. Campaign, Look & Feel, Voice & Privacy Integration
 - **100-Level Progressive Campaign (`SpatialTrainingCatalog` + `SpatialPracticeProgressStore`)**: Stages unlock progressively (`Beginner`, `Intermediate`, `Expert`); every stage requires a versioned, verified `SolutionCertificate`.
-- **Look & Feel v2.0.0 (`master_neutron_binary_look_and_feel_standard`)**: Light (`#F7F5F0`), Dark (`#0B0E14`), and High-Contrast AAA (`>= 7.0:1`) palette tokens; `DokusStripedCardChrome` across Discover, Play, Rules & Coach, and Legal views; vector board/piece geometry (no Comfy Cloud dependency implied).
+- **Look & Feel (`master_neutron_binary_look_and_feel_standard`)**: retain the shared Light (`#F7F5F0`) and Dark (`#0B0E14`) semantic palette and increased-contrast support. Use native navigation titles, consistent unstriped editorial cards, flat filled/outlined controls, subtle borders, and matte board surfaces across Discover, Play, Rules & Coach, Privacy, and gameplay. Keep Marble/Sandalwood/Jade controls under Rules & Coach → Board Appearance. Measure contrast for each state before making any blanket AAA claim; retain vector board/piece geometry and current assets (no Comfy Cloud dependency implied).
 - **Siri & App Intents (`SpatialPackingIntents`)**: Open puzzle families, resume campaign stage, or request spoken coordinate placement hints.
 - **Privacy & Disclaimers (`SpatialPackingPrivacyAndDisclaimersView` + `SpatialPackingLegalRegistry`)**: Capability-accurate offline-first legal cards disclosing local-only progress storage, StoreKit 2 entitlements (if enabled), App Intents, clean-room public-domain geometry warranty, exact solver solvability guarantee, and zero telemetry.
 
 ## 7. Verification Gates (iPhone, iPad & Solver)
 - **Solver & Certificate Tests (`SpatialPackingTests`)**: Exact-volume acceptance/rejection (`145` vs `125`), `D4` and `24`-rotation uniqueness, one-sided reflection exclusion, reproducible 2D/3D certificates, certificate replay/tamper rejection, budget exhaustion/cancellation vs unsatisfiable, MacMahon adjacency/border checks, and `IntegerPolygon` area/non-overlap checks.
-- **iPhone & iPad Layout & Accessibility Gate**: Verify `SpatialPackingHomeView` and `SpatialPackingGameView` across iPhone compact (portrait/landscape) and iPad regular (portrait/landscape/Split View) with `>= 48pt` controls, VoiceOver labels/values, Dynamic Type, reduced-motion fallbacks, Light/Dark/AAA contrast, and non-color MacMahon/piece encodings.
+- **iPhone & iPad Layout & Accessibility Gate**: Verify `SpatialPackingHomeView` and `SpatialPackingGameView` across iPhone compact (portrait/landscape) and iPad regular (portrait/landscape/Split View) with `>= 48pt` controls, VoiceOver labels/values, Dynamic Type, reduced-motion fallbacks, Light/Dark/increased contrast, and non-color MacMahon/piece encodings. Compare catalog rows, information cards, gameplay HUD, buttons, and board surfaces with LexiconForge screenshots at the same device size and appearance; ensure no clipping or gameplay regressions.
 - **60fps Interaction Gate**: Dragging, rotating, and 3D layer-slice scrubbing maintain `< 16ms` frame times with solver work off the main actor and `TimelineView`-isolated timers.

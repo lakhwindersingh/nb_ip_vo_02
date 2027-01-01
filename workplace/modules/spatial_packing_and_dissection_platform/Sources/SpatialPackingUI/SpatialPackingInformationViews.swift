@@ -13,8 +13,6 @@ public struct SpatialPackingPrivacyAndDisclaimersView: View {
     public var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                SpatialTabBanner(title: "Privacy & Terms", subtitle: "Capability-Driven Notices • by Neutron Binary")
-
                 List {
                     Section {
                         Toggle(isOn: $progress.hapticsEnabled) {
@@ -27,7 +25,7 @@ public struct SpatialPackingPrivacyAndDisclaimersView: View {
                             }
                         }
                         .frame(minHeight: SpatialDesignTokens.minTapTarget)
-                        .modifier(SpatialStripedCardChrome(index: 0))
+                        .modifier(SpatialEditorialCardChrome())
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
@@ -36,7 +34,7 @@ public struct SpatialPackingPrivacyAndDisclaimersView: View {
                     ForEach(SpatialPackingNoticeCategory.allCases) { category in
                         Section {
                             let sections = SpatialPackingLegalRegistry.shared.sections(for: category)
-                            ForEach(Array(sections.enumerated()), id: \.element.id) { idx, section in
+                            ForEach(sections) { section in
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(section.title)
                                         .font(.system(.subheadline, design: .rounded).weight(.bold))
@@ -49,7 +47,7 @@ public struct SpatialPackingPrivacyAndDisclaimersView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                 }
-                                .modifier(SpatialStripedCardChrome(index: idx))
+                                .modifier(SpatialEditorialCardChrome())
                                 .listRowSeparator(.hidden)
                                 .listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
@@ -65,15 +63,14 @@ public struct SpatialPackingPrivacyAndDisclaimersView: View {
                 .listStyle(.plain)
             }
             .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
+            .navigationTitle("Privacy & Disclaimers")
         }
     }
 }
 
 public struct SpatialPackingRulesAndCoachView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("dokus_board_theme") private var boardThemeRaw = DokusBoardTheme.marble.rawValue
 
     public init() {}
 
@@ -91,35 +88,49 @@ public struct SpatialPackingRulesAndCoachView: View {
     public var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                SpatialTabBanner(title: "Rules & Coach", subtitle: "Symmetries, Solvers & Accessibility • by Neutron Binary")
+                List {
+                    Section("Board Appearance") {
+                        Picker("Board Theme", selection: $boardThemeRaw) {
+                            ForEach(DokusBoardTheme.allCases) { theme in
+                                Text(theme.rawValue).tag(theme.rawValue)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(minHeight: SpatialDesignTokens.minTapTarget)
+                        .modifier(SpatialEditorialCardChrome())
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                    }
 
-                List(Array(cards.enumerated()), id: \.offset) { idx, card in
-                    HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: card.2)
-                            .font(.title3)
-                            .foregroundStyle(idx % 2 == 0 ? SpatialDesignTokens.accentBrandLight : SpatialDesignTokens.accentGold)
-                            .frame(width: 28)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(card.0)
-                                .font(.system(.subheadline, design: .rounded).weight(.bold))
-                            Text(card.1)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    Section("Rules & Coach") {
+                        ForEach(Array(cards.enumerated()), id: \.offset) { idx, card in
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: card.2)
+                                    .font(.title3)
+                                    .foregroundStyle(idx % 2 == 0 ? SpatialDesignTokens.accentBrandLight : SpatialDesignTokens.accentGold)
+                                    .frame(width: 28)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(card.0)
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                    Text(card.1)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .modifier(SpatialEditorialCardChrome())
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                            .accessibilityElement(children: .combine)
                         }
                     }
-                    .modifier(SpatialStripedCardChrome(index: idx))
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
-                    .accessibilityElement(children: .combine)
                 }
                 .listStyle(.plain)
             }
             .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
+            .navigationTitle("Rules & Coach")
         }
     }
 }

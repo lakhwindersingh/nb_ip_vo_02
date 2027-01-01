@@ -217,7 +217,7 @@ public struct MacMahonGameView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(isSolved ? .green : SpatialDesignTokens.accentBrandLight)
                 }
-                .modifier(SpatialStripedCardChrome(index: 0))
+                .modifier(SpatialEditorialCardChrome())
 
                 // Legend for mandatory non-color symbols
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -252,7 +252,7 @@ public struct MacMahonGameView: View {
                     }
                 }
                 .padding(10)
-                .modifier(Dokus3DBoardModifier(tint: SpatialDesignTokens.accentBrandLight))
+                .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentBrandLight))
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -514,7 +514,7 @@ public struct PolygonDissectionGameView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(isSolved ? .green : SpatialDesignTokens.accentBrandLight)
                 }
-                .modifier(SpatialStripedCardChrome(index: 1))
+                .modifier(SpatialEditorialCardChrome())
 
                 // Interactive integer-grid canvas
                 GeometryReader { geo in
@@ -558,7 +558,7 @@ public struct PolygonDissectionGameView: View {
                 }
                 .frame(height: 360)
                 .padding(10)
-                .modifier(Dokus3DBoardModifier(tint: SpatialDesignTokens.accentGold))
+                .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentGold))
 
                 // Piece selector tray
                 ScrollView(.horizontal, showsIndicators: false) {

@@ -34,25 +34,31 @@ public struct LiveSolveTimerCard: View {
     private let isPaused: Bool
     private let mistakes: Int?
     private let maxMistakes: Int
+    private let hintsRemaining: Int?
+    private let maxHints: Int
     private let showsPuzzleInfo: Bool
 
-    public init(puzzleName: String, elapsedSeconds: Int, mistakes: Int? = nil, maxMistakes: Int = 5, showsPuzzleInfo: Bool = true) {
+    public init(puzzleName: String, elapsedSeconds: Int, mistakes: Int? = nil, maxMistakes: Int = 5, hintsRemaining: Int? = nil, maxHints: Int = 5, showsPuzzleInfo: Bool = true) {
         self.puzzleName = puzzleName
         self.startDate = nil
         self.staticSeconds = elapsedSeconds
         self.isPaused = true
         self.mistakes = mistakes
         self.maxMistakes = maxMistakes
+        self.hintsRemaining = hintsRemaining
+        self.maxHints = maxHints
         self.showsPuzzleInfo = showsPuzzleInfo
     }
 
-    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5, showsPuzzleInfo: Bool = true) {
+    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5, hintsRemaining: Int? = nil, maxHints: Int = 5, showsPuzzleInfo: Bool = true) {
         self.puzzleName = puzzleName
         self.startDate = startDate
         self.staticSeconds = frozenSeconds
         self.isPaused = isPaused
         self.mistakes = mistakes
         self.maxMistakes = maxMistakes
+        self.hintsRemaining = hintsRemaining
+        self.maxHints = maxHints
         self.showsPuzzleInfo = showsPuzzleInfo
     }
 
@@ -78,6 +84,20 @@ public struct LiveSolveTimerCard: View {
                 .clipShape(Capsule())
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
+            }
+            if let hintsRemaining {
+                HStack(spacing: 4) {
+                    Image(systemName: "lightbulb.fill")
+                    Text("\(max(0, min(hintsRemaining, maxHints)))/\(max(0, maxHints))").monospacedDigit()
+                }
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(hintsRemaining <= 0 ? .red : PuzzleDesignTokens.accentBrandLight)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 4)
+                .background((hintsRemaining <= 0 ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
+                .clipShape(Capsule())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Hints remaining \(max(0, min(hintsRemaining, maxHints))) of \(max(0, maxHints))")
             }
             if isPaused || startDate == nil {
                 Text(Self.format(staticSeconds ?? 0))

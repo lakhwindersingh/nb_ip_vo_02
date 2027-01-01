@@ -249,6 +249,8 @@ public struct NumberGridGameView: View {
                     frozenSeconds: frozenElapsedSeconds,
                     mistakes: mistakes,
                     maxMistakes: maxMistakes,
+                    hintsRemaining: maxHints - hintsUsed,
+                    maxHints: maxHints,
                     showsPuzzleInfo: false
                 )
                     .padding(.horizontal)
@@ -409,7 +411,7 @@ public struct NumberGridGameView: View {
 
                 // Action Row: Hint & Check
                 HStack(spacing: 10) {
-                    Button("AI Hint (\(maxHints - hintsUsed))") {
+                    Button("AI Hint") {
                         guard hintsUsed < maxHints else {
                             statusBanner = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
                             return
@@ -830,6 +832,8 @@ public struct NonogramGameView: View {
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
                 maxMistakes: maxMistakes,
+                hintsRemaining: maxHints - hintsUsed,
+                maxHints: maxHints,
                 showsPuzzleInfo: false
             )
                 .padding(.horizontal)
@@ -930,7 +934,7 @@ public struct NonogramGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
                 .disabled(solved || isLost)
 
-                Button("Overlap Hint (\(maxHints - hintsUsed))") {
+                Button("Overlap Hint") {
                     guard hintsUsed < maxHints else {
                         status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
                         return
@@ -1020,6 +1024,8 @@ public struct SlitherlinkGameView: View {
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
                 maxMistakes: maxMistakes,
+                hintsRemaining: maxHints - hintsUsed,
+                maxHints: maxHints,
                 showsPuzzleInfo: false
             )
                 .padding(.horizontal)
@@ -1138,7 +1144,7 @@ public struct SlitherlinkGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
                 .disabled(solved || isLost)
 
-                Button("Loop Hint (\(maxHints - hintsUsed))") {
+                Button("Loop Hint") {
                     guard hintsUsed < maxHints else {
                         status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
                         return
@@ -1249,6 +1255,8 @@ public struct NurikabeGameView: View {
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
                 maxMistakes: maxMistakes,
+                hintsRemaining: maxHints - hintsUsed,
+                maxHints: maxHints,
                 showsPuzzleInfo: false
             )
                 .padding(.horizontal)
@@ -1336,7 +1344,7 @@ public struct NurikabeGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
                 .disabled(solved || isLost)
 
-                Button("Sea Hint (\(maxHints - hintsUsed))") {
+                Button("Sea Hint") {
                     guard hintsUsed < maxHints else {
                         status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
                         return
@@ -1462,6 +1470,8 @@ public struct HashiGameView: View {
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
                 maxMistakes: maxMistakes,
+                hintsRemaining: maxHints - hintsUsed,
+                maxHints: maxHints,
                 showsPuzzleInfo: false
             )
                 .padding(.horizontal)
@@ -1583,7 +1593,7 @@ public struct HashiGameView: View {
                 .disabled(solved || isLost)
                 .buttonStyle(DokusSecondaryButtonStyle(tint: .red))
 
-                Button("Hint (\(maxHints - hintsUsed))") {
+                Button("Hint") {
                     guard hintsUsed < maxHints else {
                         status = "Hint limit reached (\(maxHints)/\(maxHints) used this game)."
                         return
@@ -1719,6 +1729,8 @@ public struct SamuraiSudokuGameView: View {
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
                 maxMistakes: maxMistakes,
+                hintsRemaining: maxHints - hintsUsed,
+                maxHints: maxHints,
                 showsPuzzleInfo: false
             )
                 .padding(.horizontal)
@@ -1799,7 +1811,7 @@ public struct SamuraiSudokuGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
                 .disabled(selected == nil || isSolved || isLost)
 
-                Button("Hint (\(maxHints - hintsUsed))") {
+                Button("Hint") {
                     applySamuraiHint()
                 }
                 .disabled(hintsUsed >= maxHints || isSolved || isLost)

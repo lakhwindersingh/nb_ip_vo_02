@@ -19,59 +19,72 @@ public struct PlayableGameHostView: View {
         self.onMatchComplete = onMatchComplete
     }
 
+    private func startNewPuzzle() {
+        puzzleSeed = UInt64.random(in: 2...UInt64.max)
+    }
+
     public var body: some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 8) {
-                Picker("Difficulty", selection: $level) {
-                    ForEach(DifficultyLevel.allCases) { lvl in
-                        Text(lvl.displayName).tag(lvl)
+        VStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(entry.description)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+
+                HStack(spacing: 8) {
+                    Text("Level")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer(minLength: 8)
+                    Picker("Difficulty", selection: $level) {
+                        ForEach(DifficultyLevel.allCases) { lvl in
+                            Text(lvl.displayName).tag(lvl)
+                        }
                     }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .accessibilityLabel("Difficulty level")
                 }
-                .pickerStyle(.menu)
-
-                Spacer(minLength: 8)
-
-                Button("New") {
-                    puzzleSeed = UInt64.random(in: 2...UInt64.max)
-                }
-                .buttonStyle(DokusSecondaryButtonStyle())
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .frame(maxWidth: 680)
+            .background(PuzzleDesignTokens.accentBrandLight.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.primary.opacity(0.12), lineWidth: 1))
+            .padding(.horizontal, 10)
             .onChange(of: level) { _, _ in
-                puzzleSeed = UInt64.random(in: 2...UInt64.max)
+                startNewPuzzle()
             }
 
             Group {
                 if entry.id == "nonograms" {
                     NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
-                    }
+                    } onNewGame: { startNewPuzzle() }
                     .id("nonograms-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "slitherlink" {
                     SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
-                    }
+                    } onNewGame: { startNewPuzzle() }
                     .id("slitherlink-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "nurikabe" {
                     NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
-                    }
+                    } onNewGame: { startNewPuzzle() }
                     .id("nurikabe-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "hashi" {
                     HashiGameView(spec: PlayableLibrary.hashiSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
-                    }
+                    } onNewGame: { startNewPuzzle() }
                     .id("hashi-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "samurai_sudoku" {
                     SamuraiSudokuGameView(spec: PlayableLibrary.samuraiSpec(level: level, seed: puzzleSeed)) { won, secs in
                         onMatchComplete?(level, won, secs)
-                    }
+                    } onNewGame: { startNewPuzzle() }
                     .id("samurai-\(level.rawValue)-\(puzzleSeed)")
                 } else if let spec = PlayableLibrary.numberSpec(for: entry.id, level: level, seed: puzzleSeed) {
                     NumberGridGameView(entry: entry, spec: spec) { won, secs in
                         onMatchComplete?(level, won, secs)
-                    }
+                    } onNewGame: { startNewPuzzle() }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
                 } else {
                     Text("Unsupported puzzle: \(entry.name)")
@@ -91,6 +104,7 @@ public struct NumberGridGameView: View {
     public let entry: PuzzleEntry
     public let spec: NumberPuzzleSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    public let onNewGame: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -165,10 +179,11 @@ public struct NumberGridGameView: View {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
     }
 
-    public init(entry: PuzzleEntry, spec: NumberPuzzleSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(entry: PuzzleEntry, spec: NumberPuzzleSpec, onComplete: ((Bool, Int) -> Void)? = nil, onNewGame: @escaping () -> Void = {}) {
         self.entry = entry
         self.spec = spec
         self.onComplete = onComplete
+        self.onNewGame = onNewGame
         _grid = State(initialValue: spec.initialGrid)
         _notes = State(initialValue: Array(repeating: Array(repeating: Set<Int>(), count: spec.size), count: spec.size))
 
@@ -233,7 +248,8 @@ public struct NumberGridGameView: View {
                     isPaused: frozenElapsedSeconds != nil,
                     frozenSeconds: frozenElapsedSeconds,
                     mistakes: mistakes,
-                    maxMistakes: maxMistakes
+                    maxMistakes: maxMistakes,
+                    showsPuzzleInfo: false
                 )
                     .padding(.horizontal)
 
@@ -260,12 +276,6 @@ public struct NumberGridGameView: View {
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
                     .disabled(undoStack.isEmpty || isSolved || isLost)
-
-                    Button("Erase") {
-                        eraseSelected()
-                    }
-                    .buttonStyle(DokusSecondaryButtonStyle())
-                    .disabled(selectedCell == nil || isSolved || isLost)
 
                     Button("Give Up") {
                         grid = spec.solution
@@ -294,6 +304,9 @@ public struct NumberGridGameView: View {
                         statusBanner = "Board reset."
                     }
                     .buttonStyle(DokusSecondaryButtonStyle())
+
+                    Button("New", action: onNewGame)
+                        .buttonStyle(DokusSecondaryButtonStyle())
                 }
                 .padding(.horizontal)
 
@@ -568,15 +581,6 @@ public struct NumberGridGameView: View {
         undoStack.append(grid)
     }
 
-    private func eraseSelected() {
-        guard let cell = selectedCell else { return }
-        guard spec.initialGrid[cell.row][cell.col] == 0 else { return }
-        pushUndoSnapshot()
-        grid[cell.row][cell.col] = 0
-        notes[cell.row][cell.col].removeAll()
-        statusBanner = "Cleared Row \(cell.row + 1), Col \(cell.col + 1)."
-    }
-
     private func recordMistakeAndCheckLoss(_ reason: String) {
         mistakes += 1
         if mistakes >= maxMistakes {
@@ -790,6 +794,7 @@ private extension Color {
 public struct NonogramGameView: View {
     public let spec: NonogramSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    public let onNewGame: () -> Void
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -809,9 +814,10 @@ public struct NonogramGameView: View {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
     }
 
-    public init(spec: NonogramSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(spec: NonogramSpec, onComplete: ((Bool, Int) -> Void)? = nil, onNewGame: @escaping () -> Void = {}) {
         self.spec = spec
         self.onComplete = onComplete
+        self.onNewGame = onNewGame
         _grid = State(initialValue: spec.initialGrid)
     }
 
@@ -823,7 +829,8 @@ public struct NonogramGameView: View {
                 isPaused: frozenElapsedSeconds != nil,
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
-                maxMistakes: maxMistakes
+                maxMistakes: maxMistakes,
+                showsPuzzleInfo: false
             )
                 .padding(.horizontal)
 
@@ -907,6 +914,9 @@ public struct NonogramGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
 
+                Button("New", action: onNewGame)
+                    .buttonStyle(DokusSecondaryButtonStyle())
+
                 Button("Give Up") {
                     grid = spec.solution
                     if !hasRecordedOutcome {
@@ -975,6 +985,7 @@ public struct NonogramGameView: View {
 public struct SlitherlinkGameView: View {
     public let spec: SlitherlinkSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    public let onNewGame: () -> Void
     @State private var edgeStates: [GridEdge: Int] = [:] // 0=empty, 1=drawn, 2=eliminated (X)
     @State private var status = "Tap edges to cycle: Line → × (eliminated) → Empty."
     @State private var solved = false
@@ -991,9 +1002,10 @@ public struct SlitherlinkGameView: View {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
     }
 
-    public init(spec: SlitherlinkSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(spec: SlitherlinkSpec, onComplete: ((Bool, Int) -> Void)? = nil, onNewGame: @escaping () -> Void = {}) {
         self.spec = spec
         self.onComplete = onComplete
+        self.onNewGame = onNewGame
         var initial: [GridEdge: Int] = [:]
         for e in spec.initialEdges { initial[e] = 1 }
         _edgeStates = State(initialValue: initial)
@@ -1007,7 +1019,8 @@ public struct SlitherlinkGameView: View {
                 isPaused: frozenElapsedSeconds != nil,
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
-                maxMistakes: maxMistakes
+                maxMistakes: maxMistakes,
+                showsPuzzleInfo: false
             )
                 .padding(.horizontal)
 
@@ -1107,6 +1120,9 @@ public struct SlitherlinkGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
 
+                Button("New", action: onNewGame)
+                    .buttonStyle(DokusSecondaryButtonStyle())
+
                 Button("Give Up") {
                     var sol: [GridEdge: Int] = [:]
                     for e in spec.solutionEdges { sol[e] = 1 }
@@ -1200,6 +1216,7 @@ public struct SlitherlinkGameView: View {
 public struct NurikabeGameView: View {
     public let spec: NurikabeSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    public let onNewGame: () -> Void
     @State private var shaded: [[Int]]
     @State private var status = "Tap unnumbered cells to shade the connected sea (no 2x2 blocks)."
     @State private var solved = false
@@ -1216,9 +1233,10 @@ public struct NurikabeGameView: View {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
     }
 
-    public init(spec: NurikabeSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(spec: NurikabeSpec, onComplete: ((Bool, Int) -> Void)? = nil, onNewGame: @escaping () -> Void = {}) {
         self.spec = spec
         self.onComplete = onComplete
+        self.onNewGame = onNewGame
         _shaded = State(initialValue: spec.initialShaded)
     }
 
@@ -1230,7 +1248,8 @@ public struct NurikabeGameView: View {
                 isPaused: frozenElapsedSeconds != nil,
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
-                maxMistakes: maxMistakes
+                maxMistakes: maxMistakes,
+                showsPuzzleInfo: false
             )
                 .padding(.horizontal)
 
@@ -1301,6 +1320,9 @@ public struct NurikabeGameView: View {
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
 
+                Button("New", action: onNewGame)
+                    .buttonStyle(DokusSecondaryButtonStyle())
+
                 Button("Give Up") {
                     shaded = spec.solutionShaded
                     if !hasRecordedOutcome {
@@ -1367,6 +1389,7 @@ public struct NurikabeGameView: View {
 public struct HashiGameView: View {
     public let spec: HashiSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    public let onNewGame: () -> Void
     @State private var bridgeCounts: [GridEdge: Int] = [:]
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
@@ -1385,9 +1408,10 @@ public struct HashiGameView: View {
 
     private let adjacentPairs: [(a: GridCoord, b: GridCoord)]
 
-    public init(spec: HashiSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(spec: HashiSpec, onComplete: ((Bool, Int) -> Void)? = nil, onNewGame: @escaping () -> Void = {}) {
         self.spec = spec
         self.onComplete = onComplete
+        self.onNewGame = onNewGame
 
         // Enumerate ALL orthogonal adjacent island pairs (including non-solution 0-bridge pairs)
         var pairs: [(GridCoord, GridCoord)] = []
@@ -1437,7 +1461,8 @@ public struct HashiGameView: View {
                 isPaused: frozenElapsedSeconds != nil,
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
-                maxMistakes: maxMistakes
+                maxMistakes: maxMistakes,
+                showsPuzzleInfo: false
             )
                 .padding(.horizontal)
 
@@ -1538,6 +1563,9 @@ public struct HashiGameView: View {
                     status = "Bridges reset."
                 }
                 .buttonStyle(DokusSecondaryButtonStyle())
+
+                Button("New", action: onNewGame)
+                    .buttonStyle(DokusSecondaryButtonStyle())
 
                 Button("Give Up") {
                     isLost = true
@@ -1641,6 +1669,7 @@ public struct HashiGameView: View {
 public struct SamuraiSudokuGameView: View {
     public let spec: SamuraiSpec
     public let onComplete: ((Bool, Int) -> Void)?
+    public let onNewGame: () -> Void
 
     @State private var grids: [String: [[Int]]]
     @State private var selected: (gridKey: String, row: Int, col: Int)?
@@ -1659,9 +1688,10 @@ public struct SamuraiSudokuGameView: View {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
     }
 
-    public init(spec: SamuraiSpec, onComplete: ((Bool, Int) -> Void)? = nil) {
+    public init(spec: SamuraiSpec, onComplete: ((Bool, Int) -> Void)? = nil, onNewGame: @escaping () -> Void = {}) {
         self.spec = spec
         self.onComplete = onComplete
+        self.onNewGame = onNewGame
         _grids = State(initialValue: spec.initialGrids)
     }
 
@@ -1688,7 +1718,8 @@ public struct SamuraiSudokuGameView: View {
                 isPaused: frozenElapsedSeconds != nil,
                 frozenSeconds: frozenElapsedSeconds,
                 mistakes: mistakes,
-                maxMistakes: maxMistakes
+                maxMistakes: maxMistakes,
+                showsPuzzleInfo: false
             )
                 .padding(.horizontal)
 
@@ -1768,11 +1799,6 @@ public struct SamuraiSudokuGameView: View {
                 .buttonStyle(DokusSecondaryButtonStyle())
                 .disabled(selected == nil || isSolved || isLost)
 
-                Button("Erase") {
-                    applySamuraiDigit(0)
-                }
-                .buttonStyle(DokusSecondaryButtonStyle())
-
                 Button("Hint (\(maxHints - hintsUsed))") {
                     applySamuraiHint()
                 }
@@ -1814,6 +1840,9 @@ public struct SamuraiSudokuGameView: View {
                 }
                 .disabled(isSolved || isLost)
                 .buttonStyle(DokusPrimaryButtonStyle(tint: isSolved ? .green : PuzzleDesignTokens.accentBrandLight))
+
+                Button("New", action: onNewGame)
+                    .buttonStyle(DokusSecondaryButtonStyle())
             }
             .padding(.horizontal)
 
@@ -1858,11 +1887,12 @@ public struct SamuraiSudokuGameView: View {
 
     private func applySamuraiDigit(_ num: Int) {
         guard !isSolved && !isLost else { return }
+        guard (1...9).contains(num) else { return }
         guard let sel = selected else {
             statusBanner = "Select an empty cell first."
             return
         }
-        if num != 0, let grid = grids[sel.gridKey] {
+        if let grid = grids[sel.gridKey] {
             if grid[sel.row].enumerated().contains(where: { $0.offset != sel.col && $0.element == num }) {
                 recordSamuraiMistake("Conflict: \(num) already appears in \(sel.gridKey.uppercased()) Row \(sel.row + 1).")
                 return
@@ -1884,9 +1914,7 @@ public struct SamuraiSudokuGameView: View {
             }
         }
         setSamuraiCell(gridKey: sel.gridKey, row: sel.row, col: sel.col, value: num)
-        statusBanner = num == 0
-            ? "Cleared \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
-            : "Placed \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
+        statusBanner = "Placed \(num) in \(sel.gridKey.uppercased()) Row \(sel.row + 1), Col \(sel.col + 1)."
     }
 
     private func applySamuraiHint() {

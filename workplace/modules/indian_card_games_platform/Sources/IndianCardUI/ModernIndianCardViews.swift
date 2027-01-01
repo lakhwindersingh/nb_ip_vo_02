@@ -391,6 +391,10 @@ private struct ModernTrickGameView: View {
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(minHeight: cardSize * 1.32 + 8)
             }
+            .padding(12)
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
+            .ganjifa3DBoard()
             .padding(.horizontal, 8)
 
             Text(status)
@@ -1015,10 +1019,11 @@ private struct IndianRummyGameView: View {
                         }
                     }
                     .padding(8)
-                    .frame(maxWidth: 720)
-                    .frame(maxWidth: .infinity)
-                    .ganjifa3DBoard()
                 }
+                .padding(12)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
+                .ganjifa3DBoard()
                 .padding(.horizontal, 8)
 
                 Text(status)

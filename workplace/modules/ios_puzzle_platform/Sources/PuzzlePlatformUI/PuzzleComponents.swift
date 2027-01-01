@@ -34,32 +34,37 @@ public struct LiveSolveTimerCard: View {
     private let isPaused: Bool
     private let mistakes: Int?
     private let maxMistakes: Int
+    private let showsPuzzleInfo: Bool
 
-    public init(puzzleName: String, elapsedSeconds: Int, mistakes: Int? = nil, maxMistakes: Int = 5) {
+    public init(puzzleName: String, elapsedSeconds: Int, mistakes: Int? = nil, maxMistakes: Int = 5, showsPuzzleInfo: Bool = true) {
         self.puzzleName = puzzleName
         self.startDate = nil
         self.staticSeconds = elapsedSeconds
         self.isPaused = true
         self.mistakes = mistakes
         self.maxMistakes = maxMistakes
+        self.showsPuzzleInfo = showsPuzzleInfo
     }
 
-    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5) {
+    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5, showsPuzzleInfo: Bool = true) {
         self.puzzleName = puzzleName
         self.startDate = startDate
         self.staticSeconds = frozenSeconds
         self.isPaused = isPaused
         self.mistakes = mistakes
         self.maxMistakes = maxMistakes
+        self.showsPuzzleInfo = showsPuzzleInfo
     }
 
     public var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(puzzleName).font(.subheadline.weight(.semibold))
-                Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
+            if showsPuzzleInfo {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(puzzleName).font(.subheadline.weight(.semibold))
+                    Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
+                }
             }
-            Spacer()
+            Spacer(minLength: 0)
             if let mistakes {
                 HStack(spacing: 4) {
                     Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")

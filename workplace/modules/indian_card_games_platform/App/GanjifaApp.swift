@@ -291,10 +291,12 @@ struct GanjifaRulesHistoryView: View {
                 GanjifaTabBanner(title: "Rules & History", subtitle: "Suits, Strategies & Legal • by Neutron Binary")
                 List {
                     Section {
-                        Picker("Game", selection: $selectedID) {
+                        Picker(catalog.entry(for: selectedID)?.name ?? "Select Game", selection: $selectedID) {
                             ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
                         }
+                        .pickerStyle(.menu)
                         .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .accessibilityIdentifier("ganjifa.rules.gamePicker")
                         .modifier(GanjifaStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: { headerText("Select Game") }
@@ -420,6 +422,7 @@ struct GanjifaRulesHistoryView: View {
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: { headerText("Rules, History & Strategy") }
+                        .id(entry.id)
                     }
 
                     Section {

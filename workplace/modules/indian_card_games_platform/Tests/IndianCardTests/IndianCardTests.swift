@@ -50,6 +50,60 @@ import Testing
     }
 }
 
+@Test func eachCardGuideMatchesItsVariantAndListsEveryGanjifaCardType() {
+    let catalog = IndianCardCatalog.shared
+    var histories = Set<String>()
+
+    for entry in catalog.entries {
+        let guide = catalog.guide(for: entry)
+        #expect(guide.id == entry.id)
+        #expect(!guide.pieces.isEmpty)
+        #expect(histories.insert(guide.historyAndOrigin).inserted)
+
+        guard entry.mechanic == .ganjifaTrickTaking else {
+            let cardDetails = guide.pieces.joined(separator: " ")
+            #expect(cardDetails.contains("Clubs, Diamonds, Hearts, and Spades"))
+            #expect(cardDetails.contains("Ace, King, Queen, Jack"))
+            continue
+        }
+        let spec = GanjifaLibrary.matchSpec(for: entry, level: .beginner, seed: 42)
+        let isMughal = entry.category == .mughalAndImperial || entry.id == "naksha_ganjifa"
+        let lowerCourtCard = isMughal ? "Wazir" : "Pradhan (also called Mantri)"
+        let upperCourtCard = isMughal ? "Mir" : "Raja"
+        #expect(guide.pieces.contains("Each suit contains pip cards 1–10, one \(lowerCourtCard), and one \(upperCourtCard)."))
+
+        for suit in spec.suits {
+            let cardTypes = "\(suit.name): pip cards 1–10, \(lowerCourtCard), \(upperCourtCard) (\(suit.polarity.label))."
+            #expect(guide.pieces.contains(cardTypes))
+        }
+    }
+}
+
+@Test func dashabatarGuideUsesBishnupurCourtNamesAcrossAllRelevantSections() throws {
+    let catalog = IndianCardCatalog.shared
+    let entry = try #require(catalog.entry(for: "dashabatar_avatar_tas"))
+    let guide = catalog.guide(for: entry)
+    let pieces = guide.pieces.joined(separator: " ")
+    let howToPlay = guide.howToPlaySteps.joined(separator: " ")
+    let strategies = guide.strategies.joined(separator: " ")
+
+    #expect(pieces.contains("Pradhan (also called Mantri)"))
+    #expect(pieces.contains("Raja"))
+    #expect(!pieces.localizedCaseInsensitiveContains("Wazir"))
+    #expect(!pieces.localizedCaseInsensitiveContains("Mir"))
+    #expect(pieces.contains("Matsya"))
+    #expect(pieces.contains("Kalki"))
+    #expect(pieces.contains("pip cards 1–10"))
+    #expect(howToPlay.contains("Pradhan"))
+    #expect(howToPlay.contains("Raja"))
+    #expect(howToPlay.contains("Ekka"))
+    #expect(howToPlay.contains("Daheli"))
+    #expect(strategies.contains("Pradhan"))
+    #expect(strategies.contains("Raja"))
+    #expect(guide.references.contains { $0.url.host == "www.wopc.co.uk" })
+    #expect(guide.references.contains { $0.url.host == "blogs.ashmolean.org" })
+}
+
 @Test func standardDeckAndIndianTrickGameRules() throws {
     let deck = GanjifaStandardDeck.make()
     #expect(deck.count == 52)

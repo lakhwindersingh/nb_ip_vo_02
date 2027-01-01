@@ -130,33 +130,52 @@ public struct IndianCardCatalog: Sendable {
 
     public func entry(for id: String) -> IndianCardGameEntry? { byID[id] }
 
+    private static func courtCardTitles(for entry: IndianCardGameEntry) -> (lower: String, upper: String) {
+        if entry.category == .mughalAndImperial || entry.id == "naksha_ganjifa" {
+            return ("Wazir", "Mir")
+        }
+        return ("Pradhan (also called Mantri)", "Raja")
+    }
+
     public func guide(for entry: IndianCardGameEntry) -> IndianCardGuide {
+        let courtCards = Self.courtCardTitles(for: entry)
         let base = Self.richGuides[entry.id] ?? IndianCardGuide(
             id: entry.id,
-            historyAndOrigin: "A Ganjifa digital deck/rules variant associated with \(entry.region). Historical card formats and local rules varied; this entry's playable conventions are stated separately.",
+            historyAndOrigin: Self.variantHistory[entry.id] ?? "\(entry.name) is presented as a \(entry.region) card-game profile. Historical decks and local rules varied; the card inventory and playable conventions below describe this app's implementation rather than a single universal ruleset.",
             howToPlaySteps: [
                 "Deal: Distribute cards evenly across \(entry.seatCount) seats counter-clockwise.",
-                "Opening Lead: The designated Mir/Raja holder leads the opening card.",
+                "Opening Lead: The designated \(courtCards.upper) holder leads the opening card.",
                 "Follow Suit: Players must follow the led suit if holding one, respecting ▲ (Strong 10>1) and ▼ (Weak 1>10) polarity.",
                 "Winning Tricks: Highest-ranking card of the led suit wins the trick and leads next.",
                 "Hukm Sweep: Once all remaining cards in your hand are guaranteed top Hukm winners, claim a Hukm Sweep.",
-                "Round End: Total captured tricks are compared across all seats or partnerships."
+                "Round End: Total captured tricks are compared across all seats or partnerships.",
+                "Variant conventions: \(entry.playableRulesSummary)"
             ],
             strategies: [
-                "Track played Mirs and Wazirs to identify surviving Hukm winners.",
+                "Track played \(courtCards.upper)s and \(courtCards.lower)s to identify surviving Hukm winners.",
                 "Slough low-ranking Weak-suit cards when void in the led suit.",
-                "Lead long suits only after drawing out rival court cards."
+                "Lead long suits only after drawing out rival \(courtCards.lower) cards."
             ]
         )
 
         let derivedPieces: [String]
         let derivedSetup: String
         let derivedWinLoss: [String]
+        let standardDeckTypes = [
+            "Suits: Clubs, Diamonds, Hearts, and Spades.",
+            "Each suit has 13 ranks: Ace, King, Queen, Jack, and 10 down through 2."
+        ]
+        let courtCardDetails = entry.category == .dashabatarBishnupur
+            ? "Dashabatar court cards: Pradhan (also called Mantri) is the minister/counsellor; Raja is the king. Both depict the suit's avatar."
+            : (entry.category == .mughalAndImperial || entry.id == "naksha_ganjifa"
+                ? "Mughal court cards: Wazir is the minister and Mir is the king."
+                : "This app's court-card labels for the variant are \(courtCards.lower) and \(courtCards.upper); regional traditions may differ.")
 
         switch entry.mechanic {
         case .teenPatti:
             derivedPieces = [
-                "Standard 52-card Anglo-American deck (Ace high, 2 low).",
+                "Standard 52-card deck; Ace is high and 2 is low."
+            ] + standardDeckTypes + [
                 "Practice-only point chips (1 point Blind, 2 points Seen; no real-money stakes)."
             ]
             derivedSetup = "4 seats around the table. Each seat posts 1 ante point into the practice pot and receives 3 face-down cards."
@@ -166,7 +185,8 @@ public struct IndianCardCatalog: Sendable {
             ]
         case .indianRummy:
             derivedPieces = [
-                "Two 52-card decks plus 2 printed Jokers (106 cards total).",
+                "Two standard 52-card decks plus 2 printed Jokers (106 cards total).",
+                "Each pack contains Clubs, Diamonds, Hearts, and Spades, with Ace, King, Queen, Jack, and 10 down through 2 in each suit.",
                 "1 randomly cut Wild Rank indicator card (all cards of that rank act as wilds)."
             ]
             derivedSetup = "4 seats dealt 13 cards each. Remaining cards form the face-down stock with 1 face-up card starting the discard pile."
@@ -176,7 +196,8 @@ public struct IndianCardCatalog: Sendable {
             ]
         case .courtPiece:
             derivedPieces = [
-                "Standard 52-card deck (Ace high down to 2 low).",
+                "Standard 52-card deck; Ace is high and 2 is low."
+            ] + standardDeckTypes + [
                 "Trump Suit (Rang) token selected by Seat 1 from their opening 5 cards."
             ]
             derivedSetup = "4 seats in 2 fixed partnerships (Seats 1 & 3 vs. Seats 2 & 4). First batch of 5 cards is dealt so Seat 1 chooses Trump, then 8 more cards per seat (13 each)."
@@ -186,7 +207,9 @@ public struct IndianCardCatalog: Sendable {
             ]
         case .mendikot:
             derivedPieces = [
-                "Standard 52-card deck with special emphasis on the four 10s (Mendikot).",
+                "Standard 52-card deck; Ace is high and 2 is low."
+            ] + standardDeckTypes + [
+                "The four 10s are the named Mendikot scoring cards (one in each suit).",
                 "1 cut trump indicator card."
             ]
             derivedSetup = "4 seats in 2 partnerships (Seats 1 & 3 vs. Seats 2 & 4), dealt 13 cards each with trump determined by the cut indicator."
@@ -198,9 +221,13 @@ public struct IndianCardCatalog: Sendable {
             let cardTotal = entry.suitCount * 12
             let perSeat = cardTotal / max(1, entry.seatCount)
             derivedPieces = [
-                "\(cardTotal) circular Ganjifa cards across \(entry.suitCount) suits (12 cards per suit: 10 pip cards 1–10 + Wazir + Mir/Raja).",
-                "Balanced ▲ Strong suits (rank 10>1) and ▼ Weak suits (rank 1>10)."
-            ]
+                "Full deck: \(cardTotal) circular Ganjifa cards across \(entry.suitCount) suits.",
+                "Each suit contains pip cards 1–10, one \(courtCards.lower), and one \(courtCards.upper).",
+                courtCardDetails,
+                "Suit inventory and pip-card polarity in this playable variant:"
+            ] + GanjifaLibrary.suits(for: entry).map { suit in
+                "\(suit.name): pip cards 1–10, \(courtCards.lower), \(courtCards.upper) (\(suit.polarity.label))."
+            }
             derivedSetup = "\(entry.seatCount) seats around the circular mat, dealt \(perSeat) cards per seat counter-clockwise. \(entry.id == "chaukas_ganjifa" ? "Opposite seats play as 2v2 partners." : "Each seat plays individually.")"
             derivedWinLoss = [
                 "Win: Capture strictly more tricks than any rival seat\(entry.id == "chaukas_ganjifa" ? " (or opposing partnership)" : ""), or claim a guaranteed Hukm Sweep.",
@@ -254,6 +281,22 @@ public extension IndianCardCatalog {
         IndianCardGameEntry(id: "mendikot", name: "Mendikot", region: "Gujarat & Maharashtra", suitCount: 4, seatCount: 4, category: .modernIndian, tier: .free, summary: "Partnership trick-taking where the four tens decide the deal.", playableRulesSummary: "Opposite seats partner; follow suit; capture 3+ tens to win, or win more tricks if tens split 2–2.", mechanic: .mendikot),
     ]
 
+    static let variantHistory: [String: String] = [
+        "chaukas_ganjifa": "Chaukas is presented here as a four-seat partnership adaptation of an eight-suit Ganjifa deck. Regional Ganjifa rules varied; the opposite-seat teams and this app's lead convention describe this digital ruleset, not a single historically universal Chaukas standard.",
+        "teen_pani_ganjifa": "Teen Pani is represented as a three-player Ganjifa deal using the eight-suit court-card family. The title and three-seat format identify this app's variant; a separate historical rules standard is not asserted.",
+        "sawantwadi_ganjifa": "Sawantwadi in Maharashtra is associated with a continuing tradition of hand-painted Ganjifa cards. This app's Sawantwadi profile uses its eight-suit digital deck and adapted trick rules; local deck art and play conventions have varied.",
+        "dashabatar_duel_1v1": "Dashabatar cards are associated with the Bishnupur tradition and depict Vishnu's avatar forms. This app's two-player mode is a six-suit digital subset of that family, rather than a claim that six suits define a historical Dashabatar deck.",
+        "dashabatar_time_lead": "Dashabatar Ganjifa is associated with circular cards depicting Vishnu's avatars. The time-based opening lead is this app's playable adaptation layered onto a ten-suit avatar deck, not a claim about a universally documented historical rule.",
+        "navaratna_9_suit": "Navaratna means nine gems. This app's nine-suit mode is a Navaratna-themed digital adaptation that currently uses nine suits from its Dashabatar family; it does not assert a standardized historical nine-gem suit inventory.",
+        "atharangi_ganjapa": "Atharangi is presented as an eight-suit Odishan Ganjapa profile. The app selects eight suits from its avatar-family inventory; historical Ganjapa decks and suit counts differ by place and maker.",
+        "dasarangi_ganjapa": "Dasarangi is presented as a ten-suit Odishan Ganjapa profile using the app's Dashabatar suit family. The digital deck description below records its implemented cards without claiming every historical deck followed this exact inventory.",
+        "bararangi_ganjapa": "Bararangi is represented here as a twelve-suit Ganjapa adaptation: the ten avatar-family suits plus Ganesha and Kartikeya. This is the app's playable composition; regional painted decks may use different suit sets.",
+        "solahrangi_navagraha": "Solahrangi Navagraha is presented as a sixteen-suit digital Ganjapa adaptation. Its implemented inventory combines ten avatar-family suits with Ganesha, Kartikeya, Surya, Chandra, Mangala, and Budha; it is not asserted as a canonical historical Navagraha deck.",
+        "mysore_chad_ganjifa": "Mysore Chad is presented as a Karnataka-inspired Ganjifa profile. The current digital ruleset uses the ten avatar-family suits plus Ganesha and Kartikeya; the app does not claim that this is a definitive historical Mysore Chad deck.",
+        "ramayana_ganjapa": "Ramayana Ganjapa is presented as an epic-themed digital card profile with Rama as its opening lead. The current engine uses the ten-suit Dashabatar inventory, so the suit list below reflects the implementation rather than a separate historically standardized Ramayana deck.",
+        "krishnalila_ganjapa": "Krishnalila Ganjapa is presented as a Krishna-themed narrative profile. Its implemented twelve-suit deck combines the ten avatar-family suits with Ganesha and Kartikeya, and uses Krishna as the opening lead; regional card traditions vary."
+    ]
+
     static let richGuides: [String: IndianCardGuide] = [
         "mughal_ganjifa_day_night": IndianCardGuide(
             id: "mughal_ganjifa_day_night",
@@ -272,17 +315,22 @@ public extension IndianCardCatalog {
         ),
         "dashabatar_avatar_tas": IndianCardGuide(
             id: "dashabatar_avatar_tas",
-            historyAndOrigin: "Originated at the Malla royal court of Bishnupur (West Bengal, late 16th–17th century) and hand-painted by the Fouzdar family across 120 circular cards depicting Vishnu's 10 avatars.",
+            historyAndOrigin: "Bishnupur Dashabatar Tash is an ancient Bengali form of Ganjifa associated with the town's card-making tradition. This app presents a 120-card, ten-suit profile depicting Vishnu's avatars; historical decks and local play conventions can vary.",
             howToPlaySteps: [
                 "Deal: All 120 cards are dealt evenly (24 cards each to 5 players).",
-                "Opening Lead: Time-of-day suit Raja leads (Rama noon, Narasimha dusk, Matsya night).",
+                "Court rank: Raja is the highest card in a suit, Pradhan (also called Mantri) is next, then the ten pip cards follow that suit's Ekka or Daheli order.",
+                "Opening Lead: This app's Dashabatar Avatar Tas profile opens with Rama Raja.",
                 "Dual Polarity: Matsya–Vamana use Ekka polarity (1 beats 10 ▼); Parashurama–Kalki use Daheli polarity (10 beats 1 ▲).",
                 "Victory: Highest trick count at the end of 24 tricks wins."
             ],
             strategies: [
                 "Memorize which 5 suits are Ekka (1 is strong) vs Daheli (10 is strong).",
-                "Cash Raja leads early before 5-player suit voids appear.",
+                "Track the Raja and Pradhan/Mantri in each suit; cash a Raja lead before 5-player suit voids appear.",
                 "Slough losing Daheli 1s and Ekka 10s whenever void."
+            ],
+            references: [
+                IndianCardSource(title: "The World of Playing Cards: Bengali Dashavatar Ganjifa", url: URL(string: "https://www.wopc.co.uk/india/dashabatar-tash")!),
+                IndianCardSource(title: "Ashmolean Museum: Persian and Indian Playing Cards", url: URL(string: "https://blogs.ashmolean.org/easternart/2017/11/02/persian-and-indian-playing-cards/")!)
             ]
         ),
         "naksha_ganjifa": IndianCardGuide(

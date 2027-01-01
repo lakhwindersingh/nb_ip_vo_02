@@ -177,16 +177,40 @@ public enum GanjifaLibrary {
         GanjifaSuit(id: "budha", name: "Budha", emblemAsset: "InGame_Suit_Navagraha", polarity: .weakHigh1, accentIndex: 15),
     ]
 
+    public static func suits(for entry: IndianCardGameEntry) -> [GanjifaSuit] {
+        switch entry.id {
+        case "mughal_ganjifa_day_night", "chaukas_ganjifa", "teen_pani_ganjifa", "sawantwadi_ganjifa":
+            return mughalSuits
+        case "naksha_ganjifa":
+            return [mughalSuits[0], mughalSuits[2], mughalSuits[4], mughalSuits[5]]
+        case "dashabatar_duel_1v1":
+            return Array(dashabatarSuits.prefix(3)) + Array(dashabatarSuits.suffix(3))
+        case "atharangi_ganjapa":
+            return Array(dashabatarSuits.prefix(4)) + Array(dashabatarSuits.suffix(4))
+        case "navaratna_9_suit":
+            return Array(dashabatarSuits.prefix(9))
+        case "dashabatar_avatar_tas", "dashabatar_time_lead", "dasarangi_ganjapa", "ramayana_ganjapa":
+            return dashabatarSuits
+        case "krishnalila_ganjapa":
+            return dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
+        case "bararangi_ganjapa", "mysore_chad_ganjifa":
+            return dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
+        case "solahrangi_navagraha":
+            return dashabatarSuits + extraGanjapaSuits
+        default:
+            return dashabatarSuits
+        }
+    }
+
     public static func matchSpec(for entry: IndianCardGameEntry, level: DifficultyLevel, seed: UInt64, settings: GanjifaGameSettings = GanjifaGameSettings()) -> GanjifaMatchSpec {
         let salt: UInt64 = level == .beginner ? 0x1357_9BDF_2468_ACE0 : (level == .intermediate ? 0x2468_ACE0_1357_9BDF : 0x9E37_79B9_7F4A_7C15)
         var rng = SeededRandomGenerator(seed: seed ^ salt)
 
-        let fullSuits: [GanjifaSuit]
+        let fullSuits = suits(for: entry)
         let openingNote: String
         let preferredLeadSuitID: String
         switch entry.id {
         case "mughal_ganjifa_day_night", "chaukas_ganjifa", "teen_pani_ganjifa", "sawantwadi_ganjifa":
-            fullSuits = mughalSuits
             let hour = Calendar.current.component(.hour, from: Date())
             let isDay: Bool
             switch settings.dayNightMode {
@@ -197,23 +221,18 @@ public enum GanjifaLibrary {
             preferredLeadSuitID = isDay ? "surkh" : "safed"
             openingNote = isDay ? "Daytime Lead: Surkh (Solar) Mir opens." : "Nighttime Lead: Safed (Lunar) Mir opens."
         case "naksha_ganjifa":
-            fullSuits = [mughalSuits[0], mughalSuits[2], mughalSuits[4], mughalSuits[5]]
             preferredLeadSuitID = "taj"
             openingNote = "Quick-Play 4-Suit: Taj Mir opens."
         case "dashabatar_duel_1v1":
-            fullSuits = Array(dashabatarSuits.prefix(3)) + Array(dashabatarSuits.suffix(3))
             preferredLeadSuitID = "rama"
             openingNote = "1v1 Duel (6 Suits): Rama Raja opens."
         case "atharangi_ganjapa":
-            fullSuits = Array(dashabatarSuits.prefix(4)) + Array(dashabatarSuits.suffix(4))
             preferredLeadSuitID = "matsya"
             openingNote = "Atharangi (8 Suits): Matsya Raja opens."
         case "navaratna_9_suit":
-            fullSuits = Array(dashabatarSuits.prefix(9))
             preferredLeadSuitID = "matsya"
             openingNote = "Navaratna (9 Suits): Matsya Raja opens."
         case "dashabatar_time_lead":
-            fullSuits = dashabatarSuits
             let hour = Calendar.current.component(.hour, from: Date())
             if hour >= 6 && hour < 12 {
                 preferredLeadSuitID = "rama"
@@ -226,19 +245,15 @@ public enum GanjifaLibrary {
                 openingNote = "Evening/Night Time Lead: Matsya Raja opens."
             }
         case "krishnalila_ganjapa":
-            fullSuits = dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
             preferredLeadSuitID = "krishna"
             openingNote = "Krishnalila (12 Suits): Krishna Raja opens."
         case "bararangi_ganjapa", "mysore_chad_ganjifa":
-            fullSuits = dashabatarSuits + Array(extraGanjapaSuits.prefix(2))
             preferredLeadSuitID = "ganesha"
             openingNote = "12-Suit Royal Deal: Ganesha Raja opens."
         case "solahrangi_navagraha":
-            fullSuits = dashabatarSuits + extraGanjapaSuits
             preferredLeadSuitID = "surya"
             openingNote = "16-Suit Navagraha: Surya Raja opens."
         default:
-            fullSuits = dashabatarSuits
             preferredLeadSuitID = "rama"
             openingNote = "Time Lead: Rama Raja opens."
         }

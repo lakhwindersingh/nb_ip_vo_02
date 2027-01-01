@@ -1,31 +1,56 @@
 contract_id: android_assistant_kit_contract
-version: '1.0.0'
+version: '1.1.0'
 schema_version: '3.0'
 status: active
 owner: percipience-android-architecture
 plan_id: master_android_assistant_app_actions_foundation
 description: >
-  Shared Kotlin 2.1+ / Jetpack Compose / Android App Actions & Gemini App
-  Functions wire contract mirroring SiriFoundationKit capabilities on Android.
+  Shared Kotlin 2.5 / Jetpack Compose / Android Shortcuts and AndroidX
+  AppFunctions contract for user-initiated, privacy-bounded Android workflows.
 
 runtime_prerequisites:
   android_min_sdk: 29
+  android_compile_sdk: 37
   android_target_sdk: 36
-  kotlin_version: '2.1'
+  android_appfunctions_min_api: 36
+  android_gradle_plugin: '9.4.1'
+  gradle_version: '9.8.1'
+  kotlin_version: '2.5.0'
   ui_toolkit: Jetpack Compose Material 3
-  local_persistence: Room + SQLCipher
+  local_persistence: Room + SQLCipher + Android Keystore wrapped key
 
 exported_primitives:
   - name: VoiceActionHandler
-    execution_mode: background_first
-    required_fields: [invocationId, idempotencyDigest]
+    execution_mode: validated_and_idempotent
+    required_fields: [invocationId, requestDigest]
+    arbitrary_other_app_data_access: false
+  - name: AndroidXAppFunctionService
+    version: '1.0.0'
+    execution_api: 36
+    caller_access: authorized_system_callers_only
+    user_confirmation_required_for_external_side_effects: true
   - name: OnDeviceOCRPipeline
-    engine: ML Kit Text Recognition v2
-    max_latency_ms: 450
-    max_ram_mb: 140
+    engine: ML Kit Text Recognition v2 bundled model
+    inputs: [explicit_user_share_text, explicit_user_share_content_uri]
+    max_image_dimension: 4096
+    max_image_pixels: 16777216
+    performance_targets:
+      max_latency_ms: 450
+      max_ram_mb: 140
+      measurement_required: true
+  - name: PlayBillingClientAdapter
+    version: '9.2.1'
+    entitlement_grant_requires: trusted_purchase_verifier
+    product_ids: app_supplied_no_embedded_catalog
 
 privacy_invariants:
   on_device_ocr_only: true
-  zero_unredacted_pii_egress: true
-  runtime_permission_preflight_required: true
-  comms_context_opt_in_default: false
+  no_ambient_screen_or_camera_capture: true
+  user_shared_context_only: true
+  remote_sync_included: false
+  common_pattern_pii_redaction: best_effort_not_complete
+  permissions_requested_only_for_explicit_feature: true
+  calendar_access: user_confirmed_insert_intent_only
+  audio_output: user_initiated_no_silence_guarantee
+  purchase_verification: trusted_external_verifier_required
+  secrets_or_store_credentials_in_repository: false

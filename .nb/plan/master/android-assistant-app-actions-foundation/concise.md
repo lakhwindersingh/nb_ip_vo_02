@@ -1,7 +1,7 @@
 ---
 plan_id: master_android_assistant_app_actions_foundation
-name: Android Assistant, Gemini App Functions & Compose Shared Foundation
-version: 1.0.0
+name: Android Assistant & Compose Shared Foundation
+version: 1.1.0
 status: active
 owner: percipience-android-architecture
 layer: master
@@ -39,11 +39,14 @@ plan_dag:
 # Android Assistant & Compose Shared Foundation (Concise)
 
 ## 1. Purpose
-Mirror every capability of `master_siri_ai_app_intents_foundation` on Android 10+ (API 29–36) using Kotlin 2.1+, Jetpack Compose Material 3, Android App Actions, and Gemini App Functions (`androidx.appfunctions`).
+Provide a reusable Android assistant foundation using Kotlin 2.5, Jetpack Compose Material 3, Android Shortcuts, AndroidX AppFunctions 1.0, user-shared content, on-device OCR, local encrypted persistence, and a Play Billing client boundary. The sample targets `minSdk 29`, `compileSdk 37`, and `targetSdk 36`; AppFunctions execution is available only on supported Android 16+ devices and to authorized system callers.
 
 ## 2. Core Architectural Pillars
-1. **App Actions & Gemini App Functions**: `shortcuts.xml` Built-in Intents + `@AppFunction` declarations for background voice execution without forcing full app launch.
-2. **ML Kit OCR & Share/Screen Context**: On-device `ML Kit Text Recognition v2` + `Intent.ACTION_SEND` / `AssistContent` pipeline.
-3. **Multi-Turn Dialog & Bluetooth Audio Policy**: Slot-filling prompts + `AudioManager` Bluetooth A2DP/HFP route detection for quiet/chime confirmations vs. expressive `TextToSpeech` readbacks.
-4. **Cross-App Chaining**: Google Calendar (`CalendarContract`), Google Tasks / Keep / Reminders export, `HealthConnectClient`, `FusedLocationProviderClient`, and `androidx.car.app` (Android Auto).
-5. **Encrypted Persistence & Play Billing v7**: `Room` + `SQLCipher` local database and unified Freemium / IAP / Subscription entitlement verification.
+1. **Shortcuts & AppFunctions**: `shortcuts.xml` App Actions and `@AppFunction` service declarations; validate every request and expose only user-expected, bounded workflows.
+2. **User-Shared OCR**: Handle explicit `Intent.ACTION_SEND` text/images with on-device ML Kit Text Recognition v2; never scrape screen contents or open the camera automatically.
+3. **Voice Dialog & Audio**: A testable slot-filling router and user-initiated speech policy; audio-route detection is advisory and does not promise silent output.
+4. **Local Privacy**: Room + SQLCipher with an Android Keystore-protected database key, local-only delta journaling, and pattern-based PII redaction that is not described as complete.
+5. **Billing Boundary**: Google Play Billing 9 product/purchase client adapter; no entitlement is granted until a trusted verifier accepts a purchase, and no Play Console/backend credentials are embedded.
+
+## 3. Explicitly Deferred
+Google Tasks/Keep APIs, Health Connect, location, Android Auto, background live updates, remote delta synchronization, and production purchase verification need separate product scope, user permissions, OAuth/Play Console configuration, or a trusted backend. Calendar handoff is an explicit user-confirmed Android intent; the foundation does not read or write calendar data directly.

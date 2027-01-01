@@ -1,7 +1,7 @@
 schema_version: '3.0'
 plan_id: master_android_assistant_app_actions_foundation
-plan_name: Android Assistant, Gemini App Functions & Compose Shared Foundation
-version: 1.0.0
+plan_name: Android Assistant & Compose Shared Foundation
+version: 1.1.0
 layer: master
 status: active
 owner: percipience-android-architecture
@@ -75,39 +75,34 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- Android App Actions (shortcuts.xml) & Gemini App Functions (androidx.appfunctions)
-  Substrate
-- Onscreen Awareness, Share Sheet & ML Kit Text Recognition v2 OCR Pipeline
-- Multi-Turn Voice Dialog, Disambiguation & Silent Bluetooth Audio Policy
-- Cross-App Chaining Adapter (Google Calendar, Google Tasks, Android Auto, Health
-  Connect)
-- Encrypted Room + SQLCipher Local Persistence & Delta Sync Substrate
-- Google Play Billing Library v7 Monetization & Entitlement Kit
+- Android Shortcuts and AndroidX AppFunctions 1.0 substrate for authorized system callers
+- User-shared text/image ingestion with bounded on-device ML Kit OCR
+- Idempotent voice-action dispatch, multi-turn slot filling, and explicit audio policy
+- User-confirmed Android Calendar intent handoff without calendar data access
+- Room + SQLCipher local persistence with Android Keystore-protected database key
+- Local delta journal/export contract with no network synchronization
+- Google Play Billing 9 client adapter that requires trusted purchase verification before entitlement
 specification_contracts:
   wire_contracts:
   - path: .nb/context/contracts/android_assistant_kit_contract.yaml
 implementation_phases:
   phase_1:
-    name: Core App Actions & App Functions Substrate
+    name: Android Shortcuts & AppFunctions
     deliverables:
-    - Shared Kotlin Multiplatform / Android library module :android-assistant-kit
-    - VoiceActionHandler, InvocationDeduplicator, and shortcuts.xml / AppFunctions
-      bindings
+    - Android library module :android-assistant-kit and a buildable integration sample
+    - VoiceActionHandler, InvocationDeduplicator, shortcuts.xml, and AppFunctions 1.0 service
   phase_2:
-    name: ML Kit OCR, Share Ingestion & Multi-Turn Dialog
+    name: User-Shared Content & Voice Dialog
     deliverables:
-    - OnDeviceOCRPipeline using ML Kit Text Recognition v2 + AssistContent/Share Sheet
-      receiver
-    - Multi-turn slot-filling router & Bluetooth headset silent TTS / chime policy
+    - Bounded ML Kit Text Recognition v2 on explicit ACTION_SEND inputs; no screen capture
+    - Multi-turn slot-filling router, common-pattern redaction, and truthful audio routing
   phase_3:
-    name: Cross-App Chaining & Live Updates
+    name: Local Storage & Explicit Handoffs
     deliverables:
-    - Google Calendar / Tasks Provider, Health Connect, FusedLocation, and Android
-      Auto bridges
-    - Foreground Service + Live Update Notification / Glance Widget timers
+    - Room + SQLCipher local store with a Keystore-wrapped key and local delta journal
+    - User-confirmed Calendar insert intent; no direct calendar, health, location, or task access
   phase_4:
-    name: Privacy, Room SQLCipher, Play Billing v7 & QA
+    name: Billing Boundary & QA
     deliverables:
-    - Runtime permission preflight, PII redactor, and Play Billing v7 entitlement
-      service
-    - JUnit 5 + Compose UI + Roborazzi verification suite
+    - Play Billing 9 adapter with pending states and a server-verification boundary
+    - JVM/Android tests, Compose accessibility checks, and documented account/device blockers

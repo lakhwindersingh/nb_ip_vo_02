@@ -1,0 +1,302 @@
+{
+  "plan_id": "master_siri_ai_app_intents_foundation",
+  "plan_dir": ".nb/plan/master/siri-ai-app-intents-foundation",
+  "total_items": 42,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "AppIntent & AppEntity Protocol Substrate (iOS 26/27 Siri AI)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "Onscreen Awareness & Visual Context Extraction Pipeline",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "Multi-Turn Conversational Follow-Up & Disambiguation Engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "Cross-App Chaining Adapter (EventKit, Reminders, Messages, Mail, CarPlay)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "Silent AirPods & Expressive Voice Response Synthesizer",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "Privacy-First On-Device Entity Redaction & Permission Governance",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "StoreKit 2 Monetization, Entitlement & Subscription Kit",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.emits",
+      "description": "appintent_appentity_protocol_substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.emits",
+      "description": "cross_app_chaining_adapter",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.emits",
+      "description": "multi_turn_conversational_follow_up_disambiguation_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.emits",
+      "description": "onscreen_awareness_visual_context_extraction_pipeline",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "manifest.emits",
+      "description": "privacy_first_on_device_entity_redaction_permission_governance",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "manifest.emits",
+      "description": "silent_airpods_expressive_voice_response_synthesizer",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "manifest.emits",
+      "description": "storekit_2_monetization_entitlement_subscription_kit",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "**App Intents & AppEntity Substrate**: Typed `AppEntity`, `EntityQuery`, `IndexedEntity`, and `AppShortcutsProvider` registrations so Siri AI indexes domain objects for Spotlight, Shortcuts, Action Button, and CarPlay.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "**Onscreen Awareness & Visual Extraction**: `Transferable` + `AssistantSchemas` + on-device Vision OCR pipeline to extract structured entities from active screens or camera views.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "**Multi-Turn Conversational Engine**: Deterministic slot-filling via `@Parameter` + `requestDisambiguation` + `requestConfirmation` for follow-up refinements without opening the app.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "**Cross-App Chaining Adapters**: Sandboxed bridges to `EventKit`, `Reminders`, `Messages`/`Mail`, `HealthKit`, `CoreLocation`, and `CarPlay`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "**Silent & Expressive Audio Policy**: Context-aware `IntentResult` dialog routing—silent/haptic or whispered AirPods confirmation during focus mode, expressive voice readbacks when requested.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Privacy & StoreKit 2 Kit**: On-device PII redaction before any optional cloud LLM call, TCC permission preflight, and unified Freemium / IAP / Subscription entitlement verification.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "`swift test` unit & mock-intent coverage >= 95%.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "Deterministic latency budget: intent dispatch <= 150ms, on-device OCR <= 400ms.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "Zero network exfiltration of unredacted PII; full offline SwiftData persistence.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "detailed.md",
+      "description": "**Typed Domain Models**: Base protocols `VaultedEntity: AppEntity, IndexedEntity` and `VoiceActionIntent: AppIntent` with `openAppWhenRun = false` by default for zero-friction background execution.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "detailed.md",
+      "description": "**Shortcut Registration**: `AppShortcutsProvider` templates supporting parameterized natural-language phrases, Action Button bindings, and CarPlay voice triggers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "detailed.md",
+      "description": "**Idempotency & Ledger**: Every voice-triggered mutation carries a deterministic `intentInvocationID: UUID` and SHA-256 payload digest to prevent duplicate writes on Siri retries.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "detailed.md",
+      "description": "**Onscreen Awareness**: Implements `Transferable` representations and `AssistantSchemas` conformance so Siri can pass active screen text, images, or URLs directly into an intent.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "detailed.md",
+      "description": "**Vision OCR Pipeline**: On-device `VNRecognizeTextRequest` (fast/accurate) paired with regex + FoundationModels/CoreML entity parsers.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "**Latency & Memory Invariants**: OCR pipeline bounded to <= 400ms on A17+ / M-series silicon and <= 128 MB peak RAM envelope.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "detailed.md",
+      "description": "**Multi-Turn Slot Filling**: Uses `IntentDialog` and `@Parameter` resolution (`needsValue`, `disambiguation`) to handle follow-up refinements.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "detailed.md",
+      "description": "**Audio Output Policy**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "detailed.md",
+      "description": "`AudioMode.silentAirPods`: Checks `AVAudioSession.sharedInstance().currentRoute` for Bluetooth HFP/A2DP headphones; emits concise non-intrusive spoken or chime confirmation.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "detailed.md",
+      "description": "`AudioMode.expressive`: Full natural-language readback for hints, steps, and summaries.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "detailed.md",
+      "description": "**EventKit & Reminders Bridge**: Transactional creation of calendar reminders and follow-up tasks with rollback on permission denial.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "**Communication Context Bridge**: Permission-gated `Messages` / `Mail` snippet lookup via Apple Intelligence personal context APIs, strictly opt-in per L1 app.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "**Location & CarPlay Bridge**: `CLLocationManager` and `CPTemplateApplicationSceneDelegate` voice-first CarPlay surface.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "**Security & Privacy Invariants**: Local encrypted `SwiftData` containers, zero third-party telemetry of voice transcripts or PII, explicit TCC preflight checks.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "**StoreKit 2 Entitlements**: Unified `EntitlementService` supporting Freemium + One-Time Pro Unlock, Monthly/Annual Subscriptions, and IAPs with offline receipt verification.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "**Phase 1**: Core AppIntents & AppEntity Substrate (`SiriFoundationKit`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "**Phase 2**: Onscreen Awareness & Multi-Turn Dialog (`ScreenContextExtractor`, `ConversationalRouter`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "**Phase 3**: Cross-App Chaining & Audio Feedback (`EventKitBridge`, `RemindersBridge`, `LiveActivityKit`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "**Phase 4**: Privacy, StoreKit 2 & Verification (`PrivacyRedactor`, `TCCPreflight`, `StoreKit2EntitlementService`, Swift Testing suite >= 95% coverage).",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

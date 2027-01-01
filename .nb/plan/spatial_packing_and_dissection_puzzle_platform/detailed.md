@@ -1,7 +1,7 @@
 ---
 plan_id: spatial_packing_and_dissection_puzzle_platform
 name: Spatial Packing & Geometric Dissection Puzzle Platform
-version: 1.0.0
+version: 1.1.0
 status: planned
 owner: percipience-domain-apps
 layer: 1
@@ -32,11 +32,12 @@ plan_dag:
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [ai_optimal_placement_coach_and_hint_system, historical_polygon_dissection_and_hinge_engine, knuth_algorithm_x_dlx_polyomino_solver, macmahon_edge_color_matching_validator, neutron_binary_3d_glass_look_and_feel, parametric_3d_stl_fabrication_exporter, polycube_3d_voxel_orientation_engine, printable_svg_pdf_cutout_template_generator, progressive_100_level_packing_campaign, public_domain_20_puzzle_and_tool_catalog, siri_and_gemini_voice_placement_hints]
+    capabilities: [ai_optimal_placement_coach_and_hint_system, capability_driven_privacy_and_disclaimers, comfyui_flux_radial_backdrop_asset_pipeline, historical_polygon_dissection_and_hinge_engine, knuth_algorithm_x_dlx_polyomino_solver, macmahon_edge_color_matching_validator, neutron_binary_3d_glass_look_and_feel, parametric_3d_stl_fabrication_exporter, polycube_3d_voxel_orientation_engine, printable_svg_pdf_cutout_template_generator, progressive_100_level_packing_campaign, public_domain_20_puzzle_and_tool_catalog, siri_and_gemini_voice_placement_hints, wcag_2_2_aaa_accessible_legal_and_game_ui]
     specs: []
 ---
 
@@ -100,3 +101,13 @@ plan_dag:
 - Give interactive puzzle pieces, cells, edges, and target silhouettes meaningful names, values, and hints; pair MacMahon edge colors with distinct geometric patterns/symbols so color is never the sole cue.
 - Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.
 - Size boards and 3D viewports to available space while preserving aspect ratios; verify representative puzzles in light, dark, and increased-contrast modes.
+
+## Look & Feel v2.0.0, ComfyUI Normalization & Gameplay Enhancements
+- **Color Mode Parity**: Light (`#F7F5F0` / `#FFFFFF` / `#0F4C81` / `#D97706`), Dark (`#0B0E14` / `#151A24` / `#38BDF8` / `#FBBF24`), and High-Contrast AAA (`#FFFFFF` / `#000000`, `>= 7.0:1`, Material You dynamic color disabled in AAA).
+- **ComfyUI Asset Grammar & Backdrop Normalization**: Generates Light/Dark banners, adaptive icons, and per-game/in-game sprites via Comfy Cloud (`flux1-dev.safetensors`) or local ComfyUI (`sd_xl_base_1.0.safetensors`) with deterministic Pillow/CoreGraphics fallback, locked `45°` isometric `62%` framing, and `#0B0E14` radial backdrop normalization.
+- **3D Surfaces & Gameplay Guards**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle, and `36–38pt/dp` Keypad 3D frosted-glass buttons (`3.5pt/dp` lip, `2.5pt/dp` spring press); `Dokus3DBoardModifier` / `Dokus3DTileModifier`; `DokusStripedCardChrome` across all list, rules, and legal views; `10`-hint per-game cap; `5`-mistake / illegal-move loss guard; `TimelineView`-isolated timers; level/difficulty-switch re-randomization; and automatic StoreKit 2 / Play Billing v7 Pro activation.
+
+## Privacy, Legal Disclaimers & Regulatory Compliance
+- **Capability-Driven Deduction (`master_digital_compliance_privacy_disclaimers_standard`)**: Translates registered hardware, network, monetization, and gameplay capabilities into offline-first native Privacy Policy, Disclaimers & Terms (EULA), App Store / Google Play Nutrition Labels (`Data Not Collected`), System Permission manifests, and Accessibility Statements rendered in `DokusStripedCardChrome`.
+- **Domain Compliance Scope**: Clean-room public-domain combinatorial geometry & historical dissection warranty (zero copyright encumbrance), exact DLX/SAT solvability guarantee, and on-device AI placement coach advisory.
+- **CI Legal Invariant Gate**: Automated unit tests verify 100% capability-to-legal coverage, clean-room public-domain compliance, and zero forbidden trademark or ungrounded telemetry claims.

@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: crossword_and_word_hunt_platform
 plan_name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
 name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
-version: 1.1.0
+version: 1.2.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.1.0
-  detailed: 1.1.0
+  concise: 1.2.0
+  detailed: 1.2.0
   readme: 1.1.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
@@ -36,6 +36,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: Percipience-compatible domain plan for LexiconForge (by Neutron Binary),
   a copyright-safe 30-game crossword, word-hunt, and family-workshop platform for
   iOS and Android built on public-domain mechanics, original clue banks, and clean-room
@@ -66,17 +68,23 @@ key_capabilities:
 - on_device_apple_ai_nl_and_foundation_models_coaching
 - ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls
 - haptics_accessibility_and_voice_intents
+- neutron_binary_3d_glass_look_and_feel
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
   - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
@@ -84,16 +92,20 @@ plan_dag:
     capabilities:
     - ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls
     - advanced_constraint_crossword_variants_engine
+    - capability_driven_privacy_and_disclaimers
     - clean_room_public_domain_lexicon_and_clue_engine
     - comfy_cloud_minimalist_editorial_boards_and_tiles
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - device_adaptive_ipad_iphone_layouts_and_widgets
     - fifteen_crossword_grid_variants_engine
     - free_and_pro_storekit_tier_entitlements
     - haptics_accessibility_and_voice_intents
     - memory_mapped_trie_performance_and_boundary_invariants
+    - neutron_binary_3d_glass_look_and_feel
     - on_device_apple_ai_nl_and_foundation_models_coaching
     - spring_and_canvas_animated_interactions
     - ten_word_hunt_and_letter_path_engine
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

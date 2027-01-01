@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: ultra_rare_indian_games_platform
 plan_name: Ultra-Rare Indian Heritage Board Games Platform (PasaCowrie Expansion)
 name: Ultra-Rare Indian Heritage Board Games Platform (PasaCowrie Expansion)
-version: 1.0.0
+version: 1.1.0
 layer: 2
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
+  concise: 1.1.0
+  detailed: 1.1.0
   readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
@@ -36,6 +36,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain expansion plan for PasaCowrie and RoomBoard
   (by Neutron Binary), reconstructing 13 ultra-rare, temple-carved, archaeological,
   and regional Indian board games from stone petroglyphs, temple flagstones (Ellora,
@@ -67,32 +69,42 @@ key_capabilities:
 - ellora_cave_nard_backgammon_engine
 - sectarian_gyan_chaupar_cosmic_overshoot_engine
 - procedural_stone_basalt_granite_metal_shaders
+- neutron_binary_3d_glass_look_and_feel
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - indian_heritage_board_and_war_games_platform
   - boardless_p2p_tabletop_platform
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 2
   predecessors:
   - plan_id: boardless_p2p_tabletop_platform
   - plan_id: indian_heritage_board_and_war_games_platform
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   successors: []
   emits:
     capabilities:
+    - capability_driven_privacy_and_disclaimers
     - classical_ashtapada_twin_stacking_engine
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - dadu_bohra_team_race_and_king_reset_engine
     - ellora_cave_nard_backgammon_engine
     - four_row_mahabalipuram_pallanguzhi_engine
     - kattam_vilayattu_dynamic_shift_alignment_engine
     - nakshatra_vilayattu_pentagram_star_engine
+    - neutron_binary_3d_glass_look_and_feel
     - pancha_keliya_bent_track_race_engine
     - panchi_vimana_stepped_pyramid_engine
     - procedural_stone_basalt_granite_metal_shaders
     - sectarian_gyan_chaupar_cosmic_overshoot_engine
     - solah_seedhi_37_node_war_game_engine
     - tablan_boustrophedon_race_engine
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

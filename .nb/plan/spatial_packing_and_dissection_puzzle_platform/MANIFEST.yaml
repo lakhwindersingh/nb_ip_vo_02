@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: spatial_packing_and_dissection_puzzle_platform
 plan_name: Spatial Packing & Geometric Dissection Puzzle Platform
 name: Spatial Packing & Geometric Dissection Puzzle Platform
-version: 1.0.0
+version: 1.1.0
 layer: 1
 status: planned
 plan_type: layered_domain_plan
@@ -17,6 +17,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain plan for a copyright-free spatial packing,
   polyomino/polycube, and historical geometric dissection puzzle platform featuring
   17 public-domain combinatorial and dissection puzzles (2D/3D polyominoes, pentacubes,
@@ -43,8 +45,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
+  concise: 1.1.0
+  detailed: 1.1.0
   readme: 1.0.0
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
@@ -64,23 +66,30 @@ key_capabilities:
 - ai_optimal_placement_coach_and_hint_system
 - neutron_binary_3d_glass_look_and_feel
 - siri_and_gemini_voice_placement_hints
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
   - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
     capabilities:
     - ai_optimal_placement_coach_and_hint_system
+    - capability_driven_privacy_and_disclaimers
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - historical_polygon_dissection_and_hinge_engine
     - knuth_algorithm_x_dlx_polyomino_solver
     - macmahon_edge_color_matching_validator
@@ -91,6 +100,7 @@ plan_dag:
     - progressive_100_level_packing_campaign
     - public_domain_20_puzzle_and_tool_catalog
     - siri_and_gemini_voice_placement_hints
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

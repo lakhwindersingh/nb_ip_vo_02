@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: indian_heritage_board_and_war_games_platform
 plan_name: Indian Heritage Board & War Games Platform (Varga)
 name: Indian Heritage Board & War Games Platform (Varga)
-version: 1.0.0
+version: 1.1.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
+  concise: 1.1.0
+  detailed: 1.1.0
   readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
@@ -36,6 +36,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain plan for Varga (by Neutron Binary), a
   cross-platform iOS + Android platform preserving 18+ traditional Indian board games
   and Indian war games (from Wikipedia Category:Indian_board_games and Category:Indian_war_games),
@@ -60,17 +62,23 @@ key_capabilities:
 - cowrie_race_mancala_and_karma_engine
 - minimax_alpha_beta_ai_opponent_and_10_hint_coach
 - comfy_cloud_indian_heritage_3d_assets
+- neutron_binary_3d_glass_look_and_feel
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
   - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors:
@@ -79,13 +87,17 @@ plan_dag:
   emits:
     capabilities:
     - asymmetric_tiger_goat_crow_hunt_engine
+    - capability_driven_privacy_and_disclaimers
     - chaturanga_and_ashtapada_strategy_engine
     - comfy_cloud_indian_heritage_3d_assets
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - cowrie_race_mancala_and_karma_engine
     - historical_evidence_and_rule_reconstruction_ledger
     - indian_board_and_war_games_catalog
     - indian_war_games_leap_capture_engine
     - minimax_alpha_beta_ai_opponent_and_10_hint_coach
+    - neutron_binary_3d_glass_look_and_feel
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

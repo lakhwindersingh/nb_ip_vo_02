@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: arbigent_physical_device_testing_platform
 plan_name: Arbigent Physical iOS Device AI Testing Platform
 name: Arbigent Physical iOS Device AI Testing Platform
-version: 1.0.0
+version: 1.1.0
 layer: 2
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
+  concise: 1.1.0
+  detailed: 1.1.0
   readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
@@ -36,6 +36,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain testing plan for autonomous black-box
   UI testing across physical iPhone and physical iPad hardware using Arbigent (takahirom/arbigent),
   Maestro iOS drivers, and multimodal vision LLMs (Gemini 2.0 Flash / GPT-4o). Encompasses
@@ -59,27 +61,37 @@ key_capabilities:
 - storekit_paywall_and_quota_gate_verification
 - wcag_aaa_contrast_and_dynamic_type_audit
 - automated_video_and_annotated_screen_evidence_capture
+- neutron_binary_3d_glass_look_and_feel
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - indian_heritage_board_and_war_games_platform
   - boardless_p2p_tabletop_platform
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 2
   predecessors:
   - plan_id: boardless_p2p_tabletop_platform
   - plan_id: indian_heritage_board_and_war_games_platform
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   successors: []
   emits:
     capabilities:
     - arbigent_cli_and_maestro_wda_orchestrator
     - automated_video_and_annotated_screen_evidence_capture
+    - capability_driven_privacy_and_disclaimers
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - ipad_split_view_and_tablet_scaling_test_suite
     - iphone_handheld_ergonomics_test_suite
     - multipeer_connectivity_dual_device_p2p_testing
+    - neutron_binary_3d_glass_look_and_feel
     - storekit_paywall_and_quota_gate_verification
     - vision_llm_screenshot_reasoning_loop
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     - wcag_aaa_contrast_and_dynamic_type_audit
     specs: []
 autonomous_execution:

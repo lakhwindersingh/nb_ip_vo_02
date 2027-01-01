@@ -1,7 +1,7 @@
 ---
 plan_id: ultra_rare_indian_games_platform
 name: Ultra-Rare Indian Heritage Board Games Platform (PasaCowrie Expansion)
-version: 1.0.0
+version: 1.1.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -29,10 +29,11 @@ plan_dag:
   predecessors:
   - plan_id: boardless_p2p_tabletop_platform
   - plan_id: indian_heritage_board_and_war_games_platform
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   successors: []
   emits:
-    capabilities: [classical_ashtapada_twin_stacking_engine, dadu_bohra_team_race_and_king_reset_engine, ellora_cave_nard_backgammon_engine, four_row_mahabalipuram_pallanguzhi_engine, kattam_vilayattu_dynamic_shift_alignment_engine, nakshatra_vilayattu_pentagram_star_engine, pancha_keliya_bent_track_race_engine, panchi_vimana_stepped_pyramid_engine, procedural_stone_basalt_granite_metal_shaders, sectarian_gyan_chaupar_cosmic_overshoot_engine, solah_seedhi_37_node_war_game_engine, tablan_boustrophedon_race_engine]
+    capabilities: [capability_driven_privacy_and_disclaimers, classical_ashtapada_twin_stacking_engine, comfyui_flux_radial_backdrop_asset_pipeline, dadu_bohra_team_race_and_king_reset_engine, ellora_cave_nard_backgammon_engine, four_row_mahabalipuram_pallanguzhi_engine, kattam_vilayattu_dynamic_shift_alignment_engine, nakshatra_vilayattu_pentagram_star_engine, neutron_binary_3d_glass_look_and_feel, pancha_keliya_bent_track_race_engine, panchi_vimana_stepped_pyramid_engine, procedural_stone_basalt_granite_metal_shaders, sectarian_gyan_chaupar_cosmic_overshoot_engine, solah_seedhi_37_node_war_game_engine, tablan_boustrophedon_race_engine, wcag_2_2_aaa_accessible_legal_and_game_ui]
     specs: []
 ---
 
@@ -74,3 +75,18 @@ This domain plan extends **PasaCowrie** (`indian_games_platform`) and **RoomBoar
 | **Nakshatra Vilayattu** | 1 or 2 | 5-pointed star (10 nodes) | 9 (Solo) / 4v4 (Duel) | None (Deterministic) | Straight-line peg jumping, drop-then-shift competitive duel. |
 | **Kattam Vilayattu** | 2 | $3 \times 3$ or $4 \times 4$ webbed grid | 3v3 or 4v4 | None (Deterministic) | Drop Phase followed by dynamic Shift Phase (zero draws). |
 | **Gyan Chaupar (72)** | 2–6 | $8 \times 9$ grid (72 squares) | 1 per player | 4-sided *Pasha* or D6 | Push-your-luck karmic overshoot around Sq 68 (*Vaikuntha*). |
+
+## Look & Feel v2.0.0 & Newer Game Enhancements
+- **Cross-Platform Design & ComfyUI v2.0**: Inherits `master_neutron_binary_look_and_feel_standard` (`v2.0.0`) — Light (`#F7F5F0`), Dark (`#0B0E14`), and High-Contrast AAA (`>= 7.0:1`, Material You disabled in AAA); ComfyUI `flux1-dev.safetensors` / `sd_xl_base_1.0.safetensors` (with deterministic Pillow/CoreGraphics fallback) using Uniform Asset Grammar (`45°` isometric, `62%` framing) and `#0B0E14` radial backdrop normalization.
+- **3D Frosted Glass & Gameplay UX**: `1.5s` splash, `54pt/dp` `TabBanner`, `36pt/dp` & `32pt/dp` 3D frosted-glass buttons (`3.5pt/dp` extruded lip, `2.5pt/dp` spring press), `DokusStripedCardChrome` across Discover, Play, Rules & Coach, Privacy Policy, and Disclaimers & Terms, `10`-hint cap, `5`-mistake/rule-check guard, `TimelineView`-isolated timers, difficulty-switch board re-randomization, and automatic StoreKit 2 / Play Billing v7 Pro activation.
+
+## Privacy, Disclaimers & Regulatory Compliance
+- Inherits `master_digital_compliance_privacy_disclaimers_standard` (`v1.0.0`): capability-driven legal deduction, on-device sandbox & zero telemetry (`Data Not Collected`), offline-first `DokusStripedCardChrome` legal cards, StoreKit 2 / Play Billing v7 Family Sharing terms, and automated CI legal invariant tests.
+- **Domain-Specific Warranties**: App Store Guideline 5.3 simulated heritage play (zero real-money wagering), clean-room historical & regional Indian game attribution, local P2P LAN isolation, and on-device AI coach advisory.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable alternatives for drag-only or dense-cell interactions.
+- Give interactive puzzle pieces, cells, cards, tokens, dials, and game-state changes meaningful names, values, and hints; do not rely on color alone for game state.
+- Support Dynamic Type / larger text, compact/regular devices, and Light, Dark, and High-Contrast AAA (`>= 7.0:1`) appearances without clipping action rows or instructions.
+- Size boards to available space while preserving aspect ratios and artwork; verify representative game families across Light, Dark, and increased-contrast modes.
+- Reuse existing artwork when it remains clear across themes; generate new assets only for a documented accessibility or contrast deficiency.

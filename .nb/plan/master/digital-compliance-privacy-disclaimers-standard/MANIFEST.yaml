@@ -53,7 +53,17 @@ dependencies:
 plan_dag:
   layer: 0
   predecessors: []
-  successors: []
+  successors:
+  - arbigent_physical_device_testing_platform
+  - boardless_p2p_tabletop_platform
+  - crossword_and_word_hunt_platform
+  - indian_circular_card_games_platform
+  - indian_heritage_board_and_war_games_platform
+  - logic_puzzle_deduction_platform
+  - progressive_maze_games_platform
+  - spatial_packing_and_dissection_puzzle_platform
+  - tactile_knot_and_mechanical_puzzle_platform
+  - ultra_rare_indian_games_platform
   emits:
     capabilities:
     - automated_capability_to_legal_deduction_engine

@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: progressive_maze_games_platform
 plan_name: Progressive Twist Maze Games Platform (MazeShift)
 name: Progressive Twist Maze Games Platform (MazeShift)
-version: 1.1.0
+version: 1.2.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
@@ -23,8 +23,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.1.0
-  detailed: 1.1.0
+  concise: 1.2.0
+  detailed: 1.2.0
   readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
@@ -36,6 +36,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain plan for MazeShift (by Neutron Binary),
   a copyright-safe, progressive-level 20-game maze platform for iOS and Android that
   breaks away from dot-collecting formulas with 4 distinct mechanical pillars: (1)
@@ -65,31 +67,41 @@ key_capabilities:
 - glitch_free_touch_and_tilt_input_system
 - boundary_condition_and_anti_softlock_invariants
 - haptic_spatial_audio_and_voice_intents
+- neutron_binary_3d_glass_look_and_feel
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
   - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
     capabilities:
     - boundary_condition_and_anti_softlock_invariants
+    - capability_driven_privacy_and_disclaimers
     - comfy_cloud_3d_maze_tokens_and_tiles
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - fluid_swarm_tilt_and_tactical_card_maze_engine
     - glitch_free_touch_and_tilt_input_system
     - haptic_spatial_audio_and_voice_intents
+    - neutron_binary_3d_glass_look_and_feel
     - path_building_td_tile_paint_and_arena_brawl_engine
     - progressive_campaign_and_seed_level_generator
     - sensory_stealth_and_acoustic_navigation_engine
     - shifting_geometry_and_non_euclidean_maze_engine
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

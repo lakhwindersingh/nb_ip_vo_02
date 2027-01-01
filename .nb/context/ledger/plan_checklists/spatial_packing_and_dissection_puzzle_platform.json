@@ -1,0 +1,302 @@
+{
+  "plan_id": "spatial_packing_and_dissection_puzzle_platform",
+  "plan_dir": ".nb/plan/spatial_packing_and_dissection_puzzle_platform",
+  "total_items": 42,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "public_domain_20_puzzle_and_tool_catalog",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "knuth_algorithm_x_dlx_polyomino_solver",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "polycube_3d_voxel_orientation_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "historical_polygon_dissection_and_hinge_engine",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "macmahon_edge_color_matching_validator",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "printable_svg_pdf_cutout_template_generator",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "parametric_3d_stl_fabrication_exporter",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "progressive_100_level_packing_campaign",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.key_capabilities",
+      "description": "ai_optimal_placement_coach_and_hint_system",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.key_capabilities",
+      "description": "neutron_binary_3d_glass_look_and_feel",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.key_capabilities",
+      "description": "siri_and_gemini_voice_placement_hints",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "concise.md",
+      "description": "**Public Domain Polyomino & Polycube Packings (11 Puzzles)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "Standard 12 Pentominoes (`6×10`, `5×12`, `4×15`, `3×20`), `8×8` Checkerboard Pentominoes (Dudeney Problem), One-Sided Pentominoes (18 pieces into `9×10` / `6×15`), Order 1–5 Complete Polyomino Set (21 pieces, 89 squares in `9×10` with 1 hole), 35 Free Hexominoes (210 squares into symmetrical polygons/crosses/Aztec diamonds), 3D Pentacube Box Packing (`6×5×2` & `5×4×3`), 29 Pentacubes (`5×5×5` with 20-cube hollow core or `29×5×1` slab), Conway's Cube Puzzle (perpendicular orientation staggering), Slothouber–Graatsma Puzzle (`3×3×3` unique solution), Hoffman's Packing Puzzle (27 identical `A×B×C` cuboids into `(A+B+C)^3`), and MacMahon Squares (24 4-triangle color-matched tiles with solid border).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "**Historical Public Domain Dissection Puzzles (6 Puzzles)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "Tangram (7 pieces), Stomachion / Archimedes' Square (14 pieces, 536 solutions), Dudeney's Haberdasher's Problem (1902, 4-piece hinged/loose triangle ↔ square), Sam Loyd's 5-Piece Square Dissection (1901 → cross/rectangle/right triangle), The Four T's Puzzle (45° cut T-shapes → square), and Greek Cross to Square (4-piece rotational dissection).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "**Open-Source Digital, Printable & Fabrication Tracks (3 Tracks)**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "**Exact-Cover & Solver Engine**: Knuth's Algorithm X (Dancing Links / DLX) for 2D/3D polyominoes, inspired by open-source catalogs (*Polyominoes: Puzzles & Solutions*).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "**Printable Cutout & 3D STL Exporter**: Parametric SVG/PDF templates (wood/cardboard) and watertight STL meshes (home 3D printing with tolerance kerf/clearance).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "concise.md",
+      "description": "**Progressive Interactive Campaign**: 100-level `8×8` & multi-frame progressive packing mode with rotation, flip, and hint controls (inspired by *PuzzlePave*).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "concise.md",
+      "description": "**Exact Solvers & Symmetry Deduplication**: DLX exact-cover matrix construction with dihedral (`D4`) / octahedral (`O_h`) symmetry canonicalization and Burnside/mirror filtering for one-sided vs. free sets.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "concise.md",
+      "description": "**Physical Fabrication Accuracy**: Parametric unit size (`mm`), laser kerf compensation, and 3D-print tolerance (`0.15–0.30 mm` clearance) across all SVG/PDF/STL exports.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "concise.md",
+      "description": "**Standardized 3D Look & Feel**: Inherits `master_neutron_binary_look_and_feel_standard` — Obsidian/Sapphire/Gold palette, 3D frosted-glass controls, beveled wooden/anodized tiles, and ComfyUI/procedural fallback iconography.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "concise.md",
+      "description": "Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable rotate, flip, and grid-coordinate placement alternatives for drag-only interactions.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "concise.md",
+      "description": "Give every polyomino, polycube, dissection polygon, and MacMahon edge meaningful labels, coordinates, and non-color pattern/symbol encodings (never rely on color alone).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-025",
+      "source": "concise.md",
+      "description": "Support Dynamic Type / larger text, compact/regular devices, and high-contrast light/dark modes without clipping action rows or board aspect ratios.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-026",
+      "source": "detailed.md",
+      "description": "**Brand & Scope**: Copyright-free spatial packing, polyomino/polycube, and historical dissection platform (**Neutron Binary**) for iOS (Swift 6 + SwiftUI + SceneKit/RealityKit), Android (Kotlin + Jetpack Compose + OpenGL/Filament), Web/CLI Python solver (`workplace/modules/spatial_packing_platform/`), and physical fabrication (SVG/PDF/STL).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-027",
+      "source": "detailed.md",
+      "description": "**Inherited Master Foundations**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-028",
+      "source": "detailed.md",
+      "description": "`master_neutron_binary_look_and_feel_standard`: Obsidian/Sapphire/Gold palette, 3D frosted-glass buttons, 3D beveled tiles/blocks, `1.5s` splash, `54pt/dp` tab banners.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "`master_siri_ai_app_intents_foundation` & `master_android_assistant_app_actions_foundation`: Voice-assisted piece rotation, placement hints, and puzzle selection.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-030",
+      "source": "detailed.md",
+      "description": "`master_cross_platform_voice_ui_design_system`: WCAG AA (`>= 4.5:1`) & AAA (`>= 7.0:1`), `44pt/48dp` tap targets, pattern/symbol redundancy for colorblind safety.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-031",
+      "source": "detailed.md",
+      "description": "**Mathematical Exactness**: Every polyomino/polycube puzzle validates `sum(piece_cells) == target_cells` and parity invariants before launching DLX. Dissection puzzles use exact rational/double-precision SAT (Separating Axis Theorem) + area-coverage epsilon (`< 1e-6`) to prevent false-positive overlaps or gaps.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-032",
+      "source": "detailed.md",
+      "description": "**Interactive Controls & Coaching**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-033",
+      "source": "detailed.md",
+      "description": "Tap-to-rotate (`90°` or `45°`), double-tap/button-to-flip (disabled on one-sided sets), drag-and-snap to grid or polygon vertices, and an AI **Hint** button backed by live DLX/SAT remaining-state search.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-034",
+      "source": "detailed.md",
+      "description": "**Physical Fabrication Accuracy**:",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-035",
+      "source": "detailed.md",
+      "description": "SVG/PDF exports include a `10mm` calibration scale bar, fold/cut layer separation, and piece labels; STL exports verify manifold watertightness before saving.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-036",
+      "source": "detailed.md",
+      "description": "**Combinatorial Solver Suite**: Automated `pytest` suite verifying known solution counts (e.g., `6×10` pentominoes = `2,339`, Slothouber–Graatsma = `1`, Stomachion = `536` modulo `D4`, MacMahon `4×6` border-matched solutions > `0`).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-037",
+      "source": "detailed.md",
+      "description": "**Dissection & SAT Suite**: Unit tests verifying valid target assemblies and zero-overlap tolerances for Tangram, Dudeney's Haberdasher, Sam Loyd's 5-Piece, Four T's, and Greek Cross.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-038",
+      "source": "detailed.md",
+      "description": "**Fabrication Export Gate**: Automated checks validating non-empty SVG/PDF geometry and watertight STL triangle normals/manifoldness.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-039",
+      "source": "detailed.md",
+      "description": "Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable rotate, flip, and coordinate-step placement alternatives for drag-only interactions.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-040",
+      "source": "detailed.md",
+      "description": "Give interactive puzzle pieces, cells, edges, and target silhouettes meaningful names, values, and hints; pair MacMahon edge colors with distinct geometric patterns/symbols so color is never the sole cue.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-041",
+      "source": "detailed.md",
+      "description": "Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-042",
+      "source": "detailed.md",
+      "description": "Size boards and 3D viewports to available space while preserving aspect ratios; verify representative puzzles in light, dark, and increased-contrast modes.",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 plan_id: crossword_and_word_hunt_platform
 name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
-version: 1.1.0
+version: 1.2.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -29,11 +29,12 @@ plan_dag:
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, advanced_constraint_crossword_variants_engine, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, fifteen_crossword_grid_variants_engine, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_word_hunt_and_letter_path_engine]
+    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, advanced_constraint_crossword_variants_engine, capability_driven_privacy_and_disclaimers, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, comfyui_flux_radial_backdrop_asset_pipeline, device_adaptive_ipad_iphone_layouts_and_widgets, fifteen_crossword_grid_variants_engine, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, neutron_binary_3d_glass_look_and_feel, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_word_hunt_and_letter_path_engine, wcag_2_2_aaa_accessible_legal_and_game_ui]
     specs: []
 ---
 
@@ -144,3 +145,20 @@ Pro gating is enforced by the existing entitlement service and must be tested fo
 ## 9. Verification & Gatekeeping Plan
 - **Unit, Memory & Invariant Tests**: `swift test` verifies the 30-entry catalog and current entitlement counts; for each new crossword test deterministic seed/stage output, valid clues, solvable/unique authored solutions, bounds-safe input, rejection of wrong submissions, and exactly-once completion. Specifically test shared rebus token crossings, extraction bounds/final meta answer, bridge equality and isolated twin undo, word-square row/column equality, and each chain transformation including invalid neighbors.
 - **UI & Simulator Verification**: Build and run on iPhone + 13-inch iPad simulators; verify five new game routes, stage/topic/difficulty regeneration, accessible cell/token and clue labels, ≥48 pt controls, compact and split layouts, light/dark contrast, Pro gating, and completion result callbacks. Rebuild and reload LexiconForge after implementation.
+
+## Look & Feel v2.0.0, ComfyUI Normalization & Gameplay Enhancements
+- **Color Mode Parity**: Light (`#F7F5F0` / `#FFFFFF` / `#0F4C81` / `#D97706`), Dark (`#0B0E14` / `#151A24` / `#38BDF8` / `#FBBF24`), and High-Contrast AAA (`#FFFFFF` / `#000000`, `>= 7.0:1`, Material You dynamic color disabled in AAA).
+- **ComfyUI Asset Grammar & Backdrop Normalization**: Generates Light/Dark banners, adaptive icons, and per-game/in-game sprites via Comfy Cloud (`flux1-dev.safetensors`) or local ComfyUI (`sd_xl_base_1.0.safetensors`) with deterministic Pillow/CoreGraphics fallback, locked `45°` isometric `62%` framing, and `#0B0E14` radial backdrop normalization.
+- **3D Surfaces & Gameplay Guards**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle, and `36–38pt/dp` Keypad 3D frosted-glass buttons (`3.5pt/dp` lip, `2.5pt/dp` spring press); `Dokus3DBoardModifier` / `Dokus3DTileModifier`; `DokusStripedCardChrome` across all list, rules, and legal views; `10`-hint per-game cap; `5`-mistake / illegal-move loss guard; `TimelineView`-isolated timers; level/difficulty-switch re-randomization; and automatic StoreKit 2 / Play Billing v7 Pro activation.
+
+## Privacy, Legal Disclaimers & Regulatory Compliance
+- **Capability-Driven Deduction (`master_digital_compliance_privacy_disclaimers_standard`)**: Translates registered hardware, network, monetization, and gameplay capabilities into offline-first native Privacy Policy, Disclaimers & Terms (EULA), App Store / Google Play Nutrition Labels (`Data Not Collected`), System Permission manifests, and Accessibility Statements rendered in `DokusStripedCardChrome`.
+- **Domain Compliance Scope**: Clean-room public-domain/original wordlists (zero trademarked puzzle brand claims), mathematical solvability & anti-softlock warranty, on-device AI hint advisory, and sensory/haptic comfort toggles.
+- **CI Legal Invariant Gate**: Automated unit tests verify 100% capability-to-legal coverage, clean-room public-domain compliance, and zero forbidden trademark or ungrounded telemetry claims.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable alternatives for drag-only or dense-cell interactions.
+- Give interactive puzzle pieces, cells, cards, tokens, dials, and game-state changes meaningful names, values, and hints; do not rely on color alone for game state.
+- Support Dynamic Type / larger text, compact/regular devices, and Light, Dark, and High-Contrast AAA (`>= 7.0:1`) appearances without clipping action rows or instructions.
+- Size boards to available space while preserving aspect ratios and artwork; verify representative game families across Light, Dark, and increased-contrast modes.
+- Reuse existing artwork when it remains clear across themes; generate new assets only for a documented accessibility or contrast deficiency.

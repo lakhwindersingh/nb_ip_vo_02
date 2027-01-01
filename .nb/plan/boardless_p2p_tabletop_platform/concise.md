@@ -1,7 +1,7 @@
 ---
 plan_id: boardless_p2p_tabletop_platform
 name: Boardless P2P Tabletop Platform (RoomBoard)
-version: 1.3.0
+version: 1.4.0
 maturity:
   stage: SPECIFICATION
   implementation_status: in_progress
@@ -29,11 +29,12 @@ plan_dag:
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: [arbigent_physical_device_testing_platform, ultra_rare_indian_games_platform]
   emits:
-    capabilities: [comfy_cloud_3d_tabletop_assets, deterministic_ai_opponent_and_pass_play, near_p2p_room_discovery_and_sync, p2p_local_network_privacy_and_disclaimers, public_domain_22_game_turn_engine, structured_rules_and_strategy_coach, virtual_board_multi_device_topology]
+    capabilities: [capability_driven_privacy_and_disclaimers, comfy_cloud_3d_tabletop_assets, comfyui_flux_radial_backdrop_asset_pipeline, deterministic_ai_opponent_and_pass_play, near_p2p_room_discovery_and_sync, neutron_binary_3d_glass_look_and_feel, p2p_local_network_privacy_and_disclaimers, public_domain_22_game_turn_engine, structured_rules_and_strategy_coach, virtual_board_multi_device_topology, wcag_2_2_aaa_accessible_legal_and_game_ui]
     specs: []
 ---
 
@@ -81,3 +82,11 @@ Deliver **RoomBoard** (by **Neutron Binary**), a zero-server, near-field peer-to
 - Support larger text, compact/regular devices, and high-contrast appearances; keep action groups visible and navigable without clipping.
 - Fit board geometry to available space without distorting assets; verify representative games in light, dark, and increased-contrast modes.
 - Reuse existing tabletop textures and tokens when they meet clarity needs; generate replacements only for a documented deficiency.
+
+## Look & Feel v2.0.0 & Newer Game Enhancements
+- **Cross-Platform Design & ComfyUI v2.0**: Inherits `master_neutron_binary_look_and_feel_standard` (`v2.0.0`) — Light (`#F7F5F0`), Dark (`#0B0E14`), and High-Contrast AAA (`>= 7.0:1`, Material You disabled in AAA); ComfyUI `flux1-dev.safetensors` / `sd_xl_base_1.0.safetensors` (with deterministic Pillow/CoreGraphics fallback) using Uniform Asset Grammar (`45°` isometric, `62%` framing) and `#0B0E14` radial backdrop normalization.
+- **3D Frosted Glass & Gameplay UX**: `1.5s` splash, `54pt/dp` `TabBanner`, `36pt/dp` & `32pt/dp` 3D frosted-glass buttons (`3.5pt/dp` extruded lip, `2.5pt/dp` spring press), `DokusStripedCardChrome` across Discover, Play, Rules & Coach, Privacy Policy, and Disclaimers & Terms, `10`-hint cap, `5`-mistake/rule-check guard, `TimelineView`-isolated timers, difficulty-switch board re-randomization, and automatic StoreKit 2 / Play Billing v7 Pro activation.
+
+## Privacy, Disclaimers & Regulatory Compliance
+- Inherits `master_digital_compliance_privacy_disclaimers_standard` (`v1.0.0`): capability-driven legal deduction, on-device sandbox & zero telemetry (`Data Not Collected`), offline-first `DokusStripedCardChrome` legal cards, StoreKit 2 / Play Billing v7 Family Sharing terms, and automated CI legal invariant tests.
+- **Domain-Specific Warranties**: Ephemeral RAM-only AR/camera spatial plane detection (`NSCameraUsageDescription`, zero frame storage), zero-server local P2P mesh (`NSLocalNetworkUsageDescription`, `NSBluetoothAlwaysUsageDescription`), App Store Guideline 5.3 simulated tabletop play (zero real-money wagering), and clean-room heritage rules.

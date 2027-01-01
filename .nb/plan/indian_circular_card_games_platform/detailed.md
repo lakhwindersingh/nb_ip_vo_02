@@ -1,7 +1,7 @@
 ---
 plan_id: indian_circular_card_games_platform
 name: Indian Card Games Platform (Chakra)
-version: 1.2.0
+version: 1.3.0
 maturity:
   stage: IMPLEMENTATION_READY
   implementation_status: production_runtime
@@ -28,11 +28,12 @@ plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [court_piece_mendikot_trick_engines, dashabatar_10_suit_avatar_tas_engine, day_night_and_time_of_day_lead_resolver, dual_pip_ranking_ekka_daheli_validator, hukm_commanding_card_ai_opponent, indian_circular_card_catalog_and_variants, modern_indian_card_game_variants, mughal_8_suit_ganjifa_trick_engine, odishan_ganjapa_12_to_24_suit_engine, paplu_rummy_meld_validator, standard_deck_shared_card_visuals, teen_patti_hand_rank_engine]
+    capabilities: [capability_driven_privacy_and_disclaimers, comfyui_flux_radial_backdrop_asset_pipeline, court_piece_mendikot_trick_engines, dashabatar_10_suit_avatar_tas_engine, day_night_and_time_of_day_lead_resolver, dual_pip_ranking_ekka_daheli_validator, hukm_commanding_card_ai_opponent, indian_circular_card_catalog_and_variants, modern_indian_card_game_variants, mughal_8_suit_ganjifa_trick_engine, neutron_binary_3d_glass_look_and_feel, odishan_ganjapa_12_to_24_suit_engine, paplu_rummy_meld_validator, standard_deck_shared_card_visuals, teen_patti_hand_rank_engine, wcag_2_2_aaa_accessible_legal_and_game_ui]
     specs: []
 ---
 
@@ -83,3 +84,20 @@ The four additions are local practice games against computer opponents. Teen Pat
 - `swift test --package-path workplace/modules/indian_card_games_platform` covers the 20-entry unique catalog, seeded deals, 52/106-card deck sizes, follow-suit/trump winners, Court Piece and Mendikot scoring, Teen Patti category/tie ordering, and Paplu valid/invalid declarations and discard exclusion.
 - Build `ChakraApp` for iOS Simulator, launch representative new games, and inspect compact/regular layouts and light/dark appearance where the simulator is available.
 - Validate all four source links are exposed by the catalog guides, asset references resolve, and `git diff --check` passes.
+
+## Look & Feel v2.0.0, ComfyUI Normalization & Gameplay Enhancements
+- **Color Mode Parity**: Light (`#F7F5F0` / `#FFFFFF` / `#0F4C81` / `#D97706`), Dark (`#0B0E14` / `#151A24` / `#38BDF8` / `#FBBF24`), and High-Contrast AAA (`#FFFFFF` / `#000000`, `>= 7.0:1`, Material You dynamic color disabled in AAA).
+- **ComfyUI Asset Grammar & Backdrop Normalization**: Generates Light/Dark banners, adaptive icons, and per-game/in-game sprites via Comfy Cloud (`flux1-dev.safetensors`) or local ComfyUI (`sd_xl_base_1.0.safetensors`) with deterministic Pillow/CoreGraphics fallback, locked `45°` isometric `62%` framing, and `#0B0E14` radial backdrop normalization.
+- **3D Surfaces & Gameplay Guards**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle, and `36–38pt/dp` Keypad 3D frosted-glass buttons (`3.5pt/dp` lip, `2.5pt/dp` spring press); `Dokus3DBoardModifier` / `Dokus3DTileModifier`; `DokusStripedCardChrome` across all list, rules, and legal views; `10`-hint per-game cap; `5`-mistake / illegal-move loss guard; `TimelineView`-isolated timers; level/difficulty-switch re-randomization; and automatic StoreKit 2 / Play Billing v7 Pro activation.
+
+## Privacy, Legal Disclaimers & Regulatory Compliance
+- **Capability-Driven Deduction (`master_digital_compliance_privacy_disclaimers_standard`)**: Translates registered hardware, network, monetization, and gameplay capabilities into offline-first native Privacy Policy, Disclaimers & Terms (EULA), App Store / Google Play Nutrition Labels (`Data Not Collected`), System Permission manifests, and Accessibility Statements rendered in `DokusStripedCardChrome`.
+- **Domain Compliance Scope**: App Store Guideline 5.3 simulated card play (zero real-money gambling, wagers, or cashouts; virtual chips have zero cash value), clean-room cultural heritage attribution (Ganjifa/traditional decks), and on-device AI coaching advisory.
+- **CI Legal Invariant Gate**: Automated unit tests verify 100% capability-to-legal coverage, clean-room public-domain compliance, and zero forbidden trademark or ungrounded telemetry claims.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable alternatives for drag-only or dense-cell interactions.
+- Give interactive puzzle pieces, cells, cards, tokens, dials, and game-state changes meaningful names, values, and hints; do not rely on color alone for game state.
+- Support Dynamic Type / larger text, compact/regular devices, and Light, Dark, and High-Contrast AAA (`>= 7.0:1`) appearances without clipping action rows or instructions.
+- Size boards to available space while preserving aspect ratios and artwork; verify representative game families across Light, Dark, and increased-contrast modes.
+- Reuse existing artwork when it remains clear across themes; generate new assets only for a documented accessibility or contrast deficiency.

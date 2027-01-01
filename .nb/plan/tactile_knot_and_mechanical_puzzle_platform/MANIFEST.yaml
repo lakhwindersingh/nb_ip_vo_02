@@ -2,7 +2,7 @@ schema_version: '3.0'
 plan_id: tactile_knot_and_mechanical_puzzle_platform
 plan_name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
 name: Tactile Knot, Tower & Mechanical Puzzle Platform (Knotas)
-version: 1.1.0
+version: 1.2.0
 layer: 1
 status: planned
 plan_type: layered_domain_plan
@@ -17,6 +17,8 @@ external_foundation_references:
   source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
   source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain plan for Knotas (by Neutron Binary), a
   cross-platform iOS + Android interactive tactile, knot-untangling, recursive tower,
   sliding-block, state-transfer, and mechanical puzzle platform featuring 20 distinct
@@ -42,8 +44,8 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.1.0
-  detailed: 1.1.0
+  concise: 1.2.0
+  detailed: 1.2.0
   readme: 1.0.0
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
@@ -63,23 +65,30 @@ key_capabilities:
 - neutron_binary_3d_glass_look_and_feel
 - storekit2_and_play_billing_auto_activation
 - siri_and_gemini_voice_move_hints
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
   - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
     capabilities:
     - ai_optimal_move_coach_and_10_hint_cap
+    - capability_driven_privacy_and_disclaimers
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - five_mistake_or_par_loss_evaluator
     - gf2_lights_out_and_coupled_gear_solvers
     - guaranteed_solvable_seeded_scrambler
@@ -90,6 +99,7 @@ plan_dag:
     - sliding_block_and_tube_sort_validators
     - storekit2_and_play_billing_auto_activation
     - tactile_20_game_taxonomy_catalog
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

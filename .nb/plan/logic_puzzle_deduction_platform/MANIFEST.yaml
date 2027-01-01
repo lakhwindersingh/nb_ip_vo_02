@@ -2,23 +2,27 @@ schema_version: '3.0'
 plan_id: logic_puzzle_deduction_platform
 plan_name: No-Guessing Logic Puzzle Discovery, Rules & AI-Guided Gameplay Platform
 name: No-Guessing Logic Puzzle Discovery, Rules & AI-Guided Gameplay Platform
-version: 1.2.0
+version: 1.3.0
 layer: 1
 status: SPECIFICATION
 plan_type: layered_domain_plan
 capability_rating: Domain
 file_versions:
-  concise: 1.2.0
-  detailed: 1.2.0
+  concise: 1.3.0
+  detailed: 1.3.0
   readme: 1.0.0
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
 - plan_id: master_siri_ai_app_intents_foundation
-  source: /Users/lakhwinder/PycharmProjects/nb_ip_vo_1/.nb/plan/master/siri-ai-app-intents-foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
 - plan_id: master_android_assistant_app_actions_foundation
-  source: /Users/lakhwinder/PycharmProjects/nb_ip_vo_1/.nb/plan/master/android-assistant-app-actions-foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
 - plan_id: master_cross_platform_voice_ui_design_system
-  source: /Users/lakhwinder/PycharmProjects/nb_ip_vo_1/.nb/plan/master/cross-platform-voice-ui-design-system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+- plan_id: master_digital_compliance_privacy_disclaimers_standard
+  source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
 description: 'Percipience-compatible domain plan for an AI-enhanced, voice-first no-guessing
   logic puzzle discovery, rule documentation, AI-guided tutorial, and interactive
   deduction platform covering Sudoku cousins, visual/loop logic grids, Sudoku variants,
@@ -53,28 +57,39 @@ key_capabilities:
 - cross_platform_voice_ui_design_tokens
 - high_contrast_accessible_grid_ui
 - privacy_first_on_device_redaction_and_entitlements
+- neutron_binary_3d_glass_look_and_feel
+- comfyui_flux_radial_backdrop_asset_pipeline
+- capability_driven_privacy_and_disclaimers
+- wcag_2_2_aaa_accessible_legal_and_game_ui
 dependencies:
   requires:
+  - master_neutron_binary_look_and_feel_standard
   - master_siri_ai_app_intents_foundation
   - master_android_assistant_app_actions_foundation
   - master_cross_platform_voice_ui_design_system
+  - master_digital_compliance_privacy_disclaimers_standard
 plan_dag:
   layer: 1
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
+  - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
     capabilities:
     - ai_guided_tutorial_and_gameplay_coach
     - android_gemini_appfunctions_puzzle_substrate
+    - capability_driven_privacy_and_disclaimers
+    - comfyui_flux_radial_backdrop_asset_pipeline
     - cross_app_daily_routine_chaining
     - cross_platform_voice_ui_design_tokens
     - daily_routine_and_indie_tracker
     - game_rules_and_instructions_documentation
     - high_contrast_accessible_grid_ui
     - multi_turn_voice_preference_disambiguation
+    - neutron_binary_3d_glass_look_and_feel
     - number_grid_deduction_validators
     - online_portal_directory_adapter
     - onscreen_ocr_puzzle_grid_ingestion
@@ -85,6 +100,7 @@ plan_dag:
     - siri_appintent_puzzle_substrate
     - sudoku_variant_constraint_engine
     - visual_loop_logic_validators
+    - wcag_2_2_aaa_accessible_legal_and_game_ui
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

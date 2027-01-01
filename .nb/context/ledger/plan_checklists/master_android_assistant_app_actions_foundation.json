@@ -1,0 +1,176 @@
+{
+  "plan_id": "master_android_assistant_app_actions_foundation",
+  "plan_dir": ".nb/plan/master/android-assistant-app-actions-foundation",
+  "total_items": 24,
+  "completed_items": 0,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "Android App Actions (shortcuts.xml) & Gemini App Functions (androidx.appfunctions) Substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "Onscreen Awareness, Share Sheet & ML Kit Text Recognition v2 OCR Pipeline",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "Multi-Turn Voice Dialog, Disambiguation & Silent Bluetooth Audio Policy",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "Cross-App Chaining Adapter (Google Calendar, Google Tasks, Android Auto, Health Connect)",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "Encrypted Room + SQLCipher Local Persistence & Delta Sync Substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "Google Play Billing Library v7 Monetization & Entitlement Kit",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.emits",
+      "description": "android_app_actions_gemini_app_functions_substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.emits",
+      "description": "cross_app_chaining_adapter",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-009",
+      "source": "manifest.emits",
+      "description": "encrypted_room_sqlcipher_local_persistence_delta_sync_substrate",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-010",
+      "source": "manifest.emits",
+      "description": "google_play_billing_library_v7_monetization_entitlement_kit",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-011",
+      "source": "manifest.emits",
+      "description": "multi_turn_voice_dialog_disambiguation_silent_bluetooth_audio_policy",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-012",
+      "source": "manifest.emits",
+      "description": "onscreen_awareness_share_sheet_ml_kit_text_recognition_v2_ocr_pipeline",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "**App Actions & Gemini App Functions**: `shortcuts.xml` Built-in Intents + `@AppFunction` declarations for background voice execution without forcing full app launch.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "**ML Kit OCR & Share/Screen Context**: On-device `ML Kit Text Recognition v2` + `Intent.ACTION_SEND` / `AssistContent` pipeline.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "**Multi-Turn Dialog & Bluetooth Audio Policy**: Slot-filling prompts + `AudioManager` Bluetooth A2DP/HFP route detection for quiet/chime confirmations vs. expressive `TextToSpeech` readbacks.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "**Cross-App Chaining**: Google Calendar (`CalendarContract`), Google Tasks / Keep / Reminders export, `HealthConnectClient`, `FusedLocationProviderClient`, and `androidx.car.app` (Android Auto).",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "**Encrypted Persistence & Play Billing v7**: `Room` + `SQLCipher` local database and unified Freemium / IAP / Subscription entitlement verification.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-018",
+      "source": "detailed.md",
+      "description": "**`AssistantActionsCore`**: `VoiceActionHandler` executing `@AppFunction` and `shortcuts.xml` intents off the main thread with `invocationId` + SHA-256 `idempotencyDigest`; Bluetooth A2DP/SCO/BLE headset silent vs. expressive TTS policy.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-019",
+      "source": "detailed.md",
+      "description": "**`OnDeviceOCRPipeline`**: `ML Kit Text Recognition v2` 100% on-device (<= 450ms, <= 140 MB RAM) accepting `CameraX`, gallery, and `ACTION_SEND` Share Sheet inputs.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-020",
+      "source": "detailed.md",
+      "description": "**`PrivacyAndBillingKit`**: Runtime permission preflight, PII redaction, and `PlayBillingEntitlementService`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-021",
+      "source": "detailed.md",
+      "description": "**Phase 1**: `:android-assistant-kit` Gradle module, `VoiceActionHandler`, `InvocationDeduplicator`, `shortcuts.xml` / `@AppFunction`.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-022",
+      "source": "detailed.md",
+      "description": "**Phase 2**: `OnDeviceOCRPipeline` (`CameraX` + `ML Kit v2`), `ACTION_SEND` receiver, Bluetooth audio router.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-023",
+      "source": "detailed.md",
+      "description": "**Phase 3**: `CalendarContract`, Google Tasks, `HealthConnectClient`, `FusedLocationProviderClient`, `androidx.car.app`, `Glance` widgets.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-024",
+      "source": "detailed.md",
+      "description": "**Phase 4**: `Room` + `SQLCipher`, `PlayBillingEntitlementService`, `JUnit 5` + `Roborazzi` suite.",
+      "completed": false,
+      "evidence": null
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 plan_id: crossword_and_word_hunt_platform
 name: Copyright-Safe Crossword & Word-Hunt Platform (LexiconForge)
-version: 1.1.0
+version: 1.2.0
 maturity:
   stage: SPECIFICATION
   implementation_status: planned
@@ -29,11 +29,12 @@ plan_dag:
   predecessors:
   - plan_id: master_android_assistant_app_actions_foundation
   - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_digital_compliance_privacy_disclaimers_standard
   - plan_id: master_neutron_binary_look_and_feel_standard
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, advanced_constraint_crossword_variants_engine, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, device_adaptive_ipad_iphone_layouts_and_widgets, fifteen_crossword_grid_variants_engine, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_word_hunt_and_letter_path_engine]
+    capabilities: [ada_wcag_22_aa_senior_friendly_assets_and_assistive_controls, advanced_constraint_crossword_variants_engine, capability_driven_privacy_and_disclaimers, clean_room_public_domain_lexicon_and_clue_engine, comfy_cloud_minimalist_editorial_boards_and_tiles, comfyui_flux_radial_backdrop_asset_pipeline, device_adaptive_ipad_iphone_layouts_and_widgets, fifteen_crossword_grid_variants_engine, free_and_pro_storekit_tier_entitlements, haptics_accessibility_and_voice_intents, memory_mapped_trie_performance_and_boundary_invariants, neutron_binary_3d_glass_look_and_feel, on_device_apple_ai_nl_and_foundation_models_coaching, spring_and_canvas_animated_interactions, ten_word_hunt_and_letter_path_engine, wcag_2_2_aaa_accessible_legal_and_game_ui]
     specs: []
 ---
 
@@ -89,3 +90,18 @@ Deliver **LexiconForge** (by **Neutron Binary**), a 30-game crossword, word-hunt
 - **Device-Adaptive Boards & Widgets**: iPhone vertical grid + sticky clue ribbon + custom zero-autocorrect keyboard; 13-inch iPad balanced 2-column `Grid + Clue Drawer`; `WidgetKit` (`LexiconDailyWidget`) in Small/Medium/Large families.
 - **Memory, Performance & Boundary Invariants**: Memory-mapped `.mappedIfSafe` lexicon (`< 4 MB` trie, `< 55 MB` RSS), O(1) prefix-pruned DFS, duplicate-letter multiset bag validation in `EchoWord`, 1–26 cipher bijection enforcement, diagramless Undo/island guards, and bounded deterministic solvers for the five added crossword constraints.
 - **Implicit On-Device Apple AI**: `NaturalLanguage` (`NLLagger` / `NLEmbedding`) semantic theme grouping & non-spoiler synonym nudges, `#if canImport(FoundationModels)` on-device cryptic hint phrasing (with deterministic offline fallback), and `AppIntents` + `CoreSpotlight` deep-linking.
+
+## Look & Feel v2.0.0 & Newer Game Enhancements
+- **Cross-Platform Design & ComfyUI v2.0**: Inherits `master_neutron_binary_look_and_feel_standard` (`v2.0.0`) — Light (`#F7F5F0`), Dark (`#0B0E14`), and High-Contrast AAA (`>= 7.0:1`, Material You disabled in AAA); ComfyUI `flux1-dev.safetensors` / `sd_xl_base_1.0.safetensors` (with deterministic Pillow/CoreGraphics fallback) using Uniform Asset Grammar (`45°` isometric, `62%` framing) and `#0B0E14` radial backdrop normalization.
+- **3D Frosted Glass & Gameplay UX**: `1.5s` splash, `54pt/dp` `TabBanner`, `36pt/dp` & `32pt/dp` 3D frosted-glass buttons (`3.5pt/dp` extruded lip, `2.5pt/dp` spring press), `DokusStripedCardChrome` across Discover, Play, Rules & Coach, Privacy Policy, and Disclaimers & Terms, `10`-hint cap, `5`-mistake/rule-check guard, `TimelineView`-isolated timers, difficulty-switch board re-randomization, and automatic StoreKit 2 / Play Billing v7 Pro activation.
+
+## Privacy, Disclaimers & Regulatory Compliance
+- Inherits `master_digital_compliance_privacy_disclaimers_standard` (`v1.0.0`): capability-driven legal deduction, on-device sandbox & zero telemetry (`Data Not Collected`), offline-first `DokusStripedCardChrome` legal cards, StoreKit 2 / Play Billing v7 Family Sharing terms, and automated CI legal invariant tests.
+- **Domain-Specific Warranties**: Clean-room public-domain/original wordlists (zero trademarked puzzle brand claims), mathematical solvability & anti-softlock warranty, on-device AI hint advisory, and sensory/haptic comfort toggles.
+
+## Accessibility, Responsive Layout & Appearance Gate
+- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable alternatives for drag-only or dense-cell interactions.
+- Give interactive puzzle pieces, cells, cards, tokens, dials, and game-state changes meaningful names, values, and hints; do not rely on color alone for game state.
+- Support Dynamic Type / larger text, compact/regular devices, and Light, Dark, and High-Contrast AAA (`>= 7.0:1`) appearances without clipping action rows or instructions.
+- Size boards to available space while preserving aspect ratios and artwork; verify representative game families across Light, Dark, and increased-contrast modes.
+- Reuse existing artwork when it remains clear across themes; generate new assets only for a documented accessibility or contrast deficiency.

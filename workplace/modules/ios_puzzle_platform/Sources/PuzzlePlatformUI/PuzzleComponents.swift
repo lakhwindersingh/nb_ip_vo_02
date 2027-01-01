@@ -1,6 +1,26 @@
 import SwiftUI
 import PuzzlePlatformKit
 
+private struct PlayableDifficultySelectionKey: EnvironmentKey {
+    static let defaultValue: Binding<DifficultyLevel>? = nil
+}
+
+private struct PlayablePuzzleDescriptionKey: EnvironmentKey {
+    static let defaultValue: String? = nil
+}
+
+extension EnvironmentValues {
+    var playableDifficultySelection: Binding<DifficultyLevel>? {
+        get { self[PlayableDifficultySelectionKey.self] }
+        set { self[PlayableDifficultySelectionKey.self] = newValue }
+    }
+
+    var playablePuzzleDescription: String? {
+        get { self[PlayablePuzzleDescriptionKey.self] }
+        set { self[PlayablePuzzleDescriptionKey.self] = newValue }
+    }
+}
+
 public struct PaceDifficultyBadge: View {
     public let pace: GridSizePace
 
@@ -29,6 +49,8 @@ public struct PaceDifficultyBadge: View {
 
 public struct LiveSolveTimerCard: View {
     public let puzzleName: String
+    @Environment(\.playableDifficultySelection) private var difficultySelection
+    @Environment(\.playablePuzzleDescription) private var puzzleDescription
     private let startDate: Date?
     private let staticSeconds: Int?
     private let isPaused: Bool
@@ -63,55 +85,79 @@ public struct LiveSolveTimerCard: View {
     }
 
     public var body: some View {
-        HStack {
-            if showsPuzzleInfo {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(puzzleName).font(.subheadline.weight(.semibold))
-                    Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                if let difficultySelection {
+                    Menu {
+                        Picker("Difficulty", selection: difficultySelection) {
+                            ForEach(DifficultyLevel.allCases) { difficulty in
+                                Text(difficulty.displayName).tag(difficulty)
+                            }
+                        }
+                    } label: {
+                        Label(difficultySelection.wrappedValue.displayName, systemImage: "slider.horizontal.3")
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 5)
+                            .background(PuzzleDesignTokens.accentBrandLight.opacity(0.10), in: Capsule())
+                    }
+                    .accessibilityLabel("Difficulty level, \(difficultySelection.wrappedValue.displayName)")
+                } else if showsPuzzleInfo {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(puzzleName).font(.subheadline.weight(.semibold))
+                        Text("No-Guessing Mode").font(.caption2).foregroundStyle(.secondary)
+                    }
                 }
-            }
-            Spacer(minLength: 0)
-            if let mistakes {
-                HStack(spacing: 4) {
-                    Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                    Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
+                Spacer(minLength: 0)
+                if let mistakes {
+                    HStack(spacing: 4) {
+                        Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                        Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
+                    }
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PuzzleDesignTokens.accentGold : .secondary))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 4)
+                    .background((mistakes >= maxMistakes ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
+                    .clipShape(Capsule())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
                 }
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PuzzleDesignTokens.accentGold : .secondary))
-                .padding(.horizontal, 7)
-                .padding(.vertical, 4)
-                .background((mistakes >= maxMistakes ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
-                .clipShape(Capsule())
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
-            }
-            if let hintsRemaining {
-                HStack(spacing: 4) {
-                    Image(systemName: "lightbulb.fill")
-                    Text("\(max(0, min(hintsRemaining, maxHints)))/\(max(0, maxHints))").monospacedDigit()
+                if let hintsRemaining {
+                    HStack(spacing: 4) {
+                        Image(systemName: "lightbulb.fill")
+                        Text("\(max(0, min(hintsRemaining, maxHints)))/\(max(0, maxHints))").monospacedDigit()
+                    }
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(hintsRemaining <= 0 ? .red : PuzzleDesignTokens.accentBrandLight)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 4)
+                    .background((hintsRemaining <= 0 ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
+                    .clipShape(Capsule())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Hints remaining \(max(0, min(hintsRemaining, maxHints))) of \(max(0, maxHints))")
                 }
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(hintsRemaining <= 0 ? .red : PuzzleDesignTokens.accentBrandLight)
-                .padding(.horizontal, 7)
-                .padding(.vertical, 4)
-                .background((hintsRemaining <= 0 ? Color.red : PuzzleDesignTokens.accentBrandLight).opacity(0.08))
-                .clipShape(Capsule())
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Hints remaining \(max(0, min(hintsRemaining, maxHints))) of \(max(0, maxHints))")
-            }
-            if isPaused || startDate == nil {
-                Text(Self.format(staticSeconds ?? 0))
-                    .font(.callout.monospacedDigit().weight(.bold))
-            } else if let startDate {
-                TimelineView(.periodic(from: startDate, by: 1)) { context in
-                    let secs = max(0, Int(context.date.timeIntervalSince(startDate)))
-                    Text(Self.format(secs))
+                if isPaused || startDate == nil {
+                    Text(Self.format(staticSeconds ?? 0))
                         .font(.callout.monospacedDigit().weight(.bold))
+                } else if let startDate {
+                    TimelineView(.periodic(from: startDate, by: 1)) { context in
+                        let secs = max(0, Int(context.date.timeIntervalSince(startDate)))
+                        Text(Self.format(secs))
+                            .font(.callout.monospacedDigit().weight(.bold))
+                    }
                 }
+            }
+            if let puzzleDescription, !puzzleDescription.isEmpty {
+                Text(puzzleDescription)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .accessibilityLabel(puzzleDescription)
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.vertical, 7)
         .background(Color.secondary.opacity(0.14))
         .clipShape(RoundedRectangle(cornerRadius: PuzzleDesignTokens.cardCornerRadius))
     }

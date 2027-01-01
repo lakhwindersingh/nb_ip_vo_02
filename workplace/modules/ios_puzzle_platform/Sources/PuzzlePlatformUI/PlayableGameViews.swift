@@ -24,37 +24,7 @@ public struct PlayableGameHostView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(entry.description)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-
-                HStack(spacing: 8) {
-                    Text("Level")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer(minLength: 8)
-                    Picker("Difficulty", selection: $level) {
-                        ForEach(DifficultyLevel.allCases) { lvl in
-                            Text(lvl.displayName).tag(lvl)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .labelsHidden()
-                    .accessibilityLabel("Difficulty level")
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(maxWidth: 680)
-            .background(PuzzleDesignTokens.accentBrandLight.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.primary.opacity(0.12), lineWidth: 1))
-            .padding(.horizontal, 10)
-            .onChange(of: level) { _, _ in
-                startNewPuzzle()
-            }
-
+        VStack(spacing: 0) {
             Group {
                 if entry.id == "nonograms" {
                     NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level, seed: puzzleSeed)) { won, secs in
@@ -90,6 +60,11 @@ public struct PlayableGameHostView: View {
                     Text("Unsupported puzzle: \(entry.name)")
                 }
             }
+        }
+        .environment(\.playableDifficultySelection, $level)
+        .environment(\.playablePuzzleDescription, entry.description)
+        .onChange(of: level) { _, _ in
+            startNewPuzzle()
         }
         .navigationTitle(entry.name)
         #if os(iOS)

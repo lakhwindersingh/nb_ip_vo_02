@@ -1,14 +1,14 @@
 schema_version: '3.0'
 plan_id: master_siri_ai_app_intents_foundation
-plan_name: iOS 26/27 Siri AI & App Intents Shared Foundation
-version: 1.0.0
+plan_name: iOS App Intents & User-Shared Context Foundation
+version: 1.1.0
 layer: master
 status: active
 owner: percipience-ios-architecture
 maturity:
   stage: IMPLEMENTATION_READY
-  implementation_status: planned
-  test_coverage: 95
+  implementation_status: implemented
+  test_coverage: 28.42
   production_ready: false
 semantic_parity:
   composite_score: 0.985
@@ -21,9 +21,27 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 5c1c2c596dd967580708e26a6f891b6d1f5e4e33de45ccccbbf3e6269fd8e381
+    line_count: 55
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: eff76ff981b95db5bdac699b9eb14f0d9a2fb330d87a9c6ca3bc79bc5c4fde7d
+    line_count: 73
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 53d19492fcc9733aecdbfd0d7854ef8e5f7aaab90808053958601558cfa72694
+    line_count: 14
+    primary_purpose: Readme documentation
 dependencies:
   requires: []
   enables:
@@ -43,12 +61,12 @@ plan_dag:
   emits:
     capabilities:
     - appintent_appentity_protocol_substrate
-    - cross_app_chaining_adapter
     - multi_turn_conversational_follow_up_disambiguation_engine
-    - onscreen_awareness_visual_context_extraction_pipeline
     - privacy_first_on_device_entity_redaction_permission_governance
-    - silent_airpods_expressive_voice_response_synthesizer
-    - storekit_2_monetization_entitlement_subscription_kit
+    - user_authorized_eventkit_reminder_bridge_and_transferable_import_models
+    - user_requested_audio_response_policy
+    - user_shared_context_on_device_vision_ocr_pipeline
+    - verified_storekit_2_entitlement_subscription_kit
     specs:
     - .nb/context/contracts/incremental_plan_and_code_contract.yaml
     - .nb/context/contracts/siri_foundation_kit_contract.yaml
@@ -61,13 +79,13 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- AppIntent & AppEntity Protocol Substrate (iOS 26/27 Siri AI)
-- Onscreen Awareness & Visual Context Extraction Pipeline
+- AppIntent & AppEntity Protocol Substrate (supported iOS App Intents)
+- User-Shared Context & On-Device Vision OCR Pipeline
 - Multi-Turn Conversational Follow-Up & Disambiguation Engine
-- Cross-App Chaining Adapter (EventKit, Reminders, Messages, Mail, CarPlay)
-- Silent AirPods & Expressive Voice Response Synthesizer
+- User-Authorized EventKit/Reminder Bridge and Transferable Import Models
+- User-Requested Audio Response Policy
 - Privacy-First On-Device Entity Redaction & Permission Governance
-- StoreKit 2 Monetization, Entitlement & Subscription Kit
+- Verified StoreKit 2 Entitlement & Subscription Kit
 specification_contracts:
   wire_contracts:
   - path: .nb/context/contracts/siri_foundation_kit_contract.yaml
@@ -81,17 +99,17 @@ implementation_phases:
     - Shared Swift Package SiriFoundationKit
     - AppEntity, EntityQuery, and AppEnum base protocols
   phase_2:
-    name: Onscreen Awareness & Multi-Turn Dialog
+    name: User-Shared Context & Multi-Turn Dialog
     deliverables:
-    - Transferable screen-context & Vision OCR adapter
+    - Transferable user-shared context and bounded on-device Vision OCR adapter
     - Conversational slot-filling & disambiguation router
   phase_3:
-    name: Cross-App Chaining & Audio Feedback
+    name: Permission-Gated Reminders & Requested Audio Policy
     deliverables:
-    - EventKit, Reminders, CarPlay, and Messages/Mail bridges
-    - Silent AirPods & expressive voice response policy
+    - EventKit reminder adapter that requests permission only when invoked
+    - Concise/expressive response policy that makes no private-output guarantees
   phase_4:
     name: Privacy, StoreKit 2 & Verification
     deliverables:
-    - On-device PII redaction & TCC permission preflight
-    - StoreKit 2 entitlement manager & XCTest/Swift Testing suite
+    - Common-pattern PII redaction, AES-GCM file helpers, and Keychain key provider
+    - Verified StoreKit 2 entitlements and measured Swift Testing coverage

@@ -43,7 +43,7 @@ public struct PuzzlePrivacyAndDisclaimersView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("Udokus is an independently developed puzzle app by \(registry.organizationName). This notice explains local progress data, Apple App Store purchases, and links to external puzzle websites.")
+            Text("Udokus is an independently developed puzzle app by \(registry.organizationName). This notice explains local progress, App Shortcuts, user-shared content, Apple purchases, and external puzzle websites.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -67,6 +67,8 @@ public struct PuzzlePrivacyAndDisclaimersView: View {
                     assurancePill(title: "Local Progress", icon: "internaldrive")
                     assurancePill(title: "No App Account", icon: "person.crop.circle.badge.xmark")
                     assurancePill(title: "Apple Purchases", icon: "creditcard.fill")
+                    assurancePill(title: "App Shortcuts", icon: "puzzlepiece.extension.fill")
+                    assurancePill(title: "On-Device OCR", icon: "text.viewfinder")
                     assurancePill(title: "External Sites", icon: "safari.fill")
                     assurancePill(title: "Recreational Use", icon: "puzzlepiece.fill")
                 }

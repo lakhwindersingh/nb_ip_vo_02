@@ -1,9 +1,9 @@
-# iOS 26/27 Siri AI & App Intents Shared Foundation (`master_siri_ai_app_intents_foundation`)
+# iOS App Intents & User-Shared Context Foundation (`master_siri_ai_app_intents_foundation`)
 
 > **Layer**: `master` (Layer 0 Root)
 
 ## Overview
-Shared Swift 6 / SwiftUI / App Intents architectural substrate (`SiriFoundationKit`) providing Siri integration, onscreen Vision OCR, multi-turn disambiguation, cross-app chaining, audio response policies, privacy governance, and StoreKit 2 monetization.
+Shared Swift 6 / SwiftUI / App Intents substrate (`SiriFoundationKit`) for typed shortcuts, user-initiated context handoff, on-device OCR, permission-gated EventKit/reminder adapters, privacy controls, and verified StoreKit 2 entitlements. It does not access arbitrary Messages/Mail content, capture screens/camera without user action, or claim encrypted SwiftData storage.
 
 ## Downstream L1 Plans Enabled
 - [`logic_puzzle_deduction_platform`](../../logic_puzzle_deduction_platform/detailed.md)

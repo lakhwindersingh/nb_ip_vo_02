@@ -1,8 +1,8 @@
-# Spatial Packing & Geometric Dissection Puzzle Platform
+# Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
 
-Percipience-compatible domain plan for a **copyright-free spatial packing, polyomino/polycube, and historical geometric dissection puzzle platform** — spanning **11 public-domain polyomino & polycube packings**, **6 historical geometric dissections**, and **3 open-source digital, printable cutout, and 3D-printing fabrication tracks**.
+Percipience-compatible plan for an **iOS-only spatial packing and geometric-dissection app** with 17 puzzle families, a bounded on-device solver, accessible interactions, and a solver-verified 100-level campaign. Imported diagrams, catalogs, text, and artwork require provenance review; Android, web/CLI, printable templates, and STL fabrication are outside the app scope. The five master predecessors remain mandatory.
 
 ## Files
 - [`MANIFEST.yaml`](MANIFEST.yaml) — Plan metadata, capabilities, and `plan_dag` dependencies.
-- [`concise.md`](concise.md) — Executive scope, 20-item catalog, solver architecture, and fabrication overview.
-- [`detailed.md`](detailed.md) — Complete mathematical invariants, piece-set definitions, Algorithm X (DLX) & 3D orientation solvers, SVG/PDF/STL export pipelines, UI/accessibility gates, and verification suites.
+- [`concise.md`](concise.md) — iOS scope, validated catalog boundary, solver architecture, and accessibility requirements.
+- [`detailed.md`](detailed.md) — Mathematical invariants, iOS solver and interaction design, appearance/privacy requirements, and verification gates.

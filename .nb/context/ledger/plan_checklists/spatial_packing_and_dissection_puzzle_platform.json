@@ -1,13 +1,13 @@
 {
   "plan_id": "spatial_packing_and_dissection_puzzle_platform",
   "plan_dir": ".nb/plan/spatial_packing_and_dissection_puzzle_platform",
-  "total_items": 42,
+  "total_items": 54,
   "completed_items": 0,
   "items": [
     {
       "id": "CHK-001",
       "source": "manifest.key_capabilities",
-      "description": "public_domain_20_puzzle_and_tool_catalog",
+      "description": "validated_17_puzzle_ios_catalog",
       "completed": false,
       "evidence": null
     },
@@ -42,259 +42,343 @@
     {
       "id": "CHK-006",
       "source": "manifest.key_capabilities",
-      "description": "printable_svg_pdf_cutout_template_generator",
+      "description": "progressive_100_level_packing_campaign",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-007",
       "source": "manifest.key_capabilities",
-      "description": "parametric_3d_stl_fabrication_exporter",
+      "description": "ai_optimal_placement_coach_and_hint_system",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-008",
       "source": "manifest.key_capabilities",
-      "description": "progressive_100_level_packing_campaign",
+      "description": "ios_accessible_adaptive_spatial_gameplay",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-009",
       "source": "manifest.key_capabilities",
-      "description": "ai_optimal_placement_coach_and_hint_system",
+      "description": "ios_appearance_aware_game_surfaces",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-010",
       "source": "manifest.key_capabilities",
-      "description": "neutron_binary_3d_glass_look_and_feel",
+      "description": "ios_app_intents_puzzle_selection",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-011",
       "source": "manifest.key_capabilities",
-      "description": "siri_and_gemini_voice_placement_hints",
+      "description": "capability_driven_privacy_and_disclaimers",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-012",
-      "source": "concise.md",
-      "description": "**Public Domain Polyomino & Polycube Packings (11 Puzzles)**:",
+      "source": "manifest.key_capabilities",
+      "description": "responsive_44pt_voiceover_game_interaction",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-013",
       "source": "concise.md",
-      "description": "Standard 12 Pentominoes (`6×10`, `5×12`, `4×15`, `3×20`), `8×8` Checkerboard Pentominoes (Dudeney Problem), One-Sided Pentominoes (18 pieces into `9×10` / `6×15`), Order 1–5 Complete Polyomino Set (21 pieces, 89 squares in `9×10` with 1 hole), 35 Free Hexominoes (210 squares into symmetrical polygons/crosses/Aztec diamonds), 3D Pentacube Box Packing (`6×5×2` & `5×4×3`), 29 Pentacubes (`5×5×5` with 20-cube hollow core or `29×5×1` slab), Conway's Cube Puzzle (perpendicular orientation staggering), Slothouber–Graatsma Puzzle (`3×3×3` unique solution), Hoffman's Packing Puzzle (27 identical `A×B×C` cuboids into `(A+B+C)^3`), and MacMahon Squares (24 4-triangle color-matched tiles with solid border).",
+      "description": "**Public Domain Polyomino & Polycube Packings (11 Puzzles)**:",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-014",
       "source": "concise.md",
-      "description": "**Historical Public Domain Dissection Puzzles (6 Puzzles)**:",
+      "description": "Standard 12 Pentominoes (`6×10`, `5×12`, `4×15`, `3×20`), 8×8 Checkerboard Pentominoes with one fixed four-cell mask, One-Sided Pentominoes (18 pieces into `9×10` / `6×15`), Order 1–5 Complete Polyomino Set, 35 Free Hexominoes, 3D Pentacube Box Packing (`6×5×2` and `5×4×3`), 29 Pentacubes (145 cells; candidate `6×5×5` with an exact five-cell void only after a solution certificate; never a 5×5×5 box or one-cell-thick slab), Conway's Cube, Slothouber–Graatsma, Hoffman packing as a research candidate pending exact-volume correction, and MacMahon Squares.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-015",
       "source": "concise.md",
-      "description": "Tangram (7 pieces), Stomachion / Archimedes' Square (14 pieces, 536 solutions), Dudeney's Haberdasher's Problem (1902, 4-piece hinged/loose triangle ↔ square), Sam Loyd's 5-Piece Square Dissection (1901 → cross/rectangle/right triangle), The Four T's Puzzle (45° cut T-shapes → square), and Greek Cross to Square (4-piece rotational dissection).",
+      "description": "**Historical Public Domain Dissection Puzzles (6 Puzzles)**:",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-016",
       "source": "concise.md",
-      "description": "**Open-Source Digital, Printable & Fabrication Tracks (3 Tracks)**:",
+      "description": "Tangram (7 pieces), Stomachion / Archimedes' Square (14 pieces, 536 solutions), Dudeney's Haberdasher's Problem (1902, 4-piece hinged/loose triangle ↔ square), Sam Loyd's 5-Piece Square Dissection (1901 → cross/rectangle/right triangle), The Four T's Puzzle (45° cut T-shapes → square), and Greek Cross to Square (4-piece rotational dissection).",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-017",
       "source": "concise.md",
-      "description": "**Exact-Cover & Solver Engine**: Knuth's Algorithm X (Dancing Links / DLX) for 2D/3D polyominoes, inspired by open-source catalogs (*Polyominoes: Puzzles & Solutions*).",
+      "description": "**iOS App Capabilities (not extra catalog games)**:",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-018",
       "source": "concise.md",
-      "description": "**Printable Cutout & 3D STL Exporter**: Parametric SVG/PDF templates (wood/cardboard) and watertight STL meshes (home 3D printing with tolerance kerf/clearance).",
+      "description": "**Exact-Cover Solver**: Deterministic, bounded and cancellable 2D/3D search for curated discrete puzzle frames.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-019",
       "source": "concise.md",
-      "description": "**Progressive Interactive Campaign**: 100-level `8×8` & multi-frame progressive packing mode with rotation, flip, and hint controls (inspired by *PuzzlePave*).",
+      "description": "**Accessible Interaction**: Rotate, flip where legal, tap-to-place, coordinate-based placement, undo, reset, and hints.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-020",
       "source": "concise.md",
-      "description": "**Exact Solvers & Symmetry Deduplication**: DLX exact-cover matrix construction with dihedral (`D4`) / octahedral (`O_h`) symmetry canonicalization and Burnside/mirror filtering for one-sided vs. free sets.",
+      "description": "**Progressive Campaign**: Up to 100 curated levels, shipped only when each start and solution has a reproducible solver certificate.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-021",
       "source": "concise.md",
-      "description": "**Physical Fabrication Accuracy**: Parametric unit size (`mm`), laser kerf compensation, and 3D-print tolerance (`0.15–0.30 mm` clearance) across all SVG/PDF/STL exports.",
+      "description": "**Exact Solvers & Symmetry Deduplication**: DLX exact-cover matrix construction with dihedral (`D4`) / octahedral (`O_h`) symmetry canonicalization and Burnside/mirror filtering for one-sided vs. free sets.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-022",
       "source": "concise.md",
-      "description": "**Standardized 3D Look & Feel**: Inherits `master_neutron_binary_look_and_feel_standard` — Obsidian/Sapphire/Gold palette, 3D frosted-glass controls, beveled wooden/anodized tiles, and ComfyUI/procedural fallback iconography.",
+      "description": "**iOS Visual System**: Inherit semantic surfaces, light/dark/high-contrast palettes, board materials, and reusable controls from the completed shared look-and-feel foundation; do not force isometric art or 3D surfaces onto flat boards.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-023",
       "source": "concise.md",
-      "description": "Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable rotate, flip, and grid-coordinate placement alternatives for drag-only interactions.",
+      "description": "**Asset Policy**: Prefer vector geometry and existing licensed assets. Use Comfy Cloud only for demonstrated visual gaps and preserve the generated asset provenance; no artwork job is implied by this plan alone.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-024",
       "source": "concise.md",
-      "description": "Give every polyomino, polycube, dissection polygon, and MacMahon edge meaningful labels, coordinates, and non-color pattern/symbol encodings (never rely on color alone).",
+      "description": "Keep controls at least `44pt` on iOS; provide VoiceOver-operable rotate, flip, and coordinate-placement alternatives so dragging is optional.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-025",
       "source": "concise.md",
-      "description": "Support Dynamic Type / larger text, compact/regular devices, and high-contrast light/dark modes without clipping action rows or board aspect ratios.",
+      "description": "Give every polyomino, polycube, dissection polygon, and MacMahon edge meaningful labels, coordinates, and non-color pattern/symbol encodings (never rely on color alone).",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-026",
-      "source": "detailed.md",
-      "description": "**Brand & Scope**: Copyright-free spatial packing, polyomino/polycube, and historical dissection platform (**Neutron Binary**) for iOS (Swift 6 + SwiftUI + SceneKit/RealityKit), Android (Kotlin + Jetpack Compose + OpenGL/Filament), Web/CLI Python solver (`workplace/modules/spatial_packing_platform/`), and physical fabrication (SVG/PDF/STL).",
+      "source": "concise.md",
+      "description": "Support Dynamic Type / larger text, compact/regular devices, and high-contrast light/dark modes without clipping action rows or board aspect ratios.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-027",
-      "source": "detailed.md",
-      "description": "**Inherited Master Foundations**:",
+      "source": "concise.md",
+      "description": "**Adaptive Gameplay**: Reuse compact/regular sizing, accessible 44pt controls, explicit enabled states, and VoiceOver descriptions; board geometry must not stretch or hide pieces.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-028",
-      "source": "detailed.md",
-      "description": "`master_neutron_binary_look_and_feel_standard`: Obsidian/Sapphire/Gold palette, 3D frosted-glass buttons, 3D beveled tiles/blocks, `1.5s` splash, `54pt/dp` tab banners.",
+      "source": "concise.md",
+      "description": "**Visual Consistency**: Reuse shared semantic tokens and subdued themed board surfaces. The 3D view is limited to puzzles that benefit from actual depth; no Dokus-specific components, hint budget, mistake-loss rules, or purchase behavior are inherited implicitly.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-029",
-      "source": "detailed.md",
-      "description": "`master_siri_ai_app_intents_foundation` & `master_android_assistant_app_actions_foundation`: Voice-assisted piece rotation, placement hints, and puzzle selection.",
+      "source": "concise.md",
+      "description": "Inherit capability-driven legal copy from `master_digital_compliance_privacy_disclaimers_standard`; disclose only observed storage, analytics, network, permissions, purchases, and user-shared content behavior.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-030",
-      "source": "detailed.md",
-      "description": "`master_cross_platform_voice_ui_design_system`: WCAG AA (`>= 4.5:1`) & AAA (`>= 7.0:1`), `44pt/48dp` tap targets, pattern/symbol redundancy for colorblind safety.",
+      "source": "concise.md",
+      "description": "Do not claim `Data Not Collected`, zero telemetry, universal public-domain status, legal certification, or universal solvability without evidence. Only solver-certified levels may be advertised as solvable.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-031",
       "source": "detailed.md",
-      "description": "**Mathematical Exactness**: Every polyomino/polycube puzzle validates `sum(piece_cells) == target_cells` and parity invariants before launching DLX. Dissection puzzles use exact rational/double-precision SAT (Separating Axis Theorem) + area-coverage epsilon (`< 1e-6`) to prevent false-positive overlaps or gaps.",
+      "description": "**Brand & Scope**: Implement the spatial packing, polyomino/polycube, and geometric-dissection app for iOS only, using Swift 6, SwiftUI, and a system 3D renderer only where required. The iOS module is `workplace/modules/spatial_packing_and_dissection_platform/`; Android, web/CLI, printable SVG/PDF, and STL fabrication remain future tracks, not acceptance criteria for this app.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-032",
       "source": "detailed.md",
-      "description": "**Interactive Controls & Coaching**:",
+      "description": "**Catalog & Rights**: The app targets the 17 named puzzle families in Tracks A and B. Public-domain mathematical rules do not make third-party diagrams, solution databases, photographs, text, or generated assets public domain; use original geometry/artwork and record sources/licenses for imported material.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-033",
       "source": "detailed.md",
-      "description": "Tap-to-rotate (`90°` or `45°`), double-tap/button-to-flip (disabled on one-sided sets), drag-and-snap to grid or polygon vertices, and an AI **Hint** button backed by live DLX/SAT remaining-state search.",
+      "description": "**Inherited Master Foundations**: Resolve the five plan-DAG predecessors before the spatial target. Reuse the established semantic light/dark palette, responsive layouts, accessible controls, and capability-driven privacy/disclaimer practices; do not copy obsolete Dokus-specific chrome or claim standards that have not been verified.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-034",
       "source": "detailed.md",
-      "description": "**Physical Fabrication Accuracy**:",
+      "description": "**Interaction Standard**: Provide at least `44pt` iOS targets, VoiceOver-operable rotate/flip/place/undo/hint actions, Dynamic Type-friendly instructions, high-contrast state indicators, and Reduce Motion-aware transitions. Dragging is an optional shortcut, never the only way to play.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-035",
       "source": "detailed.md",
-      "description": "SVG/PDF exports include a `10mm` calibration scale bar, fold/cut layer separation, and piece labels; STL exports verify manifold watertightness before saving.",
+      "description": "**Mathematical Exactness**: Every discrete puzzle validates `sum(piece_cells) == usable_frame_cells`, legal orientations, and applicable parity invariants before search. Dissection validation uses exact rational coordinates where practical and bounded tolerances otherwise. Any printed solution count is a regression fixture only after the solver and an identified source reproduce it.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-036",
       "source": "detailed.md",
-      "description": "**Combinatorial Solver Suite**: Automated `pytest` suite verifying known solution counts (e.g., `6×10` pentominoes = `2,339`, Slothouber–Graatsma = `1`, Stomachion = `536` modulo `D4`, MacMahon `4×6` border-matched solutions > `0`).",
+      "description": "**Solver Safety**: Bound search depth, placement counts, and memory; support task cancellation; reject malformed dimensions and integer overflow; never block the main actor during exact-cover search.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-037",
       "source": "detailed.md",
-      "description": "**Dissection & SAT Suite**: Unit tests verifying valid target assemblies and zero-overlap tolerances for Tangram, Dudeney's Haberdasher, Sam Loyd's 5-Piece, Four T's, and Greek Cross.",
+      "description": "**Content Safety**: Store a fixed board mask, piece set, provenance, and a solver-generated certificate for every shipped level. Research candidates with unresolved geometry remain hidden from the playable catalog.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-038",
       "source": "detailed.md",
-      "description": "**Fabrication Export Gate**: Automated checks validating non-empty SVG/PDF geometry and watertight STL triangle normals/manifoldness.",
+      "description": "**Interactive Controls & Coaching**:",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-039",
       "source": "detailed.md",
-      "description": "Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable rotate, flip, and coordinate-step placement alternatives for drag-only interactions.",
+      "description": "Tap-to-rotate (`90°` or `45°`), double-tap/button-to-flip (disabled on one-sided sets), drag-and-snap to grid or polygon vertices, and an AI **Hint** button backed by live DLX/SAT remaining-state search.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-040",
       "source": "detailed.md",
-      "description": "Give interactive puzzle pieces, cells, edges, and target silhouettes meaningful names, values, and hints; pair MacMahon edge colors with distinct geometric patterns/symbols so color is never the sole cue.",
+      "description": "**Physical Fabrication Accuracy**:",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-041",
       "source": "detailed.md",
-      "description": "Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.",
+      "description": "SVG/PDF exports include a `10mm` calibration scale bar, fold/cut layer separation, and piece labels; STL exports verify manifold watertightness before saving.",
       "completed": false,
       "evidence": null
     },
     {
       "id": "CHK-042",
       "source": "detailed.md",
+      "description": "**Combinatorial Solver Suite**: Swift unit tests verify exact-cover solutions, invalid-volume rejection, deterministic generation, and known counts only when sourced and independently reproduced.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-043",
+      "source": "detailed.md",
+      "description": "**Dissection Suite**: Unit tests verify polygon area coverage, non-overlap, legal transforms, and valid target assemblies for each shipped dissection fixture.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-044",
+      "source": "detailed.md",
+      "description": "**iOS App Gate**: Build the app for Simulator and verify campaign routing, persistence, accessible interaction state, and appearance-aware layout; simulator tests do not substitute for VoiceOver review.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-045",
+      "source": "detailed.md",
+      "description": "Keep controls at least `44pt` on iOS; provide VoiceOver-operable rotate, flip, and coordinate-step placement alternatives for drag-only interactions.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-046",
+      "source": "detailed.md",
+      "description": "Give interactive puzzle pieces, cells, edges, and target silhouettes meaningful names, values, and hints; pair MacMahon edge colors with distinct geometric patterns/symbols so color is never the sole cue.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-047",
+      "source": "detailed.md",
+      "description": "Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-048",
+      "source": "detailed.md",
       "description": "Size boards and 3D viewports to available space while preserving aspect ratios; verify representative puzzles in light, dark, and increased-contrast modes.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-049",
+      "source": "detailed.md",
+      "description": "**Appearance**: Reuse the completed shared visual foundation's semantic colors and surface rules; support light, dark, and increased-contrast appearance. Do not copy another app's chrome or force a 3D look onto flat 2D geometry.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-050",
+      "source": "detailed.md",
+      "description": "**Assets**: Prefer crisp vector geometry and existing reusable materials. Generate Comfy Cloud assets only if a verified visual need cannot be met with vectors or existing licensed assets; preserve provenance and do not distort board geometry or piece identity.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-051",
+      "source": "detailed.md",
+      "description": "**Controls & Campaign**: Meet the inherited 44pt target; use game-specific legal move availability, visible undo/reset/hint states, bounded hints, meaningful accessibility values, and cancellable stage changes. Do not inherit unrelated mistake/loss or StoreKit rules unless this app actually implements them.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-052",
+      "source": "detailed.md",
+      "description": "**Capability-Driven Notices**: Follow `master_digital_compliance_privacy_disclaimers_standard` and describe the actual iOS app's local persistence, StoreKit use, permissions, network behavior, and optional App Intents accurately. Never claim `Data Not Collected`, zero telemetry, encryption, or certifications without evidence.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-053",
+      "source": "detailed.md",
+      "description": "**Puzzle Content & Solver Disclaimer**: Cite provenance for historical rules and imported content. Do not warrant that every historical reconstruction is authoritative; advertise solvability only for levels with a passing solver certificate.",
+      "completed": false,
+      "evidence": null
+    },
+    {
+      "id": "CHK-054",
+      "source": "detailed.md",
+      "description": "**Privacy Tests**: Verify that OCR is on-device, user-shared content is not persisted by default, and no unimplemented network, camera, contact, message, mail, or location access is disclosed as enabled.",
       "completed": false,
       "evidence": null
     }

@@ -1,12 +1,15 @@
 import Foundation
 import SiriFoundationKit
+#if canImport(AppIntents)
+import AppIntents
+#endif
 
-public enum AccessTier: String, Sendable, Codable, CaseIterable {
+public enum AccessTier: String, Sendable, Codable, CaseIterable, Hashable {
     case free
     case paid
 }
 
-public enum DifficultyLevel: String, Sendable, Codable, CaseIterable, Identifiable {
+public enum DifficultyLevel: String, Sendable, Codable, CaseIterable, Identifiable, Hashable {
     case beginner
     case intermediate
     case expert
@@ -15,7 +18,7 @@ public enum DifficultyLevel: String, Sendable, Codable, CaseIterable, Identifiab
     public var displayName: String { rawValue.capitalized }
 }
 
-public enum PuzzleCategory: String, Sendable, Codable, CaseIterable {
+public enum PuzzleCategory: String, Sendable, Codable, CaseIterable, Hashable {
     case closestNumberGridCousins = "closest_number_grid_cousins"
     case visualLoopLogicGrids = "visual_loop_logic_grids"
     case sudokuVariants = "sudoku_variants"
@@ -23,7 +26,7 @@ public enum PuzzleCategory: String, Sendable, Codable, CaseIterable {
     case tabletopAndIndies = "tabletop_and_indies"
 }
 
-public enum PuzzleVibe: String, Sendable, Codable, CaseIterable {
+public enum PuzzleVibe: String, Sendable, Codable, CaseIterable, Hashable {
     case pureMathSums = "pure_math_sums"
     case visualShading = "visual_shading"
     case loopDrawing = "loop_drawing"
@@ -41,7 +44,7 @@ public enum PuzzleVibe: String, Sendable, Codable, CaseIterable {
     }
 }
 
-public enum GridSizePace: String, Sendable, Codable, CaseIterable {
+public enum GridSizePace: String, Sendable, Codable, CaseIterable, Hashable {
     case quick5MinDaily = "quick_5min_daily"
     case medium15Min = "medium_15min"
     case deepMultiStep = "deep_multi_step"
@@ -55,7 +58,7 @@ public enum GridSizePace: String, Sendable, Codable, CaseIterable {
     }
 }
 
-public enum PlayFormat: String, Sendable, Codable, CaseIterable {
+public enum PlayFormat: String, Sendable, Codable, CaseIterable, Hashable {
     case browser = "browser"
     case mobileApp = "mobile_app"
     case physical = "physical"
@@ -104,7 +107,7 @@ public struct GameRulesSpec: Sendable, Hashable {
     }
 }
 
-public struct PuzzleEntry: VaultedEntity {
+public struct PuzzleEntry: VaultedEntity, Hashable {
     public let id: String
     public let name: String
     public let category: PuzzleCategory
@@ -145,6 +148,32 @@ public struct PuzzleEntry: VaultedEntity {
         self.description = description
     }
 }
+
+#if canImport(AppIntents)
+@available(iOS 16.0, macOS 13.0, *)
+extension PuzzleEntry {
+    public static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Logic Puzzle")
+    public static let defaultQuery = PuzzleEntryEntityQuery()
+
+    public var displayRepresentation: DisplayRepresentation {
+        DisplayRepresentation(title: "\(name)", subtitle: "\(description)")
+    }
+}
+
+@available(iOS 16.0, macOS 13.0, *)
+public struct PuzzleEntryEntityQuery: EntityQuery, Sendable {
+    public init() {}
+
+    public func entities(for identifiers: [String]) async throws -> [PuzzleEntry] {
+        let requested = Set(identifiers)
+        return PuzzleCatalog.shared.entries.filter { requested.contains($0.id) }
+    }
+
+    public func suggestedEntities() async throws -> [PuzzleEntry] {
+        PuzzleCatalog.shared.entries
+    }
+}
+#endif
 
 public struct PuzzleCatalog: Sendable {
     public static let shared = PuzzleCatalog()

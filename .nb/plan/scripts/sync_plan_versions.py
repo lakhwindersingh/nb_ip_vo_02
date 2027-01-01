@@ -56,7 +56,10 @@ class PlanVersionSync:
 
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-        file_versions = manifest.setdefault("file_versions", {})
+        file_versions = manifest.get("file_versions")
+        if not isinstance(file_versions, dict):
+            file_versions = {}
+            manifest["file_versions"] = file_versions
         file_types = list(dict.fromkeys(["concise", "detailed", "readme"] + list(file_versions.keys())))
         for file_type in file_types:
             default_path = f"{file_type}.md" if file_type != "readme" else "README.md"
@@ -71,6 +74,26 @@ class PlanVersionSync:
                 }
 
             file_info = file_versions[file_type]
+            if isinstance(file_info, str):
+                file_info = {
+                    "path": default_path,
+                    "version": file_info,
+                    "last_modified": today_str,
+                    "content_hash": "",
+                    "line_count": 0,
+                    "primary_purpose": f"{file_type.capitalize()} documentation",
+                }
+                file_versions[file_type] = file_info
+            elif not isinstance(file_info, dict):
+                file_info = {
+                    "path": default_path,
+                    "version": manifest.get("version", "1.0.0"),
+                    "last_modified": today_str,
+                    "content_hash": "",
+                    "line_count": 0,
+                    "primary_purpose": f"{file_type.capitalize()} documentation",
+                }
+                file_versions[file_type] = file_info
             file_name = file_info.get("path", default_path)
             target_file = plan_dir / file_name
 
@@ -102,6 +125,8 @@ class PlanVersionSync:
 
         issues = []
         file_versions = manifest.get("file_versions", {})
+        if not isinstance(file_versions, dict):
+            return {"status": "error", "issues": ["Invalid file_versions mapping"]}
 
         check_types = list(dict.fromkeys(["concise", "detailed", "readme"] + list(file_versions.keys())))
         for file_type in check_types:
@@ -110,6 +135,11 @@ class PlanVersionSync:
                 continue
 
             file_info = file_versions[file_type]
+            if isinstance(file_info, str):
+                file_info = {"path": f"{file_type}.md", "version": file_info}
+            if not isinstance(file_info, dict):
+                issues.append(f"Invalid '{file_type}' entry in file_versions")
+                continue
             file_path = plan_dir / file_info.get("path", f"{file_type}.md")
 
             if not file_path.exists():

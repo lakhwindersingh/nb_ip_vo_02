@@ -67,6 +67,18 @@ public struct PuzzleLegalRegistry: Sendable {
             ]
         ),
         PuzzleLegalSection(
+            id: "privacy_shortcuts_and_shared_content",
+            title: "Shortcuts & User-Shared Content",
+            category: .privacy,
+            iconName: "mic.and.signal.meter.fill",
+            summary: "A selected puzzle can be opened with an App Shortcut; the app does not search messages, mail, or capture screens automatically.",
+            details: [
+                "The Open Puzzle shortcut stores the selected puzzle identifier temporarily in app preferences so Udokus can open that catalog entry, then removes the pending value when it is consumed.",
+                "The platform includes on-device OCR and transfer models for content that a user explicitly supplies. Current gameplay does not automatically capture the screen or camera, and the app has no direct access to Messages or Mail content.",
+                "Common email, phone-number, and address patterns may be redacted before downstream use. Pattern-based redaction is not guaranteed to detect every personal or sensitive detail; do not share information you do not want processed on this device."
+            ]
+        ),
+        PuzzleLegalSection(
             id: "privacy_purchases",
             title: "Apple App Store Purchases",
             category: .privacy,

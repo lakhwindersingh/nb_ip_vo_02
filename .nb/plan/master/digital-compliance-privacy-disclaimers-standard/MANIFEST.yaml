@@ -22,9 +22,27 @@ semantic_parity:
     doc_parity: 0.99
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: f680048a8bbc425623192b7ad8029e313b48927aefd9258b9ce78cda1321c2d4
+    line_count: 145
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 88e682abe45f7233aaeb1bc8dde2f5c03050088a7a9663adc2cdda46869d373f
+    line_count: 571
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 7c734eb1b56bcecc22ca7cb49b7fc3f926fcca7521d801548cadb0ff0f8951e8
+    line_count: 17
+    primary_purpose: Readme documentation
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 description: 'Foundational architecture and automated deduction engine for modern
   digital applications, translating runtime software capabilities, hardware sensors,

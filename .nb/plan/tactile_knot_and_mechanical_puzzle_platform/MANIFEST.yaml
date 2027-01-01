@@ -44,9 +44,27 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.2.0
-  detailed: 1.2.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.2.0
+    last_modified: '2027-01-01'
+    content_hash: 5dd9f9f6a632aa67dd228a95176a0c627b667969fa26f6c2b6232062f34097db
+    line_count: 74
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.2.0
+    last_modified: '2027-01-01'
+    content_hash: eb69e24c6eda2114c985ac9de45f1bbd30f2078bf153808db504c8ae36c6820f
+    line_count: 137
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 6ed450affd55ca99b480797ac25f01ab4a795fd08ed3378d37ab42886ec4cf46
+    line_count: 8
+    primary_purpose: Readme documentation
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
   tier_1: System Invariants & Schemas (.nb/context/)

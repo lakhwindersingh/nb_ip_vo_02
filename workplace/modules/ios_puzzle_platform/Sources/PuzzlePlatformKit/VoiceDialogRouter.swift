@@ -58,10 +58,10 @@ public enum VoiceDialogRouter {
         silentFocusMode: Bool = false
     ) -> HeadsetHintOutput {
         if silentFocusMode {
-            return HeadsetHintOutput(audioMode: .silentAirPods, speakText: nil, haptic: true, bannerText: hintText)
+            return HeadsetHintOutput(audioMode: .concise, speakText: nil, haptic: false, bannerText: hintText)
         }
         if headsetConnected {
-            return HeadsetHintOutput(audioMode: .silentAirPods, speakText: hintText, haptic: true, bannerText: hintText)
+            return HeadsetHintOutput(audioMode: .concise, speakText: hintText, haptic: false, bannerText: hintText)
         }
         return HeadsetHintOutput(audioMode: .expressive, speakText: hintText, haptic: false, bannerText: hintText)
     }

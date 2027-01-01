@@ -21,9 +21,27 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.0.0
-  detailed: 1.0.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 2c9e62ab103520ff301a0dc7ea03e71dfe5795bba42178674174069ada49f250
+    line_count: 49
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 51cc75672b927c53ccf1af4398155b843f35626236567a5311af0e3c9911052e
+    line_count: 63
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 2e183028bd0c7ec09bb33e03887058b72527fd2c4a127b897ecccda05152f937
+    line_count: 16
+    primary_purpose: Readme documentation
 dependencies:
   requires: []
   enables:

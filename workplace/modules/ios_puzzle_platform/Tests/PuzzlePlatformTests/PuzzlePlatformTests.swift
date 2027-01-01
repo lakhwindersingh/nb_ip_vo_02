@@ -1,5 +1,10 @@
 import Foundation
+import CryptoKit
+import CoreGraphics
+import CoreText
+import ImageIO
 import Testing
+import UniformTypeIdentifiers
 @testable import PuzzlePlatformKit
 @testable import PuzzlePlatformUI
 @testable import SiriFoundationKit
@@ -16,6 +21,39 @@ private func makeStandard9x9() -> [[Int]] {
         [6, 7, 8, 9, 1, 2, 3, 4, 5],
         [9, 1, 2, 3, 4, 5, 6, 7, 8],
     ]
+}
+
+private func makeOCRFixture(width: Int = 900, height: Int = 180, text: String = "private@example.com") throws -> Data {
+    guard let context = CGContext(
+        data: nil,
+        width: width,
+        height: height,
+        bitsPerComponent: 8,
+        bytesPerRow: 0,
+        space: CGColorSpaceCreateDeviceRGB(),
+        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+    ) else {
+        throw SharedPuzzleContextError.invalidImage
+    }
+    context.setFillColor(CGColor(gray: 1, alpha: 1))
+    context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+    let font = CTFontCreateWithName("Helvetica" as CFString, 48, nil)
+    let attributes: [NSAttributedString.Key: Any] = [
+        NSAttributedString.Key(kCTFontAttributeName as String): font,
+        NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 0, alpha: 1),
+    ]
+    let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attributes))
+    context.textPosition = CGPoint(x: 36, y: 62)
+    CTLineDraw(line, context)
+    guard let image = context.makeImage() else { throw SharedPuzzleContextError.invalidImage }
+
+    let encoded = NSMutableData()
+    guard let destination = CGImageDestinationCreateWithData(encoded, UTType.png.identifier as CFString, 1, nil) else {
+        throw SharedPuzzleContextError.invalidImage
+    }
+    CGImageDestinationAddImage(destination, image, nil)
+    guard CGImageDestinationFinalize(destination) else { throw SharedPuzzleContextError.invalidImage }
+    return encoded as Data
 }
 
 @Test func catalogAndRulesCoverage() {
@@ -140,7 +178,7 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(turnDone.complete && turnDone.recommendations.contains("slitherlink"))
 
     let silent = VoiceDialogRouter.synthesizeHeadsetHint("Row 0 Col 3 is 4", headsetConnected: true, silentFocusMode: true)
-    #expect(silent.audioMode == .silentAirPods && silent.speakText == nil)
+    #expect(silent.audioMode == .concise && silent.speakText == nil && !silent.haptic)
 
     let ocr = OCRGridIngestion.parseGridLines(
         puzzleID: "kenken",
@@ -168,9 +206,9 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(await dedup.registerIfNew(invocationID: id, payload: "kenken"))
     #expect(!(await dedup.registerIfNew(invocationID: id, payload: "kenken")))
 
-    let store = StoreKit2EntitlementService()
+    let store = StoreKit2EntitlementService(productIDs: StoreKit2EntitlementService.proProductIDs)
     #expect(!(await store.canUseUnlimitedOCRScans()))
-    await store.unlockPro()
+    await store.setTierForTesting(.pro)
     #expect(await store.canUseUnlimitedOCRScans())
     #expect(PuzzleDesignTokens.minTapTarget == 44)
 }
@@ -332,6 +370,8 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(allPrivacyText.contains("match history"))
     #expect(allPrivacyText.contains("storekit"))
     #expect(allPrivacyText.contains("external site"))
+    #expect(allPrivacyText.contains("messages or mail"))
+    #expect(allPrivacyText.contains("on-device"))
     #expect(!allPrivacyText.contains("zero telemetry"))
     #expect(!allPrivacyText.contains("coppa safe"))
 
@@ -371,3 +411,189 @@ private func makeStandard9x9() -> [[Int]] {
     #expect(!res.valid)
     #expect(!res.errors.isEmpty)
 }
+
+@Test func siriFoundationDeduplicationIsBoundedAndExpires() async {
+    let deduplicator = IntentDeduplicator(maximumEntries: 2, retentionInterval: 60)
+    let start = Date(timeIntervalSince1970: 1_000)
+    let first = UUID()
+    let second = UUID()
+    let third = UUID()
+
+    #expect(await deduplicator.registerIfNew(invocationID: first, payload: "hint", now: start))
+    #expect(!(await deduplicator.registerIfNew(invocationID: first, payload: "different action", now: start)))
+    #expect(await deduplicator.registerIfNew(invocationID: second, payload: "reset", now: start.addingTimeInterval(1)))
+    #expect(await deduplicator.registerIfNew(invocationID: third, payload: "new game", now: start.addingTimeInterval(2)))
+    #expect(await deduplicator.retainedInvocationCount() == 2)
+
+    #expect(await deduplicator.registerIfNew(invocationID: first, payload: "hint", now: start.addingTimeInterval(100)))
+    #expect(await deduplicator.retainedInvocationCount() == 1)
+}
+
+@Test func sharedContextRedactsCommonPersonalInformation() {
+    let source = "Contact a.person@example.com or 415-555-0123 at 12 Market Street."
+    let redacted = PrivacyRedactor.redact(source)
+
+    #expect(redacted.contains("[REDACTED_EMAIL]"))
+    #expect(redacted.contains("[REDACTED_PHONE]"))
+    #expect(redacted.contains("[REDACTED_ADDRESS]"))
+    #expect(!redacted.contains("a.person@example.com"))
+    #expect(!redacted.contains("415-555-0123"))
+    #expect(!redacted.contains("12 Market Street"))
+    #expect(PrivacyRedactor.redact("A number 12345 and a short name").contains("12345"))
+    #expect(TCCPreflight.canProceedOffline(.camera, userAuthorized: false) == false)
+    #expect(TCCPreflight.canProceedOffline(.reminders, userAuthorized: true))
+}
+
+@Test func sharedContextDecodingReappliesPrivacyAndURLPolicy() throws {
+    let data = try JSONSerialization.data(withJSONObject: [
+        "text": "Email private@example.com",
+        "webURL": "https://example.com/puzzle?access_token=secret#private",
+    ])
+    let context = try JSONDecoder().decode(UserSharedPuzzleContext.self, from: data)
+
+    #expect(context.text == "Email [REDACTED_EMAIL]")
+    #expect(context.webURL?.absoluteString == "https://example.com/puzzle")
+    #expect(UserSharedPuzzleContext(text: String(repeating: "x", count: 30_000)).text?.count == 20_000)
+    #expect(UserSharedPuzzleContext(webURL: URL(string: "file:///private/data")).webURL == nil)
+    #expect(try UserSharedPuzzleContext(text: "shared").encodedTransferData().count <= UserSharedPuzzleContext.maximumTransferByteCount)
+    #expect(throws: SharedPuzzleContextError.contextTooLarge) {
+        try UserSharedPuzzleContext.decodeTransferData(Data(repeating: 0x41, count: UserSharedPuzzleContext.maximumTransferByteCount + 1))
+    }
+}
+
+@Test func puzzleAppEntityQueryUsesOnlyCatalogEntries() async throws {
+    let query = PuzzleEntryEntityQuery()
+    let entries = try await query.suggestedEntities()
+
+    #expect(entries.map(\.id) == PuzzleCatalog.shared.entries.map(\.id))
+    #expect(entries.allSatisfy { !$0.displayTitle.isEmpty })
+}
+
+@Test func pendingPuzzleShortcutRouteIsConsumedOnceFromCatalog() {
+    let suiteName = "PuzzleShortcutTests-\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let puzzle = PuzzleCatalog.shared.entry(for: "classic_sudoku")!
+
+    PendingPuzzleIntentRoute.store(puzzle, defaults: defaults)
+    #expect(PendingPuzzleIntentRoute.consume(defaults: defaults)?.id == puzzle.id)
+    #expect(PendingPuzzleIntentRoute.consume(defaults: defaults) == nil)
+
+    defaults.set("not-a-catalog-entry", forKey: PendingPuzzleIntentRoute.defaultsKey)
+    #expect(PendingPuzzleIntentRoute.consume(defaults: defaults) == nil)
+    #expect(defaults.string(forKey: PendingPuzzleIntentRoute.defaultsKey) == nil)
+}
+
+@Test func onDeviceOCRRejectsMalformedImageBytes() throws {
+    let image = try SharedPuzzleImage(data: Data([0x00, 0x01, 0x02]))
+    #expect(throws: SharedPuzzleContextError.invalidImage) {
+        try OnDevicePuzzleOCR.recognize(image: image)
+    }
+}
+
+@Test func onDeviceOCRRejectsOversizedDimensionsBeforeVisionDecode() throws {
+    let image = try SharedPuzzleImage(data: makeOCRFixture(width: 4_097, height: 20, text: ""))
+    #expect(throws: SharedPuzzleContextError.imageDimensionsExceeded) {
+        try OnDevicePuzzleOCR.recognize(image: image)
+    }
+}
+
+@Test func onDeviceOCRRecognizesAndRedactsUserSharedImage() throws {
+    let image = try SharedPuzzleImage(data: makeOCRFixture())
+    let result = try OnDevicePuzzleOCR.recognize(image: image)
+
+    #expect(result.redactedText.contains("[REDACTED_EMAIL]"))
+    #expect(!result.redactedText.contains("private@example.com"))
+    #expect(result.durationMilliseconds >= 0)
+    #expect((result.sampledPeakWorkingSetBytes ?? 0) > 0)
+}
+
+@Test func storeKitEntitlementsFailClosedWithoutConfiguredProducts() async {
+    let service = StoreKit2EntitlementService(productIDs: [])
+    #expect(await service.currentTier() == .free)
+    #expect(await service.availableProProducts().isEmpty)
+
+    let noSelection = await service.purchasePro()
+    #expect(noSelection.tier == .free)
+
+    let unknownProduct = await service.purchasePro(productID: "unconfigured.product")
+    #expect(unknownProduct.tier == .free)
+    #expect(await service.currentTier() == .free)
+}
+
+@Test func intentDispatchMetricsRetainOnlyBoundedNonSensitiveSamples() async {
+    let metrics = IntentDispatchMetrics(capacity: 2)
+    await metrics.record(intent: .openPuzzle, durationMilliseconds: 12)
+    await metrics.record(intent: .openPuzzle, durationMilliseconds: -4)
+    await metrics.record(intent: .openPuzzle, durationMilliseconds: 7)
+    let samples = await metrics.recentSamples()
+
+    #expect(samples.count == 2)
+    #expect(samples.map(\.durationMilliseconds) == [0, 7])
+    #expect(samples.allSatisfy { $0.intent == .openPuzzle })
+}
+
+@Test func encryptedLocalDataStoreAuthenticatesCiphertext() throws {
+    let key = SymmetricKey(data: Data(repeating: 0x5A, count: 32))
+    let plaintext = Data("private puzzle context".utf8)
+    let ciphertext = try EncryptedLocalDataStore.encrypt(plaintext, using: key)
+
+    #expect(ciphertext != plaintext)
+    #expect(try EncryptedLocalDataStore.decrypt(ciphertext, using: key) == plaintext)
+
+    var tampered = ciphertext
+    tampered[tampered.index(before: tampered.endIndex)] ^= 0x01
+    do {
+        _ = try EncryptedLocalDataStore.decrypt(tampered, using: key)
+        Issue.record("Expected authenticated decryption to reject modified ciphertext")
+    } catch {}
+
+    let keyProvider = KeychainSymmetricKeyProvider(service: "test")
+    #expect(throws: EncryptedDataStoreError.invalidKeyIdentifier) {
+        try keyProvider.loadOrCreateKey(identifier: "")
+    }
+    #expect(throws: EncryptedDataStoreError.invalidKeyService) {
+        try KeychainSymmetricKeyProvider(service: " \n ").loadOrCreateKey(identifier: "puzzle-key")
+    }
+
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("encrypted-puzzle-\(UUID().uuidString).bin")
+    defer { try? FileManager.default.removeItem(at: url) }
+    try EncryptedLocalDataStore.write(plaintext, to: url, using: key)
+    #expect(try EncryptedLocalDataStore.read(from: url, using: key) == plaintext)
+}
+
+@Test func voiceDialogAudioPolicyDoesNotClaimPrivateHaptics() {
+    let focus = VoiceDialogRouter.synthesizeHeadsetHint("Try the next square", headsetConnected: true, silentFocusMode: true)
+    #expect(focus.audioMode == .concise)
+    #expect(focus.speakText == nil)
+    #expect(!focus.haptic)
+
+    let headset = VoiceDialogRouter.synthesizeHeadsetHint("Try the next square", headsetConnected: true)
+    #expect(headset.audioMode == .concise)
+    #expect(headset.speakText == "Try the next square")
+    #expect(!headset.haptic)
+}
+
+#if canImport(EventKit)
+@Test func reminderBridgeValidatesInputBeforePermissionRequest() throws {
+    #expect(try EventKitReminderBridge.validatedTitle("  Solve puzzle\n tomorrow ") == "Solve puzzle tomorrow")
+    #expect(throws: ReminderBridgeError.invalidTitle) {
+        try EventKitReminderBridge.validatedTitle(" \n ")
+    }
+    #expect(throws: ReminderBridgeError.invalidTitle) {
+        try EventKitReminderBridge.validatedTitle(String(repeating: "x", count: 201))
+    }
+}
+
+@Test func reminderBridgeRequiresExplicitConfirmationBeforeAccess() async {
+    let bridge = EventKitReminderBridge()
+    do {
+        _ = try await bridge.createReminder(title: "Review puzzle", userConfirmed: false)
+        Issue.record("Expected reminder creation to require explicit user confirmation")
+    } catch let error as ReminderBridgeError {
+        #expect(error == .userConfirmationRequired)
+    } catch {
+        Issue.record("Unexpected reminder error: \(error)")
+    }
+}
+#endif

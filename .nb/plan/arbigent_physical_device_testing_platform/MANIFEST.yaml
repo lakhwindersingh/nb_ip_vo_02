@@ -23,9 +23,27 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.1.0
-  detailed: 1.1.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.1.0
+    last_modified: '2027-01-01'
+    content_hash: 403fdb19769f1ce3a7732aa0467e213f542c711d28d18c964ef6311d3d55a097
+    line_count: 85
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.1.0
+    last_modified: '2027-01-01'
+    content_hash: 2084c17f19903e98a0750078eb0185886ed14dbb3363f2805a02b5bbc17f4a4a
+    line_count: 182
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 250b4744a45a2e60a9499dd547eab93cfd07c04b9259b525415fab699fbcdc5c
+    line_count: 9
+    primary_purpose: Readme documentation
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
 - plan_id: master_neutron_binary_look_and_feel_standard

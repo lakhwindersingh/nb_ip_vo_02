@@ -1,38 +1,44 @@
 contract_id: siri_foundation_kit_contract
-version: '1.0.0'
+version: '1.1.0'
 schema_version: '3.0'
 status: active
 owner: percipience-ios-architecture
 plan_id: master_siri_ai_app_intents_foundation
 description: >
-  Shared Swift 6 / iOS 26-27 App Intents and Siri AI wire contract consumed by
-  all downstream L1 domain plans.
+  Shared Swift 6 App Intents and user-initiated context contract consumed by
+  downstream iOS domain plans.
 
 runtime_prerequisites:
-  ios_min_version: '26.0'
+  ios_min_version: '18.0'
   swift_version: '6.0'
   strict_concurrency: complete
-  persistence: SwiftData
+  persistence: opt_in_and_data_minimized
 
 exported_protocols:
   - name: VaultedEntity
-    conforms_to: [AppEntity, IndexedEntity, Sendable]
+    conforms_to: [AppEntity, Hashable, Sendable]
     required_fields: [id, displayRepresentation]
   - name: VoiceActionIntent
     conforms_to: [AppIntent, Sendable]
     default_open_app_when_run: false
     required_fields: [intentInvocationID]
 
-performance_budgets:
+performance_targets:
   intent_dispatch_max_ms: 150
   on_device_ocr_max_ms: 400
   ocr_peak_ram_max_mb: 128
+  measurement_required: true
 
 privacy_invariants:
   on_device_ocr_only: true
-  zero_unredacted_pii_egress: true
-  tcc_preflight_required: true
-  comms_context_opt_in_default: false
+  user_initiated_context_only: true
+  no_direct_messages_or_mail_search: true
+  no_camera_or_screen_capture_without_user_action: true
+  no_network_egress_of_user_context: true
+  redact_common_pii_before_transfer: true
+  permissions_requested_only_on_feature_use: true
+  communication_context_source: user_share_sheet_only
   audio_policy:
-    headphones_route_silent_confirmation: true
+    observe_headphones_route_when_available: true
+    silent_confirmation_guaranteed: false
     expressive_readback_on_query: true

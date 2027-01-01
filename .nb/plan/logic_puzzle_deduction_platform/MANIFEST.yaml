@@ -8,9 +8,27 @@ status: SPECIFICATION
 plan_type: layered_domain_plan
 capability_rating: Domain
 file_versions:
-  concise: 1.3.0
-  detailed: 1.3.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.3.0
+    last_modified: '2027-01-01'
+    content_hash: 5ee0fedee31e2be837b475a6fa2f2e6450921085460eb1c221097d610db9b03e
+    line_count: 86
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.3.0
+    last_modified: '2027-01-01'
+    content_hash: 02d35d5d2fe491d295c3dbb6bd0738827bb7439e846064e3433bb2751dea2e12
+    line_count: 194
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: ''
+    line_count: 0
+    primary_purpose: Readme documentation
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
 external_foundation_references:
 - plan_id: master_neutron_binary_look_and_feel_standard

@@ -1,14 +1,14 @@
 ---
 plan_id: spatial_packing_and_dissection_puzzle_platform
-name: Spatial Packing & Geometric Dissection Puzzle Platform
-version: 1.1.0
+name: Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
+version: 1.2.0
 status: planned
 owner: percipience-domain-apps
 layer: 1
 maturity:
-  stage: IMPLEMENTATION_READY
+  stage: PLANNING
   implementation_status: planned
-  test_coverage: 100
+  test_coverage: 0
   production_ready: false
 semantic_parity:
   composite_score: 0.99
@@ -37,34 +37,33 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [ai_optimal_placement_coach_and_hint_system, capability_driven_privacy_and_disclaimers, comfyui_flux_radial_backdrop_asset_pipeline, historical_polygon_dissection_and_hinge_engine, knuth_algorithm_x_dlx_polyomino_solver, macmahon_edge_color_matching_validator, neutron_binary_3d_glass_look_and_feel, parametric_3d_stl_fabrication_exporter, polycube_3d_voxel_orientation_engine, printable_svg_pdf_cutout_template_generator, progressive_100_level_packing_campaign, public_domain_20_puzzle_and_tool_catalog, siri_and_gemini_voice_placement_hints, wcag_2_2_aaa_accessible_legal_and_game_ui]
+    capabilities: [ai_optimal_placement_coach_and_hint_system, capability_driven_privacy_and_disclaimers, historical_polygon_dissection_and_hinge_engine, ios_accessible_adaptive_spatial_gameplay, ios_app_intents_puzzle_selection, ios_appearance_aware_game_surfaces, knuth_algorithm_x_dlx_polyomino_solver, macmahon_edge_color_matching_validator, polycube_3d_voxel_orientation_engine, progressive_100_level_packing_campaign, responsive_44pt_voiceover_game_interaction, validated_17_puzzle_ios_catalog]
     specs: []
 ---
 
-# Spatial Packing & Geometric Dissection Puzzle Platform — Detailed Plan
+# Spatial Packing & Geometric Dissection Puzzle Platform (iOS) — Detailed Plan
 
 ## 1. Architecture & Foundation Inheritance
-- **Brand & Scope**: Copyright-free spatial packing, polyomino/polycube, and historical dissection platform (**Neutron Binary**) for iOS (Swift 6 + SwiftUI + SceneKit/RealityKit), Android (Kotlin + Jetpack Compose + OpenGL/Filament), Web/CLI Python solver (`workplace/modules/spatial_packing_platform/`), and physical fabrication (SVG/PDF/STL).
-- **Inherited Master Foundations**:
-  - `master_neutron_binary_look_and_feel_standard`: Obsidian/Sapphire/Gold palette, 3D frosted-glass buttons, 3D beveled tiles/blocks, `1.5s` splash, `54pt/dp` tab banners.
-  - `master_siri_ai_app_intents_foundation` & `master_android_assistant_app_actions_foundation`: Voice-assisted piece rotation, placement hints, and puzzle selection.
-  - `master_cross_platform_voice_ui_design_system`: WCAG AA (`>= 4.5:1`) & AAA (`>= 7.0:1`), `44pt/48dp` tap targets, pattern/symbol redundancy for colorblind safety.
+- **Brand & Scope**: Implement the spatial packing, polyomino/polycube, and geometric-dissection app for iOS only, using Swift 6, SwiftUI, and a system 3D renderer only where required. The iOS module is `workplace/modules/spatial_packing_and_dissection_platform/`; Android, web/CLI, printable SVG/PDF, and STL fabrication remain future tracks, not acceptance criteria for this app.
+- **Catalog & Rights**: The app targets the 17 named puzzle families in Tracks A and B. Public-domain mathematical rules do not make third-party diagrams, solution databases, photographs, text, or generated assets public domain; use original geometry/artwork and record sources/licenses for imported material.
+- **Inherited Master Foundations**: Resolve the five plan-DAG predecessors before the spatial target. Reuse the established semantic light/dark palette, responsive layouts, accessible controls, and capability-driven privacy/disclaimer practices; do not copy obsolete Dokus-specific chrome or claim standards that have not been verified.
+- **Interaction Standard**: Provide at least `44pt` iOS targets, VoiceOver-operable rotate/flip/place/undo/hint actions, Dynamic Type-friendly instructions, high-contrast state indicators, and Reduce Motion-aware transitions. Dragging is an optional shortcut, never the only way to play.
 
-## 2. Complete 20-Item Specification, Mathematical Invariants & Solvers
+## 2. iOS Puzzle Catalog, Mathematical Invariants & Solvers
 
 ### Track A: Public Domain Polyomino & Polycube Packings (11 Puzzles)
 | # | ID | Puzzle Name | Piece Set & Exact Geometry | Target Frames & Known Solution Invariants | Solver & Symmetry Group |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `pentomino_12_rectangles` | **Standard 12 Pentominoes** | 12 free pentominoes (`F,I,L,N,P,T,U,V,W,X,Y,Z` = 60 sq) | `6×10` (`2,339`), `5×12` (`1,010`), `4×15` (`368`), `3×20` (`2`) | Knuth Algorithm X (DLX), `D4` dihedral (8 transforms), 1 piece pinned to break global symmetry |
-| 2 | `pentomino_8x8_dudeney` | **8×8 Checkerboard Pentominoes (Dudeney)** | 12 free pentominoes (60 sq) | `8×8` board (64 sq) with 4 designated holes (e.g., center `2×2` or 4 corners) | DLX with pre-excluded hole columns + checkerboard parity check |
+| 2 | `pentomino_8x8_dudeney` | **8×8 Checkerboard Pentominoes (Dudeney)** | 12 free pentominoes (60 sq) | `8×8` board (64 sq) with one fixed, published 4-cell mask; do not offer alternative masks without separate solvability checks | DLX with pre-excluded hole columns + checkerboard parity check |
 | 3 | `pentomino_18_onesided` | **One-Sided Pentominoes (18 Pieces)** | 18 one-sided pentominoes (`F,L,N,P,Y,Z` chiral pairs + 6 achiral = 90 sq) | `9×10` (`46`+ solutions) and `6×15` frames | DLX restricted to `C4` rotations only (`0°, 90°, 180°, 270°`; reflection forbidden) |
 | 4 | `polyomino_order_1_5_complete` | **Order 1–5 Complete Polyomino Set** | 21 pieces: 1 monomino + 1 domino + 2 trominoes + 5 tetrominoes + 12 pentominoes (89 sq) | `9×10` frame with 1 designated hole | DLX with 21 piece-identity columns + 89 cell columns |
 | 5 | `hexomino_35_free` | **35 Free Hexominoes** | 35 distinct 6-square pieces (210 sq) | Non-rectangular symmetrical polygons, crosses, Aztec diamonds (rectangles provably impossible via parity coloring) | DLX with `D4` transforms + checkerboard parity pre-validator rejecting impossible frames |
 | 6 | `pentacube_3d_box` | **3D Pentacube Box Packing** | 12 flat pentominoes extruded to 3D `5`-cube blocks (60 cubes) | `6×5×2` and `5×4×3` solid rectangular prisms | 3D DLX over `24` proper rotations (`SO(3)` cube group) |
-| 7 | `pentacube_29_all_3d` | **29 Pentacubes (All 3D 5-Cube Shapes)** | All 29 distinct 3D 5-cube shapes (145 cubes) | `5×5×5` cube with `20`-cube hollow core (`125`? Note: `145` cubes fill `5×5×5 + 20` or `29×5×1` slab; `5×5×5` uses 25-piece subset or `5×5×6` minus 5-cube core) | 3D DLX with explicit volume-to-frame invariant (`sum(piece_volumes) == frame_cells`) |
+| 7 | `pentacube_29_all_3d` | **29 Pentacubes (All 3D 5-Cube Shapes)** | All 29 distinct 3D 5-cube shapes (145 cubes) | A `5×5×5` box is impossible (125 cells). Candidate only: `6×5×5` box (150 cells) with a specified 5-cell void (145 usable cells); do not ship until that exact void has a solver-verified packing. A `29×5×1` slab is invalid for non-planar pieces. | 3D DLX with exact volume and a stored, reproducible solution certificate |
 | 8 | `conway_cube_packing` | **Conway's Cube Puzzle** | Rectangular cuboid blocks staggered in perpendicular orientations (e.g., `1×2×4`, `1×1×3`, `1×2×2`, `1×1×1` sets) | `4×4×4` (`64` cubes) or `5×5×5` (`125` cubes) via perpendicular axis staggering | 3D DLX over 6 axis-aligned cuboid orientations + volume parity guard |
 | 9 | `slothouber_graatsma_3x3x3` | **Slothouber–Graatsma Puzzle** | Six `1×2×2` blocks + three `1×1×1` unit cubes (`27` cubes) | `3×3×3` cube (**1 unique solution** up to rotation/reflection) | 3D DLX / backtracking with `1×1×1` body-diagonal symmetry invariant |
-| 10 | `hoffman_packing_puzzle` | **Hoffman's Packing Puzzle** | 27 identical `A×B×C` cuboids (`A ≠ B ≠ C`, e.g., `1×1.25×1.5` or integer `4×5×6`) | Cube of side `A + B + C` (`27` blocks, `6` distinct orientations) | Continuous/scaled 3D axis-aligned BSP packing solver (`A+B+C` edge constraint) |
+| 10 | `hoffman_packing_puzzle` | **Hoffman's Packing Puzzle (Research Candidate)** | 27 identical `A×B×C` cuboids with unequal positive dimensions | The stated cube of side `A+B+C` is not an exact packing: its volume is strictly greater than `27ABC` when dimensions are unequal. Keep this entry non-playable until a historically grounded, exact-volume target and packing certificate are established. | Candidate generator must reject volume mismatch before search; no UI claim until a verified fixture exists |
 | 11 | `macmahon_squares_24` | **MacMahon Squares (24 Tiles)** | 24 squares divided into 4 edge-triangles using 3 colors | `4×6` rectangle where all touching edges match color and outer border is 1 solid color | Backtracking with edge-color constraint propagation + border-color bitmask |
 
 ### Track B: Historical Public Domain Dissection Puzzles (6 Puzzles)
@@ -77,37 +76,39 @@ plan_dag:
 | 16 | `four_ts_puzzle` | **The Four T's Puzzle** | 4 identical capital "T" shapes with `45°` beveled cuts | Solid square frame | `45°` step rotation + edge-alignment snap validator |
 | 17 | `greek_cross_to_square` | **Greek Cross to Square (4-Piece)** | 4 identical quadrilateral pieces cut from a symmetrical Greek cross | Solid square via inward rotation | Rotational symmetry (`C4`) & SAT overlap check |
 
-### Track C: Open-Source Digital, Printable & 3D Fabrication Tracks (3 Tracks)
+### Track C: iOS Platform Capabilities (3 Tracks)
 | # | ID | Track Name | Scope & Deliverables | Technical Implementation |
 | :--- | :--- | :--- | :--- | :--- |
-| 18 | `dlx_catalog_solver_cli` | **Open-Source Exact-Cover Solver & Catalog** | Python/Rust DLX solver + JSON solution catalog for all 11 polyomino/polycube puzzles + custom user-defined frame generator | Knuth's Algorithm X with Dancing Links (`workplace/modules/spatial_packing_platform/solvers/dlx.py`), symmetry breaking, and deterministic solution enumeration |
-| 19 | `printable_svg_pdf_and_stl` | **Printable Cutout & 3D-Print STL Exporter** | Exact-dimension SVG/PDF templates (wood/cardboard/laser) + watertight binary STL meshes for 3D polycubes and 16-cube rooms | Parametric unit scale (`mm`), laser kerf offset, and `0.2mm` 3D-print clearance tolerance (`workplace/modules/spatial_packing_platform/export/`) |
-| 20 | `progressive_100_level_mode` | **Progressive 100-Level Interactive Mode** | 100 curated `8×8` & multi-frame levels with rotate, flip, undo, and step-by-step AI placement hints | Difficulty-graded level manifest + `PuzzlePave`-style progressive unlock + VoiceOver/TalkBack grid-coordinate placement |
+| 18 | `ios_exact_cover_solver` | **On-Device Exact-Cover Solver** | Deterministic 2D/3D placement generation, validation, hints, and cancellable search for supported discrete puzzles | Swift DLX/backtracking with canonical orientation sets, bounds, cancellation, and verified fixtures |
+| 19 | `ios_accessible_puzzle_interaction` | **Accessible Spatial Interaction** | Responsive boards, piece manipulation, coordinate placement, rotation/flip, undo, and clear status feedback | SwiftUI controls plus SceneKit/RealityKit only for spatial views that need depth; test alternatives to drag gestures |
+| 20 | `ios_progressive_campaign` | **Progressive 100-Level Campaign** | Curated levels with local progression; only publish levels with exact geometry and solver certificates | Seeded level manifest and accessibility-operable placement, reset, undo, and hint actions |
 
 ## 3. Core Engineering Standards & Guardrails
-- **Mathematical Exactness**: Every polyomino/polycube puzzle validates `sum(piece_cells) == target_cells` and parity invariants before launching DLX. Dissection puzzles use exact rational/double-precision SAT (Separating Axis Theorem) + area-coverage epsilon (`< 1e-6`) to prevent false-positive overlaps or gaps.
+- **Mathematical Exactness**: Every discrete puzzle validates `sum(piece_cells) == usable_frame_cells`, legal orientations, and applicable parity invariants before search. Dissection validation uses exact rational coordinates where practical and bounded tolerances otherwise. Any printed solution count is a regression fixture only after the solver and an identified source reproduce it.
+- **Solver Safety**: Bound search depth, placement counts, and memory; support task cancellation; reject malformed dimensions and integer overflow; never block the main actor during exact-cover search.
+- **Content Safety**: Store a fixed board mask, piece set, provenance, and a solver-generated certificate for every shipped level. Research candidates with unresolved geometry remain hidden from the playable catalog.
 - **Interactive Controls & Coaching**:
   - Tap-to-rotate (`90°` or `45°`), double-tap/button-to-flip (disabled on one-sided sets), drag-and-snap to grid or polygon vertices, and an AI **Hint** button backed by live DLX/SAT remaining-state search.
 - **Physical Fabrication Accuracy**:
   - SVG/PDF exports include a `10mm` calibration scale bar, fold/cut layer separation, and piece labels; STL exports verify manifold watertightness before saving.
 
 ## 4. Verification Gates
-- **Combinatorial Solver Suite**: Automated `pytest` suite verifying known solution counts (e.g., `6×10` pentominoes = `2,339`, Slothouber–Graatsma = `1`, Stomachion = `536` modulo `D4`, MacMahon `4×6` border-matched solutions > `0`).
-- **Dissection & SAT Suite**: Unit tests verifying valid target assemblies and zero-overlap tolerances for Tangram, Dudeney's Haberdasher, Sam Loyd's 5-Piece, Four T's, and Greek Cross.
-- **Fabrication Export Gate**: Automated checks validating non-empty SVG/PDF geometry and watertight STL triangle normals/manifoldness.
+- **Combinatorial Solver Suite**: Swift unit tests verify exact-cover solutions, invalid-volume rejection, deterministic generation, and known counts only when sourced and independently reproduced.
+- **Dissection Suite**: Unit tests verify polygon area coverage, non-overlap, legal transforms, and valid target assemblies for each shipped dissection fixture.
+- **iOS App Gate**: Build the app for Simulator and verify campaign routing, persistence, accessible interaction state, and appearance-aware layout; simulator tests do not substitute for VoiceOver review.
 
 ## 5. Accessibility, Responsive Layout & Appearance Gate
-- Keep controls at least `44pt` on iOS and `48dp` on Android; provide VoiceOver/TalkBack-operable rotate, flip, and coordinate-step placement alternatives for drag-only interactions.
+- Keep controls at least `44pt` on iOS; provide VoiceOver-operable rotate, flip, and coordinate-step placement alternatives for drag-only interactions.
 - Give interactive puzzle pieces, cells, edges, and target silhouettes meaningful names, values, and hints; pair MacMahon edge colors with distinct geometric patterns/symbols so color is never the sole cue.
 - Support larger text, compact/regular devices, and high-contrast appearances; prevent action rows and instructions from shrinking or clipping.
 - Size boards and 3D viewports to available space while preserving aspect ratios; verify representative puzzles in light, dark, and increased-contrast modes.
 
-## Look & Feel v2.0.0, ComfyUI Normalization & Gameplay Enhancements
-- **Color Mode Parity**: Light (`#F7F5F0` / `#FFFFFF` / `#0F4C81` / `#D97706`), Dark (`#0B0E14` / `#151A24` / `#38BDF8` / `#FBBF24`), and High-Contrast AAA (`#FFFFFF` / `#000000`, `>= 7.0:1`, Material You dynamic color disabled in AAA).
-- **ComfyUI Asset Grammar & Backdrop Normalization**: Generates Light/Dark banners, adaptive icons, and per-game/in-game sprites via Comfy Cloud (`flux1-dev.safetensors`) or local ComfyUI (`sd_xl_base_1.0.safetensors`) with deterministic Pillow/CoreGraphics fallback, locked `45°` isometric `62%` framing, and `#0B0E14` radial backdrop normalization.
-- **3D Surfaces & Gameplay Guards**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle, and `36–38pt/dp` Keypad 3D frosted-glass buttons (`3.5pt/dp` lip, `2.5pt/dp` spring press); `Dokus3DBoardModifier` / `Dokus3DTileModifier`; `DokusStripedCardChrome` across all list, rules, and legal views; `10`-hint per-game cap; `5`-mistake / illegal-move loss guard; `TimelineView`-isolated timers; level/difficulty-switch re-randomization; and automatic StoreKit 2 / Play Billing v7 Pro activation.
+## Look, Feel & Gameplay Enhancements
+- **Appearance**: Reuse the completed shared visual foundation's semantic colors and surface rules; support light, dark, and increased-contrast appearance. Do not copy another app's chrome or force a 3D look onto flat 2D geometry.
+- **Assets**: Prefer crisp vector geometry and existing reusable materials. Generate Comfy Cloud assets only if a verified visual need cannot be met with vectors or existing licensed assets; preserve provenance and do not distort board geometry or piece identity.
+- **Controls & Campaign**: Meet the inherited 44pt target; use game-specific legal move availability, visible undo/reset/hint states, bounded hints, meaningful accessibility values, and cancellable stage changes. Do not inherit unrelated mistake/loss or StoreKit rules unless this app actually implements them.
 
 ## Privacy, Legal Disclaimers & Regulatory Compliance
-- **Capability-Driven Deduction (`master_digital_compliance_privacy_disclaimers_standard`)**: Translates registered hardware, network, monetization, and gameplay capabilities into offline-first native Privacy Policy, Disclaimers & Terms (EULA), App Store / Google Play Nutrition Labels (`Data Not Collected`), System Permission manifests, and Accessibility Statements rendered in `DokusStripedCardChrome`.
-- **Domain Compliance Scope**: Clean-room public-domain combinatorial geometry & historical dissection warranty (zero copyright encumbrance), exact DLX/SAT solvability guarantee, and on-device AI placement coach advisory.
-- **CI Legal Invariant Gate**: Automated unit tests verify 100% capability-to-legal coverage, clean-room public-domain compliance, and zero forbidden trademark or ungrounded telemetry claims.
+- **Capability-Driven Notices**: Follow `master_digital_compliance_privacy_disclaimers_standard` and describe the actual iOS app's local persistence, StoreKit use, permissions, network behavior, and optional App Intents accurately. Never claim `Data Not Collected`, zero telemetry, encryption, or certifications without evidence.
+- **Puzzle Content & Solver Disclaimer**: Cite provenance for historical rules and imported content. Do not warrant that every historical reconstruction is authoritative; advertise solvability only for levels with a passing solver certificate.
+- **Privacy Tests**: Verify that OCR is on-device, user-shared content is not persisted by default, and no unimplemented network, camera, contact, message, mail, or location access is disclosed as enabled.

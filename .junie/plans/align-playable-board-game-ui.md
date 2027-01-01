@@ -13,7 +13,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 - **Out of scope:** Changes to game rules, catalogs, or networking. The user-requested extension also audits and improves the Progressive Maze, Tactile Puzzle, Indian Card Games, and Boardless Tabletop packages for accessible controls, device-adaptive presentation, consistent interaction availability, and light/dark board surfaces.
 - **Additional scope:** A per-game, per-difficulty ten-stage Indian-games campaign and responsive sizing refinement, implemented without changing the historical board rules or coordinate systems.
 - **Variant extension:** Add historically distinct, well-specified named Indian-game variants to PasaCowrie as separate catalog entries with independent rules and guides. Include a reusable four-arm 3-by-8 board layout meeting at a central ghar/charkoni for variants whose rules call for it; do not silently replace existing game rules or invent unspecified mechanics.
-- **Spatial puzzle extension:** Implement the iOS deliverables from `.nb/plan/spatial_packing_and_dissection_puzzle_platform/detailed.md`, including the user-selected full transitive predecessor closure for its Siri/App Intents, Android assistant, and cross-platform voice UI foundations. Keep non-iOS spatial-app deliverables and physical fabrication out of scope; resolve contradictory or underspecified puzzle geometry before exposing it as playable content.
+- **Spatial puzzle extension:** Implement the iOS deliverables from `.nb/plan/spatial_packing_and_dissection_puzzle_platform/detailed.md`, including the user-selected full five-master predecessor closure for App Intents, Android assistant actions, cross-platform voice UI, privacy/disclaimers, and visual design. Keep non-iOS spatial-app deliverables and physical fabrication out of scope; resolve contradictory or underspecified puzzle geometry before exposing it as playable content.
 
 ### Acceptance Criteria
 - Every playable board game uses a consistent hierarchy for title/timer, score or turn context, board surface, actions, and status/outcome feedback.
@@ -40,7 +40,7 @@ Unify the visual presentation of Varga’s playable board games so players see c
 
 ### Spatial Puzzles iOS Extension
 - Deliver the iOS spatial-packing/dissection experience with validated puzzle geometry and legal moves, responsive/accessible gameplay, an appearance-aware shared visual system, and accurate privacy/disclaimer content.
-- Complete the three unfinished transitive foundation plans before the target plan; do not infer non-iOS spatial-app or fabrication completion from prerequisite work.
+- Complete all five transitive foundation plans before the target plan; do not infer non-iOS spatial-app or fabrication completion from prerequisite work.
 - Do not claim a 29-pentacube 5×5×5 packing: 145 unit cubes cannot fit in 125 cells. Any revised frame must have exact volume and a solver-verified packing certificate before it is playable.
 
 # Technical Design
@@ -314,18 +314,18 @@ Every LexiconForge catalog entry has a stage-responsive generator and passes the
 ### ✓ Step 32: Resolve spatial plan scope, dependencies, and mathematical invariants
 Establish the user-approved full prerequisite closure and an evidence-backed puzzle catalog boundary before adding gameplay.
 
-- Extract the strict target checklist and the three unfinished predecessor checklists; resolve the implementation order. The target module does not yet exist; comparable legal/accessibility patterns exist in Udokus, and the repository has no Android Gradle module.
+- Extract the strict target checklist and the five predecessor checklists; resolve the implementation order. The target module does not yet exist; comparable legal/accessibility patterns exist in Udokus, and the repository has no Android Gradle module.
 - Confirm the 29 pentacubes total 145 cells, so the 5×5×5 frame is impossible. A published 3×7×7 arrangement requires two additional monominoes; treat any 29-only 145-cell frame as unconfirmed until the exact geometry and a solver certificate are available.
 - Record the user's iOS target scope and explicit full predecessor closure; keep physical fabrication and non-iOS target-app features outside the spatial app, and gate all puzzle content on exact geometry and validation.
 
-### * Step 33: Implement Siri and App Intents foundation predecessor
+### ✓ Step 33: Implement Siri and App Intents foundation predecessor
 The unfinished iOS Siri foundation plan is implemented and tested before the spatial-puzzle target.
 
 - Complete the `master_siri_ai_app_intents_foundation` checklist, extending existing `SiriFoundationKit` components without breaking their current consumers.
 - Implement only supported, privacy-governed platform APIs; no unsupported access to personal Messages, Mail, calendar, camera, or model services.
 - Add unit tests for App Intents/entity routing, idempotency, privacy redaction, cancellation, permissions, and any supported persistence or entitlement contract.
 
-###   Step 34: Implement Android assistant foundation predecessor
+### * Step 34: Implement Android assistant foundation predecessor
 The unfinished Android app-actions foundation is implemented and tested before the spatial-puzzle target.
 
 - Complete the `master_android_assistant_app_actions_foundation` checklist, creating a maintainable Android/Compose module and validated Gradle configuration where the environment supports it.
@@ -339,28 +339,42 @@ The shared voice-first design foundation is implemented and tested before the sp
 - Verify light/dark/high-contrast semantics, contrast targets, Dynamic Type/layout behavior, touch targets, and voice feedback choreography on platforms available in the workspace.
 - Keep platform-specific code and token generation deterministic; clearly mark any unsupported CarPlay/Android Auto or screenshot-parity deliverables.
 
-###   Step 36: Implement validated spatial puzzle models and solver foundations
+###   Step 36: Implement privacy, compliance, and disclaimer foundation predecessor
+The unfinished digital-compliance master is implemented with capability-accurate notices and privacy-by-default requirements.
+
+- Complete `master_digital_compliance_privacy_disclaimers_standard`; reconcile platform-specific disclosures with actual app storage, analytics, permissions, purchases, and user-shared content.
+- Remove unsupported certification, legal-compliance, uniqueness, telemetry, and privacy guarantees; preserve accessibility information without claiming formal conformance.
+- Add cross-app copy tests and update any required canonical contract/checklist artifacts before proceeding.
+
+###   Step 37: Implement shared visual design foundation predecessor
+The unfinished app look-and-feel master is implemented with reusable, accessible visual tokens and documented asset standards.
+
+- Complete `master_neutron_binary_look_and_feel_standard`; define semantic surfaces, color contrast, typography, spacing, touch targets, theme behavior, and asset provenance.
+- Integrate reusable SwiftUI/Compose tokens/components where supported and document verified platform limitations.
+- Validate light/dark, increased contrast, Dynamic Type, and compact/regular behavior without generating artwork unless a demonstrated gap requires it.
+
+###   Step 38: Implement validated spatial puzzle models and solver foundations
 The iOS kit represents only mathematically valid piece sets, orientations, boards, and placements, with deterministic solver-backed validation.
 
 - Add the spatial-puzzle Swift package and model discrete 2D/3D pieces, board masks, legal orientations, placements, and exact volume/area invariants.
 - Implement bounded, cancellation-aware exact-cover/search validation and tests for known fixtures, invalid geometry, and deterministic solution/hint behavior.
 - Keep continuous dissections, fabrication exporters, web/CLI, Android, and external AI integrations out of the iOS implementation unless their interfaces can be honestly supported.
 
-###   Step 37: Add responsive, accessible iOS gameplay and campaign
+###   Step 39: Add responsive, accessible iOS gameplay and campaign
 The iOS app presents playable, validated spatial puzzles with touch and non-drag alternatives across supported device sizes.
 
 - Add the curated playable catalog and progressive campaign only for configurations with validated starts and solvability evidence.
 - Provide select/move/rotate/flip/undo/hint controls, coordinate-based alternatives to dragging, VoiceOver values, usable hit areas, reduced-motion behavior, and orientation-safe board sizing.
 - Reuse established app-level materials, themes, controls, list/detail patterns, and dynamic-type behavior; create new assets only for demonstrated gaps.
 
-###   Step 38: Integrate privacy, disclaimers, visual assets, and app configuration
+###   Step 40: Integrate privacy, disclaimers, visual assets, and app configuration
 The spatial app’s legal copy and branding accurately describe its actual offline and data behavior.
 
 - Follow the canonical privacy/disclaimer plan and existing game-app legal notice patterns; document only verified storage, analytics, network, purchase, and AI behavior.
 - Add appearance-aware Privacy & Disclaimers and Rules/Coach information, app metadata/configuration, and any required asset provenance; do not claim generation that did not occur.
 - Keep the chosen iOS product identity/configuration consistent with repository conventions and preserve secrets and unrelated app data.
 
-###   Step 39: Validate spatial gameplay, app builds, and plan completion
+###   Step 41: Validate spatial gameplay, app builds, and plan completion
 The implemented iOS scope passes solver/gameplay tests, package and simulator builds, and project integrity checks.
 
 - Test exact-cover correctness, malformed-state safety, move/undo, hints, progression, persistence, accessibility-facing state, and catalog integrity.

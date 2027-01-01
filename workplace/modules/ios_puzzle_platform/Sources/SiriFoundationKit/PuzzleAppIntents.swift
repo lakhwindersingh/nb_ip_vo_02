@@ -48,41 +48,4 @@ public enum PlayFormatAppEnum: String, AppEnum, Sendable {
     ]
 }
 
-@available(iOS 16.0, macOS 13.0, *)
-public struct PuzzleAppEntity: AppEntity, Sendable {
-    public static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Logic Puzzle")
-    public static let defaultQuery = PuzzleEntityQuery()
-
-    public var id: String
-    public var name: String
-    public var summary: String
-
-    public var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(name)", subtitle: "\(summary)")
-    }
-
-    public init(id: String, name: String, summary: String) {
-        self.id = id
-        self.name = name
-        self.summary = summary
-    }
-}
-
-@available(iOS 16.0, macOS 13.0, *)
-public struct PuzzleEntityQuery: EntityQuery, Sendable {
-    public init() {}
-
-    public func entities(for identifiers: [String]) async throws -> [PuzzleAppEntity] {
-        identifiers.map { PuzzleAppEntity(id: $0, name: $0.capitalized, summary: "No-guessing logic puzzle") }
-    }
-
-    public func suggestedEntities() async throws -> [PuzzleAppEntity] {
-        [
-            PuzzleAppEntity(id: "killer_sudoku", name: "Killer Sudoku", summary: "Sudoku + sum cages"),
-            PuzzleAppEntity(id: "kakuro", name: "Kakuro", summary: "Crossword with numbers"),
-            PuzzleAppEntity(id: "nonograms", name: "Nonograms (Picross)", summary: "Run-length pixel art"),
-            PuzzleAppEntity(id: "slitherlink", name: "Slitherlink", summary: "Single non-crossing loop"),
-        ]
-    }
-}
 #endif

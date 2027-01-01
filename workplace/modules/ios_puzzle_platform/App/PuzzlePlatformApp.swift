@@ -1,4 +1,5 @@
 import SwiftUI
+import AppIntents
 import PuzzlePlatformKit
 import PuzzlePlatformUI
 import SiriFoundationKit
@@ -14,8 +15,9 @@ final class AppAccessState: ObservableObject {
 
     @Published var isProcessingPurchase = false
     @Published var purchaseStatusMessage: String?
+    @Published var proProductOptions: [ProProductOption] = []
 
-    private let storeKit = StoreKit2EntitlementService(initialTier: .free)
+    private let storeKit = StoreKit2EntitlementService(productIDs: StoreKit2EntitlementService.proProductIDs)
 
     init() {
         Task { [weak self, storeKit = self.storeKit] in
@@ -29,10 +31,13 @@ final class AppAccessState: ObservableObject {
                     }
                 }
             }
+            let products = await storeKit.availableProProducts()
             let refreshed = await storeKit.refreshEntitlements()
             guard let self else { return }
-            if refreshed == .pro {
-                self.entitlement = .pro
+            self.proProductOptions = products.sorted { $0.id < $1.id }
+            self.entitlement = refreshed
+            if let pendingEntry = PendingPuzzleIntentRoute.consume() {
+                self.launchGame(pendingEntry)
             }
         }
     }
@@ -58,12 +63,12 @@ final class AppAccessState: ObservableObject {
         }
     }
 
-    func upgradeToPro() {
+    func upgradeToPro(productID: String) {
         guard !isProcessingPurchase else { return }
         isProcessingPurchase = true
         purchaseStatusMessage = nil
         Task {
-            let outcome = await storeKit.purchasePro()
+            let outcome = await storeKit.purchasePro(productID: productID)
             self.entitlement = outcome.tier
             self.purchaseStatusMessage = outcome.message
             self.isProcessingPurchase = false
@@ -208,20 +213,42 @@ struct TierPaywallSheet: View {
                     .padding(.horizontal)
             }
 
-            Button {
-                access.upgradeToPro()
-            } label: {
-                if access.isProcessingPurchase {
-                    ProgressView()
-                        .tint(.white)
-                        .frame(maxWidth: .infinity)
+            Group {
+                if access.proProductOptions.isEmpty {
+                    Text("Purchase options are unavailable right now. Check your connection or try again later.")
+                        .font(.caption)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
                 } else {
-                    Text("Upgrade to Pro (StoreKit 2)")
-                        .frame(maxWidth: .infinity)
+                    VStack(spacing: 10) {
+                        ForEach(access.proProductOptions) { product in
+                            Button {
+                                access.upgradeToPro(productID: product.id)
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(product.displayName)
+                                            .font(.subheadline.weight(.semibold))
+                                        Text(product.billingPeriod ?? "One-time purchase")
+                                            .font(.caption)
+                                            .foregroundStyle(.white.opacity(0.82))
+                                    }
+                                    Spacer()
+                                    if access.isProcessingPurchase {
+                                        ProgressView().tint(.white)
+                                    } else {
+                                        Text(product.displayPrice)
+                                            .font(.headline.monospacedDigit())
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                            .disabled(access.isProcessingPurchase || access.entitlement == .pro)
+                            .buttonStyle(DokusPrimaryButtonStyle())
+                        }
+                    }
                 }
             }
-            .disabled(access.isProcessingPurchase)
-            .buttonStyle(DokusPrimaryButtonStyle())
             .padding(.horizontal)
 
             Button("Restore Purchases") {
@@ -985,5 +1012,17 @@ struct DokusGameCatalogCard: View {
         .contentShape(shape)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Opens \(title)")
+    }
+}
+
+@available(iOS 16.0, *)
+struct UdokusAppShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: OpenLogicPuzzleIntent(),
+            phrases: ["Open \(\.$puzzle) in \(.applicationName)"],
+            shortTitle: "Open Puzzle",
+            systemImageName: "puzzlepiece"
+        )
     }
 }

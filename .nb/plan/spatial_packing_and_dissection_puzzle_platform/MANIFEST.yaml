@@ -1,8 +1,8 @@
 schema_version: '3.0'
 plan_id: spatial_packing_and_dissection_puzzle_platform
-plan_name: Spatial Packing & Geometric Dissection Puzzle Platform
-name: Spatial Packing & Geometric Dissection Puzzle Platform
-version: 1.1.0
+plan_name: Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
+name: Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
+version: 1.2.0
 layer: 1
 status: planned
 plan_type: layered_domain_plan
@@ -19,20 +19,18 @@ external_foundation_references:
   source: .nb/plan/master/cross-platform-voice-ui-design-system
 - plan_id: master_digital_compliance_privacy_disclaimers_standard
   source: .nb/plan/master/digital-compliance-privacy-disclaimers-standard
-description: 'Percipience-compatible domain plan for a copyright-free spatial packing,
-  polyomino/polycube, and historical geometric dissection puzzle platform featuring
-  17 public-domain combinatorial and dissection puzzles (2D/3D polyominoes, pentacubes,
-  Conway, Slothouber-Graatsma, Hoffman, MacMahon squares, Tangram, Stomachion, Dudeney
-  Haberdasher, Sam Loyd 5-piece, Four T''s, Greek Cross) plus 3 open-source digital,
-  printable SVG/PDF cutout, and parametric 3D STL fabrication tracks powered by Knuth''s
-  Algorithm X (DLX), 3D voxel orientation solvers, and continuous polygon snap/hinge
-  engines.
+description: 'iOS-only domain plan for an accessible spatial packing, polyomino/polycube,
+  and geometric-dissection app featuring 17 named puzzle families, a bounded on-device
+  solver, and a 100-level campaign. Imported diagrams, catalogs, text, and artwork
+  require provenance and license review. Android, web/CLI, printable templates, and
+  STL fabrication are outside the spatial app scope; five master plans remain required
+  transitive predecessors.
 
   '
 maturity:
-  stage: IMPLEMENTATION_READY
+  stage: PLANNING
   implementation_status: planned
-  test_coverage: 100
+  test_coverage: 0
   production_ready: false
 semantic_parity:
   composite_score: 0.99
@@ -45,30 +43,46 @@ semantic_parity:
     doc_parity: 0.98
     supply_chain_parity: 1.0
 file_versions:
-  concise: 1.1.0
-  detailed: 1.1.0
-  readme: 1.0.0
+  concise:
+    path: concise.md
+    version: 1.1.0
+    last_modified: '2027-01-01'
+    content_hash: 631ca217b454061132fa838dc66957b9ce36c3953e23fd0b8120de1e129fd573
+    line_count: 75
+    primary_purpose: Concise documentation
+  detailed:
+    path: detailed.md
+    version: 1.1.0
+    last_modified: '2027-01-01'
+    content_hash: aadb68b0ce162043b9e1da765185a65dd5a0055a00a1baf8d4afc0edc0449f03
+    line_count: 114
+    primary_purpose: Detailed documentation
+  readme:
+    path: README.md
+    version: 1.0.0
+    last_modified: '2027-01-01'
+    content_hash: 0f6fc9f1c6781d94ff5cb80e24ab4a08f637c8fdd84d19971dff036386ad6060
+    line_count: 8
+    primary_purpose: Readme documentation
 tier_mapping:
   tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
   tier_1: System Invariants & Schemas (.nb/context/)
   tier_2: Domain Contracts, Combinatorial Solvers & Design Tokens (workplace/config/)
   tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
-  tier_4: Workspace Execution, Cross-Platform Apps, STL/SVG Exporters & Tests (workplace/modules/spatial_packing_platform/)
+  tier_4: iOS SwiftUI App, Spatial Solvers & Tests (workplace/modules/spatial_packing_and_dissection_platform/)
 key_capabilities:
-- public_domain_20_puzzle_and_tool_catalog
+- validated_17_puzzle_ios_catalog
 - knuth_algorithm_x_dlx_polyomino_solver
 - polycube_3d_voxel_orientation_engine
 - historical_polygon_dissection_and_hinge_engine
 - macmahon_edge_color_matching_validator
-- printable_svg_pdf_cutout_template_generator
-- parametric_3d_stl_fabrication_exporter
 - progressive_100_level_packing_campaign
 - ai_optimal_placement_coach_and_hint_system
-- neutron_binary_3d_glass_look_and_feel
-- siri_and_gemini_voice_placement_hints
-- comfyui_flux_radial_backdrop_asset_pipeline
+- ios_accessible_adaptive_spatial_gameplay
+- ios_appearance_aware_game_surfaces
+- ios_app_intents_puzzle_selection
 - capability_driven_privacy_and_disclaimers
-- wcag_2_2_aaa_accessible_legal_and_game_ui
+- responsive_44pt_voiceover_game_interaction
 dependencies:
   requires:
   - master_neutron_binary_look_and_feel_standard
@@ -89,18 +103,16 @@ plan_dag:
     capabilities:
     - ai_optimal_placement_coach_and_hint_system
     - capability_driven_privacy_and_disclaimers
-    - comfyui_flux_radial_backdrop_asset_pipeline
     - historical_polygon_dissection_and_hinge_engine
+    - ios_accessible_adaptive_spatial_gameplay
+    - ios_app_intents_puzzle_selection
+    - ios_appearance_aware_game_surfaces
     - knuth_algorithm_x_dlx_polyomino_solver
     - macmahon_edge_color_matching_validator
-    - neutron_binary_3d_glass_look_and_feel
-    - parametric_3d_stl_fabrication_exporter
     - polycube_3d_voxel_orientation_engine
-    - printable_svg_pdf_cutout_template_generator
     - progressive_100_level_packing_campaign
-    - public_domain_20_puzzle_and_tool_catalog
-    - siri_and_gemini_voice_placement_hints
-    - wcag_2_2_aaa_accessible_legal_and_game_ui
+    - responsive_44pt_voiceover_game_interaction
+    - validated_17_puzzle_ios_catalog
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

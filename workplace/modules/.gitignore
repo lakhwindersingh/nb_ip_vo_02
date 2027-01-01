@@ -1,0 +1,67 @@
+# ==============================================================================
+# workplace/modules/.gitignore — Swift (Xcode / SwiftPM) & Kotlin (Gradle / Android)
+# ==============================================================================
+
+# --- Swift Package Manager & Xcode Build Artifacts ---
+.build/
+.swiftpm/
+DerivedData/
+*.xcresult
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+project.xcworkspace/xcuserdata/
+# Note: Package.resolved is intentionally NOT ignored when pinning dependencies;
+# uncomment below if you want Package.resolved untracked:
+# Package.resolved
+
+# --- Kotlin / Gradle / Android Build Artifacts ---
+.gradle/
+.kotlin/
+build/
+**/build/
+out/
+.cxx/
+.externalNativeBuild/
+captures/
+local.properties
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.hprof
+*.jks
+*.keystore
+
+# --- JetBrains / Android Studio / IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# --- OS, Logs, Test Outputs & Secrets ---
+.DS_Store
+*.log
+*.swp
+*~
+arbigent-result/
+TestResults/
+.env
+.env.*
+*.env
+!.env.example

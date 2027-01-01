@@ -103,7 +103,6 @@ struct GeometryAndSolverTests {
         #expect(candidateMask.usableCells.count == 145)
     }
 
-
     @Test("Two dominoes certify an exact 2x2 cover and detect certificate tampering")
     func twoDimensionalCertificateReplay() throws {
         let board = try BoardMask(id: "square-2", dimension: .twoD, usableCells: squareCells(size: 2))

@@ -5,13 +5,18 @@ import SwiftUI
 public enum SpatialDesignTokens {
     public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
-    public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0 Alabaster Vellum
-    public static let surfacePrimaryDark = Color(red: 0.043, green: 0.055, blue: 0.078)  // #0B0E14 Deep Obsidian
+    public static let compactBoardMaxSide: CGFloat = 340
+    public static let regularBoardMaxSide: CGFloat = 460
+    public static let compact3DViewportHeight: CGFloat = 160
+    public static let regular3DViewportHeight: CGFloat = 220
+    public static let gameTitleFont = Font.headline.weight(.bold)
+    public static let surfacePrimaryLight = Color(red: 0.976, green: 0.969, blue: 0.949) // LexiconForge editorial ivory
+    public static let surfacePrimaryDark = Color(red: 0.055, green: 0.067, blue: 0.090)  // LexiconForge midnight ink
     public static let surfaceElevatedDark = Color(red: 0.082, green: 0.102, blue: 0.141) // #151A24 Graphite Slate
-    public static let accentBrandLight = Color(red: 0.059, green: 0.298, blue: 0.506)    // #0F4C81 Prussian Sapphire
+    public static let accentBrandLight = Color(red: 0.078, green: 0.282, blue: 0.510)    // LexiconForge sapphire
     public static let accentBrandDark = Color(red: 0.220, green: 0.741, blue: 0.973)     // #38BDF8 Sky Sapphire
-    public static let accentGold = Color(red: 0.851, green: 0.467, blue: 0.024)          // #D97706 Solar Gold
-    public static let accentGoldBright = Color(red: 0.984, green: 0.749, blue: 0.141)    // #FBBF24 Bright Gold
+    public static let accentGold = Color(red: 0.722, green: 0.392, blue: 0.020)          // LexiconForge editorial gold
+    public static let accentGoldBright = Color(red: 0.957, green: 0.690, blue: 0.118)   // LexiconForge dark-mode gold
 
     /// 9-way high-contrast distinct tile palette for multi-piece packing & dissections.
     public static let piecePalette: [Color] = [
@@ -61,6 +66,14 @@ public enum SpatialDesignTokens {
         case .yellow: "Gold Triangle"
         case .green: "Jade Square"
         }
+    }
+
+    public static func readableGold(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? accentGoldBright : accentGold
+    }
+
+    public static func readableBrand(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? accentBrandDark : accentBrandLight
     }
 }
 
@@ -112,13 +125,17 @@ public struct SpatialPrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, 8)
             .frame(minWidth: SpatialDesignTokens.minTapTarget, minHeight: SpatialDesignTokens.minTapTarget)
             .foregroundStyle(.white)
-            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
+            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 12, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
 public struct SpatialSecondaryButtonStyle: ButtonStyle {
     public var tint: Color
     public var isActive: Bool
+
+    private var activeForeground: Color {
+        tint == SpatialDesignTokens.accentGold || tint == SpatialDesignTokens.accentGoldBright ? .black : .white
+    }
 
     public init(tint: Color = SpatialDesignTokens.accentBrandLight, isActive: Bool = false) {
         self.tint = tint
@@ -133,8 +150,8 @@ public struct SpatialSecondaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(minWidth: SpatialDesignTokens.minTapTarget, minHeight: SpatialDesignTokens.minTapTarget)
-            .foregroundStyle(isActive ? Color.white : Color.primary)
-            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
+            .foregroundStyle(isActive ? activeForeground : Color.primary)
+            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 12, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 

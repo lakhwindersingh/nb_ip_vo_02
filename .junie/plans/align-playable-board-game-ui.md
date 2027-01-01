@@ -385,5 +385,12 @@ The implemented iOS scope passes solver/gameplay tests, package and simulator bu
 Spatial Form uses LexiconForge's restrained editorial card surfaces, flat controls, and responsive gameplay hierarchy while retaining spatial puzzle identity and accessibility.
 
 - Correct the spatial canonical plan so it specifies LexiconForge-style surfaces and controls rather than Dokus striped-card chrome and extruded glass buttons.
-- Replace alternating stripe cards across catalog, campaign, history, Rules & Coach, Privacy, and gameplay status with consistent appearance-aware editorial surfaces; align button treatment while preserving 48-point targets and contrast.
+- Align Spatial Form’s semantic surfaces, sapphire/gold accents, and status-text colors to LexiconForge; preserve Spatial Form’s category artwork, Marble/Sandalwood/Jade board choices, piece palette, rules, and 48-point controls.
 - Verify compact/regular layouts, Light/Dark and increased-contrast modes, package tests, and the Spatial Form iOS Simulator build; leave solver and gameplay rules unchanged.
+
+### * Step 43: Refine Spatial Form typography and board scale
+Spatial Form gameplay typography and board dimensions use a compact LexiconForge-like visual scale while preserving responsive geometry and accessible interaction.
+
+- Use LexiconForge-aligned dynamic text styles for spatial gameplay titles and supporting status text without reducing readability at larger Dynamic Type sizes.
+- Reduce oversized board and canvas caps on compact and regular devices; preserve square/aspect-locked boards and proportionate grids.
+- Keep interactive board cells and controls usable, leave puzzle rules and solver behavior unchanged, and validate package tests plus a simulator build.

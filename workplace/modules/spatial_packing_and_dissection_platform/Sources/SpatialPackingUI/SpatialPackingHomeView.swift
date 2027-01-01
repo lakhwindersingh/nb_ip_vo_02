@@ -248,7 +248,7 @@ private struct SpatialPackingDiscoverView: View {
                                         .foregroundStyle(.secondary)
                                     Text("\(def.difficulty.displayName) • \(progress.solvedCount(for: def.id)) Won • Certificate Verified")
                                         .font(.caption2.weight(.semibold).monospacedDigit())
-                                        .foregroundStyle(SpatialDesignTokens.accentGold)
+                                        .foregroundStyle(SpatialDesignTokens.readableGold(for: colorScheme))
                                 }
                             }
                             .modifier(SpatialEditorialCardChrome())
@@ -437,6 +437,7 @@ private struct SpatialPackingPlayHubView: View {
 
 private struct SpatialHistoryView: View {
     @ObservedObject var progress: SpatialPracticeProgressStore
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         List {
@@ -448,7 +449,7 @@ private struct SpatialHistoryView: View {
                 ForEach(Array(progress.history.enumerated()), id: \.element.id) { _, rec in
                     HStack {
                         Image(systemName: rec.won ? "trophy.fill" : "xmark.octagon.fill")
-                            .foregroundStyle(rec.won ? SpatialDesignTokens.accentGold : .red)
+                            .foregroundStyle(rec.won ? SpatialDesignTokens.readableGold(for: colorScheme) : .red)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(rec.puzzleTitle).font(.subheadline.weight(.semibold))
                             Text("\(rec.difficulty.displayName) • \(rec.elapsedSeconds)s")
@@ -543,11 +544,11 @@ private struct SpatialPackingGameView: View {
                                     activeLayerZ: session.selectedLayerZ,
                                     suggestedPlacement: session.suggestedPlacement,
                                 )
-                                .frame(height: 260)
+                                .frame(height: SpatialDesignTokens.regular3DViewportHeight)
                                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 layerScrubber
                             }
-                            boardGrid(maxSide: 540)
+                            boardGrid(maxSide: SpatialDesignTokens.regularBoardMaxSide)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -576,11 +577,11 @@ private struct SpatialPackingGameView: View {
                                 activeLayerZ: session.selectedLayerZ,
                                 suggestedPlacement: session.suggestedPlacement,
                             )
-                            .frame(height: 190)
+                            .frame(height: SpatialDesignTokens.compact3DViewportHeight)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                             layerScrubber
                         }
-                        boardGrid(maxSide: 360)
+                        boardGrid(maxSide: SpatialDesignTokens.compactBoardMaxSide)
                         pieceTrayCarousel
                         actionsBar(compact: true)
                         placementChoicesView
@@ -666,7 +667,7 @@ private struct SpatialPackingGameView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
                 .font(.caption.monospacedDigit().bold())
-                .foregroundStyle(SpatialDesignTokens.accentGold)
+                .foregroundStyle(SpatialDesignTokens.readableGold(for: colorScheme))
         }
         .modifier(SpatialEditorialCardChrome())
     }

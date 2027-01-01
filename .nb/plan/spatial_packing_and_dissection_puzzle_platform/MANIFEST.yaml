@@ -53,12 +53,12 @@ file_versions:
     path: detailed.md
     version: 1.4.0
     last_modified: '2027-01-01'
-    content_hash: de744043fca73144e942ab536278e65f63103c7b8babd6ecbeb62f37dff0dec3
+    content_hash: 3e84396b48f05af438b8dcd8b6633510ceede63772c1a0d168fc89ccfd4146e3
     line_count: 118
     primary_purpose: Detailed documentation
   readme:
     path: README.md
-    version: 1.0.0
+    version: 1.4.0
     last_modified: '2027-01-01'
     content_hash: abdef5831e604cc95f15a6adfa8c58950adbfdd04894aae9ace86bfa5b3f1be7
     line_count: 8

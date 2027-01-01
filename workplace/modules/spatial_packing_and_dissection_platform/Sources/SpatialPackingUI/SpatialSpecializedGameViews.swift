@@ -172,6 +172,7 @@ public struct MacMahonGameView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var tiles: [MacMahonTile] = []
     @State private var selectedIndex: Int?
     @State private var hintsRemaining = 10
@@ -180,6 +181,10 @@ public struct MacMahonGameView: View {
     @State private var frozenSeconds: Int?
     @State private var statusText = "Tap a tile to select, tap another to swap, or tap Rotate 90°."
     @State private var undoStack: [[MacMahonTile]] = []
+
+    private var boardMaxWidth: CGFloat {
+        sizeClass == .regular ? SpatialDesignTokens.regularBoardMaxSide : SpatialDesignTokens.compactBoardMaxSide
+    }
 
     public init(definition: VerifiedMacMahonDefinition, progress: SpatialPracticeProgressStore, onExit: @escaping () -> Void) {
         self.definition = definition
@@ -209,13 +214,13 @@ public struct MacMahonGameView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(definition.title)
-                        .font(.system(.title3, design: .rounded).weight(.bold))
+                        .font(SpatialDesignTokens.gameTitleFont)
                     Text("Match all touching edge colors AND symbols. Outer border: \(SpatialDesignTokens.edgeLabel(for: definition.borderColor)).")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(statusText)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(isSolved ? .green : SpatialDesignTokens.accentBrandLight)
+                        .foregroundStyle(isSolved ? .green : SpatialDesignTokens.readableBrand(for: colorScheme))
                 }
                 .modifier(SpatialEditorialCardChrome())
 
@@ -237,7 +242,7 @@ public struct MacMahonGameView: View {
                 }
 
                 LazyVGrid(
-                    columns: Array(repeating: GridItem(.flexible(minimum: 84), spacing: 6), count: definition.columns),
+                    columns: Array(repeating: GridItem(.flexible(minimum: SpatialDesignTokens.minTapTarget), spacing: 6), count: definition.columns),
                     spacing: 6,
                 ) {
                     ForEach(tiles.indices, id: \.self) { index in
@@ -252,7 +257,9 @@ public struct MacMahonGameView: View {
                     }
                 }
                 .padding(10)
+                .frame(maxWidth: boardMaxWidth)
                 .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentBrandLight))
+                .frame(maxWidth: .infinity)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -462,6 +469,7 @@ public struct PolygonDissectionGameView: View {
     public let onExit: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var pieces: [IntegerPolygon] = []
     @State private var selectedPieceID: String?
     @State private var hintsRemaining = 10
@@ -482,6 +490,10 @@ public struct PolygonDissectionGameView: View {
             definition.target.vertices.map(\.x).max() ?? 4,
             definition.target.vertices.map(\.y).max() ?? 4,
         )
+    }
+
+    private var boardMaxSide: CGFloat {
+        sizeClass == .regular ? SpatialDesignTokens.regularBoardMaxSide : SpatialDesignTokens.compactBoardMaxSide
     }
 
     public var body: some View {
@@ -506,19 +518,19 @@ public struct PolygonDissectionGameView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(definition.title)
-                        .font(.system(.title3, design: .rounded).weight(.bold))
+                        .font(SpatialDesignTokens.gameTitleFont)
                     Text("\(definition.solvedPieces.count) convex integer polygons • target doubled area \(definition.target.areaTwice)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(statusText)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(isSolved ? .green : SpatialDesignTokens.accentBrandLight)
+                        .foregroundStyle(isSolved ? .green : SpatialDesignTokens.readableBrand(for: colorScheme))
                 }
                 .modifier(SpatialEditorialCardChrome())
 
                 // Interactive integer-grid canvas
                 GeometryReader { geo in
-                    let side = min(geo.size.width, 380)
+                    let side = min(geo.size.width, geo.size.height, boardMaxSide)
                     let pad: CGFloat = 18
                     let scale = (side - pad * 2) / CGFloat(max(gridMax, 1))
                     ZStack {
@@ -556,9 +568,11 @@ public struct PolygonDissectionGameView: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .frame(height: 360)
+                .frame(maxWidth: boardMaxSide)
+                .frame(height: boardMaxSide)
                 .padding(10)
                 .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentGold))
+                .frame(maxWidth: .infinity)
 
                 // Piece selector tray
                 ScrollView(.horizontal, showsIndicators: false) {

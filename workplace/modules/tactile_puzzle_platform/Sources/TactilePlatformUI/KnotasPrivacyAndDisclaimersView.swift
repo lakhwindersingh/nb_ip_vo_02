@@ -43,7 +43,7 @@ public struct KnotasPrivacyAndDisclaimersView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("Knotas is an independent clean-room tactile and mechanical puzzle platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, sensory comfort, and accessibility.")
+            Text("This notice describes Knotas' local progress, purchase, sensory-feedback, and accessibility features. It does not claim regulatory or accessibility certification.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -57,19 +57,19 @@ public struct KnotasPrivacyAndDisclaimersView: View {
 
     private var quickAssuranceBadges: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Key Assurances")
+            Text("Key Product Facts")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    assurancePill(title: "100% On-Device", icon: "iphone")
-                    assurancePill(title: "Zero Telemetry", icon: "antenna.radiowaves.left.and.right.slash")
-                    assurancePill(title: "Clean-Room Inventions", icon: "checkmark.seal.fill")
-                    assurancePill(title: "Sensory Comfort", icon: "hand.tap.fill")
-                    assurancePill(title: "COPPA Safe", icon: "figure.2.and.child.holdinghands")
-                    assurancePill(title: "100% Solvable", icon: "puzzlepiece.fill")
+                    assurancePill(title: "Local Progress", icon: "internaldrive")
+                    assurancePill(title: "StoreKit Purchases", icon: "creditcard.fill")
+                    assurancePill(title: "Sensory Feedback", icon: "hand.tap.fill")
+                    assurancePill(title: "No Medical Use", icon: "heart.text.square.fill")
+                    assurancePill(title: "Puzzle Rules Vary", icon: "puzzlepiece.fill")
+                    assurancePill(title: "Accessibility Varies", icon: "accessibility")
                 }
             }
         }
@@ -188,7 +188,7 @@ public struct KnotasPrivacyAndDisclaimersView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Text("Clean-room mechanical puzzle software adhering to the highest possible standards.")
+            Text("Privacy, gameplay, and accessibility details are summarized above.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }

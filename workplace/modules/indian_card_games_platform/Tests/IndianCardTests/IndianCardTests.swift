@@ -346,14 +346,14 @@ import Testing
     #expect(disclaimerSections.count >= 3)
     let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
     #expect(allDisclaimerText.contains("simulated") || allDisclaimerText.contains("gambling"))
-    #expect(allDisclaimerText.contains("no real-money") || allDisclaimerText.contains("zero real-money"))
-    #expect(allDisclaimerText.contains("shuffling") || allDisclaimerText.contains("fisher-yates"))
+    #expect(allDisclaimerText.contains("wager") && allDisclaimerText.contains("cash"))
+    #expect(allDisclaimerText.contains("random outcomes") || allDisclaimerText.contains("local randomization"))
 
     let complianceSections = registry.sections(for: .compliance)
     #expect(complianceSections.count >= 2)
     let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
     #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
-    #expect(allComplianceText.contains("highest possible standards"))
+    #expect(allComplianceText.contains("no ada") || allComplianceText.contains("no wcag"))
 
     let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
     #expect(!allLegalText.contains("context engineering"))

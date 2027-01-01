@@ -1,0 +1,3 @@
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:instructions="Open one of this sample app's built-in puzzle screens by its known identifier. Opening is a non-destructive navigation action. Do not send private content or request data from other apps."
+    appfn:displayDescription="Open a sample puzzle screen" />

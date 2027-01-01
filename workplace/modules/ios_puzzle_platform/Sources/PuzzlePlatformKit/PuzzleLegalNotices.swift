@@ -1,7 +1,7 @@
 import Foundation
 
 public enum PuzzleLegalCategory: String, CaseIterable, Identifiable, Sendable {
-    case privacy = "Privacy Policy"
+    case privacy = "Privacy & Data"
     case disclaimers = "Disclaimers & Accessibility"
 
     public var id: String { rawValue }
@@ -35,10 +35,10 @@ public struct PuzzleLegalSection: Identifiable, Sendable, Hashable {
 public struct PuzzleLegalRegistry: Sendable {
     public static let shared = PuzzleLegalRegistry()
 
-    public let appVersion: String = "2.1.0"
-    public let effectiveDate: String = "December 2026"
+    public var appVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown" }
+    public let effectiveDate: String = "January 2027"
     public let organizationName: String = "Neutron Binary"
-    public let platformPolicy: String = "Puzzle Quality & Privacy Notice"
+    public let platformPolicy: String = "Privacy & Product Notice"
 
     public let sections: [PuzzleLegalSection] = [
         // MARK: - Privacy Policy

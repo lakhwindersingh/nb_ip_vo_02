@@ -1,0 +1,41 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.neutronbinary.androidassistant.sample.MainActivity"
+            android:targetPackage="com.neutronbinary.androidassistant.sample">
+            <parameter
+                android:key="puzzle_feature"
+                android:name="feature"
+                android:required="true" />
+        </intent>
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.neutronbinary.androidassistant.sample.MainActivity"
+            android:targetPackage="com.neutronbinary.androidassistant.sample">
+            <parameter android:key="puzzle_feature" android:name="HOME_SCREEN" />
+        </intent>
+    </capability>
+    <shortcut
+        android:enabled="true"
+        android:shortcutId="daily_puzzle"
+        android:shortcutLongLabel="@string/daily_puzzle_shortcut_long_label"
+        android:shortcutShortLabel="@string/daily_puzzle_shortcut_short_label">
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding
+                android:key="feature"
+                android:value="@array/daily_puzzle_feature_names" />
+        </capability-binding>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:shortcutId="logic_puzzle"
+        android:shortcutLongLabel="@string/logic_puzzle_shortcut_long_label"
+        android:shortcutShortLabel="@string/logic_puzzle_shortcut_short_label">
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding
+                android:key="feature"
+                android:value="@array/logic_puzzle_feature_names" />
+        </capability-binding>
+    </shortcut>
+</shortcuts>

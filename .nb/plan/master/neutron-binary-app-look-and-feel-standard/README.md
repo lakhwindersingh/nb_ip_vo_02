@@ -1,12 +1,17 @@
-# Neutron Binary Cross-App Look & Feel Standard (`master_neutron_binary_look_and_feel_standard`)
+# Neutron Binary Accessible Cross-Platform Visual & Asset Standard (`master_neutron_binary_look_and_feel_standard`)
 
 > **Layer**: `master` (Layer 0 Root)  
-> **Reference Implementation**: Dokus (`workplace/modules/ios_puzzle_platform/`)
+> **Reference Implementation**: Udokus (`workplace/modules/ios_puzzle_platform/`)
 
 ## Overview
-Reverse-engineered Look & Feel standard from **Dokus**, codifying the Obsidian/Prussian Sapphire/Solar Gold palette, `1.5s` splash screen, `54pt` banner-integrated tab headers, normalized `32–38pt` button & single-row keypad styles, human-readable filter capsules, sectioned grids, uniform 1-based rule messaging, and in-app legal pages.
+Shared semantic tokens and accessible responsive-component rules for supported SwiftUI and Compose consumers. Preserve app-specific palettes and game identity; interactive shared controls target at least `48pt`/`48dp`, generated art preserves aspect ratio, and newly generated assets require provenance. No blanket accessibility certification or screenshot-pixel parity is claimed.
 
 ## Files
 - [`MANIFEST.yaml`](./MANIFEST.yaml)
 - [`concise.md`](./concise.md)
 - [`detailed.md`](./detailed.md)
+
+## Implemented Token Source
+- [Shared semantic token contract](../../../context/contracts/cross_platform_design_tokens_contract.yaml)
+- [Generator](../../../../workplace/scripts/generate_cross_platform_design_tokens.py)
+- [Dokus-specific palette overlay](../../../../workplace/config/puzzle_design_tokens.yaml)

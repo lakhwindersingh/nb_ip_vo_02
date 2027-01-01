@@ -1,9 +1,9 @@
 import Foundation
 
 public enum LexiconLegalCategory: String, CaseIterable, Identifiable, Sendable {
-    case privacy = "Privacy Policy"
+    case privacy = "Privacy & Data"
     case disclaimers = "Legal & Medical Disclaimers"
-    case compliance = "Accessibility & Clean-Room"
+    case compliance = "Accessibility & Product Notices"
 
     public var id: String { rawValue }
 }
@@ -36,48 +36,48 @@ public struct LexiconLegalSection: Identifiable, Sendable, Hashable {
 public struct LexiconLegalRegistry: Sendable {
     public static let shared = LexiconLegalRegistry()
 
-    public let appVersion: String = "2.1.0"
-    public let effectiveDate: String = "December 2026"
+    public var appVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown" }
+    public let effectiveDate: String = "January 2027"
     public let organizationName: String = "Neutron Binary"
-    public let platformPolicy: String = "Clean-Room Quality & Standards Policy"
+    public let platformPolicy: String = "Privacy & Product Notice"
 
     public let sections: [LexiconLegalSection] = [
         // MARK: - Privacy Policy
         LexiconLegalSection(
             id: "privacy_on_device",
-            title: "100% On-Device Processing & Zero Telemetry",
+            title: "Local Progress & Platform Services",
             category: .privacy,
             iconName: "lock.shield.fill",
-            summary: "LexiconForge processes all gameplay, dictionary lookups, and puzzle generation strictly on your device without transmitting data to external servers.",
+            summary: "Puzzle generation and gameplay run locally. The app stores progress and imported word packs on-device and uses StoreKit for purchases.",
             details: [
-                "Zero Server Telemetry: LexiconForge does not maintain remote servers, remote telemetry collectors, or analytics beacons. All gameplay interactions happen locally.",
-                "Offline-First Architecture: All 30 crossword, word hunt, and family workshop games, dictionaries, anagram algorithms, and solvers function completely without an active internet connection.",
-                "No Crash Log Exfiltration: Diagnostic crash reports and session logs are never uploaded to proprietary or third-party servers.",
-                "No Advertising Identifiers: LexiconForge does not access IDFA, advertiser IDs, MAC addresses, or device fingerprints."
+                "Local gameplay: Game logic, bundled words, and puzzle generation run on-device.",
+                "Local records: Progress, settings, and user-imported word packs are stored in the app's local storage.",
+                "Purchases: Apple StoreKit may contact Apple's services to load products and process transactions; the app does not receive payment-card details.",
+                "External links and platform diagnostics: Opening a website or using Apple services is subject to those providers' terms and settings."
             ]
         ),
         LexiconLegalSection(
-            id: "privacy_apple_intelligence",
-            title: "Apple Intelligence & On-Device AI Coach",
+            id: "privacy_apple_natural_language",
+            title: "On-Device Word Hints, Speech & Spotlight",
             category: .privacy,
             iconName: "sparkles",
-            summary: "AI nudges, clue hints, and Spotlight indexing operate through Apple's native on-device Foundation and NaturalLanguage models with absolute privacy.",
+            summary: "Apple NaturalLanguage word embeddings support selected hints; Spotlight indexing and system speech are used where implemented.",
             details: [
-                "Local AI Processing: The Apple AI Coach analyzes active puzzle states on-device to deliver hints and nudges. No game state or prompt history is transmitted to cloud AI services.",
-                "Spotlight & App Shortcuts: Quick puzzle launches through Siri and CoreSpotlight index puzzle titles directly on your local iOS/iPadOS device index.",
-                "Speech & Audio Feedback: AVSpeechSynthesizer and CoreHaptics render audio and tactile cues locally without remote audio streaming."
+                "Selected hints and topic expansion use Apple's NaturalLanguage framework and on-device word embeddings; this is not a general-purpose cloud AI service.",
+                "The app adds game names and descriptions to the local Spotlight index.",
+                "System speech and haptic feedback are invoked by game features where implemented."
             ]
         ),
         LexiconLegalSection(
             id: "privacy_family_coppa",
-            title: "Children & Senior Family Safety (COPPA & GDPR-K)",
+            title: "Children & Family Use",
             category: .privacy,
             iconName: "figure.2.and.child.holdinghands",
-            summary: "LexiconForge adheres to the highest possible family safety standards, upholding full COPPA and GDPR-K compliance to ensure safety for kids, parents, and seniors alike.",
+            summary: "LexiconForge does not require an online profile to play. This notice is not a COPPA, GDPR-K, or other regulatory certification.",
             details: [
-                "No Personal Data Collection: We do not request, collect, or store names, email addresses, birth dates, physical locations, or contacts from any user.",
-                "Zero Targeted Ads: LexiconForge contains no behavioral advertising, banner networks, or ad-tracking SDKs.",
-                "Safe Exploration: Family Workshop games (Story Loom, Syllable Bloom, Picture Rebus, Sound Twins) are designed for all ages with curated vocabulary."
+                "The app does not verify a player's age or provide a child-specific account.",
+                "Parents and guardians should supervise use of external links and Apple purchases.",
+                "Some games contain user-imported content; review material before sharing a device with children."
             ]
         ),
         LexiconLegalSection(
@@ -85,37 +85,37 @@ public struct LexiconLegalRegistry: Sendable {
             title: "StoreKit & In-App Purchases Privacy",
             category: .privacy,
             iconName: "creditcard.fill",
-            summary: "All transactions for LexiconForge Pro are handled securely by Apple StoreKit. We never receive or store your financial information.",
+            summary: "Apple StoreKit processes purchases. LexiconForge receives transaction and entitlement information needed to enable purchased features, not payment-card details.",
             details: [
-                "Apple Financial Handling: Payments, subscription renewals, and restorations are handled exclusively by Apple using your Apple Account.",
-                "No Financial Record Retention: LexiconForge only inspects encrypted cryptographic receipts provided by StoreKit to verify entitlement tiers (.free or .pro).",
-                "Family Sharing: Where supported by your Apple Account, StoreKit Pro entitlements respect Family Sharing without account creation."
+                "Payment methods, billing details, refunds, and purchase history are handled by Apple under its terms for your Apple Account.",
+                "The app checks StoreKit transaction and entitlement status. It does not receive your payment-card details.",
+                "Product availability, renewal, restoration, and Family Sharing depend on product configuration and Apple's current terms."
             ]
         ),
         LexiconLegalSection(
             id: "privacy_local_storage",
-            title: "Local Data & Custom Asset Drop-Ins",
+            title: "Local Progress & Imported Word Packs",
             category: .privacy,
             iconName: "internaldrive.fill",
-            summary: "Game progress, daily play quotas, and custom dictionary asset drop-ins remain inside the app's secure sandbox.",
+            summary: "Progress and user-imported word packs are stored locally in the app's sandbox.",
             details: [
-                "Sandboxed Storage: High scores, stage progression, and board themes are stored in sandboxed UserDefaults and local files on your device.",
-                "Runtime External Enrichment: User-imported JSON asset packs and word expansions remain on the device and are never synced across external networks.",
-                "Complete Erasure: Deleting the LexiconForge app from your Apple device permanently removes all local history, statistics, and cached data."
+                "Local storage: The app uses local preferences and files for progress, settings, and imported assets.",
+                "Imported packs: Word and clue data you choose to import are processed locally; inspect content before adding it.",
+                "Removing the app may remove local data, subject to iOS storage and backup behavior."
             ]
         ),
 
         // MARK: - Disclaimers & Terms
         LexiconLegalSection(
             id: "disclaimer_trademark",
-            title: "Clean-Room & Intellectual Property Notice",
+            title: "Third-Party Marks & Content",
             category: .disclaimers,
             iconName: "checkmark.seal.fill",
-            summary: "LexiconForge is an independent clean-room software creation with no affiliation with legacy trademarked puzzle or board game brands.",
+            summary: "LexiconForge is an independent word-puzzle app; third-party marks and source material remain with their respective owners.",
             details: [
-                "Independent Original Creation: All 30 games, crossword grids, word searches, letter wheels, and family puzzles were independently designed and created from first principles by Neutron Binary.",
-                "Trademark Disclaimers: LexiconForge is NOT affiliated with, sponsored by, or endorsed by The New York Times, Hasbro, Mattel, Scrabble, Wordle, Boggle, Strands, Bananagrams, or any trademarked puzzle platforms.",
-                "Copyright Compliance: Original grid templates, cryptic clue databases, story loom passages, and phonetic rhyme banks were authored cleanly without infringing proprietary databases."
+                "Product names identify game formats or compatibility references; their respective owners retain rights to their marks.",
+                "No endorsement by a third-party publisher is implied unless explicitly stated in the app.",
+                "This notice does not make a blanket ownership or public-domain determination for every word, clue, or game format."
             ]
         ),
         LexiconLegalSection(
@@ -135,11 +135,11 @@ public struct LexiconLegalRegistry: Sendable {
             title: "Educational, Geographic & Cultural Accuracy",
             category: .disclaimers,
             iconName: "globe.americas.fill",
-            summary: "Global themes (Americana, Europe, Asia, Africa, Latin America, Silk Road) are curated for linguistic learning and entertainment.",
+            summary: "Word clues and regional topics are provided for recreational use; meanings and spellings may vary by source and region.",
             details: [
-                "Linguistic & Reference Sources: Definitions and clues are compiled from public-domain reference works and standardized English dictionaries.",
-                "Regional Variations: Word puzzles accommodate common English spelling conventions; regional dialectical variations or poetic clues may appear.",
-                "Historical & Cultural Context: Thematic clues are designed for broad educational engagement across global geographies and do not represent political endorsements."
+                "Dictionary definitions and clue wording may vary between reference works.",
+                "Regional spelling and pronunciation differences can affect some answers.",
+                "Thematic content is editorial and does not represent a political or cultural endorsement."
             ]
         ),
         LexiconLegalSection(
@@ -158,27 +158,26 @@ public struct LexiconLegalRegistry: Sendable {
         // MARK: - Compliance & Standards
         LexiconLegalSection(
             id: "compliance_ada_accessibility",
-            title: "ADA Compliance & Universal Accessibility",
+            title: "Accessibility Features & Limits",
             category: .compliance,
             iconName: "accessibility",
-            summary: "Built for senior comfort and accessible play, conforming to ADA, Section 508, and WCAG 2.1 AAA touch guidelines.",
+            summary: "LexiconForge supports selected system text, VoiceOver labels, and visual settings; support varies by game and device.",
             details: [
-                "High-Contrast Color Palettes: Curated board themes (Editorial Ivory, Midnight Ink, Sage Library, Espresso Linen) adhere to high contrast ratios exceeding 7:1 for text readability.",
-                "Large-Print Comfort Mode: An instant toggle enlarges grid tiles, clue fonts, and in-game entry labels; the on-screen keyboard follows system settings.",
-                "VoiceOver & Dynamic Type: Full semantic VoiceOver labels on interactive tiles, with responsive text scaling matching system accessibility settings.",
-                "Ergonomic Touch Targets: Interactive grid cells and buttons meet or exceed the 44x44 pt minimum tap target standard to ensure effortless motor accessibility."
+                "Interactive labels and text scaling differ by game screen and control.",
+                "Color themes and large-text settings may affect layout; not every puzzle surface has identical behavior.",
+                "No ADA, Section 508, or WCAG conformance certification is claimed."
             ]
         ),
         LexiconLegalSection(
             id: "compliance_clean_room_standards",
-            title: "Highest Quality Standards & Invariants",
+            title: "Testing & Product Limits",
             category: .compliance,
             iconName: "checkmark.seal.fill",
-            summary: "We adhere to the highest possible standards of software quality, data privacy, and continuous verification.",
+            summary: "Automated tests cover selected generation, legality, and challenge-profile invariants; coverage varies by game.",
             details: [
-                "Thorough Verification: Backed by comprehensive automated test suites validating grid solvability, gameplay fairness, and dictionary correctness.",
-                "Reliable Architecture: Thoughtful, transparent design separating game assets, application logic, and user preferences.",
-                "Commitment to Excellence: Developed with dedication to safety, privacy, and long-term quality across every game mode."
+                "Tests cover selected generated puzzles, accepted answers, and catalog data.",
+                "A passing automated test suite does not guarantee every generated puzzle is uniquely solvable or every clue is error-free.",
+                "Product behavior and content may change in later releases."
             ]
         )
     ]

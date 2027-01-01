@@ -1,323 +1,246 @@
 {
   "plan_id": "master_neutron_binary_look_and_feel_standard",
   "plan_dir": ".nb/plan/master/neutron-binary-app-look-and-feel-standard",
-  "total_items": 45,
-  "completed_items": 0,
+  "total_items": 34,
+  "completed_items": 34,
   "items": [
     {
       "id": "CHK-001",
       "source": "manifest.key_capabilities",
-      "description": "Obsidian, Prussian Sapphire & Solar Gold Palette Tokens (iOS SwiftUI + Android Compose M3)",
-      "completed": false,
-      "evidence": null
+      "description": "Shared semantic surfaces, typography roles, contrast palettes, spacing, and 48pt/48dp targets generated deterministically for SwiftUI and Compose",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-002",
       "source": "manifest.key_capabilities",
-      "description": "Light, Dark & High-Contrast AAA Color Mode Parity (Dynamic Color Opt-Out)",
-      "completed": false,
-      "evidence": null
+      "description": "Dark and increased-contrast token pairs with automated ratio validation and no whole-app certification claim",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-003",
       "source": "manifest.key_capabilities",
-      "description": "ComfyUI Automated Asset Pipeline (Local SDXL + Cloud + Programmatic Fallback)",
-      "completed": false,
-      "evidence": null
+      "description": "Responsive status, review, step, board, and game controls using native Dynamic Type/font scale and reduced-motion behavior",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-004",
       "source": "manifest.key_capabilities",
-      "description": "1.5s Startup Splash Screen with Hero Banner & Subtle Attribution (iOS + Android)",
-      "completed": false,
-      "evidence": null
+      "description": "Asset provenance records for generated art, with no paid or local generation without an identified asset gap and scoped approval",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-005",
       "source": "manifest.key_capabilities",
-      "description": "Banner-Integrated Root Tab Headers (54pt/54dp, Hidden Top App Bar)",
-      "completed": false,
-      "evidence": null
+      "description": "Aspect-preserving image and sprite scaling with explicit light/dark variant handling",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-006",
       "source": "manifest.key_capabilities",
-      "description": "Normalized Compact Button & Single-Row Keypad Styles (32-38pt/dp)",
-      "completed": false,
-      "evidence": null
+      "description": "Preserve app-specific themes and board/game identities while reusing semantic roles",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-007",
       "source": "manifest.key_capabilities",
-      "description": "Human-Readable Filter Capsule Dropdowns (Zero snake_case)",
-      "completed": false,
-      "evidence": null
+      "description": "Document current platform and screenshot-inspection limits instead of claiming pixel parity",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-008",
-      "source": "manifest.key_capabilities",
-      "description": "Sectioned Spatial Grids (3x3x3, 2x2x2) & 32pt/32dp Edge Hit Targets",
-      "completed": false,
-      "evidence": null
+      "source": "manifest.emits",
+      "description": "aspect_preserving_image_and_sprite_scaling_with_explicit_light_dark_variant_handling",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-009",
-      "source": "manifest.key_capabilities",
-      "description": "Uniform 1-Based Rule-Check Messaging, Win:Loss Pill & In-App Legal Pages",
-      "completed": false,
-      "evidence": null
+      "source": "manifest.emits",
+      "description": "asset_provenance_records_for_generated_art_with_no_paid_or_local_generation_without_an_identified_asset_gap_and_scoped_approval",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-010",
       "source": "manifest.emits",
-      "description": "obsidian_sapphire_gold_palette_tokens",
-      "completed": false,
-      "evidence": null
+      "description": "dark_and_increased_contrast_token_pairs_with_automated_ratio_validation_and_no_whole_app_certification_claim",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-011",
       "source": "manifest.emits",
-      "description": "light_dark_aaa_color_mode_parity",
-      "completed": false,
-      "evidence": null
+      "description": "document_current_platform_and_screenshot_inspection_limits_instead_of_claiming_pixel_parity",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-012",
       "source": "manifest.emits",
-      "description": "comfyui_cross_platform_asset_pipeline",
-      "completed": false,
-      "evidence": null
+      "description": "preserve_app_specific_themes_and_board_game_identities_while_reusing_semantic_roles",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-013",
       "source": "manifest.emits",
-      "description": "startup_splash_banner_choreography",
-      "completed": false,
-      "evidence": null
+      "description": "responsive_status_review_step_board_and_game_controls_using_native_dynamic_type_font_scale_and_reduced_motion_behavior",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-014",
       "source": "manifest.emits",
-      "description": "banner_integrated_root_tab_headers",
-      "completed": false,
-      "evidence": null
+      "description": "shared_semantic_surfaces_typography_roles_contrast_palettes_spacing_and_48pt_48dp_targets_generated_deterministically_for_swiftui_and_compose",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-015",
-      "source": "manifest.emits",
-      "description": "normalized_compact_button_and_keypad_styles",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Semantic tokens**: Reuse the canonical cross-platform design-token contract for light/dark surfaces, text, status colors, typography roles, spacing, motion, and increased-contrast alternatives. Token-pair contrast targets are not a whole-app WCAG certification.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-016",
-      "source": "manifest.emits",
-      "description": "human_readable_filter_capsule_dropdowns",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Usable controls**: Shared interactive components provide at least `48pt`/`48dp` targets, native Dynamic Type/font scaling, accessible state descriptions, and reduced-motion behavior.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-017",
-      "source": "manifest.emits",
-      "description": "subtle_publisher_attribution_standard",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Responsive layouts**: Use content-first width constraints, `ViewThatFits`/Compose adaptive arrangements, and preserve board or image aspect ratios. Do not prescribe global splash durations, fixed compact button heights, or grid geometry that conflicts with game rules.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-018",
-      "source": "manifest.emits",
-      "description": "sectioned_spatial_grid_and_32pt_edge_hit_targets",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Appearance-aware assets**: Keep game-specific artwork and existing light/dark variants. Scale images with aspect-preserving fit; never stretch artwork to fill a mismatched frame.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-019",
-      "source": "manifest.emits",
-      "description": "uniform_rule_validation_messaging_and_legal_pages",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Asset provenance**: Record a source or generation manifest for new generated assets. Submit Comfy Cloud jobs only after an existing-asset gap is demonstrated and paid scope is authorized.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-020",
       "source": "concise.md",
-      "description": "**Cross-Platform Color Modes (`light_dark_aaa_color_mode_parity`)**:",
-      "completed": false,
-      "evidence": null
+      "description": "**Validation scope**: Build supported targets and test token contrast, semantic states, and target-size contracts. Document simulator, screenshot, VoiceOver/TalkBack, and unsupported-platform checks that were not performed.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-021",
-      "source": "concise.md",
-      "description": "**Light**: Alabaster Vellum (`#F7F5F0`) + Pure Ivory (`#FFFFFF`) + Prussian Sapphire (`#0F4C81`) + Solar Gold (`#D97706`).",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Preserve existing app and game artwork when it meets the product's visual and accessibility needs; keep game identities distinct.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-022",
-      "source": "concise.md",
-      "description": "**Dark**: Deep Obsidian (`#0B0E14`) + Graphite Slate (`#151A24`) + Sky Sapphire (`#38BDF8`) + Bright Gold (`#FBBF24`).",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Display images and pieces with aspect-preserving fit or geometry-derived rendering. Never stretch a raster asset to fill an incompatible board cell.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-023",
-      "source": "concise.md",
-      "description": "**High-Contrast AAA**: `#FFFFFF`/`#000000` (`>= 7.0:1`), disabling Android Material You dynamic color so brand tokens stay uniform.",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "For a newly generated asset, record the asset identifier, source/provider, model or workflow, prompt, seed when applicable, creation date, source/output hashes, and the light/dark or recoloring method.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-024",
-      "source": "concise.md",
-      "description": "**ComfyUI Asset Pipeline (`comfyui_cross_platform_asset_pipeline`)**:",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Reuse existing provenance manifests and source masters. Do not start a local or paid Comfy Cloud job unless a specific asset gap is documented and the generation scope is authorized.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-025",
-      "source": "concise.md",
-      "description": "Generates Light/Dark banners, adaptive app icons, and category artwork via local ComfyUI (`sd_xl_base_1.0.safetensors` at `127.0.0.1:8188`) or `comfy_cloud`, exporting to iOS `Assets.xcassets` and Android `res/drawable-*` / `mipmap-*`, with deterministic Pillow/CoreGraphics fallback.",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Theme-aware colors must retain legibility in light, dark, and increased-contrast states; piece identity and game-specific visual language remain intact.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-026",
-      "source": "concise.md",
-      "description": "**Splash, Banners & Subtle Branding**: `1.5s` splash screen + `54pt/54dp` `TabBanner` replacing redundant root navigation bars, with muted `\"by Neutron Binary\"` attribution.",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Prefer platform-native typography (`Dynamic Type` and Compose system font scale) and content-driven layouts; do not hard-code a universal 32pt/32dp target.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-027",
-      "source": "concise.md",
-      "description": "**Normalized Buttons & Dropdowns**: `36pt/dp` Primary, `32pt/dp` Secondary/Toggle (`isActive`), `36–38pt/dp` single-row Keypad, and `displayName` filter capsules.",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Shared interactive controls use the generated 48pt/48dp minimum target. Non-interactive decorative layers do not intercept hit testing or cover controls.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-028",
-      "source": "concise.md",
-      "description": "**Spatial Grids, Messaging & Legal**: `3,3,3 × 3,3,3` / `2,2 × 2,2` sectioning, `32pt/dp` edge hit targets, `\"[Name] — [Rule]: [1-based Detail]\"` messaging, Win:Loss header pill, and in-app Privacy/Disclaimers/Compliance pages.",
-      "completed": false,
-      "evidence": null
+      "source": "detailed.md",
+      "description": "Use `ViewThatFits`, flexible stacks, or equivalent Compose constraints where controls may wrap at larger text scales. Keep aspect-locked boards square and preserve logical coordinates.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-029",
       "source": "detailed.md",
-      "description": "**Typography**: `SF Pro` + `SF Mono` (`tnum`) on iOS; `Google Sans / Roboto` + `Roboto Mono` (`fontFeatureSettings = \"tnum\"`) on Android.",
-      "completed": false,
-      "evidence": null
+      "description": "Honor system reduced motion in SwiftUI. Compose components that do not animate state changes need no animation workaround.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-030",
       "source": "detailed.md",
-      "description": "**ComfyUI Endpoint**: Connects to local ComfyUI (`http://127.0.0.1:8188`, `sd_xl_base_1.0.safetensors`) or `comfy_cloud`, conditioned with deterministic seeds, brand hex color descriptors, and negative prompts (`text, watermark, letters, numbers, blurry`).",
-      "completed": false,
-      "evidence": null
+      "description": "Do not impose a universal startup-splash duration, tab-banner height, keypad row, 3D glass treatment, or fixed score/status layout across unlike apps.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-031",
       "source": "detailed.md",
-      "description": "**Dual-Mode Export**:",
-      "completed": false,
-      "evidence": null
+      "description": "Run `python3 workplace/scripts/generate_cross_platform_design_tokens.py --check` and the token contrast/determinism tests.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-032",
       "source": "detailed.md",
-      "description": "**iOS (`App/Assets.xcassets/`)**: `AppIcon.appiconset` (`1024×1024`), `HeroBanner.imageset` (`1344×768`), and category `.imageset`s with Light + Dark appearance variants (`Any, Dark`).",
-      "completed": false,
-      "evidence": null
+      "description": "Run Swift package tests, Android library unit/instrumentation tests, and supported app-target builds.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-033",
       "source": "detailed.md",
-      "description": "**Android (`res/`)**: Adaptive icon (`mipmap-xxxhdpi/ic_launcher_foreground.png` + `#0B0E14` background), `drawable-nodpi/` & `drawable-night-nodpi/` banners and category cards.",
-      "completed": false,
-      "evidence": null
+      "description": "Verify accessibility-facing state labels and 48pt/48dp component contracts in tests. Record manual device screenshots, VoiceOver/TalkBack sessions, and platform-specific checks separately; do not claim them when they were not run.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     },
     {
       "id": "CHK-034",
       "source": "detailed.md",
-      "description": "**Deterministic Fallback**: If the local ComfyUI daemon or cloud GPU is unavailable, a programmatic Pillow/CoreGraphics renderer produces exact vector-clean assets in the canonical palette so builds never block.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-035",
-      "source": "detailed.md",
-      "description": "**Primary Button**: `36pt`/`36dp` min height, `9pt`/`9dp` radius, `.footnote.weight(.semibold)` / `labelMedium`, single-line (`maxLines = 1`).",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-036",
-      "source": "detailed.md",
-      "description": "**Secondary / Toggle Button**: `32pt`/`32dp` min height, `8pt`/`8dp` radius, `.caption.weight(.semibold)` / `labelSmall`; `isActive` switches from `11%` tint fill to solid tint + white text.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-037",
-      "source": "detailed.md",
-      "description": "**Single-Row Keypad**: `HStack(spacing: 5)` / `Row(horizontalArrangement = Arrangement.spacedBy(5.dp))` with `36–38pt/dp` height and `tnum` digits.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-038",
-      "source": "detailed.md",
-      "description": "**Filter Capsules**: Human-readable `displayName` strings (zero `snake_case`), `chevron.down` / `Icons.Rounded.KeyboardArrowDown`, `11%` tinted capsule.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-039",
-      "source": "detailed.md",
-      "description": "**Sectioned Grids & Hit Targets**: `9×9` grids use `2pt/2dp` inner spacing and `6pt/6dp` box gaps (`3,3,3 × 3,3,3`); `4×4` quadrants use `5pt/5dp` gaps (`2,2 × 2,2`). Thin `3–6pt/dp` edge lines sit inside `32pt/32dp` hit targets (`.contentShape(Rectangle())` / `Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp)`).",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-040",
-      "source": "detailed.md",
-      "description": "**Rule-Check Messaging**: `\"[Display Name] — [Rule]: [1-based Row/Col Detail].\"` and `\"[Display Name] solved — all constraints verified.\"`.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-041",
-      "source": "detailed.md",
-      "description": "**Win:Loss Tracking**: `XW : YL (Z%)` capsule in hub header opening `PlayerHistoryView` / `PlayerHistoryScreen`.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-042",
-      "source": "detailed.md",
-      "description": "**In-App Legal**: Dedicated **Privacy Policy**, **Disclaimers & Terms of Use**, and **Compliance & Accessibility** screens.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-043",
-      "source": "detailed.md",
-      "description": "**iOS**: `SwiftUI SnapshotTests` across Light, Dark, and AAA High-Contrast modes.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-044",
-      "source": "detailed.md",
-      "description": "**Android**: `Roborazzi` / Compose screenshot parity tests across Light, Dark, and AAA modes.",
-      "completed": false,
-      "evidence": null
-    },
-    {
-      "id": "CHK-045",
-      "source": "detailed.md",
-      "description": "**Contrast Gate**: Automated WCAG AA (`>= 4.5:1`) and AAA (`>= 7.0:1`) verification.",
-      "completed": false,
-      "evidence": null
+      "description": "For assets added or modified by this work, check appearance variants, provenance entries, and aspect-preserving scaling. No assets were added or modified; historic assets absent from manifests remain provenance-unknown and are not counted as complete.",
+      "completed": true,
+      "evidence": "cross_platform_design_tokens_contract.yaml, deterministic token generator/tests, generated Swift/Kotlin tokens, app UI builds, screenshot follow-up documented, existing asset manifests"
     }
   ]
 }

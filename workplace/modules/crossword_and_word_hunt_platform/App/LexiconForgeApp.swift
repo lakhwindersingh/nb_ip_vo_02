@@ -337,7 +337,7 @@ struct LexiconMainTabView: View {
     private var settingsTab: some View {
         NavigationStack {
             Form {
-                Section("ADA & Senior Comfort") {
+                Section("Accessibility & Display") {
                     Toggle("Large Print Tiles & Text", isOn: $largePrint)
                     Picker("Board Surface Theme", selection: $themeRaw) {
                         ForEach(LexiconBoardTheme.allCases) { t in
@@ -356,50 +356,25 @@ struct LexiconMainTabView: View {
                     Button("Upgrade to Pro") { access.upgradeToPro() }
                     Button("Restore Purchases") { access.restorePurchases() }
                 }
-                Section("Privacy & Disclaimers") {
+                Section("Privacy & Product Notice") {
                     NavigationLink {
                         LexiconPrivacyAndDisclaimersView()
                     } label: {
-                        Label("Privacy Policy & Legal Disclaimers", systemImage: "lock.shield.fill")
+                        Label("Review Privacy & Accessibility Details", systemImage: "lock.shield.fill")
                             .font(.body.weight(.medium))
                     }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
-                            Text("100% On-Device & Zero Telemetry")
-                                .font(.footnote.weight(.medium))
-                        }
-                        HStack(spacing: 8) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
-                            Text("COPPA & Family-Safe: No Ads or Tracking")
-                                .font(.footnote.weight(.medium))
-                        }
-                        HStack(spacing: 8) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
-                            Text("Clean-Room Independent: No NYT or Hasbro Affiliation")
-                                .font(.footnote.weight(.medium))
-                        }
-                        HStack(spacing: 8) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(LexiconDesignTokens.accentEmerald)
-                            Text("Recreational Play: Non-Medical Entertainment")
-                                .font(.footnote.weight(.medium))
-                        }
-                    }
-                    .padding(.vertical, 4)
+                    Text("The notice describes current data handling, purchases, external links, and accessibility behavior.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
                 Section("About LexiconForge") {
-                    LabeledContent("Version", value: "2.1.0")
-                    LabeledContent("Game Catalog", value: "30 Original Word Games")
+                    LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")
+                    LabeledContent("Game Catalog", value: "\(WordGameCatalog.shared.allGames.count) puzzle types")
                     LabeledContent("Developer", value: "Neutron Binary")
-                    LabeledContent("Standards", value: "ADA WCAG 2.1 AAA • COPPA Safe")
+                    LabeledContent("Accessibility", value: "Features vary by game and device")
                 }
             }
-            .navigationTitle("Settings & ADA")
+            .navigationTitle("Settings")
         }
     }
 }

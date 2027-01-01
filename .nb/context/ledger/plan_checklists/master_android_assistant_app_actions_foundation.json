@@ -1,176 +1,211 @@
 {
   "plan_id": "master_android_assistant_app_actions_foundation",
   "plan_dir": ".nb/plan/master/android-assistant-app-actions-foundation",
-  "total_items": 24,
-  "completed_items": 0,
+  "total_items": 29,
+  "completed_items": 29,
   "items": [
     {
       "id": "CHK-001",
       "source": "manifest.key_capabilities",
-      "description": "Android App Actions (shortcuts.xml) & Gemini App Functions (androidx.appfunctions) Substrate",
-      "completed": false,
-      "evidence": null
+      "description": "Android Shortcuts and AndroidX AppFunctions 1.0 substrate for authorized system callers",
+      "completed": true,
+      "evidence": "AssistantAppFunctionService.kt, merged manifest, and shortcuts.xml in android_assistant_app_actions_foundation"
     },
     {
       "id": "CHK-002",
       "source": "manifest.key_capabilities",
-      "description": "Onscreen Awareness, Share Sheet & ML Kit Text Recognition v2 OCR Pipeline",
-      "completed": false,
-      "evidence": null
+      "description": "User-shared text/image ingestion with bounded on-device ML Kit OCR",
+      "completed": true,
+      "evidence": "SharedIntentParser.kt, OnDevicePuzzleOcr.kt, SharedHandoffTest.swift"
     },
     {
       "id": "CHK-003",
       "source": "manifest.key_capabilities",
-      "description": "Multi-Turn Voice Dialog, Disambiguation & Silent Bluetooth Audio Policy",
-      "completed": false,
-      "evidence": null
+      "description": "Idempotent AppFunction dispatch and bounded confirmation state without ambient audio capture",
+      "completed": true,
+      "evidence": "RequestIdentity.kt, VoiceDialogRouter.kt, AssistantCoreTest.kt"
     },
     {
       "id": "CHK-004",
       "source": "manifest.key_capabilities",
-      "description": "Cross-App Chaining Adapter (Google Calendar, Google Tasks, Android Auto, Health Connect)",
-      "completed": false,
-      "evidence": null
+      "description": "User-confirmed Android Calendar intent handoff without calendar data access",
+      "completed": true,
+      "evidence": "CalendarHandoff.kt, SharedHandoffTest.kt"
     },
     {
       "id": "CHK-005",
       "source": "manifest.key_capabilities",
-      "description": "Encrypted Room + SQLCipher Local Persistence & Delta Sync Substrate",
-      "completed": false,
-      "evidence": null
+      "description": "Room + SQLCipher local persistence with Android Keystore-protected database key",
+      "completed": true,
+      "evidence": "EncryptedAssistantDatabase.kt, AndroidKeystorePassphraseProvider.kt, encrypted-store instrumentation test"
     },
     {
       "id": "CHK-006",
       "source": "manifest.key_capabilities",
-      "description": "Google Play Billing Library v7 Monetization & Entitlement Kit",
-      "completed": false,
-      "evidence": null
+      "description": "Local delta journal/export contract with no network synchronization",
+      "completed": true,
+      "evidence": "LocalDeltaJournal and ordered-replay instrumentation assertions"
     },
     {
       "id": "CHK-007",
-      "source": "manifest.emits",
-      "description": "android_app_actions_gemini_app_functions_substrate",
-      "completed": false,
-      "evidence": null
+      "source": "manifest.key_capabilities",
+      "description": "Google Play Billing 9 client adapter that requires trusted purchase verification before entitlement",
+      "completed": true,
+      "evidence": "PlayBillingAdapter.kt, PurchaseEntitlementGate.kt, fail-closed unit tests"
     },
     {
       "id": "CHK-008",
       "source": "manifest.emits",
-      "description": "cross_app_chaining_adapter",
-      "completed": false,
-      "evidence": null
+      "description": "android_shortcuts_and_androidx_appfunctions_1_0_substrate_for_authorized_system_callers",
+      "completed": true,
+      "evidence": "shortcuts.xml and generated AppFunctions service/schema in assembled APK"
     },
     {
       "id": "CHK-009",
       "source": "manifest.emits",
-      "description": "encrypted_room_sqlcipher_local_persistence_delta_sync_substrate",
-      "completed": false,
-      "evidence": null
+      "description": "google_play_billing_9_client_adapter_that_requires_trusted_purchase_verification_before_entitlement",
+      "completed": true,
+      "evidence": "PlayBillingAdapter query, launch, verifier, and acknowledgement boundary"
     },
     {
       "id": "CHK-010",
       "source": "manifest.emits",
-      "description": "google_play_billing_library_v7_monetization_entitlement_kit",
-      "completed": false,
-      "evidence": null
+      "description": "idempotent_appfunction_dispatch_and_bounded_confirmation_state_without_ambient_audio_capture",
+      "completed": true,
+      "evidence": "AssistantActionsCore input validation and request-digest unit tests"
     },
     {
       "id": "CHK-011",
       "source": "manifest.emits",
-      "description": "multi_turn_voice_dialog_disambiguation_silent_bluetooth_audio_policy",
-      "completed": false,
-      "evidence": null
+      "description": "local_delta_journal_export_contract_with_no_network_synchronization",
+      "completed": true,
+      "evidence": "ACTION_SEND parser and bounded on-device OCR implementation"
     },
     {
       "id": "CHK-012",
       "source": "manifest.emits",
-      "description": "onscreen_awareness_share_sheet_ml_kit_text_recognition_v2_ocr_pipeline",
-      "completed": false,
-      "evidence": null
+      "description": "room_sqlcipher_local_persistence_with_android_keystore_protected_database_key",
+      "completed": true,
+      "evidence": "Room plus SQLCipher open/reopen/wrong-key instrumentation test"
     },
     {
       "id": "CHK-013",
-      "source": "concise.md",
-      "description": "**App Actions & Gemini App Functions**: `shortcuts.xml` Built-in Intents + `@AppFunction` declarations for background voice execution without forcing full app launch.",
-      "completed": false,
-      "evidence": null
+      "source": "manifest.emits",
+      "description": "user_confirmed_android_calendar_intent_handoff_without_calendar_data_access",
+      "completed": true,
+      "evidence": "CalendarHandoff uses explicit ACTION_INSERT without calendar permissions"
     },
     {
       "id": "CHK-014",
-      "source": "concise.md",
-      "description": "**ML Kit OCR & Share/Screen Context**: On-device `ML Kit Text Recognition v2` + `Intent.ACTION_SEND` / `AssistContent` pipeline.",
-      "completed": false,
-      "evidence": null
+      "source": "manifest.emits",
+      "description": "user_shared_text_image_ingestion_with_bounded_on_device_ml_kit_ocr",
+      "completed": true,
+      "evidence": "OnDevicePuzzleOcr image byte/dimension limits and redaction policy"
     },
     {
       "id": "CHK-015",
       "source": "concise.md",
-      "description": "**Multi-Turn Dialog & Bluetooth Audio Policy**: Slot-filling prompts + `AudioManager` Bluetooth A2DP/HFP route detection for quiet/chime confirmations vs. expressive `TextToSpeech` readbacks.",
-      "completed": false,
-      "evidence": null
+      "description": "**Shortcuts & AppFunctions**: `shortcuts.xml` App Actions and `@AppFunctionDeclaration` service declarations; validate every request and expose only user-expected, bounded workflows.",
+      "completed": true,
+      "evidence": "AppFunction service metadata, shortcut inventory, and Android 16+ limitation in README"
     },
     {
       "id": "CHK-016",
       "source": "concise.md",
-      "description": "**Cross-App Chaining**: Google Calendar (`CalendarContract`), Google Tasks / Keep / Reminders export, `HealthConnectClient`, `FusedLocationProviderClient`, and `androidx.car.app` (Android Auto).",
-      "completed": false,
-      "evidence": null
+      "description": "**User-Shared OCR**: Handle explicit `Intent.ACTION_SEND` text/images with on-device ML Kit Text Recognition v2; never scrape screen contents or open the camera automatically.",
+      "completed": true,
+      "evidence": "AssistantCoreTest request, redaction, OCR-bound, voice, and entitlement tests"
     },
     {
       "id": "CHK-017",
       "source": "concise.md",
-      "description": "**Encrypted Persistence & Play Billing v7**: `Room` + `SQLCipher` local database and unified Freemium / IAP / Subscription entitlement verification.",
-      "completed": false,
-      "evidence": null
+      "description": "**Voice Confirmation State**: A bounded, testable confirmation router for app actions; TTS, Bluetooth routing, and ambient audio capture are not implemented.",
+      "completed": true,
+      "evidence": "VoiceDialogRouter confirmation and cancellation states tested in AssistantCoreTest"
     },
     {
       "id": "CHK-018",
-      "source": "detailed.md",
-      "description": "**`AssistantActionsCore`**: `VoiceActionHandler` executing `@AppFunction` and `shortcuts.xml` intents off the main thread with `invocationId` + SHA-256 `idempotencyDigest`; Bluetooth A2DP/SCO/BLE headset silent vs. expressive TTS policy.",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Local Privacy**: Room + SQLCipher with an Android Keystore-protected database key, local-only delta journaling, and pattern-based PII redaction that is not described as complete.",
+      "completed": true,
+      "evidence": "LocalDataConsent gate and encrypted local delta journal implementation"
     },
     {
       "id": "CHK-019",
-      "source": "detailed.md",
-      "description": "**`OnDeviceOCRPipeline`**: `ML Kit Text Recognition v2` 100% on-device (<= 450ms, <= 140 MB RAM) accepting `CameraX`, gallery, and `ACTION_SEND` Share Sheet inputs.",
-      "completed": false,
-      "evidence": null
+      "source": "concise.md",
+      "description": "**Billing Boundary**: Google Play Billing 9 product/purchase client adapter; no entitlement is granted until a trusted verifier accepts a purchase, and no Play Console/backend credentials are embedded.",
+      "completed": true,
+      "evidence": "PlayBillingAdapter returns pending without trusted purchase verification"
     },
     {
       "id": "CHK-020",
       "source": "detailed.md",
-      "description": "**`PrivacyAndBillingKit`**: Runtime permission preflight, PII redaction, and `PlayBillingEntitlementService`.",
-      "completed": false,
-      "evidence": null
+      "description": "**`AssistantActionsCore`**: validates app-action inputs, uses a canonical request digest and bounded idempotency window, and separates AppFunctions from UI routing. Function KDoc describes actual data use; functions do not infer consent or access other apps' private data.",
+      "completed": true,
+      "evidence": "Deterministic digest, invocation deduplication, and conflict-rejection tests"
     },
     {
       "id": "CHK-021",
       "source": "detailed.md",
-      "description": "**Phase 1**: `:android-assistant-kit` Gradle module, `VoiceActionHandler`, `InvocationDeduplicator`, `shortcuts.xml` / `@AppFunction`.",
-      "completed": false,
-      "evidence": null
+      "description": "**`UserSharedContext`**: accepts only explicit `ACTION_SEND` text and `content://` image URIs, applies byte/dimension/character bounds, and does not persist the URI or capture screens/camera. The ML Kit model runs on-device; common-pattern PII redaction is best-effort, not a guarantee.",
+      "completed": true,
+      "evidence": "SharedIntentParser and user-shared on-device OCR; no persistence of URI"
     },
     {
       "id": "CHK-022",
       "source": "detailed.md",
-      "description": "**Phase 2**: `OnDeviceOCRPipeline` (`CameraX` + `ML Kit v2`), `ACTION_SEND` receiver, Bluetooth audio router.",
-      "completed": false,
-      "evidence": null
+      "description": "**`VoiceDialogRouter`**: stores a bounded, typed puzzle-confirmation state machine. TTS, Bluetooth route detection, and ambient audio capture are not implemented.",
+      "completed": true,
+      "evidence": "README documents TTS, Bluetooth routing, and ambient capture as not implemented"
     },
     {
       "id": "CHK-023",
       "source": "detailed.md",
-      "description": "**Phase 3**: `CalendarContract`, Google Tasks, `HealthConnectClient`, `FusedLocationProviderClient`, `androidx.car.app`, `Glance` widgets.",
-      "completed": false,
-      "evidence": null
+      "description": "**`LocalAssistantStore`**: `EncryptedAssistantDatabase.open` requires `LocalDataConsent.USER_CONFIRMED` before accessing a key or database. A random SQLCipher passphrase is wrapped by Android Keystore and is not placed in resources, preferences, logs, or source. Local delta records support ordered local export only; no remote sync is implemented. The sample app does not open the store.",
+      "completed": true,
+      "evidence": "EncryptedAssistantDatabase.open requires USER_CONFIRMED before key/database access"
     },
     {
       "id": "CHK-024",
       "source": "detailed.md",
-      "description": "**Phase 4**: `Room` + `SQLCipher`, `PlayBillingEntitlementService`, `JUnit 5` + `Roborazzi` suite.",
-      "completed": false,
-      "evidence": null
+      "description": "**`CalendarHandoff`**: launches a prefilled `ACTION_INSERT` calendar intent after explicit user action; the app does not request calendar read/write permissions or inspect calendar contents.",
+      "completed": true,
+      "evidence": "CalendarHandoff instrumentation asserts insert intent and no read/write grants"
+    },
+    {
+      "id": "CHK-025",
+      "source": "detailed.md",
+      "description": "**`PlayBillingAdapter`**: queries products and purchase state, launches a caller-selected product flow through Billing 9, reports pending/unavailable states, and passes purchase tokens to an injected verifier boundary. This repository has no Play Console products or trusted backend, so it never treats a client callback as verified entitlement.",
+      "completed": true,
+      "evidence": "PlayBillingAdapter Billing 9 query, launch, pending, verification, acknowledge flow"
+    },
+    {
+      "id": "CHK-026",
+      "source": "detailed.md",
+      "description": "JVM tests cover request validation, digest stability, idempotency, privacy redaction limits, OCR input bounds, voice-dialog transitions, delta replay, and billing-verification state mapping.",
+      "completed": true,
+      "evidence": "Android assistant-kit JVM tests and Compose instrumentation/UI test suite"
+    },
+    {
+      "id": "CHK-027",
+      "source": "detailed.md",
+      "description": "Android unit/build tests compile the AppFunctions sample and Compose UI. Verify the generated AppFunctions service/schema and merged `shortcuts.xml` in the built APK; on the API 37 emulator, inspect AppFunctions indexing with the system command when available. Invocation from a real Assistant remains an authorized-caller/account integration check.",
+      "completed": true,
+      "evidence": "API 37 app-functions indexing check, merged shortcuts.xml, and assembled APK metadata"
+    },
+    {
+      "id": "CHK-028",
+      "source": "detailed.md",
+      "description": "Exercise SQLCipher open/reopen and wrong-key behavior on an Android runtime; verify that no plaintext database path is used. Do not claim performance targets as achieved without device measurements.",
+      "completed": true,
+      "evidence": "SQLCipher encrypted header, reopen, wrong-key rejection, and delta journal runtime test"
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "Document unavailable Play Console product setup, server purchase verification, Assistant/App Actions registration, remote sync, and device-specific OCR latency/RAM measurements as release prerequisites.",
+      "completed": true,
+      "evidence": "Android foundation README documents Play Console/backend and Assistant integration blockers"
     }
   ]
 }

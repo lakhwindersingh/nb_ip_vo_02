@@ -43,7 +43,7 @@ public struct MazeShiftPrivacyAndDisclaimersView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("MazeShift is an independent clean-room labyrinth puzzle platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, spatial comfort, and accessibility.")
+            Text("This notice describes MazeShift's local campaign data, purchase, sensory-feedback, and accessibility features. It does not claim regulatory or accessibility certification.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -57,19 +57,19 @@ public struct MazeShiftPrivacyAndDisclaimersView: View {
 
     private var quickAssuranceBadges: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Key Assurances")
+            Text("Key Product Facts")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    assurancePill(title: "100% On-Device", icon: "iphone")
-                    assurancePill(title: "Zero Telemetry", icon: "antenna.radiowaves.left.and.right.slash")
-                    assurancePill(title: "100% Solvable", icon: "checkmark.circle.fill")
-                    assurancePill(title: "Visual Comfort", icon: "eye.fill")
-                    assurancePill(title: "COPPA Safe", icon: "figure.2.and.child.holdinghands")
-                    assurancePill(title: "Clean-Room Mazes", icon: "square.grid.3x3.topleft.filled")
+                    assurancePill(title: "Local Campaign Data", icon: "internaldrive")
+                    assurancePill(title: "StoreKit Purchases", icon: "creditcard.fill")
+                    assurancePill(title: "Sensory Feedback", icon: "hand.tap.fill")
+                    assurancePill(title: "No Medical Use", icon: "heart.text.square.fill")
+                    assurancePill(title: "Puzzle Rules Vary", icon: "square.grid.3x3.topleft.filled")
+                    assurancePill(title: "Accessibility Varies", icon: "accessibility")
                 }
             }
         }
@@ -188,7 +188,7 @@ public struct MazeShiftPrivacyAndDisclaimersView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Text("Clean-room progressive maze software adhering to the highest possible standards.")
+            Text("Privacy, gameplay, and accessibility details are summarized above.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }

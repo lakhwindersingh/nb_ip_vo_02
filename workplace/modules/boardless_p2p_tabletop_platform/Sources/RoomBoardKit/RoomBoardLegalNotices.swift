@@ -1,9 +1,9 @@
 import Foundation
 
 public enum RoomBoardLegalCategory: String, CaseIterable, Identifiable, Sendable {
-    case privacy = "Privacy Policy"
+    case privacy = "Privacy & Data"
     case disclaimers = "Legal & P2P Mesh"
-    case compliance = "Accessibility & Standards"
+    case compliance = "Accessibility & Product Notices"
 
     public var id: String { rawValue }
 }
@@ -36,74 +36,74 @@ public struct RoomBoardLegalSection: Identifiable, Sendable, Hashable {
 public struct RoomBoardLegalRegistry: Sendable {
     public static let shared = RoomBoardLegalRegistry()
 
-    public let appVersion: String = "2.1.0"
-    public let effectiveDate: String = "December 2026"
+    public var appVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown" }
+    public let effectiveDate: String = "January 2027"
     public let organizationName: String = "Neutron Binary"
-    public let platformPolicy: String = "Clean-Room Quality & Standards Policy"
+    public let platformPolicy: String = "Privacy & Product Notice"
 
     public let sections: [RoomBoardLegalSection] = [
         // MARK: - Privacy Policy
         RoomBoardLegalSection(
             id: "privacy_p2p_mesh",
-            title: "Zero-Server Local P2P Mesh & No Cloud Recording",
+            title: "Nearby Multiplayer Data",
             category: .privacy,
             iconName: "wifi.router.fill",
-            summary: "RoomBoard connects nearby iPads and iPhones over local Wi-Fi and Bluetooth peer-to-peer without internet servers, relay proxies, or cloud databases.",
+            summary: "RoomBoard uses Apple's MultipeerConnectivity for nearby multiplayer. Match snapshots and player actions are shared with connected peers.",
             details: [
-                "Zero Cloud Relay: Matches communicate directly between devices over Apple's MultipeerConnectivity framework; no third-party cloud servers ever observe moves.",
-                "Ephemeral Session Memory: All match state, chat, and dice seeds exist only in volatile RAM and are permanently discarded when the room closes.",
-                "No Accounts or Logins: RoomBoard requires no registration, phone numbers, email addresses, or social accounts.",
-                "Zero Telemetry Beacons: No crash reports, session analytics, or telemetry data are exfiltrated to remote servers."
+                "Nearby peer traffic: Board snapshots and accepted moves are sent to devices participating in the current room. This is multiplayer content sharing, not private communication.",
+                "Peer display name: Other nearby participants may see the temporary RoomBoard player name advertised by the app.",
+                "No account: RoomBoard does not require an online profile or contact details to start local play.",
+                "The app does not operate a RoomBoard gameplay server. Apple platform diagnostics and local-network behavior are governed by iOS settings and Apple terms."
             ]
         ),
         RoomBoardLegalSection(
-            id: "privacy_spatial_camera",
-            title: "Local Tabletop Spatial Privacy",
+            id: "privacy_local_state",
+            title: "Local Session State",
             category: .privacy,
-            iconName: "camera.viewfinder",
-            summary: "Local tabletop surface detection computes board coordinates on-device in volatile memory with zero camera or spatial frame storage.",
+            iconName: "internaldrive.fill",
+            summary: "The current RoomBoard app keeps active board state in memory and does not persist it through an app-owned preferences or file store.",
             details: [
-                "Volatile Plane Detection: AR surface alignment coordinates are evaluated locally in real time and are never stored or transmitted.",
-                "No Photo or Video Recording: RoomBoard never records, captures, or transmits camera images, LiDAR scans, or room geometry.",
-                "Zero Cloud Spatial Sync: Spatial alignment anchors remain on the local device cluster for the duration of the match."
+                "Closing or relaunching the app ends the current local board session; peer devices may retain their in-memory session until they leave or close the app.",
+                "This build does not request camera, microphone, contacts, or location access for tabletop play.",
+                "Operating-system backups and diagnostics are outside RoomBoard's control."
             ]
         ),
         RoomBoardLegalSection(
-            id: "privacy_family_coppa",
-            title: "Family & Child Safety (COPPA & GDPR-K)",
+            id: "privacy_family_use",
+            title: "Children & Family Use",
             category: .privacy,
             iconName: "figure.2.and.child.holdinghands",
-            summary: "RoomBoard adheres to the highest possible family safety standards with zero data collection, zero tracking, and no external ad networks.",
+            summary: "RoomBoard does not require an online account. This notice is not a statement of COPPA, GDPR-K, or other regulatory certification.",
             details: [
-                "No Personal Information Collected: RoomBoard does not collect names, locations, contact lists, or persistent device identifiers.",
-                "Zero Targeted Ads: Completely free from advertising SDKs, tracking pixels, or cross-app profiling.",
-                "Safe Local Multi-device Play: Designed for families to play classic board games across kitchen tables and living rooms safely."
+                "RoomBoard does not ask users to create an online profile or submit contact details to play.",
+                "Nearby players can see the temporary player name advertised during a multiplayer session.",
+                "Parents and guardians should supervise device sharing and use by children. The app does not verify a player's age."
             ]
         ),
 
         // MARK: - Legal & P2P Mesh Disclaimers
         RoomBoardLegalSection(
             id: "disclaimer_public_domain",
-            title: "Public Domain Heritage & Non-Affiliation",
+            title: "Third-Party Game Names & Non-Affiliation",
             category: .disclaimers,
             iconName: "building.columns.fill",
-            summary: "All 12 games implement traditional public-domain rulesets with original clean-room 3D digital artwork by Neutron Binary.",
+            summary: "RoomBoard is an independent app. Game names and marks may belong to third parties; no endorsement is implied.",
             details: [
-                "Public Domain Rules: Ludo, Snakes & Ladders, Backgammon, Chinese Checkers, Mancala, Checkers, and Reversi follow centuries-old traditional rules.",
-                "Clean-Room Software: Engineered from first principles by Neutron Binary without copying proprietary game assets or software.",
-                "Trademark Disclaimers: RoomBoard is NOT affiliated with, endorsed by, or sponsored by Hasbro, Milton Bradley, Mattel, or any commercial board game publisher."
+                "Game titles identify the formats included in the catalog. Respective owners retain rights to their names and marks.",
+                "RoomBoard is not endorsed by a game publisher unless a specific relationship is stated in the app.",
+                "This notice does not make a blanket public-domain or clean-room legal determination for every game, name, or asset."
             ]
         ),
         RoomBoardLegalSection(
             id: "disclaimer_prng_sync",
-            title: "Host PRNG & Verifiable Fairness",
+            title: "Dice & Random Outcomes",
             category: .disclaimers,
             iconName: "die.face.5.fill",
-            summary: "Dice rolls and coin tosses utilize cryptographically secure host random generation broadcast with monotonic sequence numbers.",
+            summary: "The app generates dice outcomes locally and synchronizes accepted multiplayer state through the current host.",
             details: [
-                "Cryptographic System Randomness: Dice rolls use Apple's SystemRandomNumberGenerator on the designated room host.",
-                "Monotonic Sequence Verification: Each roll is tagged with an incremental sequence ID to ensure all peer devices display identical outcomes without tampering.",
-                "Zero Algorithmic Favoritism: The game engine maintains unbiased uniform probabilities for all connected players."
+                "The host sends the resulting move or snapshot to connected peers so the room can display a shared state.",
+                "Sequence and legal-move checks reduce stale or malformed actions; they are not a security or anti-cheat certification.",
+                "No independent statistical or cryptographic fairness audit is claimed."
             ]
         ),
         RoomBoardLegalSection(
@@ -121,26 +121,26 @@ public struct RoomBoardLegalRegistry: Sendable {
         // MARK: - Accessibility & Standards
         RoomBoardLegalSection(
             id: "compliance_ada_accessibility",
-            title: "ADA Compliance & Universal Accessibility",
+            title: "Accessibility Features & Limits",
             category: .compliance,
             iconName: "accessibility",
-            summary: "Engineered for universal motor and visual comfort, featuring 360° board rotation, high-contrast themes, and large touch targets.",
+            summary: "RoomBoard includes selected board themes, assistive labels, and enlarged controls; behavior differs by game and device.",
             details: [
-                "Full 360° Rotatable Board View: Players can rotate or adjust the camera angle to comfortably view the board from any seating position.",
-                "High-Contrast Color Palettes: Exceeds WCAG 2.1 AAA contrast guidelines for piece and cell identification.",
-                "Ergonomic Touch Targets: All interactive board cells, dice cups, and lobby controls meet or exceed the 48x48 pt touch target standard."
+                "VoiceOver support and cell descriptions are provided in selected screens; available labels and gestures vary by game.",
+                "Themes and board controls can help with visual presentation. No ADA, Section 508, or WCAG conformance certification is claimed.",
+                "Use system accessibility settings and check individual game controls for their current behavior."
             ]
         ),
         RoomBoardLegalSection(
             id: "compliance_quality_standards",
-            title: "Highest Quality Standards & Invariants",
+            title: "Testing & Product Limits",
             category: .compliance,
             iconName: "checkmark.seal.fill",
-            summary: "We adhere to the highest possible standards of software quality, peer-to-peer data privacy, and continuous verification.",
+            summary: "Automated tests cover selected rules, networking validation, and state transitions; they do not prove every game or session defect-free.",
             details: [
-                "Rigorous State Invariants: Validated by automated test suites ensuring deterministic move hashing, legal transition guards, and snapshot serialization.",
-                "Reliable P2P Architecture: Designed with packet sequence verification and automatic state reconciliation for dropped connections.",
-                "Commitment to Excellence: Developed with dedication to safety, privacy, and long-term quality across all 12 tabletop games."
+                "Tests check selected legal moves, snapshots, invalid network inputs, and draw outcomes.",
+                "Local multiplayer depends on device permissions, nearby connectivity, and compatible peer versions.",
+                "No universal guarantee of error-free operation, compatibility, or game solvability is made."
             ]
         )
     ]

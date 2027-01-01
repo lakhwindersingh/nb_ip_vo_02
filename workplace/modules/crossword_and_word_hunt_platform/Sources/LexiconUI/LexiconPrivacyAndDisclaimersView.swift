@@ -45,7 +45,7 @@ public struct LexiconPrivacyAndDisclaimersView: View {
                 Spacer()
             }
 
-            Text("LexiconForge operates on an offline-first, independent foundation adhering to the highest possible standards. Your puzzles, gameplay history, and device privacy are safeguarded by design.")
+            Text("This notice describes LexiconForge's local progress, imported content, purchase, external-link, and accessibility behavior. It is not a statement of regulatory or accessibility certification.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -59,19 +59,19 @@ public struct LexiconPrivacyAndDisclaimersView: View {
 
     private var quickAssuranceBadges: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Guaranteed Platform Standards")
+            Text("Current Feature Summary")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    assuranceBadge(icon: "iphone.gen3", title: "100% On-Device", color: LexiconDesignTokens.accentBrandLight)
-                    assuranceBadge(icon: "antenna.radiowaves.left.and.right.slash", title: "Zero Telemetry", color: LexiconDesignTokens.accentEmerald)
-                    assuranceBadge(icon: "hand.raised.fill", title: "No Ads or Trackers", color: LexiconDesignTokens.accentGold)
-                    assuranceBadge(icon: "figure.and.child.holdinghands", title: "COPPA & Family Safe", color: LexiconDesignTokens.accentBrandDark)
-                    assuranceBadge(icon: "checkmark.seal.fill", title: "Clean-Room Independent", color: LexiconDesignTokens.accentEmerald)
-                    assuranceBadge(icon: "heart.text.square.fill", title: "Non-Medical Play", color: LexiconDesignTokens.accentHazard)
+                    assuranceBadge(icon: "internaldrive", title: "Local Progress", color: LexiconDesignTokens.accentBrandLight)
+                    assuranceBadge(icon: "square.and.arrow.down", title: "User-Imported Packs", color: LexiconDesignTokens.accentEmerald)
+                    assuranceBadge(icon: "creditcard.fill", title: "StoreKit Purchases", color: LexiconDesignTokens.accentGold)
+                    assuranceBadge(icon: "safari.fill", title: "External Links", color: LexiconDesignTokens.accentBrandDark)
+                    assuranceBadge(icon: "accessibility", title: "Accessibility Features", color: LexiconDesignTokens.accentEmerald)
+                    assuranceBadge(icon: "heart.text.square.fill", title: "Recreational Use", color: LexiconDesignTokens.accentHazard)
                 }
             }
         }

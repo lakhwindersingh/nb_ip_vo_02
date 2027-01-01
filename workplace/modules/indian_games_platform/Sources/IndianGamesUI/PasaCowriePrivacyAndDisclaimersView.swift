@@ -43,7 +43,7 @@ public struct PasaCowriePrivacyAndDisclaimersView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("PasaCowrie is an independent clean-room heritage game platform developed by \(registry.organizationName). We adhere to the highest possible standards of player privacy, cultural preservation, and accessibility.")
+            Text("This notice describes PasaCowrie's current local gameplay, purchase, and accessibility features. Historical attributions and game variants are presented as product guidance, not legal or cultural certification.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
@@ -57,19 +57,19 @@ public struct PasaCowriePrivacyAndDisclaimersView: View {
 
     private var quickAssuranceBadges: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Key Assurances")
+            Text("Key Product Facts")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    assurancePill(title: "100% On-Device", icon: "iphone")
-                    assurancePill(title: "Zero Telemetry", icon: "antenna.radiowaves.left.and.right.slash")
-                    assurancePill(title: "No Real-Money Gambling", icon: "xmark.shield.fill")
-                    assurancePill(title: "COPPA Safe", icon: "figure.2.and.child.holdinghands")
-                    assurancePill(title: "Public Domain Rules", icon: "building.columns.fill")
-                    assurancePill(title: "Cryptographic RNG", icon: "die.face.5.fill")
+                    assurancePill(title: "Local Game Logic", icon: "iphone")
+                    assurancePill(title: "StoreKit Purchases", icon: "creditcard.fill")
+                    assurancePill(title: "No Cash Wagers", icon: "xmark.shield.fill")
+                    assurancePill(title: "Traditional Variants", icon: "building.columns.fill")
+                    assurancePill(title: "Local Opponents", icon: "cpu")
+                    assurancePill(title: "Accessibility Varies", icon: "accessibility")
                 }
             }
         }
@@ -188,7 +188,7 @@ public struct PasaCowriePrivacyAndDisclaimersView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Text("Clean-room cultural software adhering to the highest possible standards.")
+            Text("Privacy, gameplay, and accessibility details are summarized above.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Assistant Foundation Sample</string>
+    <string name="daily_puzzle_shortcut_long_label">Open the daily puzzle</string>
+    <string name="daily_puzzle_shortcut_short_label">Daily puzzle</string>
+    <string name="logic_puzzle_shortcut_long_label">Open the logic puzzle</string>
+    <string name="logic_puzzle_shortcut_short_label">Logic puzzle</string>
+    <string-array name="daily_puzzle_feature_names">
+        <item>Daily Puzzle</item>
+        <item>Daily puzzle today</item>
+    </string-array>
+    <string-array name="logic_puzzle_feature_names">
+        <item>Logic Puzzle</item>
+        <item>Reasoning puzzle</item>
+    </string-array>
+</resources>

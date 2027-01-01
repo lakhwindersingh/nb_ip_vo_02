@@ -1,9 +1,9 @@
 import Foundation
 
 public enum MazeShiftLegalCategory: String, CaseIterable, Identifiable, Sendable {
-    case privacy = "Privacy Policy"
+    case privacy = "Privacy & Data"
     case disclaimers = "Legal & Spatial Comfort"
-    case compliance = "Accessibility & Standards"
+    case compliance = "Accessibility & Product Notices"
 
     public var id: String { rawValue }
 }
@@ -36,48 +36,48 @@ public struct MazeShiftLegalSection: Identifiable, Sendable, Hashable {
 public struct MazeShiftLegalRegistry: Sendable {
     public static let shared = MazeShiftLegalRegistry()
 
-    public let appVersion: String = "2.1.0"
-    public let effectiveDate: String = "December 2026"
+    public var appVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown" }
+    public let effectiveDate: String = "January 2027"
     public let organizationName: String = "Neutron Binary"
-    public let platformPolicy: String = "Clean-Room Quality & Standards Policy"
+    public let platformPolicy: String = "Privacy & Product Notice"
 
     public let sections: [MazeShiftLegalSection] = [
         // MARK: - Privacy Policy
         MazeShiftLegalSection(
             id: "privacy_on_device",
-            title: "100% On-Device Processing & Zero Telemetry",
+            title: "Local Gameplay & Platform Services",
             category: .privacy,
             iconName: "lock.shield.fill",
-            summary: "MazeShift generates all procedural labyrinths, dynamic cell rotations, and pathfinding solvers strictly on your device without transmitting data to external servers.",
+            summary: "Maze generation and gameplay run locally. The app stores campaign progress on-device and uses StoreKit for purchases.",
             details: [
-                "Zero Server Telemetry: MazeShift operates no remote servers, tracking beacons, or telemetry collectors. All 20 progressive labyrinth modes execute locally.",
-                "Offline-First Architecture: Dynamic shifting mazes, gravity spheres, portal links, and shadow pathing run completely without an internet connection.",
-                "No Crash Log Exfiltration: Session metrics and crash diagnostics remain strictly on-device and are never uploaded to remote tracking endpoints.",
-                "No Advertising Identifiers: MazeShift does not access IDFA, advertiser IDs, MAC addresses, or persistent device fingerprints."
+                "Local gameplay: Game logic and procedural maze generation run on-device.",
+                "Local records: Campaign progress, scores, and settings are stored by the app on this device.",
+                "Purchases: Apple StoreKit may contact Apple's services to load products and process transactions; the app does not receive payment-card details.",
+                "Platform diagnostics: Apple may process diagnostics under your device settings and Apple's terms. This notice does not describe all system-level data processing."
             ]
         ),
         MazeShiftLegalSection(
             id: "privacy_local_storage",
-            title: "Local Campaign Storage & Sandboxing",
+            title: "Local Campaign Data",
             category: .privacy,
             iconName: "internaldrive.fill",
-            summary: "Campaign checkpoints, fastest stage completions, and daily labyrinth scores are stored exclusively in sandboxed local device storage.",
+            summary: "Campaign checkpoints, stage results, and preferences are stored locally in the app's sandbox.",
             details: [
-                "Sandboxed Storage: Player progress across all 4 pillars and 20 games is stored in local UserDefaults on your device.",
-                "Zero Cloud Sync: MazeShift does not upload your route decisions, movement timing, or completion stats to external databases.",
-                "Permanent Erasure: Deleting the MazeShift app permanently deletes all campaign history, stars, and cached records."
+                "The app uses local preferences for campaign and game progress.",
+                "This build does not provide a MazeShift account or remote campaign-sync service.",
+                "Removing the app may remove local data, subject to iOS storage and backup behavior."
             ]
         ),
         MazeShiftLegalSection(
             id: "privacy_family_coppa",
-            title: "Family & Senior Safety (COPPA & GDPR-K)",
+            title: "Children & Family Use",
             category: .privacy,
             iconName: "figure.2.and.child.holdinghands",
-            summary: "MazeShift adheres to the highest possible family safety standards, upholding full COPPA and GDPR-K compliance with zero data collection.",
+            summary: "MazeShift does not require an online profile to play. This notice is not a COPPA, GDPR-K, or other regulatory certification.",
             details: [
-                "No Personal Information Collected: We do not request, collect, or store names, email addresses, phone numbers, or user contacts.",
-                "Zero Targeted Ads: Completely free from advertising SDKs, tracking pixels, or cross-app profiling.",
-                "Safe Spatial Learning: Designed for players of all generations to enjoy spatial navigation and logic challenges safely."
+                "The app does not verify a player's age or provide a child-specific account.",
+                "Parents and guardians should supervise use of external links and Apple purchases.",
+                "Some games use sensory feedback; players can stop or change device settings if uncomfortable."
             ]
         ),
         MazeShiftLegalSection(
@@ -85,25 +85,25 @@ public struct MazeShiftLegalRegistry: Sendable {
             title: "StoreKit & In-App Purchases Privacy",
             category: .privacy,
             iconName: "creditcard.fill",
-            summary: "All transactions for MazeShift Pro are handled securely by Apple StoreKit. We never receive or store your financial information.",
+            summary: "Apple StoreKit processes purchases. MazeShift receives transaction and entitlement information needed to enable purchased features, not payment-card details.",
             details: [
-                "Apple Financial Handling: Purchases, renewals, and restorations are handled exclusively by Apple using your Apple Account.",
-                "No Financial Record Retention: MazeShift only inspects encrypted cryptographic receipts provided by StoreKit to verify entitlement tiers (.free or .pro).",
-                "Family Sharing: Where supported by your Apple Account, Pro entitlements respect Family Sharing without account creation."
+                "Payment methods, billing details, refunds, and purchase history are handled by Apple under its terms for your Apple Account.",
+                "The app checks StoreKit transaction and entitlement status. It does not receive your payment-card details.",
+                "Product availability, renewal, restoration, and Family Sharing depend on product configuration and Apple's current terms."
             ]
         ),
 
         // MARK: - Legal & Spatial Comfort Disclaimers
         MazeShiftLegalSection(
             id: "disclaimer_clean_room",
-            title: "Clean-Room Labyrinth Mechanics & Non-Affiliation",
+            title: "Maze Formats & Third-Party Names",
             category: .disclaimers,
             iconName: "checkmark.seal.fill",
-            summary: "MazeShift is an independent clean-room software creation featuring original shifting labyrinth algorithms.",
+            summary: "MazeShift is an independent maze and puzzle app. Descriptions and digital variants may be adapted for gameplay.",
             details: [
-                "Original Mechanics: All 20 progressive maze mechanisms (e.g. Hyperbolic Maze, Swarm Tide, Morphing Labyrinth, Sliding Rooms) were independently invented by Neutron Binary.",
-                "Trademark Disclaimers: MazeShift is NOT affiliated with, sponsored by, or endorsed by Ravensburger, Labyrinth, or any commercial maze board game brand.",
-                "Clean-Room Topology: Grid algorithms, Poincaré disk projections, and graph traversal routines were authored cleanly from first principles."
+                "Game names identify formats included in the catalog; third-party marks remain with their respective owners.",
+                "No endorsement by a third-party publisher is implied unless explicitly stated in the app.",
+                "This notice does not make a blanket ownership or public-domain determination for every game format or asset."
             ]
         ),
         MazeShiftLegalSection(
@@ -111,11 +111,11 @@ public struct MazeShiftLegalRegistry: Sendable {
             title: "Motion Sensitivity & Visual Comfort",
             category: .disclaimers,
             iconName: "eye.fill",
-            summary: "MazeShift uses smooth, bounded animations; players sensitive to shifting perspectives can adjust themes and pace freely.",
+            summary: "Some games include shifting boards, timed actions, sound, or haptics; the available controls vary by game.",
             details: [
-                "Smooth Dynamic Transitions: Rotating corridors and moving walls animate at system display rates without abrupt strobing or jarring camera snaps.",
-                "High-Contrast Static Overlays: Players who prefer static orientation can rely on high-contrast wall borders and persistent exit indicators.",
-                "Ergonomic Rest Breaks: Complex multi-floor labyrinths engage spatial visualization; taking regular breaks is recommended to prevent eye fatigue."
+                "Motion, timing, audio, and haptic behavior varies by game and device settings.",
+                "Stop play if an effect causes discomfort; system motion and sound settings may also help.",
+                "The app is for recreation and does not provide medical advice or treatment."
             ]
         ),
         MazeShiftLegalSection(
@@ -133,26 +133,26 @@ public struct MazeShiftLegalRegistry: Sendable {
         // MARK: - Accessibility & Standards
         MazeShiftLegalSection(
             id: "compliance_ada_accessibility",
-            title: "ADA Compliance & High-Contrast Navigation",
+            title: "Accessibility Features & Limits",
             category: .compliance,
             iconName: "accessibility",
-            summary: "Built for senior comfort and universal access, conforming to ADA, Section 508, and WCAG 2.1 AAA touch guidelines.",
+            summary: "MazeShift includes selected labels, themes, and motion-related controls; support varies by game and device.",
             details: [
-                "High-Contrast Board Themes: Curated themes (Obsidian Slate, Warm Parchment, Cyber Grid, Frosted Ice) ensure optimal wall and floor contrast.",
-                "Ergonomic Touch Targets: Directional controls, swipe gestures, and stage selectors meet or exceed the 48x48 pt touch target standard.",
-                "Assistive Navigation Cues: Clear exit beacons and path highlights assist visually impaired or low-contrast players."
+                "Available VoiceOver descriptions and interactive targets differ across games.",
+                "Color themes and text layout may vary with device accessibility settings.",
+                "No ADA, Section 508, or WCAG conformance certification is claimed."
             ]
         ),
         MazeShiftLegalSection(
             id: "compliance_quality_standards",
-            title: "Highest Quality Standards & Invariants",
+            title: "Testing & Product Limits",
             category: .compliance,
             iconName: "checkmark.seal.fill",
-            summary: "We adhere to the highest possible standards of software quality, data privacy, and continuous verification.",
+            summary: "Automated tests cover selected maze progression, state, and generation invariants; coverage varies by game.",
             details: [
-                "Guaranteed 100% Solvability: Automated A*/BFS pathfinding test suites verify that every generated maze maintains a valid path from spawn to exit before being served.",
-                "Reliable Architecture: Thoughtful separation between grid generation, particle simulations, and presentation layer.",
-                "Commitment to Excellence: Developed with dedication to safety, privacy, and long-term quality across all 20 maze modes."
+                "Tests cover selected movement, progression, bounds, and generation cases.",
+                "Passing tests do not guarantee that every generated stage is solvable or every device configuration is error-free.",
+                "Product behavior may change in later releases."
             ]
         )
     ]

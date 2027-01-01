@@ -1,15 +1,15 @@
 schema_version: '3.0'
 plan_id: master_neutron_binary_look_and_feel_standard
-plan_name: Neutron Binary Cross-Platform Look & Feel Standard (iOS + Android + ComfyUI)
-version: 2.0.0
+plan_name: Neutron Binary Accessible Cross-Platform Visual & Asset Standard
+version: 2.1.0
 layer: master
 status: active
 owner: percipience-design-systems
 maturity:
   stage: IMPLEMENTATION_READY
-  implementation_status: production_proven
-  test_coverage: 100
-  production_ready: true
+  implementation_status: implemented
+  test_coverage: null
+  production_ready: false
 semantic_parity:
   composite_score: 0.99
   gate_status: PASSED
@@ -25,22 +25,22 @@ file_versions:
     path: concise.md
     version: 2.0.0
     last_modified: '2027-01-01'
-    content_hash: 3afadaf163c1caef4769cae0a08c5290443c2fa5af58528a3b7f2942a86e0736
-    line_count: 57
+    content_hash: f8641e7c721bcf9167027443b0674048ed185dd3b2bf2b0d99820550f8f8bed0
+    line_count: 50
     primary_purpose: Concise documentation
   detailed:
     path: detailed.md
     version: 2.0.0
     last_modified: '2027-01-01'
-    content_hash: 13049989c40b989aa7c90f36525b871ad5ad53b998db8d6c7e214658c24934f3
-    line_count: 113
+    content_hash: 1db30732ca2074633b18ed9e92403eba660f9779edf188d68d78357e691275fe
+    line_count: 65
     primary_purpose: Detailed documentation
   readme:
     path: README.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: e2533a9a9510fae24ea5d6112964031810303911f7dceb865dee8d03f3718b3b
-    line_count: 12
+    content_hash: bd88c07ee8a2789bd5dd397e927948c2ea815857c037e7a6883e926103be2757
+    line_count: 17
     primary_purpose: Readme documentation
 dependencies:
   requires: []
@@ -61,15 +61,13 @@ plan_dag:
   - ultra_rare_indian_games_platform
   emits:
     capabilities:
-    - 1_5s_startup_splash_screen_with_hero_banner_subtle_attribution
-    - banner_integrated_root_tab_headers
-    - comfyui_automated_asset_pipeline
-    - human_readable_filter_capsule_dropdowns
-    - light_dark_high_contrast_aaa_color_mode_parity
-    - normalized_compact_button_single_row_keypad_styles
-    - obsidian_prussian_sapphire_solar_gold_palette_tokens
-    - sectioned_spatial_grids_32pt_32dp_edge_hit_targets
-    - uniform_1_based_rule_check_messaging_win
+    - aspect_preserving_image_and_sprite_scaling_with_explicit_light_dark_variant_handling
+    - asset_provenance_records_for_generated_art_with_no_paid_or_local_generation_without_an_identified_asset_gap_and_scoped_approval
+    - dark_and_increased_contrast_token_pairs_with_automated_ratio_validation_and_no_whole_app_certification_claim
+    - document_current_platform_and_screenshot_inspection_limits_instead_of_claiming_pixel_parity
+    - preserve_app_specific_themes_and_board_game_identities_while_reusing_semantic_roles
+    - responsive_status_review_step_board_and_game_controls_using_native_dynamic_type_font_scale_and_reduced_motion_behavior
+    - shared_semantic_surfaces_typography_roles_contrast_palettes_spacing_and_48pt_48dp_targets_generated_deterministically_for_swiftui_and_compose
     specs:
     - .nb/context/contracts/cross_platform_design_tokens_contract.yaml
     - workplace/config/puzzle_design_tokens.yaml
@@ -81,44 +79,51 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- Obsidian, Prussian Sapphire & Solar Gold Palette Tokens (iOS SwiftUI + Android Compose
-  M3)
-- Light, Dark & High-Contrast AAA Color Mode Parity (Dynamic Color Opt-Out)
-- ComfyUI Automated Asset Pipeline (Local SDXL + Cloud + Programmatic Fallback)
-- 1.5s Startup Splash Screen with Hero Banner & Subtle Attribution (iOS + Android)
-- Banner-Integrated Root Tab Headers (54pt/54dp, Hidden Top App Bar)
-- Normalized Compact Button & Single-Row Keypad Styles (32-38pt/dp)
-- Human-Readable Filter Capsule Dropdowns (Zero snake_case)
-- Sectioned Spatial Grids (3x3x3, 2x2x2) & 32pt/32dp Edge Hit Targets
-- Uniform 1-Based Rule-Check Messaging, Win:Loss Pill & In-App Legal Pages
+- Shared semantic surfaces, typography roles, contrast palettes, spacing, and 48pt/48dp
+  targets generated deterministically for SwiftUI and Compose
+- Dark and increased-contrast token pairs with automated ratio validation and no whole-app
+  certification claim
+- Responsive status, review, step, board, and game controls using native Dynamic Type/font
+  scale and reduced-motion behavior
+- Asset provenance records for generated art, with no paid or local generation without
+  an identified asset gap and scoped approval
+- Aspect-preserving image and sprite scaling with explicit light/dark variant handling
+- Preserve app-specific themes and board/game identities while reusing semantic roles
+- Document current platform and screenshot-inspection limits instead of claiming pixel
+  parity
 specification_contracts:
   wire_contracts:
   - path: workplace/config/puzzle_design_tokens.yaml
   - path: .nb/context/contracts/cross_platform_design_tokens_contract.yaml
 implementation_phases:
   phase_1:
-    name: Cross-Platform Color Modes & Typography Codegen
+    name: Shared Semantic Tokens and Contrast Validation
     deliverables:
-    - Light (#F7F5F0/#FFFFFF), Dark (#0B0E14/#151A24), and AAA High-Contrast tokens
-    - SwiftUI DesignTokens.swift and Jetpack Compose Color.kt/Type.kt/Theme.kt codegen
+    - Canonical semantic token contract for standard and increased-contrast light/dark
+      states
+    - Deterministic SwiftUI and Compose outputs with automated token-pair contrast
+      checks
   phase_2:
-    name: ComfyUI Dual-Mode Asset Pipeline
+    name: Asset Provenance and Fit Audit
     deliverables:
-    - ComfyUI SDXL workflow (http://127.0.0.1:8188 + comfy_cloud) for Light/Dark banners,
-      icons, and category cards
-    - Multi-density exporter to iOS Assets.xcassets and Android res/drawable + adaptive
-      mipmap
-    - Deterministic Pillow/CoreGraphics fallback renderer when ComfyUI daemon is unavailable
+    - Inventory existing assets and source manifests; preserve accepted game-specific
+      artwork
+    - Record prompt/model/provider/seed/hash/variant provenance where generated assets
+      exist
+    - Require a demonstrated gap and scoped authorization before new Comfy Cloud spend
   phase_3:
-    name: Splash, Banner Headers, Buttons & Spatial Grids
+    name: Responsive Components, Themes, and Asset Scaling
     deliverables:
-    - 1.5s Splash + 54pt/dp TabBanner + subtle "by Neutron Binary" attribution
-    - Primary (36pt/dp), Secondary/Toggle (32pt/dp), and Single-Row Keypad (36-38pt/dp)
-      styles
-    - Sectioned 3x3 / 2x2 grids and 32pt/dp edge hit targets across SwiftUI and Compose
+    - Reusable semantic status/review/step controls with usable 48pt/48dp targets
+    - Native Dynamic Type/font scaling, reduced-motion handling, and compact/regular
+      layout support
+    - Aspect-preserving image rendering and explicit appearance variants where available
   phase_4:
-    name: Messaging, Legal Pages & Parity QA
+    name: Build, Test, and Platform-Limit Verification
     deliverables:
-    - 'Uniform "[Name] — [Rule]: [1-based Detail]" messaging, Win:Loss pill, and Legal
-      pages'
-    - SwiftUI SnapshotTests + Android Compose Roborazzi Light/Dark/AAA parity suite
+    - Swift package, Android unit/instrumentation, generated-token, and app-target
+      builds
+    - Verify semantic states and target-size contracts; record unavailable manual
+      screenshot/assistive-technology checks
+    - Keep legal-copy requirements in the digital-compliance plan and avoid whole-app
+      conformance or pixel-parity claims

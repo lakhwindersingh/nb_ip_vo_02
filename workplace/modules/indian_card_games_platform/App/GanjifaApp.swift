@@ -432,9 +432,9 @@ struct GanjifaRulesHistoryView: View {
                                     .font(.title3)
                                     .foregroundStyle(GanjifaDesignTokens.accentGold)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("Privacy & Legal Disclaimers")
+                                    Text("Privacy & Product Notice")
                                         .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                    Text("100% On-Device • Simulated Play • NO Real-Money Gambling • Standards")
+                                    Text("Current data handling, StoreKit purchases, and accessibility details")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }
@@ -442,7 +442,7 @@ struct GanjifaRulesHistoryView: View {
                         }
                         .modifier(GanjifaStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Privacy, Disclaimers & Standards") }
+                    } header: { headerText("Privacy & Product Notice") }
 
                     Section {
                         HStack {

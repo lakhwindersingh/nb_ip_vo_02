@@ -1,12 +1,22 @@
 contract_id: cross_platform_design_tokens_contract
-version: '1.0.0'
+version: '1.2.0'
 schema_version: '3.0'
 status: active
 owner: percipience-design-systems
 plan_id: master_cross_platform_voice_ui_design_system
 description: >
-  Canonical cross-platform design token, accessibility, and motion contract
-  shared across SwiftUI (iOS 26/27) and Jetpack Compose Material 3 (Android 15+).
+  Canonical semantic design-token, accessible in-app voice-feedback, and motion
+  contract shared by SwiftUI (iOS 18+) and Jetpack Compose Material 3 (Android 10+).
+
+runtime_prerequisites:
+  swift_tools_version: '6.0'
+  ios_min_version: '18.0'
+  android_min_sdk: 29
+  android_ui: Jetpack Compose Material 3
+  token_source: .nb/context/contracts/cross_platform_design_tokens_contract.yaml
+  generated_outputs:
+    - workplace/modules/ios_puzzle_platform/Sources/PuzzlePlatformUI/CrossPlatformVoiceTokens.swift
+    - workplace/modules/android_assistant_app_actions_foundation/android-assistant-kit/src/main/kotlin/com/neutronbinary/androidassistant/kit/design/CrossPlatformVoiceTokens.kt
 
 color_tokens:
   surface_primary: { light: "#FAF9F6", dark: "#121316" }
@@ -14,19 +24,58 @@ color_tokens:
   text_primary: { light: "#16181D", dark: "#F4F5F7" }
   text_secondary: { light: "#525866", dark: "#A0A8B8" }
   accent_brand: { light: "#0F766E", dark: "#2DD4BF" }
-  status_in_stock: { light: "#15803D", dark: "#4ADE80" }
-  status_low_stock: { light: "#B45309", dark: "#FBBF24" }
-  status_out_of_stock: { light: "#B91C1C", dark: "#F87171" }
-  voice_listening_pulse: { light: "#2563EB", dark: "#60A5FA" }
+  on_accent_brand: { light: "#FFFFFF", dark: "#121316" }
+  status_positive: { light: "#15803D", dark: "#4ADE80" }
+  status_attention: { light: "#9A4D00", dark: "#FBBF24" }
+  status_negative: { light: "#B91C1C", dark: "#F87171" }
+  voice_active: { light: "#1D4ED8", dark: "#60A5FA" }
+
+high_contrast_color_tokens:
+  surface_primary: { light: "#FFFFFF", dark: "#000000" }
+  surface_elevated: { light: "#FFFFFF", dark: "#000000" }
+  text_primary: { light: "#000000", dark: "#FFFFFF" }
+  text_secondary: { light: "#1A1A1A", dark: "#F2F2F2" }
+  accent_brand: { light: "#004C45", dark: "#66E3D0" }
+  on_accent_brand: { light: "#FFFFFF", dark: "#000000" }
+  status_positive: { light: "#004C19", dark: "#8EF0A1" }
+  status_attention: { light: "#633E00", dark: "#FFD27A" }
+  status_negative: { light: "#7F0015", dark: "#FFB2C0" }
+  voice_active: { light: "#00349B", dark: "#9BB8FF" }
 
 accessibility_invariants:
-  min_contrast_normal_text: 4.5
-  min_contrast_kitchen_outdoor_mode: 7.0
+  normal_text_contrast_target: 4.5
+  increased_contrast_text_target: 7.0
+  contrast_verification_scope: generated_semantic_token_pairs_only
+  formal_accessibility_certification_claim: false
   min_tap_target_pt_dp: 48
   supports_dynamic_type_and_font_scale: true
-  reduce_motion_fallback: instant_crossfade
+  system_reduced_motion_respected: true
+  android_increased_contrast_source: explicit_app_preference
+  android_system_high_contrast_auto_detection: unavailable_public_api
+  app_specific_themes_may_override_semantic_palette: true
+
+typography:
+  family: platform_system_dynamic
+  tabular_numerals: supported_where_available
 
 motion_and_feedback:
-  voice_waveform_fps: 60
-  card_expand_duration_ms: 220
-  haptic_confirmation_on_voice_commit: true
+  default_transition_max_ms: 220
+  reduced_motion_transition_ms: 0
+  feedback_states: [idle, listening, confirming, working, complete, unavailable]
+  ambient_microphone_capture: false
+  audio_route_silence_guarantee: false
+
+component_scope:
+  included: [voice_status_pill, status_card, review_action_card, step_instruction_card]
+  phone_and_tablet_layouts: true
+  carplay_android_auto: deferred
+  lock_screen_live_activities_or_updates: deferred
+  screenshot_pixel_parity: not_required
+
+asset_provenance:
+  generated_asset_manifest_required: true
+  required_fields: [asset_id, provider_or_source, model_or_workflow, prompt, seed_when_applicable, creation_date, source_hash, output_hash, appearance_variant_method]
+  aspect_preserving_scaling_required: true
+  appearance_variants_when_needed: [light, dark]
+  generation_requires_documented_asset_gap: true
+  paid_generation_requires_scoped_authorization: true

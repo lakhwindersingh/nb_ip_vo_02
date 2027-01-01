@@ -7,8 +7,8 @@ status: active
 owner: percipience-android-architecture
 maturity:
   stage: IMPLEMENTATION_READY
-  implementation_status: planned
-  test_coverage: 95
+  implementation_status: implemented
+  test_coverage: null
   production_ready: false
 semantic_parity:
   composite_score: 0.985
@@ -25,21 +25,21 @@ file_versions:
     path: concise.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: 2c9e62ab103520ff301a0dc7ea03e71dfe5795bba42178674174069ada49f250
-    line_count: 49
+    content_hash: 31ae6a77aae3add287c30945a5dfc905ea8d23bc31d6b22b1f6dc52bcee9cb8b
+    line_count: 52
     primary_purpose: Concise documentation
   detailed:
     path: detailed.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: 51cc75672b927c53ccf1af4398155b843f35626236567a5311af0e3c9911052e
-    line_count: 63
+    content_hash: 3c3b53d2ea1879522fe6b04b2f0c152d94031f71c9f63b1acae710aa5112f5e0
+    line_count: 61
     primary_purpose: Detailed documentation
   readme:
     path: README.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: 2e183028bd0c7ec09bb33e03887058b72527fd2c4a127b897ecccda05152f937
+    content_hash: 15ec33ac7c56b18d67ea03b7e33c1839372d27d975f49e46c93c6af38f418e62
     line_count: 16
     primary_purpose: Readme documentation
 dependencies:
@@ -59,12 +59,13 @@ plan_dag:
   - tactile_knot_and_mechanical_puzzle_platform
   emits:
     capabilities:
-    - android_app_actions_gemini_app_functions_substrate
-    - cross_app_chaining_adapter
-    - encrypted_room_sqlcipher_local_persistence_delta_sync_substrate
-    - google_play_billing_library_v7_monetization_entitlement_kit
-    - multi_turn_voice_dialog_disambiguation_silent_bluetooth_audio_policy
-    - onscreen_awareness_share_sheet_ml_kit_text_recognition_v2_ocr_pipeline
+    - android_shortcuts_and_androidx_appfunctions_1_0_substrate_for_authorized_system_callers
+    - google_play_billing_9_client_adapter_that_requires_trusted_purchase_verification_before_entitlement
+    - idempotent_appfunction_dispatch_and_bounded_confirmation_state_without_ambient_audio_capture
+    - local_delta_journal_export_contract_with_no_network_synchronization
+    - room_sqlcipher_local_persistence_with_android_keystore_protected_database_key
+    - user_confirmed_android_calendar_intent_handoff_without_calendar_data_access
+    - user_shared_text_image_ingestion_with_bounded_on_device_ml_kit_ocr
     specs:
     - .nb/context/contracts/android_assistant_kit_contract.yaml
 autonomous_execution:
@@ -75,13 +76,16 @@ autonomous_execution:
   handoff_protocol: hmac_sha256_attested
   anti_drift_gate: true
 key_capabilities:
-- Android Shortcuts and AndroidX AppFunctions 1.0 substrate for authorized system callers
+- Android Shortcuts and AndroidX AppFunctions 1.0 substrate for authorized system
+  callers
 - User-shared text/image ingestion with bounded on-device ML Kit OCR
-- Idempotent voice-action dispatch, multi-turn slot filling, and explicit audio policy
+- Idempotent AppFunction dispatch and bounded confirmation state without ambient audio
+  capture
 - User-confirmed Android Calendar intent handoff without calendar data access
 - Room + SQLCipher local persistence with Android Keystore-protected database key
 - Local delta journal/export contract with no network synchronization
-- Google Play Billing 9 client adapter that requires trusted purchase verification before entitlement
+- Google Play Billing 9 client adapter that requires trusted purchase verification
+  before entitlement
 specification_contracts:
   wire_contracts:
   - path: .nb/context/contracts/android_assistant_kit_contract.yaml
@@ -90,19 +94,24 @@ implementation_phases:
     name: Android Shortcuts & AppFunctions
     deliverables:
     - Android library module :android-assistant-kit and a buildable integration sample
-    - VoiceActionHandler, InvocationDeduplicator, shortcuts.xml, and AppFunctions 1.0 service
+    - VoiceActionHandler, InvocationDeduplicator, shortcuts.xml, and AppFunctions
+      1.0 service
   phase_2:
     name: User-Shared Content & Voice Dialog
     deliverables:
-    - Bounded ML Kit Text Recognition v2 on explicit ACTION_SEND inputs; no screen capture
-    - Multi-turn slot-filling router, common-pattern redaction, and truthful audio routing
+    - Bounded ML Kit Text Recognition v2 on explicit ACTION_SEND inputs; no screen
+      capture
+    - Multi-turn slot-filling router, common-pattern redaction, and truthful audio
+      routing
   phase_3:
     name: Local Storage & Explicit Handoffs
     deliverables:
     - Room + SQLCipher local store with a Keystore-wrapped key and local delta journal
-    - User-confirmed Calendar insert intent; no direct calendar, health, location, or task access
+    - User-confirmed Calendar insert intent; no direct calendar, health, location,
+      or task access
   phase_4:
     name: Billing Boundary & QA
     deliverables:
     - Play Billing 9 adapter with pending states and a server-verification boundary
-    - JVM/Android tests, Compose accessibility checks, and documented account/device blockers
+    - JVM/Android tests, Compose accessibility checks, and documented account/device
+      blockers

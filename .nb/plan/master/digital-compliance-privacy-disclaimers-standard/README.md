@@ -1,17 +1,17 @@
-# Digital Compliance, Privacy, Legal Disclaimers & Regulatory Governance Standard
+# Capability-Accurate Privacy & Product Notices
 
 ## Overview
-This master foundation plan establishes the unified architectural framework for externalizing and synthesizing **Privacy Policies**, **Legal Disclaimers**, **Terms of Service (EULA)**, **App Store Nutrition Labels**, **Hardware Sensor Disclosures**, and **Regulatory Governance Documents** across digital applications based directly on their technical capabilities and runtime features.
+This master plan governs accurate in-app privacy and product notices based on each app's reviewed implementation and tests. It does not provide legal advice, certify compliance, or generate App Store/Google Play privacy-label answers.
 
-Rather than relying on static, disconnected, or outdated boilerplate legal text, this standard introduces an **Automated Capability-to-Legal Deduction Engine**. By registering an application's declared features (sensors, network topology, monetization, algorithmic models, content types, and target audience), the system automatically compiles, formats, and cryptographically tests its full legal and regulatory surface.
+The contract separates local storage from peer sharing, purchases, external links, and user-imported content. It rejects absolute privacy, child-safety, accessibility, public-domain, fairness, and solvability claims unless an app-specific review supports them.
 
 ## Document Hierarchy
-- [MANIFEST.yaml](file:///Users/lakhwinder/PycharmProjects/nb_ip_vo_02/.nb/plan/master/digital-compliance-privacy-disclaimers-standard/MANIFEST.yaml) — Canonical v3 machine manifest and plan DAG metadata.
-- [concise.md](file:///Users/lakhwinder/PycharmProjects/nb_ip_vo_02/.nb/plan/master/digital-compliance-privacy-disclaimers-standard/concise.md) — High-level architecture, core deduction matrices, and platform design tokens.
-- [detailed.md](file:///Users/lakhwinder/PycharmProjects/nb_ip_vo_02/.nb/plan/master/digital-compliance-privacy-disclaimers-standard/detailed.md) — Exhaustive specification, code contracts, Swift/Kotlin models, template registries, and continuous integration verification suites.
-- [digital_compliance_and_legal_notices_contract.yaml](file:///Users/lakhwinder/PycharmProjects/nb_ip_vo_02/.nb/context/contracts/digital_compliance_and_legal_notices_contract.yaml) — Wire contract defining capability taxonomy, deduction rules, and invariant constraints.
+- [MANIFEST.yaml](./MANIFEST.yaml) — Capability inventory and plan metadata.
+- [concise.md](./concise.md) — Current normative scope and product-notice requirements.
+- [detailed.md](./detailed.md) — Current evidence boundaries; only the capability-accurate v1.1 scope is normative.
+- [digital_compliance_and_legal_notices_contract.yaml](../../../context/contracts/digital_compliance_and_legal_notices_contract.yaml) — Verified capability descriptions and notice invariants.
 
 ## Target Platforms
-- **iOS & iPadOS**: SwiftUI with Dynamic Type, VoiceOver, and CoreHaptics integration.
-- **Android**: Jetpack Compose Material 3 with TalkBack and dynamic theme support.
-- **App Store & Google Play**: App Privacy Nutrition Labels, Data Safety declarations, and Age Ratings.
+- **iOS & iPadOS**: App-specific SwiftUI notices with local and platform-service disclosures.
+- **Android**: Capability-accurate Compose notices where an Android app is implemented.
+- **App Store & Google Play**: Privacy labels, Data Safety declarations, age ratings, and terms remain manual account/legal-review tasks.

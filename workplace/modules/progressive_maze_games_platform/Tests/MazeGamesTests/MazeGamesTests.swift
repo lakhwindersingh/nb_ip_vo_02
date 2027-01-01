@@ -5,7 +5,7 @@ import Testing
 
 @Suite("MazeShift Engine & Invariant Suite")
 struct MazeGamesTests {
-    @Test("Catalog defines all 20 distinct copyright-safe games across 4 pillars")
+    @Test("Catalog defines all 20 distinct game entries across 4 pillars")
     func catalogIntegrity() {
         let games = MazeCatalog.shared.allGames
         #expect(games.count == 20)
@@ -483,7 +483,7 @@ struct MazeGamesTests {
         #expect(!advancedSwarm.walls[advancedSwarm.playerBeacon.r][advancedSwarm.playerBeacon.c])
     }
 
-    @Test("Privacy policy and legal disclaimers cover on-device zero-telemetry, COPPA, and clean-room invariants")
+    @Test("Privacy and product notices describe local data, purchases, and accessibility limits")
     func privacyAndDisclaimersInvariants() {
         let registry = MazeShiftLegalRegistry.shared
         #expect(registry.sections.count >= 8)
@@ -498,14 +498,14 @@ struct MazeGamesTests {
         let disclaimerSections = registry.sections(for: .disclaimers)
         #expect(disclaimerSections.count >= 3)
         let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
-        #expect(allDisclaimerText.contains("clean-room"))
+        #expect(allDisclaimerText.contains("third-party names") || allDisclaimerText.contains("respective owners"))
         #expect(allDisclaimerText.contains("motion") || allDisclaimerText.contains("visual comfort"))
 
         let complianceSections = registry.sections(for: .compliance)
         #expect(complianceSections.count >= 2)
         let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
         #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
-        #expect(allComplianceText.contains("highest possible standards"))
+        #expect(allComplianceText.contains("no ada") || allComplianceText.contains("no wcag"))
 
         let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
         #expect(!allLegalText.contains("context engineering"))

@@ -1,14 +1,14 @@
 ---
 plan_id: spatial_packing_and_dissection_puzzle_platform
 name: Spatial Packing & Geometric Dissection Puzzle Platform (iOS)
-version: 1.2.0
-status: planned
+version: 1.3.0
+status: active
 owner: percipience-domain-apps
 layer: 1
 maturity:
-  stage: PLANNING
-  implementation_status: planned
-  test_coverage: 0
+  stage: IMPLEMENTATION
+  implementation_status: implemented
+  test_coverage: null
   production_ready: false
 semantic_parity:
   composite_score: 0.99
@@ -37,39 +37,29 @@ plan_dag:
   - plan_id: master_siri_ai_app_intents_foundation
   successors: []
   emits:
-    capabilities: [ai_optimal_placement_coach_and_hint_system, capability_driven_privacy_and_disclaimers, historical_polygon_dissection_and_hinge_engine, ios_accessible_adaptive_spatial_gameplay, ios_app_intents_puzzle_selection, ios_appearance_aware_game_surfaces, knuth_algorithm_x_dlx_polyomino_solver, macmahon_edge_color_matching_validator, polycube_3d_voxel_orientation_engine, progressive_100_level_packing_campaign, responsive_44pt_voiceover_game_interaction, validated_17_puzzle_ios_catalog]
+    capabilities: [17_named_candidate_families_with_explicit_solver_playability_gate, bounded_solver_backed_hints_without_remote_ai, capability_driven_privacy_and_disclaimers, deterministic_bounded_exact_cover_solver_2d_and_3d, integer_polygon_dissection_model_and_nonoverlap_validator, ios_accessible_adaptive_spatial_gameplay, ios_app_intents_puzzle_selection, ios_appearance_aware_game_surfaces, macmahon_edge_color_matching_validator, polycube_3d_voxel_orientation_engine, progressive_solver_certified_campaign_levels, responsive_48pt_voiceover_game_interaction]
     specs: []
 ---
 
 # Spatial Packing & Geometric Dissection Puzzle Platform (iOS) — Concise Plan
 
-## 1. Vision & iOS Scope
-Deliver a responsive, accessible iOS app for validated discrete polyomino/polycube packings and geometric dissections. The app targets the 17 named puzzle families; its on-device solver and 100-level campaign are platform capabilities, not additional games. Mathematical rules may be old or public domain, but imported diagrams, solution collections, wording, and artwork still require provenance and license review. Android, web/CLI, printable templates, and STL output are outside this app's implementation scope.
+## 1. Scope and playability gate
+Build the iOS Swift package/app in `workplace/modules/spatial_packing_and_dissection_platform/`. The 17 named puzzle families are a research/catalog taxonomy, not a promise that all 17 have playable content. A configuration is playable only when its exact piece inventory, usable board mask, legal orientations, volume/area, and a deterministic solution certificate agree. Android, web/CLI, printable templates, and STL fabrication are outside the app scope.
 
-## 2. iOS Puzzle Catalog & Capabilities
-1. **Public Domain Polyomino & Polycube Packings (11 Puzzles)**:
-   - Standard 12 Pentominoes (`6×10`, `5×12`, `4×15`, `3×20`), 8×8 Checkerboard Pentominoes with one fixed four-cell mask, One-Sided Pentominoes (18 pieces into `9×10` / `6×15`), Order 1–5 Complete Polyomino Set, 35 Free Hexominoes, 3D Pentacube Box Packing (`6×5×2` and `5×4×3`), 29 Pentacubes (145 cells; candidate `6×5×5` with an exact five-cell void only after a solution certificate; never a 5×5×5 box or one-cell-thick slab), Conway's Cube, Slothouber–Graatsma, Hoffman packing as a research candidate pending exact-volume correction, and MacMahon Squares.
-2. **Historical Public Domain Dissection Puzzles (6 Puzzles)**:
-   - Tangram (7 pieces), Stomachion / Archimedes' Square (14 pieces, 536 solutions), Dudeney's Haberdasher's Problem (1902, 4-piece hinged/loose triangle ↔ square), Sam Loyd's 5-Piece Square Dissection (1901 → cross/rectangle/right triangle), The Four T's Puzzle (45° cut T-shapes → square), and Greek Cross to Square (4-piece rotational dissection).
-3. **iOS App Capabilities (not extra catalog games)**:
-   - **Exact-Cover Solver**: Deterministic, bounded and cancellable 2D/3D search for curated discrete puzzle frames.
-   - **Accessible Interaction**: Rotate, flip where legal, tap-to-place, coordinate-based placement, undo, reset, and hints.
-   - **Progressive Campaign**: Up to 100 curated levels, shipped only when each start and solution has a reproducible solver certificate.
+## 2. Mathematical invariants
+- Model discrete 2D/3D pieces as normalized integer-cell sets with stable IDs. Validate non-empty shape, unique cells, dimensions, and overflow-safe volume/area.
+- Model boards as explicit usable-cell masks. Require `sum(piece cells) == usable board cells` before generating placements or searching.
+- Generate unique legal square/cube orientations (2D D4 where reflections are permitted; 3D proper cube rotations). One-sided sets exclude reflections.
+- Build deterministic placement rows and run bounded, cancellation-aware Algorithm X/exact-cover search. Search limits or cancellation are reported distinctly from unsatisfiability.
+- Serialize a solution certificate containing problem/catalog version, piece IDs, orientations, anchors, occupied cells, and a deterministic digest; re-validate every certificate before UI use.
+- Keep integer-grid polygon dissections and MacMahon edge matching behind their own validators. Continuous hinged motion is not a packing solver and is deferred until its geometry and collision contract are specified.
 
-## 3. Core Engineering & Look-and-Feel Standards
-- **Exact Solvers & Symmetry Deduplication**: DLX exact-cover matrix construction with dihedral (`D4`) / octahedral (`O_h`) symmetry canonicalization and Burnside/mirror filtering for one-sided vs. free sets.
-- **iOS Visual System**: Inherit semantic surfaces, light/dark/high-contrast palettes, board materials, and reusable controls from the completed shared look-and-feel foundation; do not force isometric art or 3D surfaces onto flat boards.
-- **Asset Policy**: Prefer vector geometry and existing licensed assets. Use Comfy Cloud only for demonstrated visual gaps and preserve the generated asset provenance; no artwork job is implied by this plan alone.
+## 3. Geometry quarantine
+The 29 five-cube polycubes total `145` unit cubes; a `5×5×5` frame has only `125` cells and is impossible. A `6×5×5` frame with an exact five-cell void has matching volume, but it remains non-playable until the exact void and a solver-generated certificate are checked. Do not silently add two monominoes or claim the 29-piece set packs. The Hoffman candidate also remains non-playable until a historically grounded exact-volume frame is supplied and certified.
 
-## Accessibility, Responsive Layout & Appearance Gate
-- Keep controls at least `44pt` on iOS; provide VoiceOver-operable rotate, flip, and coordinate-placement alternatives so dragging is optional.
-- Give every polyomino, polycube, dissection polygon, and MacMahon edge meaningful labels, coordinates, and non-color pattern/symbol encodings (never rely on color alone).
-- Support Dynamic Type / larger text, compact/regular devices, and high-contrast light/dark modes without clipping action rows or board aspect ratios.
-
-## Newer Cross-App Enhancements
-- **Adaptive Gameplay**: Reuse compact/regular sizing, accessible 44pt controls, explicit enabled states, and VoiceOver descriptions; board geometry must not stretch or hide pieces.
-- **Visual Consistency**: Reuse shared semantic tokens and subdued themed board surfaces. The 3D view is limited to puzzles that benefit from actual depth; no Dokus-specific components, hint budget, mistake-loss rules, or purchase behavior are inherited implicitly.
-
-## Privacy, Disclaimers & Regulatory Compliance
-- Inherit capability-driven legal copy from `master_digital_compliance_privacy_disclaimers_standard`; disclose only observed storage, analytics, network, permissions, purchases, and user-shared content behavior.
-- Do not claim `Data Not Collected`, zero telemetry, universal public-domain status, legal certification, or universal solvability without evidence. Only solver-certified levels may be advertised as solvable.
+## 4. iOS foundation and validation
+- Create `SpatialPackingKit` models, exact-cover placements/solver, cancellation and search budgets, and solver-verified test fixtures before UI/catalog gameplay.
+- Use solver-backed hints only; no remote AI or player-profile telemetry is part of the spatial app.
+- Reuse the completed semantic appearance contract; use at least `48pt` interactive targets, VoiceOver values, large-text layouts, reduced-motion behavior, and coordinate-based placement alternatives to dragging.
+- Keep imported diagram/text/artwork provenance in catalog metadata. Prefer vector geometry and current assets; no Comfy Cloud job is implied without a demonstrated gap and scoped authorization.
+- Validate exact-cover fixtures, malformed geometry, orientation uniqueness, invalid-volume rejection, deterministic certificates, cancellation, and bounds. Only solver-certified starts may later enter a campaign.

@@ -3,9 +3,9 @@ import Testing
 @testable import LexiconKit
 @testable import LexiconUI
 
-@Suite("LexiconForge Core & ADA Invariants", .serialized)
+@Suite("LexiconForge Core and Accessibility Feature Tests", .serialized)
 struct LexiconTests {
-    @Test("Catalog includes 30 distinct copyright-safe games (17 Free + 13 Pro) without trademarked brands")
+    @Test("Catalog includes 30 distinct entries with the configured free and Pro allocation")
     func catalogIntegrity() {
         let games = WordGameCatalog.shared.allGames
         #expect(games.count == 30)
@@ -303,7 +303,7 @@ struct LexiconTests {
         #expect(rebus.won)
     }
 
-    @Test("Global geography topics, distinct Expert grids, Diagramless block invariant, and 100% WordHunt solvability")
+    @Test("Global topics, distinct Expert grids, and sampled puzzle-route invariants")
     func globalAuditInvariants() {
         // 1. Distinct Expert 9x9 grids & Diagramless requires black blocks to win
         let exp1 = CrosswordPuzzleState.make(variant: .american_crossword, stage: 1, difficulty: .expert, seed: 0xE7)
@@ -450,39 +450,38 @@ struct LexiconTests {
         #expect(CleanRoomLexicon.shared.clues(for: .science).contains { $0.answer == "EXOPLANET" })
     }
 
-    @Test("Privacy policy and legal disclaimers cover on-device zero-telemetry, COPPA, health, and clean-room invariants")
+    @Test("Privacy and product notices cover local data, user imports, purchases, and accessibility limits")
     func privacyAndDisclaimersInvariants() {
         let registry = LexiconLegalRegistry.shared
         #expect(registry.sections.count >= 10)
 
-        // 1. Privacy Categories & Zero Telemetry
+        // 1. Privacy categories and platform service boundaries
         let privacySections = registry.sections(for: .privacy)
         #expect(privacySections.count >= 4)
         let allPrivacyText = privacySections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
-        #expect(allPrivacyText.contains("zero telemetry") || allPrivacyText.contains("on-device"))
+        #expect(allPrivacyText.contains("on-device") || allPrivacyText.contains("local storage"))
         #expect(allPrivacyText.contains("coppa"))
         #expect(allPrivacyText.contains("storekit"))
-        #expect(allPrivacyText.contains("apple intelligence") || allPrivacyText.contains("ai coach"))
+        #expect(allPrivacyText.contains("naturallanguage") || allPrivacyText.contains("word embeddings"))
 
-        // 2. Disclaimers: Clean-Room & Trademark Non-Affiliation
+        // 2. Disclaimers: third-party names and product limits
         let disclaimerSections = registry.sections(for: .disclaimers)
         #expect(disclaimerSections.count >= 3)
         let allDisclaimerText = disclaimerSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
-        #expect(allDisclaimerText.contains("clean-room"))
-        #expect(allDisclaimerText.contains("not affiliated with") || allDisclaimerText.contains("trademark"))
-        #expect(allDisclaimerText.contains("hasbro") || allDisclaimerText.contains("scrabble") || allDisclaimerText.contains("new york times"))
+        #expect(allDisclaimerText.contains("third-party marks") || allDisclaimerText.contains("respective owners"))
+        #expect(allDisclaimerText.contains("no endorsement") || allDisclaimerText.contains("third-party publisher"))
 
         // 3. Health & Non-Medical Cognitive Wellness
         #expect(allDisclaimerText.contains("not a medical device"))
         #expect(allDisclaimerText.contains("dementia") || allDisclaimerText.contains("alzheimer"))
 
-        // 4. ADA & Accessibility Standards
+        // 4. Accessibility features and limits
         let complianceSections = registry.sections(for: .compliance)
         #expect(complianceSections.count >= 2)
         let allComplianceText = complianceSections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
         #expect(allComplianceText.contains("ada") || allComplianceText.contains("accessibility"))
-        #expect(allComplianceText.contains("44x44") || allComplianceText.contains("wcag"))
-        #expect(allComplianceText.contains("highest possible standards"))
+        #expect(allComplianceText.contains("wcag"))
+        #expect(allComplianceText.contains("no ada") || allComplianceText.contains("no wcag"))
 
         // 5. Verify no context engineering or certified jargon in user-facing legal registry
         let allLegalText = registry.sections.flatMap { [$0.title, $0.summary] + $0.details }.joined(separator: " ").lowercased()
@@ -756,7 +755,7 @@ struct LexiconTests {
                     chain.crossingClues.map(\.answer).joined(separator: " ")
                 ].flatMap { $0.split(separator: " ").map(String.init) }
                 let missingAnswers = authoredAnswers.filter { !lexicon.isValidWord($0) }
-                #expect(missingAnswers.isEmpty, "Unrecognized clean-room answers: \(missingAnswers)")
+                #expect(missingAnswers.isEmpty, "Unrecognized authored answers: \(missingAnswers)")
             }
         }
         #expect(stageRebusPairs.count == 10)

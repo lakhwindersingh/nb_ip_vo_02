@@ -1,0 +1,211 @@
+{
+  "plan_id": "master_digital_compliance_privacy_disclaimers_standard",
+  "plan_dir": ".nb/plan/master/digital-compliance-privacy-disclaimers-standard",
+  "total_items": 29,
+  "completed_items": 29,
+  "items": [
+    {
+      "id": "CHK-001",
+      "source": "manifest.key_capabilities",
+      "description": "reviewed_app_capability_inventory_for_local_storage_networking_purchases_and_shared_content",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-002",
+      "source": "manifest.key_capabilities",
+      "description": "app_specific_privacy_and_product_notices_with_data_retention_and_platform_service_boundaries",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-003",
+      "source": "manifest.key_capabilities",
+      "description": "accurate_storekit_purchase_disclosure_without_payment_card_or_family_sharing_overclaims",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-004",
+      "source": "manifest.key_capabilities",
+      "description": "nearby_peer_data_sharing_disclosure_for_multiplayer_apps",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-005",
+      "source": "manifest.key_capabilities",
+      "description": "user_shared_content_and_on_device_processing_disclosure_with_redaction_limits",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-006",
+      "source": "manifest.key_capabilities",
+      "description": "children_family_and_sensory_use_notices_without_regulatory_certification_claims",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-007",
+      "source": "manifest.key_capabilities",
+      "description": "accessibility_feature_summaries_with_no_blanket_wcag_or_ada_conformance_claim",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-008",
+      "source": "manifest.key_capabilities",
+      "description": "automated_tests_for_required_notice_sections_and_forbidden_absolute_claims",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-009",
+      "source": "concise.md",
+      "description": "Separate app-owned storage from platform services, peer-to-peer data sharing, external websites, and user-provided content.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-010",
+      "source": "concise.md",
+      "description": "Describe StoreKit transactions without claiming that the app receives payment-card data or that Family Sharing is enabled for every product.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-011",
+      "source": "concise.md",
+      "description": "Explain data retention/deletion behavior only where implementation has been reviewed; use built-app version metadata.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-012",
+      "source": "concise.md",
+      "description": "Describe children's/family, sensory, puzzle, and accessibility limitations without asserting regulatory certifications or universal safety/solvability.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-013",
+      "source": "concise.md",
+      "description": "Scope OCR, redaction, randomization, and testing claims to the specific app and tested behavior; redaction is best-effort.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-014",
+      "source": "concise.md",
+      "description": "Keep App Store privacy labels, Google Play Data Safety, age ratings, EULAs, export classifications, and jurisdiction-specific legal review as manual account/legal tasks.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-015",
+      "source": "concise.md",
+      "description": "Reject stale absolute claims such as “zero telemetry,” “COPPA safe,” “100% solvable,” “public-domain rules,” and blanket WCAG/ADA conformance.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-016",
+      "source": "concise.md",
+      "description": "Table-driven copy tests confirm all seven registries expose current version metadata and do not contain the removed absolute claims.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-017",
+      "source": "concise.md",
+      "description": "Swift package and app-target builds verify registries and views compile; these checks do not certify legal compliance.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-018",
+      "source": "concise.md",
+      "description": "The broad v1.0 claims were superseded; only the capability-accurate requirements above are normative.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-019",
+      "source": "detailed.md",
+      "description": "State what is stored locally, whether the app exposes an account, and any known retention/deletion limitation. Do not promise that uninstall always erases data when OS backup behavior may apply.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-020",
+      "source": "detailed.md",
+      "description": "Identify data exchanged with nearby peers, user-imported content, StoreKit, external websites, and platform services where present.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-021",
+      "source": "detailed.md",
+      "description": "Explain that StoreKit handles payment and that the app does not receive payment-card details. Do not assume Family Sharing for products that have not enabled it.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-022",
+      "source": "detailed.md",
+      "description": "Describe children's/family use without claiming COPPA/GDPR-K certification or age verification unless implemented and legally reviewed.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-023",
+      "source": "detailed.md",
+      "description": "Describe sensory effects and accessibility features by game/device; do not claim a universal haptics switch, ADA/Section 508/WCAG certification, or a guaranteed contrast ratio for every screen.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-024",
+      "source": "detailed.md",
+      "description": "State that game outcomes, generated puzzles, and historical variants have test or evidence limits. Do not promise universal fairness, unique solutions, or solvability absent per-mode proof.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-025",
+      "source": "detailed.md",
+      "description": "For OCR or redaction, say user action is required and redaction is best-effort; do not claim perfect PII removal.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-026",
+      "source": "detailed.md",
+      "description": "`workplace/scripts/test_legal_notice_truthfulness.py` checks that all seven registries expose the built-app version and removed absolute claims are absent from current legal UI.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-027",
+      "source": "detailed.md",
+      "description": "Each app's package tests check registry sections and key product-specific disclosures; passing tests do not establish regulatory compliance.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-028",
+      "source": "detailed.md",
+      "description": "All seven iOS Simulator app targets build after notice and version-display changes.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    },
+    {
+      "id": "CHK-029",
+      "source": "detailed.md",
+      "description": "Rulesync and plan-DAG validation keep policy projections and dependencies synchronized.",
+      "completed": true,
+      "evidence": "digital_compliance_and_legal_notices_contract.yaml, seven app legal registries and views, test_legal_notice_truthfulness.py, seven package/app builds"
+    }
+  ]
+}

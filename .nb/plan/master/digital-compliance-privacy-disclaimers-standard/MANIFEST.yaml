@@ -1,16 +1,15 @@
 schema_version: '3.0'
 plan_id: master_digital_compliance_privacy_disclaimers_standard
-plan_name: Digital Compliance, Privacy, Legal Disclaimers & Regulatory Governance
-  Standard
-version: 1.0.0
+plan_name: Capability-Accurate Privacy & Product Notices
+version: 1.1.0
 layer: master
 status: active
 owner: percipience-legal-and-compliance
 maturity:
   stage: IMPLEMENTATION_READY
-  implementation_status: production_proven
-  test_coverage: 100
-  production_ready: true
+  implementation_status: implemented
+  test_coverage: null
+  production_ready: false
 semantic_parity:
   composite_score: 0.99
   gate_status: PASSED
@@ -26,45 +25,40 @@ file_versions:
     path: concise.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: f680048a8bbc425623192b7ad8029e313b48927aefd9258b9ce78cda1321c2d4
-    line_count: 145
+    content_hash: eed84912b896f9684e785407e0f34b4490074c2be7a2cb7794213e7033c7acbc
+    line_count: 56
     primary_purpose: Concise documentation
   detailed:
     path: detailed.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: 88e682abe45f7233aaeb1bc8dde2f5c03050088a7a9663adc2cdda46869d373f
-    line_count: 571
+    content_hash: acc22e6954fbe43a417ab81b0f8b156bc3dbf0cd4b0e7ec456e7b66b57185fd0
+    line_count: 74
     primary_purpose: Detailed documentation
   readme:
     path: README.md
     version: 1.0.0
     last_modified: '2027-01-01'
-    content_hash: 7c734eb1b56bcecc22ca7cb49b7fc3f926fcca7521d801548cadb0ff0f8951e8
+    content_hash: 447bb1a713ff4f22b6df31b0c4499a426be5125e6051a857474c668053fb9c68
     line_count: 17
     primary_purpose: Readme documentation
 parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
-description: 'Foundational architecture and automated deduction engine for modern
-  digital applications, translating runtime software capabilities, hardware sensors,
-  network topologies, monetization models, and content types into comprehensive, legally
-  sound Privacy Policies, Disclaimers, Terms of Service (EULA), App Store / Google
-  Play Nutrition Labels, System Permissions Declarations, Accessibility Statements,
-  and continuous unit verification suites.
+description: 'Capability-accurate, app-owned privacy and product notices for verified
+  storage, networking, purchases, user-shared content, external links, and accessibility
+  behavior. Does not provide legal advice, certify regulatory compliance, infer platform
+  privacy-label answers, or promise zero data collection, universal accessibility,
+  or puzzle uniqueness. Claims are limited to reviewed implementation and tests.
 
   '
 key_capabilities:
-- automated_capability_to_legal_deduction_engine
-- simulated_gaming_guideline_5_3_and_virtual_currency_governance
-- ephemeral_camera_and_spatial_plane_detection_privacy_warranty
-- local_mesh_p2p_zero_cloud_relay_and_lan_isolation_declarations
-- corehaptics_and_vestibular_motion_sensory_comfort_framework
-- mathematical_solvability_and_anti_softlock_algorithmic_warranties
-- on_device_ai_foundation_model_coaching_advisory_disclaimers
-- storekit_2_transparent_entitlement_and_family_sharing_terms
-- coppa_gdpr_k_children_safety_and_zero_telemetry_guarantees
-- clean_room_public_domain_cultural_heritage_and_trademark_shield
-- wcag_2_2_aaa_and_ada_accessible_legal_presentation_standard
-- automated_legal_registry_and_ci_invariant_verification_pyramid
+- reviewed_app_capability_inventory_for_local_storage_networking_purchases_and_shared_content
+- app_specific_privacy_and_product_notices_with_data_retention_and_platform_service_boundaries
+- accurate_storekit_purchase_disclosure_without_payment_card_or_family_sharing_overclaims
+- nearby_peer_data_sharing_disclosure_for_multiplayer_apps
+- user_shared_content_and_on_device_processing_disclosure_with_redaction_limits
+- children_family_and_sensory_use_notices_without_regulatory_certification_claims
+- accessibility_feature_summaries_with_no_blanket_wcag_or_ada_conformance_claim
+- automated_tests_for_required_notice_sections_and_forbidden_absolute_claims
 dependencies:
   requires: []
   enables: []
@@ -84,18 +78,14 @@ plan_dag:
   - ultra_rare_indian_games_platform
   emits:
     capabilities:
-    - automated_capability_to_legal_deduction_engine
-    - automated_legal_registry_and_ci_invariant_verification_pyramid
-    - clean_room_public_domain_cultural_heritage_and_trademark_shield
-    - coppa_gdpr_k_children_safety_and_zero_telemetry_guarantees
-    - corehaptics_and_vestibular_motion_sensory_comfort_framework
-    - ephemeral_camera_and_spatial_plane_detection_privacy_warranty
-    - local_mesh_p2p_zero_cloud_relay_and_lan_isolation_declarations
-    - mathematical_solvability_and_anti_softlock_algorithmic_warranties
-    - on_device_ai_foundation_model_coaching_advisory_disclaimers
-    - simulated_gaming_guideline_5_3_and_virtual_currency_governance
-    - storekit_2_transparent_entitlement_and_family_sharing_terms
-    - wcag_2_2_aaa_and_ada_accessible_legal_presentation_standard
+    - accessibility_feature_summaries_with_no_blanket_wcag_or_ada_conformance_claim
+    - accurate_storekit_purchase_disclosure_without_payment_card_or_family_sharing_overclaims
+    - app_specific_privacy_and_product_notices_with_data_retention_and_platform_service_boundaries
+    - automated_tests_for_required_notice_sections_and_forbidden_absolute_claims
+    - children_family_and_sensory_use_notices_without_regulatory_certification_claims
+    - nearby_peer_data_sharing_disclosure_for_multiplayer_apps
+    - reviewed_app_capability_inventory_for_local_storage_networking_purchases_and_shared_content
+    - user_shared_content_and_on_device_processing_disclosure_with_redaction_limits
     specs: []
 autonomous_execution:
   orchestrator_agent: agent_sequential_plan_orchestrator

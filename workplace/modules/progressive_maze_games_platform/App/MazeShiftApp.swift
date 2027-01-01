@@ -334,7 +334,7 @@ struct MazeShiftMainTabView: View {
                     Button("Upgrade to Pro") { access.upgradeToPro() }
                     Button("Restore Purchases") { access.restorePurchases() }
                 }
-                Section("Privacy & Legal") {
+                Section("Privacy & Product Notice") {
                     NavigationLink {
                         MazeShiftPrivacyAndDisclaimersView()
                     } label: {
@@ -343,9 +343,9 @@ struct MazeShiftMainTabView: View {
                                 .font(.title3)
                                 .foregroundStyle(MazeDesignTokens.accentGold)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Privacy Policy & Disclaimers")
+                                Text("Privacy, Data & Accessibility Details")
                                     .font(.subheadline.weight(.semibold))
-                                Text("100% On-Device • Visual Comfort • COPPA Safe • Standards")
+                                Text("Current storage, purchase, and sensory-feedback information")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
@@ -353,10 +353,10 @@ struct MazeShiftMainTabView: View {
                     }
                 }
                 Section("About MazeShift") {
-                    LabeledContent("Version", value: "2.1.0")
-                    LabeledContent("Game Catalog", value: "20 Progressive Mazes")
+                    LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")
+                    LabeledContent("Game Catalog", value: "\(MazeCatalog.shared.allGames.count) maze games")
                     LabeledContent("Developer", value: "Neutron Binary")
-                    LabeledContent("Standards", value: "ADA WCAG 2.1 AAA • COPPA Safe")
+                    LabeledContent("Accessibility", value: "Features vary by game and device")
                 }
             }
             .navigationTitle("Settings")

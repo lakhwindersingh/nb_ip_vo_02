@@ -695,7 +695,7 @@ struct RulesAndTutorialsView: View {
                         rulesSectionHeader("Privacy, Disclaimers & Accessibility")
                     }
                     HStack {
-                        Text("Udokus v1.0")
+                        Text("Udokus v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")")
                             .font(.system(.caption, design: .rounded).weight(.semibold))
                         Spacer()
                         Text("by Neutron Binary")

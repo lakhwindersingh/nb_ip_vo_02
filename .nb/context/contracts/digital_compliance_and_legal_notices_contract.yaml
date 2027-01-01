@@ -1,40 +1,28 @@
 contract_id: digital_compliance_and_legal_notices_contract
-version: '1.0.0'
+version: '1.1.0'
 schema_version: '3.0'
 status: active
 owner: percipience-legal-and-compliance
 plan_id: master_digital_compliance_privacy_disclaimers_standard
 description: >
-  Canonical digital compliance, privacy disclosure, legal disclaimers, and regulatory
-  governance wire contract. Defines the automated capability-to-legal deduction engine,
-  hardware sensor declarations, platform nutrition labels, and invariant verification rules
-  across iOS (SwiftUI) and Android (Jetpack Compose).
+  Canonical contract for capability-accurate in-app privacy and product notices.
+  Claims are manually reviewed against each app's implementation and tests. The
+  contract does not provide legal advice, certify compliance, or generate App Store
+  privacy-label declarations.
 
 capability_taxonomy:
   hardware_and_sensors:
     camera_spatial_mesh:
-      description: "ARKit / Camera / Plane detection used for local surface or spatial alignment."
-      requires_permission_string: "NSCameraUsageDescription"
-      permission_guidance: "Camera access is used exclusively in volatile RAM to detect tabletop planes. No photos, videos, or spatial scans are ever recorded or transmitted."
-      deduced_disclaimers:
-        - "EPHEMERAL_CAMERA_AND_SPATIAL_DETECTION"
-        - "PHYSICAL_ENVIRONMENT_AND_SURROUNDING_AWARENESS"
-      privacy_impact: "ZERO_PERSISTENCE_VOLATILE_RAM_ONLY"
+      current_use: false
+      description: "No current game app uses camera capture or AR surface detection. In-game camera-shift mechanics are board rules, not device-camera access."
 
     microphone_audio:
-      description: "Microphone input for voice intents or audio analysis."
-      requires_permission_string: "NSMicrophoneUsageDescription"
-      permission_guidance: "Audio stream is processed locally on-device for gameplay input and immediately purged."
-      deduced_disclaimers:
-        - "LOCAL_AUDIO_PROCESSING_WARRANTY"
-      privacy_impact: "ON_DEVICE_VOLATILE_ONLY"
+      current_use: false
+      description: "No current game app requests microphone input or performs microphone speech recognition."
 
     core_haptics:
-      description: "Tactile vibrational motors and CoreHaptics actuators for physical feedback."
-      requires_settings_toggle: true
-      deduced_disclaimers:
-        - "SENSORY_AND_HAPTIC_COMFORT_ADVISORY"
-      accessibility_feature: "REDUCE_OR_DISABLE_HAPTICS"
+      current_use: selected_games
+      description: "Some game modes produce device haptic feedback. Availability depends on the game and device; do not claim a universal haptics control."
 
     motion_and_vestibular:
       description: "Dynamic camera rotations, 3D shifts, accelerometer or gyroscope navigation."
@@ -44,143 +32,100 @@ capability_taxonomy:
       accessibility_feature: "STATIC_CAMERA_AND_REDUCED_MOTION"
 
     biometric_auth:
-      description: "LocalAuthentication / Face ID / Touch ID for private profile protection."
-      requires_permission_string: "NSFaceIDUsageDescription"
-      privacy_impact: "LOCAL_SECURE_ENCLAVE_ONLY"
+      current_use: false
+      description: "No current game app uses Face ID, Touch ID, or biometric profile protection."
 
   network_and_topology:
     zero_server_p2p_mesh:
-      description: "Local peer-to-peer ad-hoc multiplayer via MultipeerConnectivity, Wi-Fi Direct, or Bluetooth LE."
+      description: "Nearby peer multiplayer is used by RoomBoard and selected Ganjifa modes. Game actions and match snapshots are shared with connected peers."
       requires_permission_string: "NSLocalNetworkUsageDescription"
-      permission_guidance: "Local network access discovers nearby players for peer-to-peer multiplayer without internet connectivity."
-      deduced_disclaimers:
-        - "LOCAL_MESH_ZERO_CLOUD_RELAY_WARRANTY"
-        - "EPHEMERAL_PEER_DISCOVERY_NOTICE"
-      privacy_impact: "LAN_P2P_ONLY_NO_EXTERNAL_SERVERS"
+      permission_guidance: "Local network access is used to discover and connect to nearby players for multiplayer sessions."
+      privacy_impact: "match_data_shared_with_connected_peers"
 
     local_first_offline:
-      description: "100% on-device sandbox persistence with zero outbound analytics or telemetry."
-      deduced_disclaimers:
-        - "TOTAL_ON_DEVICE_PRIVACY_WARRANTY"
-        - "ZERO_TRACKING_AND_TELEMETRY_STATEMENT"
-      privacy_impact: "NO_NETWORK_TRANSMISSION"
+      description: "Core game rules are generally local, but StoreKit, external websites, and nearby multiplayer use platform or peer networking."
+      privacy_impact: "feature_specific_network_behavior"
 
     cloud_sync_optional:
-      description: "Optional user-initiated iCloud Key-Value or Google Drive backup."
-      deduced_disclaimers:
-        - "OPTIONAL_CLOUD_BACKUP_DISCLOSURE"
-      privacy_impact: "USER_OWNED_CLOUD_CONTAINER"
+      current_use: false
+      description: "No app-operated cloud progress synchronization is implemented in the current game apps."
 
   monetization_and_commerce:
     in_app_purchases_storekit2:
-      description: "Digital store tiers, non-consumable unlocks, and Pro entitlements."
-      deduced_disclaimers:
-        - "STOREKIT2_TRANSPARENT_ENTITLEMENT_TERMS"
-        - "RESTORE_PURCHASES_AND_FAMILY_SHARING"
-      regulatory_coverage: "APP_STORE_CONSUMER_RIGHTS"
+      description: "Some apps offer Apple StoreKit purchases and use transaction entitlement status."
+      claims: [apple_processes_payment, app_does_not_receive_payment_card_details]
+      family_sharing: "only_if_enabled_for_the_specific_product"
 
     virtual_currency_and_points:
-      description: "In-game tokens, chips, score multipliers, or reward tickets."
-      deduced_disclaimers:
-        - "VIRTUAL_CURRENCY_ZERO_MONETARY_VALUE"
-        - "NON_EXCHANGEABLE_NON_REFUNDABLE_POINTS"
+      description: "Game scores, campaign progress, and tokens are product-specific. Do not imply currency or cash value without implementation evidence."
 
   gameplay_and_content:
     simulated_gambling_no_cash:
-      description: "Card games, dice, roulettes, or wager-like scoring loops."
-      mandatory_app_store_guideline: "5.3_SIMULATED_GAMBLING"
-      deduced_disclaimers:
-        - "SIMULATED_GAMING_NO_REAL_MONEY"
-        - "ZERO_PRIZES_OR_FINANCIAL_REWARDS"
-        - "COMPULSIVE_PLAY_AWARENESS_AND_TIME_LIMITS"
-      age_rating_minimum: "12+"
+      description: "Some card and board games display simulated game scores. Product copy may say whether the app exposes cash wager, cash-out, or prize features only after checking that app."
+      regulatory_policy_claims: false
 
     public_domain_clean_room:
-      description: "Traditional heritage games, public domain dictionaries, and clean-room rules."
-      deduced_disclaimers:
-        - "CLEAN_ROOM_INTELLECTUAL_PROPERTY_WARRANTY"
-        - "PUBLIC_DOMAIN_CULTURAL_HERITAGE_STATEMENT"
-        - "THIRD_PARTY_TRADEMARK_NON_AFFILIATION"
+      description: "Traditional formats and third-party names may appear. Attribute sources where known; do not make blanket public-domain or clean-room legal determinations."
 
     procedural_generation_solvability:
-      description: "Algorithmic generation of mazes, logic boards, word grids, or topological puzzles."
-      deduced_disclaimers:
-        - "MATHEMATICAL_SOLVABILITY_AND_FAIRNESS_GUARANTEE"
-        - "ANTI_SOFTLOCK_VERIFICATION_STATEMENT"
+      description: "Some apps generate or validate puzzles. Disclose the scope of tested validators; do not promise uniqueness or universal solvability without proof for each mode."
 
     user_generated_content:
-      description: "Custom puzzle sharing, level editors, or peer messages."
-      deduced_disclaimers:
-        - "UGC_CODE_OF_CONDUCT_AND_PROHIBITED_CONTENT"
-        - "ABUSE_REPORTING_AND_BLOCKING_MECHANISM"
+      current_use: user_imported_content_in_selected_apps
+      description: "Some apps accept user-imported word data. No general public content-sharing or peer-chat service is claimed."
 
   ai_and_intelligence:
     on_device_foundation_models:
-      description: "Local CoreML / Apple Intelligence / Small Language Model coaching and nudges."
-      deduced_disclaimers:
-        - "AI_ASSISTANT_ADVISORY_ONLY"
-        - "NON_HUMAN_INTELLIGENCE_DISCLOSURE"
-        - "ZERO_TRAINING_ON_USER_GAMEPLAY_DATA"
+      current_use: false
+      description: "No current app uses a general-purpose Apple Foundation Model or cloud LLM for game hints. Describe local heuristics or NaturalLanguage features by their actual implementation instead."
 
   audience_and_jurisdiction:
     family_and_kids_coppa:
-      description: "Applications suitable for kids, families, and mixed-age audiences."
-      deduced_disclaimers:
-        - "COPPA_AND_GDPR_K_CHILDREN_SAFETY_COMPLIANCE"
-        - "NO_BEHAVIORAL_PROFILING_OF_MINORS"
-      privacy_standard: "COPPA_GDPR_K_STRICT"
+      description: "Apps may be used by mixed-age audiences. State account and data behavior; do not claim COPPA or GDPR-K certification without legal review."
+      privacy_standard: "not_assessed_by_this_contract"
 
     accessibility_wcag_aaa:
-      description: "Inclusive design supporting VoiceOver, Dynamic Type, high-contrast, and motor options."
-      deduced_disclaimers:
-        - "ACCESSIBILITY_AND_INCLUSIVE_DESIGN_COMMITMENT"
-      accessibility_standard: "WCAG_2_2_AAA"
+      description: "Document verified accessibility features and per-screen limits."
+      accessibility_standard: "no_formal_conformance_claim"
 
 deduction_engine_rules:
   mandatory_documents:
-    - document_type: "PRIVACY_POLICY"
+    - document_type: "IN_APP_PRIVACY_AND_PRODUCT_NOTICE"
       required_sections:
         - "DATA_COLLECTION_AND_USAGE"
-        - "ON_DEVICE_PROCESSING_AND_STORAGE"
-        - "CHILDREN_PRIVACY_COPPA_GDPR_K"
-        - "DATA_RETENTION_AND_PURGE"
-        - "USER_RIGHTS_AND_CONTACT"
-    - document_type: "LEGAL_DISCLAIMERS_AND_FAIR_PLAY"
+        - "LOCAL_STORAGE_AND_RETENTION"
+        - "PEER_OR_USER_SHARED_CONTENT_WHEN_PRESENT"
+        - "PURCHASES_AND_EXTERNAL_SERVICES_WHEN_PRESENT"
+        - "CHILDREN_AND_ACCESSIBILITY_LIMITS"
+    - document_type: "PRODUCT_LIMITS_AND_ACCESSIBILITY_NOTICE"
       required_sections:
-        - "STANDARD_OF_EXCELLENCE_AND_VERIFICATION"
-        - "SIMULATED_ENTERTAINMENT_OR_SOLVABILITY_GUARANTEE"
-        - "HEALTH_SAFETY_AND_SENSORY_COMFORT"
-        - "INTELLECTUAL_PROPERTY_CLEAN_ROOM"
-    - document_type: "TERMS_OF_SERVICE_AND_EULA"
-      required_sections:
-        - "LICENSE_GRANT_AND_SCOPE"
-        - "ACCEPTABLE_USE_AND_PROHIBITED_ACTS"
-        - "LIMITATION_OF_LIABILITY_AND_WARRANTY"
-        - "GOVERNING_LAW_AND_TERMINATION"
+        - "VERIFIED_ACCESSIBILITY_FEATURES_AND_LIMITS"
+        - "GAME_SPECIFIC_RULE_OR_GENERATION_LIMITS"
+        - "THIRD_PARTY_NAMES_AND_REFERENCE_BOUNDARY"
 
 platform_nutrition_labels:
   apple_app_store:
-    data_used_to_track_you: []
-    data_linked_to_you: []
-    data_not_linked_to_you:
-      when_pro_purchased: ["Purchase History (Non-Identifiable Receipt Validation)"]
-      otherwise: []
-    declaration_summary: "Data Not Collected"
+    generated_from_this_contract: false
+    declaration_requires_manual_per_app_review: true
+    declaration_summary: "Not inferred by this contract"
 
   google_play_data_safety:
-    data_collected: false
-    data_shared: false
-    security_practices:
-      encryption_in_transit: "Applicable only if user connects to external store"
-      request_deletion_supported: "Not applicable - zero remote data stored"
+    generated_from_this_contract: false
+    declaration_requires_manual_per_app_review: true
+    declaration_summary: "Not inferred by this contract"
 
 invariant_verification_rules:
   forbidden_phrases:
-    - "context engineering"
-    - "quad-space"
-    - "percipience"
-    - "certified"
-    - "ISO certified"
+    - "100% on-device"
+    - "zero telemetry"
+    - "COPPA safe"
+    - "public domain rules"
+    - "100% solvable"
+    - "WCAG 2.2 AAA"
+    - "highest possible standards"
+    - "clean-room warranty"
   mandatory_phrase_themes:
-    - "highest possible standards of software quality, data privacy, and continuous verification"
-    - "clean-room engineering"
+    - "distinguish app-owned storage from platform and peer services"
+    - "describe StoreKit without implying access to payment-card details"
+    - "state that accessibility and puzzle behavior vary by app, mode, and device"
+    - "qualify privacy redaction, testing, and third-party references"

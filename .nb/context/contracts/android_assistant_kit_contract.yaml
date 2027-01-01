@@ -5,19 +5,20 @@ status: active
 owner: percipience-android-architecture
 plan_id: master_android_assistant_app_actions_foundation
 description: >
-  Shared Kotlin 2.5 / Jetpack Compose / Android Shortcuts and AndroidX
+  Shared AGP 9.4 built-in Kotlin 2.2.10 / Jetpack Compose / Android Shortcuts and AndroidX
   AppFunctions contract for user-initiated, privacy-bounded Android workflows.
 
 runtime_prerequisites:
   android_min_sdk: 29
-  android_compile_sdk: 37
+  android_compile_sdk: '37.1'
   android_target_sdk: 36
   android_appfunctions_min_api: 36
-  android_gradle_plugin: '9.4.1'
+  android_gradle_plugin: '9.4.0'
   gradle_version: '9.8.1'
-  kotlin_version: '2.5.0'
+  kotlin_version: '2.2.10'
   ui_toolkit: Jetpack Compose Material 3
   local_persistence: Room + SQLCipher + Android Keystore wrapped key
+  local_store_requires: LocalDataConsent.USER_CONFIRMED
 
 exported_primitives:
   - name: VoiceActionHandler
@@ -33,7 +34,7 @@ exported_primitives:
     engine: ML Kit Text Recognition v2 bundled model
     inputs: [explicit_user_share_text, explicit_user_share_content_uri]
     max_image_dimension: 4096
-    max_image_pixels: 16777216
+    max_image_pixels: 12000000
     performance_targets:
       max_latency_ms: 450
       max_ram_mb: 140
@@ -51,6 +52,6 @@ privacy_invariants:
   common_pattern_pii_redaction: best_effort_not_complete
   permissions_requested_only_for_explicit_feature: true
   calendar_access: user_confirmed_insert_intent_only
-  audio_output: user_initiated_no_silence_guarantee
+  audio_output: not_implemented
   purchase_verification: trusted_external_verifier_required
   secrets_or_store_credentials_in_repository: false

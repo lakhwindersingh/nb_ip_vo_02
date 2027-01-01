@@ -40,8 +40,8 @@ description: 'Percipience-compatible domain testing plan for autonomous black-bo
   UI testing across physical iPhone and physical iPad hardware using Arbigent (takahirom/arbigent),
   Maestro iOS drivers, and multimodal vision LLMs (Gemini 2.0 Flash / GPT-4o). Encompasses
   cold launch smoke suites, candidate notes/gesture testing for Udokus and Knotas,
-  classical card/board rule enforcement for Ganjifa and PasaCowrie, StoreKit 2
-  paywall and legal link audits for LexiconForge, and synchronized dual-device MultipeerConnectivity
+  classical card/board rule enforcement for Ganjifa and PasaCowrie, StoreKit 2 paywall
+  and legal link audits for LexiconForge, and synchronized dual-device MultipeerConnectivity
   testing for RoomBoard P2P tabletop multiplayer, producing annotated step logs, failure
   videos, and WCAG AAA contrast verifications. '
 tier_mapping:

@@ -77,6 +77,18 @@ public struct GanjifaCard: Sendable, Hashable, Identifiable {
         self.rank = rank
     }
 
+    public func rankName(for entry: IndianCardGameEntry) -> String {
+        let usesMughalNames = entry.category == .mughalAndImperial || entry.id == "naksha_ganjifa"
+        switch rank {
+        case .mirRaja:
+            return usesMughalNames ? "Mir" : "Raja"
+        case .wazirPradhan:
+            return usesMughalNames ? "Wazir" : "Pradhan"
+        case .pip(let value):
+            return String(value)
+        }
+    }
+
     public var power: Int { rank.effectivePower(polarity: suit.polarity) }
 }
 

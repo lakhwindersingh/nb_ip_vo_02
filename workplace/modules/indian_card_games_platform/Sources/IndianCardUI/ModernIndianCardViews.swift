@@ -895,7 +895,7 @@ private struct IndianRummyGameView: View {
     @State private var status = ""
     @State private var turnTask: Task<Void, Never>?
 
-    private var cardSize: CGFloat { horizontalSizeClass == .regular ? 76 : 58 }
+    private var cardSize: CGFloat { horizontalSizeClass == .regular ? 84 : 58 }
     private var handColumns: [GridItem] {
         Array(repeating: GridItem(.fixed(cardSize), spacing: 5), count: horizontalSizeClass == .regular ? 8 : 5)
     }
@@ -905,8 +905,9 @@ private struct IndianRummyGameView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 12) {
+        GeometryReader { geometry in
+            ScrollView {
+                VStack(spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(entry.name).font(.headline.weight(.bold))
@@ -938,7 +939,7 @@ private struct IndianRummyGameView: View {
                 .padding(.horizontal, 8)
 
                 HStack(spacing: 12) {
-                    VStack(spacing: 4) {
+                    VStack(spacing: horizontalSizeClass == .regular ? 12 : 10) {
                         if let indicatorCard {
                             GanjifaStandardCardFaceView(card: indicatorCard, size: cardSize)
                         }
@@ -950,7 +951,7 @@ private struct IndianRummyGameView: View {
                     Button {
                         drawFromStock()
                     } label: {
-                        VStack(spacing: 4) {
+                        VStack(spacing: horizontalSizeClass == .regular ? 12 : 10) {
                             if let card = stock.last {
                                 GanjifaStandardCardFaceView(card: card, size: cardSize, isFaceUp: false)
                             } else {
@@ -970,7 +971,7 @@ private struct IndianRummyGameView: View {
                     Button {
                         drawFromDiscard()
                     } label: {
-                        VStack(spacing: 4) {
+                        VStack(spacing: horizontalSizeClass == .regular ? 12 : 10) {
                             if let card = discardPile.last {
                                 GanjifaStandardCardFaceView(card: card, size: cardSize, isSelected: selectedCardID == card.id)
                             } else {
@@ -1048,8 +1049,16 @@ private struct IndianRummyGameView: View {
                     }
                     .padding(.horizontal, 8)
                 }
+                }
+                .padding(.vertical, 10)
+                .frame(maxWidth: 980)
+                .frame(maxWidth: .infinity)
+                .frame(
+                    minHeight: geometry.size.height,
+                    alignment: horizontalSizeClass == .regular ? .center : .top
+                )
             }
-            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .onAppear(perform: resetGame)
         .onDisappear { turnTask?.cancel() }

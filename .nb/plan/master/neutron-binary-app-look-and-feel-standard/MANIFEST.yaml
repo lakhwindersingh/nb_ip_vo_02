@@ -37,6 +37,7 @@ plan_dag:
   - indian_circular_card_games_platform
   - indian_heritage_board_and_war_games_platform
   - progressive_maze_games_platform
+  - spatial_packing_and_dissection_puzzle_platform
   - tactile_knot_and_mechanical_puzzle_platform
   - ultra_rare_indian_games_platform
   emits:

@@ -79,6 +79,37 @@ import Testing
     }
 }
 
+@Test func ganjifaCardsUseTraditionSpecificRankNames() throws {
+    let catalog = IndianCardCatalog.shared
+    let mughal = try #require(catalog.entry(for: "mughal_ganjifa_day_night"))
+    let dashabatar = try #require(catalog.entry(for: "dashabatar_avatar_tas"))
+    let mughalSuit = try #require(GanjifaLibrary.suits(for: mughal).first)
+    let dashabatarSuit = try #require(GanjifaLibrary.suits(for: dashabatar).first)
+
+    #expect(GanjifaCard(suit: mughalSuit, rank: .mirRaja).rankName(for: mughal) == "Mir")
+    #expect(GanjifaCard(suit: mughalSuit, rank: .wazirPradhan).rankName(for: mughal) == "Wazir")
+    #expect(GanjifaCard(suit: dashabatarSuit, rank: .mirRaja).rankName(for: dashabatar) == "Raja")
+    #expect(GanjifaCard(suit: dashabatarSuit, rank: .wazirPradhan).rankName(for: dashabatar) == "Pradhan")
+    #expect(GanjifaCard(suit: mughalSuit, rank: .pip(7)).rankName(for: mughal) == "7")
+}
+
+@Test func mughalGanjifaFullDeckDealsStayCompleteAcrossSupportedSeatCounts() throws {
+    let entry = try #require(IndianCardCatalog.shared.entry(for: "mughal_ganjifa_day_night"))
+
+    for seatCount in 2...5 {
+        let settings = GanjifaGameSettings(customSeatCount: seatCount, roundLength: .fullDeck, dayNightMode: .nighttime)
+        let spec = GanjifaLibrary.matchSpec(for: entry, level: .beginner, seed: UInt64(seatCount), settings: settings)
+        let dealtCards = spec.hands.flatMap { $0 }
+
+        #expect(spec.seatCount == seatCount)
+        #expect(spec.hands.count == seatCount)
+        #expect(spec.hands.allSatisfy { !$0.isEmpty })
+        #expect(dealtCards.count == 96 / seatCount * seatCount)
+        #expect(Set(dealtCards.map(\.id)).count == dealtCards.count)
+        #expect(spec.openingSeat >= 0 && spec.openingSeat < seatCount)
+    }
+}
+
 @Test func dashabatarGuideUsesBishnupurCourtNamesAcrossAllRelevantSections() throws {
     let catalog = IndianCardCatalog.shared
     let entry = try #require(catalog.entry(for: "dashabatar_avatar_tas"))

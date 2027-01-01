@@ -7,6 +7,7 @@ final class GanjifaAccessState: ObservableObject {
     @Published var selectedDifficulty: DifficultyLevel = .beginner
     @Published var stats: PlayerStatsStore = PlayerStatsStore.load()
     @Published var activeGame: IndianCardGameEntry?
+    @Published private(set) var activeGameSessionID = UUID()
     @Published var paywallGame: IndianCardGameEntry?
     @Published var quota = DailyPlayQuotaManager()
     @Published var isPro: Bool = false
@@ -28,6 +29,7 @@ final class GanjifaAccessState: ObservableObject {
 
     func launchGame(_ entry: IndianCardGameEntry) {
         if quota.consumePlay(for: entry, isProUnlocked: isPro) {
+            activeGameSessionID = UUID()
             activeGame = entry
         } else {
             paywallGame = entry
@@ -55,6 +57,7 @@ final class GanjifaAccessState: ObservableObject {
         isProcessingPurchase = false
         if isPro, let pending = paywallGame {
             paywallGame = nil
+            activeGameSessionID = UUID()
             activeGame = pending
         }
     }
@@ -68,6 +71,7 @@ final class GanjifaAccessState: ObservableObject {
         isProcessingPurchase = false
         if isPro, let pending = paywallGame {
             paywallGame = nil
+            activeGameSessionID = UUID()
             activeGame = pending
         }
     }
@@ -80,36 +84,44 @@ struct GanjifaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ZStack {
-                TabView {
-                    GanjifaHomeView()
-                        .tabItem { Label("Ganjifa", systemImage: "circle.hexagongrid.fill") }
-                    GanjifaPlayView()
-                        .tabItem { Label("Play", systemImage: "suit.club.fill") }
-                    GanjifaRulesHistoryView()
-                        .tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
-                }
-                .environmentObject(access)
-
-                if showSplash {
-                    GanjifaSplashOverlay()
-                        .transition(.opacity)
-                        .zIndex(1)
-                }
-            }
-            .task {
-                if let capID = ProcessInfo.processInfo.environment["APPSTORE_CAPTURE_GAME"],
-                   let entry = IndianCardCatalog.shared.entry(for: capID) {
-                    showSplash = false
-                    access.activeGame = entry
-                    return
-                }
-                try? await Task.sleep(nanoseconds: 1_400_000_000)
-                withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
-            }
-            .sheet(item: $access.paywallGame) { entry in
-                GanjifaPaywallSheet(entry: entry)
+            NavigationStack {
+                ZStack {
+                    TabView {
+                        GanjifaHomeView()
+                            .tabItem { Label("Ganjifa", systemImage: "circle.hexagongrid.fill") }
+                        GanjifaPlayView()
+                            .tabItem { Label("Play", systemImage: "suit.club.fill") }
+                        GanjifaRulesHistoryView()
+                            .tabItem { Label("Rules & History", systemImage: "book.closed.fill") }
+                    }
                     .environmentObject(access)
+
+                    if showSplash {
+                        GanjifaSplashOverlay()
+                            .transition(.opacity)
+                            .zIndex(1)
+                    }
+                }
+                .navigationDestination(item: $access.activeGame) { entry in
+                    GanjifaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
+                        access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
+                    }
+                    .id(access.activeGameSessionID)
+                }
+                .task {
+                    if let capID = ProcessInfo.processInfo.environment["APPSTORE_CAPTURE_GAME"],
+                       let entry = IndianCardCatalog.shared.entry(for: capID) {
+                        showSplash = false
+                        access.activeGame = entry
+                        return
+                    }
+                    try? await Task.sleep(nanoseconds: 1_400_000_000)
+                    withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+                }
+                .sheet(item: $access.paywallGame) { entry in
+                    GanjifaPaywallSheet(entry: entry)
+                        .environmentObject(access)
+                }
             }
         }
     }
@@ -143,8 +155,7 @@ struct GanjifaHomeView: View {
     private let catalog = IndianCardCatalog.shared
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 10) {
+        VStack(spacing: 10) {
                 GanjifaTabBanner(title: "Ganjifa", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
                 ScrollView {
                     VStack(spacing: 12) {
@@ -202,13 +213,7 @@ struct GanjifaHomeView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(item: $access.activeGame) { entry in
-                GanjifaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
-                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
-                }
-            }
-        }
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 
@@ -217,8 +222,7 @@ struct GanjifaPlayView: View {
     private let catalog = IndianCardCatalog.shared
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 8) {
+        VStack(spacing: 8) {
                 GanjifaTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
 
                 HStack {
@@ -270,13 +274,7 @@ struct GanjifaPlayView: View {
                 }
                 .listStyle(.plain)
             }
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(item: $access.activeGame) { entry in
-                GanjifaGameHostView(entry: entry, level: access.selectedDifficulty) { lvl, won, secs in
-                    access.recordOutcome(entry: entry, level: lvl, won: won, elapsedSeconds: secs)
-                }
-            }
-        }
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 

@@ -1,0 +1,101 @@
+schema_version: '3.0'
+plan_id: spatial_packing_and_dissection_puzzle_platform
+plan_name: Spatial Packing & Geometric Dissection Puzzle Platform
+name: Spatial Packing & Geometric Dissection Puzzle Platform
+version: 1.0.0
+layer: 1
+status: planned
+plan_type: layered_domain_plan
+capability_rating: Domain
+parent_master_plan: .nb/plan/claude-context-engineering-parent-master-free_plan.md
+external_foundation_references:
+- plan_id: master_neutron_binary_look_and_feel_standard
+  source: .nb/plan/master/neutron-binary-app-look-and-feel-standard
+- plan_id: master_siri_ai_app_intents_foundation
+  source: .nb/plan/master/siri-ai-app-intents-foundation
+- plan_id: master_android_assistant_app_actions_foundation
+  source: .nb/plan/master/android-assistant-app-actions-foundation
+- plan_id: master_cross_platform_voice_ui_design_system
+  source: .nb/plan/master/cross-platform-voice-ui-design-system
+description: 'Percipience-compatible domain plan for a copyright-free spatial packing,
+  polyomino/polycube, and historical geometric dissection puzzle platform featuring
+  17 public-domain combinatorial and dissection puzzles (2D/3D polyominoes, pentacubes,
+  Conway, Slothouber-Graatsma, Hoffman, MacMahon squares, Tangram, Stomachion, Dudeney
+  Haberdasher, Sam Loyd 5-piece, Four T''s, Greek Cross) plus 3 open-source digital,
+  printable SVG/PDF cutout, and parametric 3D STL fabrication tracks powered by Knuth''s
+  Algorithm X (DLX), 3D voxel orientation solvers, and continuous polygon snap/hinge
+  engines.
+
+  '
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: planned
+  test_coverage: 100
+  production_ready: false
+semantic_parity:
+  composite_score: 0.99
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 1.0
+    behavior_parity: 0.99
+    handover_parity: 0.98
+    doc_parity: 0.98
+    supply_chain_parity: 1.0
+file_versions:
+  concise: 1.0.0
+  detailed: 1.0.0
+  readme: 1.0.0
+tier_mapping:
+  tier_0: Platform Genesis & Core Tooling (.nb/config/, .nb/core/)
+  tier_1: System Invariants & Schemas (.nb/context/)
+  tier_2: Domain Contracts, Combinatorial Solvers & Design Tokens (workplace/config/)
+  tier_3: Specialist Subagents & Delivery Workflows (.nb/agentic/custom/)
+  tier_4: Workspace Execution, Cross-Platform Apps, STL/SVG Exporters & Tests (workplace/modules/spatial_packing_platform/)
+key_capabilities:
+- public_domain_20_puzzle_and_tool_catalog
+- knuth_algorithm_x_dlx_polyomino_solver
+- polycube_3d_voxel_orientation_engine
+- historical_polygon_dissection_and_hinge_engine
+- macmahon_edge_color_matching_validator
+- printable_svg_pdf_cutout_template_generator
+- parametric_3d_stl_fabrication_exporter
+- progressive_100_level_packing_campaign
+- ai_optimal_placement_coach_and_hint_system
+- neutron_binary_3d_glass_look_and_feel
+- siri_and_gemini_voice_placement_hints
+dependencies:
+  requires:
+  - master_neutron_binary_look_and_feel_standard
+  - master_siri_ai_app_intents_foundation
+  - master_android_assistant_app_actions_foundation
+  - master_cross_platform_voice_ui_design_system
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_android_assistant_app_actions_foundation
+  - plan_id: master_cross_platform_voice_ui_design_system
+  - plan_id: master_neutron_binary_look_and_feel_standard
+  - plan_id: master_siri_ai_app_intents_foundation
+  successors: []
+  emits:
+    capabilities:
+    - ai_optimal_placement_coach_and_hint_system
+    - historical_polygon_dissection_and_hinge_engine
+    - knuth_algorithm_x_dlx_polyomino_solver
+    - macmahon_edge_color_matching_validator
+    - neutron_binary_3d_glass_look_and_feel
+    - parametric_3d_stl_fabrication_exporter
+    - polycube_3d_voxel_orientation_engine
+    - printable_svg_pdf_cutout_template_generator
+    - progressive_100_level_packing_campaign
+    - public_domain_20_puzzle_and_tool_catalog
+    - siri_and_gemini_voice_placement_hints
+    specs: []
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true

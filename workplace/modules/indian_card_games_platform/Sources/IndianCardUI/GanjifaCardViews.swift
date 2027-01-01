@@ -178,11 +178,14 @@ public struct GanjifaTableView: View {
     private var ledSuit: GanjifaSuit? { currentTrick.first?.card.suit }
 
     private var activeViewingSeat: Int {
+        guard !hands.isEmpty else { return 0 }
+        let requestedSeat: Int
         switch settings.playMode {
-        case .vsAI: return 0
-        case .passAndPlay: return currentTurnSeat
-        case .p2pNearby: return min(spec.seatCount - 1, p2p.localSeatIndex)
+        case .vsAI: requestedSeat = 0
+        case .passAndPlay: requestedSeat = currentTurnSeat
+        case .p2pNearby: requestedSeat = p2p.localSeatIndex
         }
+        return min(max(0, requestedSeat), hands.count - 1)
     }
 
     private func suitColor(_ s: GanjifaSuit) -> Color {
@@ -200,7 +203,35 @@ public struct GanjifaTableView: View {
         let polarityDescription = card.suit.polarity == .strongHigh10
             ? "strong polarity, higher numbers rank higher"
             : "weak polarity, lower numbers rank higher"
-        return "\(card.rank.displayName) of \(card.suit.name), \(polarityDescription), marked \(card.suit.polarity.rawValue)"
+        return "\(card.rankName(for: entry)) of \(card.suit.name), \(polarityDescription), marked \(card.suit.polarity.rawValue)"
+    }
+
+    private func handCardRankLabel(for card: GanjifaCard) -> String? {
+        switch card.rank {
+        case .pip:
+            return nil
+        case .mirRaja, .wazirPradhan:
+            return card.rankName(for: entry)
+        }
+    }
+
+    private func handCardView(card: GanjifaCard, isDimmed: Bool, isHinted: Bool) -> some View {
+        VStack(spacing: 2) {
+            circularCardView(card: card, size: handCardSize, isDimmed: isDimmed, isHinted: isHinted)
+            if let rankLabel = handCardRankLabel(for: card) {
+                Text(rankLabel)
+                    .font(.caption2.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            Text(card.suit.name)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(width: handCardSize)
+        .contentShape(Rectangle())
     }
 
     private var canHukmSweep: Bool {
@@ -341,7 +372,7 @@ public struct GanjifaTableView: View {
                                 Button {
                                     playHumanCard(card, seat: seat)
                                 } label: {
-                                    circularCardView(card: card, size: handCardSize, isDimmed: settings.dimIllegalCards && !isLegal, isHinted: isHinted)
+                                    handCardView(card: card, isDimmed: settings.dimIllegalCards && !isLegal, isHinted: isHinted)
                                 }
                                 .buttonStyle(.plain)
                                 .disabled(!isLegal || isAITurn || currentTurnSeat != seat || solved || isLost || (settings.playMode == .p2pNearby && !p2p.isHosting))

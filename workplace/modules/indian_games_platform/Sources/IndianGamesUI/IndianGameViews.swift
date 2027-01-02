@@ -23,36 +23,15 @@ public struct PasaCowrieGameHostView: View {
 
     public var body: some View {
         GeometryReader { proxy in
+            let campaignComplete = campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
+            let stageLabel = campaignComplete
+                ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
+                : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+            let accessibilityStageLabel = campaignComplete
+                ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+                : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+
             VStack(spacing: 6) {
-                HStack(spacing: 8) {
-                    Picker("Difficulty", selection: $level) {
-                        ForEach(DifficultyLevel.allCases) { lvl in
-                            Text(lvl.displayName).tag(lvl)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-                    .accessibilityValue(level.displayName)
-
-                    Spacer(minLength: 4)
-
-                    Text(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
-                         ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
-                         : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
-                        .font(.caption.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.trailing)
-                        .accessibilityLabel(campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
-                                            ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
-                                            : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)")
-                }
-                .padding(.horizontal, 10)
-                .vargaBoardWidth(maxWidth: 840)
-                .onChange(of: level) { _, newLevel in
-                    campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
-                    startNewGame()
-                }
-
                 Group {
                     switch entry.id {
                     case "chaupar_team":
@@ -103,6 +82,15 @@ public struct PasaCowrieGameHostView: View {
                         }
                         .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
                     }
+                }
+                .environment(\.pasaCowrieCampaignHeaderContext, PasaCowrieCampaignHeaderContext(
+                    level: $level,
+                    stageLabel: stageLabel,
+                    accessibilityStageLabel: accessibilityStageLabel
+                ))
+                .onChange(of: level) { _, newLevel in
+                    campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
+                    startNewGame()
                 }
                 Spacer(minLength: 0)
             }
@@ -206,9 +194,16 @@ public struct GraphWarBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
-
-                PasaCowrieGameplayStatPanel {
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSecs != nil,
+                    frozenSeconds: frozenSecs,
+                    mistakes: mistakes,
+                    maxMistakes: maxMistakes,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
                     HStack {
                         Text(dropReserve > 0 ? "Reserve: \(dropReserve)" : "Gold: \(owners.filter { $0 == 1 }.count)")
                         Spacer()
@@ -329,7 +324,7 @@ public struct GraphWarBoardView: View {
                 .varga3DBoard()
                 .padding(.horizontal, 10)
                 .vargaBoardWidth(maxWidth: 840)
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         owners = spec.initialOwners; dropReserve = spec.initialDropReserve
                         selectedNode = nil; forcedCaptureNode = nil; hintFromNode = nil; hintToNode = nil
@@ -621,9 +616,16 @@ public struct ChaturangaBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
-
-                PasaCowrieGameplayStatPanel {
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSecs != nil,
+                    frozenSeconds: frozenSecs,
+                    mistakes: mistakes,
+                    maxMistakes: maxMistakes,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
                     if entry.id == "ashtapada" {
                         HStack(spacing: 12) {
                             Image("InGame_Cowrie")
@@ -759,7 +761,7 @@ public struct ChaturangaBoardView: View {
                 .vargaResponsiveBoard(maxWidth: 640, minimumWidth: 352)
                 .padding(4).varga3DBoard().padding(.horizontal, 10).vargaBoardWidth(maxWidth: 840)
 
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         board = spec.initialBoard; selected = nil; hintTarget = nil; playerPos = 0; aiPos = 0
                         mistakes = 0; hintsUsed = 0; solved = false; isLost = false; hasRecorded = false
@@ -1075,9 +1077,14 @@ public struct CowrieRaceBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
-
-                PasaCowrieGameplayStatPanel {
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSecs != nil,
+                    frozenSeconds: frozenSecs,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
                     HStack(alignment: .center, spacing: 10) {
                         Image("InGame_Cowrie")
                             .resizable()
@@ -1162,7 +1169,7 @@ public struct CowrieRaceBoardView: View {
                     cruciformRaceBoard
                 }
 
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         playerPositions = Self.initialPositions(for: entry.id, maximumPieces: spec.pawnCount, stage: stage)
                         aiPositions = playerPositions
@@ -1622,9 +1629,14 @@ public struct MancalaCarromBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
-
-                PasaCowrieGameplayStatPanel {
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSecs != nil,
+                    frozenSeconds: frozenSecs,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Label("You: \(playerScore)", systemImage: "crown.fill")
@@ -1713,7 +1725,7 @@ public struct MancalaCarromBoardView: View {
                     .accessibilityValue("Your pocketed men: \(playerScore). Opponent's pocketed men: \(aiScore). Queen \(queenPotted ? "potted" : "on the board").")
                 }
 
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") {
                         turnTask?.cancel(); turnTask = nil
                         pits = spec.initialPits; playerScore = 0; playerMenCleared = 0; aiScore = 0
@@ -2039,27 +2051,35 @@ public struct AshtapadaSpiralBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs)
-
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 280, maximum: 420), spacing: 10)], spacing: 8) {
-                    PasaCowrieGameplayStatPanel(title: "Players") {
-                        Picker("Players", selection: Binding(
-                            get: { playerCount },
-                            set: { newCount in
-                                guard newCount != playerCount else { return }
-                                playerCount = newCount
-                                resetBoard(count: newCount)
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSecs != nil,
+                    frozenSeconds: frozenSecs,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 280, maximum: 420), spacing: 10)], spacing: 8) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Players")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Picker("Players", selection: Binding(
+                                get: { playerCount },
+                                set: { newCount in
+                                    guard newCount != playerCount else { return }
+                                    playerCount = newCount
+                                    resetBoard(count: newCount)
+                                }
+                            )) {
+                                Text("2 Players").tag(2)
+                                Text("3 Players").tag(3)
+                                Text("4 Players").tag(4)
                             }
-                        )) {
-                            Text("2 Players").tag(2)
-                            Text("3 Players").tag(3)
-                            Text("4 Players").tag(4)
+                            .pickerStyle(.menu)
+                            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
                         }
-                        .pickerStyle(.menu)
-                        .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-                    }
 
-                    PasaCowrieGameplayStatPanel {
                         HStack(spacing: 10) {
                             Image("InGame_Cowrie")
                                 .resizable()
@@ -2120,14 +2140,14 @@ public struct AshtapadaSpiralBoardView: View {
                             }
                         }
                     }
+                    .frame(maxWidth: 840)
+                    .frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: 840)
-                .frame(maxWidth: .infinity)
 
                 // N x N Interactive Spiral Board
                 spiralGridBoard
 
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset") { resetBoard(count: playerCount) }
                         .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     if canRoll {

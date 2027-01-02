@@ -206,9 +206,23 @@ public struct SiruKattamBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSeconds != nil, frozenSeconds: frozenSeconds)
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSeconds != nil,
+                    frozenSeconds: frozenSeconds,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
+                    HStack {
+                        Text("Your reserve: \(game.reserves[0])")
+                        Spacer()
+                        Text("Opponent reserve: \(game.reserves[1])")
+                    }
+                    .font(.caption.monospacedDigit().weight(.semibold))
+                }
                 board
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset", action: reset)
                         .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     Button("Hint (\(maxHints - hintsUsed))", action: showHint)
@@ -406,12 +420,20 @@ public struct PanchKoneSolitaireBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSeconds != nil, frozenSeconds: frozenSeconds)
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSeconds != nil,
+                    frozenSeconds: frozenSeconds,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
+                    Text("Pegs remaining: \(pegCount)")
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
                 board
-                Text("Pegs remaining: \(pegCount)")
-                    .font(.caption.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(.secondary)
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset", action: reset)
                         .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     Button("Hint (\(maxHints - hintsUsed))", action: showHint)
@@ -587,27 +609,35 @@ public struct ChauparTeamBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                PasaCowrieGameplayHeader(title: entry.name, startDate: startDate, isPaused: frozenSeconds != nil, frozenSeconds: frozenSeconds)
-                PasaCowrieCharkoniBoard(positions: game.positions, title: "Chaupar Team board")
-                PasaCowrieGameplayStatPanel(title: "Four players · two teams") {
-                    HStack {
-                        Text("Your team: Yellow + Blue")
-                        Spacer()
-                        Text("Opponent: Red + Green")
-                    }
-                    .font(.caption.weight(.semibold))
-                    Text("Turn: \(seatName(game.currentSeat)) · \(game.hasRolled ? "Dice left: \(game.remainingDice.map(String.init).joined(separator: ", "))" : "Roll to begin")")
-                        .font(.caption.monospacedDigit())
-                    if game.currentSeat == 0 {
-                        Menu("Pawn \(selectedPiece + 1) · \(game.positions[0][selectedPiece])") {
-                            ForEach(game.positions[0].indices, id: \.self) { index in
-                                Button("Pawn \(index + 1) · square \(game.positions[0][index])") { selectedPiece = index }
-                            }
+                PasaCowrieGameplayHeader(
+                    title: entry.name,
+                    startDate: startDate,
+                    isPaused: frozenSeconds != nil,
+                    frozenSeconds: frozenSeconds,
+                    status: status,
+                    statusKind: solved ? .victory : (isLost ? .defeat : .message)
+                ) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Your team: Yellow + Blue")
+                            Spacer()
+                            Text("Opponent: Red + Green")
                         }
-                        .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-                        .accessibilityLabel("Select one of your Chaupar pawns")
+                        .font(.caption.weight(.semibold))
+                        Text("Turn: \(seatName(game.currentSeat)) · \(game.hasRolled ? "Dice left: \(game.remainingDice.map(String.init).joined(separator: ", "))" : "Roll to begin")")
+                            .font(.caption.monospacedDigit())
+                        if game.currentSeat == 0 {
+                            Menu("Pawn \(selectedPiece + 1) · \(game.positions[0][selectedPiece])") {
+                                ForEach(game.positions[0].indices, id: \.self) { index in
+                                    Button("Pawn \(index + 1) · square \(game.positions[0][index])") { selectedPiece = index }
+                                }
+                            }
+                            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+                            .accessibilityLabel("Select one of your Chaupar pawns")
+                        }
                     }
                 }
+                PasaCowrieCharkoniBoard(positions: game.positions, title: "Chaupar Team board")
                 if game.hasRolled, game.currentSeat == 0 {
                     HStack(spacing: 8) {
                         ForEach(game.legalSteps(for: selectedPiece), id: \.self) { steps in
@@ -618,7 +648,7 @@ public struct ChauparTeamBoardView: View {
                     .frame(maxWidth: .infinity)
                     .accessibilityLabel("Available split-dice moves for selected pawn")
                 }
-                PasaCowrieGameplayControlStatusLayout(message: status, kind: solved ? .victory : (isLost ? .defeat : .message)) {
+                PasaCowrieGameplayActionRow {
                     Button("Reset", action: reset)
                         .buttonStyle(PasaCowrieSecondaryButtonStyle())
                     Button("Roll") { rollHumanTurn() }

@@ -1,4 +1,5 @@
 import SwiftUI
+import IndianGamesKit
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -14,6 +15,23 @@ extension EnvironmentValues {
     }
 }
 
+struct PasaCowrieCampaignHeaderContext {
+    let level: Binding<DifficultyLevel>
+    let stageLabel: String
+    let accessibilityStageLabel: String
+}
+
+private struct PasaCowrieCampaignHeaderContextKey: EnvironmentKey {
+    static let defaultValue: PasaCowrieCampaignHeaderContext? = nil
+}
+
+extension EnvironmentValues {
+    var pasaCowrieCampaignHeaderContext: PasaCowrieCampaignHeaderContext? {
+        get { self[PasaCowrieCampaignHeaderContextKey.self] }
+        set { self[PasaCowrieCampaignHeaderContextKey.self] = newValue }
+    }
+}
+
 public enum PasaCowriePieceSizing {
     public static func nodeTokenDiameter(boardSide: CGFloat) -> CGFloat {
         guard boardSide.isFinite else { return 26 }
@@ -21,13 +39,17 @@ public enum PasaCowriePieceSizing {
     }
 }
 
-public struct PasaCowrieGameplayHeader: View {
+public struct PasaCowrieGameplayHeader<Details: View>: View {
     public let title: String
     public let startDate: Date
     public let isPaused: Bool
     public let frozenSeconds: Int?
     public let mistakes: Int?
     public let maxMistakes: Int
+    public let status: String
+    public let statusKind: PasaCowrieGameplayStatusKind
+    private let details: Details
+    @Environment(\.pasaCowrieCampaignHeaderContext) private var campaignContext
 
     public init(
         title: String,
@@ -35,7 +57,10 @@ public struct PasaCowrieGameplayHeader: View {
         isPaused: Bool = false,
         frozenSeconds: Int? = nil,
         mistakes: Int? = nil,
-        maxMistakes: Int = 5
+        maxMistakes: Int = 5,
+        status: String,
+        statusKind: PasaCowrieGameplayStatusKind = .message,
+        @ViewBuilder details: () -> Details
     ) {
         self.title = title
         self.startDate = startDate
@@ -43,20 +68,103 @@ public struct PasaCowrieGameplayHeader: View {
         self.frozenSeconds = frozenSeconds
         self.mistakes = mistakes
         self.maxMistakes = maxMistakes
+        self.status = status
+        self.statusKind = statusKind
+        self.details = details()
     }
 
     public var body: some View {
-        LiveSolveTimerCard(
-            puzzleName: title,
-            startDate: startDate,
-            isPaused: isPaused,
-            frozenSeconds: frozenSeconds,
-            mistakes: mistakes,
-            maxMistakes: maxMistakes
-        )
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 8) {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .accessibilityAddTraits(.isHeader)
+
+                Spacer(minLength: 4)
+
+                if let mistakes {
+                    HStack(spacing: 4) {
+                        Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                            .accessibilityHidden(true)
+                        Text("\(mistakes)/\(maxMistakes)")
+                            .monospacedDigit()
+                    }
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? PasaCowrieDesignTokens.accentGold : .secondary))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 4)
+                    .background((mistakes >= maxMistakes ? Color.red : PasaCowrieDesignTokens.accentBrandLight).opacity(0.08), in: Capsule())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
+                }
+
+                timer
+            }
+
+            if let campaignContext {
+                HStack(spacing: 8) {
+                    Picker("Difficulty", selection: campaignContext.level) {
+                        ForEach(DifficultyLevel.allCases) { level in
+                            Text(level.displayName).tag(level)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+                    .accessibilityLabel("Difficulty")
+                    .accessibilityValue(campaignContext.level.wrappedValue.displayName)
+
+                    Spacer(minLength: 4)
+
+                    Text(campaignContext.stageLabel)
+                        .font(.caption.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                        .accessibilityLabel(campaignContext.accessibilityStageLabel)
+                }
+            }
+
+            details
+
+            HStack(alignment: .top, spacing: 7) {
+                Image(systemName: statusKind.symbolName)
+                    .foregroundStyle(statusKind.tint)
+                    .accessibilityHidden(true)
+                Text(status)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(.primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Game status")
+            .accessibilityValue(status)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
         .varga3DBoard(cornerRadius: 14)
         .padding(.horizontal, 10)
         .vargaBoardWidth(maxWidth: 840)
+    }
+
+    @ViewBuilder
+    private var timer: some View {
+        if isPaused {
+            Text(Self.format(frozenSeconds ?? 0))
+                .font(.caption.monospacedDigit().weight(.bold))
+                .accessibilityLabel("Elapsed time")
+        } else {
+            TimelineView(.periodic(from: startDate, by: 1)) { context in
+                Text(Self.format(max(0, Int(context.date.timeIntervalSince(startDate)))))
+                    .font(.caption.monospacedDigit().weight(.bold))
+                    .accessibilityLabel("Elapsed time")
+            }
+        }
+    }
+
+    private static func format(_ seconds: Int) -> String {
+        String(format: "%02d:%02d", seconds / 60, seconds % 60)
     }
 }
 

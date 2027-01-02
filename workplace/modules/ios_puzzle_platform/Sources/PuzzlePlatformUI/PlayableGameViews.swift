@@ -76,8 +76,9 @@ public struct PlayableGameHostView: View {
 // MARK: - 1. Mature Number & Variant Grid View (13 Games)
 
 enum NumberGridCellAccessibility {
-    static func label(row: Int, column: Int, value: Int, isGiven: Bool, isSelected: Bool, puzzleID: String) -> String {
-        var description = "Row \(row + 1), column \(column + 1)"
+    static func label(row: Int, column: Int, value: Int, isGiven: Bool, isSelected: Bool, puzzleID: String, context: String? = nil) -> String {
+        var description = context.map { "\($0), " } ?? ""
+        description += "Row \(row + 1), column \(column + 1)"
         if value > 0 {
             let valueName: String
             if puzzleID == "colorku" {
@@ -1766,6 +1767,28 @@ public struct SamuraiSudokuGameView: View {
         return inTopBottomOverlap && inLeftRightOverlap
     }
 
+    private let gridKeys = ["tl", "tr", "center", "bl", "br"]
+
+    private func gridName(_ key: String) -> String {
+        switch key {
+        case "tl": "Top-left grid"
+        case "tr": "Top-right grid"
+        case "center": "Center grid"
+        case "bl": "Bottom-left grid"
+        case "br": "Bottom-right grid"
+        default: "Samurai grid"
+        }
+    }
+
+    private func selectCell(gridKey: String, row: Int, column: Int) {
+        guard let initial = spec.initialGrids[gridKey],
+              initial.indices.contains(row),
+              initial[row].indices.contains(column),
+              initial[row][column] == 0 else { return }
+        selected = (gridKey, row, column)
+        statusBanner = "Selected \(gridName(gridKey).lowercased()), row \(row + 1), column \(column + 1). Choose a value below."
+    }
+
     public var body: some View {
         VStack(spacing: 10) {
             LiveSolveTimerCard(
@@ -1780,6 +1803,31 @@ public struct SamuraiSudokuGameView: View {
                 showsPuzzleInfo: false
             )
                 .padding(.horizontal)
+
+            Menu {
+                ForEach(gridKeys, id: \.self) { gridKey in
+                    Menu(gridName(gridKey)) {
+                        ForEach(0..<9, id: \.self) { row in
+                            Menu("Row \(row + 1)") {
+                                ForEach(0..<9, id: \.self) { column in
+                                    if spec.initialGrids[gridKey]?[row][column] == 0 {
+                                        Button("Column \(column + 1)") {
+                                            selectCell(gridKey: gridKey, row: row, column: column)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } label: {
+                Label("Choose Cell by Grid and Coordinates", systemImage: "list.bullet.rectangle")
+                    .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
+            }
+            .buttonStyle(DokusSecondaryButtonStyle())
+            .frame(maxWidth: 320)
+            .accessibilityHint("Choose one of the five Samurai grids, then select an editable row and column without tapping the small board cell.")
+            .disabled(isSolved || isLost)
 
             ScrollView([.horizontal, .vertical]) {
                 VStack(spacing: 1) {
@@ -1809,6 +1857,17 @@ public struct SamuraiSudokuGameView: View {
                                             .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
+                                    .accessibilityLabel(NumberGridCellAccessibility.label(
+                                        row: owner.r,
+                                        column: owner.c,
+                                        value: val,
+                                        isGiven: isGiven,
+                                        isSelected: isSel,
+                                        puzzleID: "samurai_sudoku",
+                                        context: gridName(owner.key)
+                                    ))
+                                    .accessibilityHint(NumberGridCellAccessibility.hint(isGiven: isGiven))
+                                    .accessibilityIdentifier("udokus.samurai.cell.\(owner.key).row\(owner.r + 1).column\(owner.c + 1)")
                                 } else {
                                     Color.clear.frame(width: 24, height: 24)
                                 }

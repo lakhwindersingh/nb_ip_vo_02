@@ -92,6 +92,15 @@ private func makeOCRFixture(width: Int = 900, height: Int = 180, text: String = 
         isSelected: false,
         puzzleID: "clues_by_sam"
     ).contains("entered Innocent"))
+    #expect(NumberGridCellAccessibility.label(
+        row: 4,
+        column: 7,
+        value: 0,
+        isGiven: false,
+        isSelected: true,
+        puzzleID: "samurai_sudoku",
+        context: "Center grid"
+    ) == "Center grid, Row 5, column 8, empty, selected")
     #expect(NumberGridCellAccessibility.hint(isGiven: true) == "This given clue cannot be changed.")
 }
 

@@ -304,9 +304,9 @@ public struct NumberGridGameView: View {
 
     private var cellSize: CGFloat {
         if isRegularWidth {
-            return spec.size >= 9 ? 64 : (spec.size >= 5 ? 80 : 96)
+            return spec.size >= 9 ? 64 : (spec.size >= 5 ? 82 : 96)
         }
-        return spec.size >= 9 ? 36 : (spec.size >= 5 ? 52 : 62)
+        return spec.size >= 9 ? 36 : (spec.size >= 5 ? 60 : 74)
     }
 
     private var maxInputDigit: Int {
@@ -431,28 +431,6 @@ public struct NumberGridGameView: View {
                 }
                 .padding(8)
                 .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
-                .disabled(isSolved || isLost)
-
-                Menu {
-                    ForEach(0..<spec.size, id: \.self) { row in
-                        Menu("Row \(row + 1)") {
-                            ForEach(0..<spec.size, id: \.self) { col in
-                                if isEditableCell(row: row, col: col) {
-                                    Button("Column \(col + 1)") {
-                                        selectedCell = GridCoord(row, col)
-                                        statusBanner = "Selected row \(row + 1), column \(col + 1). Choose a value below."
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } label: {
-                    Label("Choose Cell by Row and Column", systemImage: "list.bullet.rectangle")
-                        .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
-                }
-                .buttonStyle(DokusSecondaryButtonStyle())
-                .frame(maxWidth: 280)
-                .accessibilityHint("Select an editable cell without tapping the small board squares.")
                 .disabled(isSolved || isLost)
 
                 // Skyscrapers Bottom Clues
@@ -658,13 +636,6 @@ public struct NumberGridGameView: View {
             .accessibilityHint(NumberGridCellAccessibility.hint(isGiven: isGiven))
             .accessibilityIdentifier("udokus.cell.row\(row + 1).column\(col + 1)")
         }
-    }
-
-    private func isEditableCell(row: Int, col: Int) -> Bool {
-        guard spec.initialGrid.indices.contains(row), spec.initialGrid[row].indices.contains(col), spec.initialGrid[row][col] == 0 else {
-            return false
-        }
-        return spec.puzzleID != "kakuro" || spec.kakuroActiveMask.indices.contains(row) && spec.kakuroActiveMask[row].indices.contains(col) && spec.kakuroActiveMask[row][col]
     }
 
     private func cellBackground(row: Int, col: Int, isGiven: Bool, isSelected: Bool) -> Color {
@@ -938,6 +909,26 @@ public struct NonogramGameView: View {
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int?
+    @State private var availableWidth: CGFloat = 0
+
+    private var isRegularWidth: Bool { horizontalSizeClass == .regular }
+    private var nonogramSpacing: CGFloat { isRegularWidth ? 5 : 4 }
+    private var rowClueWidth: CGFloat { isRegularWidth ? 76 : 52 }
+    private var colClueHeight: CGFloat { isRegularWidth ? 72 : 52 }
+
+    private var cellSize: CGFloat {
+        let fallbackWidth: CGFloat = isRegularWidth ? 760 : 390
+        let width = availableWidth > 0 ? availableWidth : fallbackWidth
+        return PuzzleBoardSizing.cellSide(
+            availableWidth: width,
+            columns: spec.cols,
+            spacing: nonogramSpacing,
+            chromeWidth: rowClueWidth + nonogramSpacing + 48,
+            maxBoardSide: isRegularWidth ? 440 : 320,
+            minCell: 44,
+            maxCell: isRegularWidth ? 84 : 76
+        )
+    }
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -951,6 +942,7 @@ public struct NonogramGameView: View {
     }
 
     public var body: some View {
+        ScrollView {
         VStack(spacing: 12) {
             LiveSolveTimerCard(
                 puzzleName: "Nonograms (Picross)",
@@ -965,22 +957,24 @@ public struct NonogramGameView: View {
             )
                 .padding(.horizontal)
 
-            VStack(spacing: 4) {
-                HStack(spacing: 4) {
-                    Color.clear.frame(width: 44, height: 40)
+            VStack(spacing: nonogramSpacing) {
+                HStack(spacing: nonogramSpacing) {
+                    Color.clear.frame(width: rowClueWidth, height: colClueHeight)
                     ForEach(0..<spec.cols, id: \.self) { c in
                         Text(spec.colClues[c].map(String.init).joined(separator: "\n"))
-                            .font(.caption.bold())
+                            .font(.system(size: isRegularWidth ? 16 : 13, weight: .bold))
                             .multilineTextAlignment(.center)
-                            .frame(width: 48, height: 44)
+                            .frame(width: cellSize, height: colClueHeight, alignment: .bottom)
+                            .padding(.bottom, 2)
                     }
                 }
 
                 ForEach(0..<spec.rows, id: \.self) { r in
-                    HStack(spacing: 4) {
+                    HStack(spacing: nonogramSpacing) {
                         Text(spec.rowClues[r].map(String.init).joined(separator: " "))
-                            .font(.caption.bold())
-                            .frame(width: 44, alignment: .trailing)
+                            .font(.system(size: isRegularWidth ? 16 : 13, weight: .bold))
+                            .frame(width: rowClueWidth, height: cellSize, alignment: .trailing)
+                            .padding(.trailing, 4)
                         ForEach(0..<spec.cols, id: \.self) { c in
                             Button {
                                 guard !solved && !isLost else { return }
@@ -1006,15 +1000,17 @@ public struct NonogramGameView: View {
                                 grid[r][c] = next
                             } label: {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    RoundedRectangle(cornerRadius: max(6, cellSize * 0.12), style: .continuous)
                                         .fill(grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.14))
                                     if grid[r][c] == 2 {
-                                        Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.secondary)
+                                        Image(systemName: "xmark")
+                                            .font(.system(size: max(14, cellSize * 0.34), weight: .bold))
+                                            .foregroundStyle(.secondary)
                                     }
                                 }
-                                .frame(width: 48, height: 48)
+                                .frame(width: cellSize, height: cellSize)
                                 .dokus3DTile(
-                                    cornerRadius: 6,
+                                    cornerRadius: max(6, cellSize * 0.12),
                                     borderColor: grid[r][c] == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.9) : Color.primary.opacity(0.28),
                                     borderWidth: 1,
                                     depth: 1.75
@@ -1027,8 +1023,8 @@ public struct NonogramGameView: View {
                     }
                 }
             }
-            .padding(10)
-            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .padding(isRegularWidth ? 16 : 12)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 16)
             .disabled(solved || isLost)
 
             HStack(spacing: 8) {
@@ -1108,6 +1104,9 @@ public struct NonogramGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
+        .frame(maxWidth: .infinity)
+        }
+        .trackAvailableWidth($availableWidth)
     }
 }
 
@@ -1117,6 +1116,7 @@ public struct SlitherlinkGameView: View {
     public let spec: SlitherlinkSpec
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: () -> Void
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var edgeStates: [GridEdge: Int] = [:] // 0=empty, 1=drawn, 2=eliminated (X)
     @State private var status = "Tap edges to cycle: Line → × (eliminated) → Empty."
     @State private var solved = false
@@ -1128,6 +1128,25 @@ public struct SlitherlinkGameView: View {
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int?
+    @State private var availableWidth: CGFloat = 0
+
+    private var isRegularWidth: Bool { horizontalSizeClass == .regular }
+    private var gutterSize: CGFloat { isRegularWidth ? 34 : 30 }
+    private var dotSize: CGFloat { isRegularWidth ? 14 : 12 }
+
+    private var unitSize: CGFloat {
+        let fallbackWidth: CGFloat = isRegularWidth ? 760 : 390
+        let width = availableWidth > 0 ? availableWidth : fallbackWidth
+        return PuzzleBoardSizing.gridUnit(
+            availableWidth: width,
+            segments: spec.cols,
+            gutter: gutterSize,
+            chromeWidth: 56,
+            maxBoardSide: isRegularWidth ? 440 : 346,
+            minUnit: 48,
+            maxUnit: isRegularWidth ? 98 : 88
+        )
+    }
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -1143,6 +1162,7 @@ public struct SlitherlinkGameView: View {
     }
 
     public var body: some View {
+        ScrollView {
         VStack(spacing: 12) {
             LiveSolveTimerCard(
                 puzzleName: "Slitherlink",
@@ -1165,7 +1185,8 @@ public struct SlitherlinkGameView: View {
                                 .fill(Color.primary)
                                 .overlay(Circle().stroke(Color.white.opacity(0.55), lineWidth: 1))
                                 .shadow(color: Color.black.opacity(0.25), radius: 1.5, x: 0, y: 1)
-                                .frame(width: 12, height: 12)
+                                .frame(width: dotSize, height: dotSize)
+                                .frame(width: gutterSize, height: gutterSize)
                             if c < spec.cols {
                                 let edge = GridEdge(GridCoord(r, c), GridCoord(r, c + 1))
                                 let state = edgeStates[edge, default: 0]
@@ -1174,21 +1195,21 @@ public struct SlitherlinkGameView: View {
                                 } label: {
                                     ZStack {
                                         Color.clear
-                                        RoundedRectangle(cornerRadius: 3)
+                                        RoundedRectangle(cornerRadius: 4)
                                             .fill(state == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.22))
                                             .overlay(
-                                                RoundedRectangle(cornerRadius: 3)
+                                                RoundedRectangle(cornerRadius: 4)
                                                     .stroke(state == 1 ? Color.white.opacity(0.45) : Color.primary.opacity(0.18), lineWidth: 0.75)
                                             )
                                             .shadow(color: state == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.35) : .clear, radius: 2, x: 0, y: 1)
-                                            .frame(width: 56, height: state == 1 ? 7 : 3)
+                                            .frame(width: unitSize, height: state == 1 ? (isRegularWidth ? 8 : 7) : 3)
                                         if state == 2 {
                                             Image(systemName: "xmark")
-                                                .font(.system(size: 11, weight: .bold))
+                                                .font(.system(size: isRegularWidth ? 13 : 11, weight: .bold))
                                                 .foregroundStyle(.red)
                                         }
                                     }
-                                    .frame(width: 56, height: 44)
+                                    .frame(width: unitSize, height: gutterSize)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
@@ -1205,36 +1226,36 @@ public struct SlitherlinkGameView: View {
                                 } label: {
                                     ZStack {
                                         Color.clear
-                                        RoundedRectangle(cornerRadius: 3)
+                                        RoundedRectangle(cornerRadius: 4)
                                             .fill(state == 1 ? PuzzleDesignTokens.accentBrandLight : Color.gray.opacity(0.22))
                                             .overlay(
-                                                RoundedRectangle(cornerRadius: 3)
+                                                RoundedRectangle(cornerRadius: 4)
                                                     .stroke(state == 1 ? Color.white.opacity(0.45) : Color.primary.opacity(0.18), lineWidth: 0.75)
                                             )
                                             .shadow(color: state == 1 ? PuzzleDesignTokens.accentBrandLight.opacity(0.35) : .clear, radius: 2, x: 0, y: 1)
-                                            .frame(width: state == 1 ? 7 : 3, height: 52)
+                                            .frame(width: state == 1 ? (isRegularWidth ? 8 : 7) : 3, height: unitSize)
                                         if state == 2 {
                                             Image(systemName: "xmark")
-                                                .font(.system(size: 11, weight: .bold))
+                                                .font(.system(size: isRegularWidth ? 13 : 11, weight: .bold))
                                                 .foregroundStyle(.red)
                                         }
                                     }
-                                    .frame(width: 44, height: 52)
+                                    .frame(width: gutterSize, height: unitSize)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                                 if c < spec.cols {
                                     Text(spec.clues[GridCoord(r, c)].map(String.init) ?? "")
-                                        .font(.title3.bold())
-                                        .frame(width: 36, height: 52)
+                                        .font(.system(size: max(20, min(32, unitSize * 0.36)), weight: .bold, design: .rounded))
+                                        .frame(width: unitSize, height: unitSize)
                                 }
                             }
                         }
                     }
                 }
             }
-            .padding(12)
-            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .padding(isRegularWidth ? 16 : 12)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 16)
             .disabled(solved || isLost)
 
             HStack(spacing: 8) {
@@ -1315,6 +1336,9 @@ public struct SlitherlinkGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
+        .frame(maxWidth: .infinity)
+        }
+        .trackAvailableWidth($availableWidth)
     }
 
     private func cycle(_ edge: GridEdge) {
@@ -1350,6 +1374,7 @@ public struct NurikabeGameView: View {
     public let spec: NurikabeSpec
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: () -> Void
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var shaded: [[Int]]
     @State private var status = "Tap unnumbered cells to shade the connected sea (no 2x2 blocks)."
     @State private var solved = false
@@ -1361,6 +1386,24 @@ public struct NurikabeGameView: View {
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int?
+    @State private var availableWidth: CGFloat = 0
+
+    private var isRegularWidth: Bool { horizontalSizeClass == .regular }
+    private var gridSpacing: CGFloat { isRegularWidth ? 6 : 4 }
+
+    private var cellSize: CGFloat {
+        let fallbackWidth: CGFloat = isRegularWidth ? 760 : 390
+        let width = availableWidth > 0 ? availableWidth : fallbackWidth
+        return PuzzleBoardSizing.cellSide(
+            availableWidth: width,
+            columns: spec.cols,
+            spacing: gridSpacing,
+            chromeWidth: 48,
+            maxBoardSide: isRegularWidth ? 440 : 340,
+            minCell: 48,
+            maxCell: isRegularWidth ? 88 : 80
+        )
+    }
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -1374,6 +1417,7 @@ public struct NurikabeGameView: View {
     }
 
     public var body: some View {
+        ScrollView {
         VStack(spacing: 12) {
             LiveSolveTimerCard(
                 puzzleName: "Nurikabe",
@@ -1388,9 +1432,9 @@ public struct NurikabeGameView: View {
             )
                 .padding(.horizontal)
 
-            VStack(spacing: 4) {
+            VStack(spacing: gridSpacing) {
                 ForEach(0..<spec.rows, id: \.self) { r in
-                    HStack(spacing: 4) {
+                    HStack(spacing: gridSpacing) {
                         ForEach(0..<spec.cols, id: \.self) { c in
                             let clue = spec.clues[GridCoord(r, c)]
                             Button {
@@ -1416,17 +1460,17 @@ public struct NurikabeGameView: View {
                                 shaded[r][c] = next
                             } label: {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    RoundedRectangle(cornerRadius: max(8, cellSize * 0.14), style: .continuous)
                                         .fill(shaded[r][c] == 1 ? Color.primary.opacity(0.85) : Color.gray.opacity(0.14))
                                     if let clue {
                                         Text("\(clue)")
-                                            .font(.headline.bold())
+                                            .font(.system(size: max(18, min(28, cellSize * 0.34)), weight: .bold, design: .rounded))
                                             .foregroundStyle(.primary)
                                     }
                                 }
-                                .frame(width: 54, height: 54)
+                                .frame(width: cellSize, height: cellSize)
                                 .dokus3DTile(
-                                    cornerRadius: 8,
+                                    cornerRadius: max(8, cellSize * 0.14),
                                     borderColor: clue != nil ? PuzzleDesignTokens.accentBrandLight.opacity(0.65) : Color.primary.opacity(0.28),
                                     borderWidth: clue != nil ? 1.5 : 1,
                                     depth: 2
@@ -1438,8 +1482,8 @@ public struct NurikabeGameView: View {
                     }
                 }
             }
-            .padding(10)
-            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .padding(isRegularWidth ? 16 : 12)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 16)
 
             HStack(spacing: 8) {
                 Button("Reset") {
@@ -1516,6 +1560,9 @@ public struct NurikabeGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
+        .frame(maxWidth: .infinity)
+        }
+        .trackAvailableWidth($availableWidth)
     }
 }
 
@@ -1525,6 +1572,7 @@ public struct HashiGameView: View {
     public let spec: HashiSpec
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: () -> Void
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var bridgeCounts: [GridEdge: Int] = [:]
     @State private var status = "Tap between islands to cycle 0 -> 1 -> 2 bridges."
     @State private var solved = false
@@ -1536,6 +1584,28 @@ public struct HashiGameView: View {
     private let maxMistakes = 5
     @State private var gameStartDate = Date()
     @State private var frozenElapsedSeconds: Int?
+    @State private var availableWidth: CGFloat = 0
+
+    private var isRegularWidth: Bool { horizontalSizeClass == .regular }
+    private var gridSpacing: CGFloat { isRegularWidth ? 6 : 4 }
+
+    private var cellSize: CGFloat {
+        let fallbackWidth: CGFloat = isRegularWidth ? 760 : 390
+        let width = availableWidth > 0 ? availableWidth : fallbackWidth
+        return PuzzleBoardSizing.cellSide(
+            availableWidth: width,
+            columns: spec.cols,
+            spacing: gridSpacing,
+            chromeWidth: 48,
+            maxBoardSide: isRegularWidth ? 440 : 340,
+            minCell: 48,
+            maxCell: isRegularWidth ? 88 : 80
+        )
+    }
+
+    private var bridgeThickness: CGFloat {
+        max(5, min(9, (cellSize * 0.095).rounded()))
+    }
 
     private func elapsedNow() -> Int {
         frozenElapsedSeconds ?? max(0, Int(Date().timeIntervalSince(gameStartDate)))
@@ -1589,6 +1659,7 @@ public struct HashiGameView: View {
     }
 
     public var body: some View {
+        ScrollView {
         VStack(spacing: 12) {
             LiveSolveTimerCard(
                 puzzleName: "Hashi (Bridges)",
@@ -1603,9 +1674,9 @@ public struct HashiGameView: View {
             )
                 .padding(.horizontal)
 
-            VStack(spacing: 4) {
+            VStack(spacing: gridSpacing) {
                 ForEach(0..<spec.rows, id: \.self) { r in
-                    HStack(spacing: 4) {
+                    HStack(spacing: gridSpacing) {
                         ForEach(0..<spec.cols, id: \.self) { c in
                             let coord = GridCoord(r, c)
                             if let deg = spec.islands[coord] {
@@ -1620,30 +1691,31 @@ public struct HashiGameView: View {
                                         )
                                         .overlay(Circle().stroke(PuzzleDesignTokens.accentBrandLight, lineWidth: 2))
                                         .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.25), radius: 3, x: 0, y: 2)
-                                    Text("\(deg)").font(.title3.bold())
+                                    Text("\(deg)")
+                                        .font(.system(size: max(20, min(30, cellSize * 0.36)), weight: .bold, design: .rounded))
                                 }
-                                .frame(width: 54, height: 54)
+                                .frame(width: cellSize, height: cellSize)
                             } else if let edge = bridgeBetweenRow(r, c) {
                                 let count = bridgeCounts[edge, default: 0]
                                 Button {
                                     cycleHashiBridge(edge)
                                 } label: {
-                                    VStack(spacing: 4) {
+                                    VStack(spacing: max(4, cellSize * 0.08)) {
                                         if count >= 1 {
                                             RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
                                                 .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
                                                 .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
-                                                .frame(height: 5)
+                                                .frame(height: bridgeThickness)
                                         }
                                         if count == 2 {
                                             RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
                                                 .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
                                                 .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
-                                                .frame(height: 5)
+                                                .frame(height: bridgeThickness)
                                         }
                                         if count == 0 { Rectangle().fill(Color.gray.opacity(0.25)).frame(height: 3) }
                                     }
-                                    .frame(width: 54, height: 54)
+                                    .frame(width: cellSize, height: cellSize)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
@@ -1652,34 +1724,34 @@ public struct HashiGameView: View {
                                 Button {
                                     cycleHashiBridge(edge)
                                 } label: {
-                                    HStack(spacing: 4) {
+                                    HStack(spacing: max(4, cellSize * 0.08)) {
                                         if count >= 1 {
                                             RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
                                                 .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
                                                 .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
-                                                .frame(width: 5)
+                                                .frame(width: bridgeThickness)
                                         }
                                         if count == 2 {
                                             RoundedRectangle(cornerRadius: 2).fill(PuzzleDesignTokens.accentBrandLight)
                                                 .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.white.opacity(0.45), lineWidth: 0.75))
                                                 .shadow(color: PuzzleDesignTokens.accentBrandLight.opacity(0.3), radius: 2, x: 0, y: 1)
-                                                .frame(width: 5)
+                                                .frame(width: bridgeThickness)
                                         }
                                         if count == 0 { Rectangle().fill(Color.gray.opacity(0.25)).frame(width: 3) }
                                     }
-                                    .frame(width: 54, height: 54)
+                                    .frame(width: cellSize, height: cellSize)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                             } else {
-                                Color.clear.frame(width: 54, height: 54)
+                                Color.clear.frame(width: cellSize, height: cellSize)
                             }
                         }
                     }
                 }
             }
-            .padding(10)
-            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
+            .padding(isRegularWidth ? 16 : 12)
+            .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 16)
             .disabled(solved || isLost)
 
             HStack(spacing: 8) {
@@ -1771,6 +1843,9 @@ public struct HashiGameView: View {
             Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
         }
         .padding()
+        .frame(maxWidth: .infinity)
+        }
+        .trackAvailableWidth($availableWidth)
     }
 
     private func cycleHashiBridge(_ edge: GridEdge) {
@@ -1807,6 +1882,7 @@ public struct SamuraiSudokuGameView: View {
     public let spec: SamuraiSpec
     public let onComplete: ((Bool, Int) -> Void)?
     public let onNewGame: () -> Void
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var grids: [String: [[Int]]]
     @State private var selected: (gridKey: String, row: Int, col: Int)?
@@ -1909,6 +1985,8 @@ public struct SamuraiSudokuGameView: View {
             .accessibilityHint("Choose one of the five Samurai grids, then select an editable row and column without tapping the small board cell.")
             .disabled(isSolved || isLost)
 
+            let isRegularWidth = horizontalSizeClass == .regular
+            let samuraiCell: CGFloat = isRegularWidth ? 34 : 24
             ScrollView([.horizontal, .vertical]) {
                 VStack(spacing: 1) {
                     ForEach(0..<21, id: \.self) { r in
@@ -1924,9 +2002,9 @@ public struct SamuraiSudokuGameView: View {
                                         }
                                     } label: {
                                         Text(val == 0 ? "" : "\(val)")
-                                            .font(.system(size: 11, weight: isGiven ? .bold : .medium, design: .monospaced))
+                                            .font(.system(size: isRegularWidth ? 16 : 11, weight: isGiven ? .bold : .medium, design: .monospaced))
                                             .foregroundStyle(isGiven ? .primary : PuzzleDesignTokens.accentBrandLight)
-                                            .frame(width: 24, height: 24)
+                                            .frame(width: samuraiCell, height: samuraiCell)
                                             .background(isSel ? PuzzleDesignTokens.accentBrandLight.opacity(0.25) : (isSharedBox(r21: r, c21: c) ? PuzzleDesignTokens.accentGoldBright.opacity(0.18) : Color.gray.opacity(0.08)))
                                             .dokus3DTile(
                                                 cornerRadius: 3,
@@ -1949,7 +2027,7 @@ public struct SamuraiSudokuGameView: View {
                                     .accessibilityHint(NumberGridCellAccessibility.hint(isGiven: isGiven))
                                     .accessibilityIdentifier("udokus.samurai.cell.\(owner.key).row\(owner.r + 1).column\(owner.c + 1)")
                                 } else {
-                                    Color.clear.frame(width: 24, height: 24)
+                                    Color.clear.frame(width: samuraiCell, height: samuraiCell)
                                 }
                             }
                         }
@@ -1957,7 +2035,7 @@ public struct SamuraiSudokuGameView: View {
                 }
                 .padding(8)
             }
-            .frame(maxHeight: 340)
+            .frame(maxHeight: isRegularWidth ? 560 : 360)
             .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
             .padding(.horizontal, 8)
             .disabled(isSolved || isLost)

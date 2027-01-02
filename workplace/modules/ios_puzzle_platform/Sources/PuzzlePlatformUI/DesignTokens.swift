@@ -339,3 +339,63 @@ public struct DokusKeypadButtonStyle: ButtonStyle {
             .modifier(DokusGlassSurface(tint: resolvedTint, cornerRadius: 9, isFilled: true, isPressed: configuration.isPressed))
     }
 }
+
+/// Shared adaptive sizing helpers so small grids (2×2–5×5) look refined and balanced
+/// without ever being over-enlarged into chunky tiles on iPad or overflowing on iPhone.
+public enum PuzzleBoardSizing {
+    public static func cellSide(
+        availableWidth: CGFloat,
+        columns: Int,
+        spacing: CGFloat = 4,
+        chromeWidth: CGFloat = 0,
+        maxBoardSide: CGFloat,
+        minCell: CGFloat = 44,
+        maxCell: CGFloat = 88
+    ) -> CGFloat {
+        let cols = max(1, columns)
+        let usable = min(maxBoardSide, max(0, availableWidth - chromeWidth))
+        let totalSpacing = spacing * CGFloat(max(0, cols - 1))
+        let raw = (usable - totalSpacing) / CGFloat(cols)
+        return min(maxCell, max(minCell, raw.rounded(.down)))
+    }
+
+    public static func gridUnit(
+        availableWidth: CGFloat,
+        segments: Int,
+        gutter: CGFloat,
+        chromeWidth: CGFloat = 0,
+        maxBoardSide: CGFloat,
+        minUnit: CGFloat = 44,
+        maxUnit: CGFloat = 98
+    ) -> CGFloat {
+        let count = max(1, segments)
+        let usable = min(maxBoardSide, max(0, availableWidth - chromeWidth))
+        let raw = (usable - CGFloat(count + 1) * gutter) / CGFloat(count)
+        return min(maxUnit, max(minUnit, raw.rounded(.down)))
+    }
+}
+
+public struct PuzzleWidthReader: ViewModifier {
+    @Binding var width: CGFloat
+
+    public func body(content: Content) -> some View {
+        content
+            .background(
+                GeometryReader { proxy in
+                    Color.clear
+                        .onAppear {
+                            if proxy.size.width > 0 { width = proxy.size.width }
+                        }
+                        .onChange(of: proxy.size.width) { _, newWidth in
+                            if newWidth > 0 { width = newWidth }
+                        }
+                }
+            )
+    }
+}
+
+public extension View {
+    func trackAvailableWidth(_ width: Binding<CGFloat>) -> some View {
+        modifier(PuzzleWidthReader(width: width))
+    }
+}

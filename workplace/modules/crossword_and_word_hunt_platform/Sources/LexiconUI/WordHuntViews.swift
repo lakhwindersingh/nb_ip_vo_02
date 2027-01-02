@@ -54,6 +54,7 @@ public struct WordHuntSuiteGameView: View {
     @State private var advanceTask: Task<Void, Never>?
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("lexicon_theme") private var themeRaw = LexiconBoardTheme.editorialIvory.rawValue
     @AppStorage("lexicon_large_print") private var largePrint = false
@@ -305,7 +306,7 @@ public struct WordHuntSuiteGameView: View {
                             } label: {
                                 Text(themeWeave.grid[r][c])
                                     .font(.title2.bold())
-                                    .frame(maxWidth: 64, minHeight: 54)
+                                    .frame(maxWidth: horizontalSizeClass == .regular ? 74 : 62, minHeight: horizontalSizeClass == .regular ? 66 : 58)
                                     .background(RoundedRectangle(cornerRadius: 10).fill(locked ? LexiconDesignTokens.accentEmerald.opacity(0.35) : (picked ? LexiconDesignTokens.accentGold.opacity(0.4) : Color.secondary.opacity(0.14))))
                                     .contentShape(Rectangle())
                             }
@@ -361,7 +362,7 @@ public struct WordHuntSuiteGameView: View {
                             } label: {
                                 Text(rush.grid[r][c])
                                     .font(.title2.bold())
-                                    .frame(maxWidth: 64, minHeight: 54)
+                                    .frame(maxWidth: horizontalSizeClass == .regular ? 74 : 62, minHeight: horizontalSizeClass == .regular ? 66 : 58)
                                     .background(RoundedRectangle(cornerRadius: 10).fill(picked ? LexiconDesignTokens.accentGold.opacity(0.45) : Color.secondary.opacity(0.14)))
                                     .contentShape(Rectangle())
                             }
@@ -399,10 +400,11 @@ public struct WordHuntSuiteGameView: View {
                 .font(.title2.bold().monospaced())
                 .frame(minHeight: 36)
 
+            let wheelSide: CGFloat = horizontalSizeClass == .regular ? 290 : 260
             ZStack {
                 #if canImport(UIKit)
                 if UIImage(named: "LexBoard_WheelRing") != nil {
-                    Image("LexBoard_WheelRing").resizable().scaledToFit().frame(width: 260, height: 260)
+                    Image("LexBoard_WheelRing").resizable().scaledToFit().frame(width: wheelSide, height: wheelSide)
                 }
                 #endif
                 Button {
@@ -410,7 +412,7 @@ public struct WordHuntSuiteGameView: View {
                 } label: {
                     Text(wheel.centerLetter)
                         .font(.title.bold())
-                        .frame(width: 66, height: 66)
+                        .frame(width: wheelSide * 0.255, height: wheelSide * 0.255)
                         .background(Circle().fill(LexiconDesignTokens.accentGold))
                         .contentShape(Circle())
                         .foregroundStyle(.white)
@@ -419,13 +421,13 @@ public struct WordHuntSuiteGameView: View {
 
                 ForEach(Array(wheel.outerLetters.enumerated()), id: \.offset) { idx, letter in
                     let angle = Double(idx) * (2.0 * .pi / Double(wheel.outerLetters.count)) - .pi / 2
-                    let r: CGFloat = 92
+                    let r: CGFloat = wheelSide * 0.355
                     Button {
                         wheelDraft.append(letter)
                     } label: {
                         Text(letter)
                             .font(.title2.bold())
-                            .frame(width: 54, height: 54)
+                            .frame(width: wheelSide * 0.208, height: wheelSide * 0.208)
                             .background(Circle().fill(LexiconDesignTokens.accentBrandLight))
                             .contentShape(Circle())
                             .foregroundStyle(.white)
@@ -434,7 +436,7 @@ public struct WordHuntSuiteGameView: View {
                     .offset(x: cos(angle) * r, y: sin(angle) * r)
                 }
             }
-            .frame(height: 260)
+            .frame(height: wheelSide)
 
             HStack(spacing: 10) {
                 Button("Back") { if !wheelDraft.isEmpty { wheelDraft.removeLast() } }.buttonStyle(LexiconSecondaryButtonStyle())

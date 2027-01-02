@@ -5,15 +5,17 @@ public struct PasaCowrieCharkoniBoard: View {
     public let positions: [[Int]]
     public let safeSquares: Set<Int>
     public let title: String
+    public let expandsToSurface: Bool
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
 
-    public init(positions: [[Int]], safeSquares: Set<Int> = [], title: String) {
+    public init(positions: [[Int]], safeSquares: Set<Int> = [], title: String, expandsToSurface: Bool = false) {
         self.positions = positions
         self.safeSquares = safeSquares
         self.title = title
+        self.expandsToSurface = expandsToSurface
     }
 
     private var activeTheme: PasaCowrieBoardTheme {
@@ -75,8 +77,10 @@ public struct PasaCowrieCharkoniBoard: View {
                     gharDiamond.addLine(to: CGPoint(x: gharInset.minX, y: gharInset.midY))
                     gharDiamond.closeSubpath()
                     context.stroke(gharDiamond, with: .color(accent.opacity(highContrast ? 0.72 : 0.48)), lineWidth: highContrast ? 1.5 : 1)
-                    let outerFrame = CGRect(origin: .zero, size: canvasSize).insetBy(dx: 2, dy: 2)
-                    context.stroke(Path(roundedRect: outerFrame, cornerRadius: cell * 0.65), with: .color(line.opacity(highContrast ? 0.92 : 0.55)), lineWidth: highContrast ? 2 : 1.1)
+                    if !expandsToSurface {
+                        let outerFrame = CGRect(origin: .zero, size: canvasSize).insetBy(dx: 2, dy: 2)
+                        context.stroke(Path(roundedRect: outerFrame, cornerRadius: cell * 0.65), with: .color(line.opacity(highContrast ? 0.92 : 0.55)), lineWidth: highContrast ? 2 : 1.1)
+                    }
                     for seat in 0..<4 {
                         for square in safeSquares {
                             guard let marker = CharkoniBoardGeometry.trackCell(position: square, seat: seat) else { continue }
@@ -121,7 +125,11 @@ public struct PasaCowrieCharkoniBoard: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)
-        .vargaResponsiveBoard(maxWidth: 620, minimumWidth: 280)
+        .vargaResponsiveBoard(
+            maxWidth: expandsToSurface ? 804 : 620,
+            minimumWidth: 280,
+            availableWidthInset: expandsToSurface ? 36 : 0
+        )
         .padding(8)
         .varga3DBoard()
         .padding(.horizontal, 10)
@@ -207,7 +215,6 @@ public struct SiruKattamBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSeconds != nil,
                     frozenSeconds: frozenSeconds,
@@ -421,7 +428,6 @@ public struct PanchKoneSolitaireBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSeconds != nil,
                     frozenSeconds: frozenSeconds,
@@ -610,7 +616,6 @@ public struct ChauparTeamBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSeconds != nil,
                     frozenSeconds: frozenSeconds,

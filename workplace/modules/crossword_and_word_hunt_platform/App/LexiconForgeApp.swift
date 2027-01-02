@@ -94,8 +94,6 @@ final class LexiconAccessState: ObservableObject {
     }
 }
 
-private struct LexiconPaywallItem: Identifiable { let id = UUID(); let message: String }
-
 @main
 struct LexiconForgeApp: App {
     @StateObject private var access = LexiconAccessState()
@@ -106,11 +104,11 @@ struct LexiconForgeApp: App {
             ZStack {
                 LexiconMainTabView()
                     .environmentObject(access)
-                    .sheet(item: Binding(
-                        get: { access.paywallReason.map { LexiconPaywallItem(message: $0) } },
-                        set: { if $0 == nil { access.paywallReason = nil } }
-                    )) { item in
-                        LexiconPaywallSheet(message: item.message)
+                    .sheet(isPresented: Binding(
+                        get: { access.paywallReason != nil },
+                        set: { isPresented in if !isPresented { access.paywallReason = nil } }
+                    )) {
+                        LexiconPaywallSheet(message: access.paywallReason ?? "Upgrade to LexiconForge Pro to unlock all games.")
                             .environmentObject(access)
                     }
 

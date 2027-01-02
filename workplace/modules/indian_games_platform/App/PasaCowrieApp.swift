@@ -108,8 +108,6 @@ final class PasaCowrieAccessState: ObservableObject {
     }
 }
 
-private struct PaywallItem: Identifiable { let id = UUID(); let message: String }
-
 @main
 struct PasaCowrieApp: App {
     @StateObject private var access = PasaCowrieAccessState()
@@ -120,11 +118,11 @@ struct PasaCowrieApp: App {
             ZStack {
                 PasaCowrieMainTabView()
                     .environmentObject(access)
-                    .sheet(item: Binding(
-                        get: { access.paywallReason.map { PaywallItem(message: $0) } },
-                        set: { if $0 == nil { access.paywallReason = nil } }
-                    )) { item in
-                        PasaCowriePaywallSheet(message: item.message)
+                    .sheet(isPresented: Binding(
+                        get: { access.paywallReason != nil },
+                        set: { isPresented in if !isPresented { access.paywallReason = nil } }
+                    )) {
+                        PasaCowriePaywallSheet(message: access.paywallReason ?? "Upgrade to PasaCowrie Pro to unlock all games.")
                             .environmentObject(access)
                     }
 
@@ -388,8 +386,12 @@ private struct PasaCowrieCatalogGameRow: View {
     let index: Int
 
     private var favoriteIDs: Set<String> { Set(favoriteIDsStorage.split(separator: ",").map(String.init)) }
+    private var stageSummary: String {
+        "\(entry.region) · Stage \(IndianGameCampaignProgress.load().currentStage(gameID: entry.id, difficulty: access.selectedDifficulty))/\(IndianGameCampaignProgress.maximumStage) · \(access.selectedDifficulty.displayName)"
+    }
 
     var body: some View {
+        let stageStatus = stageSummary
         HStack(spacing: 8) {
             Button {
                 access.launchGame(entry)
@@ -399,29 +401,33 @@ private struct PasaCowrieCatalogGameRow: View {
                         .resizable().scaledToFill().frame(width: 44, height: 44)
                         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) {
-                            Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
+                            Text(entry.name)
+                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                .lineLimit(1)
+                                .truncationMode(.tail)
                             PasaCowrieTierBadge(entry: entry)
                         }
-                        Text(entry.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                        Text("Stage \(IndianGameCampaignProgress.load().currentStage(gameID: entry.id, difficulty: access.selectedDifficulty))/\(IndianGameCampaignProgress.maximumStage) • \(access.selectedDifficulty.displayName)")
+                        Text(entry.summary)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                        Text(stageStatus)
                             .font(.caption2.weight(.semibold).monospacedDigit())
                             .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
                     }
-                    Spacer(minLength: 4)
-                    Text(entry.region)
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 7).padding(.vertical, 3)
-                        .background(PasaCowrieDesignTokens.accentGold.opacity(0.14))
-                        .foregroundStyle(PasaCowrieDesignTokens.accentGold)
-                        .clipShape(Capsule())
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Play \(entry.name), \(entry.region). \(entry.summary)")
+            .accessibilityValue(stageStatus)
             .accessibilityHint("Opens this board game.")
 
             Button {

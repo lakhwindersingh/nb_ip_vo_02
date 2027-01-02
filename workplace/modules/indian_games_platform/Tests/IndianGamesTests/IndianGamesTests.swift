@@ -61,6 +61,13 @@ import Testing
     #expect(PasaCowriePieceSizing.nodeTokenDiameter(boardSide: .nan) == 26)
 }
 
+@Test func responsiveBoardSizingReservesSurfacePaddingAndCapsExpandedBoards() {
+    #expect(PasaCowrieResponsiveBoardModifier.resolvedBoardWidth(availableWidth: 390, fallbackWidth: 360, maxWidth: 804, availableWidthInset: 36) == 354)
+    #expect(PasaCowrieResponsiveBoardModifier.resolvedBoardWidth(availableWidth: 1200, fallbackWidth: 600, maxWidth: 804, availableWidthInset: 36) == 804)
+    #expect(PasaCowrieResponsiveBoardModifier.resolvedBoardWidth(availableWidth: 320, fallbackWidth: 360, maxWidth: 804, availableWidthInset: 36) == 284)
+    #expect(PasaCowrieResponsiveBoardModifier.resolvedBoardWidth(availableWidth: .nan, fallbackWidth: 600, maxWidth: 804, availableWidthInset: 36) == 564)
+}
+
 @Test func charkoniBoardHasFourThreeByEightArmsAndUniqueTrackCells() {
     #expect(CharkoniBoardGeometry.dimension == 19)
     #expect(CharkoniBoardGeometry.cells.count == 105)

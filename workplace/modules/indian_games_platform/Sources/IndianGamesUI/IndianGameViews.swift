@@ -25,8 +25,8 @@ public struct PasaCowrieGameHostView: View {
         GeometryReader { proxy in
             let campaignComplete = campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
             let stageLabel = campaignComplete
-                ? "Campaign complete · Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
-                : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
+                ? "Complete · \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
+                : "Stage \(campaignStage)/\(IndianGameCampaignProgress.maximumStage)"
             let accessibilityStageLabel = campaignComplete
                 ? "Campaign complete, stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
                 : "Stage \(campaignStage) of \(IndianGameCampaignProgress.maximumStage)"
@@ -195,7 +195,6 @@ public struct GraphWarBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSecs != nil,
                     frozenSeconds: frozenSecs,
@@ -617,7 +616,6 @@ public struct ChaturangaBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSecs != nil,
                     frozenSeconds: frozenSecs,
@@ -1078,7 +1076,6 @@ public struct CowrieRaceBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSecs != nil,
                     frozenSeconds: frozenSecs,
@@ -1386,7 +1383,8 @@ public struct CowrieRaceBoardView: View {
         PasaCowrieCharkoniBoard(
             positions: [playerPositions, [], aiPositions, []],
             safeSquares: spec.safeSquares,
-            title: "\(entry.name) four-arm Charkoni board. Your furthest pawn is at square \(playerPos) of \(spec.trackLength); the opponent's furthest pawn is at square \(aiPos). Last throw: \(lastRoll)."
+            title: "\(entry.name) four-arm Charkoni board. Your furthest pawn is at square \(playerPos) of \(spec.trackLength); the opponent's furthest pawn is at square \(aiPos). Last throw: \(lastRoll).",
+            expandsToSurface: entry.id == "pachisi"
         )
     }
 
@@ -1630,7 +1628,6 @@ public struct MancalaCarromBoardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSecs != nil,
                     frozenSeconds: frozenSecs,
@@ -2052,7 +2049,6 @@ public struct AshtapadaSpiralBoardView: View {
         ScrollView {
             VStack(spacing: 8) {
                 PasaCowrieGameplayHeader(
-                    title: entry.name,
                     startDate: startDate,
                     isPaused: frozenSecs != nil,
                     frozenSeconds: frozenSecs,

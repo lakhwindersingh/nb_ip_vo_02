@@ -74,11 +74,6 @@ final class KnotasAccessState: ObservableObject {
     }
 }
 
-private struct PaywallItem: Identifiable {
-    let id = UUID()
-    let message: String
-}
-
 @main
 struct KnotasApp: App {
     @StateObject private var access = KnotasAccessState()
@@ -89,11 +84,11 @@ struct KnotasApp: App {
             ZStack {
                 KnotasMainTabView()
                     .environmentObject(access)
-                    .sheet(item: Binding(
-                        get: { access.paywallReason.map { PaywallItem(message: $0) } },
-                        set: { if $0 == nil { access.paywallReason = nil } }
-                    )) { item in
-                        KnotasPaywallSheet(message: item.message)
+                    .sheet(isPresented: Binding(
+                        get: { access.paywallReason != nil },
+                        set: { isPresented in if !isPresented { access.paywallReason = nil } }
+                    )) {
+                        KnotasPaywallSheet(message: access.paywallReason ?? "Upgrade to Knotas Pro to unlock all puzzles.")
                             .environmentObject(access)
                     }
 

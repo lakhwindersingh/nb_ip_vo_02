@@ -88,8 +88,6 @@ final class MazeShiftAccessState: ObservableObject {
     }
 }
 
-private struct MazePaywallItem: Identifiable { let id = UUID(); let message: String }
-
 @main
 struct MazeShiftApp: App {
     @StateObject private var access = MazeShiftAccessState()
@@ -100,11 +98,11 @@ struct MazeShiftApp: App {
             ZStack {
                 MazeShiftMainTabView()
                     .environmentObject(access)
-                    .sheet(item: Binding(
-                        get: { access.paywallReason.map { MazePaywallItem(message: $0) } },
-                        set: { if $0 == nil { access.paywallReason = nil } }
-                    )) { item in
-                        MazeShiftPaywallSheet(message: item.message)
+                    .sheet(isPresented: Binding(
+                        get: { access.paywallReason != nil },
+                        set: { isPresented in if !isPresented { access.paywallReason = nil } }
+                    )) {
+                        MazeShiftPaywallSheet(message: access.paywallReason ?? "Upgrade to MazeShift Pro to unlock all games.")
                             .environmentObject(access)
                     }
 

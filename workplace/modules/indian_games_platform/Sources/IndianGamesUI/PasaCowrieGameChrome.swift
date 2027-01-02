@@ -40,7 +40,6 @@ public enum PasaCowriePieceSizing {
 }
 
 public struct PasaCowrieGameplayHeader<Details: View>: View {
-    public let title: String
     public let startDate: Date
     public let isPaused: Bool
     public let frozenSeconds: Int?
@@ -50,9 +49,9 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
     public let statusKind: PasaCowrieGameplayStatusKind
     private let details: Details
     @Environment(\.pasaCowrieCampaignHeaderContext) private var campaignContext
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(
-        title: String,
         startDate: Date,
         isPaused: Bool = false,
         frozenSeconds: Int? = nil,
@@ -62,7 +61,6 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
         statusKind: PasaCowrieGameplayStatusKind = .message,
         @ViewBuilder details: () -> Details
     ) {
-        self.title = title
         self.startDate = startDate
         self.isPaused = isPaused
         self.frozenSeconds = frozenSeconds
@@ -74,15 +72,35 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            HStack(spacing: 8) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 7) {
+                if let campaignContext {
+                    Menu {
+                        Picker("Difficulty", selection: campaignContext.level) {
+                            ForEach(DifficultyLevel.allCases) { level in
+                                Text(level.displayName).tag(level)
+                            }
+                        }
+                    } label: {
+                        Label(campaignContext.level.wrappedValue.displayName, systemImage: "slider.horizontal.3")
+                            .font(.caption.weight(.semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                            .padding(.horizontal, 8)
+                            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+                            .background(campaignAccent.opacity(0.10), in: Capsule())
+                    }
+                    .accessibilityLabel("Difficulty level, \(campaignContext.level.wrappedValue.displayName)")
 
-                Spacer(minLength: 4)
+                    Text(campaignContext.stageLabel)
+                        .font(.caption2.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .accessibilityLabel(campaignContext.accessibilityStageLabel)
+                }
+
+                Spacer(minLength: 2)
 
                 if let mistakes {
                     HStack(spacing: 4) {
@@ -103,28 +121,6 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
                 timer
             }
 
-            if let campaignContext {
-                HStack(spacing: 8) {
-                    Picker("Difficulty", selection: campaignContext.level) {
-                        ForEach(DifficultyLevel.allCases) { level in
-                            Text(level.displayName).tag(level)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-                    .accessibilityLabel("Difficulty")
-                    .accessibilityValue(campaignContext.level.wrappedValue.displayName)
-
-                    Spacer(minLength: 4)
-
-                    Text(campaignContext.stageLabel)
-                        .font(.caption.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.trailing)
-                        .accessibilityLabel(campaignContext.accessibilityStageLabel)
-                }
-            }
-
             details
 
             HStack(alignment: .top, spacing: 7) {
@@ -142,7 +138,7 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
             .accessibilityValue(status)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
+        .padding(8)
         .varga3DBoard(cornerRadius: 14)
         .padding(.horizontal, 10)
         .vargaBoardWidth(maxWidth: 840)
@@ -165,6 +161,10 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
 
     private static func format(_ seconds: Int) -> String {
         String(format: "%02d:%02d", seconds / 60, seconds % 60)
+    }
+
+    private var campaignAccent: Color {
+        colorScheme == .dark ? PasaCowrieDesignTokens.accentBrandDark : PasaCowrieDesignTokens.accentBrandLight
     }
 }
 
@@ -384,11 +384,13 @@ public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
     public let maxWidth: CGFloat
     public let aspectRatio: CGFloat
     public let minimumWidth: CGFloat
+    public let availableWidthInset: CGFloat
 
-    public init(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1, minimumWidth: CGFloat = 0) {
+    public init(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1, minimumWidth: CGFloat = 0, availableWidthInset: CGFloat = 0) {
         self.maxWidth = maxWidth
         self.aspectRatio = aspectRatio.isFinite && aspectRatio > 0 ? aspectRatio : 1
         self.minimumWidth = min(maxWidth, max(0, minimumWidth))
+        self.availableWidthInset = availableWidthInset.isFinite ? max(0, availableWidthInset) : 0
     }
 
     public func body(content: Content) -> some View {
@@ -397,18 +399,31 @@ public struct PasaCowrieResponsiveBoardModifier: ViewModifier {
 #else
         let fallbackWidth = minimumWidth > 0 ? minimumWidth : 360
 #endif
-        let boardWidth = availableBoardWidth > 0 ? min(maxWidth, availableBoardWidth) : min(maxWidth, fallbackWidth)
+        let boardWidth = Self.resolvedBoardWidth(
+            availableWidth: availableBoardWidth,
+            fallbackWidth: fallbackWidth,
+            maxWidth: maxWidth,
+            availableWidthInset: availableWidthInset
+        )
         content
             .aspectRatio(aspectRatio, contentMode: .fit)
             .frame(width: boardWidth)
             .environment(\.pasaCowrieAvailableBoardWidth, boardWidth)
             .frame(maxWidth: .infinity)
     }
+
+    nonisolated static func resolvedBoardWidth(availableWidth: CGFloat, fallbackWidth: CGFloat, maxWidth: CGFloat, availableWidthInset: CGFloat) -> CGFloat {
+        let width = availableWidth.isFinite && availableWidth > 0 ? availableWidth : fallbackWidth
+        let safeWidth = width.isFinite ? max(0, width) : 0
+        let safeMaximum = maxWidth.isFinite ? max(0, maxWidth) : 0
+        let safeInset = availableWidthInset.isFinite ? max(0, availableWidthInset) : 0
+        return min(safeMaximum, max(0, safeWidth - safeInset))
+    }
 }
 
 public extension View {
-    func vargaResponsiveBoard(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1, minimumWidth: CGFloat = 0) -> some View {
-        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth, aspectRatio: aspectRatio, minimumWidth: minimumWidth))
+    func vargaResponsiveBoard(maxWidth: CGFloat = 640, aspectRatio: CGFloat = 1, minimumWidth: CGFloat = 0, availableWidthInset: CGFloat = 0) -> some View {
+        modifier(PasaCowrieResponsiveBoardModifier(maxWidth: maxWidth, aspectRatio: aspectRatio, minimumWidth: minimumWidth, availableWidthInset: availableWidthInset))
     }
 
     func vargaBoardWidth(maxWidth: CGFloat = 640) -> some View {

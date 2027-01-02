@@ -426,3 +426,24 @@ Every PasaCowrie game presents difficulty/stage, elapsed time and counters, game
 - Move the host-owned difficulty and campaign-stage controls into the shared in-game HUD without changing campaign progression or game-reset behavior.
 - Combine each game's timer/counters, game-specific stats, and live/win/loss message into one appearance-aware panel; keep legal actions in their existing action area.
 - Preserve accessibility labels, dynamic stats, enabled/disabled actions, responsive compact/regular layouts, and existing rules; run Indian-games tests and an iOS Simulator build.
+
+### ✓ Step 48: Compact PasaCowrie difficulty selection
+PasaCowrie’s campaign selector matches Udokus’ compact menu treatment and the shared gameplay panel no longer repeats the navigation title.
+
+- Present the selected difficulty in a capsule menu with a sliders icon, using PasaCowrie’s own appearance-aware design tokens.
+- Keep difficulty, campaign stage, timer, and mistake count in a compact control row; preserve game-specific details, status, and accessibility information.
+- Run Indian-games package tests and build PasaCowrie for iOS Simulator.
+
+### ✓ Step 49: Expand Pachisi board within its surface
+Pachisi’s Charkoni board uses more of its themed board surface without the redundant outer grid border.
+
+- Remove the extra perimeter stroke from Pachisi’s playable grid and retain its cell markings, center ghar, and safe-square indicators.
+- Expand the square board to the available themed surface with modest, consistent padding; preserve geometry, pieces, and interactions.
+- Run Indian-games package tests and build PasaCowrie for iOS Simulator.
+
+### ✓ Step 50: Make the PasaCowrie main list succinct
+PasaCowrie’s main game list presents titles and supporting details compactly without awkward wrapping.
+
+- Adjust the main-list row hierarchy, text limits, and available width so game names and concise supporting copy remain readable on iPhone and iPad.
+- Preserve catalog artwork, navigation, accessibility labels, and Dynamic Type behavior.
+- Run Indian-games package tests and build PasaCowrie for iOS Simulator.

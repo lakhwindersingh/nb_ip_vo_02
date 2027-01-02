@@ -105,11 +105,11 @@ struct PuzzlePlatformApp: App {
             ZStack {
                 MainTabView()
                     .environmentObject(access)
-                    .sheet(item: Binding(
-                        get: { access.paywallReason.map { PaywallItem(message: $0) } },
-                        set: { if $0 == nil { access.paywallReason = nil } }
-                    )) { item in
-                        TierPaywallSheet(message: item.message)
+                    .sheet(isPresented: Binding(
+                        get: { access.paywallReason != nil },
+                        set: { isPresented in if !isPresented { access.paywallReason = nil } }
+                    )) {
+                        TierPaywallSheet(message: access.paywallReason ?? "Upgrade to Udokus Pro to unlock all games.")
                             .environmentObject(access)
                     }
 
@@ -172,11 +172,6 @@ struct DokusSplashView: View {
             }
         }
     }
-}
-
-private struct PaywallItem: Identifiable {
-    let id = UUID()
-    let message: String
 }
 
 struct TierPaywallSheet: View {

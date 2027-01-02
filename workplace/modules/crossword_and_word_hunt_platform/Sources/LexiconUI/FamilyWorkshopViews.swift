@@ -123,11 +123,11 @@ public struct FamilyWorkshopSuiteGameView: View {
         }
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
         #if canImport(UIKit)
-        .sheet(item: Binding(
-            get: { lookupTerm.map { FamilyWordLookupItem(term: $0) } },
-            set: { if $0 == nil { lookupTerm = nil } }
-        )) { item in
-            LexiconAppleDictionarySheet(term: item.term)
+        .sheet(isPresented: Binding(
+            get: { lookupTerm != nil },
+            set: { isPresented in if !isPresented { lookupTerm = nil } }
+        )) {
+            LexiconAppleDictionarySheet(term: lookupTerm ?? "")
         }
         #endif
     }
@@ -779,9 +779,4 @@ public struct FamilyWorkshopSuiteGameView: View {
         default: rebus = PictureRebusState.make(stage: s, difficulty: difficulty, topic: topic, maxStages: entry.maxStages)
         }
     }
-}
-
-private struct FamilyWordLookupItem: Identifiable {
-    let id = UUID()
-    let term: String
 }

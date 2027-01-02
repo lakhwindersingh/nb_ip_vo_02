@@ -76,5 +76,135 @@
     "seed": 4100291006,
     "prompt": "Single crisp 45-degree isometric studio icon illustration, centered at 62% frame size, showing a classic geometric square dissection Tangram puzzle with seven precision beveled polygon plates in brushed solar gold (#D97706), anodized Prussian sapphire (#0F4C81), frosted glass, and ivory ceramic gently separated into an exploded square. Clean dark obsidian (#0B0E14) background, soft rim lighting, no text.",
     "sha256": "e07fc66c5154c21562ca42595c25010674d21d6037928169ce73b765743947a8"
+  },
+  {
+    "asset": "Game_tetromino_4x4",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "e7e0c9e7-d784-49c7-9064-d6aad9b69fd4",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200101,
+    "prompt": "Crisp 45-degree isometric 4x4 grid tray tightly packed with four chunky beveled tetromino blocks (square, L, I) in anodized Prussian sapphire (#0F4C81), brushed solar gold (#D97706), and frosted glass on matte deep obsidian (#0B0E14), studio rim light, no text.",
+    "sha256": "422576915cd802953193ac844d2351f00f01625341d3257e79acd93ab31578d0"
+  },
+  {
+    "asset": "Game_pentomino_6x10",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "28325129-572e-43ae-b191-de8be4d560f0",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200102,
+    "prompt": "Crisp 45-degree isometric rectangular 6x10 puzzle tray filled with interlocking flat beveled pentomino tiles in Prussian sapphire (#0F4C81), warm solar gold (#D97706), teal slate, and frosted glass on matte deep obsidian (#0B0E14), studio lighting, no text.",
+    "sha256": "3585be72c7b4810dadfe812a540ac3978380c8e1dbc1b33364dfc0f0f7517d37"
+  },
+  {
+    "asset": "Game_pentomino_8x8_dudeney",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "304ac5e5-8776-456f-b6f6-38113439c2c0",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200103,
+    "prompt": "Crisp 45-degree isometric 8x8 dark slate checkerboard frame packed with beveled sapphire (#0F4C81) and gold (#D97706) pentomino tiles leaving an empty recessed 2x2 center square hole, matte deep obsidian (#0B0E14) background, no text.",
+    "sha256": "9efea6bdf4373ac0a6c8c809bac445b7a5da96284bd3a1571030a8f2a47b0adc"
+  },
+  {
+    "asset": "Game_polyomino_orders_1_5",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "bbc22f09-8aab-415f-87c4-b735754a717a",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200104,
+    "prompt": "Crisp 45-degree isometric square mosaic tray combining tiny monomino, domino, tromino, tetromino, and pentomino tiles in sapphire blue (#0F4C81), brushed brass gold (#D97706), and frosted crystal with one empty corner well on deep obsidian (#0B0E14), no text.",
+    "sha256": "26eecb422308eeba1502e769ad729b7755bc82886d610176d4c3b1e784b5c546"
+  },
+  {
+    "asset": "Game_hexomino_6x6",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "c888132a-3ce2-45d1-93c5-919395a10f5a",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200105,
+    "prompt": "Crisp 45-degree isometric symmetrical 6x6 polygon tray built from six interlocking 6-square beveled hexomino plates in anodized sapphire (#0F4C81), solar gold (#D97706), and smoked frosted glass on deep obsidian (#0B0E14), no text.",
+    "sha256": "c0c7852fc3bc46ff1be7fd1a7cb90b332fa552601be34e90d1af734a86abcd80"
+  },
+  {
+    "asset": "Game_slothouber_graatsma_3x3x3",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "fa1b6830-8f17-400c-bc87-613a88fcd7fb",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200106,
+    "prompt": "Crisp 45-degree isometric 3x3x3 cube puzzle composed of six precision-machined 1x2x2 anodized Prussian sapphire (#0F4C81) slabs and three glowing brushed solar gold (#D97706) 1x1x1 unit cubes staggered on deep obsidian (#0B0E14), no text.",
+    "sha256": "11ebff823ee87f5bc3d499275699549126a2914b828af625ed66e4b0b953d6be"
+  },
+  {
+    "asset": "Game_conway_cube_4x4x4",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "c539606c-3402-4e84-a912-1caf3b3eb4e3",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200107,
+    "prompt": "Crisp 45-degree isometric 4x4x4 architectural cube puzzle made of long staggered perpendicular rectangular cuboid bars in brushed brass gold (#D97706), Prussian sapphire (#0F4C81), and translucent frosted glass on deep obsidian (#0B0E14), no text.",
+    "sha256": "3c164f1acf5d7306f9d036117691b9374b08acf20906c35c23f02419d85c7235"
+  },
+  {
+    "asset": "Game_tangram_4x4",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "183570b0-4342-4f88-9949-7ee4ad331452",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200108,
+    "prompt": "Crisp 45-degree isometric classic seven-piece Tangram square puzzle crafted from flat beveled triangular, square, and parallelogram plates in brushed solar gold (#D97706), Prussian sapphire (#0F4C81), and ivory enamel on deep obsidian (#0B0E14), no text.",
+    "sha256": "2640ab02aefb810a7c01c725362cf2c0997f43ebc73d78a59c676273522d7208"
+  },
+  {
+    "asset": "Game_stomachion_12x12",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "276f966c-bd97-4a61-99e6-1868d5d63a41",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200109,
+    "prompt": "Crisp 45-degree isometric ancient Archimedes Stomachion fourteen-piece geometric square dissection in warm antique solar gold (#D97706), Prussian sapphire (#0F4C81), and frosted glass shards cleanly fitted inside a dark obsidian (#0B0E14) frame, no text.",
+    "sha256": "51967cd037fc67172386e3f64a38aea33c33e170ec4319a58e0bad038cb06b7b"
+  },
+  {
+    "asset": "Game_greek_cross_square_10x10",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "44f1aee5-a1dd-4e1e-9b5f-41715113167f",
+    "size": [
+      512,
+      512
+    ],
+    "seed": 4200110,
+    "prompt": "Crisp 45-degree isometric four-piece rotational pinwheel dissection transforming a symmetrical Greek cross into a solid square, four identical beveled quadrilateral plates in alternating Prussian sapphire (#0F4C81) and solar gold (#D97706) on deep obsidian (#0B0E14), no text.",
+    "sha256": "b76fa34b536a72a006f665175a82359be2d87463b4891da3eec8d64dc5804b59"
   }
 ]

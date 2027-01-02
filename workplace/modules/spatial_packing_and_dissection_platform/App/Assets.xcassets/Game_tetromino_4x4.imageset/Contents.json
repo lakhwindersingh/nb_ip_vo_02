@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "Game_tetromino_4x4.png",
+      "idiom": "universal",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

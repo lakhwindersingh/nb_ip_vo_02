@@ -1,34 +1,37 @@
+import PuzzlePlatformUI
 import SpatialPackingKit
 import SwiftUI
 
-/// Neutron Binary look-and-feel tokens matching Knotas, MazeShift, Ganjifa, LexiconForge, and Udokus.
+/// Neutron Binary design tokens reconciled identically with Knotas, Udokus, Ganjifa, LexiconForge, and PasaCowrie.
 public enum SpatialDesignTokens {
     public static let minTapTarget: CGFloat = 48
     public static let cardCornerRadius: CGFloat = 14
-    public static let compactBoardMaxSide: CGFloat = 340
-    public static let regularBoardMaxSide: CGFloat = 460
-    public static let compact3DViewportHeight: CGFloat = 160
-    public static let regular3DViewportHeight: CGFloat = 220
-    public static let gameTitleFont = Font.headline.weight(.bold)
-    public static let surfacePrimaryLight = Color(red: 0.976, green: 0.969, blue: 0.949) // LexiconForge editorial ivory
-    public static let surfacePrimaryDark = Color(red: 0.055, green: 0.067, blue: 0.090)  // LexiconForge midnight ink
+    public static let surfacePrimaryLight = Color(red: 0.969, green: 0.961, blue: 0.941) // #F7F5F0 Alabaster Vellum
+    public static let surfacePrimaryDark = Color(red: 0.043, green: 0.055, blue: 0.078)  // #0B0E14 Deep Obsidian
     public static let surfaceElevatedDark = Color(red: 0.082, green: 0.102, blue: 0.141) // #151A24 Graphite Slate
-    public static let accentBrandLight = Color(red: 0.078, green: 0.282, blue: 0.510)    // LexiconForge sapphire
+    public static let accentBrandLight = Color(red: 0.059, green: 0.298, blue: 0.506)    // #0F4C81 Prussian Sapphire
     public static let accentBrandDark = Color(red: 0.220, green: 0.741, blue: 0.973)     // #38BDF8 Sky Sapphire
-    public static let accentGold = Color(red: 0.722, green: 0.392, blue: 0.020)          // LexiconForge editorial gold
-    public static let accentGoldBright = Color(red: 0.957, green: 0.690, blue: 0.118)   // LexiconForge dark-mode gold
+    public static let accentGold = Color(red: 0.851, green: 0.467, blue: 0.024)          // #D97706 Solar Gold
+    public static let accentGoldBright = Color(red: 0.984, green: 0.749, blue: 0.141)    // #FBBF24 Bright Gold
+    public static let compactBoardMaxSide: CGFloat = 360
+    public static let regularBoardMaxSide: CGFloat = 540
+    public static let gameTitleFont: Font = .system(.title3, design: .rounded).weight(.bold)
+
+    public static func readableBrand(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? accentBrandDark : accentBrandLight
+    }
 
     /// 9-way high-contrast distinct tile palette for multi-piece packing & dissections.
     public static let piecePalette: [Color] = [
-        Color(red: 0.059, green: 0.298, blue: 0.506), // Prussian Sapphire
-        Color(red: 0.851, green: 0.467, blue: 0.024), // Solar Gold
-        Color(red: 0.055, green: 0.565, blue: 0.510), // Teal Jade
-        Color(red: 0.745, green: 0.180, blue: 0.298), // Crimson Ruby
-        Color(red: 0.310, green: 0.275, blue: 0.790), // Indigo
-        Color(red: 0.145, green: 0.525, blue: 0.235), // Forest Emerald
-        Color(red: 0.678, green: 0.345, blue: 0.060), // Burnished Bronze
-        Color(red: 0.125, green: 0.545, blue: 0.785), // Cerulean
-        Color(red: 0.510, green: 0.215, blue: 0.565), // Amethyst
+        Color(red: 0.059, green: 0.298, blue: 0.506),
+        Color(red: 0.851, green: 0.467, blue: 0.024),
+        Color(red: 0.055, green: 0.565, blue: 0.510),
+        Color(red: 0.745, green: 0.180, blue: 0.298),
+        Color(red: 0.310, green: 0.275, blue: 0.790),
+        Color(red: 0.145, green: 0.525, blue: 0.235),
+        Color(red: 0.678, green: 0.345, blue: 0.060),
+        Color(red: 0.125, green: 0.545, blue: 0.785),
+        Color(red: 0.510, green: 0.215, blue: 0.565),
     ]
 
     public static func color(for pieceID: String) -> Color {
@@ -40,6 +43,24 @@ public enum SpatialDesignTokens {
         return piecePalette[Int(hash % UInt64(piecePalette.count))]
     }
 
+    public static func thumbnailName(for puzzleID: String, fallbackAsset: String) -> String {
+        switch puzzleID {
+        case "tetromino_4x4": "Game_tetromino_4x4"
+        case "pentomino_6x10", "pentomino_5x12", "pentomino_4x15", "pentomino_5x6",
+             "pentomino_4x5", "pentomino_3x5", "pentomino_onesided_4x5", "pentomino_onesided_9x10":
+            "Game_pentomino_6x10"
+        case "pentomino_8x8_dudeney": "Game_pentomino_8x8_dudeney"
+        case "polyomino_orders_1_5", "polyomino_orders_1_4": "Game_polyomino_orders_1_5"
+        case "hexomino_6x6": "Game_hexomino_6x6"
+        case "slothouber_graatsma_3x3x3": "Game_slothouber_graatsma_3x3x3"
+        case "conway_cube_4x4x4", "pentacube_box_5x4x3", "pentacube_box_6x5x2": "Game_conway_cube_4x4x4"
+        case "tangram_4x4": "Game_tangram_4x4"
+        case "stomachion_12x12": "Game_stomachion_12x12"
+        case "greek_cross_square_10x10", "four_piece_square_8x8": "Game_greek_cross_square_10x10"
+        default: fallbackAsset
+        }
+    }
+
     public static func edgeColor(for edge: MacMahonEdgeColor) -> Color {
         switch edge {
         case .red: Color(red: 0.780, green: 0.160, blue: 0.220)
@@ -49,7 +70,6 @@ public enum SpatialDesignTokens {
         }
     }
 
-    /// Mandatory non-color symbol encoding for MacMahon edges (accessibility & AAA mode).
     public static func edgeSymbol(for edge: MacMahonEdgeColor) -> String {
         switch edge {
         case .red: "circle.fill"
@@ -67,13 +87,21 @@ public enum SpatialDesignTokens {
         case .green: "Jade Square"
         }
     }
+}
 
-    public static func readableGold(for colorScheme: ColorScheme) -> Color {
-        colorScheme == .dark ? accentGoldBright : accentGold
-    }
+public struct SpatialAssetThemeModifier: ViewModifier {
+    @AppStorage("dokus_board_theme") private var themeRaw: String = "Marble"
+    public init() {}
 
-    public static func readableBrand(for colorScheme: ColorScheme) -> Color {
-        colorScheme == .dark ? accentBrandDark : accentBrandLight
+    public func body(content: Content) -> some View {
+        switch themeRaw {
+        case "Sandalwood":
+            content.hueRotation(.degrees(-14)).saturation(0.92).colorMultiply(Color(red: 1.0, green: 0.93, blue: 0.84))
+        case "Jade":
+            content.hueRotation(.degrees(95)).saturation(1.08).contrast(1.06)
+        default:
+            content
+        }
     }
 }
 
@@ -94,21 +122,53 @@ public struct SpatialGlassSurface: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         let highContrast = accessibilityContrast == .increased
-        let fill = tint.opacity(isFilled ? (isPressed ? 0.82 : 0.96) : (isPressed ? 0.20 : 0.12))
         content
-            .background(shape.fill(fill))
+            .background {
+                ZStack {
+                    shape.fill(.ultraThinMaterial)
+                    shape.fill(
+                        LinearGradient(
+                            colors: isFilled
+                                ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)]
+                                : [
+                                    tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)),
+                                    tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06)),
+                                ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing,
+                        ),
+                    )
+                    shape.fill(
+                        LinearGradient(
+                            colors: [Color.white.opacity(isFilled ? 0.36 : 0.46), Color.white.opacity(0.06), Color.clear, Color.white.opacity(0.10)],
+                            startPoint: .top,
+                            endPoint: .bottom,
+                        ),
+                    )
+                }
+            }
             .overlay {
-                shape.strokeBorder(
-                    tint.opacity(highContrast ? 0.95 : (isFilled ? 0.72 : 0.55)),
-                    lineWidth: highContrast ? 1.8 : 1.2,
-                )
+                ZStack {
+                    shape.strokeBorder(
+                        LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom),
+                        lineWidth: highContrast ? 2 : 1.5,
+                    )
+                    shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 1.8 : 1)
+                }
                 .allowsHitTesting(false)
             }
             .clipShape(shape)
-            .contentShape(shape)
-            .shadow(color: Color.black.opacity(isPressed ? 0.03 : 0.06), radius: isPressed ? 1 : 3, x: 0, y: isPressed ? 1 : 2)
-            .scaleEffect(isPressed ? 0.98 : 1.0)
-            .animation(.easeOut(duration: 0.12), value: isPressed)
+            .background(
+                shape
+                    .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
+                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1).allowsHitTesting(false))
+                    .offset(y: isPressed ? 1 : 3.5),
+            )
+            .offset(y: isPressed ? 2.5 : 0)
+            .padding(.bottom, 3.5)
+            .shadow(color: isFilled ? tint.opacity(0.28) : Color.black.opacity(0.12), radius: isPressed ? 2 : 6, x: 0, y: isPressed ? 1 : 4)
+            .scaleEffect(isPressed ? 0.97 : 1.0)
+            .animation(.spring(response: 0.20, dampingFraction: 0.76), value: isPressed)
     }
 }
 
@@ -118,24 +178,21 @@ public struct SpatialPrimaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.bold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.85)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
+            .font(.footnote.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
             .frame(minWidth: SpatialDesignTokens.minTapTarget, minHeight: SpatialDesignTokens.minTapTarget)
             .foregroundStyle(.white)
-            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 12, isFilled: true, isPressed: configuration.isPressed))
+            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 10, isFilled: true, isPressed: configuration.isPressed))
     }
 }
 
 public struct SpatialSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
     public var tint: Color
     public var isActive: Bool
-
-    private var activeForeground: Color {
-        tint == SpatialDesignTokens.accentGold || tint == SpatialDesignTokens.accentGoldBright ? .black : .white
-    }
 
     public init(tint: Color = SpatialDesignTokens.accentBrandLight, isActive: Bool = false) {
         self.tint = tint
@@ -144,122 +201,73 @@ public struct SpatialSecondaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .font(.caption.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
             .frame(minWidth: SpatialDesignTokens.minTapTarget, minHeight: SpatialDesignTokens.minTapTarget)
-            .foregroundStyle(isActive ? activeForeground : Color.primary)
-            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 12, isFilled: isActive, isPressed: configuration.isPressed))
+            .foregroundStyle(isActive ? Color.white : (colorScheme == .dark ? Color.white : Color.primary))
+            .modifier(SpatialGlassSurface(tint: tint, cornerRadius: 9, isFilled: isActive, isPressed: configuration.isPressed))
     }
 }
 
-/// Restrained, appearance-aware editorial card surface used across the spatial app.
-public struct SpatialEditorialCardChrome: ViewModifier {
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.colorSchemeContrast) private var accessibilityContrast
-
-    public init() {}
-
-    public func body(content: Content) -> some View {
-        let isDark = colorScheme == .dark
-        let highContrast = accessibilityContrast == .increased
-        let shape = RoundedRectangle(cornerRadius: SpatialDesignTokens.cardCornerRadius, style: .continuous)
-
-        content
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(shape.fill(Color.secondary.opacity(isDark ? 0.16 : 0.08)))
-            .overlay {
-                shape.strokeBorder(
-                    Color.primary.opacity(highContrast ? 0.42 : 0.08),
-                    lineWidth: highContrast ? 1.8 : 1,
-                )
-                .allowsHitTesting(false)
-            }
-            .clipShape(shape)
-            .contentShape(shape)
-    }
-}
-
-@available(*, deprecated, message: "Use SpatialEditorialCardChrome.")
+/// Exact match to KnotasStripedCardChrome: frosted .ultraThinMaterial glass with alternating White / Platinum stripes.
 public struct SpatialStripedCardChrome: ViewModifier {
     public let index: Int
-
     public init(index: Int) { self.index = index }
 
-    public func body(content: Content) -> some View {
-        content.modifier(SpatialEditorialCardChrome())
-    }
-}
-
-/// Flat, theme-aware board surface that preserves the user's existing board theme.
-public struct SpatialBoardSurfaceModifier: ViewModifier {
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.colorSchemeContrast) private var accessibilityContrast
-    @AppStorage("dokus_board_theme") private var themeRaw = "Marble"
-    public let tint: Color
-    public let cornerRadius: CGFloat
-
-    public init(tint: Color = SpatialDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) {
-        self.tint = tint
-        self.cornerRadius = cornerRadius
-    }
-
-    private var textureName: String {
-        switch themeRaw {
-        case "Sandalwood": "BoardTex_Sandalwood"
-        case "Jade": "BoardTex_Jade"
-        default: "BoardTex_Marble"
-        }
-    }
-
-    private var baseSurface: Color {
-        let isDark = colorScheme == .dark
-        switch themeRaw {
-        case "Sandalwood":
-            return isDark ? Color(red: 0.20, green: 0.15, blue: 0.11) : Color(red: 0.93, green: 0.87, blue: 0.77)
-        case "Jade":
-            return isDark ? Color(red: 0.08, green: 0.18, blue: 0.15) : Color(red: 0.86, green: 0.93, blue: 0.89)
-        default:
-            return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
-        }
+    private var stripeColor: Color {
+        index.isMultiple(of: 2) ? Color.white : Color(white: 0.56)
     }
 
     public func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        let isDark = colorScheme == .dark
-        let highContrast = accessibilityContrast == .increased
-
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         content
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.leading, 14)
+            .padding(.trailing, 12)
+            .padding(.vertical, 10)
             .background {
                 ZStack {
-                    baseSurface
-                    Image(textureName)
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(isDark ? 0.18 : 0.34)
-                        .clipped()
-                    baseSurface.opacity(isDark ? 0.78 : 0.50)
-                    tint.opacity(highContrast ? 0.04 : 0.025)
+                    shape.fill(.ultraThinMaterial)
+                    shape.fill(
+                        LinearGradient(
+                            colors: [
+                                stripeColor.opacity(index.isMultiple(of: 2) ? 0.20 : 0.16),
+                                stripeColor.opacity(0.05),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing,
+                        ),
+                    )
                 }
-                .clipShape(shape)
-                .allowsHitTesting(false)
+            }
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(LinearGradient(colors: [stripeColor, stripeColor.opacity(0.75)], startPoint: .top, endPoint: .bottom))
+                    .frame(width: 4.5)
+                    .allowsHitTesting(false)
+            }
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(stripeColor.opacity(0.22))
+                    .frame(height: 1.5)
+                    .allowsHitTesting(false)
             }
             .overlay {
                 shape.strokeBorder(
-                    tint.opacity(highContrast ? 0.92 : (isDark ? 0.42 : 0.28)),
-                    lineWidth: highContrast ? 2 : 1,
+                    LinearGradient(colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)], startPoint: .top, endPoint: .bottom),
+                    lineWidth: 1,
                 )
                 .allowsHitTesting(false)
             }
             .clipShape(shape)
-            .shadow(color: Color.black.opacity(isDark ? 0.18 : 0.06), radius: 4, x: 0, y: 2)
+            .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
     }
 }
 
-/// 54pt banner-integrated root tab header matching Knotas, MazeShift, Ganjifa, and Udokus.
+/// Exact match to KnotasTabBanner: title & subtitle LEFT, bare NeutronBinaryIcon RIGHT, dark gradient 0.86 -> 0.45.
 public struct SpatialTabBanner: View {
     public let title: String
     public let subtitle: String
@@ -281,49 +289,41 @@ public struct SpatialTabBanner: View {
             .allowsHitTesting(false)
             LinearGradient(
                 colors: [
-                    SpatialDesignTokens.surfacePrimaryDark.opacity(0.92),
-                    SpatialDesignTokens.surfacePrimaryDark.opacity(0.66),
-                    SpatialDesignTokens.surfacePrimaryDark.opacity(0.30),
+                    SpatialDesignTokens.surfacePrimaryDark.opacity(0.86),
+                    SpatialDesignTokens.surfacePrimaryDark.opacity(0.45),
                 ],
                 startPoint: .leading,
                 endPoint: .trailing,
             )
             .allowsHitTesting(false)
-            HStack(spacing: 10) {
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(.headline.bold())
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    Text(subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.80))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                }
+                Spacer()
                 Image("NeutronBinaryIcon")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 30, height: 30)
-                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(Color.white.opacity(0.35), lineWidth: 0.8))
+                    .frame(width: 26, height: 26)
+                    .opacity(0.90)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.system(.headline, design: .rounded).weight(.bold))
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Text(subtitle)
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(SpatialDesignTokens.accentGoldBright)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
-                Spacer(minLength: 0)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
         }
-        .frame(minHeight: 58, maxHeight: 74)
+        .frame(minHeight: 54, maxHeight: 68)
         .fixedSize(horizontal: false, vertical: true)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(SpatialDesignTokens.accentBrandDark.opacity(0.32), lineWidth: 1)
-                .allowsHitTesting(false),
-        )
-        .padding(.horizontal, 12)
-        .padding(.top, 4)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
     }
@@ -348,13 +348,68 @@ public struct SpatialBadgePill: View {
 
     public var body: some View {
         Text(text)
-            .font(.caption2.weight(.bold))
+            .font(.system(size: 10, weight: .bold))
             .lineLimit(1)
             .fixedSize()
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(adaptiveTint.opacity(colorScheme == .dark ? 0.22 : 0.16), in: Capsule())
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(adaptiveTint.opacity(0.16), in: Capsule())
             .foregroundStyle(adaptiveTint)
-            .overlay(Capsule().stroke(adaptiveTint.opacity(0.55), lineWidth: 0.9).allowsHitTesting(false))
+    }
+}
+
+public struct SpatialMistakeCounterPill: View {
+    public let mistakes: Int
+    public let maxMistakes: Int
+
+    public init(mistakes: Int, maxMistakes: Int = 5) {
+        self.mistakes = mistakes
+        self.maxMistakes = maxMistakes
+    }
+
+    public var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                .font(.caption)
+                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? SpatialDesignTokens.accentGold : .secondary))
+            Text("Mistakes: \(mistakes) / \(maxMistakes)")
+                .font(.caption.monospacedDigit().weight(.semibold))
+                .foregroundStyle(mistakes >= maxMistakes ? .red : .primary)
+            Spacer()
+            if mistakes >= maxMistakes {
+                Text("Game Over")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(.red, in: Capsule())
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background((mistakes >= maxMistakes ? Color.red : SpatialDesignTokens.accentBrandLight).opacity(0.08), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+}
+
+public struct SpatialEditorialCardChrome: ViewModifier {
+    public var index: Int
+    public init(index: Int = 0) { self.index = index }
+
+    public func body(content: Content) -> some View {
+        content.modifier(SpatialStripedCardChrome(index: index))
+    }
+}
+
+public struct SpatialBoardSurfaceModifier: ViewModifier {
+    public var tint: Color
+    public var cornerRadius: CGFloat
+
+    public init(tint: Color = SpatialDesignTokens.accentBrandLight, cornerRadius: CGFloat = 14) {
+        self.tint = tint
+        self.cornerRadius = cornerRadius
+    }
+
+    public func body(content: Content) -> some View {
+        content.modifier(Dokus3DBoardModifier(tint: tint, cornerRadius: cornerRadius))
     }
 }

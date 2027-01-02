@@ -33,53 +33,35 @@ public enum SpatialDiscoverFilter: String, CaseIterable, Identifiable, Sendable 
     public var id: String { rawValue }
 }
 
-/// Root container matching Knotas / MazeShift / Ganjifa / Udokus (1.5s splash + 4-tab shell).
+/// Root container matching Knotas / Udokus / Ganjifa / PasaCowrie: 1.5s splash + exact 3-tab shell.
 public struct SpatialPackingHomeView: View {
     @StateObject private var progress = SpatialPracticeProgressStore()
-    @Environment(\.colorScheme) private var colorScheme
     @State private var showSplash = true
     @State private var selectedTab = 0
-    @State private var activeRoute: SpatialDestinationRoute?
     @State private var campaignLevels: [SpatialTrainingLevel] = []
+    @State private var deepLinkRoute: SpatialDestinationRoute?
 
     public init() {}
 
     public var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
-                SpatialPackingDiscoverView(progress: progress) { route in
-                    activeRoute = route
-                }
-                .tabItem { Label("Spatial Form", systemImage: "square.grid.3x3.square") }
-                .tag(0)
+                SpatialPackingDiscoverView(progress: progress)
+                    .tabItem { Label("Spatial Form", systemImage: "square.grid.3x3.square") }
+                    .tag(0)
 
                 SpatialPackingPlayHubView(
                     progress: progress,
                     campaignLevels: campaignLevels,
-                ) { route in
-                    activeRoute = route
-                }
+                    deepLinkRoute: $deepLinkRoute,
+                )
                 .tabItem { Label("Play", systemImage: "play.circle.fill") }
                 .tag(1)
 
-                SpatialPackingRulesAndCoachView()
+                SpatialPackingRulesAndCoachView(progress: progress)
                     .tabItem { Label("Rules & Coach", systemImage: "book.closed.fill") }
                     .tag(2)
-
-                SpatialPackingPrivacyAndDisclaimersView(progress: progress)
-                    .tabItem { Label("Privacy", systemImage: "hand.raised.fill") }
-                    .tag(3)
             }
-            .tint(colorScheme == .dark ? SpatialDesignTokens.accentBrandDark : SpatialDesignTokens.accentBrandLight)
-            #if os(iOS)
-            .fullScreenCover(item: $activeRoute) { route in
-                routeDestinationView(for: route)
-            }
-            #else
-            .sheet(item: $activeRoute) { route in
-                routeDestinationView(for: route)
-            }
-            #endif
 
             if showSplash {
                 SpatialSplashView()
@@ -95,12 +77,13 @@ public struct SpatialPackingHomeView: View {
             }
             if let capID = ProcessInfo.processInfo.environment["APPSTORE_CAPTURE_GAME"] {
                 showSplash = false
+                selectedTab = 1
                 if SpatialVerifiedCatalog.packingDefinitions.contains(where: { $0.id == capID }) {
-                    activeRoute = .packing(capID)
+                    deepLinkRoute = .packing(capID)
                 } else if SpatialVerifiedCatalog.macMahonDefinitions.contains(where: { $0.id == capID }) {
-                    activeRoute = .macMahon(capID)
+                    deepLinkRoute = .macMahon(capID)
                 } else if SpatialVerifiedCatalog.dissectionDefinitions.contains(where: { $0.id == capID }) {
-                    activeRoute = .dissection(capID)
+                    deepLinkRoute = .dissection(capID)
                 }
                 return
             }
@@ -110,38 +93,15 @@ public struct SpatialPackingHomeView: View {
         .onOpenURL(perform: openPracticeURL)
     }
 
-    @ViewBuilder
-    private func routeDestinationView(for route: SpatialDestinationRoute) -> some View {
-        switch route {
-        case .packing(let id):
-            if let def = SpatialVerifiedCatalog.packingDefinitions.first(where: { $0.id == id }) {
-                let level = SpatialTrainingLevel(definition: def, stage: 0, preplacedCount: 0)
-                SpatialPackingGameHost(level: level, progress: progress) { activeRoute = nil }
-            }
-        case .campaign(let stage):
-            if let level = campaignLevels.first(where: { $0.stage == stage }) {
-                SpatialPackingGameHost(level: level, progress: progress) { activeRoute = nil }
-            }
-        case .macMahon(let id):
-            if let def = SpatialVerifiedCatalog.macMahonDefinitions.first(where: { $0.id == id }) {
-                MacMahonGameView(definition: def, progress: progress) { activeRoute = nil }
-            }
-        case .dissection(let id):
-            if let def = SpatialVerifiedCatalog.dissectionDefinitions.first(where: { $0.id == id }) {
-                PolygonDissectionGameView(definition: def, progress: progress) { activeRoute = nil }
-            }
-        }
-    }
-
     private func openPracticeURL(_ url: URL) {
         guard let stage = SpatialPracticeRoute.stage(from: url) else { return }
         showSplash = false
         selectedTab = 1
-        activeRoute = .campaign(stage)
+        deepLinkRoute = .campaign(stage)
     }
 }
 
-// MARK: - 1.5s Startup Splash
+// MARK: - 1.5s Startup Splash (Exact KnotasSplashView Parity)
 
 public struct SpatialSplashView: View {
     public init() {}
@@ -154,12 +114,9 @@ public struct SpatialSplashView: View {
                 Image("SpatialHeroBanner")
                     .resizable()
                     .scaledToFill()
-                    .frame(maxWidth: 520, maxHeight: 220)
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .stroke(SpatialDesignTokens.accentBrandDark.opacity(0.38), lineWidth: 1),
-                    )
+                    .frame(height: 180)
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(SpatialDesignTokens.accentBrandDark.opacity(0.35), lineWidth: 1))
                     .padding(.horizontal, 24)
                     .allowsHitTesting(false)
                 VStack(spacing: 6) {
@@ -181,14 +138,14 @@ public struct SpatialSplashView: View {
     }
 }
 
-// MARK: - Discover Tab
+// MARK: - Discover Tab (Exact KnotasDiscoverView Parity)
 
 private struct SpatialPackingDiscoverView: View {
     @ObservedObject var progress: SpatialPracticeProgressStore
-    let onLaunch: (SpatialDestinationRoute) -> Void
-
     @Environment(\.colorScheme) private var colorScheme
     @State private var filter: SpatialDiscoverFilter = .all
+    @State private var selectedDifficulty: SpatialDifficulty = .beginner
+    @State private var activeRoute: SpatialDestinationRoute?
 
     private var packings: [VerifiedPackingDefinition] {
         switch filter {
@@ -215,125 +172,101 @@ private struct SpatialPackingDiscoverView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
+                SpatialTabBanner(title: "Spatial Form", subtitle: "23 Certified Spatial Puzzles • by Neutron Binary")
+
+                Text("Certified Free Catalog • 23 of 23 Playable Puzzles Available")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.green)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 4)
+                    .background(Color.green.opacity(0.12), in: Capsule())
+
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(SpatialDiscoverFilter.allCases) { item in
-                            Button(item.rawValue) { filter = item }
+                            Button(item == .all ? "All (23)" : item.rawValue) { filter = item }
                                 .buttonStyle(SpatialSecondaryButtonStyle(isActive: filter == item))
                         }
                     }
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal)
                 }
 
                 List {
-                    ForEach(Array(packings.enumerated()), id: \.element.id) { _, def in
-                        Button { onLaunch(.packing(def.id)) } label: {
-                            HStack(spacing: 12) {
-                                Image(def.family.categoryAssetName)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 52, height: 52)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.10), lineWidth: 1))
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack(spacing: 6) {
-                                        Text(def.title)
-                                            .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            .foregroundStyle(.primary)
-                                        Spacer(minLength: 4)
-                                        SpatialBadgePill(def.dimension == .threeD ? "3D" : (def.allowReflection ? "D4" : "C4"), tint: SpatialDesignTokens.accentBrandLight)
-                                    }
-                                    Text(def.subtitle)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                    Text("\(def.difficulty.displayName) • \(progress.solvedCount(for: def.id)) Won • Certificate Verified")
-                                        .font(.caption2.weight(.semibold).monospacedDigit())
-                                        .foregroundStyle(SpatialDesignTokens.readableGold(for: colorScheme))
-                                }
-                            }
-                            .modifier(SpatialEditorialCardChrome())
+                    ForEach(Array(packings.enumerated()), id: \.element.id) { idx, def in
+                        Button { activeRoute = .packing(def.id) } label: {
+                            discoverCard(
+                                index: idx,
+                                thumb: SpatialDesignTokens.thumbnailName(for: def.id, fallbackAsset: def.family.categoryAssetName),
+                                title: def.title,
+                                badge: def.dimension == .threeD ? "3D" : (def.allowReflection ? "D4" : "C4"),
+                                badgeTint: SpatialDesignTokens.accentBrandLight,
+                                parText: "\(def.problem.board.usableCells.count) Cells",
+                                detail: "\(def.subtitle). Verified exact-cover packing with zero overlap and solver-backed hints.",
+                                levelLabel: def.difficulty.displayName,
+                                wonCount: progress.solvedCount(for: def.id),
+                            )
                         }
                         .buttonStyle(.plain)
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                     }
 
-                    ForEach(Array(macMahons.enumerated()), id: \.element.id) { _, def in
-                        Button { onLaunch(.macMahon(def.id)) } label: {
-                            HStack(spacing: 12) {
-                                Image("CategoryMacMahon")
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 52, height: 52)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.10), lineWidth: 1))
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack {
-                                        Text(def.title)
-                                            .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            .foregroundStyle(.primary)
-                                        Spacer()
-                                        SpatialBadgePill("SYMBOLS", tint: SpatialDesignTokens.accentGold)
-                                    }
-                                    Text("\(def.rows)×\(def.columns) tiles • uniform \(SpatialDesignTokens.edgeLabel(for: def.borderColor)) border")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            .modifier(SpatialEditorialCardChrome())
+                    ForEach(Array(macMahons.enumerated()), id: \.element.id) { idx, def in
+                        Button { activeRoute = .macMahon(def.id) } label: {
+                            discoverCard(
+                                index: idx + packings.count,
+                                thumb: "CategoryMacMahon",
+                                title: def.title,
+                                badge: "SYMBOLS",
+                                badgeTint: .green,
+                                parText: "\(def.rows)×\(def.columns)",
+                                detail: "Match all touching edge colors and geometric symbols with a uniform \(SpatialDesignTokens.edgeLabel(for: def.borderColor)) border.",
+                                levelLabel: def.difficulty.displayName,
+                                wonCount: progress.solvedCount(for: def.id),
+                            )
                         }
                         .buttonStyle(.plain)
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                     }
 
-                    ForEach(Array(dissections.enumerated()), id: \.element.id) { _, def in
-                        Button { onLaunch(.dissection(def.id)) } label: {
-                            HStack(spacing: 12) {
-                                Image("CategoryDissections")
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 52, height: 52)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.10), lineWidth: 1))
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack {
-                                        Text(def.title)
-                                            .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            .foregroundStyle(.primary)
-                                        Spacer()
-                                        SpatialBadgePill("EXACT AREA", tint: .green)
-                                    }
-                                    Text("\(def.solvedPieces.count) convex integer polygons • doubled area \(def.target.areaTwice)")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            .modifier(SpatialEditorialCardChrome())
+                    ForEach(Array(dissections.enumerated()), id: \.element.id) { idx, def in
+                        Button { activeRoute = .dissection(def.id) } label: {
+                            discoverCard(
+                                index: idx + packings.count + macMahons.count,
+                                thumb: SpatialDesignTokens.thumbnailName(for: def.id, fallbackAsset: "CategoryDissections"),
+                                title: def.title,
+                                badge: "FREE",
+                                badgeTint: .green,
+                                parText: "Area \(def.target.areaTwice / 2)",
+                                detail: "\(def.solvedPieces.count) convex integer-grid polygons validated for exact area and zero overlap.",
+                                levelLabel: def.difficulty.displayName,
+                                wonCount: progress.solvedCount(for: def.id),
+                            )
                         }
                         .buttonStyle(.plain)
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                     }
 
                     if !quarantinedAndResearch.isEmpty {
                         Section {
-                            ForEach(Array(quarantinedAndResearch.enumerated()), id: \.element.id) { _, fam in
+                            ForEach(Array(quarantinedAndResearch.enumerated()), id: \.element.id) { idx, fam in
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack {
                                         Text(fam.displayName)
                                             .font(.system(.subheadline, design: .rounded).weight(.bold))
                                         Spacer()
-                                        SpatialBadgePill(fam.availability == .geometryQuarantined ? "QUARANTINED" : "DEFERRED", tint: .orange)
+                                        SpatialBadgePill(fam.availability == .geometryQuarantined ? "QUARANTINED" : "DEFERRED", tint: SpatialDesignTokens.accentGold)
                                     }
                                     Text(fam.gateNote)
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
-                                .modifier(SpatialEditorialCardChrome())
+                                .modifier(SpatialStripedCardChrome(index: idx))
                                 .listRowSeparator(.hidden)
                                 .listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
@@ -341,132 +274,274 @@ private struct SpatialPackingDiscoverView: View {
                         } header: {
                             Text("Research & Quarantined Candidates")
                                 .font(.caption.weight(.bold))
+                                .textCase(.uppercase)
+                                .foregroundStyle(SpatialDesignTokens.accentBrandLight)
                         }
                     }
                 }
                 .listStyle(.plain)
             }
-            .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            .navigationTitle("Spatial Form")
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .navigationDestination(item: $activeRoute) { route in
+                SpatialRouteDestinationView(route: route, progress: progress, campaignLevels: [])
+            }
         }
+    }
+
+    private func discoverCard(
+        index: Int,
+        thumb: String,
+        title: String,
+        badge: String,
+        badgeTint: Color,
+        parText: String,
+        detail: String,
+        levelLabel: String,
+        wonCount: Int,
+    ) -> some View {
+        HStack(spacing: 12) {
+            Image(thumb)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 44, height: 44)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                .modifier(SpatialAssetThemeModifier())
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(title)
+                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                        .shadow(color: SpatialDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                    SpatialBadgePill(badge, tint: badgeTint)
+                    Spacer()
+                    Text(parText)
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background((colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold).opacity(0.16), in: Capsule())
+                        .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
+                }
+                Text(detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                Text("Level: \(levelLabel) • \(wonCount) Won")
+                    .font(.caption2.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(SpatialDesignTokens.readableBrand(for: colorScheme))
+            }
+        }
+        .modifier(SpatialStripedCardChrome(index: index))
     }
 }
 
-// MARK: - Play Hub Tab (Campaign + Difficulty + History)
+// MARK: - Play Hub Tab (Exact KnotasPlayHubView Parity)
 
 private struct SpatialPackingPlayHubView: View {
     @ObservedObject var progress: SpatialPracticeProgressStore
     let campaignLevels: [SpatialTrainingLevel]
-    let onLaunch: (SpatialDestinationRoute) -> Void
+    @Binding var deepLinkRoute: SpatialDestinationRoute?
 
-    @Environment(\.colorScheme) private var colorScheme
     @State private var selectedDifficulty: SpatialDifficulty = .beginner
-
-    private var filteredStages: [SpatialTrainingLevel] {
-        campaignLevels.filter { $0.difficulty == selectedDifficulty }
-    }
+    @State private var activeRoute: SpatialDestinationRoute?
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                VStack(spacing: 8) {
-                    HStack {
-                        Picker("Difficulty", selection: $selectedDifficulty) {
-                            ForEach(SpatialDifficulty.allCases) { d in
-                                Text(d.displayName).tag(d)
-                            }
-                        }
-                        .pickerStyle(.segmented)
+                SpatialTabBanner(title: "Play", subtitle: "23 Puzzles & 100 Stages • by Neutron Binary")
 
-                        NavigationLink {
-                            SpatialHistoryView(progress: progress)
-                        } label: {
-                            Text(progress.summaryRatio)
-                                .font(.caption.monospacedDigit().bold())
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(SpatialDesignTokens.accentBrandLight.opacity(0.14), in: Capsule())
-                                .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentBrandDark : SpatialDesignTokens.accentBrandLight)
-                                .frame(minHeight: 44)
-                        }
+                HStack {
+                    Picker("Level", selection: $selectedDifficulty) {
+                        ForEach(SpatialDifficulty.allCases) { lvl in Text(lvl.displayName).tag(lvl) }
+                    }
+                    .pickerStyle(.segmented)
+
+                    NavigationLink {
+                        SpatialHistoryView(progress: progress)
+                    } label: {
+                        Text(progress.summaryRatio)
+                            .font(.caption.monospacedDigit().bold())
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 5)
+                            .background(SpatialDesignTokens.accentBrandLight.opacity(0.14), in: Capsule())
+                            .foregroundStyle(SpatialDesignTokens.accentBrandLight)
                     }
                 }
-                .padding(.horizontal, 14)
+                .padding(.horizontal)
 
-                List(Array(filteredStages.enumerated()), id: \.element.id) { _, level in
-                    let unlocked = level.stage <= max(progress.highestUnlockedStage, 3) || level.difficulty == selectedDifficulty
-                    Button {
-                        if unlocked { onLaunch(.campaign(level.stage)) }
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: unlocked ? (level.dimension == .threeD ? "cube.fill" : "square.grid.2x2.fill") : "lock.fill")
-                                .foregroundStyle(unlocked ? SpatialDesignTokens.accentBrandLight : .secondary)
-                                .frame(width: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(level.title)
-                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                    .foregroundStyle(.primary)
-                                Text(level.subtitle)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                List {
+                    let twoD = SpatialVerifiedCatalog.packingDefinitions.filter { $0.dimension == .twoD }
+                    packingSection(title: "2D Polyomino Packing", items: twoD)
+
+                    let threeD = SpatialVerifiedCatalog.packingDefinitions.filter { $0.dimension == .threeD }
+                    packingSection(title: "3D Polycubes & Cuboids", items: threeD)
+
+                    Section {
+                        ForEach(Array(SpatialVerifiedCatalog.macMahonDefinitions.enumerated()), id: \.element.id) { idx, def in
+                            Button { activeRoute = .macMahon(def.id) } label: {
+                                playRow(thumb: "CategoryMacMahon", title: def.title, badge: "SYMBOLS", parText: "\(def.rows)×\(def.columns)", index: idx)
                             }
-                            Spacer()
-                            if progress.solvedCount(for: level.problem.id) > 0 {
-                                Image(systemName: "checkmark.seal.fill")
-                                    .foregroundStyle(.green)
-                            } else if unlocked {
-                                Image(systemName: "chevron.right")
-                                    .foregroundStyle(.secondary)
-                            }
+                            .buttonStyle(.plain)
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                         }
-                        .modifier(SpatialEditorialCardChrome())
+                    } header: { sectionHeader("MacMahon Edge-Matching") }
+
+                    Section {
+                        ForEach(Array(SpatialVerifiedCatalog.dissectionDefinitions.enumerated()), id: \.element.id) { idx, def in
+                            Button { activeRoute = .dissection(def.id) } label: {
+                                playRow(
+                                    thumb: SpatialDesignTokens.thumbnailName(for: def.id, fallbackAsset: "CategoryDissections"),
+                                    title: def.title,
+                                    badge: "EXACT",
+                                    parText: "\(def.solvedPieces.count) pcs",
+                                    index: idx,
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                        }
+                    } header: { sectionHeader("Geometric Dissections") }
+
+                    let stageSlice = campaignLevels.filter { $0.difficulty == selectedDifficulty }.prefix(20)
+                    if !stageSlice.isEmpty {
+                        Section {
+                            ForEach(Array(stageSlice.enumerated()), id: \.element.id) { idx, level in
+                                Button { activeRoute = .campaign(level.stage) } label: {
+                                    playRow(
+                                        thumb: SpatialDesignTokens.thumbnailName(for: level.problem.id, fallbackAsset: level.dimension == .threeD ? "CategoryPolycube3D" : "CategoryPolyomino2D"),
+                                        title: level.title,
+                                        badge: level.dimension == .threeD ? "3D" : "STAGE",
+                                        parText: "\(level.problem.pieces.count - level.preplacedPieces.count) left",
+                                        index: idx,
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                                .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            }
+                        } header: { sectionHeader("\(selectedDifficulty.displayName) Campaign Stages") }
                     }
-                    .buttonStyle(.plain)
-                    .disabled(!unlocked)
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                 }
                 .listStyle(.plain)
             }
-            .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            .navigationTitle("Play Campaign")
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .navigationDestination(item: $activeRoute) { route in
+                SpatialRouteDestinationView(route: route, progress: progress, campaignLevels: campaignLevels)
+            }
+            .onChange(of: deepLinkRoute, initial: true) { _, newRoute in
+                guard let newRoute else { return }
+                activeRoute = newRoute
+                deepLinkRoute = nil
+            }
+        }
+    }
+
+    private func packingSection(title: String, items: [VerifiedPackingDefinition]) -> some View {
+        Section {
+            ForEach(Array(items.enumerated()), id: \.element.id) { idx, def in
+                Button { activeRoute = .packing(def.id) } label: {
+                    playRow(
+                        thumb: SpatialDesignTokens.thumbnailName(for: def.id, fallbackAsset: def.family.categoryAssetName),
+                        title: def.title,
+                        badge: def.dimension == .threeD ? "3D" : (def.allowReflection ? "D4" : "C4"),
+                        parText: "\(def.problem.board.usableCells.count) cells",
+                        index: idx,
+                    )
+                }
+                .buttonStyle(.plain)
+                .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+            }
+        } header: { sectionHeader(title) }
+    }
+
+    private func playRow(thumb: String, title: String, badge: String, parText: String, index: Int) -> some View {
+        HStack(spacing: 10) {
+            Image(thumb)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
+                .modifier(SpatialAssetThemeModifier())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                    .shadow(color: SpatialDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                SpatialBadgePill(badge, tint: SpatialDesignTokens.accentBrandLight)
+            }
+            Spacer()
+            Text(parText).font(.caption2).foregroundStyle(.secondary)
+        }
+        .modifier(SpatialStripedCardChrome(index: index))
+    }
+
+    private func sectionHeader(_ text: String) -> some View {
+        Text(text)
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .foregroundStyle(SpatialDesignTokens.accentBrandLight)
+    }
+}
+
+private struct SpatialRouteDestinationView: View {
+    let route: SpatialDestinationRoute
+    @ObservedObject var progress: SpatialPracticeProgressStore
+    let campaignLevels: [SpatialTrainingLevel]
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        switch route {
+        case .packing(let id):
+            if let def = SpatialVerifiedCatalog.packingDefinitions.first(where: { $0.id == id }) {
+                let level = SpatialTrainingLevel(definition: def, stage: 0, preplacedCount: 0)
+                SpatialPackingGameHost(level: level, progress: progress) { dismiss() }
+            }
+        case .campaign(let stage):
+            let levels = campaignLevels.isEmpty ? SpatialTrainingCatalog.verifiedCampaignLevels() : campaignLevels
+            if let level = levels.first(where: { $0.stage == stage }) {
+                SpatialPackingGameHost(level: level, progress: progress) { dismiss() }
+            }
+        case .macMahon(let id):
+            if let def = SpatialVerifiedCatalog.macMahonDefinitions.first(where: { $0.id == id }) {
+                MacMahonGameView(definition: def, progress: progress) { dismiss() }
+            }
+        case .dissection(let id):
+            if let def = SpatialVerifiedCatalog.dissectionDefinitions.first(where: { $0.id == id }) {
+                PolygonDissectionGameView(definition: def, progress: progress) { dismiss() }
+            }
         }
     }
 }
 
 private struct SpatialHistoryView: View {
     @ObservedObject var progress: SpatialPracticeProgressStore
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         List {
-            if progress.history.isEmpty {
-                Text("No completed games yet. Solve any verified puzzle to record your Win:Loss history.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            } else {
-                ForEach(Array(progress.history.enumerated()), id: \.element.id) { _, rec in
-                    HStack {
-                        Image(systemName: rec.won ? "trophy.fill" : "xmark.octagon.fill")
-                            .foregroundStyle(rec.won ? SpatialDesignTokens.readableGold(for: colorScheme) : .red)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(rec.puzzleTitle).font(.subheadline.weight(.semibold))
-                            Text("\(rec.difficulty.displayName) • \(rec.elapsedSeconds)s")
-                                .font(.caption.monospacedDigit())
-                                .foregroundStyle(.secondary)
+            Section("Overall Record") {
+                HStack { Text("Wins : Losses"); Spacer(); Text(progress.summaryRatio).font(.headline.monospacedDigit()) }
+                HStack { Text("Total Played"); Spacer(); Text("\(progress.history.count)").font(.subheadline.monospacedDigit()) }
+            }
+            if !progress.history.isEmpty {
+                Section("Recent Matches") {
+                    ForEach(progress.history) { item in
+                        HStack {
+                            Image(systemName: item.won ? "checkmark.circle.fill" : "xmark.circle.fill")
+                                .foregroundStyle(item.won ? .green : .red)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(item.puzzleTitle) • \(item.difficulty.displayName)").font(.subheadline.bold())
+                                Text(item.won ? "Solved in \(item.elapsedSeconds)s" : "Lost after \(item.elapsedSeconds)s")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
-                        Spacer()
-                        SpatialBadgePill(rec.won ? "WIN" : "LOSS", tint: rec.won ? .green : .red)
                     }
-                    .modifier(SpatialEditorialCardChrome())
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
                 }
             }
         }
-        .listStyle(.plain)
-        .navigationTitle("History (\(progress.summaryRatio))")
+        .navigationTitle("Win : Loss History")
     }
 }
 
@@ -526,11 +601,23 @@ private struct SpatialPackingGameView: View {
     }
 
     var body: some View {
-        VStack(spacing: 10) {
-            topBar
+        VStack(spacing: 8) {
+            LiveSolveTimerCard(
+                puzzleName: session.level.title,
+                startDate: session.startDate,
+                isPaused: session.isComplete || session.isGameOver,
+                frozenSeconds: session.frozenSeconds,
+                mistakes: session.mistakes,
+                maxMistakes: PackingGameSession.maxMistakes,
+                hintsRemaining: session.hintsRemaining,
+                maxHints: PackingGameSession.maxHints,
+            )
+            .padding(.horizontal)
+
+            SpatialMistakeCounterPill(mistakes: session.mistakes, maxMistakes: PackingGameSession.maxMistakes)
+                .padding(.horizontal)
 
             if isRegularWide {
-                // iPad Regular / Split View / Stage Manager two-pane workspace
                 HStack(alignment: .top, spacing: 14) {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
@@ -544,11 +631,11 @@ private struct SpatialPackingGameView: View {
                                     activeLayerZ: session.selectedLayerZ,
                                     suggestedPlacement: session.suggestedPlacement,
                                 )
-                                .frame(height: SpatialDesignTokens.regular3DViewportHeight)
+                                .frame(height: 260)
                                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 layerScrubber
                             }
-                            boardGrid(maxSide: SpatialDesignTokens.regularBoardMaxSide)
+                            boardGrid(maxSide: 540)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -564,7 +651,6 @@ private struct SpatialPackingGameView: View {
                 }
                 .padding(.horizontal, 14)
             } else {
-                // iPhone Compact single-column playfield
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         statusCard
@@ -577,11 +663,11 @@ private struct SpatialPackingGameView: View {
                                 activeLayerZ: session.selectedLayerZ,
                                 suggestedPlacement: session.suggestedPlacement,
                             )
-                            .frame(height: SpatialDesignTokens.compact3DViewportHeight)
+                            .frame(height: 190)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                             layerScrubber
                         }
-                        boardGrid(maxSide: SpatialDesignTokens.compactBoardMaxSide)
+                        boardGrid(maxSide: 360)
                         pieceTrayCarousel
                         actionsBar(compact: true)
                         placementChoicesView
@@ -591,9 +677,11 @@ private struct SpatialPackingGameView: View {
                 }
             }
         }
-        .padding(.top, 6)
-        .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-        // iPad hardware keyboard shortcuts
+        .padding(.top, 4)
+        .navigationTitle(session.level.title)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
         .background(keyboardShortcutsHost)
         .onChange(of: session.isComplete) { _, complete in
             guard complete else { return }
@@ -635,41 +723,21 @@ private struct SpatialPackingGameView: View {
         .accessibilityHidden(true)
     }
 
-    private var topBar: some View {
-        HStack(spacing: 8) {
-            Button { onExit() } label: {
-                Label("Back", systemImage: "chevron.left")
-            }
-            .buttonStyle(SpatialSecondaryButtonStyle())
-
-            Spacer(minLength: 4)
-
-            LiveSolveTimerCard(
-                puzzleName: session.level.title,
-                startDate: session.startDate,
-                isPaused: session.isComplete || session.isGameOver,
-                frozenSeconds: session.frozenSeconds,
-                mistakes: session.mistakes,
-                maxMistakes: PackingGameSession.maxMistakes,
-                hintsRemaining: session.hintsRemaining,
-                maxHints: PackingGameSession.maxHints,
-                showsPuzzleInfo: false,
-            )
-        }
-        .padding(.horizontal, 12)
-    }
-
     private var statusCard: some View {
-        HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack {
+                Text(session.level.subtitle)
+                    .font(.system(.caption, design: .rounded).weight(.bold))
+                Spacer()
+                Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
+                    .font(.caption.monospacedDigit().bold())
+                    .foregroundStyle(SpatialDesignTokens.accentGold)
+            }
             Text(session.statusMessage)
                 .font(.caption)
                 .foregroundStyle(session.isComplete ? .green : (session.isGameOver ? .red : .secondary))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
-                .font(.caption.monospacedDigit().bold())
-                .foregroundStyle(SpatialDesignTokens.readableGold(for: colorScheme))
         }
-        .modifier(SpatialEditorialCardChrome())
+        .modifier(SpatialStripedCardChrome(index: session.isComplete ? 1 : 0))
     }
 
     private var layerScrubber: some View {
@@ -725,7 +793,7 @@ private struct SpatialPackingGameView: View {
         .padding(8)
         .frame(maxWidth: maxSide)
         .frame(maxWidth: .infinity)
-        .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentBrandLight))
+        .modifier(Dokus3DBoardModifier(tint: SpatialDesignTokens.accentBrandLight))
     }
 
     private func boardCell(_ coord: GridCoordinate, owner: String?) -> some View {

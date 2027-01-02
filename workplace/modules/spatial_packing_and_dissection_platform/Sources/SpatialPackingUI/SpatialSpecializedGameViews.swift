@@ -196,11 +196,6 @@ public struct MacMahonGameView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Button { onExit() } label: {
-                        Label("Back", systemImage: "chevron.left")
-                    }
-                    .buttonStyle(SpatialSecondaryButtonStyle())
-                    Spacer()
                     LiveSolveTimerCard(
                         puzzleName: definition.title,
                         startDate: startDate,
@@ -208,7 +203,6 @@ public struct MacMahonGameView: View {
                         frozenSeconds: frozenSeconds,
                         hintsRemaining: hintsRemaining,
                         maxHints: 10,
-                        showsPuzzleInfo: false,
                     )
                 }
 
@@ -291,6 +285,10 @@ public struct MacMahonGameView: View {
             .padding(14)
         }
         .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
+        .navigationTitle(definition.title)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
         .onAppear { if tiles.isEmpty { resetBoard() } }
     }
 
@@ -500,11 +498,6 @@ public struct PolygonDissectionGameView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Button { onExit() } label: {
-                        Label("Back", systemImage: "chevron.left")
-                    }
-                    .buttonStyle(SpatialSecondaryButtonStyle())
-                    Spacer()
                     LiveSolveTimerCard(
                         puzzleName: definition.title,
                         startDate: startDate,
@@ -512,7 +505,6 @@ public struct PolygonDissectionGameView: View {
                         frozenSeconds: frozenSeconds,
                         hintsRemaining: hintsRemaining,
                         maxHints: 10,
-                        showsPuzzleInfo: false,
                     )
                 }
 
@@ -613,6 +605,10 @@ public struct PolygonDissectionGameView: View {
             .padding(14)
         }
         .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
+        .navigationTitle(definition.title)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
         .onAppear { if pieces.isEmpty { resetBoard() } }
     }
 

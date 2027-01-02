@@ -4,133 +4,309 @@ import SwiftUI
 
 public struct SpatialPackingPrivacyAndDisclaimersView: View {
     @ObservedObject var progress: SpatialPracticeProgressStore
-    @Environment(\.colorScheme) private var colorScheme
 
     public init(progress: SpatialPracticeProgressStore = SpatialPracticeProgressStore()) {
         self.progress = progress
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 8) {
-                List {
+        VStack(spacing: 8) {
+            SpatialTabBanner(title: "Privacy & Notice", subtitle: "Documentation • by Neutron Binary")
+
+            List {
+                Section {
+                    Toggle(isOn: $progress.hapticsEnabled) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Haptic Feedback")
+                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            Text("Optional tactile feedback when placing or rotating pieces.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(minHeight: SpatialDesignTokens.minTapTarget)
+                    .modifier(SpatialStripedCardChrome(index: 0))
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
+                } header: { headerText("Sensory & Comfort") }
+
+                ForEach(SpatialPackingNoticeCategory.allCases) { category in
                     Section {
-                        Toggle(isOn: $progress.hapticsEnabled) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Haptic Feedback")
+                        let sections = SpatialPackingLegalRegistry.shared.sections(for: category)
+                        ForEach(Array(sections.enumerated()), id: \.element.id) { idx, section in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(section.title)
                                     .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                Text("Optional tactile tap feedback when placing or rotating pieces.")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .frame(minHeight: SpatialDesignTokens.minTapTarget)
-                        .modifier(SpatialEditorialCardChrome())
-                        .listRowSeparator(.hidden)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
-                    }
-
-                    ForEach(SpatialPackingNoticeCategory.allCases) { category in
-                        Section {
-                            let sections = SpatialPackingLegalRegistry.shared.sections(for: category)
-                            ForEach(sections) { section in
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(section.title)
-                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                    Text(section.summary)
-                                        .font(.caption.weight(.medium))
-                                        .foregroundStyle(.primary)
-                                    ForEach(section.details, id: \.self) { detail in
-                                        Text("• \(detail)")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                }
-                                .modifier(SpatialEditorialCardChrome())
-                                .listRowSeparator(.hidden)
-                                .listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                                .accessibilityElement(children: .combine)
-                            }
-                        } header: {
-                            Text(category.rawValue)
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentBrandDark : SpatialDesignTokens.accentBrandLight)
-                        }
-                    }
-                }
-                .listStyle(.plain)
-            }
-            .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            .navigationTitle("Privacy & Disclaimers")
-        }
-    }
-}
-
-public struct SpatialPackingRulesAndCoachView: View {
-    @Environment(\.colorScheme) private var colorScheme
-    @AppStorage("dokus_board_theme") private var boardThemeRaw = DokusBoardTheme.marble.rawValue
-
-    public init() {}
-
-    private let cards: [(String, String, String)] = [
-        ("How to Play (iPhone & iPad)", "Tap a piece in the tray to select it, rotate or flip (if permitted), then tap any board cell to place. Tap a placed piece again to pick it back up. Dragging is never required.", "hand.tap.fill"),
-        ("iPad Keyboard Shortcuts", "Press R to rotate, F to flip (2D free sets), Z to undo, and H to request a solver-backed hint while playing on iPad with a hardware keyboard.", "keyboard.fill"),
-        ("2D Symmetry: Free (D4) vs One-Sided (C4)", "Standard pentominoes allow all 8 reflections and rotations. One-sided sets strictly forbid flipping, keeping only the 4 planar rotations.", "rotate.right.fill"),
-        ("3D Polycubes & Layer-Slice Scrubber", "Drag the SceneKit viewport to orbit your 3D prism and pinch to zoom. Switch Z-layers with the slice scrubber to place interior blocks accurately.", "cube.fill"),
-        ("MacMahon Non-Color Symbols", "Every edge color is paired with a unique shape (Crimson Dot, Sapphire Diamond, Gold Triangle, Jade Square) so matching works without relying on color alone.", "square.grid.2x2.fill"),
-        ("Integer-Grid Dissections", "Tangram (7 pieces), Four-Piece Pinwheel, Greek Cross (4 pieces), and Archimedes’ Stomachion (14 pieces) are verified by exact doubled-area and Separating Axis Theorem checks.", "triangle.lefthalf.filled"),
-        ("Quarantined & Deferred Families", "29 Pentacubes (145 vs 125 cubes) and Hoffman’s cuboid puzzle stay quarantined until exact-volume certified masks are verified. Continuous hinged motion remains deferred.", "exclamationmark.shield.fill"),
-        ("Exact-Cover Solver & 10-Hint Coach", "Hints run deterministically against verified certificates and bounded Algorithm X search off the main actor—zero remote AI calls, zero telemetry.", "lightbulb.fill"),
-    ]
-
-    public var body: some View {
-        NavigationStack {
-            VStack(spacing: 8) {
-                List {
-                    Section("Board Appearance") {
-                        Picker("Board Theme", selection: $boardThemeRaw) {
-                            ForEach(DokusBoardTheme.allCases) { theme in
-                                Text(theme.rawValue).tag(theme.rawValue)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .frame(minHeight: SpatialDesignTokens.minTapTarget)
-                        .modifier(SpatialEditorialCardChrome())
-                        .listRowSeparator(.hidden)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
-                    }
-
-                    Section("Rules & Coach") {
-                        ForEach(Array(cards.enumerated()), id: \.offset) { idx, card in
-                            HStack(alignment: .top, spacing: 12) {
-                                Image(systemName: card.2)
-                                    .font(.title3)
-                                    .foregroundStyle(idx % 2 == 0 ? SpatialDesignTokens.accentBrandLight : SpatialDesignTokens.accentGold)
-                                    .frame(width: 28)
-                                    .accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(card.0)
-                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                    Text(card.1)
+                                Text(section.summary)
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(.primary)
+                                ForEach(section.details, id: \.self) { detail in
+                                    Text("• \(detail)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
                             }
-                            .modifier(SpatialEditorialCardChrome())
+                            .modifier(SpatialStripedCardChrome(index: idx))
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 5, leading: 14, bottom: 5, trailing: 14))
                             .accessibilityElement(children: .combine)
                         }
+                    } header: { headerText(category.rawValue) }
+                }
+            }
+            .listStyle(.plain)
+        }
+        .navigationTitle("Privacy & Product Notice")
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+    }
+
+    private func headerText(_ text: String) -> some View {
+        Text(text)
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .foregroundStyle(SpatialDesignTokens.accentBrandLight)
+    }
+}
+
+/// Reconciled identically to KnotasRulesCoachView (Picker, Theme, Step-by-Step, Win/Loss, Coach, Privacy Link, NB Logo).
+public struct SpatialPackingRulesAndCoachView: View {
+    @ObservedObject var progress: SpatialPracticeProgressStore
+    @State private var selectedID = "pentomino_6x10"
+
+    public init(progress: SpatialPracticeProgressStore = SpatialPracticeProgressStore()) {
+        self.progress = progress
+    }
+
+    private var pickerOptions: [(id: String, name: String)] {
+        SpatialVerifiedCatalog.packingDefinitions.map { ($0.id, $0.title) }
+            + SpatialVerifiedCatalog.macMahonDefinitions.map { ($0.id, $0.title) }
+            + SpatialVerifiedCatalog.dissectionDefinitions.map { ($0.id, $0.title) }
+    }
+
+    public var body: some View {
+        NavigationStack {
+            VStack(spacing: 8) {
+                SpatialTabBanner(title: "Rules & Coach", subtitle: "Mechanics, Par & Legal • by Neutron Binary")
+
+                List {
+                    Section {
+                        Picker("Game", selection: $selectedID) {
+                            ForEach(pickerOptions, id: \.id) { Text($0.name).tag($0.id) }
+                        }
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .modifier(SpatialStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Select Game") }
+
+                    Section {
+                        DokusThemePicker()
+                            .modifier(SpatialStripedCardChrome(index: 1))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Board Appearance") }
+
+                    Section {
+                        rulesCards(for: selectedID)
+                    } header: { headerText("Rules, Background & Strategy") }
+
+                    Section {
+                        NavigationLink {
+                            SpatialPackingPrivacyAndDisclaimersView(progress: progress)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "lock.shield.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(SpatialDesignTokens.accentGold)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Privacy & Product Notice")
+                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                    Text("Local-only storage, App Shortcuts, geometry limits & haptic settings")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        .modifier(SpatialStripedCardChrome(index: 0))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                    } header: { headerText("Privacy & Product Notice") }
+
+                    Section {
+                        HStack {
+                            Spacer()
+                            Image("NeutronBinaryLogoHorizontal")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height: 44)
+                                .opacity(0.88)
+                            Spacer()
+                        }
+                        .padding(.vertical, 8)
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
                     }
                 }
                 .listStyle(.plain)
             }
-            .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
-            .navigationTitle("Rules & Coach")
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
         }
+    }
+
+    @ViewBuilder
+    private func rulesCards(for id: String) -> some View {
+        let info = describeGame(id: id)
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Pieces & Mechanisms", systemImage: "puzzlepiece.extension.fill")
+                .font(.system(.subheadline, design: .rounded).weight(.bold))
+            ForEach(info.pieces, id: \.self) { line in
+                HStack(alignment: .top, spacing: 6) {
+                    Image(systemName: "circle.fill")
+                        .font(.system(size: 5))
+                        .foregroundStyle(SpatialDesignTokens.accentGold)
+                        .padding(.top, 5)
+                    Text(line).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .modifier(SpatialStripedCardChrome(index: 0))
+        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+        VStack(alignment: .leading, spacing: 6) {
+            Label("How to Play (Step-by-Step)", systemImage: "list.number")
+                .font(.system(.subheadline, design: .rounded).weight(.bold))
+            ForEach(Array(info.steps.enumerated()), id: \.offset) { idx, step in
+                HStack(alignment: .top, spacing: 6) {
+                    Text("\(idx + 1)")
+                        .font(.caption2.monospacedDigit().bold())
+                        .foregroundStyle(.white)
+                        .frame(width: 18, height: 18)
+                        .background(SpatialDesignTokens.accentBrandLight, in: Circle())
+                    Text(step).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .modifier(SpatialStripedCardChrome(index: 1))
+        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Win, Loss & Par Rules", systemImage: "trophy.fill")
+                .font(.system(.subheadline, design: .rounded).weight(.bold))
+            ForEach(info.winRules, id: \.self) { rule in
+                HStack(alignment: .top, spacing: 6) {
+                    Image(systemName: "flag.checkered")
+                        .font(.caption2)
+                        .foregroundStyle(SpatialDesignTokens.accentGold)
+                        .padding(.top, 2)
+                    Text(rule).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .modifier(SpatialStripedCardChrome(index: 0))
+        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Coach & Winning Strategies", systemImage: "lightbulb.fill")
+                .font(.system(.subheadline, design: .rounded).weight(.bold))
+            ForEach(info.tips, id: \.self) { tip in
+                HStack(alignment: .top, spacing: 6) {
+                    Image(systemName: "lightbulb.fill")
+                        .font(.caption2)
+                        .foregroundStyle(SpatialDesignTokens.accentGold)
+                        .padding(.top, 2)
+                    Text(tip).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .modifier(SpatialStripedCardChrome(index: 1))
+        .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+    }
+
+    private func describeGame(id: String) -> (pieces: [String], steps: [String], winRules: [String], tips: [String]) {
+        if let def = SpatialVerifiedCatalog.packingDefinitions.first(where: { $0.id == id }) {
+            let sym = def.dimension == .threeD ? "24 proper 3D cube rotations (no reflection)" : (def.allowReflection ? "D4 (4 rotations + mirror flip)" : "C4 rotation-only (flip forbidden)")
+            return (
+                pieces: [
+                    "\(def.problem.pieces.count) pieces covering exactly \(def.problem.board.usableCells.count) usable cells.",
+                    "Symmetry policy: \(sym).",
+                    def.holes.isEmpty ? "Solid frame with zero blocked holes." : "\(def.holes.count) recessed hole cell(s) excluded by the board mask.",
+                ],
+                steps: [
+                    "Tap a piece card in the tray to select it.",
+                    def.dimension == .threeD ? "Use Rot X / Rot Y / Rot Z to orient the piece and switch Z-layers with the scrubber." : "Use Rotate (and Flip when permitted) to orient the piece.",
+                    "Tap any open board cell to place the piece, or tap a placed piece to pick it back up.",
+                ],
+                winRules: [
+                    "Win when all \(def.problem.pieces.count) pieces fit inside the mask with zero overlaps and pass certificate verification.",
+                    "5 illegal placements trigger Game Over (with Reveal Solution or Reset); up to 10 solver-backed hints per game.",
+                ],
+                tips: [
+                    def.dimension == .threeD ? "Drag the SceneKit viewport to inspect depth and fill bottom layers first." : "Anchor awkward corner or cross pieces early to avoid isolated single-cell cavities.",
+                    "On iPad with a hardware keyboard: R rotates, F flips, Z undoes, and H requests a hint.",
+                ],
+            )
+        }
+        if let def = SpatialVerifiedCatalog.macMahonDefinitions.first(where: { $0.id == id }) {
+            return (
+                pieces: [
+                    "\(def.solvedTiles.count) quadrant-colored tiles on a \(def.rows)×\(def.columns) tray.",
+                    "Every edge color carries a unique symbol: Dot (Crimson), Diamond (Sapphire), Triangle (Gold), Square (Jade).",
+                ],
+                steps: [
+                    "Tap any tile to select it; tap again to rotate 90° clockwise.",
+                    "Tap a second tile to swap positions on the tray.",
+                    "Match every touching inner edge and make all outer border edges \(SpatialDesignTokens.edgeLabel(for: def.borderColor)).",
+                ],
+                winRules: [
+                    "Win when every internal edge pair matches color + symbol and the entire perimeter matches \(SpatialDesignTokens.edgeLabel(for: def.borderColor)).",
+                    "10 alignment hints available per puzzle.",
+                ],
+                tips: [
+                    "Place corner tiles first—each corner must display two border edges of \(SpatialDesignTokens.edgeLabel(for: def.borderColor)).",
+                ],
+            )
+        }
+        if let def = SpatialVerifiedCatalog.dissectionDefinitions.first(where: { $0.id == id }) {
+            return (
+                pieces: [
+                    "\(def.solvedPieces.count) strictly convex integer-grid polygons.",
+                    "Exact target doubled area: \(def.target.areaTwice).",
+                ],
+                steps: [
+                    "Select a polygon chip from the piece tray.",
+                    "Use the directional Nudge arrows to position vertices on the integer lattice.",
+                    "Eliminate all overlaps inside the dashed Solar Gold target outline.",
+                ],
+                winRules: [
+                    "Win when PolygonDissectionValidator confirms exact area coverage, containment, and zero SAT overlap.",
+                    "10 snap-to-verified-position hints available per puzzle.",
+                ],
+                tips: [
+                    "Align the largest base triangles against the square perimeter first, then tuck small polygons into the interior.",
+                ],
+            )
+        }
+        return (
+            pieces: ["Certified combinatorial geometry pieces."],
+            steps: ["Select a piece, orient it, and place it onto the board."],
+            winRules: ["Complete the verified cover within 5 mistakes."],
+            tips: ["Use Undo and solver-backed Hints anytime."],
+        )
+    }
+
+    private func headerText(_ text: String) -> some View {
+        Text(text)
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .foregroundStyle(SpatialDesignTokens.accentBrandLight)
     }
 }

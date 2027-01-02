@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "Game_pentomino_8x8_dudeney.png",
+      "idiom": "universal",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

@@ -388,7 +388,7 @@ Spatial Form uses LexiconForge's restrained editorial card surfaces, flat contro
 - Align Spatial Form’s semantic surfaces, sapphire/gold accents, and status-text colors to LexiconForge; preserve Spatial Form’s category artwork, Marble/Sandalwood/Jade board choices, piece palette, rules, and 48-point controls.
 - Verify compact/regular layouts, Light/Dark and increased-contrast modes, package tests, and the Spatial Form iOS Simulator build; leave solver and gameplay rules unchanged.
 
-### * Step 43: Refine Spatial Form typography and board scale
+### ✓ Step 43: Refine Spatial Form typography and board scale
 Spatial Form gameplay typography and board dimensions use a compact LexiconForge-like visual scale while preserving responsive geometry and accessible interaction.
 
 - Use LexiconForge-aligned dynamic text styles for spatial gameplay titles and supporting status text without reducing readability at larger Dynamic Type sizes.

@@ -204,6 +204,7 @@ public final class PackingGameSession: ObservableObject {
     private var stateGeneration = 0
     private var hintWorker: Task<PackingHintResult, Never>?
     private var cachedLegalPlacements: [Placement]?
+    private var nextRotationAxisIndex = 0
 
     public init(level: SpatialTrainingLevel) throws {
         guard level.startCertificate.verifies(for: level.problem) else {
@@ -212,7 +213,7 @@ public final class PackingGameSession: ObservableObject {
         self.level = level
         placements = level.preplacedPieces.sorted()
         lockedPieceIDs = Set(level.preplacedPieces.map(\.pieceID))
-        statusMessage = "Select a piece, then tap a board cell or choose a coordinate placement."
+        statusMessage = "Drag a piece onto an open board cell, or select it and tap the board."
         if level.dimension == .twoD && level.problem.board.usableCells.count <= 36 {
             cachedLegalPlacements = try? PlacementGenerator.generate(
                 for: level.problem,
@@ -292,6 +293,7 @@ public final class PackingGameSession: ObservableObject {
 
     public func selectPiece(_ pieceID: String) {
         cancelHintSearch()
+        guard !isComplete, !isGameOver else { return }
         guard let piece = remainingPieces.first(where: { $0.id == pieceID }) else {
             statusMessage = "That piece is already placed or is not in this puzzle."
             return
@@ -304,11 +306,43 @@ public final class PackingGameSession: ObservableObject {
             selectedPieceID = pieceID
             selectedOrientation = try? piece.legalOrientations.first
             selectedAnchor = nil
+            nextRotationAxisIndex = 0
         }
         suggestedPlacement = nil
         statusMessage = selectedPieceID == nil
             ? "Selection cleared."
-            : "\(piece.id) selected (\(piece.cells.count) cells). Choose a board cell."
+            : "\(piece.id) selected (\(piece.cells.count) cells). Drag it to an open cell or tap a board cell."
+    }
+
+    @discardableResult
+    public func dropPiece(_ pieceID: String, at coordinate: GridCoordinate) -> Bool {
+        cancelHintSearch()
+        guard !isComplete, !isGameOver, !isComputingHint else { return false }
+        guard let piece = remainingPieces.first(where: { $0.id == pieceID }) else {
+            statusMessage = "That piece is already placed or is not in this puzzle."
+            return false
+        }
+
+        if selectedPieceID != pieceID {
+            selectedPieceID = pieceID
+            selectedOrientation = try? piece.legalOrientations.first
+            selectedAnchor = nil
+            nextRotationAxisIndex = 0
+        }
+        let options = legalPlacementOptions
+        guard !options.isEmpty else {
+            statusMessage = "No legal placement is available for \(piece.id)."
+            return false
+        }
+        guard let placement = options.first(where: { $0.occupiedCells.contains(coordinate) }) else {
+            selectedAnchor = coordinate
+            suggestedPlacement = nil
+            statusMessage = "That drop does not fit \(piece.id) at row \(coordinate.y + 1), column \(coordinate.x + 1)."
+            return false
+        }
+
+        place(placement)
+        return placements.contains { $0.pieceID == pieceID }
     }
 
     public func chooseBoardCell(_ coordinate: GridCoordinate) {
@@ -327,7 +361,7 @@ public final class PackingGameSession: ObservableObject {
         }
 
         guard selectedPieceID != nil else {
-            statusMessage = "Select a remaining piece before choosing a board cell."
+            statusMessage = "Select a piece first, or drag one onto this board cell."
             return
         }
         selectedAnchor = coordinate
@@ -375,28 +409,57 @@ public final class PackingGameSession: ObservableObject {
         selectedOrientation = existing.orientation
         selectedAnchor = nil
         suggestedPlacement = nil
-        statusMessage = "Picked up \(pieceID). Tap a cell to re-place it."
+        nextRotationAxisIndex = 0
+        statusMessage = "Picked up \(pieceID). Drag it onto an open cell or tap the board to re-place it."
     }
 
     public func rotateSelectedPiece() {
         cancelHintSearch()
-        guard let piece = selectedPiece, let current = selectedOrientation,
-              let orientations = try? piece.legalOrientations,
-              !orientations.isEmpty else {
+        guard !isComplete, !isGameOver else { return }
+        guard let piece = selectedPiece, let current = selectedOrientation else {
             statusMessage = "Select a piece before rotating."
             return
         }
-        let index = orientations.firstIndex(of: current) ?? 0
-        selectedOrientation = orientations[(index + 1) % orientations.count]
+
+        if piece.dimension == .threeD {
+            let axes = RotationAxis3D.allCases
+            let axis = axes[nextRotationAxisIndex]
+            nextRotationAxisIndex = (nextRotationAxisIndex + 1) % axes.count
+            rotateAroundAxis(axis)
+            return
+        }
+        guard let orientations = try? piece.legalOrientations, !orientations.isEmpty else {
+            statusMessage = "This piece has no legal orientations."
+            return
+        }
+
+        let quarterTurn = [0, -1, 1, 0]
+        let currentMatrix = current.matrix
+        let rotatedMatrix = [
+            quarterTurn[0] * currentMatrix[0] + quarterTurn[1] * currentMatrix[2],
+            quarterTurn[0] * currentMatrix[1] + quarterTurn[1] * currentMatrix[3],
+            quarterTurn[2] * currentMatrix[0] + quarterTurn[3] * currentMatrix[2],
+            quarterTurn[2] * currentMatrix[1] + quarterTurn[3] * currentMatrix[3],
+        ]
+        guard let rotated = try? LatticeTransform(dimension: .twoD, matrix: rotatedMatrix),
+              orientations.contains(rotated) else {
+            statusMessage = "This piece cannot be rotated in the current orientation."
+            return
+        }
+        selectedOrientation = rotated
         selectedAnchor = nil
         suggestedPlacement = nil
-        statusMessage = "\(piece.id) rotated (\(index + 2 > orientations.count ? 1 : index + 2)/\(orientations.count))."
+        statusMessage = "\(piece.id) rotated 90 degrees."
     }
 
     public func rotateAroundAxis(_ axis: RotationAxis3D) {
         cancelHintSearch()
-        guard let piece = selectedPiece, let current = selectedOrientation,
-              piece.dimension == .threeD else {
+        guard !isComplete, !isGameOver else { return }
+        guard let piece = selectedPiece, let current = selectedOrientation else {
+            statusMessage = "Select a piece before rotating."
+            return
+        }
+        guard piece.dimension == .threeD else {
             rotateSelectedPiece()
             return
         }
@@ -413,9 +476,9 @@ public final class PackingGameSession: ObservableObject {
             selectedOrientation = next
             selectedAnchor = nil
             suggestedPlacement = nil
-            statusMessage = "\(piece.id) rotated around \(axis.rawValue)-axis."
+            statusMessage = "\(piece.id) rotated 90 degrees around the \(axis.rawValue)-axis."
         } else {
-            rotateSelectedPiece()
+            statusMessage = "This piece cannot be rotated in that direction."
         }
     }
 
@@ -462,6 +525,7 @@ public final class PackingGameSession: ObservableObject {
         selectedPieceID = nil
         selectedOrientation = nil
         selectedAnchor = nil
+        nextRotationAxisIndex = 0
         suggestedPlacement = nil
         isComplete = false
         isGameOver = false

@@ -91,4 +91,53 @@ struct SpatialPackingUITests {
         #expect(session.placements.isEmpty)
         #expect(!session.isComplete)
     }
+
+    @MainActor
+    @Test("Selected pieces rotate in quarter turns and dragged pieces place only legally")
+    func pieceRotationAndDragPlacement() throws {
+        let level = try #require(SpatialTrainingCatalog.verifiedDominoLevels().first)
+        let session = try PackingGameSession(level: level)
+        let firstPiece = try #require(level.problem.pieces.first)
+        let secondPiece = try #require(level.problem.pieces.dropFirst().first)
+
+        session.selectPiece(firstPiece.id)
+        let initialOrientation = try #require(session.selectedOrientation)
+        let initialMatrix = initialOrientation.matrix
+        let expectedQuarterTurn = try LatticeTransform(
+            dimension: .twoD,
+            matrix: [-initialMatrix[2], -initialMatrix[3], initialMatrix[0], initialMatrix[1]],
+        )
+        session.rotateSelectedPiece()
+        #expect(session.selectedOrientation == expectedQuarterTurn)
+        session.rotateSelectedPiece()
+        session.rotateSelectedPiece()
+        session.rotateSelectedPiece()
+        #expect(session.selectedOrientation == initialOrientation)
+
+        let target = GridCoordinate(x: 0, y: 0)
+        #expect(session.dropPiece(secondPiece.id, at: target))
+        #expect(session.placements.count == 1)
+        #expect(session.placements.first?.pieceID == secondPiece.id)
+        #expect(session.placements.first?.occupiedCells.contains(target) == true)
+        let mistakesBeforeInvalidDrop = session.mistakes
+        #expect(!session.dropPiece(firstPiece.id, at: target))
+        #expect(session.placements.count == 1)
+        #expect(session.mistakes == mistakesBeforeInvalidDrop)
+    }
+
+    @MainActor
+    @Test("Tapping a 3D piece cycles 90-degree rotations across all axes")
+    func threeDimensionalTapRotationCyclesAxes() throws {
+        let definition = try #require(SpatialVerifiedCatalog.packingDefinitions.first { $0.dimension == .threeD })
+        let session = try PackingGameSession(level: SpatialTrainingLevel(definition: definition))
+        let piece = try #require(session.remainingPieces.first)
+
+        session.selectPiece(piece.id)
+        session.rotateSelectedPiece()
+        #expect(session.statusMessage.contains("X-axis"))
+        session.rotateSelectedPiece()
+        #expect(session.statusMessage.contains("Y-axis"))
+        session.rotateSelectedPiece()
+        #expect(session.statusMessage.contains("Z-axis"))
+    }
 }

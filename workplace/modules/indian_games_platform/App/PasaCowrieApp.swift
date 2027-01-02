@@ -386,6 +386,10 @@ private struct PasaCowrieCatalogGameRow: View {
     let index: Int
 
     private var favoriteIDs: Set<String> { Set(favoriteIDsStorage.split(separator: ",").map(String.init)) }
+    private var remainingFreePlays: Int? {
+        guard access.effectiveEntitlement == .free, entry.tier == .free else { return nil }
+        return access.quota.remainingPlays(for: entry, entitlement: .free)
+    }
     private var stageSummary: String {
         "\(entry.region) · Stage \(IndianGameCampaignProgress.load().currentStage(gameID: entry.id, difficulty: access.selectedDifficulty))/\(IndianGameCampaignProgress.maximumStage) · \(access.selectedDifficulty.displayName)"
     }
@@ -430,19 +434,31 @@ private struct PasaCowrieCatalogGameRow: View {
             .accessibilityValue(stageStatus)
             .accessibilityHint("Opens this board game.")
 
-            Button {
-                var ids = favoriteIDs
-                if ids.remove(entry.id) == nil { ids.insert(entry.id) }
-                favoriteIDsStorage = ids.sorted().joined(separator: ",")
-            } label: {
-                Image(systemName: favoriteIDs.contains(entry.id) ? "star.fill" : "star")
-                    .foregroundStyle(favoriteIDs.contains(entry.id) ? PasaCowrieDesignTokens.accentGold : .secondary)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
+            VStack(spacing: 0) {
+                Button {
+                    var ids = favoriteIDs
+                    if ids.remove(entry.id) == nil { ids.insert(entry.id) }
+                    favoriteIDsStorage = ids.sorted().joined(separator: ",")
+                } label: {
+                    Image(systemName: favoriteIDs.contains(entry.id) ? "star.fill" : "star")
+                        .foregroundStyle(favoriteIDs.contains(entry.id) ? PasaCowrieDesignTokens.accentGold : .secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(favoriteIDs.contains(entry.id) ? "Remove \(entry.name) from favorites" : "Add \(entry.name) to favorites")
+                .accessibilityIdentifier("pasacowrie.favorite.\(entry.id)")
+
+                if let remainingFreePlays {
+                    Text("\(remainingFreePlays)/3 left")
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .frame(width: 72)
+                        .accessibilityLabel("\(remainingFreePlays) of 3 free plays remaining today")
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(favoriteIDs.contains(entry.id) ? "Remove \(entry.name) from favorites" : "Add \(entry.name) to favorites")
-            .accessibilityIdentifier("pasacowrie.favorite.\(entry.id)")
         }
         .padding(.horizontal, 10)
         .modifier(PasaCowrieStripedCardChrome(index: index))
@@ -696,20 +712,14 @@ struct PasaCowrieMatchHistoryView: View {
 }
 
 struct PasaCowrieTierBadge: View {
-    @EnvironmentObject private var access: PasaCowrieAccessState
     let entry: IndianGameEntry
     var body: some View {
-        HStack(spacing: 4) {
-            Text(entry.tier == .free ? "FREE" : "PRO")
-                .font(.system(size: 10, weight: .bold))
-                .padding(.horizontal, 6).padding(.vertical, 2)
-                .background((entry.tier == .free ? Color.green : PasaCowrieDesignTokens.accentGold).opacity(0.16))
-                .foregroundStyle(entry.tier == .free ? Color.green : PasaCowrieDesignTokens.accentGold)
-                .clipShape(Capsule())
-            if access.effectiveEntitlement == .free && entry.tier == .free, let rem = access.quota.remainingPlays(for: entry, entitlement: .free) {
-                Text("\(rem)/3 left").font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
-            }
-        }
+        Text(entry.tier == .free ? "FREE" : "PRO")
+            .font(.system(size: 10, weight: .bold))
+            .padding(.horizontal, 6).padding(.vertical, 2)
+            .background((entry.tier == .free ? Color.green : PasaCowrieDesignTokens.accentGold).opacity(0.16))
+            .foregroundStyle(entry.tier == .free ? Color.green : PasaCowrieDesignTokens.accentGold)
+            .clipShape(Capsule())
     }
 }
 

@@ -38,13 +38,6 @@ final class GanjifaAccessState: ObservableObject {
         }
     }
 
-    func remainingText(for entry: IndianCardGameEntry) -> String {
-        if isPro { return "Pro • Unlimited" }
-        if entry.tier == .paid { return "Ganjifa Pro" }
-        let rem = quota.remainingPlays(for: entry, isProUnlocked: false)
-        return "Free • \(rem)/3 today"
-    }
-
     func recordOutcome(entry: IndianCardGameEntry, level: DifficultyLevel, won: Bool, elapsedSeconds: Int) {
         stats.recordMatch(puzzleID: entry.id, puzzleName: entry.name, level: level, won: won, elapsedSeconds: elapsedSeconds)
         stats.save()
@@ -354,6 +347,20 @@ private struct GanjifaCatalogGameRow: View {
 
     private var favoriteIDs: Set<String> { Set(favoriteIDsStorage.split(separator: ",").map(String.init)) }
 
+    @ViewBuilder
+    private var quotaCaption: some View {
+        if entry.tier == .free {
+            let remaining = access.quota.remainingPlays(for: entry, isProUnlocked: access.isPro)
+            Text(access.isPro ? "Unlimited" : "\(remaining)/3 today")
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .frame(width: 72)
+                .accessibilityLabel(access.isPro ? "Unlimited plays" : "\(remaining) of 3 free plays remaining today")
+        }
+    }
+
     var body: some View {
         HStack(spacing: 8) {
             Button {
@@ -379,19 +386,22 @@ private struct GanjifaCatalogGameRow: View {
             .accessibilityLabel("Play \(entry.name). \(entry.summary)")
             .accessibilityHint("Opens this card game.")
 
-            Button {
-                var ids = favoriteIDs
-                if ids.remove(entry.id) == nil { ids.insert(entry.id) }
-                favoriteIDsStorage = ids.sorted().joined(separator: ",")
-            } label: {
-                Image(systemName: favoriteIDs.contains(entry.id) ? "star.fill" : "star")
-                    .foregroundStyle(favoriteIDs.contains(entry.id) ? GanjifaDesignTokens.accentGold : .secondary)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
+            VStack(spacing: 0) {
+                Button {
+                    var ids = favoriteIDs
+                    if ids.remove(entry.id) == nil { ids.insert(entry.id) }
+                    favoriteIDsStorage = ids.sorted().joined(separator: ",")
+                } label: {
+                    Image(systemName: favoriteIDs.contains(entry.id) ? "star.fill" : "star")
+                        .foregroundStyle(favoriteIDs.contains(entry.id) ? GanjifaDesignTokens.accentGold : .secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(favoriteIDs.contains(entry.id) ? "Remove \(entry.name) from favorites" : "Add \(entry.name) to favorites")
+                .accessibilityIdentifier("ganjifa.favorite.\(entry.id)")
+                quotaCaption
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(favoriteIDs.contains(entry.id) ? "Remove \(entry.name) from favorites" : "Add \(entry.name) to favorites")
-            .accessibilityIdentifier("ganjifa.favorite.\(entry.id)")
         }
         .padding(.horizontal, 10)
         .modifier(GanjifaStripedCardChrome(index: index))
@@ -646,15 +656,13 @@ struct GanjifaMatchHistoryView: View {
 }
 
 struct GanjifaTierBadge: View {
-    @EnvironmentObject private var access: GanjifaAccessState
     let entry: IndianCardGameEntry
     var body: some View {
-        let unlocked = access.isPro || entry.tier == .free
-        Text(access.remainingText(for: entry))
+        Text(entry.tier == .free ? "FREE" : "PRO")
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 6).padding(.vertical, 2)
-            .background((unlocked ? GanjifaDesignTokens.accentBrandLight : GanjifaDesignTokens.accentGold).opacity(0.14))
-            .foregroundStyle(unlocked ? GanjifaDesignTokens.accentBrandLight : GanjifaDesignTokens.accentGold)
+            .background((entry.tier == .free ? GanjifaDesignTokens.accentBrandLight : GanjifaDesignTokens.accentGold).opacity(0.14))
+            .foregroundStyle(entry.tier == .free ? GanjifaDesignTokens.accentBrandLight : GanjifaDesignTokens.accentGold)
             .clipShape(Capsule())
     }
 }

@@ -692,6 +692,7 @@ private struct SpatialPackingGameView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var placementRow = 1
     @State private var placementColumn = 1
+    @State private var showCoordinatePlacement = false
     @State private var showHelp = false
 
     private var isRegularWide: Bool { sizeClass == .regular }
@@ -798,8 +799,8 @@ private struct SpatialPackingGameView: View {
             SpatialContextualHelpSheet(
                 title: session.level.title,
                 details: [
-                    "Select an available piece, then place it by tapping the board or using the row, column, and layer controls. Coordinate controls provide an alternative for dense boards.",
-                    "Rotate or flip only when the puzzle allows that orientation. Occupied cells cannot overlap and every piece must remain inside the board mask.",
+                    "Drag an available piece onto an open board cell to place it. You can also select a piece and tap the board, or use the coordinate controls as an alternative for dense boards.",
+                    "Tap a selected piece again to rotate it 90 degrees; 3D taps cycle through the X, Y, and Z axes. Flip only when the puzzle allows that orientation. Occupied cells cannot overlap and every piece must remain inside the board mask.",
                     "Use Hint for a solver-backed legal placement. Undo reverses the last move; Reset restores the certified starting position.",
                 ],
             )
@@ -967,6 +968,12 @@ private struct SpatialPackingGameView: View {
         .disabled(isHole || session.isComplete || session.isGameOver || session.isComputingHint)
         .accessibilityLabel("Row \(coord.y + 1), column \(coord.x + 1)\(session.level.dimension == .threeD ? ", layer \(coord.z + 1)" : "")")
         .accessibilityValue(isHole ? "Blocked hole" : (owner.map { "Occupied by \($0)" } ?? "Empty"))
+        .dropDestination(for: String.self) { pieceIDs, _ in
+            guard let pieceID = pieceIDs.first,
+                  session.dropPiece(pieceID, at: coord) else { return false }
+            triggerHaptic(.light)
+            return true
+        }
     }
 
     private var pieceTrayCarousel: some View {
@@ -997,11 +1004,16 @@ private struct SpatialPackingGameView: View {
         let selected = session.selectedPieceID == piece.id
         let tint = SpatialDesignTokens.color(for: piece.id)
         return Button {
-            session.selectPiece(piece.id)
-            triggerHaptic(.selection)
+            if selected {
+                session.rotateSelectedPiece()
+                triggerHaptic(.light)
+            } else {
+                session.selectPiece(piece.id)
+                triggerHaptic(.selection)
+            }
         } label: {
             VStack(spacing: 4) {
-                MiniPiecePreview(piece: piece, color: selected ? .white : tint)
+                MiniPiecePreview(piece: piece, orientation: selected ? session.selectedOrientation : nil, color: selected ? .white : tint)
                     .frame(width: 34, height: 28)
                 Text(piece.id)
                     .font(.caption2.weight(.semibold))
@@ -1010,29 +1022,18 @@ private struct SpatialPackingGameView: View {
         }
         .buttonStyle(SpatialSecondaryButtonStyle(tint: tint, isActive: selected))
         .disabled(session.isComplete || session.isGameOver || session.isComputingHint)
+        .accessibilityLabel("Piece \(piece.id)")
+        .accessibilityValue(selected ? (session.level.dimension == .threeD ? "Selected. Tap again to rotate 90 degrees around the next axis." : "Selected. Tap again to rotate 90 degrees.") : "Available. Tap to select, or drag onto an open board cell.")
+        .accessibilityHint(selected ? "Drag this piece onto an open board cell to place it." : "Select the piece, or drag it to an open board cell.")
+        .draggable(piece.id)
     }
 
     private func actionsBar(compact: Bool) -> some View {
         let content = Group {
-            if session.level.dimension == .threeD {
-                Button { session.rotateAroundAxis(.x) } label: { Label("Rot X", systemImage: "rotate.right") }
+            if session.level.dimension == .twoD && session.level.allowReflection {
+                Button { session.flipSelectedPiece() } label: { Label("Flip", systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") }
                     .buttonStyle(SpatialSecondaryButtonStyle())
-                    .disabled(session.selectedPieceID == nil || session.isComputingHint)
-                Button { session.rotateAroundAxis(.y) } label: { Label("Rot Y", systemImage: "rotate.right") }
-                    .buttonStyle(SpatialSecondaryButtonStyle())
-                    .disabled(session.selectedPieceID == nil || session.isComputingHint)
-                Button { session.rotateAroundAxis(.z) } label: { Label("Rot Z", systemImage: "rotate.right") }
-                    .buttonStyle(SpatialSecondaryButtonStyle())
-                    .disabled(session.selectedPieceID == nil || session.isComputingHint)
-            } else {
-                Button { session.rotateSelectedPiece() } label: { Label("Rotate", systemImage: "rotate.right") }
-                    .buttonStyle(SpatialPrimaryButtonStyle())
-                    .disabled(session.selectedPieceID == nil || session.isComputingHint)
-                if session.level.allowReflection {
-                    Button { session.flipSelectedPiece() } label: { Label("Flip", systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") }
-                        .buttonStyle(SpatialSecondaryButtonStyle())
-                        .disabled(!session.canFlipSelectedPiece || session.isComputingHint)
-                }
+                    .disabled(!session.canFlipSelectedPiece || session.isComputingHint)
             }
             Button { Task { await session.requestHint() } } label: {
                 Label("Hint (\(session.hintsRemaining))", systemImage: session.isComputingHint ? "hourglass" : "lightbulb.fill")
@@ -1070,17 +1071,9 @@ private struct SpatialPackingGameView: View {
     private var placementChoicesView: some View {
         if session.selectedPieceID != nil && !session.isComplete && !session.isGameOver {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Place by Coordinates")
+                Text("Drag the selected piece onto an open cell, or tap a board cell.")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
-                Text("Choose a starting cell without tapping the board. The game will place the selected piece only when the move is legal.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { coordinatePickers; coordinatePlacementButton }
-                    VStack(alignment: .leading, spacing: 8) { coordinatePickers; coordinatePlacementButton }
-                }
 
                 if let selectedAnchor = session.selectedAnchor {
                     let options = session.anchorFilteredPlacements
@@ -1110,6 +1103,21 @@ private struct SpatialPackingGameView: View {
                         .frame(maxHeight: 180)
                     }
                 }
+
+                DisclosureGroup("Place by coordinates", isExpanded: $showCoordinatePlacement) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Choose a starting cell without tapping the board. The game still checks every placement for legality.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 8) { coordinatePickers; coordinatePlacementButton }
+                            VStack(alignment: .leading, spacing: 8) { coordinatePickers; coordinatePlacementButton }
+                        }
+                    }
+                    .padding(.top, 6)
+                }
+                .font(.caption.weight(.semibold))
             }
             .padding(10)
             .modifier(SpatialEditorialCardChrome())
@@ -1173,10 +1181,12 @@ private struct SpatialPackingGameView: View {
 
 private struct MiniPiecePreview: View {
     let piece: LatticePiece
+    let orientation: LatticeTransform?
     let color: Color
 
     var body: some View {
-        let cells = piece.cells.filter { $0.z == 0 || piece.dimension == .threeD }
+        let orientedCells = orientation.flatMap { try? piece.orientedCells(using: $0) } ?? piece.cells
+        let cells = orientedCells.filter { $0.z == 0 || piece.dimension == .threeD }
         let maxX = max((cells.map(\.x).max() ?? 0) + 1, 1)
         let maxY = max((cells.map(\.y).max() ?? 0) + 1, 1)
         let tex = SpatialDesignTokens.tileTextureName(for: piece.id)

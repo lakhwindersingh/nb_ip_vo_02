@@ -206,5 +206,96 @@
     "seed": 4200110,
     "prompt": "Crisp 45-degree isometric four-piece rotational pinwheel dissection transforming a symmetrical Greek cross into a solid square, four identical beveled quadrilateral plates in alternating Prussian sapphire (#0F4C81) and solar gold (#D97706) on deep obsidian (#0B0E14), no text.",
     "sha256": "b76fa34b536a72a006f665175a82359be2d87463b4891da3eec8d64dc5804b59"
+  },
+  {
+    "asset": "TileTex_Sapphire",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "20698165-ca73-4f14-8827-8638ab84866d",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300101,
+    "prompt": "Exact straight-down flat top view of a single square luxury anodized Prussian sapphire blue (#0F4C81) machined metal game tile, subtle brushed metallic micro-grain, soft satin inner bevel frame catching cool sky-blue rim light along top and left edges, rich depth, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "c0a1cf4c42b74b6b468db75ee5842f673e6207a17ae3a8cb53daee3e351ec753"
+  },
+  {
+    "asset": "TileTex_Gold",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "0200c616-c31b-4d2c-b756-e7624a3f38a0",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300102,
+    "prompt": "Exact straight-down flat top view of a single square luxury brushed solar gold brass (#D97706) machined game tile, fine satin directional brush grain, crisp chamfered gold bevel highlight along top and left edges, warm metallic sheen, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "62fce6dacce586299f9c559328c0d9d4e48e4936322aebe8b0d66dcd5deb9c3a"
+  },
+  {
+    "asset": "TileTex_Jade",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "dcf70e2a-cc56-4bf2-a30d-74231ba138a4",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300103,
+    "prompt": "Exact straight-down flat top view of a single square luxury carved emerald teal jade (#0E9082) translucent stone game tile, ultra-subtle mineral veining, polished beveled rim with bright specular top highlight, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "725e6e739f028e8bd0f20a8d67e057638146fd4830ec3c9c07dda24638e3ee84"
+  },
+  {
+    "asset": "TileTex_Ruby",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "f6431693-3a27-47dd-95c6-44da43437831",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300104,
+    "prompt": "Exact straight-down flat top view of a single square luxury deep crimson ruby enamel (#BE2E4C) lacquer game tile, subtle ceramic gloss, crisp beveled edge highlight along top and left edges, rich jewel depth, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "0f5516109e8475a4d9478b01a6aa6bfdfc3a40e17cd0f7269241518b3fdaf8f1"
+  },
+  {
+    "asset": "TileTex_Indigo",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "498ae220-eefe-41f6-9310-1737b5732b2c",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300105,
+    "prompt": "Exact straight-down flat top view of a single square luxury frosted royal indigo glass (#4F46CA) game tile, delicate satin sandblasted surface, luminous beveled glass edge catching soft white specular light, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "e91aaaf6b190cd7fee85501c5d9aa43b5489f511f28f56d5462a4d6c67d0fea2"
+  },
+  {
+    "asset": "TileTex_Bronze",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "db0c1f29-b176-4973-a41f-3800706ba949",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300106,
+    "prompt": "Exact straight-down flat top view of a single square luxury burnished antique copper bronze (#AD5810) game tile, subtle hammered satin metal texture, warm beveled edge highlights along top and left edges, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "99ee1f597e353cee1493f1ce11b9125c44654dc2c8c45b44407a6a0fe0f651ee"
+  },
+  {
+    "asset": "TileTex_Recessed",
+    "provider": "Comfy Cloud",
+    "model": "FLUX.2 Klein 4B",
+    "job_id": "01daac33-4662-4d02-9ced-57299ddd2f46",
+    "size": [
+      256,
+      256
+    ],
+    "seed": 4300107,
+    "prompt": "Exact straight-down flat top view of a single square recessed dark obsidian slate (#161B26) board socket cavity, fine matte stone micro-texture, subtle inner dark shadow along top and left edges giving pressed-in depth, zero perspective, fills entire square canvas edge-to-edge, no text, no symbols.",
+    "sha256": "8dfff5849e9955ce3a7ceb134609267df35f1b88172c66c3f839dfd7094acd4f"
   }
 ]

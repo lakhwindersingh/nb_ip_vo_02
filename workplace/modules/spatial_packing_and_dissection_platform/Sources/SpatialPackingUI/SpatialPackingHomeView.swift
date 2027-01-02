@@ -310,18 +310,38 @@ private struct SpatialPackingDiscoverView: View {
                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Color.white.opacity(0.45), lineWidth: 1))
                 .modifier(SpatialAssetThemeModifier())
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(title)
-                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                        .shadow(color: SpatialDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
-                    SpatialBadgePill(badge, tint: badgeTint)
-                    Spacer()
-                    Text(parText)
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background((colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold).opacity(0.16), in: Capsule())
-                        .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        Text(title)
+                            .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            .shadow(color: SpatialDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                            .lineLimit(1)
+                        SpatialBadgePill(badge, tint: badgeTint)
+                        Spacer(minLength: 4)
+                        Text(parText)
+                            .font(.caption2.weight(.semibold))
+                            .fixedSize()
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background((colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold).opacity(0.16), in: Capsule())
+                            .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(title)
+                            .font(.system(.subheadline, design: .rounded).weight(.bold))
+                            .shadow(color: SpatialDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
+                            .fixedSize(horizontal: false, vertical: true)
+                        HStack(spacing: 6) {
+                            SpatialBadgePill(badge, tint: badgeTint)
+                            Text(parText)
+                                .font(.caption2.weight(.semibold))
+                                .fixedSize()
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 3)
+                                .background((colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold).opacity(0.16), in: Capsule())
+                                .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
+                        }
+                    }
                 }
                 Text(detail)
                     .font(.caption)
@@ -727,11 +747,11 @@ private struct SpatialPackingGameView: View {
         VStack(alignment: .leading, spacing: 3) {
             HStack {
                 Text(session.level.subtitle)
-                    .font(.system(.caption, design: .rounded).weight(.bold))
+                    .font(.system(.subheadline, design: .rounded).weight(.bold))
                 Spacer()
                 Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
-                    .font(.caption.monospacedDigit().bold())
-                    .foregroundStyle(SpatialDesignTokens.accentGold)
+                    .font(.caption.monospacedDigit().weight(.bold))
+                    .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
             }
             Text(session.statusMessage)
                 .font(.caption)
@@ -806,36 +826,19 @@ private struct SpatialPackingGameView: View {
         let isHole = session.level.holes.contains(coord)
         let isSuggested = session.suggestedPlacement?.occupiedCells.contains(coord) == true
         let isLocked = owner.map { session.lockedPieceIDs.contains($0) } ?? false
-        let fill: Color = {
-            if isHole { return Color.black.opacity(0.68) }
-            if let owner { return SpatialDesignTokens.color(for: owner) }
-            return colorScheme == .dark ? Color.white.opacity(0.08) : Color.black.opacity(0.05)
-        }()
 
         return Button {
             session.chooseBoardCell(coord)
             triggerHaptic(.light)
         } label: {
-            ZStack {
-                RoundedRectangle(cornerRadius: 5, style: .continuous)
-                    .fill(fill)
-                if isHole {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(.white.opacity(0.45))
-                } else if let owner {
-                    Text(String(owner.prefix(2)))
-                        .font(.system(size: session.level.width >= 10 ? 8 : 11, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(1)
-                }
-                RoundedRectangle(cornerRadius: 5, style: .continuous)
-                    .stroke(
-                        isSuggested ? SpatialDesignTokens.accentGoldBright : (isLocked ? Color.white.opacity(0.85) : Color.white.opacity(0.28)),
-                        lineWidth: isSuggested ? 2.5 : 0.8,
-                    )
-            }
+            SpatialLuxuryTileView(
+                pieceID: owner,
+                isHole: isHole,
+                isSuggested: isSuggested,
+                isLocked: isLocked,
+                labelText: owner.map { String($0.prefix(2)) },
+                cornerRadius: side < 26 ? 4 : 6,
+            )
             .frame(width: side, height: side)
             .contentShape(Rectangle())
         }
@@ -880,7 +883,7 @@ private struct SpatialPackingGameView: View {
                 MiniPiecePreview(piece: piece, color: selected ? .white : tint)
                     .frame(width: 34, height: 28)
                 Text(piece.id)
-                    .font(.caption2.weight(.bold))
+                    .font(.caption2.weight(.semibold))
             }
             .frame(minWidth: 56, minHeight: 54)
         }
@@ -985,14 +988,26 @@ private struct MiniPiecePreview: View {
         let cells = piece.cells.filter { $0.z == 0 || piece.dimension == .threeD }
         let maxX = max((cells.map(\.x).max() ?? 0) + 1, 1)
         let maxY = max((cells.map(\.y).max() ?? 0) + 1, 1)
-        Canvas { ctx, size in
-            let step = min(size.width / CGFloat(maxX), size.height / CGFloat(maxY))
-            let ox = (size.width - step * CGFloat(maxX)) / 2
-            let oy = (size.height - step * CGFloat(maxY)) / 2
-            for c in cells {
-                let rect = CGRect(x: ox + CGFloat(c.x) * step + 1, y: oy + CGFloat(c.y) * step + 1, width: max(2, step - 2), height: max(2, step - 2))
-                ctx.fill(Path(roundedRect: rect, cornerRadius: 2), with: .color(color))
+        let tex = SpatialDesignTokens.tileTextureName(for: piece.id)
+        GeometryReader { geo in
+            let step = min(geo.size.width / CGFloat(maxX), geo.size.height / CGFloat(maxY))
+            let ox = (geo.size.width - step * CGFloat(maxX)) / 2
+            let oy = (geo.size.height - step * CGFloat(maxY)) / 2
+            ZStack {
+                ForEach(cells, id: \.self) { cell in
+                    let side = max(3, step - 1.5)
+                    let shape = RoundedRectangle(cornerRadius: max(1.5, side * 0.22), style: .continuous)
+                    Image(tex)
+                        .resizable()
+                        .scaledToFill()
+                        .overlay(shape.strokeBorder(Color.white.opacity(0.62), lineWidth: 0.7))
+                        .frame(width: side, height: side)
+                        .clipShape(shape)
+                        .shadow(color: Color.black.opacity(0.32), radius: 1, x: 0, y: 0.8)
+                        .position(x: ox + (CGFloat(cell.x) + 0.5) * step, y: oy + (CGFloat(cell.y) + 0.5) * step)
+                }
             }
         }
+        .accessibilityHidden(true)
     }
 }

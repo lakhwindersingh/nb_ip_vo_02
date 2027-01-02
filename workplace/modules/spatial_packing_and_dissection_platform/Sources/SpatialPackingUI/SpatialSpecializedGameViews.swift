@@ -131,15 +131,22 @@ private struct SceneKitPolycubeRepresentable: UIViewRepresentable {
         sliceNode.position = SCNVector3(0, Float(activeLayerZ) - oy - 0.5, 0)
         container.addChildNode(sliceNode)
 
-        // Placed voxels
+        // Placed voxels with Comfy Cloud machined tile textures & PBR clearcoat
         for placement in placements {
-            let uiColor = UIColor(SpatialDesignTokens.color(for: placement.pieceID))
             let mat = SCNMaterial()
-            mat.diffuse.contents = uiColor
-            mat.specular.contents = UIColor.white.withAlphaComponent(0.55)
+            mat.lightingModel = .physicallyBased
+            let texName = SpatialDesignTokens.tileTextureName(for: placement.pieceID)
+            if let image = UIImage(named: texName) {
+                mat.diffuse.contents = image
+            } else {
+                mat.diffuse.contents = UIColor(SpatialDesignTokens.color(for: placement.pieceID))
+            }
+            mat.metalness.contents = 0.55
             mat.roughness.contents = 0.25
+            mat.clearCoat.contents = 0.65
+            mat.clearCoatRoughness.contents = 0.14
             for cell in placement.occupiedCells {
-                let box = SCNBox(width: 0.92, height: 0.92, length: 0.92, chamferRadius: 0.09)
+                let box = SCNBox(width: 0.92, height: 0.92, length: 0.92, chamferRadius: 0.11)
                 box.materials = [mat]
                 let node = SCNNode(geometry: box)
                 node.position = SCNVector3(Float(cell.x) - ox, Float(cell.z) - oy, Float(cell.y) - oz)
@@ -412,47 +419,88 @@ private struct MacMahonTileView: View {
             let w = geo.size.width
             let h = geo.size.height
             let c = CGPoint(x: w / 2, y: h / 2)
+            let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
             ZStack {
-                triangle([CGPoint(x: 0, y: 0), CGPoint(x: w, y: 0), c], color: SpatialDesignTokens.edgeColor(for: tile.top))
-                triangle([CGPoint(x: w, y: 0), CGPoint(x: w, y: h), c], color: SpatialDesignTokens.edgeColor(for: tile.right))
-                triangle([CGPoint(x: w, y: h), CGPoint(x: 0, y: h), c], color: SpatialDesignTokens.edgeColor(for: tile.bottom))
-                triangle([CGPoint(x: 0, y: h), CGPoint(x: 0, y: 0), c], color: SpatialDesignTokens.edgeColor(for: tile.left))
+                triangle([CGPoint(x: 0, y: 0), CGPoint(x: w, y: 0), c], color: SpatialDesignTokens.edgeColor(for: tile.top), start: .top, end: .bottom)
+                triangle([CGPoint(x: w, y: 0), CGPoint(x: w, y: h), c], color: SpatialDesignTokens.edgeColor(for: tile.right), start: .trailing, end: .leading)
+                triangle([CGPoint(x: w, y: h), CGPoint(x: 0, y: h), c], color: SpatialDesignTokens.edgeColor(for: tile.bottom), start: .bottom, end: .top)
+                triangle([CGPoint(x: 0, y: h), CGPoint(x: 0, y: 0), c], color: SpatialDesignTokens.edgeColor(for: tile.left), start: .leading, end: .trailing)
 
-                // Mandatory non-color symbols
-                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.top)).font(.system(size: min(w, h) * 0.16)).foregroundStyle(.white).position(x: w * 0.5, y: h * 0.18)
-                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.right)).font(.system(size: min(w, h) * 0.16)).foregroundStyle(.white).position(x: w * 0.82, y: h * 0.5)
-                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.bottom)).font(.system(size: min(w, h) * 0.16)).foregroundStyle(.white).position(x: w * 0.5, y: h * 0.82)
-                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.left)).font(.system(size: min(w, h) * 0.16)).foregroundStyle(.white).position(x: w * 0.18, y: h * 0.5)
+                // Subtle top specular glass bevel sheen
+                shape.fill(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.28), Color.clear, Color.black.opacity(0.18)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing,
+                    ),
+                )
 
+                // Mandatory non-color symbols with embossed drop shadow
+                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.top))
+                    .font(.system(size: min(w, h) * 0.16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.55), radius: 1.5, x: 0, y: 1)
+                    .position(x: w * 0.5, y: h * 0.18)
+                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.right))
+                    .font(.system(size: min(w, h) * 0.16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.55), radius: 1.5, x: 0, y: 1)
+                    .position(x: w * 0.82, y: h * 0.5)
+                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.bottom))
+                    .font(.system(size: min(w, h) * 0.16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.55), radius: 1.5, x: 0, y: 1)
+                    .position(x: w * 0.5, y: h * 0.82)
+                Image(systemName: SpatialDesignTokens.edgeSymbol(for: tile.left))
+                    .font(.system(size: min(w, h) * 0.16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.55), radius: 1.5, x: 0, y: 1)
+                    .position(x: w * 0.18, y: h * 0.5)
+
+                // Brushed brass center medallion badge
                 Text(tile.id)
-                    .font(.system(size: 9, weight: .bold, design: .rounded))
-                    .padding(.horizontal, 4)
-                    .padding(.vertical, 1)
-                    .background(Color.black.opacity(0.62), in: Capsule())
+                    .font(.system(.caption2, design: .rounded).weight(.bold))
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2)
+                    .background(
+                        LinearGradient(colors: [Color.black.opacity(0.82), Color.black.opacity(0.60)], startPoint: .top, endPoint: .bottom),
+                        in: Capsule(),
+                    )
+                    .overlay(Capsule().stroke(SpatialDesignTokens.accentGoldBright.opacity(0.75), lineWidth: 0.9))
                     .foregroundStyle(.white)
             }
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(shape)
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(isSelected ? SpatialDesignTokens.accentGoldBright : (borderMismatch ? Color.red.opacity(0.85) : Color.white.opacity(0.55)), lineWidth: isSelected ? 3.5 : (borderMismatch ? 2 : 1))
-                    .allowsHitTesting(false),
+                shape.strokeBorder(
+                    isSelected ? SpatialDesignTokens.accentGoldBright : (borderMismatch ? Color.red.opacity(0.90) : Color.white.opacity(0.68)),
+                    lineWidth: isSelected ? 3.5 : (borderMismatch ? 2.2 : 1.2),
+                )
+                .allowsHitTesting(false),
             )
+            .shadow(color: Color.black.opacity(isSelected ? 0.36 : 0.22), radius: isSelected ? 5 : 2.5, x: 0, y: 2)
         }
         .aspectRatio(1, contentMode: .fit)
         .frame(minWidth: 48, minHeight: 48)
     }
 
-    private func triangle(_ pts: [CGPoint], color: Color) -> some View {
-        Path { path in
+    private func triangle(_ pts: [CGPoint], color: Color, start: UnitPoint, end: UnitPoint) -> some View {
+        let p = Path { path in
             path.addLines(pts)
             path.closeSubpath()
         }
-        .fill(color)
+        return p.fill(
+            LinearGradient(
+                colors: [color.opacity(0.98), color.opacity(0.74)],
+                startPoint: start,
+                endPoint: end,
+            ),
+        )
         .overlay(
-            Path { path in
-                path.addLines(pts)
-                path.closeSubpath()
-            }.stroke(Color.white.opacity(0.45), lineWidth: 1),
+            p.stroke(
+                LinearGradient(colors: [SpatialDesignTokens.accentGoldBright.opacity(0.65), Color.white.opacity(0.45)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                lineWidth: 1.2,
+            ),
         )
     }
 }
@@ -539,16 +587,38 @@ public struct PolygonDissectionGameView: View {
                             let tPath = path(for: definition.target, pad: pad, scale: scale)
                             context.stroke(tPath, with: .color(SpatialDesignTokens.accentGold), style: StrokeStyle(lineWidth: 2.5, dash: [6, 4]))
 
-                            // Pieces
+                            // Pieces rendered as beveled metallic/enameled plates
                             for piece in pieces {
                                 let pPath = path(for: piece, pad: pad, scale: scale)
                                 let base = SpatialDesignTokens.color(for: piece.id)
                                 let selected = piece.id == selectedPieceID
-                                context.fill(pPath, with: .color(base.opacity(selected ? 0.92 : 0.76)))
+                                let bounds = pPath.boundingRect
+                                context.fill(
+                                    pPath,
+                                    with: .linearGradient(
+                                        Gradient(colors: [base.opacity(selected ? 1.0 : 0.94), base.opacity(selected ? 0.78 : 0.68)]),
+                                        startPoint: CGPoint(x: bounds.minX, y: bounds.minY),
+                                        endPoint: CGPoint(x: bounds.maxX, y: bounds.maxY),
+                                    ),
+                                )
+                                context.fill(
+                                    pPath,
+                                    with: .linearGradient(
+                                        Gradient(colors: [.white.opacity(0.26), .clear, .black.opacity(0.18)]),
+                                        startPoint: CGPoint(x: bounds.midX, y: bounds.minY),
+                                        endPoint: CGPoint(x: bounds.midX, y: bounds.maxY),
+                                    ),
+                                )
                                 context.stroke(
                                     pPath,
-                                    with: .color(selected ? SpatialDesignTokens.accentGoldBright : .white),
-                                    lineWidth: selected ? 3 : 1.5,
+                                    with: .color(selected ? SpatialDesignTokens.accentGoldBright : .white.opacity(0.85)),
+                                    lineWidth: selected ? 3 : 1.6,
+                                )
+                                context.draw(
+                                    Text(piece.id)
+                                        .font(.system(.caption2, design: .rounded).weight(.bold))
+                                        .foregroundStyle(.white),
+                                    at: CGPoint(x: bounds.midX, y: bounds.midY),
                                 )
                             }
                         }

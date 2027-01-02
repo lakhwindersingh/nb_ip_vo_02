@@ -17,7 +17,25 @@ public enum SpatialDesignTokens {
     public static let regularBoardMaxSide: CGFloat = 420
     public static let compact3DViewportHeight: CGFloat = 140
     public static let regular3DViewportHeight: CGFloat = 190
-    public static let gameTitleFont: Font = .headline.weight(.bold)
+    public static let gameTitleFont: Font = .system(.subheadline, design: .rounded).weight(.bold)
+
+    public static let tileTextures: [String] = [
+        "TileTex_Sapphire",
+        "TileTex_Gold",
+        "TileTex_Jade",
+        "TileTex_Ruby",
+        "TileTex_Indigo",
+        "TileTex_Bronze",
+    ]
+
+    public static func tileTextureName(for pieceID: String) -> String {
+        var hash: UInt64 = 14_695_981_039_346_656_037
+        for byte in pieceID.utf8 {
+            hash ^= UInt64(byte)
+            hash &*= 1_099_511_628_211
+        }
+        return tileTextures[Int(hash % UInt64(tileTextures.count))]
+    }
 
     public static func boardCellSide(rows: Int, columns: Int, maxSide: CGFloat, showsCoordinateLabels: Bool = false) -> CGFloat {
         guard rows > 0, columns > 0, maxSide.isFinite, maxSide > 0 else { return 0 }
@@ -426,5 +444,118 @@ public struct SpatialBoardSurfaceModifier: ViewModifier {
 
     public func body(content: Content) -> some View {
         content.modifier(Dokus3DBoardModifier(tint: tint, cornerRadius: cornerRadius))
+    }
+}
+
+/// Reusable tactile beveled tile view backed by Comfy Cloud machined textures.
+public struct SpatialLuxuryTileView: View {
+    @Environment(\.colorScheme) private var colorScheme
+    public let pieceID: String?
+    public let isHole: Bool
+    public let isSuggested: Bool
+    public let isLocked: Bool
+    public let labelText: String?
+    public let cornerRadius: CGFloat
+
+    public init(
+        pieceID: String?,
+        isHole: Bool = false,
+        isSuggested: Bool = false,
+        isLocked: Bool = false,
+        labelText: String? = nil,
+        cornerRadius: CGFloat = 6,
+    ) {
+        self.pieceID = pieceID
+        self.isHole = isHole
+        self.isSuggested = isSuggested
+        self.isLocked = isLocked
+        self.labelText = labelText
+        self.cornerRadius = cornerRadius
+    }
+
+    public var body: some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        ZStack {
+            if isHole {
+                Image("TileTex_Recessed")
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(0.95)
+                    .allowsHitTesting(false)
+                shape.fill(Color.black.opacity(0.45))
+                Image(systemName: "xmark")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white.opacity(0.42))
+            } else if let pieceID {
+                let tint = SpatialDesignTokens.color(for: pieceID)
+                let tex = SpatialDesignTokens.tileTextureName(for: pieceID)
+                Image(tex)
+                    .resizable()
+                    .scaledToFill()
+                    .allowsHitTesting(false)
+                shape.fill(
+                    LinearGradient(
+                        colors: [tint.opacity(0.18), Color.clear, Color.black.opacity(0.18)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing,
+                    ),
+                )
+                // Glossy top bevel highlight
+                shape.fill(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.32), Color.clear, Color.black.opacity(0.14)],
+                        startPoint: .top,
+                        endPoint: .bottom,
+                    ),
+                )
+                if let labelText, !labelText.isEmpty {
+                    Text(labelText)
+                        .font(.system(.caption2, design: .rounded).weight(.bold))
+                        .foregroundStyle(.white)
+                        .shadow(color: Color.black.opacity(0.75), radius: 1.2, x: 0, y: 1)
+                        .minimumScaleFactor(0.55)
+                        .lineLimit(1)
+                }
+            } else {
+                Image("TileTex_Recessed")
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(colorScheme == .dark ? 0.52 : 0.16)
+                    .allowsHitTesting(false)
+                shape.fill(colorScheme == .dark ? Color.black.opacity(0.28) : Color.black.opacity(0.05))
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [Color.black.opacity(colorScheme == .dark ? 0.45 : 0.14), Color.white.opacity(colorScheme == .dark ? 0.08 : 0.45)],
+                        startPoint: .top,
+                        endPoint: .bottom,
+                    ),
+                    lineWidth: 1,
+                )
+            }
+        }
+        .clipShape(shape)
+        .overlay {
+            if pieceID != nil {
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [Color.white.opacity(isLocked ? 0.85 : 0.62), Color.black.opacity(0.35)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing,
+                    ),
+                    lineWidth: isLocked ? 1.8 : 1.1,
+                )
+                .allowsHitTesting(false)
+            }
+            if isSuggested {
+                shape.strokeBorder(SpatialDesignTokens.accentGoldBright, lineWidth: 2.5)
+                    .allowsHitTesting(false)
+            }
+        }
+        .shadow(
+            color: pieceID != nil ? Color.black.opacity(0.28) : .clear,
+            radius: pieceID != nil ? 2.5 : 0,
+            x: 0,
+            y: pieceID != nil ? 1.5 : 0,
+        )
     }
 }

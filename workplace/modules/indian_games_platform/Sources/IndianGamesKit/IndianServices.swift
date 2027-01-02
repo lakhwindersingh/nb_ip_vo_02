@@ -176,6 +176,20 @@ public struct IndianGameCampaignProgress: Sendable, Codable {
     }
 }
 
+public struct PasaCowriePurchaseOption: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let displayName: String
+    public let displayPrice: String
+    public let billingTerms: String
+
+    public init(id: String, displayName: String, displayPrice: String, billingTerms: String) {
+        self.id = id
+        self.displayName = displayName
+        self.displayPrice = displayPrice
+        self.billingTerms = billingTerms
+    }
+}
+
 public actor StoreKit2EntitlementService {
     public static let proProductIDs: [String] = [
         "com.neutronbinary.varga.pro.monthly",
@@ -190,6 +204,27 @@ public actor StoreKit2EntitlementService {
     deinit { updatesTask?.cancel() }
 
     public func currentTier() -> EntitlementTier { tier }
+
+    public func availableProProducts() async -> [PasaCowriePurchaseOption] {
+        #if canImport(StoreKit)
+        do {
+            let products = try await Product.products(for: Self.proProductIDs)
+            return Self.proProductIDs.compactMap { productID in
+                guard let product = products.first(where: { $0.id == productID }) else { return nil }
+                return PasaCowriePurchaseOption(
+                    id: product.id,
+                    displayName: product.displayName,
+                    displayPrice: product.displayPrice,
+                    billingTerms: Self.billingTerms(for: product)
+                )
+            }
+        } catch {
+            return []
+        }
+        #else
+        return []
+        #endif
+    }
 
     public func startTransactionListener(onEntitlementUpdated: @escaping @Sendable (EntitlementTier) -> Void) {
         #if canImport(StoreKit)
@@ -222,12 +257,19 @@ public actor StoreKit2EntitlementService {
     }
 
     public func purchasePro() async -> (tier: EntitlementTier, message: String) {
+        await purchase(productID: Self.proProductIDs.first ?? "")
+    }
+
+    public func purchase(productID: String) async -> (tier: EntitlementTier, message: String) {
         #if canImport(StoreKit)
+        guard Self.proProductIDs.contains(productID) else {
+            return (tier, "That PasaCowrie Pro product is not available.")
+        }
         do {
-            let products = try await Product.products(for: Self.proProductIDs)
-            guard let product = products.first else {
+            let products = try await Product.products(for: [productID])
+            guard let product = products.first(where: { $0.id == productID }) else {
                 let currentTier = await refreshEntitlements()
-                return (currentTier, "No Pro products are currently available from the App Store.")
+                return (currentTier, "This PasaCowrie Pro product is not currently available from the App Store.")
             }
             let result = try await product.purchase()
             switch result {
@@ -235,7 +277,7 @@ public actor StoreKit2EntitlementService {
                 guard case .verified(let transaction) = verification else {
                     return (tier, "Purchase could not be verified by the App Store.")
                 }
-                guard Self.proProductIDs.contains(transaction.productID), transaction.revocationDate == nil else {
+                guard transaction.productID == productID, transaction.revocationDate == nil else {
                     await transaction.finish()
                     return (await refreshEntitlements(), "Purchase is not an active PasaCowrie Pro entitlement.")
                 }
@@ -257,6 +299,25 @@ public actor StoreKit2EntitlementService {
         return (.free, "StoreKit is unavailable; Pro cannot be purchased on this device.")
         #endif
     }
+
+    #if canImport(StoreKit)
+    private static func billingTerms(for product: Product) -> String {
+        guard let subscription = product.subscription else {
+            return "One-time purchase; does not renew."
+        }
+        let period = subscription.subscriptionPeriod
+        let unit: String
+        switch period.unit {
+        case .day: unit = "day"
+        case .week: unit = "week"
+        case .month: unit = "month"
+        case .year: unit = "year"
+        @unknown default: unit = "billing period"
+        }
+        let cadence = period.value == 1 ? unit : "\(period.value) \(unit)s"
+        return "Auto-renews every \(cadence). Cancel in Apple account settings."
+    }
+    #endif
 
     public func restorePurchases() async -> EntitlementTier {
         #if canImport(StoreKit)

@@ -848,7 +848,6 @@ private struct SpatialPackingGameView: View {
         .accessibilityHidden(true)
     }
 
-
     @ViewBuilder
     private var campaignCompletion: some View {
         if session.isComplete && session.level.stage > 0 {

@@ -220,15 +220,15 @@ public struct GanjifaTableView: View {
             circularCardView(card: card, size: handCardSize, isDimmed: isDimmed, isHinted: isHinted)
             if let rankLabel = handCardRankLabel(for: card) {
                 Text(rankLabel)
-                    .font(.caption2.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Text(card.suit.name)
-                .font(.caption2)
+                .font(.caption)
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(width: handCardSize)
         .contentShape(Rectangle())

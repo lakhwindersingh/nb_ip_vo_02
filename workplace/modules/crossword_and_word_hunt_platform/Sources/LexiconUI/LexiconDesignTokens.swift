@@ -378,22 +378,13 @@ public struct LexiconGameplayHUD: View {
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
             }
 
-            HStack(spacing: 6) {
-                actionButton("New", icon: "arrow.counterclockwise", label: "New / Reset", action: onNew)
-                if let onUndo {
-                    actionButton("Undo", icon: "arrow.uturn.backward", tint: LexiconDesignTokens.accentGold, action: onUndo)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) {
+                    actionItems
                 }
-                if let onCheck {
-                    actionButton("Check", icon: "checkmark", action: onCheck)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+                    actionItems
                 }
-                actionButton("Hint", icon: "lightbulb", label: "AI Hint", tint: LexiconDesignTokens.accentEmerald, action: onHint)
-                actionButton("Speak", icon: "speaker.wave.2") {
-                    if let onSpeak { onSpeak() } else { LexiconAppleAICoach.shared.speak(status) }
-                }
-                actionButton("Large", icon: "textformat.size", label: "Large Print", tint: largePrint ? LexiconDesignTokens.accentGold : .secondary) {
-                    largePrint.toggle()
-                }
-                .accessibilityAddTraits(largePrint ? .isSelected : [])
             }
         }
         .padding(.horizontal)
@@ -404,14 +395,33 @@ public struct LexiconGameplayHUD: View {
             VStack(spacing: 2) {
                 Image(systemName: icon)
                 Text(title)
-                    .font(.caption2)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .font(.caption2.weight(largePrint ? .semibold : .regular))
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(maxWidth: .infinity)
+            .frame(minWidth: 48, maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
         }
         .buttonStyle(LexiconSecondaryButtonStyle(tint: tint, fillsWidth: true))
         .accessibilityLabel(label ?? title)
+    }
+
+    @ViewBuilder
+    private var actionItems: some View {
+        actionButton("New", icon: "arrow.counterclockwise", label: "New / Reset", action: onNew)
+        if let onUndo {
+            actionButton("Undo", icon: "arrow.uturn.backward", tint: LexiconDesignTokens.accentGold, action: onUndo)
+        }
+        if let onCheck {
+            actionButton("Check", icon: "checkmark", action: onCheck)
+        }
+        actionButton("Hint", icon: "lightbulb", label: "AI Hint", tint: LexiconDesignTokens.accentEmerald, action: onHint)
+        actionButton("Speak", icon: "speaker.wave.2") {
+            if let onSpeak { onSpeak() } else { LexiconAppleAICoach.shared.speak(status) }
+        }
+        actionButton("Large", icon: "textformat.size", label: "Large Print", tint: largePrint ? LexiconDesignTokens.accentGold : .secondary) {
+            largePrint.toggle()
+        }
+        .accessibilityAddTraits(largePrint ? .isSelected : [])
     }
 }
 
@@ -430,7 +440,9 @@ public struct LexiconAppleDictionarySheet: UIViewControllerRepresentable {
 public struct LexiconRulesGuideSheet: View {
     public let entry: LexiconGameEntry
     @Environment(\.dismiss) private var dismiss
+#if DEBUG
     @AppStorage(LexiconTestTierMode.storageKey) private var testTierRaw = LexiconTestTierMode.live.rawValue
+#endif
 
     public init(entry: LexiconGameEntry) { self.entry = entry }
 
@@ -447,6 +459,7 @@ public struct LexiconRulesGuideSheet: View {
                     infoBox(title: "Senior & ADA Accessibility", text: entry.adaNote, icon: "accessibility")
                     infoBox(title: "Fair-Play Boundary Rule", text: entry.boundaryRule, icon: "checkmark.shield.fill")
 
+#if DEBUG
                     VStack(alignment: .leading, spacing: 8) {
                         Label("Tier Testing Mode (QA)", systemImage: "slider.horizontal.3")
                             .font(.subheadline.bold())
@@ -463,6 +476,7 @@ public struct LexiconRulesGuideSheet: View {
                     .padding()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(RoundedRectangle(cornerRadius: 12).fill(LexiconDesignTokens.accentBrandLight.opacity(0.10)))
+#endif
 
                     VStack(alignment: .leading, spacing: 6) {
                         Label("How to Play (Step-by-Step)", systemImage: "list.number").font(.headline)

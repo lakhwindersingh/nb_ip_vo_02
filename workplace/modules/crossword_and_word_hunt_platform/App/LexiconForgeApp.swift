@@ -17,16 +17,24 @@ final class LexiconAccessState: ObservableObject {
     @Published var stats: LexiconStatsStore = LexiconStatsStore.load()
     @Published var isProcessingPurchase = false
     @Published var purchaseMessage: String?
+    @Published var purchaseOptions: [LexiconPurchaseOption] = []
+    @Published var isLoadingPurchaseOptions = false
+#if DEBUG
     @AppStorage(LexiconTestTierMode.storageKey) var testTierRaw = LexiconTestTierMode.live.rawValue {
         didSet { objectWillChange.send() }
     }
+#endif
 
     var effectiveEntitlement: LexiconEntitlementTier {
+#if DEBUG
         switch LexiconTestTierMode(rawValue: testTierRaw) ?? .live {
         case .live: return storeKitEntitlement
         case .forceFree: return .free
         case .forcePro: return .pro
         }
+#else
+        storeKitEntitlement
+#endif
     }
 
     private let storeKit = LexiconStoreKitEntitlementService()
@@ -43,7 +51,7 @@ final class LexiconAccessState: ObservableObject {
         if quota.recordPlay(for: entry, entitlement: effectiveEntitlement) {
             activeGame = entry
         } else if entry.tier == .paid {
-            paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all 30 games and unlimited daily plays."
+            paywallReason = "\(entry.name) is a LexiconForge Pro specialist game. Upgrade to unlock all \(WordGameCatalog.shared.allGames.count) games and unlimited daily plays."
         } else {
             paywallReason = "All 3 free daily plays used for \(entry.name) today. Upgrade to LexiconForge Pro for unlimited sessions."
         }
@@ -54,11 +62,18 @@ final class LexiconAccessState: ObservableObject {
         stats.save()
     }
 
-    func upgradeToPro() {
+    func loadPurchaseOptions() async {
+        guard !isLoadingPurchaseOptions else { return }
+        isLoadingPurchaseOptions = true
+        purchaseOptions = await storeKit.availablePurchaseOptions()
+        isLoadingPurchaseOptions = false
+    }
+
+    func purchasePro(productID: String) {
         guard !isProcessingPurchase else { return }
         isProcessingPurchase = true
         Task {
-            let res = await storeKit.purchasePro()
+            let res = await storeKit.purchase(productID: productID)
             storeKitEntitlement = res.tier
             purchaseMessage = res.message
             isProcessingPurchase = false
@@ -149,7 +164,6 @@ struct LexiconMainTabView: View {
     @EnvironmentObject private var access: LexiconAccessState
     @AppStorage("lexicon_theme") private var themeRaw = LexiconBoardTheme.editorialIvory.rawValue
     @AppStorage("lexicon_large_print") private var largePrint = false
-    @AppStorage(LexiconTestTierMode.storageKey) private var testTierRaw = LexiconTestTierMode.live.rawValue
 
     var body: some View {
         TabView {
@@ -345,15 +359,19 @@ struct LexiconMainTabView: View {
                         }
                     }
                 }
-                Section("LexiconForge Pro & Tier Testing") {
+                Section("LexiconForge Pro") {
                     Text("Effective Plan: \(access.effectiveEntitlement.rawValue.uppercased())")
-                    Picker("Tier Testing Mode", selection: $testTierRaw) {
+#if DEBUG
+                    Picker("Tier Testing Mode", selection: $access.testTierRaw) {
                         ForEach(LexiconTestTierMode.allCases) { mode in
                             Text(mode.rawValue).tag(mode.rawValue)
                         }
                     }
                     .pickerStyle(.segmented)
-                    Button("Upgrade to Pro") { access.upgradeToPro() }
+#endif
+                    Button("View Pro Options") {
+                        access.paywallReason = "Unlock all \(WordGameCatalog.shared.allGames.count) games and remove the daily play limit."
+                    }
                     Button("Restore Purchases") { access.restorePurchases() }
                 }
                 Section("Privacy & Product Notice") {
@@ -473,10 +491,41 @@ struct LexiconPaywallSheet: View {
                     .multilineTextAlignment(.center)
                     .font(.body)
                     .foregroundStyle(.secondary)
-                Button("Unlock All 30 Games") { access.upgradeToPro() }
-                    .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+                if let status = access.purchaseMessage {
+                    Text(status)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                if access.isLoadingPurchaseOptions {
+                    ProgressView("Loading App Store price…")
+                } else if access.purchaseOptions.isEmpty {
+                    Text("The App Store purchase option is currently unavailable. Try again later or restore purchases.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                } else {
+                    ForEach(access.purchaseOptions) { option in
+                        Button {
+                            access.purchasePro(productID: option.id)
+                        } label: {
+                            HStack(alignment: .center, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(option.displayName).font(.headline)
+                                    Text(option.billingTerms).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 8)
+                                Text(option.displayPrice).font(.headline.monospacedDigit())
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        }
+                        .disabled(access.isProcessingPurchase)
+                        .buttonStyle(LexiconPrimaryButtonStyle(tint: LexiconDesignTokens.accentGold))
+                    }
+                }
                 Button("Restore Purchases") { access.restorePurchases() }
                     .buttonStyle(LexiconSecondaryButtonStyle())
+                    .disabled(access.isProcessingPurchase)
             }
             .padding()
             .toolbar {
@@ -485,6 +534,7 @@ struct LexiconPaywallSheet: View {
                 }
             }
         }
+        .task { await access.loadPurchaseOptions() }
     }
 }
 

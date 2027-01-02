@@ -67,6 +67,34 @@ private func makeOCRFixture(width: Int = 900, height: Int = 180, text: String = 
     }
 }
 
+@Test func numberGridAccessibilityDescribesCellCoordinatesAndMeaning() {
+    #expect(NumberGridCellAccessibility.label(
+        row: 0,
+        column: 1,
+        value: 7,
+        isGiven: true,
+        isSelected: true,
+        puzzleID: "classic_sudoku"
+    ) == "Row 1, column 2, given number 7, selected")
+    #expect(NumberGridCellAccessibility.label(
+        row: 2,
+        column: 3,
+        value: 0,
+        isGiven: false,
+        isSelected: false,
+        puzzleID: "classic_sudoku"
+    ) == "Row 3, column 4, empty")
+    #expect(NumberGridCellAccessibility.label(
+        row: 0,
+        column: 0,
+        value: 1,
+        isGiven: false,
+        isSelected: false,
+        puzzleID: "clues_by_sam"
+    ).contains("entered Innocent"))
+    #expect(NumberGridCellAccessibility.hint(isGiven: true) == "This given clue cannot be changed.")
+}
+
 @Test func preferenceRecommenderNarrowing() {
     let recommender = PreferenceRecommender()
     let mathQuick = recommender.recommend(

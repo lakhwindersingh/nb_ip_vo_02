@@ -24,6 +24,24 @@ public struct PasaCowrieCharkoniBoard: View {
         positions.flatMap { $0 }.filter { $0 > 0 && $0 < ChauparTeamState.trackLength }.count
     }
 
+    private var accessibilityPositionSummary: String {
+        positions.enumerated().map { seat, pieces in
+            let descriptions = pieces.enumerated().map { piece, position in
+                let location: String
+                if position <= 0 {
+                    location = "at home"
+                } else if position >= ChauparTeamState.trackLength {
+                    location = "finished"
+                } else {
+                    location = "on track square \(position)"
+                }
+                return "piece \(piece + 1) \(location)"
+            }
+            return "Seat \(seat + 1): \(descriptions.joined(separator: ", "))"
+        }
+        .joined(separator: ". ")
+    }
+
     public var body: some View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
@@ -110,7 +128,7 @@ public struct PasaCowrieCharkoniBoard: View {
         .vargaBoardWidth(maxWidth: 840)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue("Four arms, each three columns wide and eight squares long, meet at the central Charkoni. The board contains \(activePieceCount) active pieces on the track.")
+        .accessibilityValue("Four arms, each three columns wide and eight squares long, meet at the central Charkoni. The board contains \(activePieceCount) active pieces on the track. \(accessibilityPositionSummary)")
     }
 
     private func pegPoint(position: Int, seat: Int, pieceIndex: Int, count: Int, size: CGFloat) -> CGPoint {

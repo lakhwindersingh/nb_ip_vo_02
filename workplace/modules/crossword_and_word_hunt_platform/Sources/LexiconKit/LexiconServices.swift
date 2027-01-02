@@ -129,10 +129,41 @@ public struct LexiconStatsStore: Sendable, Codable {
     }
 }
 
+public struct LexiconPurchaseOption: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let displayName: String
+    public let displayPrice: String
+    public let billingTerms: String
+
+    public init(id: String, displayName: String, displayPrice: String, billingTerms: String) {
+        self.id = id
+        self.displayName = displayName
+        self.displayPrice = displayPrice
+        self.billingTerms = billingTerms
+    }
+}
+
 public actor LexiconStoreKitEntitlementService {
     public static let proProductID = "com.neutronbinary.lexiconforge.pro.unlock"
 
     public init() {}
+
+    public func availablePurchaseOptions() async -> [LexiconPurchaseOption] {
+        #if canImport(StoreKit)
+        if #available(iOS 15.0, macOS 12.0, *) {
+            guard let product = try? await Product.products(for: [Self.proProductID]).first(where: { $0.id == Self.proProductID }) else {
+                return []
+            }
+            return [LexiconPurchaseOption(
+                id: product.id,
+                displayName: product.displayName,
+                displayPrice: product.displayPrice,
+                billingTerms: product.subscription == nil ? "One-time purchase; does not renew." : Self.billingTerms(for: product)
+            )]
+        }
+        #endif
+        return []
+    }
 
     public func refreshEntitlements() async -> LexiconEntitlementTier {
         #if canImport(StoreKit)
@@ -148,17 +179,22 @@ public actor LexiconStoreKitEntitlementService {
     }
 
     public func purchasePro() async -> (tier: LexiconEntitlementTier, message: String) {
+        await purchase(productID: Self.proProductID)
+    }
+
+    public func purchase(productID: String) async -> (tier: LexiconEntitlementTier, message: String) {
         #if canImport(StoreKit)
+        guard productID == Self.proProductID else { return (.free, "That LexiconForge Pro product is not available.") }
         if #available(iOS 15.0, macOS 12.0, *) {
             do {
-                let products = try await Product.products(for: [Self.proProductID])
-                guard let product = products.first else {
+                let products = try await Product.products(for: [productID])
+                guard let product = products.first(where: { $0.id == productID }) else {
                     return (.free, "LexiconForge Pro product is not active in this StoreKit environment.")
                 }
                 let result = try await product.purchase()
                 switch result {
                 case .success(let verification):
-                    if case .verified(let tx) = verification {
+                    if case .verified(let tx) = verification, tx.productID == productID, tx.revocationDate == nil {
                         await tx.finish()
                         return (.pro, "LexiconForge Pro activated!")
                     }
@@ -177,6 +213,23 @@ public actor LexiconStoreKitEntitlementService {
         #endif
         return (.free, "StoreKit unavailable on this platform.")
     }
+
+    #if canImport(StoreKit)
+    private static func billingTerms(for product: Product) -> String {
+        guard let subscription = product.subscription else { return "One-time purchase; does not renew." }
+        let period = subscription.subscriptionPeriod
+        let unit: String
+        switch period.unit {
+        case .day: unit = "day"
+        case .week: unit = "week"
+        case .month: unit = "month"
+        case .year: unit = "year"
+        @unknown default: unit = "billing period"
+        }
+        let cadence = period.value == 1 ? unit : "\(period.value) \(unit)s"
+        return "Auto-renews every \(cadence). Cancel in Apple account settings."
+    }
+    #endif
 
     public func restorePurchases() async -> LexiconEntitlementTier {
         #if canImport(StoreKit)

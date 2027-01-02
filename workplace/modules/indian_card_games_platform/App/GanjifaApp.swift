@@ -13,6 +13,8 @@ final class GanjifaAccessState: ObservableObject {
     @Published var isPro: Bool = false
     @Published var isProcessingPurchase: Bool = false
     @Published var purchaseStatus: String?
+    @Published var purchaseOptions: [CardPurchaseOption] = []
+    @Published var isLoadingPurchaseOptions = false
     private let storeKit = StoreKit2EntitlementService()
 
     init() {
@@ -48,10 +50,17 @@ final class GanjifaAccessState: ObservableObject {
         stats.save()
     }
 
-    func unlockPro() async {
+    func loadPurchaseOptions() async {
+        guard !isLoadingPurchaseOptions else { return }
+        isLoadingPurchaseOptions = true
+        purchaseOptions = await storeKit.availableProProducts()
+        isLoadingPurchaseOptions = false
+    }
+
+    func unlockPro(productID: String) async {
         guard !isProcessingPurchase else { return }
         isProcessingPurchase = true
-        let result = await storeKit.purchasePro()
+        let result = await storeKit.purchase(productID: productID)
         isPro = (result.tier == .pro)
         purchaseStatus = result.message
         isProcessingPurchase = false
@@ -152,17 +161,37 @@ struct GanjifaSplashOverlay: View {
 
 struct GanjifaHomeView: View {
     @EnvironmentObject private var access: GanjifaAccessState
+    @AppStorage("ganjifa.favoriteGameIDs.v1") private var favoriteIDsStorage = ""
     private let catalog = IndianCardCatalog.shared
+
+    private var favoriteIDs: Set<String> { Set(favoriteIDsStorage.split(separator: ",").map(String.init)) }
+
+    private var recentEntries: [IndianCardGameEntry] {
+        var seen = Set<String>()
+        return Array(access.stats.history.compactMap { record in
+            guard seen.insert(record.puzzleID).inserted else { return nil }
+            return catalog.entry(for: record.puzzleID)
+        }.prefix(3))
+    }
+
+    private var favoriteEntries: [IndianCardGameEntry] {
+        catalog.entries.filter { favoriteIDs.contains($0.id) }
+    }
+
+    private var featuredEntries: [IndianCardGameEntry] {
+        let excluded = Set(recentEntries.map(\.id) + favoriteEntries.map(\.id))
+        return Array(catalog.entries.filter { !excluded.contains($0.id) }.prefix(4))
+    }
 
     var body: some View {
         VStack(spacing: 10) {
                 GanjifaTabBanner(title: "Ganjifa", subtitle: "Ganjifa Heritage & Indian Card Games • by Neutron Binary")
                 ScrollView {
-                    VStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 12) {
                         HStack {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Indian Card Traditions & Games").font(.headline.bold())
-                                Text("20 games: Ganjifa heritage, Court Piece, Mendikot, Teen Patti & Paplu").font(.caption).foregroundStyle(.secondary)
+                                Text("\(catalog.entries.count) games: Ganjifa heritage, Court Piece, Mendikot, Teen Patti & Paplu").font(.caption).foregroundStyle(.secondary)
                                 if !access.isPro {
                                     let freeCount = catalog.entries.filter { $0.tier == .free }.count
                                     Text("Free Tier • \(freeCount) of \(catalog.entries.count) Free Games Available")
@@ -184,30 +213,39 @@ struct GanjifaHomeView: View {
                         }
                         .modifier(GanjifaStripedCardChrome(index: 0))
 
-                        LazyVStack(spacing: 12) {
-                            ForEach(Array(catalog.entries.enumerated()), id: \.element.id) { idx, entry in
-                                Button {
-                                    access.launchGame(entry)
-                                } label: {
-                                    HStack(spacing: 10) {
-                                        GanjifaCatalogArtwork(entry: entry, size: 40)
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            Text(entry.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-                                            let wonCount = access.stats.history.filter { $0.puzzleID == entry.id && $0.won }.count
-                                            Text("Level: \(access.selectedDifficulty.displayName) • \(wonCount) Won")
-                                                .font(.caption2.weight(.semibold).monospacedDigit())
-                                                .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
-                                        }
-                                        Spacer()
-                                        GanjifaTierBadge(entry: entry)
-                                    }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(GanjifaStripedCardChrome(index: idx + 1))
-                                }
-                                .buttonStyle(.plain)
+                        if !recentEntries.isEmpty {
+                            Text("Recent Games").font(.headline)
+                            ForEach(Array(recentEntries.enumerated()), id: \.element.id) { index, entry in
+                                GanjifaCatalogGameRow(favoriteIDsStorage: $favoriteIDsStorage, entry: entry, index: index)
                             }
                         }
+
+                        Text("Favorites").font(.headline)
+                        if favoriteEntries.isEmpty {
+                            Text("Star games in Play to keep them here.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(12)
+                                .modifier(GanjifaStripedCardChrome(index: 0))
+                        } else {
+                            ForEach(Array(favoriteEntries.enumerated()), id: \.element.id) { index, entry in
+                                GanjifaCatalogGameRow(favoriteIDsStorage: $favoriteIDsStorage, entry: entry, index: index)
+                            }
+                        }
+
+                        Text("Featured Traditions").font(.headline)
+                        ForEach(Array(featuredEntries.enumerated()), id: \.element.id) { index, entry in
+                            GanjifaCatalogGameRow(favoriteIDsStorage: $favoriteIDsStorage, entry: entry, index: index)
+                        }
+
+                        NavigationLink {
+                            GanjifaMatchHistoryView()
+                        } label: {
+                            Label("View Match History", systemImage: "clock.arrow.circlepath")
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(GanjifaSecondaryButtonStyle())
                     }
                     .padding(.horizontal, 14)
                     .padding(.bottom, 24)
@@ -219,62 +257,144 @@ struct GanjifaHomeView: View {
 
 struct GanjifaPlayView: View {
     @EnvironmentObject private var access: GanjifaAccessState
+    @AppStorage("ganjifa.favoriteGameIDs.v1") private var favoriteIDsStorage = ""
+    @State private var searchText = ""
+    @State private var showFavoritesOnly = false
     private let catalog = IndianCardCatalog.shared
+
+    private var favoriteIDs: Set<String> { Set(favoriteIDsStorage.split(separator: ",").map(String.init)) }
+
+    private var filteredEntries: [IndianCardGameEntry] {
+        catalog.entries.filter { entry in
+            let matchesSearch = searchText.isEmpty
+                || entry.name.localizedCaseInsensitiveContains(searchText)
+                || entry.summary.localizedCaseInsensitiveContains(searchText)
+                || entry.region.localizedCaseInsensitiveContains(searchText)
+            return matchesSearch && (!showFavoritesOnly || favoriteIDs.contains(entry.id))
+        }
+    }
 
     var body: some View {
         VStack(spacing: 8) {
-                GanjifaTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
+            GanjifaTabBanner(title: "Play", subtitle: "\(catalog.entries.count) Indian Card Games • by Neutron Binary")
 
-                HStack {
-                    Text("Ganjifa • Trick-Taking • Hand Ranking • Rummy")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    NavigationLink {
-                        GanjifaMatchHistoryView()
-                    } label: {
-                        Text(access.stats.summaryRatio)
-                            .font(.caption.monospacedDigit().bold())
-                            .padding(.horizontal, 8).padding(.vertical, 5)
-                            .background(GanjifaDesignTokens.accentBrandLight.opacity(0.14))
-                            .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
-                            .clipShape(Capsule())
-                    }
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("Search games or traditions", text: $searchText)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .accessibilityLabel("Search Indian card games")
+                if !searchText.isEmpty {
+                    Button("Clear search") { searchText = "" }
+                        .labelStyle(.iconOnly)
+                        .accessibilityLabel("Clear search")
                 }
-                .padding(.horizontal)
+            }
+            .padding(.horizontal, 12)
+            .frame(minHeight: 44)
+            .background(.secondary.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+            .padding(.horizontal, 14)
 
-                List {
-                    ForEach(CardTraditionCategory.allCases, id: \.self) { cat in
-                        let items = catalog.entries.filter { $0.category == cat }
+            HStack {
+                Text("Ganjifa • Trick-Taking • Hand Ranking • Rummy")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button {
+                    showFavoritesOnly.toggle()
+                } label: {
+                    Label("Favorites", systemImage: showFavoritesOnly ? "star.fill" : "star")
+                        .font(.caption.weight(.semibold))
+                }
+                .buttonStyle(GanjifaSecondaryButtonStyle())
+                .accessibilityValue(showFavoritesOnly ? "Showing favorites only" : "Showing all games")
+                NavigationLink {
+                    GanjifaMatchHistoryView()
+                } label: {
+                    Text(access.stats.summaryRatio)
+                        .font(.caption.monospacedDigit().bold())
+                        .padding(.horizontal, 8).padding(.vertical, 5)
+                        .background(GanjifaDesignTokens.accentBrandLight.opacity(0.14))
+                        .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                        .clipShape(Capsule())
+                }
+            }
+            .padding(.horizontal)
+
+            List {
+                ForEach(CardTraditionCategory.allCases, id: \.self) { category in
+                    let items = filteredEntries.filter { $0.category == category }
+                    if !items.isEmpty {
                         Section {
-                            ForEach(Array(items.enumerated()), id: \.element.id) { idx, entry in
-                                Button {
-                                    access.launchGame(entry)
-                                } label: {
-                                    HStack(spacing: 10) {
-                                        GanjifaCatalogArtwork(entry: entry, size: 36)
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(entry.name)
-                                                .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                            GanjifaTierBadge(entry: entry)
-                                        }
-                                        Spacer()
-                                        Text(entry.region).font(.caption2).foregroundStyle(.secondary)
-                                    }
-                                    .modifier(GanjifaStripedCardChrome(index: idx))
-                                }
-                                .buttonStyle(.plain)
-                                .listRowSeparator(.hidden).listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
+                            ForEach(Array(items.enumerated()), id: \.element.id) { index, entry in
+                                GanjifaCatalogGameRow(favoriteIDsStorage: $favoriteIDsStorage, entry: entry, index: index)
+                                    .listRowSeparator(.hidden).listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
                         } header: {
-                            Text(cat.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                            Text(category.displayName).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(GanjifaDesignTokens.accentBrandLight)
                         }
                     }
                 }
-                .listStyle(.plain)
+                if filteredEntries.isEmpty {
+                    ContentUnavailableView(showFavoritesOnly ? "No Favorites Yet" : "No Matching Games", systemImage: "magnifyingglass", description: Text(showFavoritesOnly ? "Star games to save them here." : "Try another title or tradition."))
+                }
             }
+            .listStyle(.plain)
+        }
         .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
+private struct GanjifaCatalogGameRow: View {
+    @EnvironmentObject private var access: GanjifaAccessState
+    @Binding var favoriteIDsStorage: String
+    let entry: IndianCardGameEntry
+    let index: Int
+
+    private var favoriteIDs: Set<String> { Set(favoriteIDsStorage.split(separator: ",").map(String.init)) }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Button {
+                access.launchGame(entry)
+            } label: {
+                HStack(spacing: 10) {
+                    GanjifaCatalogArtwork(entry: entry, size: 40)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(entry.name).font(.system(.subheadline, design: .rounded).weight(.bold))
+                        Text(entry.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        let wonCount = access.stats.history.filter { $0.puzzleID == entry.id && $0.won }.count
+                        Text("Level: \(access.selectedDifficulty.displayName) • \(wonCount) Won")
+                            .font(.caption2.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                    }
+                    Spacer(minLength: 4)
+                    GanjifaTierBadge(entry: entry)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Play \(entry.name). \(entry.summary)")
+            .accessibilityHint("Opens this card game.")
+
+            Button {
+                var ids = favoriteIDs
+                if ids.remove(entry.id) == nil { ids.insert(entry.id) }
+                favoriteIDsStorage = ids.sorted().joined(separator: ",")
+            } label: {
+                Image(systemName: favoriteIDs.contains(entry.id) ? "star.fill" : "star")
+                    .foregroundStyle(favoriteIDs.contains(entry.id) ? GanjifaDesignTokens.accentGold : .secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(favoriteIDs.contains(entry.id) ? "Remove \(entry.name) from favorites" : "Add \(entry.name) to favorites")
+            .accessibilityIdentifier("ganjifa.favorite.\(entry.id)")
+        }
+        .padding(.horizontal, 10)
+        .modifier(GanjifaStripedCardChrome(index: index))
     }
 }
 
@@ -548,7 +668,7 @@ struct GanjifaPaywallSheet: View {
             VStack(spacing: 16) {
                 Image("Game_\(entry.id)").resizable().scaledToFit().frame(width: 96, height: 96).clipShape(RoundedRectangle(cornerRadius: 18))
                 Text("Unlock Ganjifa Pro").font(.title2.bold())
-                Text("Free Tier allows 3 plays/day on free decks. Activate Ganjifa Pro to unlock all 16 Mughal Ganjifa, Dashabatar & Odishan Ganjapa decks with unlimited daily play.")
+                Text("Free Tier allows 3 plays/day on free games. Activate Ganjifa Pro to unlock all \(IndianCardCatalog.shared.entries.count) games and unlimited daily play.")
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.horizontal)
                 if let status = access.purchaseStatus {
                     Text(status)
@@ -556,17 +676,32 @@ struct GanjifaPaywallSheet: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
-                Button {
-                    Task { await access.unlockPro() }
-                } label: {
-                    if access.isProcessingPurchase {
-                        ProgressView().tint(.white).frame(maxWidth: .infinity)
-                    } else {
-                        Text("Upgrade to Ganjifa Pro (StoreKit 2)").frame(maxWidth: .infinity)
+                if access.isLoadingPurchaseOptions {
+                    ProgressView("Loading App Store prices…")
+                } else if access.purchaseOptions.isEmpty {
+                    Text("Ganjifa Pro purchase options are currently unavailable. Try again later or restore purchases.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                } else {
+                    ForEach(access.purchaseOptions) { option in
+                        Button {
+                            Task { await access.unlockPro(productID: option.id) }
+                        } label: {
+                            HStack(alignment: .center, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(option.displayName).font(.headline)
+                                    Text(option.billingTerms).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 8)
+                                Text(option.displayPrice).font(.headline.monospacedDigit())
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        }
+                        .disabled(access.isProcessingPurchase)
+                        .buttonStyle(GanjifaPrimaryButtonStyle())
                     }
                 }
-                .disabled(access.isProcessingPurchase)
-                .buttonStyle(GanjifaPrimaryButtonStyle())
 
                 Button("Restore Purchases") {
                     Task { await access.restorePurchases() }
@@ -577,6 +712,7 @@ struct GanjifaPaywallSheet: View {
                 Button("Not Now") { dismiss() }.buttonStyle(GanjifaSecondaryButtonStyle())
             }
             .padding()
+            .task { await access.loadPurchaseOptions() }
         }
     }
 }

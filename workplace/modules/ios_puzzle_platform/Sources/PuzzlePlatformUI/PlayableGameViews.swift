@@ -75,6 +75,32 @@ public struct PlayableGameHostView: View {
 
 // MARK: - 1. Mature Number & Variant Grid View (13 Games)
 
+enum NumberGridCellAccessibility {
+    static func label(row: Int, column: Int, value: Int, isGiven: Bool, isSelected: Bool, puzzleID: String) -> String {
+        var description = "Row \(row + 1), column \(column + 1)"
+        if value > 0 {
+            let valueName: String
+            if puzzleID == "colorku" {
+                let colors = ["", "red", "orange", "yellow", "green", "cyan", "blue", "magenta", "violet", "charcoal"]
+                valueName = "number \(value), \(colors.indices.contains(value) ? colors[value] : "colored") marble"
+            } else if puzzleID == "clues_by_sam" {
+                valueName = value == 1 ? "Innocent" : "Guilty"
+            } else {
+                valueName = "number \(value)"
+            }
+            description += isGiven ? ", given \(valueName)" : ", entered \(valueName)"
+        } else {
+            description += ", empty"
+        }
+        if isSelected { description += ", selected" }
+        return description
+    }
+
+    static func hint(isGiven: Bool) -> String {
+        isGiven ? "This given clue cannot be changed." : "Select this cell, then choose a value from the input buttons."
+    }
+}
+
 public struct NumberGridGameView: View {
     public let entry: PuzzleEntry
     public let spec: NumberPuzzleSpec
@@ -326,6 +352,28 @@ public struct NumberGridGameView: View {
                 .dokus3DBoard(tint: PuzzleDesignTokens.accentBrandLight, cornerRadius: 14)
                 .disabled(isSolved || isLost)
 
+                Menu {
+                    ForEach(0..<spec.size, id: \.self) { row in
+                        Menu("Row \(row + 1)") {
+                            ForEach(0..<spec.size, id: \.self) { col in
+                                if isEditableCell(row: row, col: col) {
+                                    Button("Column \(col + 1)") {
+                                        selectedCell = GridCoord(row, col)
+                                        statusBanner = "Selected row \(row + 1), column \(col + 1). Choose a value below."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    Label("Choose Cell by Row and Column", systemImage: "list.bullet.rectangle")
+                        .frame(maxWidth: .infinity, minHeight: PuzzleDesignTokens.minTapTarget)
+                }
+                .buttonStyle(DokusSecondaryButtonStyle())
+                .frame(maxWidth: 280)
+                .accessibilityHint("Select an editable cell without tapping the small board squares.")
+                .disabled(isSolved || isLost)
+
                 // Skyscrapers Bottom Clues
                 if !spec.skyBottom.isEmpty {
                     HStack(spacing: 3) {
@@ -459,6 +507,12 @@ public struct NumberGridGameView: View {
             }
             .frame(width: cellSize, height: cellSize)
             .clipShape(RoundedRectangle(cornerRadius: 6))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(kakuroClue.map { clue in
+                let across = clue.acrossSum.map { "across sum \($0)" }
+                let down = clue.downSum.map { "down sum \($0)" }
+                return "Kakuro clue cell, " + [across, down].compactMap { $0 }.joined(separator: ", ")
+            } ?? "Kakuro blocked cell")
         } else {
             Button {
                 if !isGiven {
@@ -512,7 +566,24 @@ public struct NumberGridGameView: View {
                 .shadow(color: isSelected ? adaptiveAccent.opacity(0.35) : .clear, radius: isSelected ? 4 : 0, x: 0, y: 1)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(NumberGridCellAccessibility.label(
+                row: row,
+                column: col,
+                value: val,
+                isGiven: isGiven,
+                isSelected: isSelected,
+                puzzleID: spec.puzzleID
+            ))
+            .accessibilityHint(NumberGridCellAccessibility.hint(isGiven: isGiven))
+            .accessibilityIdentifier("udokus.cell.row\(row + 1).column\(col + 1)")
         }
+    }
+
+    private func isEditableCell(row: Int, col: Int) -> Bool {
+        guard spec.initialGrid.indices.contains(row), spec.initialGrid[row].indices.contains(col), spec.initialGrid[row][col] == 0 else {
+            return false
+        }
+        return spec.puzzleID != "kakuro" || spec.kakuroActiveMask.indices.contains(row) && spec.kakuroActiveMask[row].indices.contains(col) && spec.kakuroActiveMask[row][col]
     }
 
     private func cellBackground(row: Int, col: Int, isGiven: Bool, isSelected: Bool) -> Color {

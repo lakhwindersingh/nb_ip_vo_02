@@ -410,3 +410,12 @@ Spatial Form closes the gameplay, progression, adaptive-layout, and accessibilit
 - Remove residual striped-card and raised-glass controls in favor of appearance-aware, flat LexiconForge-style surfaces while preserving board textures and usable hit areas.
 - Expose dissection piece identity/coordinates and meaningful movement labels, clarify area units, allow descriptive text to wrap at larger Dynamic Type, and honor Reduce Motion.
 - Add focused model/UI behavior tests; run spatial package tests and the iOS Simulator build and inspect compact/regular, appearance, and accessibility configurations where tooling permits.
+
+### * Step 46: Close audited UI/UX gaps across Ganjifa, LexiconForge, PasaCowrie, and Udokus
+The concrete findings from the cross-app UI/UX review are resolved without changing game rules or weakening production entitlement checks.
+
+- Remove QA entitlement overrides from Release UI and ensure debug tier simulation cannot override StoreKit entitlements in production.
+- Give dense Udokus cells meaningful row/column/value semantics and provide an accessible non-cell selection path for number entry.
+- Derive PasaCowrie catalog totals from the catalog; distinguish discovery from the complete searchable Play catalog and provide useful favorite/recent access in PasaCowrie and Ganjifa.
+- Show StoreKit-localized product prices and billing terms with a separate purchase action for each available plan; preserve restore and fail-closed behavior.
+- Improve compact action layout, large-text card captions, and PasaCowrie Charkoni board position summaries; run affected package tests and app builds.

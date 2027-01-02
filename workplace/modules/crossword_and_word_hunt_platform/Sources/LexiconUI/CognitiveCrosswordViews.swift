@@ -31,9 +31,14 @@ public struct CognitiveCrosswordSuiteGameView: View {
     @State private var startDate = Date()
     @State private var completionGate = CognitiveCrosswordCompletionGate()
     @State private var showRules = false
+    @State private var completionSummary: LexiconStageCompletionSummary?
+    @State private var showCompletionBanner = false
+    @State private var bannerPulse = false
+    @State private var advanceTask: Task<Void, Never>?
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("lexicon_theme") private var themeRaw = LexiconBoardTheme.editorialIvory.rawValue
     private var theme: LexiconBoardTheme { LexiconBoardTheme(rawValue: themeRaw) ?? .editorialIvory }
     private var variant: CognitiveCrosswordVariant { CognitiveCrosswordVariant(rawValue: entry.id) ?? .rebusRelay }
@@ -95,6 +100,7 @@ public struct CognitiveCrosswordSuiteGameView: View {
     }
 
     public var body: some View {
+        ZStack(alignment: .top) {
         ScrollView {
             VStack(spacing: 12) {
                 LexiconGameplayHUD(
@@ -153,9 +159,24 @@ public struct CognitiveCrosswordSuiteGameView: View {
             }
             .padding(.vertical)
         }
+        .allowsHitTesting(!showCompletionBanner)
+        if showCompletionBanner, let completionSummary {
+            LexiconStageCompletionBanner(summary: completionSummary, isPulsing: bannerPulse) {
+                advanceFromBanner()
+            }
+            .padding(.top, 12)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+        }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
         .onChange(of: isComplete) { _, solved in
             if solved { reportCompletion() }
+        }
+        .onDisappear {
+            advanceTask?.cancel()
+            advanceTask = nil
         }
     }
 
@@ -610,8 +631,49 @@ public struct CognitiveCrosswordSuiteGameView: View {
 
     private func reportCompletionIfNeeded() {
         guard completionGate.claimIfSolved(isComplete) else { return }
+        focusedInput = nil
         let elapsed = max(1, Int(Date().timeIntervalSince(startDate)))
         onResult(currentStage, true, elapsed)
+        let nextStage = currentStage < entry.maxStages ? currentStage + 1 : nil
+        completionSummary = LexiconStageCompletionSummary(
+            gameName: entry.name,
+            stage: currentStage,
+            maximumStage: entry.maxStages,
+            elapsedSeconds: elapsed,
+            nextStage: nextStage
+        )
+        bannerPulse = false
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            showCompletionBanner = true
+        }
+        advanceTask?.cancel()
+        advanceTask = Task { @MainActor in
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
+            }
+            do {
+                try await Task.sleep(for: .seconds(2.4))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            advanceFromBanner()
+        }
+    }
+
+    private func advanceFromBanner() {
+        let nextStage = completionSummary?.nextStage
+        advanceTask?.cancel()
+        advanceTask = nil
+        withAnimation(.easeOut(duration: 0.2)) {
+            showCompletionBanner = false
+            bannerPulse = false
+        }
+        if let nextStage {
+            reload(stage: nextStage)
+        }
     }
 
     private func reportCompletion() {
@@ -619,6 +681,11 @@ public struct CognitiveCrosswordSuiteGameView: View {
     }
 
     private func reload(stage: Int) {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+        completionSummary = nil
         generationSeed &+= 1
         let safeStage = min(max(stage, 1), entry.maxStages)
         rebusPuzzle = .make(stage: safeStage, difficulty: difficulty, seed: generationSeed, maxStages: entry.maxStages)

@@ -114,9 +114,12 @@ public struct RoomBoardRootView: View {
     @StateObject private var session = RoomBoardSession(gameID: .chineseCheckers, seatCount: 2)
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selectedTab: Int = 0
     @State private var showP2PSheet = false
     @State private var showSplash = true
+    @State private var matchAdvanceTask: Task<Void, Never>?
+    @State private var bannerPulse = false
 
     public init() {}
 
@@ -262,6 +265,45 @@ public struct RoomBoardRootView: View {
                         .disabled(!session.isLocalTurnAllowed)
                 }
 
+                if session.snapshot.isFinished {
+                    Button {
+                        startNextMatch()
+                    } label: {
+                        VStack(spacing: 5) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "sparkles")
+                                    .foregroundStyle(.yellow)
+                                Text(session.snapshot.winnerSeat.map { "Seat \($0 + 1) Wins!" } ?? "Match Complete!")
+                                    .font(.headline.weight(.bold))
+                                    .foregroundStyle(.primary)
+                            }
+                            Text(meta.title)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.primary)
+                            Text(session.snapshot.statusMessage)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                            Text("Tap for next match")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(RoomBoardAdaptiveColors.accent(for: colorScheme))
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
+                        .frame(minWidth: 260, minHeight: 48)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.yellow.opacity(0.85), lineWidth: 1.5))
+                        .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+                        .scaleEffect(!reduceMotion && bannerPulse ? 1.04 : 1.0)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 18)
+                    .zIndex(2)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint("Double tap to start the next match immediately.")
+                }
+
                 if let passSeat = session.passCurtainSeat {
                     VStack(spacing: 14) {
                         Text("Pass Device to Seat \(passSeat + 1)")
@@ -304,6 +346,37 @@ public struct RoomBoardRootView: View {
 
             actionBar
         }
+        .onChange(of: session.snapshot.isFinished) { _, finished in
+            matchAdvanceTask?.cancel()
+            matchAdvanceTask = nil
+            bannerPulse = false
+            guard finished, session.p2p.connectedPeers.isEmpty else { return }
+            matchAdvanceTask = Task { @MainActor in
+                if !reduceMotion {
+                    withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                        bannerPulse = true
+                    }
+                }
+                do {
+                    try await Task.sleep(for: .seconds(3.0))
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled, session.snapshot.isFinished else { return }
+                startNextMatch()
+            }
+        }
+        .onDisappear {
+            matchAdvanceTask?.cancel()
+            matchAdvanceTask = nil
+        }
+    }
+
+    private func startNextMatch() {
+        matchAdvanceTask?.cancel()
+        matchAdvanceTask = nil
+        bannerPulse = false
+        session.resetGame()
     }
 
     private var needsDiceRoll: Bool {

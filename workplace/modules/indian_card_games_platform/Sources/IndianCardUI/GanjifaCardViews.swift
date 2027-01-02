@@ -9,7 +9,12 @@ public struct GanjifaGameHostView: View {
     @State private var pendingSnapshot: GanjifaMatchSnapshot?
     @State private var showSettings = false
     @State private var showP2PLobby = false
+    @State private var showCompletionBanner = false
+    @State private var completionElapsedSeconds = 0
+    @State private var bannerPulse = false
+    @State private var advanceTask: Task<Void, Never>?
     @StateObject private var p2p = GanjifaP2PService()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: IndianCardGameEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -18,15 +23,100 @@ public struct GanjifaGameHostView: View {
         self.onMatchComplete = onMatchComplete
     }
 
+    private func cancelBanner() {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+    }
+
+    private func startNextDeal() {
+        cancelBanner()
+        puzzleSeed = UInt64.random(in: 2...UInt64.max)
+        if entry.mechanic == .ganjifaTrickTaking && settings.playMode == .p2pNearby && p2p.isHosting {
+            p2p.send(GanjifaP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
+        }
+    }
+
+    private func handleMatchResult(won: Bool, secs: Int) {
+        onMatchComplete?(level, won, secs)
+        guard won, !showCompletionBanner else { return }
+        completionElapsedSeconds = secs
+        bannerPulse = false
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            showCompletionBanner = true
+        }
+        advanceTask?.cancel()
+        guard settings.playMode != .p2pNearby else { return }
+        advanceTask = Task { @MainActor in
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
+            }
+            do {
+                try await Task.sleep(for: .seconds(2.5))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            startNextDeal()
+        }
+    }
+
     public var body: some View {
+        ZStack(alignment: .top) {
         Group {
             if entry.mechanic == .ganjifaTrickTaking {
                 ganjifaContent
             } else {
-                ModernIndianCardGameView(entry: entry, level: level, onComplete: onMatchComplete)
-                    .id(entry.id)
+                ModernIndianCardGameView(entry: entry, level: level) { _, won, secs in
+                    handleMatchResult(won: won, secs: secs)
+                }
+                .id("\(entry.id)-\(puzzleSeed)")
             }
         }
+        .allowsHitTesting(!showCompletionBanner)
+
+        if showCompletionBanner {
+            Button(action: startNextDeal) {
+                VStack(spacing: 5) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(GanjifaDesignTokens.accentGoldBright)
+                        Text("Round Won!")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.primary)
+                    }
+                    Text("\(entry.name) · \(level.displayName)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(String(format: "Winner: You · Time %d:%02d", max(0, completionElapsedSeconds) / 60, max(0, completionElapsedSeconds) % 60))
+                        .font(.caption.weight(.medium).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    Text("Tap for next deal")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(GanjifaDesignTokens.accentGold)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .frame(minWidth: 260, minHeight: 48)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(GanjifaDesignTokens.accentGoldBright.opacity(0.85), lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+                .scaleEffect(!reduceMotion && bannerPulse ? 1.04 : 1.0)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 12)
+            .padding(.horizontal, 18)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Double tap to deal the next round immediately.")
+        }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
+        .onDisappear { cancelBanner() }
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -98,14 +188,11 @@ public struct GanjifaGameHostView: View {
                 p2p: p2p,
                 initialSnapshot: pendingSnapshot,
                 onNewGame: {
-                    puzzleSeed = UInt64.random(in: 2...UInt64.max)
-                    if settings.playMode == .p2pNearby && p2p.isHosting {
-                        p2p.send(GanjifaP2PMessage(kind: .resetRound, seat: 0, seed: puzzleSeed))
-                    }
+                    startNextDeal()
                 },
                 onShowSettings: { showSettings = true },
                 onComplete: { won, secs in
-                    onMatchComplete?(level, won, secs)
+                    handleMatchResult(won: won, secs: secs)
                 }
             )
             .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)-\(settings.customSeatCount ?? 0)-\(settings.roundLength.rawValue)-\(settings.dayNightMode.rawValue)-\(settings.playMode.rawValue)-\(settings.showHukmBadges)-\(settings.dimIllegalCards)-\(settings.strictRevokeGuard)-\(pendingSnapshot?.sequence ?? 0)")

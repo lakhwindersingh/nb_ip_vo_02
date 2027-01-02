@@ -7,6 +7,11 @@ public struct PlayableGameHostView: View {
     public let entry: PuzzleEntry
     @State private var level: DifficultyLevel
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
+    @State private var showCompletionBanner = false
+    @State private var completionElapsedSeconds = 0
+    @State private var bannerPulse = false
+    @State private var advanceTask: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(
@@ -19,41 +24,75 @@ public struct PlayableGameHostView: View {
         self.onMatchComplete = onMatchComplete
     }
 
+    private func cancelBanner() {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+    }
+
     private func startNewPuzzle() {
+        cancelBanner()
         puzzleSeed = UInt64.random(in: 2...UInt64.max)
     }
 
+    private func handlePuzzleComplete(won: Bool, secs: Int) {
+        onMatchComplete?(level, won, secs)
+        guard won, !showCompletionBanner else { return }
+        completionElapsedSeconds = secs
+        bannerPulse = false
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            showCompletionBanner = true
+        }
+        advanceTask?.cancel()
+        advanceTask = Task { @MainActor in
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
+            }
+            do {
+                try await Task.sleep(for: .seconds(2.4))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            startNewPuzzle()
+        }
+    }
+
     public var body: some View {
+        ZStack(alignment: .top) {
         VStack(spacing: 0) {
             Group {
                 if entry.id == "nonograms" {
                     NonogramGameView(spec: PlayableLibrary.nonogramSpec(level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                        handlePuzzleComplete(won: won, secs: secs)
                     } onNewGame: { startNewPuzzle() }
                     .id("nonograms-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "slitherlink" {
                     SlitherlinkGameView(spec: PlayableLibrary.slitherlinkSpec(level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                        handlePuzzleComplete(won: won, secs: secs)
                     } onNewGame: { startNewPuzzle() }
                     .id("slitherlink-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "nurikabe" {
                     NurikabeGameView(spec: PlayableLibrary.nurikabeSpec(level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                        handlePuzzleComplete(won: won, secs: secs)
                     } onNewGame: { startNewPuzzle() }
                     .id("nurikabe-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "hashi" {
                     HashiGameView(spec: PlayableLibrary.hashiSpec(level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                        handlePuzzleComplete(won: won, secs: secs)
                     } onNewGame: { startNewPuzzle() }
                     .id("hashi-\(level.rawValue)-\(puzzleSeed)")
                 } else if entry.id == "samurai_sudoku" {
                     SamuraiSudokuGameView(spec: PlayableLibrary.samuraiSpec(level: level, seed: puzzleSeed)) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                        handlePuzzleComplete(won: won, secs: secs)
                     } onNewGame: { startNewPuzzle() }
                     .id("samurai-\(level.rawValue)-\(puzzleSeed)")
                 } else if let spec = PlayableLibrary.numberSpec(for: entry.id, level: level, seed: puzzleSeed) {
                     NumberGridGameView(entry: entry, spec: spec) { won, secs in
-                        onMatchComplete?(level, won, secs)
+                        handlePuzzleComplete(won: won, secs: secs)
                     } onNewGame: { startNewPuzzle() }
                     .id("\(entry.id)-\(level.rawValue)-\(puzzleSeed)")
                 } else {
@@ -61,6 +100,47 @@ public struct PlayableGameHostView: View {
                 }
             }
         }
+        .allowsHitTesting(!showCompletionBanner)
+
+        if showCompletionBanner {
+            Button(action: startNewPuzzle) {
+                VStack(spacing: 5) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(PuzzleDesignTokens.accentGoldBright)
+                        Text("Puzzle Complete!")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.primary)
+                    }
+                    Text("\(entry.name) · \(level.displayName)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(String(format: "Winner: You · Time %d:%02d", max(0, completionElapsedSeconds) / 60, max(0, completionElapsedSeconds) % 60))
+                        .font(.caption.weight(.medium).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    Text("Tap for next puzzle")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(PuzzleDesignTokens.accentGold)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .frame(minWidth: 260, minHeight: 48)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(PuzzleDesignTokens.accentGoldBright.opacity(0.85), lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+                .scaleEffect(!reduceMotion && bannerPulse ? 1.04 : 1.0)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 12)
+            .padding(.horizontal, 18)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Double tap to load the next puzzle immediately.")
+        }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
+        .onDisappear { cancelBanner() }
         .environment(\.playableDifficultySelection, $level)
         .environment(\.playablePuzzleDescription, entry.description)
         .onChange(of: level) { _, _ in

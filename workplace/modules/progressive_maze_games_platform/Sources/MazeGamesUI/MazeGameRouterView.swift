@@ -31,6 +31,7 @@ public struct MazeGameRouterView: View {
     @State private var bannerSummary: MazeStageCompletionSummary?
     @State private var bannerPulse = false
     @State private var stageTransitionTask: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(entry: MazeGameEntry, initialStage: Int = 1, onResult: @escaping (Int, Bool, Int) -> Void) {
         self.entry = entry
@@ -49,11 +50,12 @@ public struct MazeGameRouterView: View {
                 .allowsHitTesting(!showLevelBanner)
 
             if showLevelBanner, let bannerSummary {
-                MazeLevelAdvanceBanner(summary: bannerSummary, isPulsing: bannerPulse)
-                    .padding(.top, 12)
-                    .zIndex(1)
-                    .transition(.move(edge: .top).combined(with: .opacity))
-                    .allowsHitTesting(false)
+                MazeLevelAdvanceBanner(summary: bannerSummary, isPulsing: bannerPulse) {
+                    advanceFromBanner()
+                }
+                .padding(.top, 12)
+                .zIndex(1)
+                .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showLevelBanner)
@@ -105,8 +107,10 @@ public struct MazeGameRouterView: View {
 
         stageTransitionTask?.cancel()
         stageTransitionTask = Task { @MainActor in
-            withAnimation(.easeInOut(duration: 0.24).repeatCount(6, autoreverses: true)) {
-                bannerPulse = true
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.24).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
             }
             do {
                 try await Task.sleep(for: .seconds(2.5))
@@ -114,13 +118,20 @@ public struct MazeGameRouterView: View {
                 return
             }
             guard !Task.isCancelled else { return }
-            withAnimation(.easeOut(duration: 0.2)) {
-                showLevelBanner = false
-                bannerPulse = false
-            }
-            if let nextStage {
-                activeStage = nextStage
-            }
+            advanceFromBanner()
+        }
+    }
+
+    private func advanceFromBanner() {
+        let nextStage = bannerSummary?.nextStage
+        stageTransitionTask?.cancel()
+        stageTransitionTask = nil
+        withAnimation(.easeOut(duration: 0.2)) {
+            showLevelBanner = false
+            bannerPulse = false
+        }
+        if let nextStage {
+            activeStage = nextStage
         }
     }
 }
@@ -128,37 +139,47 @@ public struct MazeGameRouterView: View {
 private struct MazeLevelAdvanceBanner: View {
     let summary: MazeStageCompletionSummary
     let isPulsing: Bool
+    let onTap: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: 5) {
-            HStack(spacing: 8) {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(MazeDesignTokens.accentGoldBright)
-                Text(summary.title)
-                    .font(.headline.weight(.bold))
+        Button(action: onTap) {
+            VStack(spacing: 5) {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(MazeDesignTokens.accentGoldBright)
+                    Text(summary.title)
+                        .font(.headline.weight(.bold))
+                        .foregroundStyle(.primary)
+                }
+                Text("\(summary.gameName) · Stage \(summary.stage)/\(summary.maximumStage)")
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
+                Text("\(summary.winner) · Time \(summary.time)")
+                    .font(.caption.weight(.medium).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                if let nextStage = summary.nextStage {
+                    Text("Tap to continue to Stage \(nextStage)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(MazeDesignTokens.accentGoldBright)
+                } else {
+                    Text("Tap to dismiss")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(MazeDesignTokens.accentGoldBright)
+                }
             }
-            Text("\(summary.gameName) · Stage \(summary.stage)/\(summary.maximumStage)")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
-            Text("\(summary.winner) · Time \(summary.time)")
-                .font(.caption.weight(.medium).monospacedDigit())
-                .foregroundStyle(.secondary)
-            if let nextStage = summary.nextStage {
-                Text("Next: Stage \(nextStage)")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(MazeDesignTokens.accentGoldBright)
-            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .frame(minWidth: 260, minHeight: 48)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(MazeDesignTokens.accentGoldBright.opacity(0.75), lineWidth: 1.5))
+            .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+            .scaleEffect(!reduceMotion && isPulsing ? 1.04 : 1)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(MazeDesignTokens.accentGoldBright.opacity(0.75), lineWidth: 1))
-        .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
-        .scaleEffect(isPulsing ? 1.06 : 1)
-        .opacity(isPulsing ? 0.62 : 1)
+        .buttonStyle(.plain)
         .padding(.horizontal, 18)
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        .accessibilityHint(summary.nextStage != nil ? "Double tap to continue to the next stage immediately." : "Double tap to dismiss this completion banner.")
     }
 }

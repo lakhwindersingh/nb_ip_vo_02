@@ -546,3 +546,85 @@ public struct LexiconRulesGuideSheet: View {
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
     }
 }
+
+public struct LexiconStageCompletionSummary: Equatable {
+    public let gameName: String
+    public let stage: Int
+    public let maximumStage: Int
+    public let elapsedSeconds: Int
+    public let nextStage: Int?
+
+    public init(gameName: String, stage: Int, maximumStage: Int, elapsedSeconds: Int, nextStage: Int?) {
+        self.gameName = gameName
+        self.stage = stage
+        self.maximumStage = maximumStage
+        self.elapsedSeconds = elapsedSeconds
+        self.nextStage = nextStage
+    }
+
+    public var title: String {
+        nextStage == nil ? "Campaign Complete!" : "Stage \(stage) Complete!"
+    }
+
+    public var formattedTime: String {
+        let seconds = max(0, elapsedSeconds)
+        return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+}
+
+public struct LexiconStageCompletionBanner: View {
+    public let summary: LexiconStageCompletionSummary
+    public let isPulsing: Bool
+    public let onTap: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init(summary: LexiconStageCompletionSummary, isPulsing: Bool = false, onTap: @escaping () -> Void) {
+        self.summary = summary
+        self.isPulsing = isPulsing
+        self.onTap = onTap
+    }
+
+    public var body: some View {
+        Button(action: onTap) {
+            VStack(spacing: 5) {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(LexiconDesignTokens.accentGoldBright)
+                    Text(summary.title)
+                        .font(.headline.weight(.bold))
+                        .foregroundStyle(.primary)
+                }
+                Text("\(summary.gameName) · Stage \(summary.stage)/\(summary.maximumStage)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text("Winner: You · Time \(summary.formattedTime)")
+                    .font(.caption.weight(.medium).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                if let nextStage = summary.nextStage {
+                    Text("Tap to continue to Stage \(nextStage)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(LexiconDesignTokens.accentGold)
+                } else {
+                    Text("Tap to dismiss")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(LexiconDesignTokens.accentGold)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .frame(minWidth: 260, minHeight: LexiconDesignTokens.minTapTarget)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(LexiconDesignTokens.accentGoldBright.opacity(0.85), lineWidth: 1.5)
+            )
+            .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+            .scaleEffect(!reduceMotion && isPulsing ? 1.04 : 1.0)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 18)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(summary.nextStage != nil ? "Double tap to continue to the next stage immediately." : "Double tap to dismiss this completion banner.")
+    }
+}

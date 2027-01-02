@@ -10,6 +10,13 @@ public struct PasaCowrieGameHostView: View {
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
     @State private var campaignProgress: IndianGameCampaignProgress
     @State private var campaignStage: Int
+    @State private var showCompletionBanner = false
+    @State private var completedStageSnapshot = 1
+    @State private var nextStageSnapshot: Int?
+    @State private var completionElapsedSeconds = 0
+    @State private var bannerPulse = false
+    @State private var advanceTask: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: IndianGameEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -22,6 +29,7 @@ public struct PasaCowrieGameHostView: View {
     }
 
     public var body: some View {
+        ZStack(alignment: .top) {
         GeometryReader { proxy in
             let campaignComplete = campaignProgress.isCampaignComplete(gameID: entry.id, difficulty: level)
             let stageLabel = campaignComplete
@@ -89,6 +97,7 @@ public struct PasaCowrieGameHostView: View {
                     accessibilityStageLabel: accessibilityStageLabel
                 ))
                 .onChange(of: level) { _, newLevel in
+                    cancelBanner()
                     campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: newLevel)
                     startNewGame()
                 }
@@ -96,6 +105,47 @@ public struct PasaCowrieGameHostView: View {
             }
             .environment(\.pasaCowrieAvailableBoardWidth, max(0, proxy.size.width - 24))
         }
+        .allowsHitTesting(!showCompletionBanner)
+
+        if showCompletionBanner {
+            Button(action: advanceFromBanner) {
+                VStack(spacing: 5) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(.yellow)
+                        Text(nextStageSnapshot == nil ? "Campaign Complete!" : "Stage \(completedStageSnapshot) Complete!")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.primary)
+                    }
+                    Text("\(entry.name) · Stage \(completedStageSnapshot)/\(IndianGameCampaignProgress.maximumStage)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(String(format: "Winner: You · Time %d:%02d", max(0, completionElapsedSeconds) / 60, max(0, completionElapsedSeconds) % 60))
+                        .font(.caption.weight(.medium).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    Text(nextStageSnapshot.map { "Tap to continue to Stage \($0)" } ?? "Tap to dismiss")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.orange)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .frame(minWidth: 260, minHeight: 48)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.yellow.opacity(0.85), lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+                .scaleEffect(!reduceMotion && bannerPulse ? 1.04 : 1.0)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 12)
+            .padding(.horizontal, 18)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(nextStageSnapshot != nil ? "Double tap to continue to the next stage immediately." : "Double tap to dismiss this completion banner.")
+        }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
+        .onDisappear { cancelBanner() }
         .navigationTitle(entry.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -104,18 +154,53 @@ public struct PasaCowrieGameHostView: View {
     }
 
     private func startNewGame() {
+        cancelBanner()
         puzzleSeed = UInt64.random(in: 2...UInt64.max)
+    }
+
+    private func cancelBanner() {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+    }
+
+    private func advanceFromBanner() {
+        let shouldStartNext = nextStageSnapshot != nil
+        cancelBanner()
+        campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: level)
+        if shouldStartNext {
+            puzzleSeed = UInt64.random(in: 2...UInt64.max)
+        }
     }
 
     private func handleMatchCompletion(won: Bool, elapsedSeconds: Int) {
         onMatchComplete?(level, won, elapsedSeconds)
-        guard won else { return }
+        guard won, !showCompletionBanner else { return }
 
+        completedStageSnapshot = campaignStage
+        completionElapsedSeconds = elapsedSeconds
         let campaignComplete = campaignProgress.recordWin(gameID: entry.id, difficulty: level)
         campaignProgress.save()
-        campaignStage = campaignProgress.currentStage(gameID: entry.id, difficulty: level)
-        if !campaignComplete {
-            startNewGame()
+        nextStageSnapshot = campaignComplete ? nil : campaignProgress.currentStage(gameID: entry.id, difficulty: level)
+        bannerPulse = false
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            showCompletionBanner = true
+        }
+        advanceTask?.cancel()
+        advanceTask = Task { @MainActor in
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
+            }
+            do {
+                try await Task.sleep(for: .seconds(2.4))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            advanceFromBanner()
         }
     }
 }

@@ -7,6 +7,11 @@ public struct TactileGameHostView: View {
     @State private var stage: Int = 1
     @State private var puzzleSeed: UInt64 = UInt64.random(in: 2...UInt64.max)
     @State private var advanceTask: Task<Void, Never>?
+    @State private var showCompletionBanner = false
+    @State private var completionElapsedSeconds = 0
+    @State private var completionNextStage: Int?
+    @State private var bannerPulse = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public let onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)?
 
     public init(entry: TactilePuzzleEntry, level: DifficultyLevel = .beginner, onMatchComplete: ((DifficultyLevel, Bool, Int) -> Void)? = nil) {
@@ -17,18 +22,53 @@ public struct TactileGameHostView: View {
 
     private func handleMatchComplete(won: Bool, secs: Int) {
         onMatchComplete?(level, won, secs)
-        if won && stage < 20 {
-            advanceTask?.cancel()
-            advanceTask = Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 1_100_000_000)
-                if Task.isCancelled { return }
-                stage += 1
-                puzzleSeed = UInt64.random(in: 2...UInt64.max)
+        guard won, !showCompletionBanner else { return }
+        completionElapsedSeconds = secs
+        completionNextStage = stage < 20 ? stage + 1 : nil
+        bannerPulse = false
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            showCompletionBanner = true
+        }
+        advanceTask?.cancel()
+        advanceTask = Task { @MainActor in
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
             }
+            do {
+                try await Task.sleep(for: .seconds(2.4))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            advanceFromBanner()
         }
     }
 
+    private func advanceFromBanner() {
+        let nextStage = completionNextStage
+        advanceTask?.cancel()
+        advanceTask = nil
+        withAnimation(.easeOut(duration: 0.2)) {
+            showCompletionBanner = false
+            bannerPulse = false
+        }
+        if let nextStage {
+            stage = nextStage
+            puzzleSeed = UInt64.random(in: 2...UInt64.max)
+        }
+    }
+
+    private func dismissBannerAndCancel() {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+    }
+
     public var body: some View {
+        ZStack(alignment: .top) {
         VStack(spacing: 6) {
             HStack(spacing: 8) {
                 Picker("Difficulty", selection: $level) {
@@ -42,7 +82,7 @@ public struct TactileGameHostView: View {
 
                 HStack(spacing: 4) {
                     Button {
-                        if stage > 1 { advanceTask?.cancel(); stage -= 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
+                        if stage > 1 { dismissBannerAndCancel(); stage -= 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
                     } label: { Image(systemName: "chevron.left").font(.caption2.bold()) }
                     .disabled(stage <= 1)
                     .buttonStyle(KnotasSecondaryButtonStyle())
@@ -51,7 +91,7 @@ public struct TactileGameHostView: View {
                         .font(.caption2.monospacedDigit().bold())
                         .accessibilityLabel("Stage \(stage) of 20")
                     Button {
-                        if stage < 20 { advanceTask?.cancel(); stage += 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
+                        if stage < 20 { dismissBannerAndCancel(); stage += 1; puzzleSeed = UInt64.random(in: 2...UInt64.max) }
                     } label: { Image(systemName: "chevron.right").font(.caption2.bold()) }
                     .disabled(stage >= 20)
                     .buttonStyle(KnotasSecondaryButtonStyle())
@@ -64,14 +104,14 @@ public struct TactileGameHostView: View {
                 Spacer(minLength: 4)
 
                 Button("New") {
-                    advanceTask?.cancel()
+                    dismissBannerAndCancel()
                     puzzleSeed = UInt64.random(in: 2...UInt64.max)
                 }
                 .buttonStyle(KnotasSecondaryButtonStyle())
             }
             .padding(.horizontal, 10)
             .onChange(of: level) { _, _ in
-                advanceTask?.cancel()
+                dismissBannerAndCancel()
                 stage = 1
                 puzzleSeed = UInt64.random(in: 2...UInt64.max)
             }
@@ -111,6 +151,46 @@ public struct TactileGameHostView: View {
             }
             Spacer(minLength: 0)
         }
+        .allowsHitTesting(!showCompletionBanner)
+
+        if showCompletionBanner {
+            Button(action: advanceFromBanner) {
+                VStack(spacing: 5) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(KnotasDesignTokens.accentGoldBright)
+                        Text(completionNextStage == nil ? "Campaign Complete!" : "Stage \(stage) Complete!")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.primary)
+                    }
+                    Text("\(entry.name) · Stage \(stage)/20")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(String(format: "Winner: You · Time %d:%02d", max(0, completionElapsedSeconds) / 60, max(0, completionElapsedSeconds) % 60))
+                        .font(.caption.weight(.medium).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                    Text(completionNextStage.map { "Tap to continue to Stage \($0)" } ?? "Tap to dismiss")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(KnotasDesignTokens.accentGold)
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .frame(minWidth: 260, minHeight: 48)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(KnotasDesignTokens.accentGoldBright.opacity(0.85), lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
+                .scaleEffect(!reduceMotion && bannerPulse ? 1.04 : 1.0)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 12)
+            .padding(.horizontal, 18)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(completionNextStage != nil ? "Double tap to continue to the next stage immediately." : "Double tap to dismiss this completion banner.")
+        }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
         .onDisappear { advanceTask?.cancel(); advanceTask = nil }
         .frame(maxWidth: 840)
         .frame(maxWidth: .infinity)

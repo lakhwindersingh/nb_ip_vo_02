@@ -20,6 +20,11 @@ public struct CrosswordSuiteGameView: View {
     @State private var lookupTerm: String?
     @State private var startDate = Date()
     @State private var showRules = false
+    @State private var reportedWonStage: Int?
+    @State private var completionSummary: LexiconStageCompletionSummary?
+    @State private var showCompletionBanner = false
+    @State private var bannerPulse = false
+    @State private var advanceTask: Task<Void, Never>?
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -63,6 +68,7 @@ public struct CrosswordSuiteGameView: View {
 
     public var body: some View {
         ScrollViewReader { proxy in
+        ZStack(alignment: .top) {
         ScrollView {
             VStack(spacing: 12) {
                 LexiconGameplayHUD(
@@ -82,9 +88,7 @@ public struct CrosswordSuiteGameView: View {
                             aiHintMessage = LexiconAppleAICoach.shared.semanticNudge(for: cur.answer)
                         }
                         _ = puzzle.revealOneLetter(near: selectedCell)
-                        if puzzle.won {
-                            onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate))))
-                        }
+                        handleStageWonIfNeeded()
                     },
                     onSpeak: { LexiconAppleAICoach.shared.speak(statusText) },
                     onGuide: { showRules = true },
@@ -116,6 +120,16 @@ public struct CrosswordSuiteGameView: View {
         }
         .onChange(of: selectedCell) {
             withAnimation { proxy.scrollTo("grid", anchor: .top) }
+        }
+        .allowsHitTesting(!showCompletionBanner)
+        if showCompletionBanner, let completionSummary {
+            LexiconStageCompletionBanner(summary: completionSummary, isPulsing: bannerPulse) {
+                advanceFromBanner()
+            }
+            .padding(.top, 12)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+        }
         }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -164,6 +178,14 @@ public struct CrosswordSuiteGameView: View {
                 requestKeyboardFocus()
             }
         }
+        .onChange(of: puzzle.won) { _, won in
+            if won { handleStageWonIfNeeded() }
+        }
+        .onDisappear {
+            advanceTask?.cancel()
+            advanceTask = nil
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
         #if canImport(UIKit)
         .sheet(isPresented: Binding(get: { lookupTerm != nil }, set: { if !$0 { lookupTerm = nil } })) {
@@ -255,7 +277,7 @@ public struct CrosswordSuiteGameView: View {
                             Button {
                                 if blockStampMode && puzzle.variant == .diagramless_grid {
                                     _ = puzzle.toggleDiagramlessBlock(at: r, c)
-                                    if puzzle.won { onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate)))) }
+                                    handleStageWonIfNeeded()
                                 } else if !isBlock {
                                     if coord == selectedCell {
                                         acrossDirection.toggle()
@@ -352,7 +374,7 @@ public struct CrosswordSuiteGameView: View {
                         Button("\(w) (\(w.count))") {
                             if let cur = activeClue {
                                 _ = puzzle.fillWord(w, into: cur)
-                                if puzzle.won { onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate)))) }
+                                handleStageWonIfNeeded()
                             }
                         }
                         .buttonStyle(LexiconSecondaryButtonStyle(tint: LexiconDesignTokens.accentEmerald))
@@ -457,7 +479,7 @@ public struct CrosswordSuiteGameView: View {
         if puzzle.setLetter(letter, at: selectedCell.r, selectedCell.c) {
             LexiconAppleAICoach.shared.playSoftFeedback(success: true)
             if puzzle.won {
-                onResult(puzzle.stage, true, max(1, Int(Date().timeIntervalSince(startDate))))
+                handleStageWonIfNeeded()
                 return
             }
             // Auto-advance cursor along active clue coords cleanly
@@ -491,7 +513,61 @@ public struct CrosswordSuiteGameView: View {
         }
     }
 
+    private func handleStageWonIfNeeded() {
+        guard puzzle.won, reportedWonStage != puzzle.stage else { return }
+        reportedWonStage = puzzle.stage
+        letterInputFocused = false
+        let elapsed = max(1, Int(Date().timeIntervalSince(startDate)))
+        onResult(puzzle.stage, true, elapsed)
+        let nextStage = puzzle.stage < entry.maxStages ? puzzle.stage + 1 : nil
+        completionSummary = LexiconStageCompletionSummary(
+            gameName: entry.name,
+            stage: puzzle.stage,
+            maximumStage: entry.maxStages,
+            elapsedSeconds: elapsed,
+            nextStage: nextStage
+        )
+        bannerPulse = false
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+            showCompletionBanner = true
+        }
+        advanceTask?.cancel()
+        advanceTask = Task { @MainActor in
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                    bannerPulse = true
+                }
+            }
+            do {
+                try await Task.sleep(for: .seconds(2.4))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            advanceFromBanner()
+        }
+    }
+
+    private func advanceFromBanner() {
+        let nextStage = completionSummary?.nextStage
+        advanceTask?.cancel()
+        advanceTask = nil
+        withAnimation(.easeOut(duration: 0.2)) {
+            showCompletionBanner = false
+            bannerPulse = false
+        }
+        if let nextStage {
+            reload(stage: nextStage)
+        }
+    }
+
     private func reload(stage s: Int) {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+        completionSummary = nil
+        reportedWonStage = nil
         let variant = CrosswordVariant(rawValue: entry.id) ?? .american_crossword
         let nextPuzzle = CrosswordPuzzleState.make(
             variant: variant,

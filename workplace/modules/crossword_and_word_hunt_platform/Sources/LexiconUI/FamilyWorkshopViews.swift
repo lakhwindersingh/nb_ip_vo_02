@@ -23,6 +23,11 @@ public struct FamilyWorkshopSuiteGameView: View {
     @State private var startDate = Date()
     @State private var showRules = false
     @State private var lookupTerm: String?
+    @State private var reportedWonStage: Int?
+    @State private var completionSummary: LexiconStageCompletionSummary?
+    @State private var showCompletionBanner = false
+    @State private var bannerPulse = false
+    @State private var advanceTask: Task<Void, Never>?
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -56,6 +61,16 @@ public struct FamilyWorkshopSuiteGameView: View {
         case "sound_twin_echo": soundTwin.stage
         case "compass_word_maze": compass.stage
         default: rebus.stage
+        }
+    }
+
+    private var currentWon: Bool {
+        switch entry.id {
+        case "story_loom_blanks": story.won
+        case "syllable_bloom_builder": syllable.won
+        case "sound_twin_echo": soundTwin.won
+        case "compass_word_maze": compass.won
+        default: rebus.won
         }
     }
 
@@ -95,6 +110,7 @@ public struct FamilyWorkshopSuiteGameView: View {
     }
 
     public var body: some View {
+        ZStack(alignment: .top) {
         ScrollView {
             VStack(spacing: 14) {
                 LexiconGameplayHUD(
@@ -120,6 +136,24 @@ public struct FamilyWorkshopSuiteGameView: View {
                     .padding(.horizontal)
             }
             .padding(.vertical)
+        }
+        .allowsHitTesting(!showCompletionBanner)
+        if showCompletionBanner, let completionSummary {
+            LexiconStageCompletionBanner(summary: completionSummary, isPulsing: bannerPulse) {
+                advanceFromBanner()
+            }
+            .padding(.top, 12)
+            .zIndex(2)
+            .transition(.move(edge: .top).combined(with: .opacity))
+        }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: showCompletionBanner)
+        .onChange(of: currentWon) { _, won in
+            if won { finish(won: true) }
+        }
+        .onDisappear {
+            advanceTask?.cancel()
+            advanceTask = nil
         }
         .sheet(isPresented: $showRules) { LexiconRulesGuideSheet(entry: entry) }
         #if canImport(UIKit)
@@ -763,10 +797,63 @@ public struct FamilyWorkshopSuiteGameView: View {
     }
 
     private func finish(won: Bool) {
-        onResult(currentStage, won, max(1, Int(Date().timeIntervalSince(startDate))))
+        guard !won || reportedWonStage != currentStage else { return }
+        let elapsed = max(1, Int(Date().timeIntervalSince(startDate)))
+        if won {
+            reportedWonStage = currentStage
+            onResult(currentStage, true, elapsed)
+            let nextStage = currentStage < entry.maxStages ? currentStage + 1 : nil
+            completionSummary = LexiconStageCompletionSummary(
+                gameName: entry.name,
+                stage: currentStage,
+                maximumStage: entry.maxStages,
+                elapsedSeconds: elapsed,
+                nextStage: nextStage
+            )
+            bannerPulse = false
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+                showCompletionBanner = true
+            }
+            advanceTask?.cancel()
+            advanceTask = Task { @MainActor in
+                if !reduceMotion {
+                    withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                        bannerPulse = true
+                    }
+                }
+                do {
+                    try await Task.sleep(for: .seconds(2.4))
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled else { return }
+                advanceFromBanner()
+            }
+        } else {
+            onResult(currentStage, false, elapsed)
+        }
+    }
+
+    private func advanceFromBanner() {
+        let nextStage = completionSummary?.nextStage
+        advanceTask?.cancel()
+        advanceTask = nil
+        withAnimation(.easeOut(duration: 0.2)) {
+            showCompletionBanner = false
+            bannerPulse = false
+        }
+        if let nextStage {
+            reload(stage: nextStage)
+        }
     }
 
     private func reload(stage s: Int) {
+        advanceTask?.cancel()
+        advanceTask = nil
+        showCompletionBanner = false
+        bannerPulse = false
+        completionSummary = nil
+        reportedWonStage = nil
         hintMessage = nil
         startDate = Date()
         firstPickedTileID = nil

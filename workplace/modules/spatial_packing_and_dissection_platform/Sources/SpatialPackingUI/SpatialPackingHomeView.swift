@@ -690,7 +690,10 @@ private struct SpatialPackingGameView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showHelp = false
+    @State private var advanceTask: Task<Void, Never>?
+    @State private var bannerPulse = false
 
     private var isRegularWide: Bool { sizeClass == .regular }
 
@@ -803,7 +806,12 @@ private struct SpatialPackingGameView: View {
             )
         }
         .onChange(of: session.isComplete) { _, complete in
-            guard complete else { return }
+            guard complete else {
+                advanceTask?.cancel()
+                advanceTask = nil
+                bannerPulse = false
+                return
+            }
             triggerHaptic(.success)
             if let next = nextCampaignLevel {
                 progress.unlock(stage: next.stage, difficulty: next.difficulty, maximumStage: SpatialTrainingCatalog.campaignStageCount)
@@ -815,6 +823,24 @@ private struct SpatialPackingGameView: View {
                 won: true,
                 elapsedSeconds: session.elapsedSeconds,
             )
+            if session.level.stage > 0, nextCampaignLevel != nil {
+                bannerPulse = false
+                advanceTask?.cancel()
+                advanceTask = Task { @MainActor in
+                    if !reduceMotion {
+                        withAnimation(.easeInOut(duration: 0.28).repeatCount(6, autoreverses: true)) {
+                            bannerPulse = true
+                        }
+                    }
+                    do {
+                        try await Task.sleep(for: .seconds(2.4))
+                    } catch {
+                        return
+                    }
+                    guard !Task.isCancelled else { return }
+                    advanceFromBanner()
+                }
+            }
         }
         .onChange(of: session.isGameOver) { _, over in
             guard over else { return }
@@ -827,7 +853,22 @@ private struct SpatialPackingGameView: View {
                 elapsedSeconds: session.elapsedSeconds,
             )
         }
-        .onDisappear { session.cancelHintSearch() }
+        .onDisappear {
+            advanceTask?.cancel()
+            advanceTask = nil
+            session.cancelHintSearch()
+        }
+    }
+
+    private func advanceFromBanner() {
+        advanceTask?.cancel()
+        advanceTask = nil
+        bannerPulse = false
+        if let nextCampaignLevel {
+            onStartNextStage(nextCampaignLevel)
+        } else {
+            onExit()
+        }
     }
 
     private var keyboardShortcutsHost: some View {
@@ -845,31 +886,38 @@ private struct SpatialPackingGameView: View {
     @ViewBuilder
     private var campaignCompletion: some View {
         if session.isComplete && session.level.stage > 0 {
-            VStack(alignment: .leading, spacing: 8) {
-                Label("Stage \(session.level.stage) complete", systemImage: "checkmark.seal.fill")
-                    .font(.headline)
-                    .foregroundStyle(.green)
-                Text("Solved in \(session.elapsedSeconds) seconds • \(session.mistakes) mistakes • \(session.hintsRemaining) hints remaining")
-                    .font(.subheadline)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let nextCampaignLevel {
-                    Button {
-                        onStartNextStage(nextCampaignLevel)
-                    } label: {
-                        Label("Next Stage • \(nextCampaignLevel.stage)", systemImage: "arrow.right.circle.fill")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(SpatialPrimaryButtonStyle())
-                } else {
-                    Text("You completed the \(session.level.difficulty.displayName) campaign.")
-                        .font(.subheadline.weight(.semibold))
+            Button(action: advanceFromBanner) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Stage \(session.level.stage) complete!", systemImage: "checkmark.seal.fill")
+                        .font(.headline)
+                        .foregroundStyle(.green)
+                    Text("Solved in \(session.elapsedSeconds) seconds • \(session.mistakes) mistakes • \(session.hintsRemaining) hints remaining")
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Button("Back to stages", action: onExit)
-                        .buttonStyle(SpatialSecondaryButtonStyle())
+                    if let nextCampaignLevel {
+                        Label("Tap to continue to Stage \(nextCampaignLevel.stage)", systemImage: "arrow.right.circle.fill")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(SpatialDesignTokens.accentGold)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        Text("You completed the \(session.level.difficulty.displayName) campaign. Tap to return to stages.")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(SpatialDesignTokens.accentGold)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .modifier(SpatialEditorialCardChrome())
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(SpatialDesignTokens.accentGold.opacity(0.85), lineWidth: 1.5)
+                )
+                .scaleEffect(!reduceMotion && bannerPulse ? 1.02 : 1.0)
             }
-            .modifier(SpatialEditorialCardChrome())
-            .accessibilityElement(children: .contain)
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(nextCampaignLevel != nil ? "Double tap to continue to the next stage immediately." : "Double tap to return to stages.")
         }
     }
 

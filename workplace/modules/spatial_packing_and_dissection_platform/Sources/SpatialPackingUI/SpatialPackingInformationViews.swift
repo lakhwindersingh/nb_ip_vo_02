@@ -241,9 +241,9 @@ public struct SpatialPackingRulesAndCoachView: View {
                     def.holes.isEmpty ? "Solid frame with zero blocked holes." : "\(def.holes.count) recessed hole cell(s) excluded by the board mask.",
                 ],
                 steps: [
-                    "Tap a piece card in the tray to select it.",
-                    def.dimension == .threeD ? "Use Rot X / Rot Y / Rot Z to orient the piece and switch Z-layers with the scrubber." : "Use Rotate (and Flip when permitted) to orient the piece.",
-                    "Tap an open cell to place or pick up a piece. For dense boards, use the Row/Column and Layer menus with Use Coordinate instead of tapping a small cell.",
+                    "Tap any piece card in the tray to rotate it 90° (3D taps cycle X, Y, and Z axes).",
+                    def.dimension == .threeD ? "Switch Z-layers with the scrubber and drag the SceneKit viewport to inspect depth." : "Use Flip when the puzzle permits mirror reflections.",
+                    "Drag and drop pieces directly onto open board cells to place them. Drag an already-placed piece to reposition it.",
                 ],
                 winRules: [
                     "Win when all \(def.problem.pieces.count) pieces fit inside the mask with zero overlaps and pass certificate verification.",
@@ -262,8 +262,8 @@ public struct SpatialPackingRulesAndCoachView: View {
                     "Every edge color carries a unique symbol: Dot (Crimson), Diamond (Sapphire), Triangle (Gold), Square (Jade).",
                 ],
                 steps: [
-                    "Tap any tile to select it; tap again to rotate 90° clockwise.",
-                    "Tap a second tile to swap positions on the tray.",
+                    "Tap any tile to rotate it 90° clockwise.",
+                    "Drag and drop a tile onto another tile to swap their positions on the tray.",
                     "Match every touching inner edge and make all outer border edges \(SpatialDesignTokens.edgeLabel(for: def.borderColor)).",
                 ],
                 winRules: [
@@ -282,8 +282,7 @@ public struct SpatialPackingRulesAndCoachView: View {
                     "Target area: \(SpatialDesignTokens.areaDescription(areaTwice: def.target.areaTwice)). The doubled integer is an internal exact-arithmetic representation.",
                 ],
                 steps: [
-                    "Select a polygon chip from the piece tray.",
-                    "Use the directional Nudge arrows to position vertices on the integer lattice.",
+                    "Drag any polygon directly on the board to snap it onto the integer lattice.",
                     "Eliminate all overlaps inside the dashed Solar Gold target outline.",
                 ],
                 winRules: [

@@ -186,7 +186,7 @@ public struct MacMahonGameView: View {
     @State private var isSolved = false
     @State private var startDate = Date()
     @State private var frozenSeconds: Int?
-    @State private var statusText = "Tap a tile to select, tap another to swap, or tap Rotate 90°."
+    @State private var statusText = "Tap any tile to rotate 90°. Drag a tile onto another to swap."
     @State private var undoStack: [[MacMahonTile]] = []
     @State private var showHelp = false
 
@@ -243,9 +243,9 @@ public struct MacMahonGameView: View {
             SpatialContextualHelpSheet(
                 title: definition.title,
                 details: [
-                    "Tap a tile to select it. Tap it again or use Rotate 90° to turn it clockwise; select a second tile to swap positions.",
+                    "Tap any tile to rotate it 90° clockwise.",
+                    "Drag and drop a tile onto another tile to swap their positions on the tray.",
                     "Match both the color and symbol on every touching edge. All outer edges must be \(SpatialDesignTokens.edgeLabel(for: definition.borderColor)).",
-                    "Use Hint to align one tile with the verified solution. Undo reverses a move, and Reset restores the puzzle start.",
                 ],
             )
         }
@@ -266,7 +266,7 @@ public struct MacMahonGameView: View {
     }
 
     private var instructionText: some View {
-        Text("Select a tile, then rotate it or swap it with another tile. Every inner edge and the full outer border must match.")
+        Text("Tap any tile to rotate 90° • Drag a tile onto another to swap.")
             .font(.caption)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -301,12 +301,24 @@ public struct MacMahonGameView: View {
             ForEach(tiles.indices, id: \.self) { index in
                 let tile = tiles[index]
                 let isSelected = selectedIndex == index
-                Button { handleTileTap(index) } label: {
+                Button { rotateAt(index) } label: {
                     MacMahonTileView(tile: tile, isSelected: isSelected, borderMismatch: hasBorderMismatch(at: index))
                 }
                 .buttonStyle(.plain)
+                .draggable(tile.id)
+                .dropDestination(for: String.self) { droppedIDs, _ in
+                    guard let draggedID = droppedIDs.first,
+                          let sourceIndex = tiles.firstIndex(where: { $0.id == draggedID }),
+                          sourceIndex != index, !isSolved else { return false }
+                    undoStack.append(tiles)
+                    tiles.swapAt(sourceIndex, index)
+                    selectedIndex = index
+                    evaluateBoard()
+                    return true
+                }
                 .accessibilityLabel("Tile \(tile.id), row \(index / definition.columns + 1), column \(index % definition.columns + 1)")
                 .accessibilityValue("Top \(SpatialDesignTokens.edgeLabel(for: tile.top)), right \(SpatialDesignTokens.edgeLabel(for: tile.right)), bottom \(SpatialDesignTokens.edgeLabel(for: tile.bottom)), left \(SpatialDesignTokens.edgeLabel(for: tile.left))\(isSelected ? ", selected" : "")")
+                .accessibilityHint("Tap to rotate 90 degrees clockwise, or drag onto another tile to swap.")
             }
         }
         .padding(10)
@@ -318,11 +330,8 @@ public struct MacMahonGameView: View {
     @ViewBuilder
     private func actionControls(compact: Bool) -> some View {
         let controls = Group {
-            Button { rotateSelected() } label: { Label("Rotate 90°", systemImage: "rotate.right") }
-                .buttonStyle(SpatialPrimaryButtonStyle())
-                .disabled(selectedIndex == nil || isSolved)
             Button { giveHint() } label: { Label("Hint (\(hintsRemaining))", systemImage: "lightbulb.fill") }
-                .buttonStyle(SpatialSecondaryButtonStyle(tint: SpatialDesignTokens.accentGold))
+                .buttonStyle(SpatialPrimaryButtonStyle(tint: SpatialDesignTokens.accentGold))
                 .disabled(hintsRemaining == 0 || isSolved)
             Button { undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
                 .buttonStyle(SpatialSecondaryButtonStyle())
@@ -335,28 +344,6 @@ public struct MacMahonGameView: View {
         } else {
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) { controls }
         }
-    }
-
-    private func handleTileTap(_ index: Int) {
-        guard !isSolved else { return }
-        if let sel = selectedIndex {
-            if sel == index {
-                rotateAt(index)
-                return
-            }
-            undoStack.append(tiles)
-            tiles.swapAt(sel, index)
-            selectedIndex = nil
-            evaluateBoard()
-        } else {
-            selectedIndex = index
-            statusText = "Selected \(tiles[index].id). Tap again to rotate 90°, or tap another tile to swap."
-        }
-    }
-
-    private func rotateSelected() {
-        guard let sel = selectedIndex else { return }
-        rotateAt(sel)
     }
 
     private func rotateAt(_ index: Int) {
@@ -421,7 +408,7 @@ public struct MacMahonGameView: View {
         isSolved = false
         startDate = Date()
         frozenSeconds = nil
-        statusText = "Tap a tile to select, tap again to rotate 90°, or tap another tile to swap."
+        statusText = "Tap any tile to rotate 90° • Drag a tile onto another to swap."
     }
 
     private func evaluateBoard() {
@@ -560,8 +547,10 @@ public struct PolygonDissectionGameView: View {
     @State private var isSolved = false
     @State private var startDate = Date()
     @State private var frozenSeconds: Int?
-    @State private var statusText = "Select a polygon, then use Nudge / Rotate to assemble the target square."
+    @State private var statusText = "Drag any polygon directly onto the target grid to solve."
     @State private var undoStack: [[IntegerPolygon]] = []
+    @State private var draggingPieceID: String?
+    @State private var dragTranslation: CGSize = .zero
     @State private var showHelp = false
 
     public init(definition: VerifiedDissectionDefinition, progress: SpatialPracticeProgressStore, onExit: @escaping () -> Void) {
@@ -620,9 +609,9 @@ public struct PolygonDissectionGameView: View {
             SpatialContextualHelpSheet(
                 title: definition.title,
                 details: [
-                    "Select a polygon from the piece tray, then move it with the labeled direction controls. No dragging is required.",
+                    "Drag any polygon directly on the board to move and snap it onto the integer lattice.",
                     "The target area is \(SpatialDesignTokens.areaDescription(areaTwice: definition.target.areaTwice)). The doubled integer is used internally so half-unit areas remain exact.",
-                    "Use Hint to snap one polygon to its verified target position. Undo and Reset remain available; overlap and out-of-frame moves are reported in the status panel.",
+                    "Use Hint to snap one polygon to its verified target position. Undo and Reset remain available.",
                 ],
             )
         }
@@ -666,9 +655,11 @@ public struct PolygonDissectionGameView: View {
                         style: StrokeStyle(lineWidth: 2.5, dash: [6, 4]),
                     )
                     for piece in pieces {
-                        let piecePath = path(for: piece, pad: pad, scale: scale)
+                        let rawPath = path(for: piece, pad: pad, scale: scale)
+                        let offset = piece.id == draggingPieceID ? dragTranslation : .zero
+                        let piecePath = rawPath.applying(CGAffineTransform(translationX: offset.width, y: offset.height))
                         let base = SpatialDesignTokens.color(for: piece.id)
-                        let selected = piece.id == selectedPieceID
+                        let selected = piece.id == selectedPieceID || piece.id == draggingPieceID
                         let bounds = piecePath.boundingRect
                         context.fill(
                             piecePath,
@@ -698,6 +689,33 @@ public struct PolygonDissectionGameView: View {
                     }
                 }
                 .frame(width: side, height: side)
+                .contentShape(Rectangle())
+                .gesture(
+                    DragGesture(minimumDistance: 2)
+                        .onChanged { value in
+                            guard !isSolved else { return }
+                            if draggingPieceID == nil {
+                                if let hit = pieces.reversed().first(where: { path(for: $0, pad: pad, scale: scale).contains(value.startLocation) }) {
+                                    draggingPieceID = hit.id
+                                    selectedPieceID = hit.id
+                                }
+                            }
+                            if draggingPieceID != nil {
+                                dragTranslation = value.translation
+                            }
+                        }
+                        .onEnded { value in
+                            guard let id = draggingPieceID else { return }
+                            let dx = Int((value.translation.width / max(scale, 1)).rounded())
+                            let dy = Int((value.translation.height / max(scale, 1)).rounded())
+                            draggingPieceID = nil
+                            dragTranslation = .zero
+                            if dx != 0 || dy != 0 {
+                                selectedPieceID = id
+                                nudge(dx: dx, dy: dy)
+                            }
+                        },
+                )
             }
             .frame(maxWidth: .infinity)
         }
@@ -711,36 +729,33 @@ public struct PolygonDissectionGameView: View {
 
     private var interactionPanel: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Select a polygon, then move it with the labeled controls.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if let selectedPieceID, let selectedPiece = pieces.first(where: { $0.id == selectedPieceID }) {
-                Text("Selected \(positionDescription(for: selectedPiece))")
-                    .font(.caption.weight(.semibold))
+            HStack(spacing: 8) {
+                Image(systemName: "hand.draw.fill")
+                    .font(.caption)
+                    .foregroundStyle(SpatialDesignTokens.accentGold)
+                    .accessibilityHidden(true)
+                Text("Drag any polygon directly on the board to snap it into place.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityElement(children: .combine)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 68), spacing: 8)], spacing: 8) {
                 ForEach(pieces) { piece in
                     Button {
                         selectedPieceID = piece.id
-                        statusText = "Selected \(piece.id). Use the labeled move buttons or Hint."
+                        statusText = "Selected \(piece.id). Drag it on the board or tap Hint."
                     } label: {
                         Text(piece.id)
                     }
                     .buttonStyle(SpatialSecondaryButtonStyle(tint: SpatialDesignTokens.color(for: piece.id), isActive: selectedPieceID == piece.id))
                     .accessibilityLabel("Polygon \(piece.id)")
                     .accessibilityValue("\(selectedPieceID == piece.id ? "Selected. " : "")\(positionDescription(for: piece))")
-                    .accessibilityHint("Select this polygon to move it with the labeled direction controls.")
+                    .accessibilityAction(named: "Move left") { selectedPieceID = piece.id; nudge(dx: -1, dy: 0) }
+                    .accessibilityAction(named: "Move right") { selectedPieceID = piece.id; nudge(dx: 1, dy: 0) }
+                    .accessibilityAction(named: "Move up") { selectedPieceID = piece.id; nudge(dx: 0, dy: -1) }
+                    .accessibilityAction(named: "Move down") { selectedPieceID = piece.id; nudge(dx: 0, dy: 1) }
                     .disabled(isSolved)
                 }
-            }
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                movementButton("Move selected piece left", symbol: "arrow.left", dx: -1, dy: 0)
-                movementButton("Move selected piece right", symbol: "arrow.right", dx: 1, dy: 0)
-                movementButton("Move selected piece up", symbol: "arrow.up", dx: 0, dy: -1)
-                movementButton("Move selected piece down", symbol: "arrow.down", dx: 0, dy: 1)
             }
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
                 Button { snapHint() } label: { Label("Hint (\(hintsRemaining))", systemImage: "lightbulb.fill") }
@@ -755,18 +770,6 @@ public struct PolygonDissectionGameView: View {
         }
         .padding(12)
         .modifier(SpatialEditorialCardChrome())
-    }
-
-    private func movementButton(_ label: String, symbol: String, dx: Int, dy: Int) -> some View {
-        Button { nudge(dx: dx, dy: dy) } label: {
-            Image(systemName: symbol)
-                .font(.body.weight(.semibold))
-                .frame(maxWidth: .infinity, minHeight: SpatialDesignTokens.minTapTarget)
-        }
-        .buttonStyle(SpatialSecondaryButtonStyle())
-        .disabled(selectedPieceID == nil || isSolved)
-        .accessibilityLabel(label)
-        .accessibilityHint("Moves the selected polygon one grid unit.")
     }
 
     private func positionDescription(for piece: IntegerPolygon) -> String {
@@ -846,7 +849,7 @@ public struct PolygonDissectionGameView: View {
         isSolved = false
         startDate = Date()
         frozenSeconds = nil
-        statusText = "Use Nudge arrows or Hint to align every polygon with zero overlap."
+        statusText = "Drag any polygon directly on the board to snap it into place."
     }
 
     private func evaluate() {

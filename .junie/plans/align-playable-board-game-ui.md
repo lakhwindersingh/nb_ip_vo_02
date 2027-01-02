@@ -394,3 +394,10 @@ Spatial Form gameplay typography and board dimensions use a compact LexiconForge
 - Use LexiconForge-aligned dynamic text styles for spatial gameplay titles and supporting status text without reducing readability at larger Dynamic Type sizes.
 - Reduce oversized board and canvas caps on compact and regular devices; preserve square/aspect-locked boards and proportionate grids.
 - Keep interactive board cells and controls usable, leave puzzle rules and solver behavior unchanged, and validate package tests plus a simulator build.
+
+### ✓ Step 44: Further compact Spatial Form gameplay scale
+Spatial Form’s boards, titles, and 3D previews fit a restrained gameplay hierarchy on compact and regular devices without cell-driven overflow.
+
+- Bound packing boards by both available width and height, accounting for row/column counts instead of allowing cell minimums to expand tall boards.
+- Reduce compact/regular board and 3D viewport caps and use LexiconForge-scale dynamic title typography across specialized puzzle screens.
+- Preserve aspect ratios, existing move behavior, accessible hit targets, and larger Dynamic Type; run spatial package tests and a Simulator build.

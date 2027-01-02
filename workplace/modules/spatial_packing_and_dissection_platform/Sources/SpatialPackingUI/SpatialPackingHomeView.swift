@@ -631,11 +631,11 @@ private struct SpatialPackingGameView: View {
                                     activeLayerZ: session.selectedLayerZ,
                                     suggestedPlacement: session.suggestedPlacement,
                                 )
-                                .frame(height: 260)
+                                .frame(height: SpatialDesignTokens.regular3DViewportHeight)
                                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 layerScrubber
                             }
-                            boardGrid(maxSide: 540)
+                            boardGrid(maxSide: SpatialDesignTokens.regularBoardMaxSide)
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -663,11 +663,11 @@ private struct SpatialPackingGameView: View {
                                 activeLayerZ: session.selectedLayerZ,
                                 suggestedPlacement: session.suggestedPlacement,
                             )
-                            .frame(height: 190)
+                            .frame(height: SpatialDesignTokens.compact3DViewportHeight)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                             layerScrubber
                         }
-                        boardGrid(maxSide: 360)
+                        boardGrid(maxSide: SpatialDesignTokens.compactBoardMaxSide)
                         pieceTrayCarousel
                         actionsBar(compact: true)
                         placementChoicesView
@@ -762,6 +762,12 @@ private struct SpatialPackingGameView: View {
         let rows = max(session.level.height, 1)
         let cellMap = pieceByCellOnActiveLayer
         let z = session.level.dimension == .threeD ? session.selectedLayerZ : 0
+        let cellSide = SpatialDesignTokens.boardCellSide(
+            rows: rows,
+            columns: cols,
+            maxSide: maxSide,
+            showsCoordinateLabels: isRegularWide,
+        )
 
         return VStack(spacing: 4) {
             if isRegularWide {
@@ -771,7 +777,7 @@ private struct SpatialPackingGameView: View {
                         Text("\(c + 1)")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity)
+                            .frame(width: cellSide)
                     }
                 }
             }
@@ -785,7 +791,7 @@ private struct SpatialPackingGameView: View {
                     }
                     ForEach(0..<cols, id: \.self) { c in
                         let coord = GridCoordinate(x: c, y: r, z: z)
-                        boardCell(coord, owner: cellMap[coord])
+                        boardCell(coord, owner: cellMap[coord], side: cellSide)
                     }
                 }
             }
@@ -796,7 +802,7 @@ private struct SpatialPackingGameView: View {
         .modifier(Dokus3DBoardModifier(tint: SpatialDesignTokens.accentBrandLight))
     }
 
-    private func boardCell(_ coord: GridCoordinate, owner: String?) -> some View {
+    private func boardCell(_ coord: GridCoordinate, owner: String?, side: CGFloat) -> some View {
         let isHole = session.level.holes.contains(coord)
         let isSuggested = session.suggestedPlacement?.occupiedCells.contains(coord) == true
         let isLocked = owner.map { session.lockedPieceIDs.contains($0) } ?? false
@@ -830,8 +836,8 @@ private struct SpatialPackingGameView: View {
                         lineWidth: isSuggested ? 2.5 : 0.8,
                     )
             }
-            .aspectRatio(1, contentMode: .fit)
-            .frame(minHeight: session.level.width <= 6 ? 44 : 26)
+            .frame(width: side, height: side)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(isHole || session.isComplete || session.isGameOver || session.isComputingHint)

@@ -13,9 +13,24 @@ public enum SpatialDesignTokens {
     public static let accentBrandDark = Color(red: 0.220, green: 0.741, blue: 0.973)     // #38BDF8 Sky Sapphire
     public static let accentGold = Color(red: 0.851, green: 0.467, blue: 0.024)          // #D97706 Solar Gold
     public static let accentGoldBright = Color(red: 0.984, green: 0.749, blue: 0.141)    // #FBBF24 Bright Gold
-    public static let compactBoardMaxSide: CGFloat = 360
-    public static let regularBoardMaxSide: CGFloat = 540
-    public static let gameTitleFont: Font = .system(.title3, design: .rounded).weight(.bold)
+    public static let compactBoardMaxSide: CGFloat = 300
+    public static let regularBoardMaxSide: CGFloat = 420
+    public static let compact3DViewportHeight: CGFloat = 140
+    public static let regular3DViewportHeight: CGFloat = 190
+    public static let gameTitleFont: Font = .headline.weight(.bold)
+
+    public static func boardCellSide(rows: Int, columns: Int, maxSide: CGFloat, showsCoordinateLabels: Bool = false) -> CGFloat {
+        guard rows > 0, columns > 0, maxSide.isFinite, maxSide > 0 else { return 0 }
+        let labelWidth: CGFloat = showsCoordinateLabels ? 18 : 0
+        let labelHeight: CGFloat = showsCoordinateLabels ? 20 : 0
+        let headerSpacing: CGFloat = showsCoordinateLabels ? 3 : 0
+        let verticalHeaderSpacing: CGFloat = showsCoordinateLabels ? 4 : 0
+        let horizontalOverhead = 16 + labelWidth + headerSpacing + CGFloat(max(columns - 1, 0)) * 3
+        let verticalOverhead = 16 + labelHeight + verticalHeaderSpacing + CGFloat(max(rows - 1, 0)) * 4
+        let widthBound = (maxSide - horizontalOverhead) / CGFloat(columns)
+        let heightBound = (maxSide - verticalOverhead) / CGFloat(rows)
+        return max(1, min(minTapTarget, widthBound, heightBound))
+    }
 
     public static func readableBrand(for colorScheme: ColorScheme) -> Color {
         colorScheme == .dark ? accentBrandDark : accentBrandLight

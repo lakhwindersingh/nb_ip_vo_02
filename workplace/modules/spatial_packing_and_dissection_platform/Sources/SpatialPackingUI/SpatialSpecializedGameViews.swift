@@ -194,7 +194,7 @@ public struct MacMahonGameView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     LiveSolveTimerCard(
                         puzzleName: definition.title,
@@ -207,8 +207,6 @@ public struct MacMahonGameView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(definition.title)
-                        .font(SpatialDesignTokens.gameTitleFont)
                     Text("Match all touching edge colors AND symbols. Outer border: \(SpatialDesignTokens.edgeLabel(for: definition.borderColor)).")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -282,7 +280,7 @@ public struct MacMahonGameView: View {
                     }
                 }
             }
-            .padding(14)
+            .padding(12)
         }
         .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
         .navigationTitle(definition.title)
@@ -496,7 +494,7 @@ public struct PolygonDissectionGameView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     LiveSolveTimerCard(
                         puzzleName: definition.title,
@@ -509,8 +507,6 @@ public struct PolygonDissectionGameView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(definition.title)
-                        .font(SpatialDesignTokens.gameTitleFont)
                     Text("\(definition.solvedPieces.count) convex integer polygons • target doubled area \(definition.target.areaTwice)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -602,7 +598,7 @@ public struct PolygonDissectionGameView: View {
                     }
                 }
             }
-            .padding(14)
+            .padding(12)
         }
         .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
         .navigationTitle(definition.title)

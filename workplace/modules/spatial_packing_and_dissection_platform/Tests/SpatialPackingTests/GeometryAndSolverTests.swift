@@ -1,9 +1,30 @@
 import Foundation
+import SpatialPackingUI
 import Testing
 @testable import SpatialPackingKit
 
 @Suite("Spatial Packing Geometry and Solver Invariants")
 struct GeometryAndSolverTests {
+    @Test("Responsive packing cells stay square and within compact and regular board bounds")
+    func responsiveBoardCellSizing() {
+        let compactSquare = SpatialDesignTokens.boardCellSide(rows: 5, columns: 5, maxSide: SpatialDesignTokens.compactBoardMaxSide)
+        #expect(compactSquare == SpatialDesignTokens.minTapTarget)
+
+        let compactDense = SpatialDesignTokens.boardCellSide(rows: 10, columns: 10, maxSide: SpatialDesignTokens.compactBoardMaxSide)
+        #expect(compactDense < SpatialDesignTokens.minTapTarget)
+        #expect(compactDense * 10 + 16 + 9 * 3 <= SpatialDesignTokens.compactBoardMaxSide)
+
+        let regularWithLabels = SpatialDesignTokens.boardCellSide(
+            rows: 10,
+            columns: 10,
+            maxSide: SpatialDesignTokens.regularBoardMaxSide,
+            showsCoordinateLabels: true,
+        )
+        #expect(regularWithLabels * 10 + 16 + 18 + 3 + 9 * 3 <= SpatialDesignTokens.regularBoardMaxSide)
+        #expect(regularWithLabels * 10 + 16 + 20 + 4 + 9 * 4 <= SpatialDesignTokens.regularBoardMaxSide)
+        #expect(SpatialDesignTokens.boardCellSide(rows: 0, columns: 4, maxSide: 300) == 0)
+    }
+
     @Test("Pieces normalize integer coordinates and reject duplicate cells")
     func pieceNormalizationAndValidation() throws {
         let piece = try LatticePiece(

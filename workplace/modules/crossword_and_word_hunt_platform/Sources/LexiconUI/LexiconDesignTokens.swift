@@ -36,6 +36,16 @@ public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
     case saharaTerracotta = "Sahara Terracotta"
     case andeanIndigo = "Andean Indigo"
     case nordicFjord = "Nordic Fjord"
+    case marble = "Marble"
+    case sandalwood = "Sandalwood"
+    case jade = "Jade"
+    case obsidianSlate = "Obsidian Slate"
+    case warmParchment = "Warm Parchment"
+    case cyberGrid = "Cyber Grid"
+    case frostedIce = "Frosted Ice"
+    case beechwood = "Warm Beechwood"
+    case slateMarble = "Slate Marble"
+    case midnightFelt = "Midnight Felt"
 
     public var id: String { rawValue }
 
@@ -49,6 +59,16 @@ public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
         case .saharaTerracotta: "BoardTex_SaharaTerracotta"
         case .andeanIndigo: "BoardTex_AndeanIndigo"
         case .nordicFjord: "BoardTex_NordicFjord"
+        case .marble: "BoardTex_Marble"
+        case .sandalwood: "BoardTex_Sandalwood"
+        case .jade: "BoardTex_Jade"
+        case .obsidianSlate: "BoardTex_ObsidianSlate"
+        case .warmParchment: "BoardTex_WarmParchment"
+        case .cyberGrid: "BoardTex_CyberGrid"
+        case .frostedIce: "BoardTex_FrostedIce"
+        case .beechwood: "BoardTex_Beechwood"
+        case .slateMarble: "BoardTex_SlateMarble"
+        case .midnightFelt: "BoardTex_MidnightFelt"
         }
     }
 
@@ -62,6 +82,16 @@ public enum LexiconBoardTheme: String, CaseIterable, Identifiable {
         case .saharaTerracotta: return isDark ? Color(red: 0.18, green: 0.12, blue: 0.10) : Color(red: 0.95, green: 0.87, blue: 0.80)
         case .andeanIndigo: return isDark ? Color(red: 0.10, green: 0.11, blue: 0.19) : Color(red: 0.88, green: 0.89, blue: 0.96)
         case .nordicFjord: return isDark ? Color(red: 0.09, green: 0.13, blue: 0.17) : Color(red: 0.86, green: 0.91, blue: 0.95)
+        case .marble: return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.96, green: 0.95, blue: 0.92)
+        case .sandalwood: return isDark ? Color(red: 0.17, green: 0.13, blue: 0.09) : Color(red: 0.93, green: 0.85, blue: 0.74)
+        case .jade: return isDark ? Color(red: 0.08, green: 0.15, blue: 0.13) : Color(red: 0.83, green: 0.91, blue: 0.87)
+        case .obsidianSlate: return isDark ? Color(red: 0.10, green: 0.12, blue: 0.16) : Color(red: 0.89, green: 0.87, blue: 0.83)
+        case .warmParchment: return isDark ? Color(red: 0.16, green: 0.13, blue: 0.10) : Color(red: 0.95, green: 0.91, blue: 0.82)
+        case .cyberGrid: return isDark ? Color(red: 0.05, green: 0.09, blue: 0.13) : Color(red: 0.85, green: 0.91, blue: 0.95)
+        case .frostedIce: return isDark ? Color(red: 0.09, green: 0.15, blue: 0.21) : Color(red: 0.87, green: 0.94, blue: 0.98)
+        case .beechwood: return isDark ? Color(red: 0.18, green: 0.13, blue: 0.09) : Color(red: 0.93, green: 0.84, blue: 0.70)
+        case .slateMarble: return isDark ? Color(red: 0.11, green: 0.13, blue: 0.17) : Color(red: 0.86, green: 0.89, blue: 0.93)
+        case .midnightFelt: return isDark ? Color(red: 0.06, green: 0.14, blue: 0.13) : Color(red: 0.82, green: 0.89, blue: 0.87)
         }
     }
 }
@@ -331,12 +361,29 @@ public struct LexiconGameplayHUD: View {
 
             HStack(spacing: 8) {
             if let difficulty {
-                Picker("Difficulty", selection: difficulty) {
-                    ForEach(LexiconDifficultyLevel.allCases) { lvl in
-                        Text(lvl.rawValue).tag(lvl)
+                Menu {
+                    Picker("Difficulty", selection: difficulty) {
+                        ForEach(LexiconDifficultyLevel.allCases) { lvl in
+                            Text(lvl.rawValue).tag(lvl)
+                        }
                     }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "slider.horizontal.3")
+                        Text(difficulty.wrappedValue.rawValue)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption2.weight(.bold))
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LexiconDesignTokens.accentBrandLight)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(LexiconDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                    .overlay(Capsule().strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                 }
-                .pickerStyle(.menu)
+                .accessibilityLabel("Difficulty level, \(difficulty.wrappedValue.rawValue)")
             }
 
             if let topic {
@@ -353,22 +400,22 @@ public struct LexiconGameplayHUD: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 5) {
                         Image(systemName: "globe")
-                        Text("Topic: \(topic.wrappedValue.rawValue)")
-                        Spacer(minLength: 4)
-                        Image(systemName: "chevron.down").font(.caption.weight(.bold))
+                        Text(topic.wrappedValue.rawValue)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption2.weight(.bold))
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 12)
-                    .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(LexiconDesignTokens.accentBrandLight.opacity(0.12))
-                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.55), lineWidth: 1.4).allowsHitTesting(false))
-                    )
-                    .foregroundStyle(.primary)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LexiconDesignTokens.accentBrandLight)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(LexiconDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                    .overlay(Capsule().strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                 }
+                .accessibilityLabel("Topic, \(topic.wrappedValue.rawValue)")
             }
             }
 

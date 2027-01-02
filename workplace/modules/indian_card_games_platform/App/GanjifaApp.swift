@@ -419,21 +419,43 @@ struct GanjifaRulesHistoryView: View {
                 GanjifaTabBanner(title: "Rules & History", subtitle: "Suits, Strategies & Legal • by Neutron Binary")
                 List {
                     Section {
-                        Picker(catalog.entry(for: selectedID)?.name ?? "Select Game", selection: $selectedID) {
-                            ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
+                        Menu {
+                            Picker("Game", selection: $selectedID) {
+                                ForEach(catalog.entries, id: \.id) { Text($0.name).tag($0.id) }
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text("Game")
+                                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                Spacer(minLength: 8)
+                                HStack(spacing: 5) {
+                                    Image(systemName: "gamecontroller.fill")
+                                    Text(catalog.entry(for: selectedID)?.name ?? "Select Game")
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
+                                    Image(systemName: "chevron.up.chevron.down")
+                                        .font(.caption2.weight(.bold))
+                                }
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(GanjifaDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                                .overlay(Capsule().strokeBorder(GanjifaDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+                            }
+                            .frame(minHeight: 36)
+                            .contentShape(Rectangle())
                         }
-                        .pickerStyle(.menu)
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .accessibilityLabel("Select game, \(catalog.entry(for: selectedID)?.name ?? "")")
                         .accessibilityIdentifier("ganjifa.rules.gamePicker")
                         .modifier(GanjifaStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Select Game") }
 
-                    Section {
                         GanjifaThemePicker()
                             .modifier(GanjifaStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Board Appearance") }
+                    } header: { headerText("Game & Board Appearance") }
 
                     if let entry = catalog.entry(for: selectedID) {
                         Section {

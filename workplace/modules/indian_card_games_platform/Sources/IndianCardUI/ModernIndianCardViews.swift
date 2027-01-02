@@ -67,9 +67,10 @@ public struct GanjifaStandardCardFaceView: View {
     private var activeTheme: GanjifaBoardTheme { GanjifaBoardTheme(rawValue: themeRaw) ?? .marble }
     private var facePaperColor: Color {
         switch activeTheme {
-        case .marble: Color(red: 0.97, green: 0.95, blue: 0.89)
-        case .sandalwood: Color(red: 0.97, green: 0.92, blue: 0.82)
-        case .jade: Color(red: 0.92, green: 0.96, blue: 0.91)
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen: Color(red: 0.97, green: 0.92, blue: 0.82)
+        case .jade, .sageLibrary: Color(red: 0.92, green: 0.96, blue: 0.91)
+        case .cyberGrid, .frostedIce: Color(red: 0.91, green: 0.96, blue: 0.98)
+        case .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory: Color(red: 0.97, green: 0.95, blue: 0.89)
         }
     }
     private var inlayColor: Color {

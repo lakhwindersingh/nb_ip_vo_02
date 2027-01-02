@@ -95,11 +95,20 @@ public struct LiveSolveTimerCard: View {
                             }
                         }
                     } label: {
-                        Label(difficultySelection.wrappedValue.displayName, systemImage: "slider.horizontal.3")
-                            .font(.caption.weight(.semibold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 5)
-                            .background(PuzzleDesignTokens.accentBrandLight.opacity(0.10), in: Capsule())
+                        HStack(spacing: 5) {
+                            Image(systemName: "slider.horizontal.3")
+                            Text(difficultySelection.wrappedValue.displayName)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                            Image(systemName: "chevron.up.chevron.down")
+                                .font(.caption2.weight(.bold))
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(PuzzleDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                        .overlay(Capsule().strokeBorder(PuzzleDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                     }
                     .accessibilityLabel("Difficulty level, \(difficultySelection.wrappedValue.displayName)")
                 } else if showsPuzzleInfo {

@@ -167,12 +167,12 @@ public struct PasaCowrieCharkoniBoard: View {
     private func cellFill(isCenter: Bool, isAlternate: Bool, isDark: Bool) -> Color {
         let variation: Double = isAlternate ? 1 : 0.72
         switch activeTheme {
-        case .marble:
-            return (isCenter ? PasaCowrieDesignTokens.accentGold : Color.white).opacity((isDark ? (isCenter ? 0.17 : 0.10) : (isCenter ? 0.24 : 0.17)) * (isCenter ? 1 : variation))
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             return (isCenter ? Color(red: 0.84, green: 0.48, blue: 0.13) : Color(red: 0.53, green: 0.30, blue: 0.13)).opacity((isDark ? (isCenter ? 0.25 : 0.16) : (isCenter ? 0.28 : 0.20)) * (isCenter ? 1 : variation))
-        case .jade:
+        case .jade, .sageLibrary:
             return (isCenter ? Color(red: 0.89, green: 0.31, blue: 0.35) : Color(red: 0.16, green: 0.55, blue: 0.40)).opacity((isDark ? (isCenter ? 0.24 : 0.17) : (isCenter ? 0.23 : 0.15)) * (isCenter ? 1 : variation))
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            return (isCenter ? PasaCowrieDesignTokens.accentGold : Color.white).opacity((isDark ? (isCenter ? 0.17 : 0.10) : (isCenter ? 0.24 : 0.17)) * (isCenter ? 1 : variation))
         }
     }
 }

@@ -40,6 +40,17 @@ public enum RoomBoardTheme: String, CaseIterable, Codable, Identifiable, Sendabl
     case beechwood = "Warm Beechwood"
     case slateMarble = "Slate Marble"
     case midnightFelt = "Midnight Felt"
+    case marble = "Marble"
+    case sandalwood = "Sandalwood"
+    case jade = "Jade"
+    case editorialIvory = "Editorial Ivory"
+    case midnightInk = "Midnight Ink"
+    case espressoLinen = "Espresso Linen"
+    case sageLibrary = "Sage Library"
+    case obsidianSlate = "Obsidian Slate"
+    case warmParchment = "Warm Parchment"
+    case cyberGrid = "Cyber Grid"
+    case frostedIce = "Frosted Ice"
 
     public var id: String { rawValue }
 }

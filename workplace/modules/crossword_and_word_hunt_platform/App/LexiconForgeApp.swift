@@ -221,22 +221,21 @@ struct LexiconMainTabView: View {
                                 }
                             }
                         } label: {
-                            HStack(spacing: 6) {
+                            HStack(spacing: 5) {
                                 Image(systemName: "tag.fill")
                                 Text(access.selectedTopic.rawValue)
-                                Spacer(minLength: 4)
-                                Image(systemName: "chevron.down")
-                                    .font(.caption.weight(.bold))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Spacer(minLength: 2)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
                             }
-                            .font(.subheadline.weight(.semibold))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LexiconDesignTokens.accentBrandLight)
                             .padding(.horizontal, 12)
-                            .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(LexiconDesignTokens.accentEmerald.opacity(0.12))
-                                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentEmerald.opacity(0.55), lineWidth: 1.4))
-                            )
-                            .foregroundStyle(.primary)
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .background(LexiconDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                         }
                         .accessibilityLabel("Topic filter: \(access.selectedTopic.rawValue)")
 
@@ -262,22 +261,21 @@ struct LexiconMainTabView: View {
                                 }
                             }
                         } label: {
-                            HStack(spacing: 6) {
+                            HStack(spacing: 5) {
                                 Image(systemName: "square.grid.2x2.fill")
                                 Text(access.selectedPillar?.rawValue ?? "All 30")
-                                Spacer(minLength: 4)
-                                Image(systemName: "chevron.down")
-                                    .font(.caption.weight(.bold))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Spacer(minLength: 2)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
                             }
-                            .font(.subheadline.weight(.semibold))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LexiconDesignTokens.accentBrandLight)
                             .padding(.horizontal, 12)
-                            .frame(maxWidth: .infinity, minHeight: LexiconDesignTokens.minTapTarget)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(LexiconDesignTokens.accentGold.opacity(0.12))
-                                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(LexiconDesignTokens.accentGold.opacity(0.55), lineWidth: 1.4))
-                            )
-                            .foregroundStyle(.primary)
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .background(LexiconDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                         }
                         .accessibilityLabel("Category filter: \(access.selectedPillar?.rawValue ?? "All 30")")
                     }
@@ -351,9 +349,30 @@ struct LexiconMainTabView: View {
             Form {
                 Section("Accessibility & Display") {
                     Toggle("Large Print Tiles & Text", isOn: $largePrint)
-                    Picker("Board Surface Theme", selection: $themeRaw) {
-                        ForEach(LexiconBoardTheme.allCases) { t in
-                            Text(t.rawValue).tag(t.rawValue)
+                    Menu {
+                        Picker("Board Surface Theme", selection: $themeRaw) {
+                            ForEach(LexiconBoardTheme.allCases) { t in
+                                Text(t.rawValue).tag(t.rawValue)
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            Text("Board Surface Theme").foregroundStyle(.primary)
+                            Spacer()
+                            HStack(spacing: 5) {
+                                Image(systemName: "paintpalette.fill")
+                                Text(themeRaw)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LexiconDesignTokens.accentBrandLight)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(LexiconDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(LexiconDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                         }
                     }
                 }

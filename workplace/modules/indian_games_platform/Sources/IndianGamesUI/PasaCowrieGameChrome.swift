@@ -82,13 +82,20 @@ public struct PasaCowrieGameplayHeader<Details: View>: View {
                             }
                         }
                     } label: {
-                        Label(campaignContext.level.wrappedValue.displayName, systemImage: "slider.horizontal.3")
-                            .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.85)
-                            .padding(.horizontal, 8)
-                            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
-                            .background(campaignAccent.opacity(0.10), in: Capsule())
+                        HStack(spacing: 5) {
+                            Image(systemName: "slider.horizontal.3")
+                            Text(campaignContext.level.wrappedValue.displayName)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                            Image(systemName: "chevron.up.chevron.down")
+                                .font(.caption2.weight(.bold))
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(campaignAccent)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(campaignAccent.opacity(0.12), in: Capsule())
+                        .overlay(Capsule().strokeBorder(campaignAccent.opacity(0.32), lineWidth: 1))
                     }
                     .accessibilityLabel("Difficulty level, \(campaignContext.level.wrappedValue.displayName)")
 

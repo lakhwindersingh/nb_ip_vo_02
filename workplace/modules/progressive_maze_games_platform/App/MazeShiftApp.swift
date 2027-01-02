@@ -311,9 +311,30 @@ struct MazeShiftMainTabView: View {
         NavigationStack {
             Form {
                 Section("Game Difficulty") {
-                    Picker("Level", selection: $difficultyRaw) {
-                        ForEach(MazeDifficulty.allCases) { difficulty in
-                            Text(difficulty.rawValue).tag(difficulty.rawValue)
+                    Menu {
+                        Picker("Level", selection: $difficultyRaw) {
+                            ForEach(MazeDifficulty.allCases) { difficulty in
+                                Text(difficulty.rawValue).tag(difficulty.rawValue)
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            Text("Level").foregroundStyle(.primary)
+                            Spacer()
+                            HStack(spacing: 5) {
+                                Image(systemName: "slider.horizontal.3")
+                                Text(selectedDifficulty.rawValue)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(MazeDesignTokens.accentBrandLight)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(MazeDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(MazeDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                         }
                     }
                     Text(selectedDifficulty.guidance)
@@ -321,9 +342,30 @@ struct MazeShiftMainTabView: View {
                         .foregroundStyle(.secondary)
                 }
                 Section("Board Theme") {
-                    Picker("Surface", selection: $themeRaw) {
-                        ForEach(MazeBoardTheme.allCases) { t in
-                            Text(t.rawValue).tag(t.rawValue)
+                    Menu {
+                        Picker("Surface", selection: $themeRaw) {
+                            ForEach(MazeBoardTheme.allCases) { t in
+                                Text(t.rawValue).tag(t.rawValue)
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            Text("Surface").foregroundStyle(.primary)
+                            Spacer()
+                            HStack(spacing: 5) {
+                                Image(systemName: "paintpalette.fill")
+                                Text(themeRaw)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(MazeDesignTokens.accentBrandLight)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(MazeDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(MazeDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                         }
                     }
                 }

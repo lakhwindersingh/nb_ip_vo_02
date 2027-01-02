@@ -15,32 +15,57 @@ public enum GanjifaBoardTheme: String, CaseIterable, Identifiable, Sendable {
     case marble = "Marble"
     case sandalwood = "Sandalwood"
     case jade = "Jade"
+    case editorialIvory = "Editorial Ivory"
+    case midnightInk = "Midnight Ink"
+    case espressoLinen = "Espresso Linen"
+    case sageLibrary = "Sage Library"
+    case obsidianSlate = "Obsidian Slate"
+    case warmParchment = "Warm Parchment"
+    case cyberGrid = "Cyber Grid"
+    case frostedIce = "Frosted Ice"
+    case beechwood = "Warm Beechwood"
+    case slateMarble = "Slate Marble"
+    case midnightFelt = "Midnight Felt"
+
     public var id: String { rawValue }
     public var textureName: String {
         switch self {
         case .marble: "BoardTex_Marble"
         case .sandalwood: "BoardTex_Sandalwood"
         case .jade: "BoardTex_Jade"
+        case .editorialIvory: "BoardTex_EditorialIvory"
+        case .midnightInk: "BoardTex_MidnightInk"
+        case .espressoLinen: "BoardTex_EspressoLinen"
+        case .sageLibrary: "BoardTex_SageLibrary"
+        case .obsidianSlate: "BoardTex_ObsidianSlate"
+        case .warmParchment: "BoardTex_WarmParchment"
+        case .cyberGrid: "BoardTex_CyberGrid"
+        case .frostedIce: "BoardTex_FrostedIce"
+        case .beechwood: "BoardTex_Beechwood"
+        case .slateMarble: "BoardTex_SlateMarble"
+        case .midnightFelt: "BoardTex_MidnightFelt"
         }
     }
     public func surfaceColor(isDark: Bool) -> Color {
         switch self {
-        case .marble:
-            return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             return isDark ? Color(red: 0.17, green: 0.14, blue: 0.11) : Color(red: 0.94, green: 0.89, blue: 0.81)
-        case .jade:
+        case .jade, .sageLibrary:
             return isDark ? Color(red: 0.11, green: 0.15, blue: 0.13) : Color(red: 0.89, green: 0.93, blue: 0.88)
+        case .cyberGrid, .frostedIce:
+            return isDark ? Color(red: 0.08, green: 0.14, blue: 0.20) : Color(red: 0.87, green: 0.93, blue: 0.97)
+        case .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            return isDark ? Color(red: 0.13, green: 0.14, blue: 0.16) : Color(red: 0.97, green: 0.95, blue: 0.90)
         }
     }
     public func inlayLineColor(isDark: Bool, highContrast: Bool = false) -> Color {
         switch self {
-        case .marble:
-            return (isDark ? Color(red: 0.62, green: 0.80, blue: 0.98) : Color(red: 0.12, green: 0.25, blue: 0.42)).opacity(highContrast ? 1 : (isDark ? 0.65 : 0.62))
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             return (isDark ? Color(red: 0.98, green: 0.86, blue: 0.58) : Color(red: 0.32, green: 0.16, blue: 0.06)).opacity(highContrast ? 1 : 0.65)
-        case .jade:
+        case .jade, .sageLibrary:
             return (isDark ? Color(red: 0.68, green: 0.96, blue: 0.84) : Color(red: 0.04, green: 0.32, blue: 0.24)).opacity(highContrast ? 1 : 0.68)
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            return (isDark ? Color(red: 0.62, green: 0.80, blue: 0.98) : Color(red: 0.12, green: 0.25, blue: 0.42)).opacity(highContrast ? 1 : (isDark ? 0.65 : 0.62))
         }
     }
 }
@@ -49,10 +74,35 @@ public struct GanjifaThemePicker: View {
     @AppStorage("ganjifa_board_theme") private var themeRaw: String = GanjifaBoardTheme.marble.rawValue
     public init() {}
     public var body: some View {
-        Picker("Theme", selection: $themeRaw) {
-            ForEach(GanjifaBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+        Menu {
+            Picker("Board Appearance", selection: $themeRaw) {
+                ForEach(GanjifaBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text("Board")
+                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 8)
+                HStack(spacing: 5) {
+                    Image(systemName: "paintpalette.fill")
+                    Text(themeRaw)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption2.weight(.bold))
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(GanjifaDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                .overlay(Capsule().strokeBorder(GanjifaDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+            }
+            .frame(minHeight: 36)
+            .contentShape(Rectangle())
         }
-        .pickerStyle(.segmented)
+        .accessibilityLabel("Board appearance, \(themeRaw)")
     }
 }
 

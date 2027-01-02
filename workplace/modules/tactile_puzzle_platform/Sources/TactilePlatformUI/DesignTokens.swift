@@ -106,12 +106,35 @@ public enum KnotasBoardTheme: String, CaseIterable, Identifiable, Sendable {
     case marble = "Marble"
     case sandalwood = "Sandalwood"
     case jade = "Jade"
+    case editorialIvory = "Editorial Ivory"
+    case midnightInk = "Midnight Ink"
+    case espressoLinen = "Espresso Linen"
+    case sageLibrary = "Sage Library"
+    case obsidianSlate = "Obsidian Slate"
+    case warmParchment = "Warm Parchment"
+    case cyberGrid = "Cyber Grid"
+    case frostedIce = "Frosted Ice"
+    case beechwood = "Warm Beechwood"
+    case slateMarble = "Slate Marble"
+    case midnightFelt = "Midnight Felt"
+
     public var id: String { rawValue }
     public var textureName: String {
         switch self {
         case .marble: "BoardTex_Marble"
         case .sandalwood: "BoardTex_Sandalwood"
         case .jade: "BoardTex_Jade"
+        case .editorialIvory: "BoardTex_EditorialIvory"
+        case .midnightInk: "BoardTex_MidnightInk"
+        case .espressoLinen: "BoardTex_EspressoLinen"
+        case .sageLibrary: "BoardTex_SageLibrary"
+        case .obsidianSlate: "BoardTex_ObsidianSlate"
+        case .warmParchment: "BoardTex_WarmParchment"
+        case .cyberGrid: "BoardTex_CyberGrid"
+        case .frostedIce: "BoardTex_FrostedIce"
+        case .beechwood: "BoardTex_Beechwood"
+        case .slateMarble: "BoardTex_SlateMarble"
+        case .midnightFelt: "BoardTex_MidnightFelt"
         }
     }
 }
@@ -120,10 +143,35 @@ public struct KnotasThemePicker: View {
     @AppStorage("knotas_board_theme") private var themeRaw: String = KnotasBoardTheme.marble.rawValue
     public init() {}
     public var body: some View {
-        Picker("Theme", selection: $themeRaw) {
-            ForEach(KnotasBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+        Menu {
+            Picker("Board Appearance", selection: $themeRaw) {
+                ForEach(KnotasBoardTheme.allCases) { t in Text(t.rawValue).tag(t.rawValue) }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text("Board")
+                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 8)
+                HStack(spacing: 5) {
+                    Image(systemName: "paintpalette.fill")
+                    Text(themeRaw)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption2.weight(.bold))
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(KnotasDesignTokens.accentBrandLight)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(KnotasDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                .overlay(Capsule().strokeBorder(KnotasDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+            }
+            .frame(minHeight: 36)
+            .contentShape(Rectangle())
         }
-        .pickerStyle(.segmented)
+        .accessibilityLabel("Board appearance, \(themeRaw)")
     }
 }
 
@@ -133,9 +181,12 @@ public struct KnotasAssetThemeModifier: ViewModifier {
     private var theme: KnotasBoardTheme { KnotasBoardTheme(rawValue: themeRaw) ?? .marble }
     public func body(content: Content) -> some View {
         switch theme {
-        case .marble: content
-        case .sandalwood: content.hueRotation(.degrees(-14)).saturation(0.92).colorMultiply(Color(red: 1.0, green: 0.93, blue: 0.84))
-        case .jade: content.hueRotation(.degrees(95)).saturation(1.08).contrast(1.06)
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
+            content.hueRotation(.degrees(-14)).saturation(0.92).colorMultiply(Color(red: 1.0, green: 0.93, blue: 0.84))
+        case .jade, .sageLibrary:
+            content.hueRotation(.degrees(95)).saturation(1.08).contrast(1.06)
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            content
         }
     }
 }

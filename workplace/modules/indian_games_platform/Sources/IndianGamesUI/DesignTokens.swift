@@ -114,6 +114,17 @@ public enum PasaCowrieBoardTheme: String, CaseIterable, Identifiable, Sendable {
     case marble = "Marble"
     case sandalwood = "Sandalwood"
     case jade = "Jade"
+    case editorialIvory = "Editorial Ivory"
+    case midnightInk = "Midnight Ink"
+    case espressoLinen = "Espresso Linen"
+    case sageLibrary = "Sage Library"
+    case obsidianSlate = "Obsidian Slate"
+    case warmParchment = "Warm Parchment"
+    case cyberGrid = "Cyber Grid"
+    case frostedIce = "Frosted Ice"
+    case beechwood = "Warm Beechwood"
+    case slateMarble = "Slate Marble"
+    case midnightFelt = "Midnight Felt"
 
     public var id: String { rawValue }
 
@@ -122,46 +133,65 @@ public enum PasaCowrieBoardTheme: String, CaseIterable, Identifiable, Sendable {
         case .marble: "BoardTex_Marble"
         case .sandalwood: "BoardTex_Sandalwood"
         case .jade: "BoardTex_Jade"
+        case .editorialIvory: "BoardTex_EditorialIvory"
+        case .midnightInk: "BoardTex_MidnightInk"
+        case .espressoLinen: "BoardTex_EspressoLinen"
+        case .sageLibrary: "BoardTex_SageLibrary"
+        case .obsidianSlate: "BoardTex_ObsidianSlate"
+        case .warmParchment: "BoardTex_WarmParchment"
+        case .cyberGrid: "BoardTex_CyberGrid"
+        case .frostedIce: "BoardTex_FrostedIce"
+        case .beechwood: "BoardTex_Beechwood"
+        case .slateMarble: "BoardTex_SlateMarble"
+        case .midnightFelt: "BoardTex_MidnightFelt"
         }
     }
 
     public var lineColor: Color {
         switch self {
-        case .marble: PasaCowrieDesignTokens.accentBrandLight
-        case .sandalwood: Color(red: 0.48, green: 0.28, blue: 0.12)
-        case .jade: Color(red: 0.36, green: 0.88, blue: 0.68)
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
+            Color(red: 0.48, green: 0.28, blue: 0.12)
+        case .jade, .sageLibrary:
+            Color(red: 0.36, green: 0.88, blue: 0.68)
+        case .cyberGrid, .frostedIce:
+            Color(red: 0.24, green: 0.58, blue: 0.78)
+        case .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            PasaCowrieDesignTokens.accentBrandLight
         }
     }
 
     public var accentColor: Color {
         switch self {
-        case .marble: PasaCowrieDesignTokens.accentGold
-        case .sandalwood: Color(red: 0.80, green: 0.52, blue: 0.16)
-        case .jade: Color(red: 0.92, green: 0.34, blue: 0.42)
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
+            Color(red: 0.80, green: 0.52, blue: 0.16)
+        case .jade, .sageLibrary:
+            Color(red: 0.92, green: 0.34, blue: 0.42)
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            PasaCowrieDesignTokens.accentGold
         }
     }
 
     public func inlayLineColor(isDark: Bool, highContrast: Bool = false) -> Color {
         let opacity = highContrast ? 1.0 : 0.82
         switch self {
-        case .marble:
-            return (isDark ? Color(red: 0.62, green: 0.80, blue: 0.98) : Color(red: 0.12, green: 0.25, blue: 0.42)).opacity(opacity)
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             return (isDark ? Color(red: 0.98, green: 0.86, blue: 0.58) : Color(red: 0.32, green: 0.16, blue: 0.06)).opacity(opacity)
-        case .jade:
+        case .jade, .sageLibrary:
             return (isDark ? Color(red: 0.68, green: 0.96, blue: 0.84) : Color(red: 0.04, green: 0.32, blue: 0.24)).opacity(opacity)
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            return (isDark ? Color(red: 0.62, green: 0.80, blue: 0.98) : Color(red: 0.12, green: 0.25, blue: 0.42)).opacity(opacity)
         }
     }
 
     public func inlayAccentColor(isDark: Bool, highContrast: Bool = false) -> Color {
         let opacity = highContrast ? 1.0 : 0.92
         switch self {
-        case .marble:
-            return (isDark ? Color(red: 0.99, green: 0.78, blue: 0.24) : Color(red: 0.76, green: 0.42, blue: 0.02)).opacity(opacity)
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             return (isDark ? Color(red: 0.99, green: 0.80, blue: 0.34) : Color(red: 0.68, green: 0.38, blue: 0.04)).opacity(opacity)
-        case .jade:
+        case .jade, .sageLibrary:
             return (isDark ? Color(red: 0.98, green: 0.48, blue: 0.54) : Color(red: 0.72, green: 0.16, blue: 0.24)).opacity(opacity)
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            return (isDark ? Color(red: 0.99, green: 0.78, blue: 0.24) : Color(red: 0.76, green: 0.42, blue: 0.02)).opacity(opacity)
         }
     }
 }
@@ -170,12 +200,37 @@ public struct PasaCowrieThemePicker: View {
     @AppStorage("varga_board_theme") private var themeRaw: String = PasaCowrieBoardTheme.marble.rawValue
     public init() {}
     public var body: some View {
-        Picker("Theme", selection: $themeRaw) {
-            ForEach(PasaCowrieBoardTheme.allCases) { t in
-                Text(t.rawValue).tag(t.rawValue)
+        Menu {
+            Picker("Board Appearance", selection: $themeRaw) {
+                ForEach(PasaCowrieBoardTheme.allCases) { t in
+                    Text(t.rawValue).tag(t.rawValue)
+                }
             }
+        } label: {
+            HStack(spacing: 6) {
+                Text("Board")
+                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 8)
+                HStack(spacing: 5) {
+                    Image(systemName: "paintpalette.fill")
+                    Text(themeRaw)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption2.weight(.bold))
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(PasaCowrieDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                .overlay(Capsule().strokeBorder(PasaCowrieDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+            }
+            .frame(minHeight: 36)
+            .contentShape(Rectangle())
         }
-        .pickerStyle(.segmented)
+        .accessibilityLabel("Board appearance, \(themeRaw)")
     }
 }
 
@@ -188,18 +243,18 @@ public struct PasaCowrieAssetThemeModifier: ViewModifier {
 
     public func body(content: Content) -> some View {
         switch theme {
-        case .marble:
-            content
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             content
                 .hueRotation(.degrees(isPlayer ? -14 : 22))
                 .saturation(isPlayer ? 0.92 : 0.78)
                 .colorMultiply(isPlayer ? Color(red: 1.0, green: 0.93, blue: 0.84) : Color(red: 0.92, green: 0.96, blue: 0.94))
-        case .jade:
+        case .jade, .sageLibrary:
             content
                 .hueRotation(.degrees(isPlayer ? 95 : 132))
                 .saturation(1.08)
                 .contrast(1.06)
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            content
         }
     }
 }
@@ -245,18 +300,18 @@ public struct PasaCowrieMarbleBoardSurface: View {
 
     private func baseGradient(isDark: Bool) -> [Color] {
         switch theme {
-        case .marble:
-            return isDark
-                ? [Color(red: 0.067, green: 0.086, blue: 0.122), Color(red: 0.098, green: 0.125, blue: 0.176)]
-                : [Color(red: 0.965, green: 0.953, blue: 0.925), Color(red: 0.915, green: 0.896, blue: 0.857)]
-        case .sandalwood:
+        case .sandalwood, .beechwood, .warmParchment, .espressoLinen:
             return isDark
                 ? [Color(red: 0.18, green: 0.11, blue: 0.06), Color(red: 0.12, green: 0.07, blue: 0.04)]
                 : [Color(red: 0.93, green: 0.82, blue: 0.67), Color(red: 0.85, green: 0.71, blue: 0.53)]
-        case .jade:
+        case .jade, .sageLibrary:
             return isDark
                 ? [Color(red: 0.04, green: 0.13, blue: 0.11), Color(red: 0.03, green: 0.08, blue: 0.07)]
                 : [Color(red: 0.78, green: 0.89, blue: 0.84), Color(red: 0.66, green: 0.81, blue: 0.75)]
+        case .cyberGrid, .frostedIce, .midnightInk, .midnightFelt, .obsidianSlate, .slateMarble, .marble, .editorialIvory:
+            return isDark
+                ? [Color(red: 0.067, green: 0.086, blue: 0.122), Color(red: 0.098, green: 0.125, blue: 0.176)]
+                : [Color(red: 0.965, green: 0.953, blue: 0.925), Color(red: 0.915, green: 0.896, blue: 0.857)]
         }
     }
 }

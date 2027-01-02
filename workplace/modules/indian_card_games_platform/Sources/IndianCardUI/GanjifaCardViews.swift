@@ -971,11 +971,54 @@ public struct GanjifaSettingsSheet: View {
                 }
 
                 Section("Deck & Opening Rules") {
-                    Picker("Round Length", selection: $settings.roundLength) {
-                        ForEach(GanjifaRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
+                    Menu {
+                        Picker("Round Length", selection: $settings.roundLength) {
+                            ForEach(GanjifaRoundLength.allCases) { r in Text(r.rawValue).tag(r) }
+                        }
+                    } label: {
+                        HStack {
+                            Text("Round Length").foregroundStyle(.primary)
+                            Spacer()
+                            HStack(spacing: 5) {
+                                Image(systemName: "rectangle.stack.fill")
+                                Text(settings.roundLength.rawValue)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(GanjifaDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(GanjifaDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+                        }
                     }
-                    Picker("Day / Night Lead", selection: $settings.dayNightMode) {
-                        ForEach(GanjifaDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
+
+                    Menu {
+                        Picker("Day / Night Lead", selection: $settings.dayNightMode) {
+                            ForEach(GanjifaDayNightMode.allCases) { d in Text(d.rawValue).tag(d) }
+                        }
+                    } label: {
+                        HStack {
+                            Text("Day / Night Lead").foregroundStyle(.primary)
+                            Spacer()
+                            HStack(spacing: 5) {
+                                Image(systemName: "sun.max.fill")
+                                Text(settings.dayNightMode.rawValue)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .font(.caption2.weight(.bold))
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(GanjifaDesignTokens.accentBrandLight)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(GanjifaDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                            .overlay(Capsule().strokeBorder(GanjifaDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+                        }
                     }
                 }
 

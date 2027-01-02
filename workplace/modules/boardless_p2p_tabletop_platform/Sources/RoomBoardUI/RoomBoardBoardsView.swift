@@ -86,40 +86,45 @@ public struct RoomBoardCanvasView: View {
 
     @ViewBuilder
     private var boardBackground: some View {
-        switch session.boardTheme {
-        case .beechwood:
-            ZStack {
-                LinearGradient(colors: [Color(red: 0.91, green: 0.80, blue: 0.63), Color(red: 0.80, green: 0.66, blue: 0.47)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear.overlay {
-                    Image("BoardTex_Beechwood")
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(0.52)
-                        .blendMode(.softLight)
-                }.clipped().allowsHitTesting(false)
+        let textureName: String = {
+            switch session.boardTheme {
+            case .beechwood: return "BoardTex_Beechwood"
+            case .slateMarble: return "BoardTex_SlateMarble"
+            case .midnightFelt: return "BoardTex_MidnightFelt"
+            case .marble: return "BoardTex_Marble"
+            case .sandalwood: return "BoardTex_Sandalwood"
+            case .jade: return "BoardTex_Jade"
+            case .editorialIvory: return "BoardTex_EditorialIvory"
+            case .midnightInk: return "BoardTex_MidnightInk"
+            case .espressoLinen: return "BoardTex_EspressoLinen"
+            case .sageLibrary: return "BoardTex_SageLibrary"
+            case .obsidianSlate: return "BoardTex_ObsidianSlate"
+            case .warmParchment: return "BoardTex_WarmParchment"
+            case .cyberGrid: return "BoardTex_CyberGrid"
+            case .frostedIce: return "BoardTex_FrostedIce"
             }
-        case .slateMarble:
-            ZStack {
-                LinearGradient(colors: [Color(red: 0.86, green: 0.89, blue: 0.93), Color(red: 0.72, green: 0.77, blue: 0.83)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear.overlay {
-                    Image("BoardTex_SlateMarble")
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(0.55)
-                        .blendMode(.softLight)
-                }.clipped().allowsHitTesting(false)
+        }()
+        let gradientColors: [Color] = {
+            switch session.boardTheme {
+            case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
+                return [Color(red: 0.91, green: 0.80, blue: 0.63), Color(red: 0.80, green: 0.66, blue: 0.47)]
+            case .midnightFelt, .jade, .sageLibrary:
+                return [Color(red: 0.08, green: 0.21, blue: 0.20), Color(red: 0.04, green: 0.13, blue: 0.13)]
+            case .cyberGrid, .frostedIce:
+                return [Color(red: 0.72, green: 0.85, blue: 0.93), Color(red: 0.56, green: 0.72, blue: 0.84)]
+            case .slateMarble, .obsidianSlate, .midnightInk, .marble, .editorialIvory:
+                return [Color(red: 0.86, green: 0.89, blue: 0.93), Color(red: 0.72, green: 0.77, blue: 0.83)]
             }
-        case .midnightFelt:
-            ZStack {
-                LinearGradient(colors: [Color(red: 0.08, green: 0.21, blue: 0.20), Color(red: 0.04, green: 0.13, blue: 0.13)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear.overlay {
-                    Image("BoardTex_MidnightFelt")
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(0.56)
-                        .blendMode(.softLight)
-                }.clipped().allowsHitTesting(false)
-            }
+        }()
+        ZStack {
+            LinearGradient(colors: gradientColors, startPoint: .topLeading, endPoint: .bottomTrailing)
+            Color.clear.overlay {
+                Image(textureName)
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(0.55)
+                    .blendMode(.softLight)
+            }.clipped().allowsHitTesting(false)
         }
     }
 
@@ -190,12 +195,14 @@ private extension Array {
 public extension RoomBoardTheme {
     var primaryTrim: Color {
         switch self {
-        case .beechwood:
+        case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
             return Color(red: 0.82, green: 0.65, blue: 0.38)
-        case .slateMarble:
-            return Color(red: 0.68, green: 0.74, blue: 0.82)
-        case .midnightFelt:
+        case .midnightFelt, .jade, .sageLibrary:
             return Color(red: 0.88, green: 0.76, blue: 0.42)
+        case .cyberGrid, .frostedIce:
+            return Color(red: 0.42, green: 0.74, blue: 0.90)
+        case .slateMarble, .obsidianSlate, .midnightInk, .marble, .editorialIvory:
+            return Color(red: 0.68, green: 0.74, blue: 0.82)
         }
     }
 
@@ -205,60 +212,68 @@ public extension RoomBoardTheme {
 
     var darkCell: Color {
         switch self {
-        case .beechwood:
+        case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
             return Color(red: 0.32, green: 0.22, blue: 0.14)
-        case .slateMarble:
-            return Color(red: 0.22, green: 0.25, blue: 0.29)
-        case .midnightFelt:
+        case .midnightFelt, .jade, .sageLibrary:
             return Color(red: 0.08, green: 0.12, blue: 0.16)
+        case .cyberGrid, .frostedIce:
+            return Color(red: 0.14, green: 0.24, blue: 0.34)
+        case .slateMarble, .obsidianSlate, .midnightInk, .marble, .editorialIvory:
+            return Color(red: 0.22, green: 0.25, blue: 0.29)
         }
     }
 
     var lightCell: Color {
         switch self {
-        case .beechwood:
+        case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
             return Color(red: 0.94, green: 0.88, blue: 0.78)
-        case .slateMarble:
-            return Color(red: 0.92, green: 0.94, blue: 0.96)
-        case .midnightFelt:
+        case .midnightFelt, .jade, .sageLibrary:
             return Color(red: 0.16, green: 0.24, blue: 0.28)
+        case .cyberGrid, .frostedIce:
+            return Color(red: 0.86, green: 0.93, blue: 0.97)
+        case .slateMarble, .obsidianSlate, .midnightInk, .marble, .editorialIvory:
+            return Color(red: 0.92, green: 0.94, blue: 0.96)
         }
     }
 
     var boardFelt: Color {
         switch self {
-        case .beechwood:
+        case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
             return Color(red: 0.22, green: 0.32, blue: 0.24)
-        case .slateMarble:
-            return Color(red: 0.18, green: 0.22, blue: 0.26)
-        case .midnightFelt:
+        case .midnightFelt, .jade, .sageLibrary:
             return Color(red: 0.08, green: 0.18, blue: 0.16)
+        case .cyberGrid, .frostedIce:
+            return Color(red: 0.11, green: 0.22, blue: 0.31)
+        case .slateMarble, .obsidianSlate, .midnightInk, .marble, .editorialIvory:
+            return Color(red: 0.18, green: 0.22, blue: 0.26)
         }
     }
 
     var frameBackground: Color {
         switch self {
-        case .beechwood:
+        case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
             return Color(red: 0.28, green: 0.18, blue: 0.12)
-        case .slateMarble:
-            return Color(red: 0.16, green: 0.19, blue: 0.23)
-        case .midnightFelt:
+        case .midnightFelt, .jade, .sageLibrary:
             return Color(red: 0.06, green: 0.10, blue: 0.13)
+        case .cyberGrid, .frostedIce:
+            return Color(red: 0.08, green: 0.16, blue: 0.24)
+        case .slateMarble, .obsidianSlate, .midnightInk, .marble, .editorialIvory:
+            return Color(red: 0.16, green: 0.19, blue: 0.23)
         }
     }
 
     func markingColor(isDark: Bool, highContrast: Bool) -> Color {
         let color: Color
-        if isDark || self == .midnightFelt {
+        if isDark || self == .midnightFelt || self == .midnightInk || self == .obsidianSlate || self == .jade {
             color = primaryTrim
         } else {
             switch self {
-            case .beechwood:
+            case .beechwood, .sandalwood, .warmParchment, .espressoLinen:
                 color = Color(red: 0.30, green: 0.20, blue: 0.13)
-            case .slateMarble:
+            case .cyberGrid, .frostedIce:
+                color = Color(red: 0.14, green: 0.30, blue: 0.44)
+            default:
                 color = Color(red: 0.20, green: 0.27, blue: 0.36)
-            case .midnightFelt:
-                color = primaryTrim
             }
         }
         return color.opacity(highContrast ? 1 : 0.9)

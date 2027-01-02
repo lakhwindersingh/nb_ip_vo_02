@@ -512,28 +512,49 @@ struct RulesAndTutorialsView: View {
 
                 List {
                     Section {
-                        Picker("Game", selection: $selectedID) {
-                            ForEach(catalog.entries, id: \.id) { entry in
-                                Text(entry.name).tag(entry.id)
+                        Menu {
+                            Picker("Game", selection: $selectedID) {
+                                ForEach(catalog.entries, id: \.id) { entry in
+                                    Text(entry.name).tag(entry.id)
+                                }
                             }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text("Game")
+                                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                Spacer(minLength: 8)
+                                HStack(spacing: 5) {
+                                    Image(systemName: "gamecontroller.fill")
+                                    Text(catalog.entry(for: selectedID)?.name ?? "Select Game")
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
+                                    Image(systemName: "chevron.up.chevron.down")
+                                        .font(.caption2.weight(.bold))
+                                }
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(PuzzleDesignTokens.accentBrandLight)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(PuzzleDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                                .overlay(Capsule().strokeBorder(PuzzleDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+                            }
+                            .frame(minHeight: 36)
+                            .contentShape(Rectangle())
                         }
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .accessibilityLabel("Select game, \(catalog.entry(for: selectedID)?.name ?? "")")
                         .modifier(DokusStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: {
-                        rulesSectionHeader("Select Game")
-                    }
 
-                    Section {
                         DokusThemePicker()
                             .modifier(DokusStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                     } header: {
-                        rulesSectionHeader("Board Appearance")
+                        rulesSectionHeader("Game & Board Appearance")
                     }
 
                     if let entry = catalog.entry(for: selectedID), let spec = catalog.rules(for: selectedID) {

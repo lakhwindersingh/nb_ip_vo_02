@@ -94,23 +94,46 @@ public struct SpatialPackingRulesAndCoachView: View {
 
                 List {
                     Section {
-                        Picker("Game", selection: $selectedID) {
-                            ForEach(pickerOptions, id: \.id) { Text($0.name).tag($0.id) }
+                        Menu {
+                            Picker("Game", selection: $selectedID) {
+                                ForEach(pickerOptions, id: \.id) { Text($0.name).tag($0.id) }
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text("Game")
+                                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                Spacer(minLength: 8)
+                                HStack(spacing: 5) {
+                                    Image(systemName: "gamecontroller.fill")
+                                    Text(pickerOptions.first(where: { $0.id == selectedID })?.name ?? "Select Game")
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
+                                    Image(systemName: "chevron.up.chevron.down")
+                                        .font(.caption2.weight(.bold))
+                                }
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(SpatialDesignTokens.accentBrandLight)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(SpatialDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                                .overlay(Capsule().strokeBorder(SpatialDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
+                            }
+                            .frame(minHeight: 36)
+                            .contentShape(Rectangle())
                         }
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .accessibilityLabel("Select game, \(pickerOptions.first(where: { $0.id == selectedID })?.name ?? "")")
                         .modifier(SpatialStripedCardChrome(index: 0))
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Select Game") }
 
-                    Section {
                         DokusThemePicker()
                             .modifier(SpatialStripedCardChrome(index: 1))
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
-                    } header: { headerText("Board Appearance") }
+                    } header: { headerText("Game & Board Appearance") }
 
                     Section {
                         rulesCards(for: selectedID)

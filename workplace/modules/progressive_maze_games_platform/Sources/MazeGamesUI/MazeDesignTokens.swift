@@ -22,6 +22,16 @@ public enum MazeBoardTheme: String, CaseIterable, Identifiable {
     case warmParchment = "Warm Parchment"
     case cyberGrid = "Cyber Grid"
     case frostedIce = "Frosted Ice"
+    case marble = "Marble"
+    case sandalwood = "Sandalwood"
+    case jade = "Jade"
+    case editorialIvory = "Editorial Ivory"
+    case midnightInk = "Midnight Ink"
+    case espressoLinen = "Espresso Linen"
+    case sageLibrary = "Sage Library"
+    case beechwood = "Warm Beechwood"
+    case slateMarble = "Slate Marble"
+    case midnightFelt = "Midnight Felt"
 
     public var id: String { rawValue }
 
@@ -35,19 +45,29 @@ public enum MazeBoardTheme: String, CaseIterable, Identifiable {
             return isDark ? Color(red: 0.05, green: 0.09, blue: 0.13) : Color(red: 0.85, green: 0.91, blue: 0.95)
         case .frostedIce:
             return isDark ? Color(red: 0.09, green: 0.15, blue: 0.21) : Color(red: 0.87, green: 0.94, blue: 0.98)
+        case .marble, .editorialIvory:
+            return isDark ? Color(red: 0.12, green: 0.13, blue: 0.16) : Color(red: 0.95, green: 0.94, blue: 0.90)
+        case .sandalwood, .beechwood, .espressoLinen:
+            return isDark ? Color(red: 0.17, green: 0.13, blue: 0.10) : Color(red: 0.93, green: 0.86, blue: 0.77)
+        case .jade, .sageLibrary, .midnightFelt:
+            return isDark ? Color(red: 0.08, green: 0.15, blue: 0.13) : Color(red: 0.86, green: 0.92, blue: 0.88)
+        case .midnightInk, .slateMarble:
+            return isDark ? Color(red: 0.09, green: 0.11, blue: 0.16) : Color(red: 0.87, green: 0.90, blue: 0.94)
         }
     }
 
     public func wallColor(isDark: Bool) -> Color {
         switch self {
-        case .obsidianSlate:
+        case .obsidianSlate, .midnightInk, .slateMarble, .marble, .editorialIvory:
             return isDark ? Color(red: 0.28, green: 0.33, blue: 0.42) : Color(red: 0.22, green: 0.24, blue: 0.29)
-        case .warmParchment:
+        case .warmParchment, .sandalwood, .beechwood, .espressoLinen:
             return isDark ? Color(red: 0.42, green: 0.34, blue: 0.24) : Color(red: 0.36, green: 0.26, blue: 0.16)
         case .cyberGrid:
             return isDark ? Color(red: 0.15, green: 0.32, blue: 0.44) : Color(red: 0.12, green: 0.26, blue: 0.38)
         case .frostedIce:
             return isDark ? Color(red: 0.26, green: 0.44, blue: 0.58) : Color(red: 0.22, green: 0.40, blue: 0.56)
+        case .jade, .sageLibrary, .midnightFelt:
+            return isDark ? Color(red: 0.19, green: 0.36, blue: 0.30) : Color(red: 0.16, green: 0.32, blue: 0.26)
         }
     }
 
@@ -61,13 +81,23 @@ public enum MazeBoardTheme: String, CaseIterable, Identifiable {
         case .warmParchment: "BoardTex_WarmParchment"
         case .cyberGrid: "BoardTex_CyberGrid"
         case .frostedIce: "BoardTex_FrostedIce"
+        case .marble: "BoardTex_Marble"
+        case .sandalwood: "BoardTex_Sandalwood"
+        case .jade: "BoardTex_Jade"
+        case .editorialIvory: "BoardTex_EditorialIvory"
+        case .midnightInk: "BoardTex_MidnightInk"
+        case .espressoLinen: "BoardTex_EspressoLinen"
+        case .sageLibrary: "BoardTex_SageLibrary"
+        case .beechwood: "BoardTex_Beechwood"
+        case .slateMarble: "BoardTex_SlateMarble"
+        case .midnightFelt: "BoardTex_MidnightFelt"
         }
     }
 
     public var wallAssetName: String {
         switch self {
         case .cyberGrid: "MazeWall_Cyber"
-        case .obsidianSlate, .warmParchment, .frostedIce: "MazeWall_Stone"
+        default: "MazeWall_Stone"
         }
     }
 }

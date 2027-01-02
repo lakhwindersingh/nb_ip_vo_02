@@ -2145,20 +2145,36 @@ public struct AshtapadaSpiralBoardView: View {
                             Text("Players")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
-                            Picker("Players", selection: Binding(
-                                get: { playerCount },
-                                set: { newCount in
-                                    guard newCount != playerCount else { return }
-                                    playerCount = newCount
-                                    resetBoard(count: newCount)
+                            Menu {
+                                Picker("Players", selection: Binding(
+                                    get: { playerCount },
+                                    set: { newCount in
+                                        guard newCount != playerCount else { return }
+                                        playerCount = newCount
+                                        resetBoard(count: newCount)
+                                    }
+                                )) {
+                                    Text("2 Players").tag(2)
+                                    Text("3 Players").tag(3)
+                                    Text("4 Players").tag(4)
                                 }
-                            )) {
-                                Text("2 Players").tag(2)
-                                Text("3 Players").tag(3)
-                                Text("4 Players").tag(4)
+                            } label: {
+                                HStack(spacing: 5) {
+                                    Image(systemName: "person.2.fill")
+                                    Text("\(playerCount) Players")
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
+                                    Image(systemName: "chevron.up.chevron.down")
+                                        .font(.caption2.weight(.bold))
+                                }
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(PasaCowrieDesignTokens.accentBrandLight)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(PasaCowrieDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                                .overlay(Capsule().strokeBorder(PasaCowrieDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                             }
-                            .pickerStyle(.menu)
-                            .frame(minHeight: PasaCowrieDesignTokens.minTapTarget)
+                            .accessibilityLabel("Players, \(playerCount)")
                         }
 
                         HStack(spacing: 10) {

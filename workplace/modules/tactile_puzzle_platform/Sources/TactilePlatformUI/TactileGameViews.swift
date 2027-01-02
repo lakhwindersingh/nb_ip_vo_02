@@ -71,12 +71,29 @@ public struct TactileGameHostView: View {
         ZStack(alignment: .top) {
         VStack(spacing: 6) {
             HStack(spacing: 8) {
-                Picker("Difficulty", selection: $level) {
-                    ForEach(DifficultyLevel.allCases) { lvl in
-                        Text(lvl.displayName).tag(lvl)
+                Menu {
+                    Picker("Difficulty", selection: $level) {
+                        ForEach(DifficultyLevel.allCases) { lvl in
+                            Text(lvl.displayName).tag(lvl)
+                        }
                     }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "slider.horizontal.3")
+                        Text(level.displayName)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption2.weight(.bold))
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(KnotasDesignTokens.accentBrandLight)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(KnotasDesignTokens.accentBrandLight.opacity(0.12), in: Capsule())
+                    .overlay(Capsule().strokeBorder(KnotasDesignTokens.accentBrandLight.opacity(0.32), lineWidth: 1))
                 }
-                .pickerStyle(.menu)
+                .accessibilityLabel("Difficulty level, \(level.displayName)")
 
                 Spacer(minLength: 4)
 

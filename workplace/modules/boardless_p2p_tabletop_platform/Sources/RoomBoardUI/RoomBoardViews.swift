@@ -91,22 +91,20 @@ private struct RoomBoardControlPillModifier: ViewModifier {
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
 
     func body(content: Content) -> some View {
+        let accent = RoomBoardAdaptiveColors.accent(for: colorScheme)
         content
             .font(.caption.weight(.semibold))
             .fontDesign(.rounded)
+            .foregroundStyle(accent)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(RoomBoardAdaptiveColors.card(for: colorScheme))
-            )
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .background(accent.opacity(0.12), in: Capsule())
             .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(RoomBoardAdaptiveColors.outline(for: colorScheme, highContrast: accessibilityContrast == .increased), lineWidth: accessibilityContrast == .increased ? 2 : 1)
+                Capsule()
+                    .strokeBorder(accent.opacity(accessibilityContrast == .increased ? 0.72 : 0.32), lineWidth: accessibilityContrast == .increased ? 1.8 : 1)
             )
-            .shadow(color: .black.opacity(0.06), radius: 2, x: 0, y: 1)
     }
 }
 
@@ -692,7 +690,8 @@ public struct RoomBoardRulesView: View {
                                             .lineLimit(1)
                                             .minimumScaleFactor(0.85)
                                         Spacer(minLength: 0)
-                                        Image(systemName: "chevron.down")
+                                        Image(systemName: "chevron.up.chevron.down")
+                                            .font(.caption2.weight(.bold))
                                             .accessibilityHidden(true)
                                     }
                                     .modifier(RoomBoardControlPillModifier())
@@ -717,7 +716,8 @@ public struct RoomBoardRulesView: View {
                                     HStack(spacing: 4) {
                                         Text("\(Int((boardZoom * 100).rounded()))%")
                                         Spacer(minLength: 0)
-                                        Image(systemName: "chevron.down")
+                                        Image(systemName: "chevron.up.chevron.down")
+                                            .font(.caption2.weight(.bold))
                                             .accessibilityHidden(true)
                                     }
                                     .modifier(RoomBoardControlPillModifier())

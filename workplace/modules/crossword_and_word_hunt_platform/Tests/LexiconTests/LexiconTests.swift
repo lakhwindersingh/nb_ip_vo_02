@@ -396,7 +396,7 @@ struct LexiconTests {
         }
 
         // 4. Verify all global themes & TestTierMode enum cases exist
-        #expect(LexiconBoardTheme.allCases.count == 8)
+        #expect(LexiconBoardTheme.allCases.count == 18)
         #expect(LexiconTestTierMode.allCases.count == 3)
     }
 

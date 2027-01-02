@@ -243,7 +243,7 @@ public struct SpatialPackingRulesAndCoachView: View {
                 steps: [
                     "Tap a piece card in the tray to select it.",
                     def.dimension == .threeD ? "Use Rot X / Rot Y / Rot Z to orient the piece and switch Z-layers with the scrubber." : "Use Rotate (and Flip when permitted) to orient the piece.",
-                    "Tap any open board cell to place the piece, or tap a placed piece to pick it back up.",
+                    "Tap an open cell to place or pick up a piece. For dense boards, use the Row/Column and Layer menus with Use Coordinate instead of tapping a small cell.",
                 ],
                 winRules: [
                     "Win when all \(def.problem.pieces.count) pieces fit inside the mask with zero overlaps and pass certificate verification.",
@@ -279,7 +279,7 @@ public struct SpatialPackingRulesAndCoachView: View {
             return (
                 pieces: [
                     "\(def.solvedPieces.count) strictly convex integer-grid polygons.",
-                    "Exact target doubled area: \(def.target.areaTwice).",
+                    "Target area: \(SpatialDesignTokens.areaDescription(areaTwice: def.target.areaTwice)). The doubled integer is an internal exact-arithmetic representation.",
                 ],
                 steps: [
                     "Select a polygon chip from the piece tray.",
@@ -308,5 +308,47 @@ public struct SpatialPackingRulesAndCoachView: View {
             .font(.caption.weight(.bold))
             .textCase(.uppercase)
             .foregroundStyle(SpatialDesignTokens.accentBrandLight)
+    }
+}
+
+struct SpatialContextualHelpSheet: View {
+    let title: String
+    let details: [String]
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(Array(details.enumerated()), id: \.offset) { index, detail in
+                        HStack(alignment: .top, spacing: 10) {
+                            Text("\(index + 1)")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(.white)
+                                .frame(width: 24, height: 24)
+                                .background(SpatialDesignTokens.accentBrandLight, in: Circle())
+                            Text(detail)
+                                .font(.body)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(12)
+                        .modifier(SpatialEditorialCardChrome())
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding()
+            }
+            .background(SpatialDesignTokens.surfacePrimaryLight.ignoresSafeArea())
+            .navigationTitle("\(title) Guide")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }

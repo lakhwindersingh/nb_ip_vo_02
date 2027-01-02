@@ -28,15 +28,6 @@ public enum SpatialDesignTokens {
         "TileTex_Bronze",
     ]
 
-    public static func tileTextureName(for pieceID: String) -> String {
-        var hash: UInt64 = 14_695_981_039_346_656_037
-        for byte in pieceID.utf8 {
-            hash ^= UInt64(byte)
-            hash &*= 1_099_511_628_211
-        }
-        return tileTextures[Int(hash % UInt64(tileTextures.count))]
-    }
-
     public static func boardCellSide(rows: Int, columns: Int, maxSide: CGFloat, showsCoordinateLabels: Bool = false) -> CGFloat {
         guard rows > 0, columns > 0, maxSide.isFinite, maxSide > 0 else { return 0 }
         let labelWidth: CGFloat = showsCoordinateLabels ? 18 : 0
@@ -67,13 +58,21 @@ public enum SpatialDesignTokens {
         Color(red: 0.510, green: 0.215, blue: 0.565),
     ]
 
-    public static func color(for pieceID: String) -> Color {
+    public static func tileTextureIndex(for pieceID: String) -> Int {
         var hash: UInt64 = 14_695_981_039_346_656_037
         for byte in pieceID.utf8 {
             hash ^= UInt64(byte)
             hash &*= 1_099_511_628_211
         }
-        return piecePalette[Int(hash % UInt64(piecePalette.count))]
+        return Int(hash % UInt64(tileTextures.count))
+    }
+
+    public static func color(for pieceID: String) -> Color {
+        piecePalette[tileTextureIndex(for: pieceID)]
+    }
+
+    public static func tileTextureName(for pieceID: String) -> String {
+        tileTextures[tileTextureIndex(for: pieceID)]
     }
 
     public static func thumbnailName(for puzzleID: String, fallbackAsset: String) -> String {
@@ -92,6 +91,12 @@ public enum SpatialDesignTokens {
         case "greek_cross_square_10x10", "four_piece_square_8x8": "Game_greek_cross_square_10x10"
         default: fallbackAsset
         }
+    }
+
+    public static func areaDescription(areaTwice: Int64) -> String {
+        let area = Double(areaTwice) / 2
+        let formatted = area.rounded() == area ? String(Int(area)) : String(format: "%.1f", area)
+        return "\(formatted) square grid units"
     }
 
     public static func edgeColor(for edge: MacMahonEdgeColor) -> Color {
@@ -122,6 +127,83 @@ public enum SpatialDesignTokens {
     }
 }
 
+public struct SpatialCompactGameHUD: View {
+    public let subtitle: String
+    public let startDate: Date
+    public let isPaused: Bool
+    public let frozenSeconds: Int?
+    public let hintsRemaining: Int
+    public let maximumHints: Int
+    public let mistakes: Int?
+    public let maximumMistakes: Int?
+    public let status: String
+    public let statusColor: Color
+
+    public init(
+        subtitle: String,
+        startDate: Date,
+        isPaused: Bool,
+        frozenSeconds: Int?,
+        hintsRemaining: Int,
+        maximumHints: Int,
+        mistakes: Int? = nil,
+        maximumMistakes: Int? = nil,
+        status: String,
+        statusColor: Color = .secondary,
+    ) {
+        self.subtitle = subtitle
+        self.startDate = startDate
+        self.isPaused = isPaused
+        self.frozenSeconds = frozenSeconds
+        self.hintsRemaining = hintsRemaining
+        self.maximumHints = maximumHints
+        self.mistakes = mistakes
+        self.maximumMistakes = maximumMistakes
+        self.status = status
+        self.statusColor = statusColor
+    }
+
+    public var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 6) {
+                    Label(timerText(at: context.date), systemImage: "timer")
+                        .font(.subheadline.monospacedDigit().weight(.semibold))
+                        .accessibilityLabel("Elapsed time \(timerText(at: context.date))")
+                    Spacer(minLength: 4)
+                }
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 12) {
+                    if let mistakes, let maximumMistakes {
+                        Label("\(mistakes)/\(maximumMistakes)", systemImage: mistakes >= maximumMistakes ? "exclamationmark.triangle.fill" : "exclamationmark.circle")
+                            .accessibilityLabel("Mistakes \(mistakes) of \(maximumMistakes)")
+                    }
+                    Label("\(hintsRemaining)/\(maximumHints)", systemImage: "lightbulb.fill")
+                        .accessibilityLabel("Hints remaining \(hintsRemaining) of \(maximumHints)")
+                }
+                .font(.caption.weight(.semibold).monospacedDigit())
+                Text(status)
+                    .font(.caption)
+                    .foregroundStyle(statusColor)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel("Game status")
+                    .accessibilityValue(status)
+                    .accessibilityAddTraits(.updatesFrequently)
+            }
+            .modifier(SpatialEditorialCardChrome())
+            .accessibilityElement(children: .contain)
+        }
+    }
+
+    private func timerText(at date: Date) -> String {
+        let seconds = max(0, frozenSeconds ?? (isPaused ? 0 : Int(date.timeIntervalSince(startDate))))
+        return String(format: "%02d:%02d", seconds / 60, seconds % 60)
+    }
+}
+
 public struct SpatialAssetThemeModifier: ViewModifier {
     @AppStorage("dokus_board_theme") private var themeRaw: String = "Marble"
     public init() {}
@@ -139,7 +221,9 @@ public struct SpatialAssetThemeModifier: ViewModifier {
 }
 
 public struct SpatialGlassSurface: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var accessibilityContrast
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public let tint: Color
     public let cornerRadius: CGFloat
     public let isFilled: Bool
@@ -155,53 +239,17 @@ public struct SpatialGlassSurface: ViewModifier {
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         let highContrast = accessibilityContrast == .increased
+        let baseSurface = colorScheme == .dark ? SpatialDesignTokens.surfaceElevatedDark : SpatialDesignTokens.surfacePrimaryLight
+        let secondaryFill = isPressed && !isFilled ? tint.opacity(colorScheme == .dark ? 0.22 : 0.10) : baseSurface
         content
-            .background {
-                ZStack {
-                    shape.fill(.ultraThinMaterial)
-                    shape.fill(
-                        LinearGradient(
-                            colors: isFilled
-                                ? [tint.opacity(isPressed ? 0.78 : 0.92), tint.opacity(isPressed ? 0.88 : 0.74)]
-                                : [
-                                    tint.opacity(isPressed ? 0.30 : (highContrast ? 0.24 : 0.14)),
-                                    tint.opacity(isPressed ? 0.22 : (highContrast ? 0.16 : 0.06)),
-                                ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing,
-                        ),
-                    )
-                    shape.fill(
-                        LinearGradient(
-                            colors: [Color.white.opacity(isFilled ? 0.36 : 0.46), Color.white.opacity(0.06), Color.clear, Color.white.opacity(0.10)],
-                            startPoint: .top,
-                            endPoint: .bottom,
-                        ),
-                    )
-                }
-            }
-            .overlay {
-                ZStack {
-                    shape.strokeBorder(
-                        LinearGradient(colors: [Color.white.opacity(isFilled ? 0.62 : 0.75), Color.white.opacity(0.14)], startPoint: .top, endPoint: .bottom),
-                        lineWidth: highContrast ? 2 : 1.5,
-                    )
-                    shape.strokeBorder(isFilled ? tint.opacity(0.95) : tint.opacity(highContrast ? 0.94 : 0.48), lineWidth: highContrast ? 1.8 : 1)
-                }
-                .allowsHitTesting(false)
-            }
+            .background(isFilled ? (isPressed ? tint.opacity(0.84) : tint) : secondaryFill, in: shape)
+            .overlay(shape.strokeBorder(
+                isFilled ? Color.white.opacity(highContrast ? 0.95 : 0.62) : tint.opacity(highContrast ? 0.95 : 0.48),
+                lineWidth: highContrast ? 2 : 1,
+            ).allowsHitTesting(false))
             .clipShape(shape)
-            .background(
-                shape
-                    .fill(isFilled ? tint.opacity(0.95) : tint.opacity(0.32))
-                    .overlay(shape.strokeBorder(Color.black.opacity(isFilled ? 0.28 : 0.18), lineWidth: 1).allowsHitTesting(false))
-                    .offset(y: isPressed ? 1 : 3.5),
-            )
-            .offset(y: isPressed ? 2.5 : 0)
-            .padding(.bottom, 3.5)
-            .shadow(color: isFilled ? tint.opacity(0.28) : Color.black.opacity(0.12), radius: isPressed ? 2 : 6, x: 0, y: isPressed ? 1 : 4)
-            .scaleEffect(isPressed ? 0.97 : 1.0)
-            .animation(.spring(response: 0.20, dampingFraction: 0.76), value: isPressed)
+            .scaleEffect(reduceMotion ? 1 : (isPressed ? 0.97 : 1.0))
+            .animation(reduceMotion ? nil : .spring(response: 0.20, dampingFraction: 0.76), value: isPressed)
     }
 }
 
@@ -245,58 +293,26 @@ public struct SpatialSecondaryButtonStyle: ButtonStyle {
     }
 }
 
-/// Exact match to KnotasStripedCardChrome: frosted .ultraThinMaterial glass with alternating White / Platinum stripes.
+/// Compatibility name retained for existing call sites; cards use a shared unstriped editorial surface.
 public struct SpatialStripedCardChrome: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var accessibilityContrast
     public let index: Int
     public init(index: Int) { self.index = index }
 
-    private var stripeColor: Color {
-        index.isMultiple(of: 2) ? Color.white : Color(white: 0.56)
-    }
-
     public func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        let surface = colorScheme == .dark ? SpatialDesignTokens.surfaceElevatedDark : Color.white
+        let outline = colorScheme == .dark ? Color.white : SpatialDesignTokens.accentBrandLight
         content
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.leading, 14)
-            .padding(.trailing, 12)
-            .padding(.vertical, 10)
-            .background {
-                ZStack {
-                    shape.fill(.ultraThinMaterial)
-                    shape.fill(
-                        LinearGradient(
-                            colors: [
-                                stripeColor.opacity(index.isMultiple(of: 2) ? 0.20 : 0.16),
-                                stripeColor.opacity(0.05),
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing,
-                        ),
-                    )
-                }
-            }
-            .overlay(alignment: .leading) {
-                Rectangle()
-                    .fill(LinearGradient(colors: [stripeColor, stripeColor.opacity(0.75)], startPoint: .top, endPoint: .bottom))
-                    .frame(width: 4.5)
-                    .allowsHitTesting(false)
-            }
-            .overlay(alignment: .bottom) {
-                Rectangle()
-                    .fill(stripeColor.opacity(0.22))
-                    .frame(height: 1.5)
-                    .allowsHitTesting(false)
-            }
+            .padding(12)
+            .background(surface, in: shape)
             .overlay {
-                shape.strokeBorder(
-                    LinearGradient(colors: [Color.white.opacity(0.55), stripeColor.opacity(0.25)], startPoint: .top, endPoint: .bottom),
-                    lineWidth: 1,
-                )
+                shape.strokeBorder(outline.opacity(accessibilityContrast == .increased ? 0.9 : 0.18), lineWidth: accessibilityContrast == .increased ? 2 : 1)
                 .allowsHitTesting(false)
             }
             .clipShape(shape)
-            .shadow(color: Color.black.opacity(0.07), radius: 3, x: 0, y: 2)
     }
 }
 
@@ -334,13 +350,11 @@ public struct SpatialTabBanner: View {
                     Text(title)
                         .font(.headline.bold())
                         .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(subtitle)
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.80))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Image("NeutronBinaryIcon")
@@ -353,7 +367,7 @@ public struct SpatialTabBanner: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
         }
-        .frame(minHeight: 54, maxHeight: 68)
+        .frame(minHeight: 54)
         .fixedSize(horizontal: false, vertical: true)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal)
@@ -381,9 +395,8 @@ public struct SpatialBadgePill: View {
 
     public var body: some View {
         Text(text)
-            .font(.system(size: 10, weight: .bold))
-            .lineLimit(1)
-            .fixedSize()
+            .font(.caption2.weight(.bold))
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(adaptiveTint.opacity(0.16), in: Capsule())

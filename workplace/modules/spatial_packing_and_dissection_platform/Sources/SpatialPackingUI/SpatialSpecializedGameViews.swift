@@ -188,6 +188,7 @@ public struct MacMahonGameView: View {
     @State private var frozenSeconds: Int?
     @State private var statusText = "Tap a tile to select, tap another to swap, or tap Rotate 90°."
     @State private var undoStack: [[MacMahonTile]] = []
+    @State private var showHelp = false
 
     private var boardMaxWidth: CGFloat {
         sizeClass == .regular ? SpatialDesignTokens.regularBoardMaxSide : SpatialDesignTokens.compactBoardMaxSide
@@ -201,100 +202,139 @@ public struct MacMahonGameView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    LiveSolveTimerCard(
-                        puzzleName: definition.title,
-                        startDate: startDate,
-                        isPaused: isSolved,
-                        frozenSeconds: frozenSeconds,
-                        hintsRemaining: hintsRemaining,
-                        maxHints: 10,
-                    )
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Match all touching edge colors AND symbols. Outer border: \(SpatialDesignTokens.edgeLabel(for: definition.borderColor)).")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text(statusText)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(isSolved ? .green : SpatialDesignTokens.readableBrand(for: colorScheme))
-                }
-                .modifier(SpatialEditorialCardChrome())
-
-                // Legend for mandatory non-color symbols
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach([MacMahonEdgeColor.red, .blue, .yellow], id: \.self) { edge in
-                            HStack(spacing: 4) {
-                                Image(systemName: SpatialDesignTokens.edgeSymbol(for: edge))
-                                    .foregroundStyle(SpatialDesignTokens.edgeColor(for: edge))
-                                Text(SpatialDesignTokens.edgeLabel(for: edge))
-                                    .font(.caption2.weight(.semibold))
-                            }
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(SpatialDesignTokens.edgeColor(for: edge).opacity(0.12), in: Capsule())
-                        }
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: 20) {
+                    macMahonBoard
+                        .frame(maxWidth: boardMaxWidth)
+                    VStack(alignment: .leading, spacing: 12) {
+                        gameHUD
+                        instructionText
+                        macMahonLegend
+                        actionControls(compact: false)
                     }
+                    .frame(maxWidth: 400, alignment: .leading)
                 }
-
-                LazyVGrid(
-                    columns: Array(repeating: GridItem(.flexible(minimum: SpatialDesignTokens.minTapTarget), spacing: 6), count: definition.columns),
-                    spacing: 6,
-                ) {
-                    ForEach(tiles.indices, id: \.self) { index in
-                        let tile = tiles[index]
-                        let isSelected = selectedIndex == index
-                        Button { handleTileTap(index) } label: {
-                            MacMahonTileView(tile: tile, isSelected: isSelected, borderMismatch: hasBorderMismatch(at: index))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Tile \(tile.id), row \(index / definition.columns + 1), column \(index % definition.columns + 1)")
-                        .accessibilityValue("Top \(SpatialDesignTokens.edgeLabel(for: tile.top)), right \(SpatialDesignTokens.edgeLabel(for: tile.right)), bottom \(SpatialDesignTokens.edgeLabel(for: tile.bottom)), left \(SpatialDesignTokens.edgeLabel(for: tile.left))\(isSelected ? ", selected" : "")")
-                    }
-                }
-                .padding(10)
-                .frame(maxWidth: boardMaxWidth)
-                .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentBrandLight))
+                .frame(maxWidth: 940)
                 .frame(maxWidth: .infinity)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        Button { rotateSelected() } label: {
-                            Label("Rotate 90°", systemImage: "rotate.right")
-                        }
-                        .buttonStyle(SpatialPrimaryButtonStyle())
-                        .disabled(selectedIndex == nil || isSolved)
-
-                        Button { giveHint() } label: {
-                            Label("Hint (\(hintsRemaining))", systemImage: "lightbulb.fill")
-                        }
-                        .buttonStyle(SpatialSecondaryButtonStyle(tint: SpatialDesignTokens.accentGold))
-                        .disabled(hintsRemaining == 0 || isSolved)
-
-                        Button { undo() } label: {
-                            Label("Undo", systemImage: "arrow.uturn.backward")
-                        }
-                        .buttonStyle(SpatialSecondaryButtonStyle())
-                        .disabled(undoStack.isEmpty)
-
-                        Button { resetBoard() } label: {
-                            Label("Reset", systemImage: "arrow.counterclockwise")
-                        }
-                        .buttonStyle(SpatialSecondaryButtonStyle())
-                    }
+                .padding(18)
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    gameHUD
+                    instructionText
+                    macMahonLegend
+                    macMahonBoard
+                    actionControls(compact: true)
                 }
+                .padding(12)
             }
-            .padding(12)
         }
         .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
         .navigationTitle(definition.title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button { showHelp = true } label: { Image(systemName: "questionmark.circle") }
+                    .accessibilityLabel("Rules for \(definition.title)")
+            }
+        }
+        .sheet(isPresented: $showHelp) {
+            SpatialContextualHelpSheet(
+                title: definition.title,
+                details: [
+                    "Tap a tile to select it. Tap it again or use Rotate 90° to turn it clockwise; select a second tile to swap positions.",
+                    "Match both the color and symbol on every touching edge. All outer edges must be \(SpatialDesignTokens.edgeLabel(for: definition.borderColor)).",
+                    "Use Hint to align one tile with the verified solution. Undo reverses a move, and Reset restores the puzzle start.",
+                ],
+            )
+        }
         .onAppear { if tiles.isEmpty { resetBoard() } }
+    }
+
+    private var gameHUD: some View {
+        SpatialCompactGameHUD(
+            subtitle: "\(definition.rows)×\(definition.columns) tiles • Match edge colors and symbols",
+            startDate: startDate,
+            isPaused: isSolved,
+            frozenSeconds: frozenSeconds,
+            hintsRemaining: hintsRemaining,
+            maximumHints: 10,
+            status: statusText,
+            statusColor: isSolved ? .green : SpatialDesignTokens.readableBrand(for: colorScheme),
+        )
+    }
+
+    private var instructionText: some View {
+        Text("Select a tile, then rotate it or swap it with another tile. Every inner edge and the full outer border must match.")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(10)
+            .modifier(SpatialEditorialCardChrome())
+    }
+
+    private var macMahonLegend: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach([MacMahonEdgeColor.red, .blue, .yellow], id: \.self) { edge in
+                    HStack(spacing: 4) {
+                        Image(systemName: SpatialDesignTokens.edgeSymbol(for: edge))
+                            .foregroundStyle(SpatialDesignTokens.edgeColor(for: edge))
+                        Text(SpatialDesignTokens.edgeLabel(for: edge))
+                            .font(.caption2.weight(.semibold))
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(SpatialDesignTokens.edgeColor(for: edge).opacity(0.12), in: Capsule())
+                }
+            }
+        }
+        .accessibilityLabel("Edge symbol legend")
+    }
+
+    private var macMahonBoard: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(minimum: SpatialDesignTokens.minTapTarget), spacing: 6), count: definition.columns),
+            spacing: 6,
+        ) {
+            ForEach(tiles.indices, id: \.self) { index in
+                let tile = tiles[index]
+                let isSelected = selectedIndex == index
+                Button { handleTileTap(index) } label: {
+                    MacMahonTileView(tile: tile, isSelected: isSelected, borderMismatch: hasBorderMismatch(at: index))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Tile \(tile.id), row \(index / definition.columns + 1), column \(index % definition.columns + 1)")
+                .accessibilityValue("Top \(SpatialDesignTokens.edgeLabel(for: tile.top)), right \(SpatialDesignTokens.edgeLabel(for: tile.right)), bottom \(SpatialDesignTokens.edgeLabel(for: tile.bottom)), left \(SpatialDesignTokens.edgeLabel(for: tile.left))\(isSelected ? ", selected" : "")")
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: boardMaxWidth)
+        .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentBrandLight))
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private func actionControls(compact: Bool) -> some View {
+        let controls = Group {
+            Button { rotateSelected() } label: { Label("Rotate 90°", systemImage: "rotate.right") }
+                .buttonStyle(SpatialPrimaryButtonStyle())
+                .disabled(selectedIndex == nil || isSolved)
+            Button { giveHint() } label: { Label("Hint (\(hintsRemaining))", systemImage: "lightbulb.fill") }
+                .buttonStyle(SpatialSecondaryButtonStyle(tint: SpatialDesignTokens.accentGold))
+                .disabled(hintsRemaining == 0 || isSolved)
+            Button { undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+                .buttonStyle(SpatialSecondaryButtonStyle())
+                .disabled(undoStack.isEmpty)
+            Button { resetBoard() } label: { Label("Reset", systemImage: "arrow.counterclockwise") }
+                .buttonStyle(SpatialSecondaryButtonStyle())
+        }
+        if compact {
+            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) { controls } }
+        } else {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) { controls }
+        }
     }
 
     private func handleTileTap(_ index: Int) {
@@ -522,6 +562,7 @@ public struct PolygonDissectionGameView: View {
     @State private var frozenSeconds: Int?
     @State private var statusText = "Select a polygon, then use Nudge / Rotate to assemble the target square."
     @State private var undoStack: [[IntegerPolygon]] = []
+    @State private var showHelp = false
 
     public init(definition: VerifiedDissectionDefinition, progress: SpatialPracticeProgressStore, onExit: @escaping () -> Void) {
         self.definition = definition
@@ -542,140 +583,198 @@ public struct PolygonDissectionGameView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    LiveSolveTimerCard(
-                        puzzleName: definition.title,
-                        startDate: startDate,
-                        isPaused: isSolved,
-                        frozenSeconds: frozenSeconds,
-                        hintsRemaining: hintsRemaining,
-                        maxHints: 10,
-                    )
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(definition.solvedPieces.count) convex integer polygons • target doubled area \(definition.target.areaTwice)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text(statusText)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(isSolved ? .green : SpatialDesignTokens.readableBrand(for: colorScheme))
-                }
-                .modifier(SpatialEditorialCardChrome())
-
-                // Interactive integer-grid canvas
-                GeometryReader { geo in
-                    let side = min(geo.size.width, geo.size.height, boardMaxSide)
-                    let pad: CGFloat = 18
-                    let scale = (side - pad * 2) / CGFloat(max(gridMax, 1))
-                    ZStack {
-                        Canvas { context, _ in
-                            // Grid lines
-                            for g in 0...gridMax {
-                                let offset = pad + CGFloat(g) * scale
-                                var vPath = Path()
-                                vPath.move(to: CGPoint(x: offset, y: pad))
-                                vPath.addLine(to: CGPoint(x: offset, y: side - pad))
-                                context.stroke(vPath, with: .color(.secondary.opacity(0.22)), lineWidth: 0.7)
-                                var hPath = Path()
-                                hPath.move(to: CGPoint(x: pad, y: offset))
-                                hPath.addLine(to: CGPoint(x: side - pad, y: offset))
-                                context.stroke(hPath, with: .color(.secondary.opacity(0.22)), lineWidth: 0.7)
-                            }
-                            // Target silhouette
-                            let tPath = path(for: definition.target, pad: pad, scale: scale)
-                            context.stroke(tPath, with: .color(SpatialDesignTokens.accentGold), style: StrokeStyle(lineWidth: 2.5, dash: [6, 4]))
-
-                            // Pieces rendered as beveled metallic/enameled plates
-                            for piece in pieces {
-                                let pPath = path(for: piece, pad: pad, scale: scale)
-                                let base = SpatialDesignTokens.color(for: piece.id)
-                                let selected = piece.id == selectedPieceID
-                                let bounds = pPath.boundingRect
-                                context.fill(
-                                    pPath,
-                                    with: .linearGradient(
-                                        Gradient(colors: [base.opacity(selected ? 1.0 : 0.94), base.opacity(selected ? 0.78 : 0.68)]),
-                                        startPoint: CGPoint(x: bounds.minX, y: bounds.minY),
-                                        endPoint: CGPoint(x: bounds.maxX, y: bounds.maxY),
-                                    ),
-                                )
-                                context.fill(
-                                    pPath,
-                                    with: .linearGradient(
-                                        Gradient(colors: [.white.opacity(0.26), .clear, .black.opacity(0.18)]),
-                                        startPoint: CGPoint(x: bounds.midX, y: bounds.minY),
-                                        endPoint: CGPoint(x: bounds.midX, y: bounds.maxY),
-                                    ),
-                                )
-                                context.stroke(
-                                    pPath,
-                                    with: .color(selected ? SpatialDesignTokens.accentGoldBright : .white.opacity(0.85)),
-                                    lineWidth: selected ? 3 : 1.6,
-                                )
-                                context.draw(
-                                    Text(piece.id)
-                                        .font(.system(.caption2, design: .rounded).weight(.bold))
-                                        .foregroundStyle(.white),
-                                    at: CGPoint(x: bounds.midX, y: bounds.midY),
-                                )
-                            }
-                        }
-                        .frame(width: side, height: side)
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: 20) {
+                    dissectionBoard
+                        .frame(maxWidth: boardMaxSide)
+                    VStack(alignment: .leading, spacing: 12) {
+                        gameHUD
+                        interactionPanel
                     }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: 400, alignment: .leading)
                 }
-                .frame(maxWidth: boardMaxSide)
-                .frame(height: boardMaxSide)
-                .padding(10)
-                .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentGold))
+                .frame(maxWidth: 940)
                 .frame(maxWidth: .infinity)
-
-                // Piece selector tray
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(pieces) { piece in
-                            Button {
-                                selectedPieceID = piece.id
-                                statusText = "Selected \(piece.id). Nudge X/Y or snap via Hint."
-                            } label: {
-                                Text(piece.id)
-                            }
-                            .buttonStyle(SpatialSecondaryButtonStyle(tint: SpatialDesignTokens.color(for: piece.id), isActive: selectedPieceID == piece.id))
-                        }
-                    }
+                .padding(18)
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    gameHUD
+                    dissectionBoard
+                    interactionPanel
                 }
-
-                // Coordinate steppers & actions (accessible non-drag control)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        Button { nudge(dx: -1, dy: 0) } label: { Image(systemName: "arrow.left") }
-                            .buttonStyle(SpatialSecondaryButtonStyle()).disabled(selectedPieceID == nil || isSolved)
-                        Button { nudge(dx: 1, dy: 0) } label: { Image(systemName: "arrow.right") }
-                            .buttonStyle(SpatialSecondaryButtonStyle()).disabled(selectedPieceID == nil || isSolved)
-                        Button { nudge(dx: 0, dy: -1) } label: { Image(systemName: "arrow.up") }
-                            .buttonStyle(SpatialSecondaryButtonStyle()).disabled(selectedPieceID == nil || isSolved)
-                        Button { nudge(dx: 0, dy: 1) } label: { Image(systemName: "arrow.down") }
-                            .buttonStyle(SpatialSecondaryButtonStyle()).disabled(selectedPieceID == nil || isSolved)
-                        Button { snapHint() } label: { Label("Hint (\(hintsRemaining))", systemImage: "lightbulb.fill") }
-                            .buttonStyle(SpatialPrimaryButtonStyle(tint: SpatialDesignTokens.accentGold))
-                            .disabled(hintsRemaining == 0 || isSolved)
-                        Button { undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
-                            .buttonStyle(SpatialSecondaryButtonStyle()).disabled(undoStack.isEmpty)
-                        Button { resetBoard() } label: { Label("Reset", systemImage: "arrow.counterclockwise") }
-                            .buttonStyle(SpatialSecondaryButtonStyle())
-                    }
-                }
+                .padding(12)
             }
-            .padding(12)
         }
         .background((colorScheme == .dark ? SpatialDesignTokens.surfacePrimaryDark : SpatialDesignTokens.surfacePrimaryLight).ignoresSafeArea())
         .navigationTitle(definition.title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button { showHelp = true } label: { Image(systemName: "questionmark.circle") }
+                    .accessibilityLabel("Rules for \(definition.title)")
+            }
+        }
+        .sheet(isPresented: $showHelp) {
+            SpatialContextualHelpSheet(
+                title: definition.title,
+                details: [
+                    "Select a polygon from the piece tray, then move it with the labeled direction controls. No dragging is required.",
+                    "The target area is \(SpatialDesignTokens.areaDescription(areaTwice: definition.target.areaTwice)). The doubled integer is used internally so half-unit areas remain exact.",
+                    "Use Hint to snap one polygon to its verified target position. Undo and Reset remain available; overlap and out-of-frame moves are reported in the status panel.",
+                ],
+            )
+        }
         .onAppear { if pieces.isEmpty { resetBoard() } }
+    }
+
+    private var gameHUD: some View {
+        SpatialCompactGameHUD(
+            subtitle: "\(definition.solvedPieces.count) convex polygons • Target area: \(SpatialDesignTokens.areaDescription(areaTwice: definition.target.areaTwice))",
+            startDate: startDate,
+            isPaused: isSolved,
+            frozenSeconds: frozenSeconds,
+            hintsRemaining: hintsRemaining,
+            maximumHints: 10,
+            status: statusText,
+            statusColor: isSolved ? .green : SpatialDesignTokens.readableBrand(for: colorScheme),
+        )
+    }
+
+    private var dissectionBoard: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height, boardMaxSide)
+            let pad: CGFloat = 18
+            let scale = (side - pad * 2) / CGFloat(max(gridMax, 1))
+            ZStack {
+                Canvas { context, _ in
+                    for gridLine in 0...gridMax {
+                        let offset = pad + CGFloat(gridLine) * scale
+                        var vertical = Path()
+                        vertical.move(to: CGPoint(x: offset, y: pad))
+                        vertical.addLine(to: CGPoint(x: offset, y: side - pad))
+                        context.stroke(vertical, with: .color(.secondary.opacity(0.22)), lineWidth: 0.7)
+                        var horizontal = Path()
+                        horizontal.move(to: CGPoint(x: pad, y: offset))
+                        horizontal.addLine(to: CGPoint(x: side - pad, y: offset))
+                        context.stroke(horizontal, with: .color(.secondary.opacity(0.22)), lineWidth: 0.7)
+                    }
+                    context.stroke(
+                        path(for: definition.target, pad: pad, scale: scale),
+                        with: .color(SpatialDesignTokens.accentGold),
+                        style: StrokeStyle(lineWidth: 2.5, dash: [6, 4]),
+                    )
+                    for piece in pieces {
+                        let piecePath = path(for: piece, pad: pad, scale: scale)
+                        let base = SpatialDesignTokens.color(for: piece.id)
+                        let selected = piece.id == selectedPieceID
+                        let bounds = piecePath.boundingRect
+                        context.fill(
+                            piecePath,
+                            with: .linearGradient(
+                                Gradient(colors: [base.opacity(selected ? 1.0 : 0.94), base.opacity(selected ? 0.78 : 0.68)]),
+                                startPoint: CGPoint(x: bounds.minX, y: bounds.minY),
+                                endPoint: CGPoint(x: bounds.maxX, y: bounds.maxY),
+                            ),
+                        )
+                        context.fill(
+                            piecePath,
+                            with: .linearGradient(
+                                Gradient(colors: [.white.opacity(0.26), .clear, .black.opacity(0.18)]),
+                                startPoint: CGPoint(x: bounds.midX, y: bounds.minY),
+                                endPoint: CGPoint(x: bounds.midX, y: bounds.maxY),
+                            ),
+                        )
+                        context.stroke(
+                            piecePath,
+                            with: .color(selected ? SpatialDesignTokens.accentGoldBright : .white.opacity(0.85)),
+                            lineWidth: selected ? 3 : 1.6,
+                        )
+                        context.draw(
+                            Text(piece.id).font(.system(.caption2, design: .rounded).weight(.bold)).foregroundStyle(.white),
+                            at: CGPoint(x: bounds.midX, y: bounds.midY),
+                        )
+                    }
+                }
+                .frame(width: side, height: side)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: boardMaxSide)
+        .frame(height: boardMaxSide)
+        .padding(10)
+        .modifier(SpatialBoardSurfaceModifier(tint: SpatialDesignTokens.accentGold))
+        .frame(maxWidth: .infinity)
+        .accessibilityHidden(true)
+    }
+
+    private var interactionPanel: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Select a polygon, then move it with the labeled controls.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let selectedPieceID, let selectedPiece = pieces.first(where: { $0.id == selectedPieceID }) {
+                Text("Selected \(positionDescription(for: selectedPiece))")
+                    .font(.caption.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityElement(children: .combine)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 68), spacing: 8)], spacing: 8) {
+                ForEach(pieces) { piece in
+                    Button {
+                        selectedPieceID = piece.id
+                        statusText = "Selected \(piece.id). Use the labeled move buttons or Hint."
+                    } label: {
+                        Text(piece.id)
+                    }
+                    .buttonStyle(SpatialSecondaryButtonStyle(tint: SpatialDesignTokens.color(for: piece.id), isActive: selectedPieceID == piece.id))
+                    .accessibilityLabel("Polygon \(piece.id)")
+                    .accessibilityValue("\(selectedPieceID == piece.id ? "Selected. " : "")\(positionDescription(for: piece))")
+                    .accessibilityHint("Select this polygon to move it with the labeled direction controls.")
+                    .disabled(isSolved)
+                }
+            }
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                movementButton("Move selected piece left", symbol: "arrow.left", dx: -1, dy: 0)
+                movementButton("Move selected piece right", symbol: "arrow.right", dx: 1, dy: 0)
+                movementButton("Move selected piece up", symbol: "arrow.up", dx: 0, dy: -1)
+                movementButton("Move selected piece down", symbol: "arrow.down", dx: 0, dy: 1)
+            }
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                Button { snapHint() } label: { Label("Hint (\(hintsRemaining))", systemImage: "lightbulb.fill") }
+                    .buttonStyle(SpatialPrimaryButtonStyle(tint: SpatialDesignTokens.accentGold))
+                    .disabled(hintsRemaining == 0 || isSolved)
+                Button { undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+                    .buttonStyle(SpatialSecondaryButtonStyle())
+                    .disabled(undoStack.isEmpty)
+                Button { resetBoard() } label: { Label("Reset", systemImage: "arrow.counterclockwise") }
+                    .buttonStyle(SpatialSecondaryButtonStyle())
+            }
+        }
+        .padding(12)
+        .modifier(SpatialEditorialCardChrome())
+    }
+
+    private func movementButton(_ label: String, symbol: String, dx: Int, dy: Int) -> some View {
+        Button { nudge(dx: dx, dy: dy) } label: {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: SpatialDesignTokens.minTapTarget)
+        }
+        .buttonStyle(SpatialSecondaryButtonStyle())
+        .disabled(selectedPieceID == nil || isSolved)
+        .accessibilityLabel(label)
+        .accessibilityHint("Moves the selected polygon one grid unit.")
+    }
+
+    private func positionDescription(for piece: IntegerPolygon) -> String {
+        let minX = (piece.vertices.map(\.x).min() ?? 0) + 1
+        let maxX = (piece.vertices.map(\.x).max() ?? 0) + 1
+        let minY = (piece.vertices.map(\.y).min() ?? 0) + 1
+        let maxY = (piece.vertices.map(\.y).max() ?? 0) + 1
+        return "columns \(minX) through \(maxX), rows \(minY) through \(maxY)"
     }
 
     private func path(for polygon: IntegerPolygon, pad: CGFloat, scale: CGFloat) -> Path {

@@ -36,6 +36,7 @@ public enum SpatialDiscoverFilter: String, CaseIterable, Identifiable, Sendable 
 /// Root container matching Knotas / Udokus / Ganjifa / PasaCowrie: 1.5s splash + exact 3-tab shell.
 public struct SpatialPackingHomeView: View {
     @StateObject private var progress = SpatialPracticeProgressStore()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showSplash = true
     @State private var selectedTab = 0
     @State private var campaignLevels: [SpatialTrainingLevel] = []
@@ -65,7 +66,7 @@ public struct SpatialPackingHomeView: View {
 
             if showSplash {
                 SpatialSplashView()
-                    .transition(.opacity)
+                    .transition(reduceMotion ? .identity : .opacity)
                     .zIndex(2)
             }
         }
@@ -88,7 +89,11 @@ public struct SpatialPackingHomeView: View {
                 return
             }
             try? await Task.sleep(for: .seconds(1.5))
-            withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+            if reduceMotion {
+                showSplash = false
+            } else {
+                withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+            }
         }
         .onOpenURL(perform: openPracticeURL)
     }
@@ -240,7 +245,7 @@ private struct SpatialPackingDiscoverView: View {
                                 title: def.title,
                                 badge: "FREE",
                                 badgeTint: .green,
-                                parText: "Area \(def.target.areaTwice / 2)",
+                                parText: SpatialDesignTokens.areaDescription(areaTwice: def.target.areaTwice),
                                 detail: "\(def.solvedPieces.count) convex integer-grid polygons validated for exact area and zero overlap.",
                                 levelLabel: def.difficulty.displayName,
                                 wonCount: progress.solvedCount(for: def.id),
@@ -315,7 +320,7 @@ private struct SpatialPackingDiscoverView: View {
                         Text(title)
                             .font(.system(.subheadline, design: .rounded).weight(.bold))
                             .shadow(color: SpatialDesignTokens.accentBrandLight.opacity(0.16), radius: 0.5, x: 0, y: 1)
-                            .lineLimit(1)
+                            .fixedSize(horizontal: false, vertical: true)
                         SpatialBadgePill(badge, tint: badgeTint)
                         Spacer(minLength: 4)
                         Text(parText)
@@ -346,7 +351,7 @@ private struct SpatialPackingDiscoverView: View {
                 Text(detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Level: \(levelLabel) • \(wonCount) Won")
                     .font(.caption2.weight(.semibold).monospacedDigit())
                     .foregroundStyle(SpatialDesignTokens.readableBrand(for: colorScheme))
@@ -423,23 +428,43 @@ private struct SpatialPackingPlayHubView: View {
                         }
                     } header: { sectionHeader("Geometric Dissections") }
 
-                    let stageSlice = campaignLevels.filter { $0.difficulty == selectedDifficulty }.prefix(20)
+                    let stageSlice = campaignLevels.filter { $0.difficulty == selectedDifficulty }
                     if !stageSlice.isEmpty {
                         Section {
                             ForEach(Array(stageSlice.enumerated()), id: \.element.id) { idx, level in
-                                Button { activeRoute = .campaign(level.stage) } label: {
-                                    playRow(
-                                        thumb: SpatialDesignTokens.thumbnailName(for: level.problem.id, fallbackAsset: level.dimension == .threeD ? "CategoryPolycube3D" : "CategoryPolyomino2D"),
-                                        title: level.title,
-                                        badge: level.dimension == .threeD ? "3D" : "STAGE",
-                                        parText: "\(level.problem.pieces.count - level.preplacedPieces.count) left",
-                                        index: idx,
-                                    )
+                                let isUnlocked = progress.isUnlocked(stage: level.stage, difficulty: level.difficulty)
+                                Button {
+                                    guard isUnlocked else { return }
+                                    activeRoute = .campaign(level.stage)
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        playRow(
+                                            thumb: SpatialDesignTokens.thumbnailName(for: level.problem.id, fallbackAsset: level.dimension == .threeD ? "CategoryPolycube3D" : "CategoryPolyomino2D"),
+                                            title: "Stage \(level.stage) • \(level.title)",
+                                            badge: level.dimension == .threeD ? "3D" : "STAGE",
+                                            parText: "\(level.problem.pieces.count - level.preplacedPieces.count) left",
+                                            index: idx,
+                                        )
+                                        Image(systemName: isUnlocked ? "lock.open.fill" : "lock.fill")
+                                            .foregroundStyle(isUnlocked ? SpatialDesignTokens.accentBrandLight : .secondary)
+                                            .accessibilityHidden(true)
+                                    }
                                 }
                                 .buttonStyle(.plain)
+                                .disabled(!isUnlocked)
+                                .accessibilityLabel("\(level.difficulty.displayName), stage \(level.stage), \(level.title)")
+                                .accessibilityValue(isUnlocked ? "Unlocked" : "Locked. Complete the previous stage in this difficulty to unlock.")
                                 .listRowSeparator(.hidden).listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 14, bottom: 4, trailing: 14))
                             }
-                        } header: { sectionHeader("\(selectedDifficulty.displayName) Campaign Stages") }
+                        } header: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                sectionHeader("\(selectedDifficulty.displayName) Campaign • Stage \(progress.stageRange(for: selectedDifficulty).lowerBound)–\(progress.stageRange(for: selectedDifficulty).upperBound)")
+                                Text("Complete each stage to unlock the next. Progress is kept separately for each difficulty.")
+                                    .font(.caption)
+                                    .textCase(nil)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
                     }
                 }
                 .listStyle(.plain)
@@ -516,12 +541,20 @@ private struct SpatialRouteDestinationView: View {
         case .packing(let id):
             if let def = SpatialVerifiedCatalog.packingDefinitions.first(where: { $0.id == id }) {
                 let level = SpatialTrainingLevel(definition: def, stage: 0, preplacedCount: 0)
-                SpatialPackingGameHost(level: level, progress: progress) { dismiss() }
+                SpatialPackingGameHost(level: level, campaignLevels: campaignLevels, progress: progress) { dismiss() }
             }
         case .campaign(let stage):
             let levels = campaignLevels.isEmpty ? SpatialTrainingCatalog.verifiedCampaignLevels() : campaignLevels
             if let level = levels.first(where: { $0.stage == stage }) {
-                SpatialPackingGameHost(level: level, progress: progress) { dismiss() }
+                if progress.isUnlocked(stage: level.stage, difficulty: level.difficulty) {
+                    SpatialPackingGameHost(
+                        level: level,
+                        campaignLevels: levels,
+                        progress: progress,
+                    ) { dismiss() }
+                } else {
+                    SpatialLockedCampaignStageView(level: level) { dismiss() }
+                }
             }
         case .macMahon(let id):
             if let def = SpatialVerifiedCatalog.macMahonDefinitions.first(where: { $0.id == id }) {
@@ -532,6 +565,32 @@ private struct SpatialRouteDestinationView: View {
                 PolygonDissectionGameView(definition: def, progress: progress) { dismiss() }
             }
         }
+    }
+}
+
+private struct SpatialLockedCampaignStageView: View {
+    let level: SpatialTrainingLevel
+    let onExit: () -> Void
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "lock.fill")
+                .font(.largeTitle)
+                .foregroundStyle(SpatialDesignTokens.accentGold)
+            Text("Stage \(level.stage) is locked")
+                .font(.headline)
+            Text("Complete the previous \(level.difficulty.displayName.lowercased()) stage to unlock this solver-certified puzzle.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button("Back to stages", action: onExit)
+                .buttonStyle(SpatialPrimaryButtonStyle())
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(SpatialDesignTokens.surfacePrimaryLight.ignoresSafeArea())
+        .navigationTitle("Campaign")
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -569,6 +628,7 @@ private struct SpatialHistoryView: View {
 
 private struct SpatialPackingGameHost: View {
     let level: SpatialTrainingLevel
+    let campaignLevels: [SpatialTrainingLevel]
     @ObservedObject var progress: SpatialPracticeProgressStore
     let onExit: () -> Void
 
@@ -578,7 +638,13 @@ private struct SpatialPackingGameHost: View {
     var body: some View {
         Group {
             if let session {
-                SpatialPackingGameView(session: session, progress: progress, onExit: onExit)
+                SpatialPackingGameView(
+                    session: session,
+                    progress: progress,
+                    nextCampaignLevel: nextCampaignLevel(after: session.level),
+                    onExit: onExit,
+                    onStartNextStage: startNextStage,
+                )
             } else if let initError {
                 VStack(spacing: 14) {
                     Text(initError).font(.headline)
@@ -598,15 +664,35 @@ private struct SpatialPackingGameHost: View {
             }
         }
     }
+
+    private func nextCampaignLevel(after current: SpatialTrainingLevel) -> SpatialTrainingLevel? {
+        guard current.stage > 0 else { return nil }
+        return campaignLevels.first { $0.stage == current.stage + 1 && $0.difficulty == current.difficulty }
+    }
+
+    private func startNextStage(_ nextLevel: SpatialTrainingLevel) {
+        do {
+            session = try PackingGameSession(level: nextLevel)
+            initError = nil
+        } catch {
+            session = nil
+            initError = "The next puzzle certificate failed verification."
+        }
+    }
 }
 
 private struct SpatialPackingGameView: View {
     @ObservedObject var session: PackingGameSession
     @ObservedObject var progress: SpatialPracticeProgressStore
+    let nextCampaignLevel: SpatialTrainingLevel?
     let onExit: () -> Void
+    let onStartNextStage: (SpatialTrainingLevel) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var placementRow = 1
+    @State private var placementColumn = 1
+    @State private var showHelp = false
 
     private var isRegularWide: Bool { sizeClass == .regular }
 
@@ -622,26 +708,25 @@ private struct SpatialPackingGameView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            LiveSolveTimerCard(
-                puzzleName: session.level.title,
+            SpatialCompactGameHUD(
+                subtitle: "\(session.level.subtitle) • \(session.placements.count)/\(session.level.problem.pieces.count) placed",
                 startDate: session.startDate,
                 isPaused: session.isComplete || session.isGameOver,
                 frozenSeconds: session.frozenSeconds,
-                mistakes: session.mistakes,
-                maxMistakes: PackingGameSession.maxMistakes,
                 hintsRemaining: session.hintsRemaining,
-                maxHints: PackingGameSession.maxHints,
+                maximumHints: PackingGameSession.maxHints,
+                mistakes: session.mistakes,
+                maximumMistakes: PackingGameSession.maxMistakes,
+                status: session.statusMessage,
+                statusColor: session.isComplete ? .green : (session.isGameOver ? .red : .secondary),
             )
-            .padding(.horizontal)
-
-            SpatialMistakeCounterPill(mistakes: session.mistakes, maxMistakes: PackingGameSession.maxMistakes)
-                .padding(.horizontal)
+            .padding(.horizontal, 12)
 
             if isRegularWide {
                 HStack(alignment: .top, spacing: 14) {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
-                            statusCard
+                            campaignCompletion
                             if session.level.dimension == .threeD {
                                 Polycube3DViewport(
                                     width: session.level.width,
@@ -662,18 +747,18 @@ private struct SpatialPackingGameView: View {
 
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
-                            actionsBar(compact: false)
                             pieceTrayGrid
                             placementChoicesView
+                            actionsBar(compact: false)
                         }
                     }
-                    .frame(width: 340)
+                    .frame(minWidth: 340)
                 }
                 .padding(.horizontal, 14)
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
-                        statusCard
+                        campaignCompletion
                         if session.level.dimension == .threeD {
                             Polycube3DViewport(
                                 width: session.level.width,
@@ -689,8 +774,8 @@ private struct SpatialPackingGameView: View {
                         }
                         boardGrid(maxSide: SpatialDesignTokens.compactBoardMaxSide)
                         pieceTrayCarousel
-                        actionsBar(compact: true)
                         placementChoicesView
+                        actionsBar(compact: true)
                     }
                     .padding(.horizontal, 12)
                     .padding(.bottom, 16)
@@ -703,11 +788,31 @@ private struct SpatialPackingGameView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .background(keyboardShortcutsHost)
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button { showHelp = true } label: { Image(systemName: "questionmark.circle") }
+                    .accessibilityLabel("Rules for \(session.level.title)")
+            }
+        }
+        .sheet(isPresented: $showHelp) {
+            SpatialContextualHelpSheet(
+                title: session.level.title,
+                details: [
+                    "Select an available piece, then place it by tapping the board or using the row, column, and layer controls. Coordinate controls provide an alternative for dense boards.",
+                    "Rotate or flip only when the puzzle allows that orientation. Occupied cells cannot overlap and every piece must remain inside the board mask.",
+                    "Use Hint for a solver-backed legal placement. Undo reverses the last move; Reset restores the certified starting position.",
+                ],
+            )
+        }
+        .onChange(of: session.level.id) { _, _ in
+            placementRow = 1
+            placementColumn = 1
+        }
         .onChange(of: session.isComplete) { _, complete in
             guard complete else { return }
             triggerHaptic(.success)
-            if session.level.stage > 0 {
-                progress.unlock(stage: session.level.stage + 1, maximumStage: SpatialTrainingCatalog.campaignStageCount)
+            if let next = nextCampaignLevel {
+                progress.unlock(stage: next.stage, difficulty: next.difficulty, maximumStage: SpatialTrainingCatalog.campaignStageCount)
             }
             progress.recordOutcome(
                 puzzleID: session.level.problem.id,
@@ -743,21 +848,36 @@ private struct SpatialPackingGameView: View {
         .accessibilityHidden(true)
     }
 
-    private var statusCard: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack {
-                Text(session.level.subtitle)
-                    .font(.system(.subheadline, design: .rounded).weight(.bold))
-                Spacer()
-                Text("\(session.placements.count)/\(session.level.problem.pieces.count)")
-                    .font(.caption.monospacedDigit().weight(.bold))
-                    .foregroundStyle(colorScheme == .dark ? SpatialDesignTokens.accentGoldBright : SpatialDesignTokens.accentGold)
+
+    @ViewBuilder
+    private var campaignCompletion: some View {
+        if session.isComplete && session.level.stage > 0 {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Stage \(session.level.stage) complete", systemImage: "checkmark.seal.fill")
+                    .font(.headline)
+                    .foregroundStyle(.green)
+                Text("Solved in \(session.elapsedSeconds) seconds • \(session.mistakes) mistakes • \(session.hintsRemaining) hints remaining")
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let nextCampaignLevel {
+                    Button {
+                        onStartNextStage(nextCampaignLevel)
+                    } label: {
+                        Label("Next Stage • \(nextCampaignLevel.stage)", systemImage: "arrow.right.circle.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(SpatialPrimaryButtonStyle())
+                } else {
+                    Text("You completed the \(session.level.difficulty.displayName) campaign.")
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Back to stages", action: onExit)
+                        .buttonStyle(SpatialSecondaryButtonStyle())
+                }
             }
-            Text(session.statusMessage)
-                .font(.caption)
-                .foregroundStyle(session.isComplete ? .green : (session.isGameOver ? .red : .secondary))
+            .modifier(SpatialEditorialCardChrome())
+            .accessibilityElement(children: .contain)
         }
-        .modifier(SpatialStripedCardChrome(index: session.isComplete ? 1 : 0))
     }
 
     private var layerScrubber: some View {
@@ -796,6 +916,8 @@ private struct SpatialPackingGameView: View {
                     ForEach(0..<cols, id: \.self) { c in
                         Text("\(c + 1)")
                             .font(.caption2.monospacedDigit())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                             .foregroundStyle(.secondary)
                             .frame(width: cellSide)
                     }
@@ -938,31 +1060,101 @@ private struct SpatialPackingGameView: View {
                     HStack(spacing: 8) { content }
                 }
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) { content }
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) { content }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
         }
     }
 
     @ViewBuilder
     private var placementChoicesView: some View {
-        if session.selectedPieceID != nil && !session.anchorFilteredPlacements.isEmpty && session.anchorFilteredPlacements.count <= 8 {
+        if session.selectedPieceID != nil && !session.isComplete && !session.isGameOver {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Exact Legal Placements")
+                Text("Place by Coordinates")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
-                ForEach(session.anchorFilteredPlacements, id: \.stableKey) { placement in
-                    let first = placement.occupiedCells.first ?? .init(x: 0, y: 0)
-                    Button {
-                        session.place(placement)
-                        triggerHaptic(.light)
-                    } label: {
-                        Text("Place \(placement.pieceID) at R\(first.y + 1), C\(first.x + 1)\(session.level.dimension == .threeD ? ", L\(first.z + 1)" : "")")
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                Text("Choose a starting cell without tapping the board. The game will place the selected piece only when the move is legal.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { coordinatePickers; coordinatePlacementButton }
+                    VStack(alignment: .leading, spacing: 8) { coordinatePickers; coordinatePlacementButton }
+                }
+
+                if let selectedAnchor = session.selectedAnchor {
+                    let options = session.anchorFilteredPlacements
+                    if options.isEmpty {
+                        Text("No legal placement covers this coordinate. Choose another row or column.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text("Legal placements at R\(selectedAnchor.y + 1), C\(selectedAnchor.x + 1)")
+                            .font(.caption.weight(.semibold))
+                        ScrollView(.vertical, showsIndicators: true) {
+                            LazyVStack(alignment: .leading, spacing: 6) {
+                                ForEach(options, id: \.stableKey) { placement in
+                                    let first = placement.occupiedCells.first ?? .init(x: 0, y: 0)
+                                    Button {
+                                        session.place(placement)
+                                        triggerHaptic(.light)
+                                    } label: {
+                                        Text("Place \(placement.pieceID) at R\(first.y + 1), C\(first.x + 1)\(session.level.dimension == .threeD ? ", L\(first.z + 1)" : "")")
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                    }
+                                    .buttonStyle(SpatialSecondaryButtonStyle())
+                                }
+                            }
+                        }
+                        .frame(maxHeight: 180)
                     }
-                    .buttonStyle(SpatialSecondaryButtonStyle())
                 }
             }
+            .padding(10)
+            .modifier(SpatialEditorialCardChrome())
         }
+    }
+
+    private var coordinatePickers: some View {
+        HStack(spacing: 8) {
+            Picker("Row", selection: $placementRow) {
+                ForEach(1...max(session.level.height, 1), id: \.self) { row in Text("Row \(row)").tag(row) }
+            }
+            .pickerStyle(.menu)
+            .frame(minHeight: SpatialDesignTokens.minTapTarget)
+            .accessibilityLabel("Placement row")
+
+            Picker("Column", selection: $placementColumn) {
+                ForEach(1...max(session.level.width, 1), id: \.self) { column in Text("Column \(column)").tag(column) }
+            }
+            .pickerStyle(.menu)
+            .frame(minHeight: SpatialDesignTokens.minTapTarget)
+            .accessibilityLabel("Placement column")
+
+            if session.level.dimension == .threeD {
+                Picker("Layer", selection: $session.selectedLayerZ) {
+                    ForEach(0..<max(session.level.depth, 1), id: \.self) { layer in Text("Layer \(layer + 1)").tag(layer) }
+                }
+                .pickerStyle(.menu)
+                .frame(minHeight: SpatialDesignTokens.minTapTarget)
+                .accessibilityLabel("Placement layer")
+            }
+        }
+    }
+
+    private var coordinatePlacementButton: some View {
+        Button {
+            let z = session.level.dimension == .threeD ? session.selectedLayerZ : 0
+            session.chooseBoardCell(GridCoordinate(x: placementColumn - 1, y: placementRow - 1, z: z))
+            triggerHaptic(.light)
+        } label: {
+            Label("Use Coordinate", systemImage: "scope")
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(SpatialPrimaryButtonStyle())
+        .disabled(session.isComputingHint)
     }
 
     private enum HapticKind { case light, selection, success, error }

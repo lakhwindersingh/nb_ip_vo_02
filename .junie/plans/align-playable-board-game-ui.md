@@ -401,3 +401,12 @@ Spatial Form’s boards, titles, and 3D previews fit a restrained gameplay hiera
 - Bound packing boards by both available width and height, accounting for row/column counts instead of allowing cell minimums to expand tall boards.
 - Reduce compact/regular board and 3D viewport caps and use LexiconForge-scale dynamic title typography across specialized puzzle screens.
 - Preserve aspect ratios, existing move behavior, accessible hit targets, and larger Dynamic Type; run spatial package tests and a Simulator build.
+
+### ✓ Step 45: Close Spatial Form gameplay accessibility and parity gaps
+Spatial Form closes the gameplay, progression, adaptive-layout, and accessibility gaps found in the comparative UI/UX audit.
+
+- Provide a reliable non-cell placement/navigation path for dense packing boards, visibly represent locked campaign stages, and offer a next-stage action after wins with progress isolated by difficulty.
+- Use board-plus-controls layouts on regular-width MacMahon and dissection screens; compact the gameplay status hierarchy and add contextual rules help.
+- Remove residual striped-card and raised-glass controls in favor of appearance-aware, flat LexiconForge-style surfaces while preserving board textures and usable hit areas.
+- Expose dissection piece identity/coordinates and meaningful movement labels, clarify area units, allow descriptive text to wrap at larger Dynamic Type, and honor Reduce Motion.
+- Add focused model/UI behavior tests; run spatial package tests and the iOS Simulator build and inspect compact/regular, appearance, and accessibility configurations where tooling permits.

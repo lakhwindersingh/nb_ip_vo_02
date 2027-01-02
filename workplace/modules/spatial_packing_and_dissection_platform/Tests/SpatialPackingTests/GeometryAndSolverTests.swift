@@ -25,6 +25,51 @@ struct GeometryAndSolverTests {
         #expect(SpatialDesignTokens.boardCellSide(rows: 0, columns: 4, maxSide: 300) == 0)
     }
 
+    @Test("Campaign progress is isolated per difficulty and migrates legacy beginner progress")
+    @MainActor
+    func campaignProgressTracks() {
+        let suiteName = "SpatialPackingProgressTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        defaults.set(4, forKey: "campaign")
+
+        let progress = SpatialPracticeProgressStore(defaults: defaults, key: "campaign")
+        #expect(progress.highestUnlockedStages[.beginner] == 4)
+        #expect(progress.isUnlocked(stage: 4, difficulty: .beginner))
+        #expect(!progress.isUnlocked(stage: 5, difficulty: .beginner))
+        #expect(progress.isUnlocked(stage: 31, difficulty: .intermediate))
+        #expect(!progress.isUnlocked(stage: 32, difficulty: .intermediate))
+        #expect(progress.isUnlocked(stage: 69, difficulty: .expert))
+        #expect(!progress.isUnlocked(stage: 70, difficulty: .expert))
+
+        defaults.set(34, forKey: "campaign-intermediate")
+        let intermediateMigration = SpatialPracticeProgressStore(defaults: defaults, key: "campaign-intermediate")
+        #expect(intermediateMigration.isUnlocked(stage: 30, difficulty: .beginner))
+        #expect(!intermediateMigration.isUnlocked(stage: 31, difficulty: .beginner))
+        #expect(intermediateMigration.isUnlocked(stage: 34, difficulty: .intermediate))
+        #expect(!intermediateMigration.isUnlocked(stage: 35, difficulty: .intermediate))
+        #expect(intermediateMigration.isUnlocked(stage: 69, difficulty: .expert))
+
+        progress.unlock(stage: 5, difficulty: .beginner)
+        #expect(progress.isUnlocked(stage: 5, difficulty: .beginner))
+        #expect(!progress.isUnlocked(stage: 32, difficulty: .intermediate))
+
+        let restored = SpatialPracticeProgressStore(defaults: defaults, key: "campaign")
+        #expect(restored.isUnlocked(stage: 5, difficulty: .beginner))
+        #expect(!restored.isUnlocked(stage: 6, difficulty: .beginner))
+        restored.reset()
+        #expect(restored.isUnlocked(stage: 1, difficulty: .beginner))
+        #expect(restored.isUnlocked(stage: 31, difficulty: .intermediate))
+        #expect(!restored.isUnlocked(stage: 5, difficulty: .beginner))
+    }
+
+    @Test("Dissection area presentation converts doubled integer area into square units")
+    func areaDescriptionUsesPlayerFacingUnits() {
+        #expect(SpatialDesignTokens.areaDescription(areaTwice: 7) == "3.5 square grid units")
+        #expect(SpatialDesignTokens.areaDescription(areaTwice: 8) == "4 square grid units")
+        #expect(SpatialDesignTokens.areaDescription(areaTwice: 0) == "0 square grid units")
+    }
+
     @Test("Pieces normalize integer coordinates and reject duplicate cells")
     func pieceNormalizationAndValidation() throws {
         let piece = try LatticePiece(

@@ -176,12 +176,8 @@ public struct UntangleBoardView: View {
         let crossings = TactileLibrary.countCrossings(positions: positions, edges: spec.edges)
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes, detail: "Active crossings: \(crossings)", status: status, statusTint: solved ? .green : .secondary)
                     .padding(.horizontal)
-
-                Text("Active Crossings: \(crossings)")
-                    .font(.subheadline.monospacedDigit().bold())
-                    .foregroundStyle(crossings == 0 ? .green : KnotasDesignTokens.accentGold)
 
                 GeometryReader { geo in
                     let w = geo.size.width
@@ -314,7 +310,6 @@ public struct UntangleBoardView: View {
                     .disabled(solved || isLost)
                     .buttonStyle(KnotasPrimaryButtonStyle(tint: solved ? .green : KnotasDesignTokens.accentBrandLight))
                 }
-                Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
         }
     }
@@ -357,12 +352,8 @@ public struct TowerAndRingsBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes, detail: "Moves: \(moves) • Par: \(spec.parMoves)", status: status, statusTint: solved ? .green : .secondary)
                     .padding(.horizontal)
-
-                Text("Moves: \(moves)  •  Par: \(spec.parMoves)")
-                    .font(.caption.monospacedDigit().bold())
-                    .foregroundStyle(.secondary)
 
                 if spec.puzzleID == "chinese_rings" {
                     HStack(spacing: 8) {
@@ -464,7 +455,6 @@ public struct TowerAndRingsBoardView: View {
                     .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(KnotasSecondaryButtonStyle())
                 }
-                Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary).multilineTextAlignment(.center).padding(.horizontal)
             }
         }
     }
@@ -619,7 +609,7 @@ public struct TactileGridBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes, detail: spec.puzzleID == "knights_tour_board" ? "Moves: \(stepCount) / \(spec.rows * spec.cols)" : nil, status: status, statusTint: solved ? .green : .secondary)
                     .padding(.horizontal)
 
                 if !blocks.isEmpty {
@@ -783,7 +773,6 @@ public struct TactileGridBoardView: View {
                     .disabled(hintsUsed >= maxHints || solved || isLost)
                     .buttonStyle(KnotasSecondaryButtonStyle())
                 }
-                Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
         }
     }
@@ -1061,7 +1050,7 @@ public struct TransferBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes, status: status, statusTint: solved ? .green : .secondary)
                     .padding(.horizontal)
 
                 if spec.puzzleID == "water_sort_tubes" {
@@ -1211,7 +1200,6 @@ public struct TransferBoardView: View {
                         startDate = Date(); frozenSecs = nil; status = "Reset."
                     }.buttonStyle(KnotasSecondaryButtonStyle())
                 }
-                Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
         }
     }
@@ -1359,7 +1347,7 @@ public struct DialLockBoardView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes)
+                LiveSolveTimerCard(puzzleName: entry.name, startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: mistakes, maxMistakes: maxMistakes, status: status, statusTint: solved ? .green : .secondary)
                     .padding(.horizontal)
 
                 HStack(spacing: 10) {
@@ -1446,7 +1434,6 @@ public struct DialLockBoardView: View {
                     .disabled(solved || isLost)
                     .buttonStyle(KnotasPrimaryButtonStyle(tint: solved ? .green : KnotasDesignTokens.accentBrandLight))
                 }
-                Text(status).font(.footnote).foregroundStyle(solved ? .green : .secondary)
             }
         }
     }

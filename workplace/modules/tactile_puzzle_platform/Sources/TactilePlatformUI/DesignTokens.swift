@@ -303,14 +303,20 @@ public struct KnotasTabBanner: View {
 
 public struct LiveSolveTimerCard: View {
     public let puzzleName: String
+    public let detail: String?
+    public let status: String?
+    public let statusTint: Color
     private let startDate: Date
     private let staticSeconds: Int?
     private let isPaused: Bool
     private let mistakes: Int?
     private let maxMistakes: Int
 
-    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5) {
+    public init(puzzleName: String, startDate: Date, isPaused: Bool = false, frozenSeconds: Int? = nil, mistakes: Int? = nil, maxMistakes: Int = 5, detail: String? = nil, status: String? = nil, statusTint: Color = .secondary) {
         self.puzzleName = puzzleName
+        self.detail = detail
+        self.status = status
+        self.statusTint = statusTint
         self.startDate = startDate
         self.isPaused = isPaused
         self.staticSeconds = frozenSeconds
@@ -319,33 +325,47 @@ public struct LiveSolveTimerCard: View {
     }
 
     public var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(puzzleName).font(.subheadline.weight(.semibold))
-                Text("Tactile Solver Mode").font(.caption2).foregroundStyle(.secondary)
-            }
-            Spacer()
-            if let mistakes {
-                HStack(spacing: 4) {
-                    Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                    Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(puzzleName)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 4)
+                if let mistakes {
+                    HStack(spacing: 4) {
+                        Image(systemName: mistakes >= maxMistakes ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                        Text("\(mistakes)/\(maxMistakes)").monospacedDigit()
+                    }
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? KnotasDesignTokens.accentGold : .secondary))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 4)
+                    .background((mistakes >= maxMistakes ? Color.red : KnotasDesignTokens.accentBrandLight).opacity(0.08))
+                    .clipShape(Capsule())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
                 }
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(mistakes >= maxMistakes ? .red : (mistakes > 0 ? KnotasDesignTokens.accentGold : .secondary))
-                .padding(.horizontal, 7)
-                .padding(.vertical, 4)
-                .background((mistakes >= maxMistakes ? Color.red : KnotasDesignTokens.accentBrandLight).opacity(0.08))
-                .clipShape(Capsule())
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Mistakes \(mistakes) of \(maxMistakes)\(mistakes >= maxMistakes ? ", game over" : "")")
-            }
-            if isPaused {
-                Text(Self.format(staticSeconds ?? 0)).font(.callout.monospacedDigit().weight(.bold))
-            } else {
-                TimelineView(.periodic(from: startDate, by: 1)) { ctx in
-                    Text(Self.format(max(0, Int(ctx.date.timeIntervalSince(startDate)))))
-                        .font(.callout.monospacedDigit().weight(.bold))
+                if isPaused {
+                    Text(Self.format(staticSeconds ?? 0)).font(.callout.monospacedDigit().weight(.bold))
+                } else {
+                    TimelineView(.periodic(from: startDate, by: 1)) { ctx in
+                        Text(Self.format(max(0, Int(ctx.date.timeIntervalSince(startDate)))))
+                            .font(.callout.monospacedDigit().weight(.bold))
+                    }
                 }
+            }
+            if let detail {
+                Text(detail)
+                    .font(.caption.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            if let status {
+                Text(status)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(statusTint)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(.horizontal, 12)

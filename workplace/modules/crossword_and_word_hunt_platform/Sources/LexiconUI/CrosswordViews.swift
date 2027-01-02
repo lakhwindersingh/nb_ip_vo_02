@@ -87,29 +87,11 @@ public struct CrosswordSuiteGameView: View {
                         }
                     },
                     onSpeak: { LexiconAppleAICoach.shared.speak(statusText) },
-                    onGuide: { showRules = true }
+                    onGuide: { showRules = true },
+                    contextualContent: contextualHUDContent
                 )
                 .onChange(of: difficulty) { _, _ in reload(stage: puzzle.stage) }
                 .onChange(of: topic) { _, _ in reload(stage: puzzle.stage) }
-
-                if entry.id == "diagramless_grid" {
-                    Picker("Diagramless Tool", selection: $blockStampMode) {
-                        Text("Letter Mode").tag(false)
-                        Text("Place Block (■)").tag(true)
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal)
-                    .onChange(of: blockStampMode) { _, isBlockMode in
-                        if isBlockMode {
-                            letterInputFocused = false
-                            letterInput = ""
-                        }
-                    }
-                }
-
-                if entry.id == "acrostic_quote" {
-                    acrosticQuoteBanner
-                }
 
                 // Device-adaptive split: Side-by-side Grid + Clue Drawer on 13-inch iPad; stacked on iPhone
                 if sizeClass == .regular {
@@ -196,6 +178,28 @@ public struct CrosswordSuiteGameView: View {
         puzzle.won ? "Solved! Every cell verified accurately." : (aiHintMessage ?? puzzle.lastNotice ?? activeClueBannerText)
     }
 
+    private var contextualHUDContent: AnyView? {
+        if entry.id == "diagramless_grid" {
+            return AnyView(
+                Picker("Diagramless Tool", selection: $blockStampMode) {
+                    Text("Letter Mode").tag(false)
+                    Text("Place Block (■)").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: blockStampMode) { _, isBlockMode in
+                    if isBlockMode {
+                        letterInputFocused = false
+                        letterInput = ""
+                    }
+                }
+            )
+        }
+        if entry.id == "acrostic_quote" {
+            return AnyView(acrosticQuoteBanner)
+        }
+        return nil
+    }
+
     private var activeClueBannerText: String {
         if puzzle.variant == .cipher_codeword {
             let code = puzzle.isValidCoord(selectedCell.r, selectedCell.c) ? puzzle.cipherNumbers[selectedCell.r][selectedCell.c] : 0
@@ -226,10 +230,7 @@ public struct CrosswordSuiteGameView: View {
             }.joined(separator: " "))
             .font(largePrint ? .title3.monospaced().bold() : .subheadline.monospaced().bold())
         }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 12).fill(LexiconDesignTokens.accentGold.opacity(0.12)))
-        .padding(.horizontal)
+        .padding(.vertical, 2)
     }
 
     private var crosswordGridCard: some View {

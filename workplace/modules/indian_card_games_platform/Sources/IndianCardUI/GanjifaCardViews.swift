@@ -243,33 +243,43 @@ public struct GanjifaTableView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                LiveSolveTimerCard(puzzleName: "\(entry.name) • \(settings.playMode.rawValue)", startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: settings.strictRevokeGuard ? mistakes : nil, maxMistakes: maxMistakes)
-                    .padding(.horizontal, 10)
+                VStack(spacing: 4) {
+                    LiveSolveTimerCard(puzzleName: "\(entry.name) • \(settings.playMode.rawValue)", startDate: startDate, isPaused: frozenSecs != nil, frozenSeconds: frozenSecs, mistakes: settings.strictRevokeGuard ? mistakes : nil, maxMistakes: maxMistakes)
 
-                // Seat Strip
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(0..<spec.seatCount, id: \.self) { seat in
-                            let isMe = seat == activeViewingSeat
-                            let seatName = isMe ? "You" : (spec.isPartnership && seat == (activeViewingSeat + 2) % 4 ? "Partner" : "Seat \(seat + 1)")
-                            VStack(spacing: 2) {
-                                Text("\(seatName) (S\(seat + 1))")
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundStyle(currentTurnSeat == seat ? GanjifaDesignTokens.accentGold : .secondary)
-                                Text("\(trickWins[seat])T • \(hands[seat].count)C")
-                                    .font(.caption2.monospacedDigit())
+                    // Seat Strip
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(0..<spec.seatCount, id: \.self) { seat in
+                                let isMe = seat == activeViewingSeat
+                                let seatName = isMe ? "You" : (spec.isPartnership && seat == (activeViewingSeat + 2) % 4 ? "Partner" : "Seat \(seat + 1)")
+                                VStack(spacing: 2) {
+                                    Text("\(seatName) (S\(seat + 1))")
+                                        .font(.caption2.weight(.bold))
+                                        .foregroundStyle(currentTurnSeat == seat ? GanjifaDesignTokens.accentGold : .secondary)
+                                    Text("\(trickWins[seat])T • \(hands[seat].count)C")
+                                        .font(.caption2.monospacedDigit())
+                                }
+                                .frame(minWidth: 72)
+                                .padding(.vertical, 5)
+                                .background(currentTurnSeat == seat ? GanjifaDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel("\(seatName), seat \(seat + 1)")
+                                .accessibilityValue("\(trickWins[seat]) tricks won, \(hands[seat].count) cards remaining\(currentTurnSeat == seat ? ", current turn" : "")")
                             }
-                            .frame(minWidth: 72)
-                            .padding(.vertical, 5)
-                            .background(currentTurnSeat == seat ? GanjifaDesignTokens.accentGold.opacity(accessibilityContrast == .increased ? 0.28 : 0.16) : Color.gray.opacity(0.10))
-                            .clipShape(RoundedRectangle(cornerRadius: 8))
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel("\(seatName), seat \(seat + 1)")
-                            .accessibilityValue("\(trickWins[seat]) tricks won, \(hands[seat].count) cards remaining\(currentTurnSeat == seat ? ", current turn" : "")")
                         }
+                        .padding(.horizontal, 4)
                     }
-                    .padding(.horizontal, 8)
                 }
+                .padding(8)
+                .background(.ultraThinMaterial)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(accessibilityContrast == .increased ? 0.42 : 0.10), lineWidth: accessibilityContrast == .increased ? 2 : 1)
+                        .allowsHitTesting(false)
+                }
+                .padding(.horizontal, 10)
 
                 // Circular Trick Table
                 ZStack {

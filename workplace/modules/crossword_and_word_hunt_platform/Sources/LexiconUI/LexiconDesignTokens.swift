@@ -265,7 +265,9 @@ public struct LexiconGameplayHUD: View {
     public let onHint: () -> Void
     public let onSpeak: (() -> Void)?
     public let onGuide: () -> Void
+    public let contextualContent: AnyView?
     @AppStorage("lexicon_large_print") private var largePrint = false
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(
         title: String,
@@ -281,7 +283,8 @@ public struct LexiconGameplayHUD: View {
         onCheck: (() -> Void)? = nil,
         onHint: @escaping () -> Void,
         onSpeak: (() -> Void)? = nil,
-        onGuide: @escaping () -> Void
+        onGuide: @escaping () -> Void,
+        contextualContent: AnyView? = nil
     ) {
         self.title = title
         self.stage = stage
@@ -297,10 +300,11 @@ public struct LexiconGameplayHUD: View {
         self.onHint = onHint
         self.onSpeak = onSpeak
         self.onGuide = onGuide
+        self.contextualContent = contextualContent
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
@@ -368,14 +372,17 @@ public struct LexiconGameplayHUD: View {
             }
             }
 
+            if let contextualContent {
+                contextualContent
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
             if !status.isEmpty {
                 Text(status)
                     .font(largePrint ? .body.weight(.semibold) : .subheadline.weight(.medium))
                     .foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             ViewThatFits(in: .horizontal) {
@@ -386,6 +393,16 @@ public struct LexiconGameplayHUD: View {
                     actionItems
                 }
             }
+        }
+        .padding(10)
+        .background {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(colorScheme == .dark ? Color.white.opacity(0.055) : Color.white.opacity(0.82))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.secondary.opacity(colorScheme == .dark ? 0.22 : 0.12), lineWidth: 1)
+                .allowsHitTesting(false)
         }
         .padding(.horizontal)
     }

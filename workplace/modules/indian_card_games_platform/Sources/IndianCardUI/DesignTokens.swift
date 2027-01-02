@@ -205,7 +205,6 @@ public struct LiveSolveTimerCard: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(puzzleName).font(.subheadline.weight(.semibold))
-                Text("Circular Ganjifa Mode").font(.caption2).foregroundStyle(.secondary)
             }
             Spacer()
             if let mistakes {
@@ -229,9 +228,6 @@ public struct LiveSolveTimerCard: View {
                 }
             }
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(GanjifaDesignTokens.surfacePrimaryLight.opacity(0.15))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
     private static func format(_ s: Int) -> String { String(format: "%02d:%02d", s / 60, s % 60) }
 }

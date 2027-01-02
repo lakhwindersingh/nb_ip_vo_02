@@ -169,6 +169,7 @@ public struct RoomBoardRootView: View {
     private var playTab: some View {
         let meta = RoomGameCatalog.metadata(for: session.gameID)
         return VStack(spacing: 8) {
+            VStack(spacing: 6) {
             // Compact Top Banner
             HStack(spacing: 10) {
                 Image(meta.tileAssetName)
@@ -197,8 +198,6 @@ public struct RoomBoardRootView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(.ultraThinMaterial)
-            .overlay(Rectangle().frame(height: 0.5).foregroundStyle(Color.black.opacity(0.08)), alignment: .bottom)
 
             // Uniform Control Pills
             controlPills(meta)
@@ -226,10 +225,6 @@ public struct RoomBoardRootView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(RoomBoardAdaptiveColors.card(for: colorScheme))
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(RoomBoardAdaptiveColors.outline(for: colorScheme, highContrast: accessibilityContrast == .increased), lineWidth: accessibilityContrast == .increased ? 2 : 1))
-            .padding(.horizontal, 10)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Game status")
             .accessibilityValue(session.snapshot.statusMessage + (session.snapshot.lastDice.isEmpty ? "" : ", dice: \(session.snapshot.lastDice.map(String.init).joined(separator: ", "))"))
@@ -241,6 +236,16 @@ public struct RoomBoardRootView: View {
                     .padding(.horizontal, 12)
                     .accessibilityLabel("Error: \(err)")
             }
+            }
+            .padding(.vertical, 6)
+            .background(RoomBoardAdaptiveColors.card(for: colorScheme))
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .stroke(RoomBoardAdaptiveColors.outline(for: colorScheme, highContrast: accessibilityContrast == .increased), lineWidth: accessibilityContrast == .increased ? 2 : 1)
+                    .allowsHitTesting(false)
+            }
+            .padding(.horizontal, 10)
 
             // Virtual Board or Controller
             ZStack {
